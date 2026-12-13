@@ -75,7 +75,7 @@ def summary_readme(manifest: dict) -> bytes:
 Редакция {manifest['revision']}: **{counts[0]} различных текстов**, **{counts[1]} действующих мест**
 и **{counts[2]} текстов в истории без действующего места**. Идентичный код EN/RU
 может иметь один тестовый исходник и несколько точных мест происхождения.
-Область tests/doc_examples (patterns и ARROW_EXAMPLES) остаётся отдельной.
+Примеры из `patterns`, `comparision` и `ARROW_EXAMPLES.md` входят в отдельный каталог [tests/doc_examples](../doc_examples/README.md).
 
 [manifest.json](manifest.json) перечисляет текущие документы, номера блоков,
 строки, SHA-256 документа и нормализованного кода. [source_selection.json](source_selection.json)
@@ -114,7 +114,7 @@ ID; старые нормативные наблюдения и результа
 
 После завершения правок документов:
 
-    python3 -B tests/spec_revision_examples/sync_from_sources.py --baseline /path/to/immutable/LMX
+    python3 -B tests/spec_revision_examples/sync_from_sources.py --baseline /path/to/immutable/LMX --revision {manifest['revision']}
 
 Для повторной проверки плана без записи добавить --check. Инструмент сравнивает
 старые тексты целиком, сохраняет историю, затем обновляет src и manifest вместе.
@@ -300,10 +300,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument('--baseline', type=Path, required=True)
-    parser.add_argument('--revision', default='2026-12-01')
+    parser.add_argument('--revision', help='Snapshot label. Defaults to the current manifest revision.')
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    report = synchronize(args.root.resolve(), args.baseline.resolve(), args.revision, args.check)
+    revision = args.revision
+    if revision is None:
+        manifest = args.root / DIRECTORY / 'manifest.json'
+        revision = json.loads(manifest.read_text(encoding='utf-8'))['revision']
+    report = synchronize(args.root.resolve(), args.baseline.resolve(), revision, args.check)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if report['status'] == 'PASS' else 1
 

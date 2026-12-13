@@ -1,8 +1,8 @@
 # The Beauty of LMX: The Operation Above, the Expression Below
 
-21 November 2026. [Русская версия](lmx_beauty.ru.md).
+13 December 2026. [Русская версия](lmx_beauty.ru.md).
 
-The revised [Interpreter example](23_interpreter_comparison.md) uses **159 non-whitespace characters against Python’s 185**. Its common operand header now comes from a supplied DATA fragment. The application retains what makes the example readable: the operation’s definition and an ordinary expression using it appear together.
+The [Interpreter](23_interpreter_comparison.md) uses **182** non-whitespace characters in LMX and **185** in Python. The difference is three characters. A more visible difference is where each solution defines addition and where it writes the formula.
 
 The task is to retain `(x + 3) + x`, evaluate it at `x = 2` and `x = 5`, and add the results. These are `7`, `13`, and finally `20`. The LMX input is called `n`; the computation is the same.
 
@@ -12,10 +12,14 @@ The complete application listing from the [Interpreter comparison](23_interprete
 
 ```lmx
 operands:
-    copy: sys\OPERANDS_TEMPLATE
-    return: int
+    lmx: T
+    T: left
+    operatorPriority: "+"
+    T: right
+    required: left right
+    return: T
     add:
-        return: \left + \right
+        return: left + right
     example:
         int: n
         return: int
@@ -24,29 +28,8 @@ operands:
         demo:
             return: calculate(2) + calculate(5)
 ```
-The external call is `operands\example\demo()` and is excluded from the count.
 
-The upper part shows the shared header through `copy`, the concrete `int` result, and the addition body. Below it are `(n add 3) add n` and two calls with different inputs. The nested `example` sees `add` lexically, so no additional import is needed.
-
-The first `lmx` input receives the common operation type. `operatorPriority` separates at most one left input from at most one right input. The supplied sides determine the use, subject to `required`. Only explicit depth adds a final named argument.
-
-### What the Template Contains
-
-This kernel definition is shown for understanding and **is excluded from the application-source count**:
-
-```lmx
-sys:
-    OPERANDS_TEMPLATE:
-        lmx: T
-        @: left
-        operatorPriority: "+"
-        @: right
-        required: left right
-```
-
-The first `lmx` input receives the common operation type. `operatorPriority` separates at most one left input from at most one right input. The supplied sides determine the use, subject to `required`. Only explicit depth adds a final named argument.
-
-The template has no `return`: the result belongs to the concrete operation, which declares `return: int` in `operands`. No result declaration is replaced by another. `example` separately describes its own methods’ result in its own DATA. [Operand contract](../LMX_semantics.en.md#operand-receiver) · [Field streams](../LMX_semantics.en.md#composition).
+Calling `operands\example\demo()` gives 20. The first input `T` receives the common type. Both operands and the result use this type. Here `required` requires both sides. The nested method `calculate` finds `add` by lexical lookup.
 
 The formula remains recognizable. Seeing the two additions requires no translation of nested constructors into arithmetic notation. The language’s common expression mechanism provides parsing and execution; the user supplies the new operand’s body and uses its ordinary name.
 
@@ -110,12 +93,12 @@ An experienced Python reader may recognize this construction immediately. Nevert
 
 | Main listing | Non-whitespace characters | All characters | Lines |
 | --- | ---: | ---: | ---: |
-| LMX | 159 | 266 | 12 |
+| LMX | 182 | 314 | 16 |
 | Python | 185 | 247 | 13 |
 
-By the primary metric, LMX is **26 characters, or 14.05%, shorter**. Including indentation and line endings makes its full size **7.69% larger**. These measures answer different questions; both listings use the same normalization.
+The difference is 3 characters, or 1.62% of the Python count. With indentation and line breaks the LMX listing uses 67 more characters.
 
-The complete `copy: sys\OPERANDS_TEMPLATE` line is counted in LMX. The separate definition of this supplied DATA fragment is shown for explanation and is excluded, just as internal standard-library implementations are excluded for the other languages. Showing it alongside the application explains the contract without making it code rewritten by every application.
+The count includes the entire `operands` header, including the result type and the requirement for both operands.
 
 The first `lmx` input receives the common operation type. `operatorPriority` separates at most one left input from at most one right input. The supplied sides determine the use, subject to `required`. Only explicit depth adds a final named argument.
 
@@ -139,7 +122,7 @@ Python also allows an ordinary arithmetic formula to be written directly. In thi
 
 For this example, LMX did not require separate user-written constructs for “a number as an evaluator,” “a variable as an evaluator,” and “a sum as an evaluator factory.” The graph of the `calculate` body already retains the structure of the computation. Two calls pass different input values while preserving the written expression.
 
-The shared expression mechanism handles parsing, argument preparation, and operation execution. The user copies the common header, defines the method’s result and body, and uses it in an expression. The complexity is handled once in the shared model and made available through ordinary language notation.
+Here `operatorPriority` gives `add` the precedence of addition. Ordinary lexical lookup makes `add` visible inside `calculate`.
 
 This fits the intent behind LMX: to derive different capabilities from a small number of shared mechanisms. In this example, an ordinary method, its DATA, name resolution, and the expression mechanism together provide a user-defined operand. To read an expression that uses this operand, it is enough to see the formula itself.
 
@@ -156,7 +139,7 @@ In this revision, LMX has both the shortest listing by non-whitespace count and 
 
 An LMX reader can work from top to bottom: see the source of the shared fields, the result and operation body, then the expression and its two calls. If `left`, `right`, or the settings need explanation, the complete template is shown alongside.
 
-**The operation is defined above. An expression using it is written below. Ordinary `copy` connects the short notation to a visible description of its structure.**
+**The operation is defined above. An expression using it is written below.**
 
 The shorter version continues to explain the language’s intent: a shared mechanism is available to the user, while its application remains a readable expression.
 

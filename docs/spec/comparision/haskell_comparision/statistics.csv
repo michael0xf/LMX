@@ -1,0 +1,25 @@
+﻿id,title,comparison_status,LMX_procedural_characters,LMX_functional_characters,Haskell_characters,LMX_procedural_nonblank_lines,LMX_functional_nonblank_lines,Haskell_nonblank_lines
+H01,Replace and invoke a first-class callable,complete_pair,197,197,256,14,14,10
+H02,Named signature positions versus candidate names,related_analogy,239,209,332,14,11,10
+H03,Independent bound prefixes and residual callable admission,complete_pair,507,242,137,29,14,7
+H04,Overrideable copied default,complete_pair,264,208,162,18,13,5
+H05,Dynamic and lexical binding after a graph copy,related_analogy,281,273,362,20,17,14
+H06,Order of two composed computations,complete_pair,227,167,67,15,11,3
+H07,Prepared value versus raw source occurrence,related_analogy,395,395,582,30,30,16
+H08,Owned formal copy versus caller place,related_analogy,136,136,285,17,17,10
+H09,Finite iterator with a live declaration and body,related_analogy,307,307,569,26,26,22
+R01,Merge an existing record and add a field,related_analogy,200,199,293,13,13,9
+R02,Copy a field stream into group assignment,related_analogy,100,100,192,12,12,8
+R03,Imported parent identity versus copied parent identity,related_analogy,240,240,568,17,17,19
+R04,"Computed initializer, local write and repeated activation",related_analogy,405,405,514,27,27,21
+R06a,Graph copy preserving shared targets,related_analogy,218,218,909,12,12,31
+R06b,Graph copy preserving a cycle,related_analogy,170,170,911,10,10,31
+R07,User operand and preserved computation,related_analogy,186,186,217,16,16,10
+R09,Uninitialized payload and local versus graph write,related_analogy,201,201,454,13,13,17
+A01,Shared structural slots and replacement field identity,related_analogy,148,148,486,12,12,14
+V02,Whole ASCII ticket-code predicate,complete_pair,227,160,146,20,6,7
+V03,Inject a read dependency and check interaction counts,complete_pair,327,317,459,24,22,14
+V04,Distinguish a named failure from a numeric result,complete_pair,159,159,257,16,16,9
+V05,Command/read integration check and fault modes,complete_pair,632,632,885,42,42,31
+M01,Serial state updates at one Message owner,complete_pair,99,99,425,10,10,14
+M05,Void Message procedure without a fabricated reply,related_analogy,51,51,289,6,6,11

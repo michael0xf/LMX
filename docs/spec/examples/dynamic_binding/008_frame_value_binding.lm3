@@ -9,8 +9,9 @@ FrameValueCaller:
     return: int
     run:
         value := 7
-        int: bound := FrameValueReader\read()
-        int: direct := FrameValueReader\read(value := value)
+        int:
+            bound := FrameValueReader\read()
+            direct := FrameValueReader\read(value := value)
         return: bound * 10 + direct
 
 LexicalFrameValue:

@@ -8,4 +8,4 @@ NanopbNative:
             return: c.PB_WT_VARINT
     ---
     PB_WT_VARINTCallSignature :: PB_WT_VARINTCall
-    @PB_WT_VARINTCallSignature: PB_WT_VARINT PB_WT_VARINTCall\run
+    @PB_WT_VARINTCallSignature: PB_WT_VARINT := PB_WT_VARINTCall\run

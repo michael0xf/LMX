@@ -1,2 +1,2 @@
-@audio\TinySoundFont\TMLDEF_tml_message: address audio\TinySoundFont\tml_load_filename(filename)
-int: hasAddress address != 0
+@audio\TinySoundFont\TMLDEF_tml_message: address := audio\TinySoundFont\tml_load_filename(filename)
+int: hasAddress := address != 0

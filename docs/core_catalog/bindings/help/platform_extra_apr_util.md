@@ -67,7 +67,7 @@ APU_DECLARE ( int ) apr_base64_decode ( char * plain_dst , const char * coded_sr
 
 **Result:** the length of the plain text string
 
-**Call shape [`apr_base64_decode`](../document.lm2#L583):**
+**Call shape [`apr_base64_decode`](../document.lm2#L591):**
 
 ```lm2
 document\binary\apr_util\base64_decode(input_plain_dst input_coded_src)
@@ -75,7 +75,7 @@ document\binary\apr_util\base64_decode(input_plain_dst input_coded_src)
 
 **C implementation:** [apr_base64.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=en#line-145)
 
-Source: [apr_base64.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-91) · [LMX adapter: document.lm2:574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-574) · [apr_base64.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-97) · [LMX adapter: document.lm2:574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-574)
+Source: [apr_base64.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-91) · [LMX adapter: document.lm2:582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-582) · [apr_base64.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-97) · [LMX adapter: document.lm2:582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-582)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -100,7 +100,7 @@ APU_DECLARE ( int ) apr_base64_decode_binary ( unsigned char * plain_dst , const
 
 **Result:** the length of the plain text string
 
-**Call shape [`apr_base64_decode_binary`](../document.lm2#L629):**
+**Call shape [`apr_base64_decode_binary`](../document.lm2#L637):**
 
 ```lm2
 document\binary\apr_util\base64_decode_binary(input_plain_dst input_coded_src)
@@ -108,7 +108,7 @@ document\binary\apr_util\base64_decode_binary(input_plain_dst input_coded_src)
 
 **C implementation:** [apr_base64.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=en#line-165)
 
-Source: [apr_base64.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-99) · [LMX adapter: document.lm2:620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-620) · [apr_base64.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-105) · [LMX adapter: document.lm2:620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-620)
+Source: [apr_base64.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-99) · [LMX adapter: document.lm2:628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-628) · [apr_base64.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-105) · [LMX adapter: document.lm2:628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-628)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -132,7 +132,7 @@ APU_DECLARE ( int ) apr_base64_decode_len ( const char * coded_src )
 
 **Result:** the maximum required buffer length for the plain text string
 
-**Call shape [`apr_base64_decode_len`](../document.lm2#L557):**
+**Call shape [`apr_base64_decode_len`](../document.lm2#L565):**
 
 ```lm2
 document\binary\apr_util\base64_decode_len(input_coded_src)
@@ -140,7 +140,7 @@ document\binary\apr_util\base64_decode_len(input_coded_src)
 
 **C implementation:** [apr_base64.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=en#line-132)
 
-Source: [apr_base64.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-83) · [LMX adapter: document.lm2:550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-550) · [apr_base64.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-89) · [LMX adapter: document.lm2:550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-550)
+Source: [apr_base64.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-83) · [LMX adapter: document.lm2:558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-558) · [apr_base64.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-89) · [LMX adapter: document.lm2:558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-558)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -166,7 +166,7 @@ APU_DECLARE ( int ) apr_base64_encode ( char * coded_dst , const char * plain_sr
 
 **Result:** the length of the encoded string
 
-**Call shape [`apr_base64_encode`](../document.lm2#L599):**
+**Call shape [`apr_base64_encode`](../document.lm2#L607):**
 
 ```lm2
 document\binary\apr_util\base64_encode(input_coded_dst input_plain_src input_len_plain_src)
@@ -174,7 +174,7 @@ document\binary\apr_util\base64_encode(input_coded_dst input_plain_src input_len
 
 **C implementation:** [apr_base64.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=en#line-216)
 
-Source: [apr_base64.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-62) · [LMX adapter: document.lm2:588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-588) · [apr_base64.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-69) · [LMX adapter: document.lm2:588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-588)
+Source: [apr_base64.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-62) · [LMX adapter: document.lm2:596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-596) · [apr_base64.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-69) · [LMX adapter: document.lm2:596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-596)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -200,7 +200,7 @@ APU_DECLARE ( int ) apr_base64_encode_binary ( char * coded_dst , const unsigned
 
 **Result:** the length of the encoded string
 
-**Call shape [`apr_base64_encode_binary`](../document.lm2#L615):**
+**Call shape [`apr_base64_encode_binary`](../document.lm2#L623):**
 
 ```lm2
 document\binary\apr_util\base64_encode_binary(input_coded_dst input_plain_src input_len_plain_src)
@@ -208,7 +208,7 @@ document\binary\apr_util\base64_encode_binary(input_coded_dst input_plain_src in
 
 **C implementation:** [apr_base64.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=en#line-257)
 
-Source: [apr_base64.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-72) · [LMX adapter: document.lm2:604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-604) · [apr_base64.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-79) · [LMX adapter: document.lm2:604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-604)
+Source: [apr_base64.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-72) · [LMX adapter: document.lm2:612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-612) · [apr_base64.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-79) · [LMX adapter: document.lm2:612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-612)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -233,7 +233,7 @@ APU_DECLARE ( int ) apr_base64_encode_len ( int len )
 **Result:** the length of the string after it is encoded, including the
 trailing \0
 
-**Call shape [`apr_base64_encode_len`](../document.lm2#L569):**
+**Call shape [`apr_base64_encode_len`](../document.lm2#L577):**
 
 ```lm2
 document\binary\apr_util\base64_encode_len(input_len)
@@ -241,7 +241,7 @@ document\binary\apr_util\base64_encode_len(input_len)
 
 **C implementation:** [apr_base64.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=en#line-209)
 
-Source: [apr_base64.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-53) · [LMX adapter: document.lm2:562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-562) · [apr_base64.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-60) · [LMX adapter: document.lm2:562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-562)
+Source: [apr_base64.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-53) · [LMX adapter: document.lm2:570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-570) · [apr_base64.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-60) · [LMX adapter: document.lm2:570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-570)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -270,7 +270,7 @@ APU_DECLARE ( apr_status_t ) apr_bcrypt_encode ( const char * pw , unsigned int 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_bcrypt_encode`](../hash.lm2#L144):**
+**Call shape [`apr_bcrypt_encode`](../hash.lm2#L156):**
 
 ```lm2
 hash\apr_util\bcrypt_encode(input_pw input_count input_salt input_salt_len input_out input_out_len)
@@ -278,7 +278,7 @@ hash\apr_util\bcrypt_encode(input_pw input_count input_salt input_salt_len input
 
 **C implementation:** [apr_passwd.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_passwd.c&lang=en#line-302)
 
-Source: [apr_md5.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-142) · [LMX adapter: hash.lm2:128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-128) · [apr_md5.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-151) · [LMX adapter: hash.lm2:128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-128)
+Source: [apr_md5.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-142) · [LMX adapter: hash.lm2:140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-140) · [apr_md5.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-151) · [LMX adapter: hash.lm2:140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-140)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -302,7 +302,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_cleanup ( void * data )
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_brigade_cleanup`](../seq.lm2#L1927):**
+**Call shape [`apr_brigade_cleanup`](../seq.lm2#L1983):**
 
 ```lm2
 seq\apr_util\brigade_cleanup(input_data)
@@ -310,7 +310,7 @@ seq\apr_util\brigade_cleanup(input_data)
 
 **C implementation:** [apr_brigade.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-37)
 
-Source: [apr_buckets.h:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-670) · [LMX adapter: seq.lm2:1918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1918) · [apr_buckets.h:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-681) · [LMX adapter: seq.lm2:1918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1918)
+Source: [apr_buckets.h:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-670) · [LMX adapter: seq.lm2:1974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1974) · [apr_buckets.h:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-681) · [LMX adapter: seq.lm2:1974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1974)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -335,7 +335,7 @@ APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_create ( apr_pool_t * p , apr_b
 
 **Result:** The empty bucket brigade
 
-**Call shape [`apr_brigade_create`](../seq.lm2#L1733):**
+**Call shape [`apr_brigade_create`](../seq.lm2#L1791):**
 
 ```lm2
 seq\apr_util\brigade_create(input_p input_list)
@@ -343,7 +343,7 @@ seq\apr_util\brigade_create(input_p input_list)
 
 **C implementation:** [apr_brigade.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-56)
 
-Source: [apr_buckets.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-653) · [LMX adapter: seq.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1723) · [apr_buckets.h:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-660) · [LMX adapter: seq.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1723)
+Source: [apr_buckets.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-653) · [LMX adapter: seq.lm2:1781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1781) · [apr_buckets.h:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-660) · [LMX adapter: seq.lm2:1781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1781)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -367,7 +367,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_destroy ( apr_bucket_brigade * b )
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_brigade_destroy`](../seq.lm2#L2028):**
+**Call shape [`apr_brigade_destroy`](../seq.lm2#L2084):**
 
 ```lm2
 seq\apr_util\brigade_destroy(input_b)
@@ -375,7 +375,7 @@ seq\apr_util\brigade_destroy(input_b)
 
 **C implementation:** [apr_brigade.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-50)
 
-Source: [apr_buckets.h:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-663) · [LMX adapter: seq.lm2:2021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2021) · [apr_buckets.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-668) · [LMX adapter: seq.lm2:2021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2021)
+Source: [apr_buckets.h:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-663) · [LMX adapter: seq.lm2:2077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2077) · [apr_buckets.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-668) · [LMX adapter: seq.lm2:2077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2077)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -401,7 +401,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_flatten ( apr_bucket_brigade * bb , cha
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_brigade_flatten`](../seq.lm2#L1403):**
+**Call shape [`apr_brigade_flatten`](../seq.lm2#L1461):**
 
 ```lm2
 seq\apr_util\brigade_flatten(input_bb input_c input_len)
@@ -409,7 +409,7 @@ seq\apr_util\brigade_flatten(input_bb input_c input_len)
 
 **C implementation:** [apr_brigade.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-223)
 
-Source: [apr_buckets.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-744) · [LMX adapter: seq.lm2:1392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1392) · [apr_buckets.h:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-751) · [LMX adapter: seq.lm2:1392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1392)
+Source: [apr_buckets.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-744) · [LMX adapter: seq.lm2:1450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1450) · [apr_buckets.h:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-751) · [LMX adapter: seq.lm2:1450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1450)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -437,7 +437,7 @@ APU_DECLARE ( apr_bucket * ) apr_brigade_insert_file ( apr_bucket_brigade * bb ,
 
 **Result:** the last bucket inserted
 
-**Call shape [`apr_brigade_insert_file`](../seq.lm2#L1387):**
+**Call shape [`apr_brigade_insert_file`](../seq.lm2#L1445):**
 
 ```lm2
 seq\apr_util\brigade_insert_file(input_bb input_f input_start input_len input_p)
@@ -445,7 +445,7 @@ seq\apr_util\brigade_insert_file(input_bb input_f input_start input_len input_p)
 
 **C implementation:** [apr_brigade.c:717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-717)
 
-Source: [apr_buckets.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-914) · [LMX adapter: seq.lm2:1371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1371) · [apr_buckets.h:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-926) · [LMX adapter: seq.lm2:1371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1371)
+Source: [apr_buckets.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-914) · [LMX adapter: seq.lm2:1430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1430) · [apr_buckets.h:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-926) · [LMX adapter: seq.lm2:1430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1430)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -471,7 +471,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_length ( apr_bucket_brigade * bb , int 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_brigade_length`](../seq.lm2#L1314):**
+**Call shape [`apr_brigade_length`](../seq.lm2#L1374):**
 
 ```lm2
 seq\apr_util\brigade_length(input_bb input_read_all input_length)
@@ -491,7 +491,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 **C implementation:** [apr_brigade.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-190)
 
-Source: [apr_buckets.h:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-732) · [LMX adapter: seq.lm2:1303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1303) · [apr_buckets.h:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-740) · [LMX adapter: seq.lm2:1303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1303)
+Source: [apr_buckets.h:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-732) · [LMX adapter: seq.lm2:1363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1363) · [apr_buckets.h:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-740) · [LMX adapter: seq.lm2:1363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1363)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -518,7 +518,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_partition ( apr_bucket_brigade * b , ap
 **Result:** APR_SUCCESS on success, APR_INCOMPLETE if the contents of the
 brigade were shorter than `point`, or an error code.
 
-**Call shape [`apr_brigade_partition`](../seq.lm2#L1298):**
+**Call shape [`apr_brigade_partition`](../seq.lm2#L1358):**
 
 ```lm2
 seq\apr_util\brigade_partition(input_b input_point input_after_point)
@@ -526,7 +526,7 @@ seq\apr_util\brigade_partition(input_b input_point input_after_point)
 
 **C implementation:** [apr_brigade.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-104)
 
-Source: [apr_buckets.h:716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-716) · [LMX adapter: seq.lm2:1284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1284) · [apr_buckets.h:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-728) · [LMX adapter: seq.lm2:1284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1284)
+Source: [apr_buckets.h:716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-716) · [LMX adapter: seq.lm2:1344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1344) · [apr_buckets.h:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-728) · [LMX adapter: seq.lm2:1344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1344)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -553,7 +553,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_pflatten ( apr_bucket_brigade * bb , ch
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_brigade_pflatten`](../seq.lm2#L1420):**
+**Call shape [`apr_brigade_pflatten`](../seq.lm2#L1478):**
 
 ```lm2
 seq\apr_util\brigade_pflatten(input_bb input_c input_len input_pool)
@@ -561,7 +561,7 @@ seq\apr_util\brigade_pflatten(input_bb input_c input_len input_pool)
 
 **C implementation:** [apr_brigade.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-270)
 
-Source: [apr_buckets.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-755) · [LMX adapter: seq.lm2:1408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1408) · [apr_buckets.h:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-762) · [LMX adapter: seq.lm2:1408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1408)
+Source: [apr_buckets.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-755) · [LMX adapter: seq.lm2:1466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1466) · [apr_buckets.h:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-762) · [LMX adapter: seq.lm2:1466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1466)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -622,7 +622,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_putc ( apr_bucket_brigade * b , apr_bri
 
 **Result:** APR_SUCCESS or error code
 
-**Call shape [`apr_brigade_putc`](../seq.lm2#L1183):**
+**Call shape [`apr_brigade_putc`](../seq.lm2#L1243):**
 
 ```lm2
 seq\apr_util\brigade_putc(input_b input_flush input_ctx input_c)
@@ -630,7 +630,7 @@ seq\apr_util\brigade_putc(input_b input_flush input_ctx input_c)
 
 **C implementation:** [apr_brigade.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-432)
 
-Source: [apr_buckets.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-859) · [LMX adapter: seq.lm2:1170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1170) · [apr_buckets.h:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-867) · [LMX adapter: seq.lm2:1170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1170)
+Source: [apr_buckets.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-859) · [LMX adapter: seq.lm2:1230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1230) · [apr_buckets.h:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-867) · [LMX adapter: seq.lm2:1230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1230)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -657,7 +657,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_puts ( apr_bucket_brigade * bb , apr_br
 
 **Result:** APR_SUCCESS or error code
 
-**Call shape [`apr_brigade_puts`](../seq.lm2#L1201):**
+**Call shape [`apr_brigade_puts`](../seq.lm2#L1261):**
 
 ```lm2
 seq\apr_util\brigade_puts(input_bb input_flush input_ctx input_str)
@@ -665,7 +665,7 @@ seq\apr_util\brigade_puts(input_bb input_flush input_ctx input_str)
 
 **C implementation:** [apr_brigade.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-619)
 
-Source: [apr_buckets.h:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-847) · [LMX adapter: seq.lm2:1188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1188) · [apr_buckets.h:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-855) · [LMX adapter: seq.lm2:1188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1188)
+Source: [apr_buckets.h:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-847) · [LMX adapter: seq.lm2:1248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1248) · [apr_buckets.h:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-855) · [LMX adapter: seq.lm2:1248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1248)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -723,7 +723,7 @@ APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_split ( apr_bucket_brigade * b 
 
 **Result:** The new brigade
 
-**Call shape [`apr_brigade_split`](../seq.lm2#L1329):**
+**Call shape [`apr_brigade_split`](../seq.lm2#L1389):**
 
 ```lm2
 seq\apr_util\brigade_split(input_b input_e)
@@ -739,7 +739,7 @@ so memory consumption should be carefully considered.
 
 **C implementation:** [apr_brigade.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-98)
 
-Source: [apr_buckets.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-702) · [LMX adapter: seq.lm2:1319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1319) · [apr_buckets.h:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-713) · [LMX adapter: seq.lm2:1319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1319)
+Source: [apr_buckets.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-702) · [LMX adapter: seq.lm2:1379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1379) · [apr_buckets.h:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-713) · [LMX adapter: seq.lm2:1379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1379)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -765,7 +765,7 @@ APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_split_ex ( apr_bucket_brigade *
 
 **Result:** The brigade supplied in `a` or a new one if `a` was NULL.
 
-**Call shape [`apr_brigade_split_ex`](../seq.lm2#L1366):**
+**Call shape [`apr_brigade_split_ex`](../seq.lm2#L1425):**
 
 ```lm2
 seq\apr_util\brigade_split_ex(input_b input_e input_a)
@@ -781,7 +781,7 @@ NULL so memory consumption should be carefully considered.
 
 **C implementation:** [apr_brigade.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-71)
 
-Source: [apr_buckets.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-683) · [LMX adapter: seq.lm2:1352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1352) · [apr_buckets.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-698) · [LMX adapter: seq.lm2:1352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1352)
+Source: [apr_buckets.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-683) · [LMX adapter: seq.lm2:1411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1411) · [apr_buckets.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-698) · [LMX adapter: seq.lm2:1411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1411)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -808,7 +808,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_split_line ( apr_bucket_brigade * bbOut
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_brigade_split_line`](../seq.lm2#L1347):**
+**Call shape [`apr_brigade_split_line`](../seq.lm2#L1406):**
 
 ```lm2
 seq\apr_util\brigade_split_line(input_bbOut input_bbIn input_block input_maxbytes)
@@ -816,7 +816,7 @@ seq\apr_util\brigade_split_line(input_bbOut input_bbIn input_block input_maxbyte
 
 **C implementation:** [apr_brigade.c:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-306)
 
-Source: [apr_buckets.h:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-767) · [LMX adapter: seq.lm2:1334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1334) · [apr_buckets.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-775) · [LMX adapter: seq.lm2:1334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1334)
+Source: [apr_buckets.h:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-767) · [LMX adapter: seq.lm2:1394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1394) · [apr_buckets.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-775) · [LMX adapter: seq.lm2:1394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1394)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -842,7 +842,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_to_iovec ( apr_bucket_brigade * b , str
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_brigade_to_iovec`](../seq.lm2#L1437):**
+**Call shape [`apr_brigade_to_iovec`](../seq.lm2#L1495):**
 
 ```lm2
 seq\apr_util\brigade_to_iovec(input_b input_vec input_nvec)
@@ -850,7 +850,7 @@ seq\apr_util\brigade_to_iovec(input_b input_vec input_nvec)
 
 **C implementation:** [apr_brigade.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-364)
 
-Source: [apr_buckets.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-780) · [LMX adapter: seq.lm2:1425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1425) · [apr_buckets.h:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-789) · [LMX adapter: seq.lm2:1425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1425)
+Source: [apr_buckets.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-780) · [LMX adapter: seq.lm2:1483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1483) · [apr_buckets.h:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-789) · [LMX adapter: seq.lm2:1483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1483)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -878,7 +878,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_vprintf ( apr_bucket_brigade * b , apr_
 
 **Result:** APR_SUCCESS or error code
 
-**Call shape [`apr_brigade_vprintf`](../seq.lm2#L1241):**
+**Call shape [`apr_brigade_vprintf`](../seq.lm2#L1301):**
 
 ```lm2
 seq\apr_util\brigade_vprintf(input_b input_flush input_ctx input_fmt input_va)
@@ -886,7 +886,7 @@ seq\apr_util\brigade_vprintf(input_b input_flush input_ctx input_fmt input_va)
 
 **C implementation:** [apr_brigade.c:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-687)
 
-Source: [apr_buckets.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-899) · [LMX adapter: seq.lm2:1226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1226) · [apr_buckets.h:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-909) · [LMX adapter: seq.lm2:1226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1226)
+Source: [apr_buckets.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-899) · [LMX adapter: seq.lm2:1286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1286) · [apr_buckets.h:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-909) · [LMX adapter: seq.lm2:1286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1286)
 
 **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -913,7 +913,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_vputstrs ( apr_bucket_brigade * b , apr
 
 **Result:** APR_SUCCESS or error code.
 
-**Call shape [`apr_brigade_vputstrs`](../seq.lm2#L1279):**
+**Call shape [`apr_brigade_vputstrs`](../seq.lm2#L1339):**
 
 ```lm2
 seq\apr_util\brigade_vputstrs(input_b input_flush input_ctx input_va)
@@ -921,7 +921,7 @@ seq\apr_util\brigade_vputstrs(input_b input_flush input_ctx input_va)
 
 **C implementation:** [apr_brigade.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-399)
 
-Source: [apr_buckets.h:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-792) · [LMX adapter: seq.lm2:1266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1266) · [apr_buckets.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-800) · [LMX adapter: seq.lm2:1266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1266)
+Source: [apr_buckets.h:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-792) · [LMX adapter: seq.lm2:1326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1326) · [apr_buckets.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-800) · [LMX adapter: seq.lm2:1326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1326)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -949,7 +949,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_write ( apr_bucket_brigade * b , apr_br
 
 **Result:** APR_SUCCESS or error code
 
-**Call shape [`apr_brigade_write`](../seq.lm2#L1221):**
+**Call shape [`apr_brigade_write`](../seq.lm2#L1281):**
 
 ```lm2
 seq\apr_util\brigade_write(input_b input_flush input_ctx input_str input_nbyte)
@@ -976,7 +976,7 @@ returned if used.
 
 **C implementation:** [apr_brigade.c:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-439)
 
-Source: [apr_buckets.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-805) · [LMX adapter: seq.lm2:1206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1206) · [apr_buckets.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-828) · [LMX adapter: seq.lm2:1206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1206)
+Source: [apr_buckets.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-805) · [LMX adapter: seq.lm2:1266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1266) · [apr_buckets.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-828) · [LMX adapter: seq.lm2:1266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1266)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1004,7 +1004,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_writev ( apr_bucket_brigade * b , apr_b
 
 **Result:** APR_SUCCESS or error code
 
-**Call shape [`apr_brigade_writev`](../seq.lm2#L1261):**
+**Call shape [`apr_brigade_writev`](../seq.lm2#L1321):**
 
 ```lm2
 seq\apr_util\brigade_writev(input_b input_flush input_ctx input_vec input_nvec)
@@ -1012,7 +1012,7 @@ seq\apr_util\brigade_writev(input_b input_flush input_ctx input_vec input_nvec)
 
 **C implementation:** [apr_brigade.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-498)
 
-Source: [apr_buckets.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-832) · [LMX adapter: seq.lm2:1246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1246) · [apr_buckets.h:841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-841) · [LMX adapter: seq.lm2:1246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1246)
+Source: [apr_buckets.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-832) · [LMX adapter: seq.lm2:1306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1306) · [apr_buckets.h:841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-841) · [LMX adapter: seq.lm2:1306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1306)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1037,7 +1037,7 @@ APU_DECLARE_NONSTD ( void * ) apr_bucket_alloc ( apr_size_t size , apr_bucket_al
 
 **Native result:** `void *`.
 
-**Call shape [`apr_bucket_alloc`](../seq.lm2#L1033):**
+**Call shape [`apr_bucket_alloc`](../seq.lm2#L1093):**
 
 ```lm2
 seq\apr_util\bucket_alloc(input_size input_list)
@@ -1045,7 +1045,7 @@ seq\apr_util\bucket_alloc(input_size input_list)
 
 **C implementation:** [apr_buckets_alloc.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=en#line-156)
 
-Source: [apr_buckets.h:978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-978) · [LMX adapter: seq.lm2:1025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1025) · [apr_buckets.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-983) · [LMX adapter: seq.lm2:1025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1025)
+Source: [apr_buckets.h:978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-978) · [LMX adapter: seq.lm2:1085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1085) · [apr_buckets.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-983) · [LMX adapter: seq.lm2:1085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1085)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1070,7 +1070,7 @@ APU_DECLARE_NONSTD ( apr_size_t ) apr_bucket_alloc_aligned_floor ( apr_bucket_al
 
 **Result:** The corresponding aligned/floored size.
 
-**Call shape [`apr_bucket_alloc_aligned_floor`](../seq.lm2#L1112):**
+**Call shape [`apr_bucket_alloc_aligned_floor`](../seq.lm2#L1172):**
 
 ```lm2
 seq\apr_util\bucket_alloc_aligned_floor(input_list input_size)
@@ -1078,7 +1078,7 @@ seq\apr_util\bucket_alloc_aligned_floor(input_list input_size)
 
 **C implementation:** [apr_buckets_alloc.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=en#line-125)
 
-Source: [apr_buckets.h:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-966) · [LMX adapter: seq.lm2:1102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1102) · [apr_buckets.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-974) · [LMX adapter: seq.lm2:1102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1102)
+Source: [apr_buckets.h:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-966) · [LMX adapter: seq.lm2:1162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1162) · [apr_buckets.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-974) · [LMX adapter: seq.lm2:1162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1162)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1102,7 +1102,7 @@ APU_DECLARE_NONSTD ( apr_bucket_alloc_t * ) apr_bucket_alloc_create ( apr_pool_t
 
 **Native result:** `apr_bucket_alloc_t *`.
 
-**Call shape [`apr_bucket_alloc_create`](../seq.lm2#L2043):**
+**Call shape [`apr_bucket_alloc_create`](../seq.lm2#L2099):**
 
 ```lm2
 seq\apr_util\bucket_alloc_create(input_p)
@@ -1117,7 +1117,7 @@ warning: The allocator must never be used by more than one thread at a time.
 
 **C implementation:** [apr_buckets_alloc.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=en#line-63)
 
-Source: [apr_buckets.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-935) · [LMX adapter: seq.lm2:2033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2033) · [apr_buckets.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-948) · [LMX adapter: seq.lm2:2033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2033)
+Source: [apr_buckets.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-935) · [LMX adapter: seq.lm2:2089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2089) · [apr_buckets.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-948) · [LMX adapter: seq.lm2:2089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2089)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1141,7 +1141,7 @@ APU_DECLARE_NONSTD ( apr_bucket_alloc_t * ) apr_bucket_alloc_create_ex ( apr_all
 
 **Native result:** `apr_bucket_alloc_t *`.
 
-**Call shape [`apr_bucket_alloc_create_ex`](../seq.lm2#L1965):**
+**Call shape [`apr_bucket_alloc_create_ex`](../seq.lm2#L2021):**
 
 ```lm2
 seq\apr_util\bucket_alloc_create_ex(input_allocator)
@@ -1156,7 +1156,7 @@ warning: The allocator must never be used by more than one thread at a time.
 
 **C implementation:** [apr_buckets_alloc.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=en#line-92)
 
-Source: [apr_buckets.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-950) · [LMX adapter: seq.lm2:1957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1957) · [apr_buckets.h:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-958) · [LMX adapter: seq.lm2:1957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1957)
+Source: [apr_buckets.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-950) · [LMX adapter: seq.lm2:2013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2013) · [apr_buckets.h:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-958) · [LMX adapter: seq.lm2:2013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2013)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1178,7 +1178,7 @@ APU_DECLARE_NONSTD ( void ) apr_bucket_alloc_destroy ( apr_bucket_alloc_t * list
 
 **Native result:** `void`.
 
-**Call shape [`apr_bucket_alloc_destroy`](../seq.lm2#L2016):**
+**Call shape [`apr_bucket_alloc_destroy`](../seq.lm2#L2072):**
 
 ```lm2
 seq\apr_util\bucket_alloc_destroy(input_list)
@@ -1186,7 +1186,7 @@ seq\apr_util\bucket_alloc_destroy(input_list)
 
 **C implementation:** [apr_buckets_alloc.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=en#line-112)
 
-Source: [apr_buckets.h:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-960) · [LMX adapter: seq.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2011) · [apr_buckets.h:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-964) · [LMX adapter: seq.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2011)
+Source: [apr_buckets.h:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-960) · [LMX adapter: seq.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2067) · [apr_buckets.h:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-964) · [LMX adapter: seq.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2067)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1211,7 +1211,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_copy_notimpl ( apr_bucket * e , a
 
 **Result:** APR_ENOTIMPL
 
-**Call shape [`apr_bucket_copy_notimpl`](../seq.lm2#L1662):**
+**Call shape [`apr_bucket_copy_notimpl`](../seq.lm2#L1720):**
 
 ```lm2
 seq\apr_util\bucket_copy_notimpl(input_e input_c)
@@ -1219,7 +1219,7 @@ seq\apr_util\bucket_copy_notimpl(input_e input_c)
 
 **C implementation:** [apr_buckets.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=en#line-37)
 
-Source: [apr_buckets.h:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1152) · [LMX adapter: seq.lm2:1653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1653) · [apr_buckets.h:1159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1159) · [LMX adapter: seq.lm2:1653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1653)
+Source: [apr_buckets.h:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1152) · [LMX adapter: seq.lm2:1711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1711) · [apr_buckets.h:1159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1159) · [LMX adapter: seq.lm2:1711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1711)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1241,7 +1241,7 @@ APU_DECLARE_NONSTD ( void ) apr_bucket_destroy_noop ( void * data )
 
 **Native result:** `void`.
 
-**Call shape [`apr_bucket_destroy_noop`](../seq.lm2#L1952):**
+**Call shape [`apr_bucket_destroy_noop`](../seq.lm2#L2008):**
 
 ```lm2
 seq\apr_util\bucket_destroy_noop(input_data)
@@ -1249,7 +1249,7 @@ seq\apr_util\bucket_destroy_noop(input_data)
 
 **C implementation:** [apr_buckets.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=en#line-43)
 
-Source: [apr_buckets.h:1162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1162) · [LMX adapter: seq.lm2:1944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1944) · [apr_buckets.h:1171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1171) · [LMX adapter: seq.lm2:1944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1944)
+Source: [apr_buckets.h:1162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1162) · [LMX adapter: seq.lm2:2000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2000) · [apr_buckets.h:1171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1171) · [LMX adapter: seq.lm2:2000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2000)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1273,7 +1273,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_eos_create ( apr_bucket_alloc_t * list )
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape [`apr_bucket_eos_create`](../seq.lm2#L1999):**
+**Call shape [`apr_bucket_eos_create`](../seq.lm2#L2055):**
 
 ```lm2
 seq\apr_util\bucket_eos_create(input_list)
@@ -1281,7 +1281,7 @@ seq\apr_util\bucket_eos_create(input_list)
 
 **C implementation:** [apr_buckets_eos.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_eos.c&lang=en#line-37)
 
-Source: [apr_buckets.h:1337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1337) · [LMX adapter: seq.lm2:1991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1991) · [apr_buckets.h:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1343) · [LMX adapter: seq.lm2:1991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1991)
+Source: [apr_buckets.h:1337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1337) · [LMX adapter: seq.lm2:2047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2047) · [apr_buckets.h:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1343) · [LMX adapter: seq.lm2:2047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2047)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1305,7 +1305,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_eos_make ( apr_bucket * b )
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape [`apr_bucket_eos_make`](../seq.lm2#L1978):**
+**Call shape [`apr_bucket_eos_make`](../seq.lm2#L2034):**
 
 ```lm2
 seq\apr_util\bucket_eos_make(input_b)
@@ -1325,7 +1325,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [apr_buckets_eos.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_eos.c&lang=en#line-27)
 
-Source: [apr_buckets.h:1345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1345) · [LMX adapter: seq.lm2:1970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1970) · [apr_buckets.h:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1352) · [LMX adapter: seq.lm2:1970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1970)
+Source: [apr_buckets.h:1345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1345) · [LMX adapter: seq.lm2:2026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2026) · [apr_buckets.h:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1352) · [LMX adapter: seq.lm2:2026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2026)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1353,7 +1353,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_file_create ( apr_file_t * fd , apr_off_
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape [`apr_bucket_file_create`](../seq.lm2#L1686):**
+**Call shape [`apr_bucket_file_create`](../seq.lm2#L1744):**
 
 ```lm2
 seq\apr_util\bucket_file_create(input_fd input_offset input_len input_p input_list)
@@ -1361,7 +1361,7 @@ seq\apr_util\bucket_file_create(input_fd input_offset input_len input_p input_li
 
 **C implementation:** [apr_buckets_file.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_file.c&lang=en#line-174)
 
-Source: [apr_buckets.h:1537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1537) · [LMX adapter: seq.lm2:1667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1667) · [apr_buckets.h:1553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1553) · [LMX adapter: seq.lm2:1667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1667)
+Source: [apr_buckets.h:1537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1537) · [LMX adapter: seq.lm2:1725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1725) · [apr_buckets.h:1553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1553) · [LMX adapter: seq.lm2:1725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1725)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1386,7 +1386,7 @@ APU_DECLARE ( apr_status_t ) apr_bucket_file_enable_mmap ( apr_bucket * b , int 
 
 **Result:** APR_SUCCESS normally, or an error code if the operation fails
 
-**Call shape [`apr_bucket_file_enable_mmap`](../seq.lm2#L1513):**
+**Call shape [`apr_bucket_file_enable_mmap`](../seq.lm2#L1571):**
 
 ```lm2
 seq\apr_util\bucket_file_enable_mmap(input_b input_enabled)
@@ -1394,7 +1394,7 @@ seq\apr_util\bucket_file_enable_mmap(input_b input_enabled)
 
 **C implementation:** [apr_buckets_file.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_file.c&lang=en#line-187)
 
-Source: [apr_buckets.h:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1573) · [LMX adapter: seq.lm2:1504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1504) · [apr_buckets.h:1579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1579) · [LMX adapter: seq.lm2:1504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1504)
+Source: [apr_buckets.h:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1573) · [LMX adapter: seq.lm2:1562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1562) · [apr_buckets.h:1579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1579) · [LMX adapter: seq.lm2:1562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1562)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1422,7 +1422,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_file_make ( apr_bucket * b , apr_file_t 
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape [`apr_bucket_file_make`](../seq.lm2#L1568):**
+**Call shape [`apr_bucket_file_make`](../seq.lm2#L1626):**
 
 ```lm2
 seq\apr_util\bucket_file_make(input_b input_fd input_offset input_len input_p)
@@ -1430,7 +1430,7 @@ seq\apr_util\bucket_file_make(input_b input_fd input_offset input_len input_p)
 
 **C implementation:** [apr_buckets_file.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_file.c&lang=en#line-154)
 
-Source: [apr_buckets.h:1559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1559) · [LMX adapter: seq.lm2:1552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1552) · [apr_buckets.h:1569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1569) · [LMX adapter: seq.lm2:1552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1552)
+Source: [apr_buckets.h:1559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1559) · [LMX adapter: seq.lm2:1610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1610) · [apr_buckets.h:1569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1569) · [LMX adapter: seq.lm2:1610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1610)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1455,7 +1455,7 @@ APU_DECLARE ( apr_status_t ) apr_bucket_file_set_buf_size ( apr_bucket * b , apr
 
 **Result:** APR_SUCCESS normally, or an error code if the operation fails
 
-**Call shape [`apr_bucket_file_set_buf_size`](../seq.lm2#L1152):**
+**Call shape [`apr_bucket_file_set_buf_size`](../seq.lm2#L1212):**
 
 ```lm2
 seq\apr_util\bucket_file_set_buf_size(input_b input_size)
@@ -1463,7 +1463,7 @@ seq\apr_util\bucket_file_set_buf_size(input_b input_size)
 
 **C implementation:** [apr_buckets_file.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_file.c&lang=en#line-199)
 
-Source: [apr_buckets.h:1582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1582) · [LMX adapter: seq.lm2:1142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1142) · [apr_buckets.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1592) · [LMX adapter: seq.lm2:1142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1142)
+Source: [apr_buckets.h:1582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1582) · [LMX adapter: seq.lm2:1202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1202) · [apr_buckets.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1592) · [LMX adapter: seq.lm2:1202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1202)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1487,7 +1487,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_flush_create ( apr_bucket_alloc_t * list
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape [`apr_bucket_flush_create`](../seq.lm2#L2007):**
+**Call shape [`apr_bucket_flush_create`](../seq.lm2#L2063):**
 
 ```lm2
 seq\apr_util\bucket_flush_create(input_list)
@@ -1495,7 +1495,7 @@ seq\apr_util\bucket_flush_create(input_list)
 
 **C implementation:** [apr_buckets_flush.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_flush.c&lang=en#line-37)
 
-Source: [apr_buckets.h:1354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1354) · [LMX adapter: seq.lm2:1991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1991) · [apr_buckets.h:1361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1361) · [LMX adapter: seq.lm2:1991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1991)
+Source: [apr_buckets.h:1354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1354) · [LMX adapter: seq.lm2:2047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2047) · [apr_buckets.h:1361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1361) · [LMX adapter: seq.lm2:2047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2047)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1519,7 +1519,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_flush_make ( apr_bucket * b )
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape [`apr_bucket_flush_make`](../seq.lm2#L1986):**
+**Call shape [`apr_bucket_flush_make`](../seq.lm2#L2042):**
 
 ```lm2
 seq\apr_util\bucket_flush_make(input_b)
@@ -1527,7 +1527,7 @@ seq\apr_util\bucket_flush_make(input_b)
 
 **C implementation:** [apr_buckets_flush.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_flush.c&lang=en#line-27)
 
-Source: [apr_buckets.h:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1363) · [LMX adapter: seq.lm2:1970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1970) · [apr_buckets.h:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1370) · [LMX adapter: seq.lm2:1970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1970)
+Source: [apr_buckets.h:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1363) · [LMX adapter: seq.lm2:2026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2026) · [apr_buckets.h:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1370) · [LMX adapter: seq.lm2:2026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2026)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1549,7 +1549,7 @@ APU_DECLARE_NONSTD ( void ) apr_bucket_free ( void * block )
 
 **Native result:** `void`.
 
-**Call shape [`apr_bucket_free`](../seq.lm2#L1914):**
+**Call shape [`apr_bucket_free`](../seq.lm2#L1970):**
 
 ```lm2
 seq\apr_util\bucket_free(input_block)
@@ -1557,7 +1557,7 @@ seq\apr_util\bucket_free(input_block)
 
 **C implementation:** [apr_buckets_alloc.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=en#line-221)
 
-Source: [apr_buckets.h:985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-985) · [LMX adapter: seq.lm2:1909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1909) · [apr_buckets.h:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-989) · [LMX adapter: seq.lm2:1909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1909)
+Source: [apr_buckets.h:985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-985) · [LMX adapter: seq.lm2:1965](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1965) · [apr_buckets.h:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-989) · [LMX adapter: seq.lm2:1965](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1965)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1584,7 +1584,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_heap_create ( const char * buf , apr_siz
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape [`apr_bucket_heap_create`](../seq.lm2#L1054):**
+**Call shape [`apr_bucket_heap_create`](../seq.lm2#L1114):**
 
 ```lm2
 seq\apr_util\bucket_heap_create(input_buf input_nbyte input_free_func input_list)
@@ -1592,7 +1592,7 @@ seq\apr_util\bucket_heap_create(input_buf input_nbyte input_free_func input_list
 
 **C implementation:** [apr_buckets_heap.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_heap.c&lang=en#line-76)
 
-Source: [apr_buckets.h:1416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1416) · [LMX adapter: seq.lm2:1038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1038) · [apr_buckets.h:1430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1430) · [LMX adapter: seq.lm2:1038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1038)
+Source: [apr_buckets.h:1416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1416) · [LMX adapter: seq.lm2:1098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1098) · [apr_buckets.h:1430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1430) · [LMX adapter: seq.lm2:1098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1098)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1619,7 +1619,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_heap_make ( apr_bucket * b , const char 
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape [`apr_bucket_heap_make`](../seq.lm2#L1481):**
+**Call shape [`apr_bucket_heap_make`](../seq.lm2#L1539):**
 
 ```lm2
 seq\apr_util\bucket_heap_make(input_b input_buf input_nbyte input_free_func)
@@ -1627,7 +1627,7 @@ seq\apr_util\bucket_heap_make(input_b input_buf input_nbyte input_free_func)
 
 **C implementation:** [apr_buckets_heap.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_heap.c&lang=en#line-43)
 
-Source: [apr_buckets.h:1434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1434) · [LMX adapter: seq.lm2:1467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1467) · [apr_buckets.h:1443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1443) · [LMX adapter: seq.lm2:1467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1467)
+Source: [apr_buckets.h:1434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1434) · [LMX adapter: seq.lm2:1525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1525) · [apr_buckets.h:1443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1443) · [LMX adapter: seq.lm2:1525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1525)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1653,7 +1653,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_immortal_create ( const char * buf , apr
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape [`apr_bucket_immortal_create`](../seq.lm2#L1070):**
+**Call shape [`apr_bucket_immortal_create`](../seq.lm2#L1130):**
 
 ```lm2
 seq\apr_util\bucket_immortal_create(input_buf input_nbyte input_list)
@@ -1661,7 +1661,7 @@ seq\apr_util\bucket_immortal_create(input_buf input_nbyte input_list)
 
 **C implementation:** [apr_buckets_simple.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=en#line-68)
 
-Source: [apr_buckets.h:1372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1372) · [LMX adapter: seq.lm2:1059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1059) · [apr_buckets.h:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1379) · [LMX adapter: seq.lm2:1059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1059)
+Source: [apr_buckets.h:1372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1372) · [LMX adapter: seq.lm2:1119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1119) · [apr_buckets.h:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1379) · [LMX adapter: seq.lm2:1119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1119)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1687,7 +1687,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_immortal_make ( apr_bucket * b , const c
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape [`apr_bucket_immortal_make`](../seq.lm2#L1453):**
+**Call shape [`apr_bucket_immortal_make`](../seq.lm2#L1511):**
 
 ```lm2
 seq\apr_util\bucket_immortal_make(input_b input_buf input_nbyte)
@@ -1695,7 +1695,7 @@ seq\apr_util\bucket_immortal_make(input_b input_buf input_nbyte)
 
 **C implementation:** [apr_buckets_simple.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=en#line-56)
 
-Source: [apr_buckets.h:1383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1383) · [LMX adapter: seq.lm2:1442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1442) · [apr_buckets.h:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1390) · [LMX adapter: seq.lm2:1442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1442)
+Source: [apr_buckets.h:1383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1383) · [LMX adapter: seq.lm2:1500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1500) · [apr_buckets.h:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1390) · [LMX adapter: seq.lm2:1500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1500)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1722,7 +1722,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_mmap_create ( apr_mmap_t * mm , apr_off_
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape [`apr_bucket_mmap_create`](../seq.lm2#L1718):**
+**Call shape [`apr_bucket_mmap_create`](../seq.lm2#L1776):**
 
 ```lm2
 seq\apr_util\bucket_mmap_create(input_mm input_start input_length input_list)
@@ -1730,7 +1730,7 @@ seq\apr_util\bucket_mmap_create(input_mm input_start input_length input_list)
 
 **C implementation:** [apr_buckets_mmap.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_mmap.c&lang=en#line-90)
 
-Source: [apr_buckets.h:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1474) · [LMX adapter: seq.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1705) · [apr_buckets.h:1483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1483) · [LMX adapter: seq.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1705)
+Source: [apr_buckets.h:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1474) · [LMX adapter: seq.lm2:1763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1763) · [apr_buckets.h:1483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1483) · [LMX adapter: seq.lm2:1763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1763)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1757,7 +1757,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_mmap_make ( apr_bucket * b , apr_mmap_t 
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape [`apr_bucket_mmap_make`](../seq.lm2#L1586):**
+**Call shape [`apr_bucket_mmap_make`](../seq.lm2#L1644):**
 
 ```lm2
 seq\apr_util\bucket_mmap_make(input_b input_mm input_start input_length)
@@ -1765,7 +1765,7 @@ seq\apr_util\bucket_mmap_make(input_b input_mm input_start input_length)
 
 **C implementation:** [apr_buckets_mmap.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_mmap.c&lang=en#line-71)
 
-Source: [apr_buckets.h:1488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1488) · [LMX adapter: seq.lm2:1573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1573) · [apr_buckets.h:1497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1497) · [LMX adapter: seq.lm2:1573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1573)
+Source: [apr_buckets.h:1488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1488) · [LMX adapter: seq.lm2:1631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1631) · [apr_buckets.h:1497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1497) · [LMX adapter: seq.lm2:1631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1631)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1790,7 +1790,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_pipe_create ( apr_file_t * thispipe , ap
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape [`apr_bucket_pipe_create`](../seq.lm2#L1700):**
+**Call shape [`apr_bucket_pipe_create`](../seq.lm2#L1758):**
 
 ```lm2
 seq\apr_util\bucket_pipe_create(input_thispipe input_list)
@@ -1798,7 +1798,7 @@ seq\apr_util\bucket_pipe_create(input_thispipe input_list)
 
 **C implementation:** [apr_buckets_pipe.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_pipe.c&lang=en#line-101)
 
-Source: [apr_buckets.h:1519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1519) · [LMX adapter: seq.lm2:1691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1691) · [apr_buckets.h:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1525) · [LMX adapter: seq.lm2:1691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1691)
+Source: [apr_buckets.h:1519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1519) · [LMX adapter: seq.lm2:1749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1749) · [apr_buckets.h:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1525) · [LMX adapter: seq.lm2:1749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1749)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1823,7 +1823,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_pipe_make ( apr_bucket * b , apr_file_t 
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape [`apr_bucket_pipe_make`](../seq.lm2#L1547):**
+**Call shape [`apr_bucket_pipe_make`](../seq.lm2#L1605):**
 
 ```lm2
 seq\apr_util\bucket_pipe_make(input_b input_thispipe)
@@ -1831,7 +1831,7 @@ seq\apr_util\bucket_pipe_make(input_b input_thispipe)
 
 **C implementation:** [apr_buckets_pipe.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_pipe.c&lang=en#line-78)
 
-Source: [apr_buckets.h:1528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1528) · [LMX adapter: seq.lm2:1538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1538) · [apr_buckets.h:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1534) · [LMX adapter: seq.lm2:1538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1538)
+Source: [apr_buckets.h:1528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1528) · [LMX adapter: seq.lm2:1596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1596) · [apr_buckets.h:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1534) · [LMX adapter: seq.lm2:1596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1596)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1858,7 +1858,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_pool_create ( const char * buf , apr_siz
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape [`apr_bucket_pool_create`](../seq.lm2#L1097):**
+**Call shape [`apr_bucket_pool_create`](../seq.lm2#L1157):**
 
 ```lm2
 seq\apr_util\bucket_pool_create(input_buf input_length input_pool input_list)
@@ -1866,7 +1866,7 @@ seq\apr_util\bucket_pool_create(input_buf input_length input_pool input_list)
 
 **C implementation:** [apr_buckets_pool.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_pool.c&lang=en#line-122)
 
-Source: [apr_buckets.h:1447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1447) · [LMX adapter: seq.lm2:1084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1084) · [apr_buckets.h:1456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1456) · [LMX adapter: seq.lm2:1084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1084)
+Source: [apr_buckets.h:1447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1447) · [LMX adapter: seq.lm2:1144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1144) · [apr_buckets.h:1456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1456) · [LMX adapter: seq.lm2:1144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1144)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1893,7 +1893,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_pool_make ( apr_bucket * b , const char 
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape [`apr_bucket_pool_make`](../seq.lm2#L1499):**
+**Call shape [`apr_bucket_pool_make`](../seq.lm2#L1557):**
 
 ```lm2
 seq\apr_util\bucket_pool_make(input_b input_buf input_length input_pool)
@@ -1901,7 +1901,7 @@ seq\apr_util\bucket_pool_make(input_b input_buf input_length input_pool)
 
 **C implementation:** [apr_buckets_pool.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_pool.c&lang=en#line-93)
 
-Source: [apr_buckets.h:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1461) · [LMX adapter: seq.lm2:1486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1486) · [apr_buckets.h:1469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1469) · [LMX adapter: seq.lm2:1486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1486)
+Source: [apr_buckets.h:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1461) · [LMX adapter: seq.lm2:1544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1544) · [apr_buckets.h:1469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1469) · [LMX adapter: seq.lm2:1544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1544)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1926,7 +1926,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_setaside_noop ( apr_bucket * data
 
 **Result:** APR_SUCCESS
 
-**Call shape [`apr_bucket_setaside_noop`](../seq.lm2#L1602):**
+**Call shape [`apr_bucket_setaside_noop`](../seq.lm2#L1660):**
 
 ```lm2
 seq\apr_util\bucket_setaside_noop(input_data input_pool)
@@ -1934,7 +1934,7 @@ seq\apr_util\bucket_setaside_noop(input_data input_pool)
 
 **C implementation:** [apr_buckets.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=en#line-19)
 
-Source: [apr_buckets.h:1120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1120) · [LMX adapter: seq.lm2:1591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1591) · [apr_buckets.h:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1129) · [LMX adapter: seq.lm2:1591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1591)
+Source: [apr_buckets.h:1120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1120) · [LMX adapter: seq.lm2:1649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1649) · [apr_buckets.h:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1129) · [LMX adapter: seq.lm2:1649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1649)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1959,7 +1959,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_setaside_notimpl ( apr_bucket * d
 
 **Result:** APR_ENOTIMPL
 
-**Call shape [`apr_bucket_setaside_notimpl`](../seq.lm2#L1610):**
+**Call shape [`apr_bucket_setaside_notimpl`](../seq.lm2#L1668):**
 
 ```lm2
 seq\apr_util\bucket_setaside_notimpl(input_data input_pool)
@@ -1967,7 +1967,7 @@ seq\apr_util\bucket_setaside_notimpl(input_data input_pool)
 
 **C implementation:** [apr_buckets.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=en#line-25)
 
-Source: [apr_buckets.h:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1132) · [LMX adapter: seq.lm2:1591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1591) · [apr_buckets.h:1139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1139) · [LMX adapter: seq.lm2:1591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1591)
+Source: [apr_buckets.h:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1132) · [LMX adapter: seq.lm2:1649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1649) · [apr_buckets.h:1139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1139) · [LMX adapter: seq.lm2:1649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1649)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1993,7 +1993,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_shared_copy ( apr_bucket * a , ap
 **Result:** APR_ENOMEM if allocation failed;
 or APR_SUCCESS
 
-**Call shape [`apr_bucket_shared_copy`](../seq.lm2#L1639):**
+**Call shape [`apr_bucket_shared_copy`](../seq.lm2#L1697):**
 
 ```lm2
 seq\apr_util\bucket_shared_copy(input_a input_b)
@@ -2001,7 +2001,7 @@ seq\apr_util\bucket_shared_copy(input_a input_b)
 
 **C implementation:** [apr_buckets_refcount.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_refcount.c&lang=en#line-33)
 
-Source: [apr_buckets.h:1312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1312) · [LMX adapter: seq.lm2:1629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1629) · [apr_buckets.h:1321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1321) · [LMX adapter: seq.lm2:1629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1629)
+Source: [apr_buckets.h:1312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1312) · [LMX adapter: seq.lm2:1687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1687) · [apr_buckets.h:1321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1321) · [LMX adapter: seq.lm2:1687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1687)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2027,7 +2027,7 @@ APU_DECLARE ( int ) apr_bucket_shared_destroy ( void * data )
 zero, indicating that the shared resource itself can
 be destroyed by the caller.
 
-**Call shape [`apr_bucket_shared_destroy`](../seq.lm2#L1940):**
+**Call shape [`apr_bucket_shared_destroy`](../seq.lm2#L1996):**
 
 ```lm2
 seq\apr_util\bucket_shared_destroy(input_data)
@@ -2035,7 +2035,7 @@ seq\apr_util\bucket_shared_destroy(input_data)
 
 **C implementation:** [apr_buckets_refcount.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_refcount.c&lang=en#line-44)
 
-Source: [apr_buckets.h:1288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1288) · [LMX adapter: seq.lm2:1931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1931) · [apr_buckets.h:1296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1296) · [LMX adapter: seq.lm2:1931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1931)
+Source: [apr_buckets.h:1288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1288) · [LMX adapter: seq.lm2:1987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1987) · [apr_buckets.h:1296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1296) · [LMX adapter: seq.lm2:1987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1987)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2062,7 +2062,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_shared_make ( apr_bucket * b , void * da
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape [`apr_bucket_shared_make`](../seq.lm2#L1533):**
+**Call shape [`apr_bucket_shared_make`](../seq.lm2#L1591):**
 
 ```lm2
 seq\apr_util\bucket_shared_make(input_b input_data input_start input_length)
@@ -2070,7 +2070,7 @@ seq\apr_util\bucket_shared_make(input_b input_data input_start input_length)
 
 **C implementation:** [apr_buckets_refcount.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_refcount.c&lang=en#line-51)
 
-Source: [apr_buckets.h:1270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1270) · [LMX adapter: seq.lm2:1518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1518) · [apr_buckets.h:1284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1284) · [LMX adapter: seq.lm2:1518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1518)
+Source: [apr_buckets.h:1270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1270) · [LMX adapter: seq.lm2:1576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1576) · [apr_buckets.h:1284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1284) · [LMX adapter: seq.lm2:1576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1576)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2097,7 +2097,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_shared_split ( apr_bucket * b , a
 APR_ENOMEM if allocation failed;
 or APR_SUCCESS
 
-**Call shape [`apr_bucket_shared_split`](../seq.lm2#L1128):**
+**Call shape [`apr_bucket_shared_split`](../seq.lm2#L1188):**
 
 ```lm2
 seq\apr_util\bucket_shared_split(input_b input_point)
@@ -2105,7 +2105,7 @@ seq\apr_util\bucket_shared_split(input_b input_point)
 
 **C implementation:** [apr_buckets_refcount.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_refcount.c&lang=en#line-19)
 
-Source: [apr_buckets.h:1298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1298) · [LMX adapter: seq.lm2:1117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1117) · [apr_buckets.h:1309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1309) · [LMX adapter: seq.lm2:1117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1117)
+Source: [apr_buckets.h:1298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1298) · [LMX adapter: seq.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1177) · [apr_buckets.h:1309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1309) · [LMX adapter: seq.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1177)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2131,7 +2131,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_simple_copy ( apr_bucket * a , ap
 **Result:** APR_ENOMEM if allocation failed;
 or APR_SUCCESS
 
-**Call shape [`apr_bucket_simple_copy`](../seq.lm2#L1649):**
+**Call shape [`apr_bucket_simple_copy`](../seq.lm2#L1707):**
 
 ```lm2
 seq\apr_util\bucket_simple_copy(input_a input_b)
@@ -2139,7 +2139,7 @@ seq\apr_util\bucket_simple_copy(input_a input_b)
 
 **C implementation:** [apr_buckets_simple.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=en#line-19)
 
-Source: [apr_buckets.h:1254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1254) · [LMX adapter: seq.lm2:1629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1629) · [apr_buckets.h:1264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1264) · [LMX adapter: seq.lm2:1629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1629)
+Source: [apr_buckets.h:1254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1254) · [LMX adapter: seq.lm2:1687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1687) · [apr_buckets.h:1264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1264) · [LMX adapter: seq.lm2:1687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1687)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2166,7 +2166,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_simple_split ( apr_bucket * b , a
 APR_ENOMEM if allocation failed;
 or APR_SUCCESS
 
-**Call shape [`apr_bucket_simple_split`](../seq.lm2#L1138):**
+**Call shape [`apr_bucket_simple_split`](../seq.lm2#L1198):**
 
 ```lm2
 seq\apr_util\bucket_simple_split(input_b input_point)
@@ -2174,7 +2174,7 @@ seq\apr_util\bucket_simple_split(input_b input_point)
 
 **C implementation:** [apr_buckets_simple.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=en#line-28)
 
-Source: [apr_buckets.h:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1240) · [LMX adapter: seq.lm2:1117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1117) · [apr_buckets.h:1251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1251) · [LMX adapter: seq.lm2:1117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1117)
+Source: [apr_buckets.h:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1240) · [LMX adapter: seq.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1177) · [apr_buckets.h:1251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1251) · [LMX adapter: seq.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1177)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2199,7 +2199,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_socket_create ( apr_socket_t * thissock 
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape [`apr_bucket_socket_create`](../seq.lm2#L1857):**
+**Call shape [`apr_bucket_socket_create`](../seq.lm2#L1915):**
 
 ```lm2
 seq\apr_util\bucket_socket_create(input_thissock input_list)
@@ -2207,7 +2207,7 @@ seq\apr_util\bucket_socket_create(input_thissock input_list)
 
 **C implementation:** [apr_buckets_socket.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_socket.c&lang=en#line-96)
 
-Source: [apr_buckets.h:1502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1502) · [LMX adapter: seq.lm2:1848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1848) · [apr_buckets.h:1508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1508) · [LMX adapter: seq.lm2:1848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1848)
+Source: [apr_buckets.h:1502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1502) · [LMX adapter: seq.lm2:1906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1906) · [apr_buckets.h:1508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1508) · [LMX adapter: seq.lm2:1906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1906)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2232,7 +2232,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_socket_make ( apr_bucket * b , apr_socke
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape [`apr_bucket_socket_make`](../seq.lm2#L1624):**
+**Call shape [`apr_bucket_socket_make`](../seq.lm2#L1682):**
 
 ```lm2
 seq\apr_util\bucket_socket_make(input_b input_thissock)
@@ -2240,7 +2240,7 @@ seq\apr_util\bucket_socket_make(input_b input_thissock)
 
 **C implementation:** [apr_buckets_socket.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_socket.c&lang=en#line-78)
 
-Source: [apr_buckets.h:1510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1510) · [LMX adapter: seq.lm2:1615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1615) · [apr_buckets.h:1516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1516) · [LMX adapter: seq.lm2:1615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1615)
+Source: [apr_buckets.h:1510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1510) · [LMX adapter: seq.lm2:1673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1673) · [apr_buckets.h:1516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1516) · [LMX adapter: seq.lm2:1673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1673)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2265,7 +2265,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_split_notimpl ( apr_bucket * data
 
 **Result:** APR_ENOTIMPL
 
-**Call shape [`apr_bucket_split_notimpl`](../seq.lm2#L1165):**
+**Call shape [`apr_bucket_split_notimpl`](../seq.lm2#L1225):**
 
 ```lm2
 seq\apr_util\bucket_split_notimpl(input_data input_point)
@@ -2273,7 +2273,7 @@ seq\apr_util\bucket_split_notimpl(input_data input_point)
 
 **C implementation:** [apr_buckets.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=en#line-31)
 
-Source: [apr_buckets.h:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1142) · [LMX adapter: seq.lm2:1156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1156) · [apr_buckets.h:1149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1149) · [LMX adapter: seq.lm2:1156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1156)
+Source: [apr_buckets.h:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1142) · [LMX adapter: seq.lm2:1216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1216) · [apr_buckets.h:1149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1149) · [LMX adapter: seq.lm2:1216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1216)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2299,7 +2299,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_transient_create ( const char * buf , ap
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape [`apr_bucket_transient_create`](../seq.lm2#L1079):**
+**Call shape [`apr_bucket_transient_create`](../seq.lm2#L1139):**
 
 ```lm2
 seq\apr_util\bucket_transient_create(input_buf input_nbyte input_list)
@@ -2307,7 +2307,7 @@ seq\apr_util\bucket_transient_create(input_buf input_nbyte input_list)
 
 **C implementation:** [apr_buckets_simple.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=en#line-109)
 
-Source: [apr_buckets.h:1394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1394) · [LMX adapter: seq.lm2:1059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1059) · [apr_buckets.h:1401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1401) · [LMX adapter: seq.lm2:1059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1059)
+Source: [apr_buckets.h:1394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1394) · [LMX adapter: seq.lm2:1119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1119) · [apr_buckets.h:1401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1401) · [LMX adapter: seq.lm2:1119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1119)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2333,7 +2333,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_transient_make ( apr_bucket * b , const 
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape [`apr_bucket_transient_make`](../seq.lm2#L1462):**
+**Call shape [`apr_bucket_transient_make`](../seq.lm2#L1520):**
 
 ```lm2
 seq\apr_util\bucket_transient_make(input_b input_buf input_nbyte)
@@ -2341,7 +2341,7 @@ seq\apr_util\bucket_transient_make(input_b input_buf input_nbyte)
 
 **C implementation:** [apr_buckets_simple.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=en#line-98)
 
-Source: [apr_buckets.h:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1405) · [LMX adapter: seq.lm2:1442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1442) · [apr_buckets.h:1412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1412) · [LMX adapter: seq.lm2:1442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1442)
+Source: [apr_buckets.h:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1405) · [LMX adapter: seq.lm2:1500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1500) · [apr_buckets.h:1412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=en#line-1412) · [LMX adapter: seq.lm2:1500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1500)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2365,7 +2365,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_cleanup ( apr_crypto_block_t * ctx
 
 **Result:** Returns APR_ENOTIMPL if not supported.
 
-**Call shape [`apr_crypto_block_cleanup`](../crypto.lm2#L435):**
+**Call shape [`apr_crypto_block_cleanup`](../crypto.lm2#L456):**
 
 ```lm2
 crypto\apr_util\crypto_block_cleanup(input_ctx)
@@ -2380,7 +2380,7 @@ note: After cleanup, a context is free to be reused if necessary.
 
 **C implementation:** [apr_crypto.c:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-635)
 
-Source: [apr_crypto.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-475) · [LMX adapter: crypto.lm2:428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-428) · [apr_crypto.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-481) · [LMX adapter: crypto.lm2:428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-428)
+Source: [apr_crypto.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-475) · [LMX adapter: crypto.lm2:449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-449) · [apr_crypto.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-481) · [LMX adapter: crypto.lm2:449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-449)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2409,7 +2409,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_decrypt ( unsigned char * * out , 
 **Result:** APR_ECRYPT if an error occurred. Returns APR_ENOTIMPL if
 not implemented.
 
-**Call shape [`apr_crypto_block_decrypt`](../crypto.lm2#L383):**
+**Call shape [`apr_crypto_block_decrypt`](../crypto.lm2#L404):**
 
 ```lm2
 crypto\apr_util\crypto_block_decrypt(input_out input_outlen input_in input_inlen input_ctx)
@@ -2430,7 +2430,7 @@ value will be used as a buffer instead.
 
 **C implementation:** [apr_crypto.c:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-598)
 
-Source: [apr_crypto.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-432) · [LMX adapter: crypto.lm2:368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-368) · [apr_crypto.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-450) · [LMX adapter: crypto.lm2:368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-368)
+Source: [apr_crypto.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-432) · [LMX adapter: crypto.lm2:389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-389) · [apr_crypto.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-450) · [LMX adapter: crypto.lm2:389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-389)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2459,7 +2459,7 @@ APR_EPADDING if padding was enabled and the block was incorrectly
 formatted.
 APR_ENOTIMPL if not implemented.
 
-**Call shape [`apr_crypto_block_decrypt_finish`](../crypto.lm2#L412):**
+**Call shape [`apr_crypto_block_decrypt_finish`](../crypto.lm2#L433):**
 
 ```lm2
 crypto\apr_util\crypto_block_decrypt_finish(input_out input_outlen input_ctx)
@@ -2479,7 +2479,7 @@ is cleaned and can be reused by apr_crypto_block_decrypt_init().
 
 **C implementation:** [apr_crypto.c:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-623)
 
-Source: [apr_crypto.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-454) · [LMX adapter: crypto.lm2:399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-399) · [apr_crypto.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-472) · [LMX adapter: crypto.lm2:399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-399)
+Source: [apr_crypto.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-454) · [LMX adapter: crypto.lm2:420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-420) · [apr_crypto.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-472) · [LMX adapter: crypto.lm2:420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-420)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2509,7 +2509,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_decrypt_init ( apr_crypto_block_t 
 Returns APR_EINIT if the backend failed to initialise the context. Returns
 APR_ENOTIMPL if not implemented.
 
-**Call shape [`apr_crypto_block_decrypt_init`](../crypto.lm2#L214):**
+**Call shape [`apr_crypto_block_decrypt_init`](../crypto.lm2#L237):**
 
 ```lm2
 crypto\apr_util\crypto_block_decrypt_init(input_ctx input_blockSize input_iv input_key input_p)
@@ -2525,7 +2525,7 @@ note: If *ctx is NULL, a apr_crypto_block_t will be created from a pool. If
 
 **C implementation:** [apr_crypto.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-573)
 
-Source: [apr_crypto.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-415) · [LMX adapter: crypto.lm2:198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-198) · [apr_crypto.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-428) · [LMX adapter: crypto.lm2:198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-198)
+Source: [apr_crypto.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-415) · [LMX adapter: crypto.lm2:221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-221) · [apr_crypto.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-428) · [LMX adapter: crypto.lm2:221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-221)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2554,7 +2554,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_encrypt ( unsigned char * * out , 
 **Result:** APR_ECRYPT if an error occurred. Returns APR_ENOTIMPL if
 not implemented.
 
-**Call shape [`apr_crypto_block_encrypt`](../crypto.lm2#L394):**
+**Call shape [`apr_crypto_block_encrypt`](../crypto.lm2#L415):**
 
 ```lm2
 crypto\apr_util\crypto_block_encrypt(input_out input_outlen input_in input_inlen input_ctx)
@@ -2575,7 +2575,7 @@ value will be used as a buffer instead.
 
 **C implementation:** [apr_crypto.c:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-529)
 
-Source: [apr_crypto.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-372) · [LMX adapter: crypto.lm2:368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-368) · [apr_crypto.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-390) · [LMX adapter: crypto.lm2:368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-368)
+Source: [apr_crypto.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-372) · [LMX adapter: crypto.lm2:389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-389) · [apr_crypto.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-390) · [LMX adapter: crypto.lm2:389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-389)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2604,7 +2604,7 @@ APR_EPADDING if padding was enabled and the block was incorrectly
 formatted.
 APR_ENOTIMPL if not implemented.
 
-**Call shape [`apr_crypto_block_encrypt_finish`](../crypto.lm2#L423):**
+**Call shape [`apr_crypto_block_encrypt_finish`](../crypto.lm2#L444):**
 
 ```lm2
 crypto\apr_util\crypto_block_encrypt_finish(input_out input_outlen input_ctx)
@@ -2624,7 +2624,7 @@ is cleaned and can be reused by apr_crypto_block_encrypt_init().
 
 **C implementation:** [apr_crypto.c:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-554)
 
-Source: [apr_crypto.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-394) · [LMX adapter: crypto.lm2:399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-399) · [apr_crypto.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-412) · [LMX adapter: crypto.lm2:399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-399)
+Source: [apr_crypto.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-394) · [LMX adapter: crypto.lm2:420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-420) · [apr_crypto.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-412) · [LMX adapter: crypto.lm2:420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-420)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2654,7 +2654,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_encrypt_init ( apr_crypto_block_t 
 Returns APR_EINIT if the backend failed to initialise the context. Returns
 APR_ENOTIMPL if not implemented.
 
-**Call shape [`apr_crypto_block_encrypt_init`](../crypto.lm2#L193):**
+**Call shape [`apr_crypto_block_encrypt_init`](../crypto.lm2#L216):**
 
 ```lm2
 crypto\apr_util\crypto_block_encrypt_init(input_ctx input_iv input_key input_blockSize input_p)
@@ -2670,7 +2670,7 @@ note: If *ctx is NULL, a apr_crypto_block_t will be created from a pool. If
 
 **C implementation:** [apr_crypto.c:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-504)
 
-Source: [apr_crypto.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-352) · [LMX adapter: crypto.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-175) · [apr_crypto.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-368) · [LMX adapter: crypto.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-175)
+Source: [apr_crypto.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-352) · [LMX adapter: crypto.lm2:198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-198) · [apr_crypto.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-368) · [LMX adapter: crypto.lm2:198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-198)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2694,7 +2694,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_cleanup ( apr_crypto_t * f )
 
 **Result:** Returns APR_ENOTIMPL if not supported.
 
-**Call shape [`apr_crypto_cleanup`](../crypto.lm2#L447):**
+**Call shape [`apr_crypto_cleanup`](../crypto.lm2#L468):**
 
 ```lm2
 crypto\apr_util\crypto_cleanup(input_f)
@@ -2721,7 +2721,7 @@ note: After cleanup, a context is free to be reused if necessary.
 
 **C implementation:** [apr_crypto.c:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-646)
 
-Source: [apr_crypto.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-483) · [LMX adapter: crypto.lm2:440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-440) · [apr_crypto.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-489) · [LMX adapter: crypto.lm2:440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-440)
+Source: [apr_crypto.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-483) · [LMX adapter: crypto.lm2:461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-461) · [apr_crypto.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-489) · [LMX adapter: crypto.lm2:461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-461)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2747,7 +2747,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_clear ( apr_pool_t * pool , void * buffe
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_crypto_clear`](../crypto.lm2#L170):**
+**Call shape [`apr_crypto_clear`](../crypto.lm2#L193):**
 
 ```lm2
 crypto\apr_util\crypto_clear(input_pool input_buffer input_size)
@@ -2755,7 +2755,7 @@ crypto\apr_util\crypto_clear(input_pool input_buffer input_size)
 
 **C implementation:** [apr_crypto.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-131)
 
-Source: [apr_crypto.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-180) · [LMX adapter: crypto.lm2:160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-160) · [apr_crypto.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-187) · [LMX adapter: crypto.lm2:160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-160)
+Source: [apr_crypto.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-180) · [LMX adapter: crypto.lm2:183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-183) · [apr_crypto.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-187) · [LMX adapter: crypto.lm2:183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-183)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2779,7 +2779,7 @@ APU_DECLARE ( const char * ) apr_crypto_driver_name ( const apr_crypto_driver_t 
 
 **Result:** The name of the driver.
 
-**Call shape [`apr_crypto_driver_name`](../crypto.lm2#L482):**
+**Call shape [`apr_crypto_driver_name`](../crypto.lm2#L503):**
 
 ```lm2
 crypto\apr_util\crypto_driver_name(input_driver)
@@ -2787,7 +2787,7 @@ crypto\apr_util\crypto_driver_name(input_driver)
 
 **C implementation:** [apr_crypto.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-353)
 
-Source: [apr_crypto.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-234) · [LMX adapter: crypto.lm2:475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-475) · [apr_crypto.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-240) · [LMX adapter: crypto.lm2:475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-475)
+Source: [apr_crypto.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-234) · [LMX adapter: crypto.lm2:496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-496) · [apr_crypto.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-240) · [LMX adapter: crypto.lm2:496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-496)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2813,7 +2813,7 @@ APU_DECLARE ( int ) apr_crypto_equals ( const void * buf1 , const void * buf2 , 
 
 **Result:** 1 if the buffers are equals, 0 otherwise.
 
-**Call shape [`apr_crypto_equals`](../crypto.lm2#L142):**
+**Call shape [`apr_crypto_equals`](../crypto.lm2#L165):**
 
 ```lm2
 crypto\apr_util\crypto_equals(input_buf1 input_buf2 input_size)
@@ -2821,7 +2821,7 @@ crypto\apr_util\crypto_equals(input_buf1 input_buf2 input_size)
 
 **C implementation:** [apr_crypto.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-219)
 
-Source: [apr_crypto.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-199) · [LMX adapter: crypto.lm2:130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-130) · [apr_crypto.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-208) · [LMX adapter: crypto.lm2:130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-130)
+Source: [apr_crypto.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-199) · [LMX adapter: crypto.lm2:154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-154) · [apr_crypto.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-208) · [LMX adapter: crypto.lm2:154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-154)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2846,7 +2846,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_error ( const apu_err_t * * result , con
 
 **Result:** APR_SUCCESS for success
 
-**Call shape [`apr_crypto_error`](../crypto.lm2#L363):**
+**Call shape [`apr_crypto_error`](../crypto.lm2#L384):**
 
 ```lm2
 crypto\apr_util\crypto_error(input_result input_f)
@@ -2854,7 +2854,7 @@ crypto\apr_util\crypto_error(input_result input_f)
 
 **C implementation:** [apr_crypto.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-366)
 
-Source: [apr_crypto.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-243) · [LMX adapter: crypto.lm2:354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-354) · [apr_crypto.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-250) · [LMX adapter: crypto.lm2:354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-354)
+Source: [apr_crypto.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-243) · [LMX adapter: crypto.lm2:375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-375) · [apr_crypto.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-250) · [LMX adapter: crypto.lm2:375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-375)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2879,7 +2879,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_get_block_key_modes ( apr_hash_t * * mod
 
 **Result:** APR_SUCCESS for success
 
-**Call shape [`apr_crypto_get_block_key_modes`](../crypto.lm2#L314):**
+**Call shape [`apr_crypto_get_block_key_modes`](../crypto.lm2#L336):**
 
 ```lm2
 crypto\apr_util\crypto_get_block_key_modes(input_modes input_f)
@@ -2887,7 +2887,7 @@ crypto\apr_util\crypto_get_block_key_modes(input_modes input_f)
 
 **C implementation:** [apr_crypto.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-421)
 
-Source: [apr_crypto.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-285) · [LMX adapter: crypto.lm2:304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-304) · [apr_crypto.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-294) · [LMX adapter: crypto.lm2:304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-304)
+Source: [apr_crypto.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-285) · [LMX adapter: crypto.lm2:326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-326) · [apr_crypto.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-294) · [LMX adapter: crypto.lm2:326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-326)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2912,7 +2912,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_get_block_key_types ( apr_hash_t * * typ
 
 **Result:** APR_SUCCESS for success
 
-**Call shape [`apr_crypto_get_block_key_types`](../crypto.lm2#L328):**
+**Call shape [`apr_crypto_get_block_key_types`](../crypto.lm2#L350):**
 
 ```lm2
 crypto\apr_util\crypto_get_block_key_types(input_types input_f)
@@ -2920,7 +2920,7 @@ crypto\apr_util\crypto_get_block_key_types(input_types input_f)
 
 **C implementation:** [apr_crypto.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-406)
 
-Source: [apr_crypto.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-273) · [LMX adapter: crypto.lm2:318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-318) · [apr_crypto.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-282) · [LMX adapter: crypto.lm2:318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-318)
+Source: [apr_crypto.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-273) · [LMX adapter: crypto.lm2:340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-340) · [apr_crypto.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-282) · [LMX adapter: crypto.lm2:340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-340)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2951,7 +2951,7 @@ APR_ENOTIMPL for no driver (when DSO not enabled)
 APR_EDSOOPEN if DSO driver file can't be opened
 APR_ESYMNOTFOUND if the driver file doesn't contain a driver
 
-**Call shape [`apr_crypto_get_driver`](../crypto.lm2#L349):**
+**Call shape [`apr_crypto_get_driver`](../crypto.lm2#L370):**
 
 ```lm2
 crypto\apr_util\crypto_get_driver(input_driver input_name input_params input_result input_pool)
@@ -2970,7 +2970,7 @@ OpenSSL: currently no params are supported.
 
 **C implementation:** [apr_crypto.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-241)
 
-Source: [apr_crypto.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-211) · [LMX adapter: crypto.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-333) · [apr_crypto.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-229) · [LMX adapter: crypto.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-333)
+Source: [apr_crypto.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-211) · [LMX adapter: crypto.lm2:355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-355) · [apr_crypto.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-229) · [LMX adapter: crypto.lm2:355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-355)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2994,7 +2994,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_init ( apr_pool_t * pool )
 
 **Result:** APR_NOTIMPL in case of no crypto support.
 
-**Call shape [`apr_crypto_init`](../crypto.lm2#L459):**
+**Call shape [`apr_crypto_init`](../crypto.lm2#L480):**
 
 ```lm2
 crypto\apr_util\crypto_init(input_pool)
@@ -3014,7 +3014,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 **C implementation:** [apr_crypto.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-94)
 
-Source: [apr_crypto.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-172) · [LMX adapter: crypto.lm2:452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-452) · [apr_crypto.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-178) · [LMX adapter: crypto.lm2:452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-452)
+Source: [apr_crypto.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-172) · [LMX adapter: crypto.lm2:473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-473) · [apr_crypto.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-178) · [LMX adapter: crypto.lm2:473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-473)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3045,7 +3045,7 @@ is not supported by the particular backend. APR_EKEYTYPE if the key type is
 not known. APR_EPADDING if padding was requested but is not supported.
 APR_ENOTIMPL if not implemented.
 
-**Call shape [`apr_crypto_key`](../crypto.lm2#L277):**
+**Call shape [`apr_crypto_key`](../crypto.lm2#L299):**
 
 ```lm2
 crypto\apr_util\crypto_key(input_key input_rec input_f input_p)
@@ -3061,7 +3061,7 @@ note: If *key is NULL, a apr_crypto_key_t will be created from a pool. If
 
 **C implementation:** [apr_crypto.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-443)
 
-Source: [apr_crypto.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-297) · [LMX adapter: crypto.lm2:260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-260) · [apr_crypto.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-313) · [LMX adapter: crypto.lm2:260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-260)
+Source: [apr_crypto.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-297) · [LMX adapter: crypto.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-282) · [apr_crypto.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-313) · [LMX adapter: crypto.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-282)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3090,7 +3090,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_make ( apr_crypto_t * * f , const apr_cr
 engine specified does not exist. APR_EINITENGINE if the engine cannot be
 initialised.
 
-**Call shape [`apr_crypto_make`](../crypto.lm2#L299):**
+**Call shape [`apr_crypto_make`](../crypto.lm2#L321):**
 
 ```lm2
 crypto\apr_util\crypto_make(input_f input_driver input_params input_pool)
@@ -3098,7 +3098,7 @@ crypto\apr_util\crypto_make(input_f input_driver input_params input_pool)
 
 **C implementation:** [apr_crypto.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-387)
 
-Source: [apr_crypto.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-253) · [LMX adapter: crypto.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-282) · [apr_crypto.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-269) · [LMX adapter: crypto.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-282)
+Source: [apr_crypto.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-253) · [LMX adapter: crypto.lm2:304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-304) · [apr_crypto.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-269) · [LMX adapter: crypto.lm2:304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-304)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3123,7 +3123,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_memzero ( void * buffer , apr_size_t siz
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_crypto_memzero`](../crypto.lm2#L155):**
+**Call shape [`apr_crypto_memzero`](../crypto.lm2#L178):**
 
 ```lm2
 crypto\apr_util\crypto_memzero(input_buffer input_size)
@@ -3131,7 +3131,7 @@ crypto\apr_util\crypto_memzero(input_buffer input_size)
 
 **C implementation:** [apr_crypto.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-155)
 
-Source: [apr_crypto.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-190) · [LMX adapter: crypto.lm2:147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-147) · [apr_crypto.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-197) · [LMX adapter: crypto.lm2:147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-147)
+Source: [apr_crypto.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-190) · [LMX adapter: crypto.lm2:170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-170) · [apr_crypto.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-197) · [LMX adapter: crypto.lm2:170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-170)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3170,7 +3170,7 @@ is not supported by the particular backend. APR_EKEYTYPE if the key type is
 not known. APR_EPADDING if padding was requested but is not supported.
 APR_ENOTIMPL if not implemented.
 
-**Call shape [`apr_crypto_passphrase`](../crypto.lm2#L255):**
+**Call shape [`apr_crypto_passphrase`](../crypto.lm2#L277):**
 
 ```lm2
 crypto\apr_util\crypto_passphrase(input_key input_ivSize input_pass input_passLen input_salt input_saltLen input_type input_mode input_doPad input_iterations input_f input_p)
@@ -3187,7 +3187,7 @@ deprecated: Replaced by apr_crypto_key().
 
 **C implementation:** [apr_crypto.c:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-477)
 
-Source: [apr_crypto.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-316) · [LMX adapter: crypto.lm2:219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-219) · [apr_crypto.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-345) · [LMX adapter: crypto.lm2:219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-219)
+Source: [apr_crypto.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-316) · [LMX adapter: crypto.lm2:242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-242) · [apr_crypto.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-345) · [LMX adapter: crypto.lm2:242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-242)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3211,7 +3211,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_shutdown ( const apr_crypto_driver_t * d
 
 **Result:** Returns APR_ENOTIMPL if not supported.
 
-**Call shape [`apr_crypto_shutdown`](../crypto.lm2#L471):**
+**Call shape [`apr_crypto_shutdown`](../crypto.lm2#L492):**
 
 ```lm2
 crypto\apr_util\crypto_shutdown(input_driver)
@@ -3226,7 +3226,7 @@ note: After shutdown, it is expected that the init function can be called again.
 
 **C implementation:** [apr_crypto.c:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-657)
 
-Source: [apr_crypto.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-491) · [LMX adapter: crypto.lm2:464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-464) · [apr_crypto.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-497) · [LMX adapter: crypto.lm2:464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-464)
+Source: [apr_crypto.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-491) · [LMX adapter: crypto.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-485) · [apr_crypto.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-497) · [LMX adapter: crypto.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-485)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3251,7 +3251,7 @@ APU_DECLARE ( int ) apr_date_checkmask ( const char * data , const char * mask )
 
 **Result:** 1 if the string matches, 0 otherwise
 
-**Call shape [`apr_date_checkmask`](../os.lm2#L13935):**
+**Call shape [`apr_date_checkmask`](../os.lm2#L14480):**
 
 ```lm2
 os\time\apr_util\date_checkmask(input_data input_mask)
@@ -3259,7 +3259,7 @@ os\time\apr_util\date_checkmask(input_data input_mask)
 
 **C implementation:** [apr_date.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_date.c&lang=en#line-55)
 
-Source: [apr_date.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-45) · [LMX adapter: os.lm2:13925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13925) · [apr_date.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-60) · [LMX adapter: os.lm2:13925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13925)
+Source: [apr_date.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-45) · [LMX adapter: os.lm2:14471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14471) · [apr_date.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-60) · [LMX adapter: os.lm2:14471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14471)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3284,7 +3284,7 @@ APU_DECLARE ( apr_time_t ) apr_date_parse_http ( const char * date )
 **Result:** the apr_time_t number of microseconds since 1 Jan 1970 GMT, or
 0 if this would be out of range or if the date is invalid.
 
-**Call shape [`apr_date_parse_http`](../os.lm2#L13947):**
+**Call shape [`apr_date_parse_http`](../os.lm2#L14492):**
 
 ```lm2
 os\time\apr_util\date_parse_http(input_date)
@@ -3301,7 +3301,7 @@ Sun Nov  6 08:49:37 1994       ; ANSI C's asctime() format
 
 **C implementation:** [apr_date.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_date.c&lang=en#line-145)
 
-Source: [apr_date.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-62) · [LMX adapter: os.lm2:13939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13939) · [apr_date.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-73) · [LMX adapter: os.lm2:13939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13939)
+Source: [apr_date.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-62) · [LMX adapter: os.lm2:14484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14484) · [apr_date.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-73) · [LMX adapter: os.lm2:14484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14484)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3326,7 +3326,7 @@ APU_DECLARE ( apr_time_t ) apr_date_parse_rfc ( const char * date )
 **Result:** the apr_time_t number of microseconds since 1 Jan 1970 GMT, or
 0 if this would be out of range or if the date is invalid.
 
-**Call shape [`apr_date_parse_rfc`](../os.lm2#L13956):**
+**Call shape [`apr_date_parse_rfc`](../os.lm2#L14501):**
 
 ```lm2
 os\time\apr_util\date_parse_rfc(input_date)
@@ -3353,7 +3353,7 @@ Sun, 6 Nov 94 8:49:37 GMT      ; Unknown [Elm 70.85]
 
 **C implementation:** [apr_date.c:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_date.c&lang=en#line-319)
 
-Source: [apr_date.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-75) · [LMX adapter: os.lm2:13939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13939) · [apr_date.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-99) · [LMX adapter: os.lm2:13939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13939)
+Source: [apr_date.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-75) · [LMX adapter: os.lm2:14484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14484) · [apr_date.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=en#line-99) · [LMX adapter: os.lm2:14484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-14484)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3379,7 +3379,7 @@ APU_DECLARE ( int ) apr_dbd_check_conn ( const apr_dbd_driver_t * driver , apr_p
 
 **Result:** APR_SUCCESS or error
 
-**Call shape [`apr_dbd_check_conn`](../db.lm2#L21348):**
+**Call shape [`apr_dbd_check_conn`](../db.lm2#L21908):**
 
 ```lm2
 db\sql\apr_util\dbd_check_conn(input_driver input_pool input_handle)
@@ -3387,7 +3387,7 @@ db\sql\apr_util\dbd_check_conn(input_driver input_pool input_handle)
 
 **C implementation:** [apr_dbd.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-293)
 
-Source: [apr_dbd.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-186) · [LMX adapter: db.lm2:21337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21337) · [apr_dbd.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-193) · [LMX adapter: db.lm2:21337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21337)
+Source: [apr_dbd.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-186) · [LMX adapter: db.lm2:21897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21897) · [apr_dbd.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-193) · [LMX adapter: db.lm2:21897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21897)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3412,7 +3412,7 @@ APU_DECLARE ( apr_status_t ) apr_dbd_close ( const apr_dbd_driver_t * driver , a
 
 **Result:** APR_SUCCESS for success or error status
 
-**Call shape [`apr_dbd_close`](../db.lm2#L21178):**
+**Call shape [`apr_dbd_close`](../db.lm2#L21738):**
 
 ```lm2
 db\sql\apr_util\dbd_close(input_driver input_handle)
@@ -3420,7 +3420,7 @@ db\sql\apr_util\dbd_close(input_driver input_handle)
 
 **C implementation:** [apr_dbd.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-276)
 
-Source: [apr_dbd.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-159) · [LMX adapter: db.lm2:21169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21169) · [apr_dbd.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-165) · [LMX adapter: db.lm2:21169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21169)
+Source: [apr_dbd.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-159) · [LMX adapter: db.lm2:21729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21729) · [apr_dbd.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-165) · [LMX adapter: db.lm2:21729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21729)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3448,7 +3448,7 @@ APU_DECLARE ( apr_status_t ) apr_dbd_datum_get ( const apr_dbd_driver_t * driver
 
 **Result:** APR_SUCCESS on success, APR_ENOENT if data is NULL or APR_EGENERAL
 
-**Call shape [`apr_dbd_datum_get`](../db.lm2#L21164):**
+**Call shape [`apr_dbd_datum_get`](../db.lm2#L21724):**
 
 ```lm2
 db\sql\apr_util\dbd_datum_get(input_driver input_row input_col input_type input_data)
@@ -3456,7 +3456,7 @@ db\sql\apr_util\dbd_datum_get(input_driver input_row input_col input_type input_
 
 **C implementation:** [apr_dbd.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-568)
 
-Source: [apr_dbd.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-530) · [LMX adapter: db.lm2:21149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21149) · [apr_dbd.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-539) · [LMX adapter: db.lm2:21149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21149)
+Source: [apr_dbd.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-530) · [LMX adapter: db.lm2:21709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21709) · [apr_dbd.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-539) · [LMX adapter: db.lm2:21709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21709)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3483,7 +3483,7 @@ APU_DECLARE ( const char * ) apr_dbd_error ( const apr_dbd_driver_t * driver , a
 **Result:** the database current error message, or message for errnum
 (implementation-dependent whether errnum is ignored)
 
-**Call shape [`apr_dbd_error`](../db.lm2#L21208):**
+**Call shape [`apr_dbd_error`](../db.lm2#L21768):**
 
 ```lm2
 db\sql\apr_util\dbd_error(input_driver input_handle input_errnum)
@@ -3491,7 +3491,7 @@ db\sql\apr_util\dbd_error(input_driver input_handle input_errnum)
 
 **C implementation:** [apr_dbd.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-354)
 
-Source: [apr_dbd.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-344) · [LMX adapter: db.lm2:21196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21196) · [apr_dbd.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-352) · [LMX adapter: db.lm2:21196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21196)
+Source: [apr_dbd.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-344) · [LMX adapter: db.lm2:21756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21756) · [apr_dbd.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-352) · [LMX adapter: db.lm2:21756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21756)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3518,7 +3518,7 @@ APU_DECLARE ( const char * ) apr_dbd_escape ( const apr_dbd_driver_t * driver , 
 
 **Result:** the escaped, safe string
 
-**Call shape [`apr_dbd_escape`](../db.lm2#L21274):**
+**Call shape [`apr_dbd_escape`](../db.lm2#L21834):**
 
 ```lm2
 db\sql\apr_util\dbd_escape(input_driver input_pool input_string input_handle)
@@ -3526,7 +3526,7 @@ db\sql\apr_util\dbd_escape(input_driver input_pool input_string input_handle)
 
 **C implementation:** [apr_dbd.c:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-360)
 
-Source: [apr_dbd.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-355) · [LMX adapter: db.lm2:21261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21261) · [apr_dbd.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-363) · [LMX adapter: db.lm2:21261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21261)
+Source: [apr_dbd.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-355) · [LMX adapter: db.lm2:21821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21821) · [apr_dbd.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-363) · [LMX adapter: db.lm2:21821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21821)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3555,7 +3555,7 @@ APR_ENOTIMPL for no driver (when DSO not enabled)
 APR_EDSOOPEN if DSO driver file can't be opened
 APR_ESYMNOTFOUND if the driver file doesn't contain a driver
 
-**Call shape [`apr_dbd_get_driver`](../db.lm2#L21090):**
+**Call shape [`apr_dbd_get_driver`](../db.lm2#L21650):**
 
 ```lm2
 db\sql\apr_util\dbd_get_driver(input_pool input_name input_driver)
@@ -3563,7 +3563,7 @@ db\sql\apr_util\dbd_get_driver(input_pool input_name input_driver)
 
 **C implementation:** [apr_dbd.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-155)
 
-Source: [apr_dbd.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-95) · [LMX adapter: db.lm2:21078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21078) · [apr_dbd.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-105) · [LMX adapter: db.lm2:21078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21078)
+Source: [apr_dbd.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-95) · [LMX adapter: db.lm2:21638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21638) · [apr_dbd.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-105) · [LMX adapter: db.lm2:21638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21638)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3589,7 +3589,7 @@ APU_DECLARE ( const char * ) apr_dbd_get_entry ( const apr_dbd_driver_t * driver
 
 **Result:** value from the row, or NULL if col is out of bounds.
 
-**Call shape [`apr_dbd_get_entry`](../db.lm2#L21144):**
+**Call shape [`apr_dbd_get_entry`](../db.lm2#L21704):**
 
 ```lm2
 db\sql\apr_util\dbd_get_entry(input_driver input_row input_col)
@@ -3597,7 +3597,7 @@ db\sql\apr_util\dbd_get_entry(input_driver input_row input_col)
 
 **C implementation:** [apr_dbd.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-342)
 
-Source: [apr_dbd.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-323) · [LMX adapter: db.lm2:21133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21133) · [apr_dbd.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-330) · [LMX adapter: db.lm2:21133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21133)
+Source: [apr_dbd.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-323) · [LMX adapter: db.lm2:21693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21693) · [apr_dbd.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-330) · [LMX adapter: db.lm2:21693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21693)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3623,7 +3623,7 @@ APU_DECLARE ( const char * ) apr_dbd_get_name ( const apr_dbd_driver_t * driver 
 
 **Result:** name of the entry, or NULL if col is out of bounds.
 
-**Call shape [`apr_dbd_get_name`](../db.lm2#L21128):**
+**Call shape [`apr_dbd_get_name`](../db.lm2#L21688):**
 
 ```lm2
 db\sql\apr_util\dbd_get_name(input_driver input_res input_col)
@@ -3631,7 +3631,7 @@ db\sql\apr_util\dbd_get_name(input_driver input_res input_col)
 
 **C implementation:** [apr_dbd.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-348)
 
-Source: [apr_dbd.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-333) · [LMX adapter: db.lm2:21117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21117) · [apr_dbd.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-340) · [LMX adapter: db.lm2:21117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21117)
+Source: [apr_dbd.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-333) · [LMX adapter: db.lm2:21677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21677) · [apr_dbd.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-340) · [LMX adapter: db.lm2:21677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21677)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3659,7 +3659,7 @@ APU_DECLARE ( int ) apr_dbd_get_row ( const apr_dbd_driver_t * driver , apr_pool
 
 **Result:** 0 for success, -1 for rownum out of range or data finished
 
-**Call shape [`apr_dbd_get_row`](../db.lm2#L21332):**
+**Call shape [`apr_dbd_get_row`](../db.lm2#L21892):**
 
 ```lm2
 db\sql\apr_util\dbd_get_row(input_driver input_pool input_res input_row input_rownum)
@@ -3667,7 +3667,7 @@ db\sql\apr_util\dbd_get_row(input_driver input_pool input_res input_row input_ro
 
 **C implementation:** [apr_dbd.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-334)
 
-Source: [apr_dbd.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-309) · [LMX adapter: db.lm2:21317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21317) · [apr_dbd.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-319) · [LMX adapter: db.lm2:21317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21317)
+Source: [apr_dbd.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-309) · [LMX adapter: db.lm2:21877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21877) · [apr_dbd.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-319) · [LMX adapter: db.lm2:21877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21877)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3691,7 +3691,7 @@ APU_DECLARE ( apr_status_t ) apr_dbd_init ( apr_pool_t * pool )
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_dbd_init`](../db.lm2#L21553):**
+**Call shape [`apr_dbd_init`](../db.lm2#L22111):**
 
 ```lm2
 db\sql\apr_util\dbd_init(input_pool)
@@ -3699,7 +3699,7 @@ db\sql\apr_util\dbd_init(input_pool)
 
 **C implementation:** [apr_dbd.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-90)
 
-Source: [apr_dbd.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-89) · [LMX adapter: db.lm2:21547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21547) · [apr_dbd.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-93) · [LMX adapter: db.lm2:21547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21547)
+Source: [apr_dbd.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-89) · [LMX adapter: db.lm2:22105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22105) · [apr_dbd.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-93) · [LMX adapter: db.lm2:22105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22105)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3723,7 +3723,7 @@ APU_DECLARE ( const char * ) apr_dbd_name ( const apr_dbd_driver_t * driver )
 
 **Result:** - name
 
-**Call shape [`apr_dbd_name`](../db.lm2#L21565):**
+**Call shape [`apr_dbd_name`](../db.lm2#L22123):**
 
 ```lm2
 db\sql\apr_util\dbd_name(input_driver)
@@ -3731,7 +3731,7 @@ db\sql\apr_util\dbd_name(input_driver)
 
 **C implementation:** [apr_dbd.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-282)
 
-Source: [apr_dbd.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-170) · [LMX adapter: db.lm2:21558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21558) · [apr_dbd.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-175) · [LMX adapter: db.lm2:21558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21558)
+Source: [apr_dbd.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-170) · [LMX adapter: db.lm2:22116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22116) · [apr_dbd.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-175) · [LMX adapter: db.lm2:22116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22116)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3756,7 +3756,7 @@ APU_DECLARE ( void * ) apr_dbd_native_handle ( const apr_dbd_driver_t * driver ,
 
 **Result:** - native handle
 
-**Call shape [`apr_dbd_native_handle`](../db.lm2#L21191):**
+**Call shape [`apr_dbd_native_handle`](../db.lm2#L21751):**
 
 ```lm2
 db\sql\apr_util\dbd_native_handle(input_driver input_handle)
@@ -3764,7 +3764,7 @@ db\sql\apr_util\dbd_native_handle(input_driver input_handle)
 
 **C implementation:** [apr_dbd.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-287)
 
-Source: [apr_dbd.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-177) · [LMX adapter: db.lm2:21182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21182) · [apr_dbd.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-183) · [LMX adapter: db.lm2:21182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21182)
+Source: [apr_dbd.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-177) · [LMX adapter: db.lm2:21742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21742) · [apr_dbd.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-183) · [LMX adapter: db.lm2:21742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21742)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3789,7 +3789,7 @@ APU_DECLARE ( int ) apr_dbd_num_cols ( const apr_dbd_driver_t * driver , apr_dbd
 
 **Result:** number of columns
 
-**Call shape [`apr_dbd_num_cols`](../db.lm2#L21104):**
+**Call shape [`apr_dbd_num_cols`](../db.lm2#L21664):**
 
 ```lm2
 db\sql\apr_util\dbd_num_cols(input_driver input_res)
@@ -3797,7 +3797,7 @@ db\sql\apr_util\dbd_num_cols(input_driver input_res)
 
 **C implementation:** [apr_dbd.c:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-322)
 
-Source: [apr_dbd.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-290) · [LMX adapter: db.lm2:21095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21095) · [apr_dbd.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-296) · [LMX adapter: db.lm2:21095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21095)
+Source: [apr_dbd.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-290) · [LMX adapter: db.lm2:21655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21655) · [apr_dbd.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-296) · [LMX adapter: db.lm2:21655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21655)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3822,7 +3822,7 @@ APU_DECLARE ( int ) apr_dbd_num_tuples ( const apr_dbd_driver_t * driver , apr_d
 
 **Result:** number of rows, or -1 if the results are asynchronous
 
-**Call shape [`apr_dbd_num_tuples`](../db.lm2#L21112):**
+**Call shape [`apr_dbd_num_tuples`](../db.lm2#L21672):**
 
 ```lm2
 db\sql\apr_util\dbd_num_tuples(input_driver input_res)
@@ -3830,7 +3830,7 @@ db\sql\apr_util\dbd_num_tuples(input_driver input_res)
 
 **C implementation:** [apr_dbd.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-328)
 
-Source: [apr_dbd.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-299) · [LMX adapter: db.lm2:21095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21095) · [apr_dbd.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-306) · [LMX adapter: db.lm2:21095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21095)
+Source: [apr_dbd.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-299) · [LMX adapter: db.lm2:21655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21655) · [apr_dbd.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-306) · [LMX adapter: db.lm2:21655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21655)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3858,7 +3858,7 @@ APU_DECLARE ( apr_status_t ) apr_dbd_open ( const apr_dbd_driver_t * driver , ap
 **Result:** APR_SUCCESS for success
 APR_EGENERAL if driver exists but connection failed
 
-**Call shape [`apr_dbd_open`](../db.lm2#L21312):**
+**Call shape [`apr_dbd_open`](../db.lm2#L21872):**
 
 ```lm2
 db\sql\apr_util\dbd_open(input_driver input_pool input_params input_handle)
@@ -3873,7 +3873,7 @@ see: apr_dbd_open_ex
 
 **C implementation:** [apr_dbd.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-235)
 
-Source: [apr_dbd.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-145) · [LMX adapter: db.lm2:21299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21299) · [apr_dbd.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-155) · [LMX adapter: db.lm2:21299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21299)
+Source: [apr_dbd.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-145) · [LMX adapter: db.lm2:21859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21859) · [apr_dbd.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-155) · [LMX adapter: db.lm2:21859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21859)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3902,7 +3902,7 @@ APU_DECLARE ( apr_status_t ) apr_dbd_open_ex ( const apr_dbd_driver_t * driver ,
 **Result:** APR_SUCCESS for success
 APR_EGENERAL if driver exists but connection failed
 
-**Call shape [`apr_dbd_open_ex`](../db.lm2#L21294):**
+**Call shape [`apr_dbd_open_ex`](../db.lm2#L21854):**
 
 ```lm2
 db\sql\apr_util\dbd_open_ex(input_driver input_pool input_params input_handle input_error)
@@ -3939,7 +3939,7 @@ MYSQL_READ_DEFAULT_GROUP option of mysql_options() in MySQL manual). Reconnect i
 
 **C implementation:** [apr_dbd.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-213)
 
-Source: [apr_dbd.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-108) · [LMX adapter: db.lm2:21279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21279) · [apr_dbd.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-140) · [LMX adapter: db.lm2:21279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21279)
+Source: [apr_dbd.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-108) · [LMX adapter: db.lm2:21839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21839) · [apr_dbd.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-140) · [LMX adapter: db.lm2:21839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21839)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3968,7 +3968,7 @@ APU_DECLARE ( int ) apr_dbd_pbquery ( const apr_dbd_driver_t * driver , apr_pool
 
 **Result:** 0 for success or error code
 
-**Call shape [`apr_dbd_pbquery`](../db.lm2#L21435):**
+**Call shape [`apr_dbd_pbquery`](../db.lm2#L21994):**
 
 ```lm2
 db\sql\apr_util\dbd_pbquery(input_driver input_pool input_handle input_nrows input_statement input_args)
@@ -3976,7 +3976,7 @@ db\sql\apr_util\dbd_pbquery(input_driver input_pool input_handle input_nrows inp
 
 **C implementation:** [apr_dbd.c:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-523)
 
-Source: [apr_dbd.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-466) · [LMX adapter: db.lm2:21418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21418) · [apr_dbd.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-476) · [LMX adapter: db.lm2:21418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21418)
+Source: [apr_dbd.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-466) · [LMX adapter: db.lm2:21977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21977) · [apr_dbd.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-476) · [LMX adapter: db.lm2:21977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21977)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4006,7 +4006,7 @@ APU_DECLARE ( int ) apr_dbd_pbselect ( const apr_dbd_driver_t * driver , apr_poo
 
 **Result:** 0 for success or error code
 
-**Call shape [`apr_dbd_pbselect`](../db.lm2#L21477):**
+**Call shape [`apr_dbd_pbselect`](../db.lm2#L22036):**
 
 ```lm2
 db\sql\apr_util\dbd_pbselect(input_driver input_pool input_handle input_res input_statement input_random input_args)
@@ -4014,7 +4014,7 @@ db\sql\apr_util\dbd_pbselect(input_driver input_pool input_handle input_res inpu
 
 **C implementation:** [apr_dbd.c:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-532)
 
-Source: [apr_dbd.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-481) · [LMX adapter: db.lm2:21458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21458) · [apr_dbd.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-492) · [LMX adapter: db.lm2:21458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21458)
+Source: [apr_dbd.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-481) · [LMX adapter: db.lm2:22017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22017) · [apr_dbd.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-492) · [LMX adapter: db.lm2:22017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22017)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4044,7 +4044,7 @@ APU_DECLARE ( int ) apr_dbd_pquery ( const apr_dbd_driver_t * driver , apr_pool_
 
 **Result:** 0 for success or error code
 
-**Call shape [`apr_dbd_pquery`](../db.lm2#L21413):**
+**Call shape [`apr_dbd_pquery`](../db.lm2#L21972):**
 
 ```lm2
 db\sql\apr_util\dbd_pquery(input_driver input_pool input_handle input_nrows input_statement input_nargs input_args)
@@ -4052,7 +4052,7 @@ db\sql\apr_util\dbd_pquery(input_driver input_pool input_handle input_nrows inpu
 
 **C implementation:** [apr_dbd.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-478)
 
-Source: [apr_dbd.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-401) · [LMX adapter: db.lm2:21394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21394) · [apr_dbd.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-412) · [LMX adapter: db.lm2:21394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21394)
+Source: [apr_dbd.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-401) · [LMX adapter: db.lm2:21953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21953) · [apr_dbd.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-412) · [LMX adapter: db.lm2:21953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21953)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4081,7 +4081,7 @@ APU_DECLARE ( int ) apr_dbd_prepare ( const apr_dbd_driver_t * driver , apr_pool
 
 **Result:** 0 for success or error code
 
-**Call shape [`apr_dbd_prepare`](../db.lm2#L21389):**
+**Call shape [`apr_dbd_prepare`](../db.lm2#L21948):**
 
 ```lm2
 db\sql\apr_util\dbd_prepare(input_driver input_pool input_handle input_query input_label input_statement)
@@ -4114,7 +4114,7 @@ interpreted as VARCHAR (i.e. \%s).
 
 **C implementation:** [apr_dbd.c:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-367)
 
-Source: [apr_dbd.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-367) · [LMX adapter: db.lm2:21371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21371) · [apr_dbd.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-395) · [LMX adapter: db.lm2:21371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21371)
+Source: [apr_dbd.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-367) · [LMX adapter: db.lm2:21931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21931) · [apr_dbd.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-395) · [LMX adapter: db.lm2:21931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21931)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4145,7 +4145,7 @@ APU_DECLARE ( int ) apr_dbd_pselect ( const apr_dbd_driver_t * driver , apr_pool
 
 **Result:** 0 for success or error code
 
-**Call shape [`apr_dbd_pselect`](../db.lm2#L21526):**
+**Call shape [`apr_dbd_pselect`](../db.lm2#L22084):**
 
 ```lm2
 db\sql\apr_util\dbd_pselect(input_driver input_pool input_handle input_res input_statement input_random input_nargs input_args)
@@ -4153,7 +4153,7 @@ db\sql\apr_util\dbd_pselect(input_driver input_pool input_handle input_res input
 
 **C implementation:** [apr_dbd.c:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-487)
 
-Source: [apr_dbd.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-417) · [LMX adapter: db.lm2:21505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21505) · [apr_dbd.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-429) · [LMX adapter: db.lm2:21505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21505)
+Source: [apr_dbd.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-417) · [LMX adapter: db.lm2:22064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22064) · [apr_dbd.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-429) · [LMX adapter: db.lm2:22064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22064)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4350,7 +4350,7 @@ APU_DECLARE ( int ) apr_dbd_query ( const apr_dbd_driver_t * driver , apr_dbd_t 
 
 **Result:** 0 for success or error code
 
-**Call shape [`apr_dbd_query`](../db.lm2#L21226):**
+**Call shape [`apr_dbd_query`](../db.lm2#L21786):**
 
 ```lm2
 db\sql\apr_util\dbd_query(input_driver input_handle input_nrows input_statement)
@@ -4358,7 +4358,7 @@ db\sql\apr_util\dbd_query(input_driver input_handle input_nrows input_statement)
 
 **C implementation:** [apr_dbd.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-307)
 
-Source: [apr_dbd.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-263) · [LMX adapter: db.lm2:21213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21213) · [apr_dbd.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-271) · [LMX adapter: db.lm2:21213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21213)
+Source: [apr_dbd.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-263) · [LMX adapter: db.lm2:21773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21773) · [apr_dbd.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-271) · [LMX adapter: db.lm2:21773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21773)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4387,7 +4387,7 @@ APU_DECLARE ( int ) apr_dbd_select ( const apr_dbd_driver_t * driver , apr_pool_
 
 **Result:** 0 for success or error code
 
-**Call shape [`apr_dbd_select`](../db.lm2#L21500):**
+**Call shape [`apr_dbd_select`](../db.lm2#L22059):**
 
 ```lm2
 db\sql\apr_util\dbd_select(input_driver input_pool input_handle input_res input_statement input_random)
@@ -4395,7 +4395,7 @@ db\sql\apr_util\dbd_select(input_driver input_pool input_handle input_res input_
 
 **C implementation:** [apr_dbd.c:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-314)
 
-Source: [apr_dbd.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-274) · [LMX adapter: db.lm2:21482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21482) · [apr_dbd.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-286) · [LMX adapter: db.lm2:21482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21482)
+Source: [apr_dbd.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-274) · [LMX adapter: db.lm2:22041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22041) · [apr_dbd.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-286) · [LMX adapter: db.lm2:22041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22041)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4422,7 +4422,7 @@ APU_DECLARE ( int ) apr_dbd_set_dbname ( const apr_dbd_driver_t * driver , apr_p
 
 **Result:** 0 for success or error code
 
-**Call shape [`apr_dbd_set_dbname`](../db.lm2#L21366):**
+**Call shape [`apr_dbd_set_dbname`](../db.lm2#L21926):**
 
 ```lm2
 db\sql\apr_util\dbd_set_dbname(input_driver input_pool input_handle input_name)
@@ -4430,7 +4430,7 @@ db\sql\apr_util\dbd_set_dbname(input_driver input_pool input_handle input_name)
 
 **C implementation:** [apr_dbd.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-300)
 
-Source: [apr_dbd.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-196) · [LMX adapter: db.lm2:21353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21353) · [apr_dbd.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-204) · [LMX adapter: db.lm2:21353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21353)
+Source: [apr_dbd.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-196) · [LMX adapter: db.lm2:21913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21913) · [apr_dbd.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-204) · [LMX adapter: db.lm2:21913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21913)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4456,7 +4456,7 @@ APU_DECLARE ( int ) apr_dbd_transaction_end ( const apr_dbd_driver_t * driver , 
 
 **Result:** 0 for success or error code
 
-**Call shape [`apr_dbd_transaction_end`](../db.lm2#L21542):**
+**Call shape [`apr_dbd_transaction_end`](../db.lm2#L22100):**
 
 ```lm2
 db\sql\apr_util\dbd_transaction_end(input_driver input_pool input_trans)
@@ -4464,7 +4464,7 @@ db\sql\apr_util\dbd_transaction_end(input_driver input_pool input_trans)
 
 **C implementation:** [apr_dbd.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-255)
 
-Source: [apr_dbd.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-226) · [LMX adapter: db.lm2:21531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21531) · [apr_dbd.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-235) · [LMX adapter: db.lm2:21531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21531)
+Source: [apr_dbd.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-226) · [LMX adapter: db.lm2:22089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22089) · [apr_dbd.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-235) · [LMX adapter: db.lm2:22089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22089)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4489,7 +4489,7 @@ APU_DECLARE ( int ) apr_dbd_transaction_mode_get ( const apr_dbd_driver_t * driv
 
 **Result:** mode of transaction
 
-**Call shape [`apr_dbd_transaction_mode_get`](../db.lm2#L21240):**
+**Call shape [`apr_dbd_transaction_mode_get`](../db.lm2#L21800):**
 
 ```lm2
 db\sql\apr_util\dbd_transaction_mode_get(input_driver input_trans)
@@ -4501,15 +4501,16 @@ db\sql\apr_util\dbd_transaction_mode_get(input_driver input_trans)
 Compare the result of `dbd_transaction_mode_get` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := db\sql\apr_util\dbd_transaction_mode_get(driver trans)
-int: matches := observed = expected
+int:
+    observed := db\sql\apr_util\dbd_transaction_mode_get(driver trans)
+    matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
 **C implementation:** [apr_dbd.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-263)
 
-Source: [apr_dbd.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-243) · [LMX adapter: db.lm2:21231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21231) · [apr_dbd.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-249) · [LMX adapter: db.lm2:21231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21231)
+Source: [apr_dbd.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-243) · [LMX adapter: db.lm2:21791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21791) · [apr_dbd.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-249) · [LMX adapter: db.lm2:21791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21791)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4535,7 +4536,7 @@ APU_DECLARE ( int ) apr_dbd_transaction_mode_set ( const apr_dbd_driver_t * driv
 
 **Result:** the mode of transaction in force after the call
 
-**Call shape [`apr_dbd_transaction_mode_set`](../db.lm2#L21256):**
+**Call shape [`apr_dbd_transaction_mode_set`](../db.lm2#L21816):**
 
 ```lm2
 db\sql\apr_util\dbd_transaction_mode_set(input_driver input_trans input_mode)
@@ -4543,7 +4544,7 @@ db\sql\apr_util\dbd_transaction_mode_set(input_driver input_trans input_mode)
 
 **C implementation:** [apr_dbd.c:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-269)
 
-Source: [apr_dbd.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-252) · [LMX adapter: db.lm2:21245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21245) · [apr_dbd.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-259) · [LMX adapter: db.lm2:21245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21245)
+Source: [apr_dbd.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-252) · [LMX adapter: db.lm2:21805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21805) · [apr_dbd.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-259) · [LMX adapter: db.lm2:21805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21805)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4570,7 +4571,7 @@ APU_DECLARE ( int ) apr_dbd_transaction_start ( const apr_dbd_driver_t * driver 
 
 **Result:** 0 for success or error code
 
-**Call shape [`apr_dbd_transaction_start`](../db.lm2#L21453):**
+**Call shape [`apr_dbd_transaction_start`](../db.lm2#L22012):**
 
 ```lm2
 db\sql\apr_util\dbd_transaction_start(input_driver input_pool input_handle input_trans)
@@ -4590,7 +4591,7 @@ errors" mode to avoid that. Use "rollback" mode to do explicit rollback.
 
 **C implementation:** [apr_dbd.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-242)
 
-Source: [apr_dbd.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-207) · [LMX adapter: db.lm2:21440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21440) · [apr_dbd.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-221) · [LMX adapter: db.lm2:21440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21440)
+Source: [apr_dbd.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-207) · [LMX adapter: db.lm2:21999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21999) · [apr_dbd.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-221) · [LMX adapter: db.lm2:21999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21999)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4612,7 +4613,7 @@ APU_DECLARE ( void ) apr_dbm_close ( apr_dbm_t * dbm )
 
 **Native result:** `void`.
 
-**Call shape [`apr_dbm_close`](../db.lm2#L818):**
+**Call shape [`apr_dbm_close`](../db.lm2#L840):**
 
 ```lm2
 db\apr_util\dbm_close(input_dbm)
@@ -4620,7 +4621,7 @@ db\apr_util\dbm_close(input_dbm)
 
 **C implementation:** [apr_dbm.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-215)
 
-Source: [apr_dbm.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-115) · [LMX adapter: db.lm2:813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-813) · [apr_dbm.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-119) · [LMX adapter: db.lm2:813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-813)
+Source: [apr_dbm.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-115) · [LMX adapter: db.lm2:835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-835) · [apr_dbm.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-119) · [LMX adapter: db.lm2:835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-835)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4645,7 +4646,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_delete ( apr_dbm_t * dbm , apr_datum_t key 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_dbm_delete`](../db.lm2#L233):**
+**Call shape [`apr_dbm_delete`](../db.lm2#L265):**
 
 ```lm2
 db\apr_util\dbm_delete(input_dbm input_key)
@@ -4665,7 +4666,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 **C implementation:** [apr_dbm.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-232)
 
-Source: [apr_dbm.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-138) · [LMX adapter: db.lm2:225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-225) · [apr_dbm.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-144) · [LMX adapter: db.lm2:225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-225)
+Source: [apr_dbm.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-138) · [LMX adapter: db.lm2:257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-257) · [apr_dbm.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-144) · [LMX adapter: db.lm2:257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-257)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4690,7 +4691,7 @@ APU_DECLARE ( int ) apr_dbm_exists ( apr_dbm_t * dbm , apr_datum_t key )
 
 **Native result:** `int`.
 
-**Call shape [`apr_dbm_exists`](../db.lm2#L245):**
+**Call shape [`apr_dbm_exists`](../db.lm2#L277):**
 
 ```lm2
 db\apr_util\dbm_exists(input_dbm input_key)
@@ -4698,7 +4699,7 @@ db\apr_util\dbm_exists(input_dbm input_key)
 
 **C implementation:** [apr_dbm.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-237)
 
-Source: [apr_dbm.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-146) · [LMX adapter: db.lm2:237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-237) · [apr_dbm.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-151) · [LMX adapter: db.lm2:237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-237)
+Source: [apr_dbm.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-146) · [LMX adapter: db.lm2:269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-269) · [apr_dbm.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-151) · [LMX adapter: db.lm2:269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-269)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4724,7 +4725,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_fetch ( apr_dbm_t * dbm , apr_datum_t key ,
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_dbm_fetch`](../db.lm2#L275):**
+**Call shape [`apr_dbm_fetch`](../db.lm2#L306):**
 
 ```lm2
 db\apr_util\dbm_fetch(input_dbm input_key input_pvalue)
@@ -4732,7 +4733,7 @@ db\apr_util\dbm_fetch(input_dbm input_key input_pvalue)
 
 **C implementation:** [apr_dbm.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-220)
 
-Source: [apr_dbm.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-121) · [LMX adapter: db.lm2:265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-265) · [apr_dbm.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-127) · [LMX adapter: db.lm2:265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-265)
+Source: [apr_dbm.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-121) · [LMX adapter: db.lm2:296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-296) · [apr_dbm.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-127) · [LMX adapter: db.lm2:296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-296)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4757,7 +4758,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_firstkey ( apr_dbm_t * dbm , apr_datum_t * 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_dbm_firstkey`](../db.lm2#L288):**
+**Call shape [`apr_dbm_firstkey`](../db.lm2#L319):**
 
 ```lm2
 db\apr_util\dbm_firstkey(input_dbm input_pkey)
@@ -4765,7 +4766,7 @@ db\apr_util\dbm_firstkey(input_dbm input_pkey)
 
 **C implementation:** [apr_dbm.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-242)
 
-Source: [apr_dbm.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-153) · [LMX adapter: db.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-280) · [apr_dbm.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-158) · [LMX adapter: db.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-280)
+Source: [apr_dbm.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-153) · [LMX adapter: db.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-311) · [apr_dbm.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-158) · [LMX adapter: db.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-311)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4788,7 +4789,7 @@ APU_DECLARE ( void ) apr_dbm_freedatum ( apr_dbm_t * dbm , apr_datum_t data )
 
 **Native result:** `void`.
 
-**Call shape [`apr_dbm_freedatum`](../db.lm2#L221):**
+**Call shape [`apr_dbm_freedatum`](../db.lm2#L253):**
 
 ```lm2
 db\apr_util\dbm_freedatum(input_dbm input_data)
@@ -4796,7 +4797,7 @@ db\apr_util\dbm_freedatum(input_dbm input_data)
 
 **C implementation:** [apr_dbm.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-252)
 
-Source: [apr_dbm.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-167) · [LMX adapter: db.lm2:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-214) · [apr_dbm.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-172) · [LMX adapter: db.lm2:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-214)
+Source: [apr_dbm.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-167) · [LMX adapter: db.lm2:246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-246) · [apr_dbm.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-172) · [LMX adapter: db.lm2:246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-246)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4821,7 +4822,7 @@ APU_DECLARE ( void ) apr_dbm_get_usednames ( apr_pool_t * pool , const char * pa
 
 **Native result:** `void`.
 
-**Call shape [`apr_dbm_get_usednames`](../db.lm2#L638):**
+**Call shape [`apr_dbm_get_usednames`](../db.lm2#L662):**
 
 ```lm2
 db\apr_util\dbm_get_usednames(input_pool input_pathname input_used1 input_used2)
@@ -4829,7 +4830,7 @@ db\apr_util\dbm_get_usednames(input_pool input_pathname input_used1 input_used2)
 
 **C implementation:** [apr_dbm.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-288)
 
-Source: [apr_dbm.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-205) · [LMX adapter: db.lm2:624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-624) · [apr_dbm.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-217) · [LMX adapter: db.lm2:624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-624)
+Source: [apr_dbm.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-205) · [LMX adapter: db.lm2:649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-649) · [apr_dbm.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-217) · [LMX adapter: db.lm2:649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-649)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4857,7 +4858,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_get_usednames_ex ( apr_pool_t * pool , cons
 
 **Result:** An error if the specified type is invalid.
 
-**Call shape [`apr_dbm_get_usednames_ex`](../db.lm2#L619):**
+**Call shape [`apr_dbm_get_usednames_ex`](../db.lm2#L644):**
 
 ```lm2
 db\apr_util\dbm_get_usednames_ex(input_pool input_type input_pathname input_used1 input_used2)
@@ -4865,7 +4866,7 @@ db\apr_util\dbm_get_usednames_ex(input_pool input_type input_pathname input_used
 
 **C implementation:** [apr_dbm.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-272)
 
-Source: [apr_dbm.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-185) · [LMX adapter: db.lm2:601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-601) · [apr_dbm.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-199) · [LMX adapter: db.lm2:601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-601)
+Source: [apr_dbm.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-185) · [LMX adapter: db.lm2:628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-628) · [apr_dbm.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-199) · [LMX adapter: db.lm2:628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-628)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4892,7 +4893,7 @@ APU_DECLARE ( char * ) apr_dbm_geterror ( apr_dbm_t * dbm , int * errcode , char
 
 **Result:** The errbuf parameter, for convenience.
 
-**Call shape [`apr_dbm_geterror`](../db.lm2#L313):**
+**Call shape [`apr_dbm_geterror`](../db.lm2#L344):**
 
 ```lm2
 db\apr_util\dbm_geterror(input_dbm input_errcode input_errbuf input_errbufsize)
@@ -4900,7 +4901,7 @@ db\apr_util\dbm_geterror(input_dbm input_errcode input_errbuf input_errbufsize)
 
 **C implementation:** [apr_dbm.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-257)
 
-Source: [apr_dbm.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-174) · [LMX adapter: db.lm2:300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-300) · [apr_dbm.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-183) · [LMX adapter: db.lm2:300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-300)
+Source: [apr_dbm.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-174) · [LMX adapter: db.lm2:331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-331) · [apr_dbm.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-183) · [LMX adapter: db.lm2:331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-331)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4925,7 +4926,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_nextkey ( apr_dbm_t * dbm , apr_datum_t * p
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_dbm_nextkey`](../db.lm2#L295):**
+**Call shape [`apr_dbm_nextkey`](../db.lm2#L326):**
 
 ```lm2
 db\apr_util\dbm_nextkey(input_dbm input_pkey)
@@ -4933,7 +4934,7 @@ db\apr_util\dbm_nextkey(input_dbm input_pkey)
 
 **C implementation:** [apr_dbm.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-247)
 
-Source: [apr_dbm.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-160) · [LMX adapter: db.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-280) · [apr_dbm.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-165) · [LMX adapter: db.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-280)
+Source: [apr_dbm.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-160) · [LMX adapter: db.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-311) · [apr_dbm.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-165) · [LMX adapter: db.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-311)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4961,7 +4962,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_open ( apr_dbm_t * * dbm , const char * nam
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_dbm_open`](../db.lm2#L758):**
+**Call shape [`apr_dbm_open`](../db.lm2#L781):**
 
 ```lm2
 db\apr_util\dbm_open(input_dbm input_name input_mode input_perm input_cntxt)
@@ -4969,7 +4970,7 @@ db\apr_util\dbm_open(input_dbm input_name input_mode input_perm input_cntxt)
 
 **C implementation:** [apr_dbm.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-208)
 
-Source: [apr_dbm.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-95) · [LMX adapter: db.lm2:741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-741) · [apr_dbm.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-111) · [LMX adapter: db.lm2:741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-741)
+Source: [apr_dbm.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-95) · [LMX adapter: db.lm2:764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-764) · [apr_dbm.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-111) · [LMX adapter: db.lm2:764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-764)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4998,7 +4999,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_open_ex ( apr_dbm_t * * dbm , const char * 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_dbm_open_ex`](../db.lm2#L785):**
+**Call shape [`apr_dbm_open_ex`](../db.lm2#L807):**
 
 ```lm2
 db\apr_util\dbm_open_ex(input_dbm input_type input_name input_mode input_perm input_cntxt)
@@ -5006,7 +5007,7 @@ db\apr_util\dbm_open_ex(input_dbm input_type input_name input_mode input_perm in
 
 **C implementation:** [apr_dbm.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-193)
 
-Source: [apr_dbm.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-61) · [LMX adapter: db.lm2:763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-763) · [apr_dbm.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-89) · [LMX adapter: db.lm2:763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-763)
+Source: [apr_dbm.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-61) · [LMX adapter: db.lm2:786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-786) · [apr_dbm.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-89) · [LMX adapter: db.lm2:786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-786)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5032,7 +5033,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_store ( apr_dbm_t * dbm , apr_datum_t key ,
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_dbm_store`](../db.lm2#L260):**
+**Call shape [`apr_dbm_store`](../db.lm2#L291):**
 
 ```lm2
 db\apr_util\dbm_store(input_dbm input_key input_value)
@@ -5040,7 +5041,7 @@ db\apr_util\dbm_store(input_dbm input_key input_value)
 
 **C implementation:** [apr_dbm.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-226)
 
-Source: [apr_dbm.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-129) · [LMX adapter: db.lm2:250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-250) · [apr_dbm.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-135) · [LMX adapter: db.lm2:250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-250)
+Source: [apr_dbm.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-129) · [LMX adapter: db.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-282) · [apr_dbm.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=en#line-135) · [LMX adapter: db.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-282)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5061,7 +5062,7 @@ APU_DECLARE_NONSTD ( void ) apr_dynamic_fn_register ( const char * szName , apr_
 
 **Native result:** `void`.
 
-**Call shape [`apr_dynamic_fn_register`](../os.lm2#L1904):**
+**Call shape [`apr_dynamic_fn_register`](../os.lm2#L1982):**
 
 ```lm2
 os\apr_util\dynamic_fn_register(input_szName input_pfn)
@@ -5069,7 +5070,7 @@ os\apr_util\dynamic_fn_register(input_szName input_pfn)
 
 **C implementation:** [apr_hooks.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-384)
 
-Source: [apr_optional.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=en#line-60) · [LMX adapter: os.lm2:1898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1898) · [apr_optional.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=en#line-61) · [LMX adapter: os.lm2:1898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1898)
+Source: [apr_optional.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=en#line-60) · [LMX adapter: os.lm2:1976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1976) · [apr_optional.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=en#line-61) · [LMX adapter: os.lm2:1976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1976)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5093,7 +5094,7 @@ APU_DECLARE ( apr_opt_fn_t * ) apr_dynamic_fn_retrieve ( const char * szName )
 
 **Native result:** `apr_opt_fn_t *`.
 
-**Call shape [`apr_dynamic_fn_retrieve`](../os.lm2#L1837):**
+**Call shape [`apr_dynamic_fn_retrieve`](../os.lm2#L1917):**
 
 ```lm2
 os\apr_util\dynamic_fn_retrieve(input_szName)
@@ -5101,7 +5102,7 @@ os\apr_util\dynamic_fn_retrieve(input_szName)
 
 **C implementation:** [apr_hooks.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-373)
 
-Source: [apr_optional.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=en#line-75) · [LMX adapter: os.lm2:1831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1831) · [apr_optional.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=en#line-78) · [LMX adapter: os.lm2:1831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1831)
+Source: [apr_optional.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=en#line-75) · [LMX adapter: os.lm2:1911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1911) · [apr_optional.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=en#line-78) · [LMX adapter: os.lm2:1911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1911)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5125,7 +5126,7 @@ APU_DECLARE ( void ) apr_hook_debug_show ( const char * szName , const char * co
 
 **Native result:** `void`.
 
-**Call shape [`apr_hook_debug_show`](../os.lm2#L1893):**
+**Call shape [`apr_hook_debug_show`](../os.lm2#L1971):**
 
 ```lm2
 os\apr_util\hook_debug_show(input_szName input_aszPre input_aszSucc)
@@ -5133,7 +5134,7 @@ os\apr_util\hook_debug_show(input_szName input_aszPre input_aszSucc)
 
 **C implementation:** [apr_hooks.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-286)
 
-Source: [apr_hooks.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-337) · [LMX adapter: os.lm2:1884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1884) · [apr_hooks.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-344) · [LMX adapter: os.lm2:1884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1884)
+Source: [apr_hooks.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-337) · [LMX adapter: os.lm2:1963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1963) · [apr_hooks.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-344) · [LMX adapter: os.lm2:1963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1963)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5153,7 +5154,7 @@ APU_DECLARE ( void ) apr_hook_deregister_all ( void )
 
 **Native result:** `void`.
 
-**Call shape [`apr_hook_deregister_all`](../os.lm2#L1960):**
+**Call shape [`apr_hook_deregister_all`](../os.lm2#L2038):**
 
 ```lm2
 os\apr_util\hook_deregister_all()
@@ -5161,7 +5162,7 @@ os\apr_util\hook_deregister_all()
 
 **C implementation:** [apr_hooks.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-266)
 
-Source: [apr_hooks.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-348) · [LMX adapter: os.lm2:1955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1955) · [apr_hooks.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-351) · [LMX adapter: os.lm2:1955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1955)
+Source: [apr_hooks.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-348) · [LMX adapter: os.lm2:2033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2033) · [apr_hooks.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-351) · [LMX adapter: os.lm2:2033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2033)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5181,7 +5182,7 @@ APU_DECLARE ( void ) apr_hook_sort_all ( void )
 
 **Native result:** `void`.
 
-**Call shape [`apr_hook_sort_all`](../os.lm2#L1966):**
+**Call shape [`apr_hook_sort_all`](../os.lm2#L2044):**
 
 ```lm2
 os\apr_util\hook_sort_all()
@@ -5189,7 +5190,7 @@ os\apr_util\hook_sort_all()
 
 **C implementation:** [apr_hooks.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-244)
 
-Source: [apr_hooks.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-332) · [LMX adapter: os.lm2:1955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1955) · [apr_hooks.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-335) · [LMX adapter: os.lm2:1955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1955)
+Source: [apr_hooks.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-332) · [LMX adapter: os.lm2:2033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2033) · [apr_hooks.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-335) · [LMX adapter: os.lm2:2033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2033)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5212,7 +5213,7 @@ APU_DECLARE ( void ) apr_hook_sort_register ( const char * szHookName , apr_arra
 
 **Native result:** `void`.
 
-**Call shape [`apr_hook_sort_register`](../os.lm2#L1916):**
+**Call shape [`apr_hook_sort_register`](../os.lm2#L1994):**
 
 ```lm2
 os\apr_util\hook_sort_register(input_szHookName input_aHooks)
@@ -5220,7 +5221,7 @@ os\apr_util\hook_sort_register(input_szHookName input_aHooks)
 
 **C implementation:** [apr_hooks.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-229)
 
-Source: [apr_hooks.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-325) · [LMX adapter: os.lm2:1909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1909) · [apr_hooks.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-330) · [LMX adapter: os.lm2:1909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1909)
+Source: [apr_hooks.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-325) · [LMX adapter: os.lm2:1987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1987) · [apr_hooks.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=en#line-330) · [LMX adapter: os.lm2:1987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1987)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5244,7 +5245,7 @@ APU_DECLARE ( int ) apr_ldap_is_ldap_url ( const char * url )
 
 **Native result:** `int`.
 
-**Call shape [`apr_ldap_is_ldap_url`](../os.lm2#L1847):**
+**Call shape [`apr_ldap_is_ldap_url`](../os.lm2#L1927):**
 
 ```lm2
 os\apr_util\ldap_is_ldap_url(input_url)
@@ -5256,8 +5257,7 @@ os\apr_util\ldap_is_ldap_url(input_url)
 Record the answer from `ldap_is_ldap_url` and count true results.
 
 ```lm2
-int: matches := 0
-int: flag := os\apr_util\ldap_is_ldap_url(url)
+int: matches := 0, flag := os\apr_util\ldap_is_ldap_url(url)
 if: flag
     matches += 1
 ```
@@ -5266,7 +5266,7 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [apr_ldap_url.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=en#line-117)
 
-Source: [apr_ldap_url.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-70) · [LMX adapter: os.lm2:1841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1841) · [apr_ldap_url.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-74) · [LMX adapter: os.lm2:1841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1841)
+Source: [apr_ldap_url.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-70) · [LMX adapter: os.lm2:1921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1921) · [apr_ldap_url.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-74) · [LMX adapter: os.lm2:1921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1921)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5290,7 +5290,7 @@ APU_DECLARE ( int ) apr_ldap_is_ldapi_url ( const char * url )
 
 **Native result:** `int`.
 
-**Call shape [`apr_ldap_is_ldapi_url`](../os.lm2#L1853):**
+**Call shape [`apr_ldap_is_ldapi_url`](../os.lm2#L1933):**
 
 ```lm2
 os\apr_util\ldap_is_ldapi_url(input_url)
@@ -5298,7 +5298,7 @@ os\apr_util\ldap_is_ldapi_url(input_url)
 
 **C implementation:** [apr_ldap_url.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=en#line-157)
 
-Source: [apr_ldap_url.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-82) · [LMX adapter: os.lm2:1841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1841) · [apr_ldap_url.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-86) · [LMX adapter: os.lm2:1841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1841)
+Source: [apr_ldap_url.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-82) · [LMX adapter: os.lm2:1921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1921) · [apr_ldap_url.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-86) · [LMX adapter: os.lm2:1921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1921)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5322,7 +5322,7 @@ APU_DECLARE ( int ) apr_ldap_is_ldaps_url ( const char * url )
 
 **Native result:** `int`.
 
-**Call shape [`apr_ldap_is_ldaps_url`](../os.lm2#L1859):**
+**Call shape [`apr_ldap_is_ldaps_url`](../os.lm2#L1939):**
 
 ```lm2
 os\apr_util\ldap_is_ldaps_url(input_url)
@@ -5330,7 +5330,7 @@ os\apr_util\ldap_is_ldaps_url(input_url)
 
 **C implementation:** [apr_ldap_url.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=en#line-137)
 
-Source: [apr_ldap_url.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-76) · [LMX adapter: os.lm2:1841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1841) · [apr_ldap_url.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-80) · [LMX adapter: os.lm2:1841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1841)
+Source: [apr_ldap_url.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-76) · [LMX adapter: os.lm2:1921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1921) · [apr_ldap_url.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-80) · [LMX adapter: os.lm2:1921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1921)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5439,7 +5439,7 @@ APU_DECLARE ( int ) apr_ldap_url_parse ( apr_pool_t * pool , const char * url_in
 
 **Native result:** `int`.
 
-**Call shape [`apr_ldap_url_parse`](../os.lm2#L1933):**
+**Call shape [`apr_ldap_url_parse`](../os.lm2#L2011):**
 
 ```lm2
 os\apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
@@ -5447,7 +5447,7 @@ os\apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
 
 **C implementation:** [apr_ldap_url.c:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=en#line-582)
 
-Source: [apr_ldap_url.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-100) · [LMX adapter: os.lm2:1921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1921) · [apr_ldap_url.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-107) · [LMX adapter: os.lm2:1921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1921)
+Source: [apr_ldap_url.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-100) · [LMX adapter: os.lm2:1999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1999) · [apr_ldap_url.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-107) · [LMX adapter: os.lm2:1999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1999)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5474,7 +5474,7 @@ APU_DECLARE ( int ) apr_ldap_url_parse_ext ( apr_pool_t * pool , const char * ur
 
 **Native result:** `int`.
 
-**Call shape [`apr_ldap_url_parse_ext`](../os.lm2#L1942):**
+**Call shape [`apr_ldap_url_parse_ext`](../os.lm2#L2020):**
 
 ```lm2
 os\apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_err)
@@ -5482,7 +5482,7 @@ os\apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_
 
 **C implementation:** [apr_ldap_url.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=en#line-259)
 
-Source: [apr_ldap_url.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-88) · [LMX adapter: os.lm2:1921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1921) · [apr_ldap_url.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-95) · [LMX adapter: os.lm2:1921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1921)
+Source: [apr_ldap_url.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-88) · [LMX adapter: os.lm2:1999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1999) · [apr_ldap_url.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=en#line-95) · [LMX adapter: os.lm2:1999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1999)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5508,7 +5508,7 @@ APU_DECLARE ( apr_status_t ) apr_md4 ( unsigned char digest [ APR_MD4_DIGESTSIZE
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_md4`](../hash.lm2#L295):**
+**Call shape [`apr_md4`](../hash.lm2#L306):**
 
 ```lm2
 hash\apr_util\md4(input_digest input_input input_inputLen)
@@ -5516,7 +5516,7 @@ hash\apr_util\md4(input_digest input_input input_inputLen)
 
 **C implementation:** [apr_md4.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md4.c&lang=en#line-280)
 
-Source: [apr_md4.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=en#line-120) · [LMX adapter: hash.lm2:285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-285) · [apr_md4.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=en#line-126) · [LMX adapter: hash.lm2:285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-285)
+Source: [apr_md4.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=en#line-120) · [LMX adapter: hash.lm2:296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-296) · [apr_md4.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=en#line-126) · [LMX adapter: hash.lm2:296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-296)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5541,7 +5541,7 @@ APU_DECLARE ( apr_status_t ) apr_md4_final ( unsigned char digest [ APR_MD4_DIGE
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_md4_final`](../hash.lm2#L308):**
+**Call shape [`apr_md4_final`](../hash.lm2#L319):**
 
 ```lm2
 hash\apr_util\md4_final(input_digest input_context)
@@ -5549,7 +5549,7 @@ hash\apr_util\md4_final(input_digest input_context)
 
 **C implementation:** [apr_md4.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md4.c&lang=en#line-246)
 
-Source: [apr_md4.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=en#line-110) · [LMX adapter: hash.lm2:300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-300) · [apr_md4.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=en#line-116) · [LMX adapter: hash.lm2:300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-300)
+Source: [apr_md4.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=en#line-110) · [LMX adapter: hash.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-311) · [apr_md4.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=en#line-116) · [LMX adapter: hash.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-311)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5573,7 +5573,7 @@ APU_DECLARE ( apr_status_t ) apr_md4_init ( apr_md4_ctx_t * context )
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_md4_init`](../hash.lm2#L413):**
+**Call shape [`apr_md4_init`](../hash.lm2#L423):**
 
 ```lm2
 hash\apr_util\md4_init(input_context)
@@ -5593,7 +5593,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 **C implementation:** [apr_md4.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md4.c&lang=en#line-114)
 
-Source: [apr_md4.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=en#line-80) · [LMX adapter: hash.lm2:407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-407) · [apr_md4.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=en#line-84) · [LMX adapter: hash.lm2:407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-407)
+Source: [apr_md4.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=en#line-80) · [LMX adapter: hash.lm2:417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-417) · [apr_md4.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=en#line-84) · [LMX adapter: hash.lm2:417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-417)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5618,7 +5618,7 @@ APU_DECLARE ( apr_status_t ) apr_md4_set_xlate ( apr_md4_ctx_t * context , apr_x
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_md4_set_xlate`](../hash.lm2#L222):**
+**Call shape [`apr_md4_set_xlate`](../hash.lm2#L233):**
 
 ```lm2
 hash\apr_util\md4_set_xlate(input_context input_xlate)
@@ -5626,7 +5626,7 @@ hash\apr_util\md4_set_xlate(input_context input_xlate)
 
 **C implementation:** [apr_md4.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md4.c&lang=en#line-136)
 
-Source: [apr_md4.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=en#line-87) · [LMX adapter: hash.lm2:213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-213) · [apr_md4.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=en#line-93) · [LMX adapter: hash.lm2:213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-213)
+Source: [apr_md4.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=en#line-87) · [LMX adapter: hash.lm2:224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-224) · [apr_md4.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=en#line-93) · [LMX adapter: hash.lm2:224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-224)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5652,7 +5652,7 @@ APU_DECLARE ( apr_status_t ) apr_md4_update ( apr_md4_ctx_t * context , const un
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_md4_update`](../hash.lm2#L208):**
+**Call shape [`apr_md4_update`](../hash.lm2#L219):**
 
 ```lm2
 hash\apr_util\md4_update(input_context input_input input_inputLen)
@@ -5660,7 +5660,7 @@ hash\apr_util\md4_update(input_context input_input input_inputLen)
 
 **C implementation:** [apr_md4.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md4.c&lang=en#line-160)
 
-Source: [apr_md4.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=en#line-99) · [LMX adapter: hash.lm2:197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-197) · [apr_md4.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=en#line-106) · [LMX adapter: hash.lm2:197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-197)
+Source: [apr_md4.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=en#line-99) · [LMX adapter: hash.lm2:208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-208) · [apr_md4.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=en#line-106) · [LMX adapter: hash.lm2:208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-208)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5686,7 +5686,7 @@ APU_DECLARE ( apr_status_t ) apr_md5 ( unsigned char digest [ APR_MD5_DIGESTSIZE
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_md5`](../hash.lm2#L323):**
+**Call shape [`apr_md5`](../hash.lm2#L334):**
 
 ```lm2
 hash\apr_util\md5(input_digest input_input input_inputLen)
@@ -5694,7 +5694,7 @@ hash\apr_util\md5(input_digest input_input input_inputLen)
 
 **C implementation:** [apr_md5.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=en#line-321)
 
-Source: [apr_md5.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-122) · [LMX adapter: hash.lm2:313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-313) · [apr_md5.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-128) · [LMX adapter: hash.lm2:313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-313)
+Source: [apr_md5.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-122) · [LMX adapter: hash.lm2:324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-324) · [apr_md5.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-128) · [LMX adapter: hash.lm2:324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-324)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5721,7 +5721,7 @@ APU_DECLARE ( apr_status_t ) apr_md5_encode ( const char * password , const char
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_md5_encode`](../hash.lm2#L108):**
+**Call shape [`apr_md5_encode`](../hash.lm2#L120):**
 
 ```lm2
 hash\apr_util\md5_encode(input_password input_salt input_result input_nbytes)
@@ -5729,7 +5729,7 @@ hash\apr_util\md5_encode(input_password input_salt input_result input_nbytes)
 
 **C implementation:** [apr_md5.c:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=en#line-504)
 
-Source: [apr_md5.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-132) · [LMX adapter: hash.lm2:96](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-96) · [apr_md5.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-139) · [LMX adapter: hash.lm2:96](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-96)
+Source: [apr_md5.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-132) · [LMX adapter: hash.lm2:109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-109) · [apr_md5.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-139) · [LMX adapter: hash.lm2:109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-109)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5754,7 +5754,7 @@ APU_DECLARE ( apr_status_t ) apr_md5_final ( unsigned char digest [ APR_MD5_DIGE
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_md5_final`](../hash.lm2#L336):**
+**Call shape [`apr_md5_final`](../hash.lm2#L347):**
 
 ```lm2
 hash\apr_util\md5_final(input_digest input_context)
@@ -5762,7 +5762,7 @@ hash\apr_util\md5_final(input_digest input_context)
 
 **C implementation:** [apr_md5.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=en#line-288)
 
-Source: [apr_md5.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-113) · [LMX adapter: hash.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-328) · [apr_md5.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-119) · [LMX adapter: hash.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-328)
+Source: [apr_md5.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-113) · [LMX adapter: hash.lm2:339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-339) · [apr_md5.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-119) · [LMX adapter: hash.lm2:339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-339)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5786,7 +5786,7 @@ APU_DECLARE ( apr_status_t ) apr_md5_init ( apr_md5_ctx_t * context )
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_md5_init`](../hash.lm2#L424):**
+**Call shape [`apr_md5_init`](../hash.lm2#L434):**
 
 ```lm2
 hash\apr_util\md5_init(input_context)
@@ -5794,7 +5794,7 @@ hash\apr_util\md5_init(input_context)
 
 **C implementation:** [apr_md5.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=en#line-145)
 
-Source: [apr_md5.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-87) · [LMX adapter: hash.lm2:418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-418) · [apr_md5.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-91) · [LMX adapter: hash.lm2:418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-418)
+Source: [apr_md5.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-87) · [LMX adapter: hash.lm2:428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-428) · [apr_md5.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-91) · [LMX adapter: hash.lm2:428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-428)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5819,7 +5819,7 @@ APU_DECLARE ( apr_status_t ) apr_md5_set_xlate ( apr_md5_ctx_t * context , apr_x
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_md5_set_xlate`](../hash.lm2#L252):**
+**Call shape [`apr_md5_set_xlate`](../hash.lm2#L263):**
 
 ```lm2
 hash\apr_util\md5_set_xlate(input_context input_xlate)
@@ -5827,7 +5827,7 @@ hash\apr_util\md5_set_xlate(input_context input_xlate)
 
 **C implementation:** [apr_md5.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=en#line-163)
 
-Source: [apr_md5.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-93) · [LMX adapter: hash.lm2:243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-243) · [apr_md5.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-99) · [LMX adapter: hash.lm2:243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-243)
+Source: [apr_md5.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-93) · [LMX adapter: hash.lm2:254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-254) · [apr_md5.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-99) · [LMX adapter: hash.lm2:254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-254)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5853,7 +5853,7 @@ APU_DECLARE ( apr_status_t ) apr_md5_update ( apr_md5_ctx_t * context , const vo
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_md5_update`](../hash.lm2#L238):**
+**Call shape [`apr_md5_update`](../hash.lm2#L249):**
 
 ```lm2
 hash\apr_util\md5_update(input_context input_input input_inputLen)
@@ -5861,7 +5861,7 @@ hash\apr_util\md5_update(input_context input_input input_inputLen)
 
 **C implementation:** [apr_md5.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=en#line-278)
 
-Source: [apr_md5.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-102) · [LMX adapter: hash.lm2:227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-227) · [apr_md5.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-109) · [LMX adapter: hash.lm2:227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-227)
+Source: [apr_md5.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-102) · [LMX adapter: hash.lm2:238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-238) · [apr_md5.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-109) · [LMX adapter: hash.lm2:238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-238)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5891,7 +5891,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_add ( apr_memcache_t * mc , const char
 **Result:** APR_SUCCESS if the key was added, APR_EEXIST if the key
 already exists on the server.
 
-**Call shape [`apr_memcache_add`](../db.lm2#L460):**
+**Call shape [`apr_memcache_add`](../db.lm2#L491):**
 
 ```lm2
 db\apr_util\memcache_add(input_mc input_key input_baton input_data_size input_timeout input_flags)
@@ -5899,7 +5899,7 @@ db\apr_util\memcache_add(input_mc input_key input_baton input_data_size input_ti
 
 **C implementation:** [apr_memcache.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-706)
 
-Source: [apr_memcache.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-298) · [LMX adapter: db.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-443) · [apr_memcache.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-309) · [LMX adapter: db.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-443)
+Source: [apr_memcache.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-298) · [LMX adapter: db.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-474) · [apr_memcache.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-309) · [LMX adapter: db.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-474)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5923,7 +5923,7 @@ APU_DECLARE ( void ) apr_memcache_add_multget_key ( apr_pool_t * data_pool , con
 
 **Native result:** `void`.
 
-**Call shape [`apr_memcache_add_multget_key`](../db.lm2#L652):**
+**Call shape [`apr_memcache_add_multget_key`](../db.lm2#L676):**
 
 ```lm2
 db\apr_util\memcache_add_multget_key(input_data_pool input_key input_values)
@@ -5931,7 +5931,7 @@ db\apr_util\memcache_add_multget_key(input_data_pool input_key input_values)
 
 **C implementation:** [apr_memcache.c:1147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-1147)
 
-Source: [apr_memcache.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-255) · [LMX adapter: db.lm2:643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-643) · [apr_memcache.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-263) · [LMX adapter: db.lm2:643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-643)
+Source: [apr_memcache.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-255) · [LMX adapter: db.lm2:667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-667) · [apr_memcache.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-263) · [LMX adapter: db.lm2:667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-667)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5956,7 +5956,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_add_server ( apr_memcache_t * mc , apr
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_memcache_add_server`](../db.lm2#L515):**
+**Call shape [`apr_memcache_add_server`](../db.lm2#L546):**
 
 ```lm2
 db\apr_util\memcache_add_server(input_mc input_server)
@@ -5972,7 +5972,7 @@ different servers.
 
 **C implementation:** [apr_memcache.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-132)
 
-Source: [apr_memcache.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-164) · [LMX adapter: db.lm2:507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-507) · [apr_memcache.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-172) · [LMX adapter: db.lm2:507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-507)
+Source: [apr_memcache.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-164) · [LMX adapter: db.lm2:538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-538) · [apr_memcache.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-172) · [LMX adapter: db.lm2:538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-538)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5999,7 +5999,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_create ( apr_pool_t * p , apr_uint16_t
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_memcache_create`](../db.lm2#L571):**
+**Call shape [`apr_memcache_create`](../db.lm2#L601):**
 
 ```lm2
 db\apr_util\memcache_create(input_p input_max_servers input_flags input_mc)
@@ -6007,7 +6007,7 @@ db\apr_util\memcache_create(input_p input_max_servers input_flags input_mc)
 
 **C implementation:** [apr_memcache.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-448)
 
-Source: [apr_memcache.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-225) · [LMX adapter: db.lm2:559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-559) · [apr_memcache.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-232) · [LMX adapter: db.lm2:559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-559)
+Source: [apr_memcache.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-225) · [LMX adapter: db.lm2:589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-589) · [apr_memcache.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-232) · [LMX adapter: db.lm2:589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-589)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6034,7 +6034,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_decr ( apr_memcache_t * mc , const cha
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_memcache_decr`](../db.lm2#L374):**
+**Call shape [`apr_memcache_decr`](../db.lm2#L405):**
 
 ```lm2
 db\apr_util\memcache_decr(input_mc input_key input_n input_new_value)
@@ -6042,7 +6042,7 @@ db\apr_util\memcache_decr(input_mc input_key input_n input_new_value)
 
 **C implementation:** [apr_memcache.c:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-1043)
 
-Source: [apr_memcache.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-355) · [LMX adapter: db.lm2:362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-362) · [apr_memcache.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-362) · [LMX adapter: db.lm2:362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-362)
+Source: [apr_memcache.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-355) · [LMX adapter: db.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-393) · [apr_memcache.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-362) · [LMX adapter: db.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-393)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6068,7 +6068,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_delete ( apr_memcache_t * mc , const c
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_memcache_delete`](../db.lm2#L421):**
+**Call shape [`apr_memcache_delete`](../db.lm2#L452):**
 
 ```lm2
 db\apr_util\memcache_delete(input_mc input_key input_timeout)
@@ -6076,7 +6076,7 @@ db\apr_util\memcache_delete(input_mc input_key input_timeout)
 
 **C implementation:** [apr_memcache.c:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-889)
 
-Source: [apr_memcache.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-333) · [LMX adapter: db.lm2:411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-411) · [apr_memcache.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-339) · [LMX adapter: db.lm2:411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-411)
+Source: [apr_memcache.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-333) · [LMX adapter: db.lm2:442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-442) · [apr_memcache.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-339) · [LMX adapter: db.lm2:442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-442)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6101,7 +6101,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_disable_server ( apr_memcache_t * mc ,
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_memcache_disable_server`](../db.lm2#L496):**
+**Call shape [`apr_memcache_disable_server`](../db.lm2#L527):**
 
 ```lm2
 db\apr_util\memcache_disable_server(input_mc input_ms)
@@ -6109,7 +6109,7 @@ db\apr_util\memcache_disable_server(input_mc input_ms)
 
 **C implementation:** [apr_memcache.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-283)
 
-Source: [apr_memcache.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-196) · [LMX adapter: db.lm2:488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-488) · [apr_memcache.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-201) · [LMX adapter: db.lm2:488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-488)
+Source: [apr_memcache.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-196) · [LMX adapter: db.lm2:519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-519) · [apr_memcache.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-201) · [LMX adapter: db.lm2:519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-519)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6134,7 +6134,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_enable_server ( apr_memcache_t * mc , 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_memcache_enable_server`](../db.lm2#L503):**
+**Call shape [`apr_memcache_enable_server`](../db.lm2#L534):**
 
 ```lm2
 db\apr_util\memcache_enable_server(input_mc input_ms)
@@ -6142,7 +6142,7 @@ db\apr_util\memcache_enable_server(input_mc input_ms)
 
 **C implementation:** [apr_memcache.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-271)
 
-Source: [apr_memcache.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-187) · [LMX adapter: db.lm2:488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-488) · [apr_memcache.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-192) · [LMX adapter: db.lm2:488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-488)
+Source: [apr_memcache.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-187) · [LMX adapter: db.lm2:519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-519) · [apr_memcache.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-192) · [LMX adapter: db.lm2:519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-519)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6168,7 +6168,7 @@ APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server ( apr_memcache_
 
 **Result:** Server with matching Hostname and Port, or NULL if none was found.
 
-**Call shape [`apr_memcache_find_server`](../db.lm2#L406):**
+**Call shape [`apr_memcache_find_server`](../db.lm2#L437):**
 
 ```lm2
 db\apr_util\memcache_find_server(input_mc input_host input_port)
@@ -6176,7 +6176,7 @@ db\apr_util\memcache_find_server(input_mc input_host input_port)
 
 **C implementation:** [apr_memcache.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-210)
 
-Source: [apr_memcache.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-176) · [LMX adapter: db.lm2:395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-395) · [apr_memcache.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-183) · [LMX adapter: db.lm2:395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-395)
+Source: [apr_memcache.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-176) · [LMX adapter: db.lm2:426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-426) · [apr_memcache.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-183) · [LMX adapter: db.lm2:426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-426)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6201,7 +6201,7 @@ APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server_hash ( apr_memc
 
 **Result:** server that controls specified hash
 
-**Call shape [`apr_memcache_find_server_hash`](../db.lm2#L357):**
+**Call shape [`apr_memcache_find_server_hash`](../db.lm2#L388):**
 
 ```lm2
 db\apr_util\memcache_find_server_hash(input_mc input_hash)
@@ -6228,7 +6228,7 @@ see: apr_memcache_hash
 
 **C implementation:** [apr_memcache.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-149)
 
-Source: [apr_memcache.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-147) · [LMX adapter: db.lm2:348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-348) · [apr_memcache.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-154) · [LMX adapter: db.lm2:348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-348)
+Source: [apr_memcache.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-147) · [LMX adapter: db.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-379) · [apr_memcache.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-154) · [LMX adapter: db.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-379)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6254,7 +6254,7 @@ APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server_hash_default ( 
 
 **Native result:** `apr_memcache_server_t *`.
 
-**Call shape [`apr_memcache_find_server_hash_default`](../db.lm2#L209):**
+**Call shape [`apr_memcache_find_server_hash_default`](../db.lm2#L241):**
 
 ```lm2
 db\apr_util\memcache_find_server_hash_default(input_baton input_mc input_hash)
@@ -6262,7 +6262,7 @@ db\apr_util\memcache_find_server_hash_default(input_baton input_mc input_hash)
 
 **C implementation:** [apr_memcache.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-160)
 
-Source: [apr_memcache.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-157) · [LMX adapter: db.lm2:198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-198) · [apr_memcache.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-160) · [LMX adapter: db.lm2:198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-198)
+Source: [apr_memcache.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-157) · [LMX adapter: db.lm2:230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-230) · [apr_memcache.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-160) · [LMX adapter: db.lm2:230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-230)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6291,7 +6291,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_getp ( apr_memcache_t * mc , apr_pool_
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_memcache_getp`](../db.lm2#L536):**
+**Call shape [`apr_memcache_getp`](../db.lm2#L567):**
 
 ```lm2
 db\apr_util\memcache_getp(input_mc input_p input_key input_baton input_len input_flags)
@@ -6299,7 +6299,7 @@ db\apr_util\memcache_getp(input_mc input_p input_key input_baton input_len input
 
 **C implementation:** [apr_memcache.c:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-757)
 
-Source: [apr_memcache.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-237) · [LMX adapter: db.lm2:520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-520) · [apr_memcache.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-247) · [LMX adapter: db.lm2:520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-520)
+Source: [apr_memcache.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-237) · [LMX adapter: db.lm2:551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-551) · [apr_memcache.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-247) · [LMX adapter: db.lm2:551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-551)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6325,7 +6325,7 @@ APU_DECLARE ( apr_uint32_t ) apr_memcache_hash ( apr_memcache_t * mc , const cha
 
 **Result:** crc32 hash of data
 
-**Call shape [`apr_memcache_hash`](../db.lm2#L438):**
+**Call shape [`apr_memcache_hash`](../db.lm2#L469):**
 
 ```lm2
 db\apr_util\memcache_hash(input_mc input_data input_data_len)
@@ -6350,7 +6350,7 @@ Calling `run` yields a `apr_uint32_t` value that another method of the same inpu
 
 **C implementation:** [apr_memcache.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-566)
 
-Source: [apr_memcache.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-121) · [LMX adapter: db.lm2:426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-426) · [apr_memcache.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-129) · [LMX adapter: db.lm2:426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-426)
+Source: [apr_memcache.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-121) · [LMX adapter: db.lm2:457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-457) · [apr_memcache.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-129) · [LMX adapter: db.lm2:457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-457)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6376,7 +6376,7 @@ APU_DECLARE ( apr_uint32_t ) apr_memcache_hash_crc32 ( void * baton , const char
 
 **Native result:** `apr_uint32_t`.
 
-**Call shape [`apr_memcache_hash_crc32`](../db.lm2#L184):**
+**Call shape [`apr_memcache_hash_crc32`](../db.lm2#L216):**
 
 ```lm2
 db\apr_util\memcache_hash_crc32(input_baton input_data input_data_len)
@@ -6384,7 +6384,7 @@ db\apr_util\memcache_hash_crc32(input_baton input_data input_data_len)
 
 **C implementation:** [apr_memcache.c:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-542)
 
-Source: [apr_memcache.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-133) · [LMX adapter: db.lm2:173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-173) · [apr_memcache.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-136) · [LMX adapter: db.lm2:173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-173)
+Source: [apr_memcache.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-133) · [LMX adapter: db.lm2:205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-205) · [apr_memcache.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-136) · [LMX adapter: db.lm2:205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-205)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6410,7 +6410,7 @@ APU_DECLARE ( apr_uint32_t ) apr_memcache_hash_default ( void * baton , const ch
 
 **Native result:** `apr_uint32_t`.
 
-**Call shape [`apr_memcache_hash_default`](../db.lm2#L193):**
+**Call shape [`apr_memcache_hash_default`](../db.lm2#L225):**
 
 ```lm2
 db\apr_util\memcache_hash_default(input_baton input_data input_data_len)
@@ -6418,7 +6418,7 @@ db\apr_util\memcache_hash_default(input_baton input_data input_data_len)
 
 **C implementation:** [apr_memcache.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-556)
 
-Source: [apr_memcache.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-140) · [LMX adapter: db.lm2:173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-173) · [apr_memcache.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-143) · [LMX adapter: db.lm2:173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-173)
+Source: [apr_memcache.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-140) · [LMX adapter: db.lm2:205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-205) · [apr_memcache.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-143) · [LMX adapter: db.lm2:205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-205)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6445,7 +6445,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_incr ( apr_memcache_t * mc , const cha
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_memcache_incr`](../db.lm2#L390):**
+**Call shape [`apr_memcache_incr`](../db.lm2#L421):**
 
 ```lm2
 db\apr_util\memcache_incr(input_mc input_key input_n input_nv)
@@ -6453,7 +6453,7 @@ db\apr_util\memcache_incr(input_mc input_key input_n input_nv)
 
 **C implementation:** [apr_memcache.c:1028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-1028)
 
-Source: [apr_memcache.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-343) · [LMX adapter: db.lm2:378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-378) · [apr_memcache.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-350) · [LMX adapter: db.lm2:378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-378)
+Source: [apr_memcache.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-343) · [LMX adapter: db.lm2:409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-409) · [apr_memcache.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-350) · [LMX adapter: db.lm2:409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-409)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6480,7 +6480,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_multgetp ( apr_memcache_t * mc , apr_p
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_memcache_multgetp`](../db.lm2#L554):**
+**Call shape [`apr_memcache_multgetp`](../db.lm2#L584):**
 
 ```lm2
 db\apr_util\memcache_multgetp(input_mc input_temp_pool input_data_pool input_values)
@@ -6488,7 +6488,7 @@ db\apr_util\memcache_multgetp(input_mc input_temp_pool input_data_pool input_val
 
 **C implementation:** [apr_memcache.c:1206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-1206)
 
-Source: [apr_memcache.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-267) · [LMX adapter: db.lm2:541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-541) · [apr_memcache.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-277) · [LMX adapter: db.lm2:541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-541)
+Source: [apr_memcache.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-267) · [LMX adapter: db.lm2:572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-572) · [apr_memcache.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-277) · [LMX adapter: db.lm2:572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-572)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6518,7 +6518,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_replace ( apr_memcache_t * mc , const 
 **Result:** APR_SUCCESS if the key was added, APR_EEXIST if the key
 did not exist on the server.
 
-**Call shape [`apr_memcache_replace`](../db.lm2#L472):**
+**Call shape [`apr_memcache_replace`](../db.lm2#L503):**
 
 ```lm2
 db\apr_util\memcache_replace(input_mc input_key input_baton input_data_size input_timeout input_flags)
@@ -6526,7 +6526,7 @@ db\apr_util\memcache_replace(input_mc input_key input_baton input_data_size inpu
 
 **C implementation:** [apr_memcache.c:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-721)
 
-Source: [apr_memcache.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-316) · [LMX adapter: db.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-443) · [apr_memcache.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-327) · [LMX adapter: db.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-443)
+Source: [apr_memcache.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-316) · [LMX adapter: db.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-474) · [apr_memcache.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-327) · [LMX adapter: db.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-474)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6557,7 +6557,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_server_create ( apr_pool_t * p , const
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_memcache_server_create`](../db.lm2#L596):**
+**Call shape [`apr_memcache_server_create`](../db.lm2#L623):**
 
 ```lm2
 db\apr_util\memcache_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_ns)
@@ -6572,7 +6572,7 @@ see: apr_reslist_create
 
 **C implementation:** [apr_memcache.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-399)
 
-Source: [apr_memcache.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-204) · [LMX adapter: db.lm2:576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-576) · [apr_memcache.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-217) · [LMX adapter: db.lm2:576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-576)
+Source: [apr_memcache.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-204) · [LMX adapter: db.lm2:606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-606) · [apr_memcache.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-217) · [LMX adapter: db.lm2:606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-606)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6601,7 +6601,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_set ( apr_memcache_t * mc , const char
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_memcache_set`](../db.lm2#L483):**
+**Call shape [`apr_memcache_set`](../db.lm2#L514):**
 
 ```lm2
 db\apr_util\memcache_set(input_mc input_key input_baton input_data_size input_timeout input_flags)
@@ -6609,7 +6609,7 @@ db\apr_util\memcache_set(input_mc input_key input_baton input_data_size input_ti
 
 **C implementation:** [apr_memcache.c:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-691)
 
-Source: [apr_memcache.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-282) · [LMX adapter: db.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-443) · [apr_memcache.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-291) · [LMX adapter: db.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-443)
+Source: [apr_memcache.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-282) · [LMX adapter: db.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-474) · [apr_memcache.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-291) · [LMX adapter: db.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-474)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6635,7 +6635,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_stats ( apr_memcache_server_t * ms , a
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_memcache_stats`](../db.lm2#L328):**
+**Call shape [`apr_memcache_stats`](../db.lm2#L359):**
 
 ```lm2
 db\apr_util\memcache_stats(input_ms input_p input_stats)
@@ -6643,7 +6643,7 @@ db\apr_util\memcache_stats(input_ms input_p input_stats)
 
 **C implementation:** [apr_memcache.c:1687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-1687)
 
-Source: [apr_memcache.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-427) · [LMX adapter: db.lm2:318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-318) · [apr_memcache.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-433) · [LMX adapter: db.lm2:318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-318)
+Source: [apr_memcache.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-427) · [LMX adapter: db.lm2:349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-349) · [apr_memcache.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-433) · [LMX adapter: db.lm2:349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-349)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6669,7 +6669,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_version ( apr_memcache_server_t * ms ,
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_memcache_version`](../db.lm2#L343):**
+**Call shape [`apr_memcache_version`](../db.lm2#L374):**
 
 ```lm2
 db\apr_util\memcache_version(input_ms input_p input_baton)
@@ -6677,7 +6677,7 @@ db\apr_util\memcache_version(input_ms input_p input_baton)
 
 **C implementation:** [apr_memcache.c:1059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-1059)
 
-Source: [apr_memcache.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-367) · [LMX adapter: db.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-333) · [apr_memcache.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-374) · [LMX adapter: db.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-333)
+Source: [apr_memcache.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-367) · [LMX adapter: db.lm2:364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-364) · [apr_memcache.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=en#line-374) · [LMX adapter: db.lm2:364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-364)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6703,7 +6703,7 @@ APU_DECLARE ( void ) apr_optional_hook_add ( const char * szName , void ( * pfn 
 
 **Native result:** `void`.
 
-**Call shape [`apr_optional_hook_add`](../os.lm2#L1879):**
+**Call shape [`apr_optional_hook_add`](../os.lm2#L1958):**
 
 ```lm2
 os\apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc input_nOrder)
@@ -6718,7 +6718,7 @@ see: APR_OPTIONAL_HOOK
 
 **C implementation:** [apr_hooks.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-339)
 
-Source: [apr_optional_hooks.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=en#line-35) · [LMX adapter: os.lm2:1864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1864) · [apr_optional_hooks.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=en#line-48) · [LMX adapter: os.lm2:1864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1864)
+Source: [apr_optional_hooks.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=en#line-35) · [LMX adapter: os.lm2:1944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1944) · [apr_optional_hooks.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=en#line-48) · [LMX adapter: os.lm2:1944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1944)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6740,7 +6740,7 @@ APU_DECLARE ( apr_array_header_t * ) apr_optional_hook_get ( const char * szName
 
 **Result:** the hook structure for a given hook
 
-**Call shape [`apr_optional_hook_get`](../os.lm2#L1827):**
+**Call shape [`apr_optional_hook_get`](../os.lm2#L1907):**
 
 ```lm2
 os\apr_util\optional_hook_get(input_szName)
@@ -6748,7 +6748,7 @@ os\apr_util\optional_hook_get(input_szName)
 
 **C implementation:** [apr_hooks.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-324)
 
-Source: [apr_optional_hooks.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=en#line-69) · [LMX adapter: os.lm2:1821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1821) · [apr_optional_hooks.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=en#line-74) · [LMX adapter: os.lm2:1821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1821)
+Source: [apr_optional_hooks.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=en#line-69) · [LMX adapter: os.lm2:1901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1901) · [apr_optional_hooks.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=en#line-74) · [LMX adapter: os.lm2:1901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1901)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6773,7 +6773,7 @@ APU_DECLARE ( apr_status_t ) apr_password_validate ( const char * passwd , const
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_password_validate`](../hash.lm2#L91):**
+**Call shape [`apr_password_validate`](../hash.lm2#L104):**
 
 ```lm2
 hash\apr_util\password_validate(input_passwd input_hash)
@@ -6781,7 +6781,7 @@ hash\apr_util\password_validate(input_passwd input_hash)
 
 **C implementation:** [apr_passwd.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_passwd.c&lang=en#line-192)
 
-Source: [apr_md5.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-157) · [LMX adapter: hash.lm2:80](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-80) · [apr_md5.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-167) · [LMX adapter: hash.lm2:80](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-80)
+Source: [apr_md5.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-157) · [LMX adapter: hash.lm2:94](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-94) · [apr_md5.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=en#line-167) · [LMX adapter: hash.lm2:94](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-94)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6807,7 +6807,7 @@ APU_DECLARE ( apr_status_t ) apr_queue_create ( apr_queue_t * * queue , unsigned
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_queue_create`](../seq.lm2#L1872):**
+**Call shape [`apr_queue_create`](../seq.lm2#L1930):**
 
 ```lm2
 seq\apr_util\queue_create(input_queue input_queue_capacity input_a)
@@ -6815,7 +6815,7 @@ seq\apr_util\queue_create(input_queue input_queue_capacity input_a)
 
 **C implementation:** [apr_queue.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-101)
 
-Source: [apr_queue.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-49) · [LMX adapter: seq.lm2:1862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1862) · [apr_queue.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-55) · [LMX adapter: seq.lm2:1862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1862)
+Source: [apr_queue.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-49) · [LMX adapter: seq.lm2:1920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1920) · [apr_queue.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-55) · [LMX adapter: seq.lm2:1920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1920)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6839,7 +6839,7 @@ APU_DECLARE ( apr_status_t ) apr_queue_interrupt_all ( apr_queue_t * queue )
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_queue_interrupt_all`](../seq.lm2#L2054):**
+**Call shape [`apr_queue_interrupt_all`](../seq.lm2#L2110):**
 
 ```lm2
 seq\apr_util\queue_interrupt_all(input_queue)
@@ -6847,7 +6847,7 @@ seq\apr_util\queue_interrupt_all(input_queue)
 
 **C implementation:** [apr_queue.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-362)
 
-Source: [apr_queue.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-115) · [LMX adapter: seq.lm2:2048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2048) · [apr_queue.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-120) · [LMX adapter: seq.lm2:2048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2048)
+Source: [apr_queue.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-115) · [LMX adapter: seq.lm2:2104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2104) · [apr_queue.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-120) · [LMX adapter: seq.lm2:2104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2104)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6874,7 +6874,7 @@ APU_DECLARE ( apr_status_t ) apr_queue_pop ( apr_queue_t * queue , void * * data
 APR_EOF if the queue has been terminated
 APR_SUCCESS on a successful pop
 
-**Call shape [`apr_queue_pop`](../seq.lm2#L1772):**
+**Call shape [`apr_queue_pop`](../seq.lm2#L1830):**
 
 ```lm2
 seq\apr_util\queue_pop(input_queue input_data)
@@ -6882,7 +6882,7 @@ seq\apr_util\queue_pop(input_queue input_data)
 
 **C implementation:** [apr_queue.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-261)
 
-Source: [apr_queue.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-70) · [LMX adapter: seq.lm2:1762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1762) · [apr_queue.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-79) · [LMX adapter: seq.lm2:1762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1762)
+Source: [apr_queue.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-70) · [LMX adapter: seq.lm2:1820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1820) · [apr_queue.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-79) · [LMX adapter: seq.lm2:1820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1820)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6909,7 +6909,7 @@ APU_DECLARE ( apr_status_t ) apr_queue_push ( apr_queue_t * queue , void * data 
 APR_EOF the queue has been terminated
 APR_SUCCESS on a successful push
 
-**Call shape [`apr_queue_push`](../seq.lm2#L1748):**
+**Call shape [`apr_queue_push`](../seq.lm2#L1806):**
 
 ```lm2
 seq\apr_util\queue_push(input_queue input_data)
@@ -6917,7 +6917,7 @@ seq\apr_util\queue_push(input_queue input_data)
 
 **C implementation:** [apr_queue.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-148)
 
-Source: [apr_queue.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-59) · [LMX adapter: seq.lm2:1738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1738) · [apr_queue.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-68) · [LMX adapter: seq.lm2:1738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1738)
+Source: [apr_queue.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-59) · [LMX adapter: seq.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1796) · [apr_queue.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-68) · [LMX adapter: seq.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1796)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6941,7 +6941,7 @@ APU_DECLARE ( unsigned int ) apr_queue_size ( apr_queue_t * queue )
 
 **Result:** the size of the queue
 
-**Call shape [`apr_queue_size`](../seq.lm2#L2071):**
+**Call shape [`apr_queue_size`](../seq.lm2#L2127):**
 
 ```lm2
 seq\apr_util\queue_size(input_queue)
@@ -6969,7 +6969,7 @@ of the queue.
 
 **C implementation:** [apr_queue.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-251)
 
-Source: [apr_queue.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-105) · [LMX adapter: seq.lm2:2064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2064) · [apr_queue.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-113) · [LMX adapter: seq.lm2:2064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2064)
+Source: [apr_queue.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-105) · [LMX adapter: seq.lm2:2120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2120) · [apr_queue.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-113) · [LMX adapter: seq.lm2:2120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2120)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6993,7 +6993,7 @@ APU_DECLARE ( apr_status_t ) apr_queue_term ( apr_queue_t * queue )
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_queue_term`](../seq.lm2#L2060):**
+**Call shape [`apr_queue_term`](../seq.lm2#L2116):**
 
 ```lm2
 seq\apr_util\queue_term(input_queue)
@@ -7001,7 +7001,7 @@ seq\apr_util\queue_term(input_queue)
 
 **C implementation:** [apr_queue.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-379)
 
-Source: [apr_queue.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-122) · [LMX adapter: seq.lm2:2048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2048) · [apr_queue.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-128) · [LMX adapter: seq.lm2:2048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2048)
+Source: [apr_queue.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-122) · [LMX adapter: seq.lm2:2104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2104) · [apr_queue.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-128) · [LMX adapter: seq.lm2:2104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2104)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7029,7 +7029,7 @@ APR_EAGAIN the queue is empty
 APR_EOF the queue has been terminated
 APR_SUCCESS on a successful pop
 
-**Call shape [`apr_queue_trypop`](../seq.lm2#L1781):**
+**Call shape [`apr_queue_trypop`](../seq.lm2#L1839):**
 
 ```lm2
 seq\apr_util\queue_trypop(input_queue input_data)
@@ -7037,7 +7037,7 @@ seq\apr_util\queue_trypop(input_queue input_data)
 
 **C implementation:** [apr_queue.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-325)
 
-Source: [apr_queue.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-93) · [LMX adapter: seq.lm2:1762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1762) · [apr_queue.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-103) · [LMX adapter: seq.lm2:1762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1762)
+Source: [apr_queue.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-93) · [LMX adapter: seq.lm2:1820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1820) · [apr_queue.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-103) · [LMX adapter: seq.lm2:1820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1820)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7065,7 +7065,7 @@ APR_EAGAIN the queue is full
 APR_EOF the queue has been terminated
 APR_SUCCESS on a successful push
 
-**Call shape [`apr_queue_trypush`](../seq.lm2#L1757):**
+**Call shape [`apr_queue_trypush`](../seq.lm2#L1815):**
 
 ```lm2
 seq\apr_util\queue_trypush(input_queue input_data)
@@ -7073,7 +7073,7 @@ seq\apr_util\queue_trypush(input_queue input_data)
 
 **C implementation:** [apr_queue.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-211)
 
-Source: [apr_queue.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-81) · [LMX adapter: seq.lm2:1738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1738) · [apr_queue.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-91) · [LMX adapter: seq.lm2:1738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1738)
+Source: [apr_queue.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-81) · [LMX adapter: seq.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1796) · [apr_queue.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=en#line-91) · [LMX adapter: seq.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1796)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7098,7 +7098,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_add_server ( apr_redis_t * rc , apr_redis
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_redis_add_server`](../db.lm2#L16724):**
+**Call shape [`apr_redis_add_server`](../db.lm2#L17096):**
 
 ```lm2
 db\redis\apr_util\redis_add_server(input_rc input_server)
@@ -7114,7 +7114,7 @@ different servers.
 
 **C implementation:** [apr_redis.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-143)
 
-Source: [apr_redis.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-176) · [LMX adapter: db.lm2:16716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16716) · [apr_redis.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-184) · [LMX adapter: db.lm2:16716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16716)
+Source: [apr_redis.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-176) · [LMX adapter: db.lm2:17088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17088) · [apr_redis.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-184) · [LMX adapter: db.lm2:17088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17088)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7141,7 +7141,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_create ( apr_pool_t * p , apr_uint16_t ma
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_redis_create`](../db.lm2#L16461):**
+**Call shape [`apr_redis_create`](../db.lm2#L16838):**
 
 ```lm2
 db\redis\apr_util\redis_create(input_p input_max_servers input_flags input_rc)
@@ -7149,7 +7149,7 @@ db\redis\apr_util\redis_create(input_p input_max_servers input_flags input_rc)
 
 **C implementation:** [apr_redis.c:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-483)
 
-Source: [apr_redis.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-239) · [LMX adapter: db.lm2:16449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16449) · [apr_redis.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-246) · [LMX adapter: db.lm2:16449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16449)
+Source: [apr_redis.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-239) · [LMX adapter: db.lm2:16826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16826) · [apr_redis.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-246) · [LMX adapter: db.lm2:16826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16826)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7176,7 +7176,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_decr ( apr_redis_t * rc , const char * ke
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_redis_decr`](../db.lm2#L16557):**
+**Call shape [`apr_redis_decr`](../db.lm2#L16930):**
 
 ```lm2
 db\redis\apr_util\redis_decr(input_rc input_key input_inc input_new_value)
@@ -7184,7 +7184,7 @@ db\redis\apr_util\redis_decr(input_rc input_key input_inc input_new_value)
 
 **C implementation:** [apr_redis.c:1403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1403)
 
-Source: [apr_redis.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-339) · [LMX adapter: db.lm2:16545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16545) · [apr_redis.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-346) · [LMX adapter: db.lm2:16545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16545)
+Source: [apr_redis.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-339) · [LMX adapter: db.lm2:16918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16918) · [apr_redis.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-346) · [LMX adapter: db.lm2:16918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16918)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7210,7 +7210,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_delete ( apr_redis_t * rc , const char * 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_redis_delete`](../db.lm2#L16597):**
+**Call shape [`apr_redis_delete`](../db.lm2#L16970):**
 
 ```lm2
 db\redis\apr_util\redis_delete(input_rc input_key input_timeout)
@@ -7218,7 +7218,7 @@ db\redis\apr_util\redis_delete(input_rc input_key input_timeout)
 
 **C implementation:** [apr_redis.c:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1030)
 
-Source: [apr_redis.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-298) · [LMX adapter: db.lm2:16587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16587) · [apr_redis.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-304) · [LMX adapter: db.lm2:16587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16587)
+Source: [apr_redis.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-298) · [LMX adapter: db.lm2:16960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16960) · [apr_redis.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-304) · [LMX adapter: db.lm2:16960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16960)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7243,7 +7243,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_disable_server ( apr_redis_t * rc , apr_r
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_redis_disable_server`](../db.lm2#L16705):**
+**Call shape [`apr_redis_disable_server`](../db.lm2#L17077):**
 
 ```lm2
 db\redis\apr_util\redis_disable_server(input_rc input_rs)
@@ -7251,7 +7251,7 @@ db\redis\apr_util\redis_disable_server(input_rc input_rs)
 
 **C implementation:** [apr_redis.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-297)
 
-Source: [apr_redis.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-208) · [LMX adapter: db.lm2:16697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16697) · [apr_redis.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-213) · [LMX adapter: db.lm2:16697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16697)
+Source: [apr_redis.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-208) · [LMX adapter: db.lm2:17069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17069) · [apr_redis.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-213) · [LMX adapter: db.lm2:17069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17069)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7276,7 +7276,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_enable_server ( apr_redis_t * rc , apr_re
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_redis_enable_server`](../db.lm2#L16712):**
+**Call shape [`apr_redis_enable_server`](../db.lm2#L17084):**
 
 ```lm2
 db\redis\apr_util\redis_enable_server(input_rc input_rs)
@@ -7284,7 +7284,7 @@ db\redis\apr_util\redis_enable_server(input_rc input_rs)
 
 **C implementation:** [apr_redis.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-285)
 
-Source: [apr_redis.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-199) · [LMX adapter: db.lm2:16697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16697) · [apr_redis.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-204) · [LMX adapter: db.lm2:16697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16697)
+Source: [apr_redis.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-199) · [LMX adapter: db.lm2:17069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17069) · [apr_redis.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-204) · [LMX adapter: db.lm2:17069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17069)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7310,7 +7310,7 @@ APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server ( apr_redis_t * rc , 
 
 **Result:** Server with matching Hostname and Port, or NULL if none was found.
 
-**Call shape [`apr_redis_find_server`](../db.lm2#L16582):**
+**Call shape [`apr_redis_find_server`](../db.lm2#L16955):**
 
 ```lm2
 db\redis\apr_util\redis_find_server(input_rc input_host input_port)
@@ -7318,7 +7318,7 @@ db\redis\apr_util\redis_find_server(input_rc input_host input_port)
 
 **C implementation:** [apr_redis.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-219)
 
-Source: [apr_redis.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-188) · [LMX adapter: db.lm2:16571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16571) · [apr_redis.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-195) · [LMX adapter: db.lm2:16571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16571)
+Source: [apr_redis.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-188) · [LMX adapter: db.lm2:16944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16944) · [apr_redis.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-195) · [LMX adapter: db.lm2:16944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16944)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7343,7 +7343,7 @@ APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server_hash ( apr_redis_t * 
 
 **Result:** server that controls specified hash
 
-**Call shape [`apr_redis_find_server_hash`](../db.lm2#L16540):**
+**Call shape [`apr_redis_find_server_hash`](../db.lm2#L16913):**
 
 ```lm2
 db\redis\apr_util\redis_find_server_hash(input_rc input_hash)
@@ -7370,7 +7370,7 @@ see: apr_redis_hash
 
 **C implementation:** [apr_redis.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-158)
 
-Source: [apr_redis.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-159) · [LMX adapter: db.lm2:16531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16531) · [apr_redis.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-166) · [LMX adapter: db.lm2:16531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16531)
+Source: [apr_redis.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-159) · [LMX adapter: db.lm2:16904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16904) · [apr_redis.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-166) · [LMX adapter: db.lm2:16904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16904)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7396,7 +7396,7 @@ APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server_hash_default ( void *
 
 **Native result:** `apr_redis_server_t *`.
 
-**Call shape [`apr_redis_find_server_hash_default`](../db.lm2#L16444):**
+**Call shape [`apr_redis_find_server_hash_default`](../db.lm2#L16821):**
 
 ```lm2
 db\redis\apr_util\redis_find_server_hash_default(input_baton input_rc input_hash)
@@ -7404,7 +7404,7 @@ db\redis\apr_util\redis_find_server_hash_default(input_baton input_rc input_hash
 
 **C implementation:** [apr_redis.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-169)
 
-Source: [apr_redis.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-169) · [LMX adapter: db.lm2:16433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16433) · [apr_redis.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-172) · [LMX adapter: db.lm2:16433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16433)
+Source: [apr_redis.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-169) · [LMX adapter: db.lm2:16810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16810) · [apr_redis.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-172) · [LMX adapter: db.lm2:16810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16810)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7433,7 +7433,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_getp ( apr_redis_t * rc , apr_pool_t * p 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_redis_getp`](../db.lm2#L16675):**
+**Call shape [`apr_redis_getp`](../db.lm2#L17048):**
 
 ```lm2
 db\redis\apr_util\redis_getp(input_rc input_p input_key input_baton input_len input_flags)
@@ -7441,7 +7441,7 @@ db\redis\apr_util\redis_getp(input_rc input_p input_key input_baton input_len in
 
 **C implementation:** [apr_redis.c:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-938)
 
-Source: [apr_redis.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-251) · [LMX adapter: db.lm2:16659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16659) · [apr_redis.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-261) · [LMX adapter: db.lm2:16659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16659)
+Source: [apr_redis.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-251) · [LMX adapter: db.lm2:17032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17032) · [apr_redis.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-261) · [LMX adapter: db.lm2:17032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17032)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7467,7 +7467,7 @@ APU_DECLARE ( apr_uint32_t ) apr_redis_hash ( apr_redis_t * rc , const char * da
 
 **Result:** crc32 hash of data
 
-**Call shape [`apr_redis_hash`](../db.lm2#L16614):**
+**Call shape [`apr_redis_hash`](../db.lm2#L16987):**
 
 ```lm2
 db\redis\apr_util\redis_hash(input_rc input_data input_data_len)
@@ -7475,7 +7475,7 @@ db\redis\apr_util\redis_hash(input_rc input_data input_data_len)
 
 **C implementation:** [apr_redis.c:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-603)
 
-Source: [apr_redis.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-133) · [LMX adapter: db.lm2:16602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16602) · [apr_redis.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-141) · [LMX adapter: db.lm2:16602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16602)
+Source: [apr_redis.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-133) · [LMX adapter: db.lm2:16975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16975) · [apr_redis.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-141) · [LMX adapter: db.lm2:16975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16975)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7501,7 +7501,7 @@ APU_DECLARE ( apr_uint32_t ) apr_redis_hash_crc32 ( void * baton , const char * 
 
 **Native result:** `apr_uint32_t`.
 
-**Call shape [`apr_redis_hash_crc32`](../db.lm2#L16419):**
+**Call shape [`apr_redis_hash_crc32`](../db.lm2#L16796):**
 
 ```lm2
 db\redis\apr_util\redis_hash_crc32(input_baton input_data input_data_len)
@@ -7509,7 +7509,7 @@ db\redis\apr_util\redis_hash_crc32(input_baton input_data input_data_len)
 
 **C implementation:** [apr_redis.c:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-579)
 
-Source: [apr_redis.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-145) · [LMX adapter: db.lm2:16408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16408) · [apr_redis.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-148) · [LMX adapter: db.lm2:16408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16408)
+Source: [apr_redis.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-145) · [LMX adapter: db.lm2:16785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16785) · [apr_redis.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-148) · [LMX adapter: db.lm2:16785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16785)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7535,7 +7535,7 @@ APU_DECLARE ( apr_uint32_t ) apr_redis_hash_default ( void * baton , const char 
 
 **Native result:** `apr_uint32_t`.
 
-**Call shape [`apr_redis_hash_default`](../db.lm2#L16428):**
+**Call shape [`apr_redis_hash_default`](../db.lm2#L16805):**
 
 ```lm2
 db\redis\apr_util\redis_hash_default(input_baton input_data input_data_len)
@@ -7543,7 +7543,7 @@ db\redis\apr_util\redis_hash_default(input_baton input_data input_data_len)
 
 **C implementation:** [apr_redis.c:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-593)
 
-Source: [apr_redis.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-152) · [LMX adapter: db.lm2:16408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16408) · [apr_redis.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-155) · [LMX adapter: db.lm2:16408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16408)
+Source: [apr_redis.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-152) · [LMX adapter: db.lm2:16785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16785) · [apr_redis.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-155) · [LMX adapter: db.lm2:16785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16785)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7570,7 +7570,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_incr ( apr_redis_t * rc , const char * ke
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_redis_incr`](../db.lm2#L16566):**
+**Call shape [`apr_redis_incr`](../db.lm2#L16939):**
 
 ```lm2
 db\redis\apr_util\redis_incr(input_rc input_key input_inc input_new_value)
@@ -7578,7 +7578,7 @@ db\redis\apr_util\redis_incr(input_rc input_key input_inc input_new_value)
 
 **C implementation:** [apr_redis.c:1397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1397)
 
-Source: [apr_redis.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-328) · [LMX adapter: db.lm2:16545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16545) · [apr_redis.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-335) · [LMX adapter: db.lm2:16545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16545)
+Source: [apr_redis.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-328) · [LMX adapter: db.lm2:16918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16918) · [apr_redis.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-335) · [LMX adapter: db.lm2:16918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16918)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7604,7 +7604,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_info ( apr_redis_server_t * rs , apr_pool
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_redis_info`](../db.lm2#L16518):**
+**Call shape [`apr_redis_info`](../db.lm2#L16891):**
 
 ```lm2
 db\redis\apr_util\redis_info(input_rs input_p input_baton)
@@ -7612,7 +7612,7 @@ db\redis\apr_util\redis_info(input_rs input_p input_baton)
 
 **C implementation:** [apr_redis.c:1159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1159)
 
-Source: [apr_redis.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-318) · [LMX adapter: db.lm2:16508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16508) · [apr_redis.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-324) · [LMX adapter: db.lm2:16508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16508)
+Source: [apr_redis.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-318) · [LMX adapter: db.lm2:16881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16881) · [apr_redis.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-324) · [LMX adapter: db.lm2:16881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16881)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7639,7 +7639,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_multgetp ( apr_redis_t * rc , apr_pool_t 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_redis_multgetp`](../db.lm2#L16692):**
+**Call shape [`apr_redis_multgetp`](../db.lm2#L17064):**
 
 ```lm2
 db\redis\apr_util\redis_multgetp(input_rc input_temp_pool input_data_pool input_values)
@@ -7647,7 +7647,7 @@ db\redis\apr_util\redis_multgetp(input_rc input_temp_pool input_data_pool input_
 
 **C implementation:** [apr_redis.c:1409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1409)
 
-Source: [apr_redis.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-358) · [LMX adapter: db.lm2:16680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16680) · [apr_redis.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-368) · [LMX adapter: db.lm2:16680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16680)
+Source: [apr_redis.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-358) · [LMX adapter: db.lm2:17053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17053) · [apr_redis.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-368) · [LMX adapter: db.lm2:17053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17053)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7671,7 +7671,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_ping ( apr_redis_server_t * rs )
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_redis_ping`](../db.lm2#L16735):**
+**Call shape [`apr_redis_ping`](../db.lm2#L17107):**
 
 ```lm2
 db\redis\apr_util\redis_ping(input_rs)
@@ -7679,7 +7679,7 @@ db\redis\apr_util\redis_ping(input_rs)
 
 **C implementation:** [apr_redis.c:1112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1112)
 
-Source: [apr_redis.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-352) · [LMX adapter: db.lm2:16729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16729) · [apr_redis.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-356) · [LMX adapter: db.lm2:16729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16729)
+Source: [apr_redis.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-352) · [LMX adapter: db.lm2:17101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17101) · [apr_redis.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-356) · [LMX adapter: db.lm2:17101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17101)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7711,7 +7711,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_server_create ( apr_pool_t * p , const ch
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_redis_server_create`](../db.lm2#L16488):**
+**Call shape [`apr_redis_server_create`](../db.lm2#L16861):**
 
 ```lm2
 db\redis\apr_util\redis_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_rwto input_ns)
@@ -7726,7 +7726,7 @@ see: apr_reslist_create
 
 **C implementation:** [apr_redis.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-425)
 
-Source: [apr_redis.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-216) · [LMX adapter: db.lm2:16466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16466) · [apr_redis.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-230) · [LMX adapter: db.lm2:16466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16466)
+Source: [apr_redis.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-216) · [LMX adapter: db.lm2:16843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16843) · [apr_redis.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-230) · [LMX adapter: db.lm2:16843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16843)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7754,7 +7754,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_set ( apr_redis_t * rc , const char * key
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_redis_set`](../db.lm2#L16633):**
+**Call shape [`apr_redis_set`](../db.lm2#L17006):**
 
 ```lm2
 db\redis\apr_util\redis_set(input_rc input_key input_baton input_data_size input_flags)
@@ -7762,7 +7762,7 @@ db\redis\apr_util\redis_set(input_rc input_key input_baton input_data_size input
 
 **C implementation:** [apr_redis.c:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-639)
 
-Source: [apr_redis.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-268) · [LMX adapter: db.lm2:16619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16619) · [apr_redis.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-276) · [LMX adapter: db.lm2:16619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16619)
+Source: [apr_redis.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-268) · [LMX adapter: db.lm2:16992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16992) · [apr_redis.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-276) · [LMX adapter: db.lm2:16992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16992)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7791,7 +7791,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_setex ( apr_redis_t * rc , const char * k
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_redis_setex`](../db.lm2#L16654):**
+**Call shape [`apr_redis_setex`](../db.lm2#L17027):**
 
 ```lm2
 db\redis\apr_util\redis_setex(input_rc input_key input_baton input_data_size input_timeout input_flags)
@@ -7799,7 +7799,7 @@ db\redis\apr_util\redis_setex(input_rc input_key input_baton input_data_size inp
 
 **C implementation:** [apr_redis.c:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-740)
 
-Source: [apr_redis.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-282) · [LMX adapter: db.lm2:16638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16638) · [apr_redis.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-291) · [LMX adapter: db.lm2:16638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16638)
+Source: [apr_redis.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-282) · [LMX adapter: db.lm2:17011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17011) · [apr_redis.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-291) · [LMX adapter: db.lm2:17011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17011)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7825,7 +7825,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_stats ( apr_redis_server_t * rs , apr_poo
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_redis_stats`](../db.lm2#L16503):**
+**Call shape [`apr_redis_stats`](../db.lm2#L16876):**
 
 ```lm2
 db\redis\apr_util\redis_stats(input_rs input_p input_stats)
@@ -7833,7 +7833,7 @@ db\redis\apr_util\redis_stats(input_rs input_p input_stats)
 
 **C implementation:** [apr_redis.c:1520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1520)
 
-Source: [apr_redis.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-443) · [LMX adapter: db.lm2:16493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16493) · [apr_redis.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-449) · [LMX adapter: db.lm2:16493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16493)
+Source: [apr_redis.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-443) · [LMX adapter: db.lm2:16866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16866) · [apr_redis.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-449) · [LMX adapter: db.lm2:16866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16866)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7859,7 +7859,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_version ( apr_redis_server_t * rs , apr_p
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_redis_version`](../db.lm2#L16526):**
+**Call shape [`apr_redis_version`](../db.lm2#L16899):**
 
 ```lm2
 db\redis\apr_util\redis_version(input_rs input_p input_baton)
@@ -7867,7 +7867,7 @@ db\redis\apr_util\redis_version(input_rs input_p input_baton)
 
 **C implementation:** [apr_redis.c:1221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1221)
 
-Source: [apr_redis.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-308) · [LMX adapter: db.lm2:16508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16508) · [apr_redis.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-314) · [LMX adapter: db.lm2:16508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16508)
+Source: [apr_redis.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-308) · [LMX adapter: db.lm2:16881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16881) · [apr_redis.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=en#line-314) · [LMX adapter: db.lm2:16881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16881)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7892,7 +7892,7 @@ APU_DECLARE ( apr_status_t ) apr_reslist_acquire ( apr_reslist_t * reslist , voi
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_reslist_acquire`](../seq.lm2#L1843):**
+**Call shape [`apr_reslist_acquire`](../seq.lm2#L1901):**
 
 ```lm2
 seq\apr_util\reslist_acquire(input_reslist input_resource)
@@ -7900,7 +7900,7 @@ seq\apr_util\reslist_acquire(input_reslist input_resource)
 
 **C implementation:** [apr_reslist.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-330)
 
-Source: [apr_reslist.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-110) · [LMX adapter: seq.lm2:1834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1834) · [apr_reslist.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-118) · [LMX adapter: seq.lm2:1834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1834)
+Source: [apr_reslist.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-110) · [LMX adapter: seq.lm2:1892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1892) · [apr_reslist.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-118) · [LMX adapter: seq.lm2:1892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1892)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7924,7 +7924,7 @@ APU_DECLARE ( apr_uint32_t ) apr_reslist_acquired_count ( apr_reslist_t * reslis
 
 **Native result:** `apr_uint32_t`.
 
-**Call shape [`apr_reslist_acquired_count`](../seq.lm2#L2102):**
+**Call shape [`apr_reslist_acquired_count`](../seq.lm2#L2158):**
 
 ```lm2
 seq\apr_util\reslist_acquired_count(input_reslist)
@@ -7932,7 +7932,7 @@ seq\apr_util\reslist_acquired_count(input_reslist)
 
 **C implementation:** [apr_reslist.c:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-439)
 
-Source: [apr_reslist.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-138) · [LMX adapter: seq.lm2:2096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2096) · [apr_reslist.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-142) · [LMX adapter: seq.lm2:2096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2096)
+Source: [apr_reslist.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-138) · [LMX adapter: seq.lm2:2152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2152) · [apr_reslist.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-142) · [LMX adapter: seq.lm2:2152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2152)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7955,7 +7955,7 @@ APU_DECLARE ( void ) apr_reslist_cleanup_order_set ( apr_reslist_t * reslist , a
 
 **Native result:** `void`.
 
-**Call shape [`apr_reslist_cleanup_order_set`](../seq.lm2#L1808):**
+**Call shape [`apr_reslist_cleanup_order_set`](../seq.lm2#L1866):**
 
 ```lm2
 seq\apr_util\reslist_cleanup_order_set(input_reslist input_mode)
@@ -7963,7 +7963,7 @@ seq\apr_util\reslist_cleanup_order_set(input_reslist input_mode)
 
 **C implementation:** [apr_reslist.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-470)
 
-Source: [apr_reslist.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-161) · [LMX adapter: seq.lm2:1798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1798) · [apr_reslist.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-174) · [LMX adapter: seq.lm2:1798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1798)
+Source: [apr_reslist.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-161) · [LMX adapter: seq.lm2:1856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1856) · [apr_reslist.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-174) · [LMX adapter: seq.lm2:1856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1856)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7995,7 +7995,7 @@ APU_DECLARE ( apr_status_t ) apr_reslist_create ( apr_reslist_t * * reslist , in
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_reslist_create`](../seq.lm2#L1904):**
+**Call shape [`apr_reslist_create`](../seq.lm2#L1960):**
 
 ```lm2
 seq\apr_util\reslist_create(input_reslist input_min input_smax input_hmax input_ttl input_con input_de input_params input_pool)
@@ -8003,7 +8003,7 @@ seq\apr_util\reslist_create(input_reslist input_min input_smax input_hmax input_
 
 **C implementation:** [apr_reslist.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-255)
 
-Source: [apr_reslist.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-66) · [LMX adapter: seq.lm2:1877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1877) · [apr_reslist.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-89) · [LMX adapter: seq.lm2:1877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1877)
+Source: [apr_reslist.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-66) · [LMX adapter: seq.lm2:1935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1935) · [apr_reslist.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-89) · [LMX adapter: seq.lm2:1935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1935)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8027,7 +8027,7 @@ APU_DECLARE ( apr_status_t ) apr_reslist_destroy ( apr_reslist_t * reslist )
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_reslist_destroy`](../seq.lm2#L2085):**
+**Call shape [`apr_reslist_destroy`](../seq.lm2#L2141):**
 
 ```lm2
 seq\apr_util\reslist_destroy(input_reslist)
@@ -8035,7 +8035,7 @@ seq\apr_util\reslist_destroy(input_reslist)
 
 **C implementation:** [apr_reslist.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-325)
 
-Source: [apr_reslist.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-97) · [LMX adapter: seq.lm2:2076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2076) · [apr_reslist.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-108) · [LMX adapter: seq.lm2:2076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2076)
+Source: [apr_reslist.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-97) · [LMX adapter: seq.lm2:2132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2132) · [apr_reslist.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-108) · [LMX adapter: seq.lm2:2132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2132)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8060,7 +8060,7 @@ APU_DECLARE ( apr_status_t ) apr_reslist_invalidate ( apr_reslist_t * reslist , 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_reslist_invalidate`](../seq.lm2#L1822):**
+**Call shape [`apr_reslist_invalidate`](../seq.lm2#L1880):**
 
 ```lm2
 seq\apr_util\reslist_invalidate(input_reslist input_resource)
@@ -8068,7 +8068,7 @@ seq\apr_util\reslist_invalidate(input_reslist input_resource)
 
 **C implementation:** [apr_reslist.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-454)
 
-Source: [apr_reslist.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-144) · [LMX adapter: seq.lm2:1813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1813) · [apr_reslist.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-151) · [LMX adapter: seq.lm2:1813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1813)
+Source: [apr_reslist.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-144) · [LMX adapter: seq.lm2:1871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1871) · [apr_reslist.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-151) · [LMX adapter: seq.lm2:1871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1871)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8092,7 +8092,7 @@ APU_DECLARE ( apr_status_t ) apr_reslist_maintain ( apr_reslist_t * reslist )
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_reslist_maintain`](../seq.lm2#L2092):**
+**Call shape [`apr_reslist_maintain`](../seq.lm2#L2148):**
 
 ```lm2
 seq\apr_util\reslist_maintain(input_reslist)
@@ -8100,7 +8100,7 @@ seq\apr_util\reslist_maintain(input_reslist)
 
 **C implementation:** [apr_reslist.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-178)
 
-Source: [apr_reslist.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-154) · [LMX adapter: seq.lm2:2076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2076) · [apr_reslist.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-159) · [LMX adapter: seq.lm2:2076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2076)
+Source: [apr_reslist.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-154) · [LMX adapter: seq.lm2:2132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2132) · [apr_reslist.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-159) · [LMX adapter: seq.lm2:2132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2132)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8125,7 +8125,7 @@ APU_DECLARE ( apr_status_t ) apr_reslist_release ( apr_reslist_t * reslist , voi
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_reslist_release`](../seq.lm2#L1829):**
+**Call shape [`apr_reslist_release`](../seq.lm2#L1887):**
 
 ```lm2
 seq\apr_util\reslist_release(input_reslist input_resource)
@@ -8133,7 +8133,7 @@ seq\apr_util\reslist_release(input_reslist input_resource)
 
 **C implementation:** [apr_reslist.c:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-414)
 
-Source: [apr_reslist.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-121) · [LMX adapter: seq.lm2:1813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1813) · [apr_reslist.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-126) · [LMX adapter: seq.lm2:1813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1813)
+Source: [apr_reslist.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-121) · [LMX adapter: seq.lm2:1871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1871) · [apr_reslist.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-126) · [LMX adapter: seq.lm2:1871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1871)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8156,7 +8156,7 @@ APU_DECLARE ( void ) apr_reslist_timeout_set ( apr_reslist_t * reslist , apr_int
 
 **Native result:** `void`.
 
-**Call shape [`apr_reslist_timeout_set`](../seq.lm2#L1793):**
+**Call shape [`apr_reslist_timeout_set`](../seq.lm2#L1851):**
 
 ```lm2
 seq\apr_util\reslist_timeout_set(input_reslist input_timeout)
@@ -8164,7 +8164,7 @@ seq\apr_util\reslist_timeout_set(input_reslist input_timeout)
 
 **C implementation:** [apr_reslist.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-433)
 
-Source: [apr_reslist.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-129) · [LMX adapter: seq.lm2:1786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1786) · [apr_reslist.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-135) · [LMX adapter: seq.lm2:1786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1786)
+Source: [apr_reslist.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-129) · [LMX adapter: seq.lm2:1844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1844) · [apr_reslist.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=en#line-135) · [LMX adapter: seq.lm2:1844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-1844)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8189,7 +8189,7 @@ APU_DECLARE ( void * ) apr_rmm_addr_get ( apr_rmm_t * rmm , apr_rmm_off_t entity
 
 **Result:** address The address, aligned with APR_ALIGN_DEFAULT.
 
-**Call shape [`apr_rmm_addr_get`](../os.lm2#L4417):**
+**Call shape [`apr_rmm_addr_get`](../os.lm2#L4587):**
 
 ```lm2
 os\memory\apr_util\rmm_addr_get(input_rmm input_entity)
@@ -8209,7 +8209,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [apr_rmm.c:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=en#line-434)
 
-Source: [apr_rmm.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-111) · [LMX adapter: os.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4408) · [apr_rmm.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-117) · [LMX adapter: os.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4408)
+Source: [apr_rmm.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-111) · [LMX adapter: os.lm2:4578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4578) · [apr_rmm.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-117) · [LMX adapter: os.lm2:4578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4578)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8236,7 +8236,7 @@ APU_DECLARE ( apr_status_t ) apr_rmm_attach ( apr_rmm_t * * rmm , apr_anylock_t 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_rmm_attach`](../os.lm2#L4502):**
+**Call shape [`apr_rmm_attach`](../os.lm2#L4672):**
 
 ```lm2
 os\memory\apr_util\rmm_attach(input_rmm input_lock input_membuf input_cont)
@@ -8244,7 +8244,7 @@ os\memory\apr_util\rmm_attach(input_rmm input_lock input_membuf input_cont)
 
 **C implementation:** [apr_rmm.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=en#line-281)
 
-Source: [apr_rmm.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-66) · [LMX adapter: os.lm2:4490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4490) · [apr_rmm.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-73) · [LMX adapter: os.lm2:4490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4490)
+Source: [apr_rmm.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-66) · [LMX adapter: os.lm2:4660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4660) · [apr_rmm.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-73) · [LMX adapter: os.lm2:4660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4660)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8269,7 +8269,7 @@ APU_DECLARE ( apr_rmm_off_t ) apr_rmm_calloc ( apr_rmm_t * rmm , apr_size_t reqs
 
 **Native result:** `apr_rmm_off_t`.
 
-**Call shape [`apr_rmm_calloc`](../os.lm2#L4430):**
+**Call shape [`apr_rmm_calloc`](../os.lm2#L4600):**
 
 ```lm2
 os\memory\apr_util\rmm_calloc(input_rmm input_reqsize)
@@ -8277,7 +8277,7 @@ os\memory\apr_util\rmm_calloc(input_rmm input_reqsize)
 
 **C implementation:** [apr_rmm.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=en#line-330)
 
-Source: [apr_rmm.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-97) · [LMX adapter: os.lm2:4422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4422) · [apr_rmm.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-102) · [LMX adapter: os.lm2:4422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4422)
+Source: [apr_rmm.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-97) · [LMX adapter: os.lm2:4592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4592) · [apr_rmm.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-102) · [LMX adapter: os.lm2:4592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4592)
 
 **Further reading:** [DevDocs: calloc (related C operation)](https://devdocs.io/c/memory/calloc) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8301,7 +8301,7 @@ APU_DECLARE ( apr_status_t ) apr_rmm_destroy ( apr_rmm_t * rmm )
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_rmm_destroy`](../os.lm2#L4513):**
+**Call shape [`apr_rmm_destroy`](../os.lm2#L4683):**
 
 ```lm2
 os\memory\apr_util\rmm_destroy(input_rmm)
@@ -8321,7 +8321,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 **C implementation:** [apr_rmm.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=en#line-248)
 
-Source: [apr_rmm.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-60) · [LMX adapter: os.lm2:4507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4507) · [apr_rmm.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-64) · [LMX adapter: os.lm2:4507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4507)
+Source: [apr_rmm.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-60) · [LMX adapter: os.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4677) · [apr_rmm.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-64) · [LMX adapter: os.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4677)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8345,7 +8345,7 @@ APU_DECLARE ( apr_status_t ) apr_rmm_detach ( apr_rmm_t * rmm )
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_rmm_detach`](../os.lm2#L4519):**
+**Call shape [`apr_rmm_detach`](../os.lm2#L4689):**
 
 ```lm2
 os\memory\apr_util\rmm_detach(input_rmm)
@@ -8353,7 +8353,7 @@ os\memory\apr_util\rmm_detach(input_rmm)
 
 **C implementation:** [apr_rmm.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=en#line-301)
 
-Source: [apr_rmm.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-76) · [LMX adapter: os.lm2:4507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4507) · [apr_rmm.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-80) · [LMX adapter: os.lm2:4507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4507)
+Source: [apr_rmm.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-76) · [LMX adapter: os.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4677) · [apr_rmm.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-80) · [LMX adapter: os.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4677)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8378,7 +8378,7 @@ APU_DECLARE ( apr_status_t ) apr_rmm_free ( apr_rmm_t * rmm , apr_rmm_off_t enti
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_rmm_free`](../os.lm2#L4404):**
+**Call shape [`apr_rmm_free`](../os.lm2#L4574):**
 
 ```lm2
 os\memory\apr_util\rmm_free(input_rmm input_entity)
@@ -8386,7 +8386,7 @@ os\memory\apr_util\rmm_free(input_rmm input_entity)
 
 **C implementation:** [apr_rmm.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=en#line-386)
 
-Source: [apr_rmm.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-104) · [LMX adapter: os.lm2:4396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4396) · [apr_rmm.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-109) · [LMX adapter: os.lm2:4396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4396)
+Source: [apr_rmm.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-104) · [LMX adapter: os.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4566) · [apr_rmm.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-109) · [LMX adapter: os.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4566)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8414,7 +8414,7 @@ APU_DECLARE ( apr_status_t ) apr_rmm_init ( apr_rmm_t * * rmm , apr_anylock_t * 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_rmm_init`](../os.lm2#L4485):**
+**Call shape [`apr_rmm_init`](../os.lm2#L4655):**
 
 ```lm2
 os\memory\apr_util\rmm_init(input_rmm input_lock input_membuf input_memsize input_cont)
@@ -8422,7 +8422,7 @@ os\memory\apr_util\rmm_init(input_rmm input_lock input_membuf input_memsize inpu
 
 **C implementation:** [apr_rmm.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=en#line-213)
 
-Source: [apr_rmm.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-45) · [LMX adapter: os.lm2:4470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4470) · [apr_rmm.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-56) · [LMX adapter: os.lm2:4470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4470)
+Source: [apr_rmm.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-45) · [LMX adapter: os.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4640) · [apr_rmm.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-56) · [LMX adapter: os.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4640)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8447,7 +8447,7 @@ APU_DECLARE ( apr_rmm_off_t ) apr_rmm_malloc ( apr_rmm_t * rmm , apr_size_t reqs
 
 **Native result:** `apr_rmm_off_t`.
 
-**Call shape [`apr_rmm_malloc`](../os.lm2#L4437):**
+**Call shape [`apr_rmm_malloc`](../os.lm2#L4607):**
 
 ```lm2
 os\memory\apr_util\rmm_malloc(input_rmm input_reqsize)
@@ -8455,7 +8455,7 @@ os\memory\apr_util\rmm_malloc(input_rmm input_reqsize)
 
 **C implementation:** [apr_rmm.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=en#line-307)
 
-Source: [apr_rmm.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-82) · [LMX adapter: os.lm2:4422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4422) · [apr_rmm.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-87) · [LMX adapter: os.lm2:4422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4422)
+Source: [apr_rmm.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-82) · [LMX adapter: os.lm2:4592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4592) · [apr_rmm.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-87) · [LMX adapter: os.lm2:4592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4592)
 
 **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8480,7 +8480,7 @@ APU_DECLARE ( apr_rmm_off_t ) apr_rmm_offset_get ( apr_rmm_t * rmm , void * enti
 
 **Native result:** `apr_rmm_off_t`.
 
-**Call shape [`apr_rmm_offset_get`](../os.lm2#L4450):**
+**Call shape [`apr_rmm_offset_get`](../os.lm2#L4620):**
 
 ```lm2
 os\memory\apr_util\rmm_offset_get(input_rmm input_entity)
@@ -8488,7 +8488,7 @@ os\memory\apr_util\rmm_offset_get(input_rmm input_entity)
 
 **C implementation:** [apr_rmm.c:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=en#line-441)
 
-Source: [apr_rmm.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-119) · [LMX adapter: os.lm2:4442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4442) · [apr_rmm.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-124) · [LMX adapter: os.lm2:4442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4442)
+Source: [apr_rmm.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-119) · [LMX adapter: os.lm2:4612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4612) · [apr_rmm.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-124) · [LMX adapter: os.lm2:4612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4612)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8512,7 +8512,7 @@ APU_DECLARE ( apr_size_t ) apr_rmm_overhead_get ( int n )
 
 **Native result:** `apr_size_t`.
 
-**Call shape [`apr_rmm_overhead_get`](../os.lm2#L4391):**
+**Call shape [`apr_rmm_overhead_get`](../os.lm2#L4561):**
 
 ```lm2
 os\memory\apr_util\rmm_overhead_get(input_n)
@@ -8520,7 +8520,7 @@ os\memory\apr_util\rmm_overhead_get(input_n)
 
 **C implementation:** [apr_rmm.c:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=en#line-451)
 
-Source: [apr_rmm.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-126) · [LMX adapter: os.lm2:4385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4385) · [apr_rmm.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-130) · [LMX adapter: os.lm2:4385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4385)
+Source: [apr_rmm.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-126) · [LMX adapter: os.lm2:4555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4555) · [apr_rmm.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-130) · [LMX adapter: os.lm2:4555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4555)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8546,7 +8546,7 @@ APU_DECLARE ( apr_rmm_off_t ) apr_rmm_realloc ( apr_rmm_t * rmm , void * entity 
 
 **Native result:** `apr_rmm_off_t`.
 
-**Call shape [`apr_rmm_realloc`](../os.lm2#L4465):**
+**Call shape [`apr_rmm_realloc`](../os.lm2#L4635):**
 
 ```lm2
 os\memory\apr_util\rmm_realloc(input_rmm input_entity input_reqsize)
@@ -8554,7 +8554,7 @@ os\memory\apr_util\rmm_realloc(input_rmm input_entity input_reqsize)
 
 **C implementation:** [apr_rmm.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=en#line-354)
 
-Source: [apr_rmm.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-89) · [LMX adapter: os.lm2:4455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4455) · [apr_rmm.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-95) · [LMX adapter: os.lm2:4455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4455)
+Source: [apr_rmm.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-89) · [LMX adapter: os.lm2:4625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4625) · [apr_rmm.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=en#line-95) · [LMX adapter: os.lm2:4625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4625)
 
 **Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8578,7 +8578,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_close ( apr_sdbm_t * db )
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_sdbm_close`](../db.lm2#L829):**
+**Call shape [`apr_sdbm_close`](../db.lm2#L851):**
 
 ```lm2
 db\apr_util\sdbm_close(input_db)
@@ -8586,7 +8586,7 @@ db\apr_util\sdbm_close(input_db)
 
 **C implementation:** [sdbm.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-181)
 
-Source: [apr_sdbm.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-90) · [LMX adapter: db.lm2:823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-823) · [apr_sdbm.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-94) · [LMX adapter: db.lm2:823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-823)
+Source: [apr_sdbm.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-90) · [LMX adapter: db.lm2:845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-845) · [apr_sdbm.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-94) · [LMX adapter: db.lm2:845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-845)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8611,7 +8611,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_delete ( apr_sdbm_t * db , const apr_sdbm_
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_sdbm_delete`](../db.lm2#L683):**
+**Call shape [`apr_sdbm_delete`](../db.lm2#L706):**
 
 ```lm2
 db\apr_util\sdbm_delete(input_db input_key)
@@ -8619,7 +8619,7 @@ db\apr_util\sdbm_delete(input_db input_key)
 
 **C implementation:** [sdbm.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-218)
 
-Source: [apr_sdbm.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-143) · [LMX adapter: db.lm2:675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-675) · [apr_sdbm.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-149) · [LMX adapter: db.lm2:675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-675)
+Source: [apr_sdbm.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-143) · [LMX adapter: db.lm2:698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-698) · [apr_sdbm.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-149) · [LMX adapter: db.lm2:698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-698)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8645,7 +8645,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_fetch ( apr_sdbm_t * db , apr_sdbm_datum_t
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_sdbm_fetch`](../db.lm2#L736):**
+**Call shape [`apr_sdbm_fetch`](../db.lm2#L759):**
 
 ```lm2
 db\apr_util\sdbm_fetch(input_db input_value input_key)
@@ -8653,7 +8653,7 @@ db\apr_util\sdbm_fetch(input_db input_value input_key)
 
 **C implementation:** [sdbm.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-186)
 
-Source: [apr_sdbm.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-119) · [LMX adapter: db.lm2:726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-726) · [apr_sdbm.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-125) · [LMX adapter: db.lm2:726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-726)
+Source: [apr_sdbm.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-119) · [LMX adapter: db.lm2:749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-749) · [apr_sdbm.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-125) · [LMX adapter: db.lm2:749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-749)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8678,7 +8678,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_firstkey ( apr_sdbm_t * db , apr_sdbm_datu
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_sdbm_firstkey`](../db.lm2#L714):**
+**Call shape [`apr_sdbm_firstkey`](../db.lm2#L737):**
 
 ```lm2
 db\apr_util\sdbm_firstkey(input_db input_key)
@@ -8686,7 +8686,7 @@ db\apr_util\sdbm_firstkey(input_db input_key)
 
 **C implementation:** [sdbm.c:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-405)
 
-Source: [apr_sdbm.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-152) · [LMX adapter: db.lm2:704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-704) · [apr_sdbm.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-161) · [LMX adapter: db.lm2:704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-704)
+Source: [apr_sdbm.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-152) · [LMX adapter: db.lm2:727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-727) · [apr_sdbm.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-161) · [LMX adapter: db.lm2:727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-727)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8711,7 +8711,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_lock ( apr_sdbm_t * db , int type )
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_sdbm_lock`](../db.lm2#L699):**
+**Call shape [`apr_sdbm_lock`](../db.lm2#L722):**
 
 ```lm2
 db\apr_util\sdbm_lock(input_db input_type)
@@ -8719,7 +8719,7 @@ db\apr_util\sdbm_lock(input_db input_type)
 
 **C implementation:** [sdbm_lock.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm_lock.c&lang=en#line-25)
 
-Source: [apr_sdbm.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-96) · [LMX adapter: db.lm2:688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-688) · [apr_sdbm.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-111) · [LMX adapter: db.lm2:688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-688)
+Source: [apr_sdbm.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-96) · [LMX adapter: db.lm2:711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-711) · [apr_sdbm.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-111) · [LMX adapter: db.lm2:711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-711)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8744,7 +8744,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_nextkey ( apr_sdbm_t * db , apr_sdbm_datum
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_sdbm_nextkey`](../db.lm2#L721):**
+**Call shape [`apr_sdbm_nextkey`](../db.lm2#L744):**
 
 ```lm2
 db\apr_util\sdbm_nextkey(input_db input_key)
@@ -8752,7 +8752,7 @@ db\apr_util\sdbm_nextkey(input_db input_key)
 
 **C implementation:** [sdbm.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-427)
 
-Source: [apr_sdbm.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-163) · [LMX adapter: db.lm2:704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-704) · [apr_sdbm.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-168) · [LMX adapter: db.lm2:704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-704)
+Source: [apr_sdbm.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-163) · [LMX adapter: db.lm2:727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-727) · [apr_sdbm.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-168) · [LMX adapter: db.lm2:727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-727)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8780,7 +8780,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_open ( apr_sdbm_t * * db , const char * na
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_sdbm_open`](../db.lm2#L808):**
+**Call shape [`apr_sdbm_open`](../db.lm2#L830):**
 
 ```lm2
 db\apr_util\sdbm_open(input_db input_name input_mode input_perms input_p)
@@ -8788,7 +8788,7 @@ db\apr_util\sdbm_open(input_db input_name input_mode input_perms input_p)
 
 **C implementation:** [sdbm.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-171)
 
-Source: [apr_sdbm.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-68) · [LMX adapter: db.lm2:790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-790) · [apr_sdbm.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-86) · [LMX adapter: db.lm2:790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-790)
+Source: [apr_sdbm.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-68) · [LMX adapter: db.lm2:812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-812) · [apr_sdbm.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-86) · [LMX adapter: db.lm2:812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-812)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8812,7 +8812,7 @@ APU_DECLARE ( int ) apr_sdbm_rdonly ( apr_sdbm_t * db )
 
 **Native result:** `int`.
 
-**Call shape [`apr_sdbm_rdonly`](../db.lm2#L845):**
+**Call shape [`apr_sdbm_rdonly`](../db.lm2#L867):**
 
 ```lm2
 db\apr_util\sdbm_rdonly(input_db)
@@ -8820,7 +8820,7 @@ db\apr_util\sdbm_rdonly(input_db)
 
 **C implementation:** [sdbm.c:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-577)
 
-Source: [apr_sdbm.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-170) · [LMX adapter: db.lm2:839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-839) · [apr_sdbm.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-174) · [LMX adapter: db.lm2:839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-839)
+Source: [apr_sdbm.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-170) · [LMX adapter: db.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-861) · [apr_sdbm.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-174) · [LMX adapter: db.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-861)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8847,7 +8847,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_store ( apr_sdbm_t * db , apr_sdbm_datum_t
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_sdbm_store`](../db.lm2#L670):**
+**Call shape [`apr_sdbm_store`](../db.lm2#L693):**
 
 ```lm2
 db\apr_util\sdbm_store(input_db input_key input_value input_opt)
@@ -8855,7 +8855,7 @@ db\apr_util\sdbm_store(input_db input_key input_value input_opt)
 
 **C implementation:** [sdbm.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-244)
 
-Source: [apr_sdbm.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-129) · [LMX adapter: db.lm2:657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-657) · [apr_sdbm.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-140) · [LMX adapter: db.lm2:657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-657)
+Source: [apr_sdbm.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-129) · [LMX adapter: db.lm2:681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-681) · [apr_sdbm.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-140) · [LMX adapter: db.lm2:681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-681)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8879,7 +8879,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_unlock ( apr_sdbm_t * db )
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_sdbm_unlock`](../db.lm2#L835):**
+**Call shape [`apr_sdbm_unlock`](../db.lm2#L857):**
 
 ```lm2
 db\apr_util\sdbm_unlock(input_db)
@@ -8887,7 +8887,7 @@ db\apr_util\sdbm_unlock(input_db)
 
 **C implementation:** [sdbm_lock.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm_lock.c&lang=en#line-71)
 
-Source: [apr_sdbm.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-113) · [LMX adapter: db.lm2:823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-823) · [apr_sdbm.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-117) · [LMX adapter: db.lm2:823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-823)
+Source: [apr_sdbm.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-113) · [LMX adapter: db.lm2:845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-845) · [apr_sdbm.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=en#line-117) · [LMX adapter: db.lm2:845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-845)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8911,7 +8911,7 @@ APU_DECLARE ( void ) apr_sha1_base64 ( const char * clear , int len , char * out
 
 **Native result:** `void`.
 
-**Call shape [`apr_sha1_base64`](../hash.lm2#L123):**
+**Call shape [`apr_sha1_base64`](../hash.lm2#L135):**
 
 ```lm2
 hash\apr_util\sha1_base64(input_clear input_len input_out)
@@ -8932,7 +8932,7 @@ to break since the search space is smaller.
 
 **C implementation:** [apr_sha1.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_sha1.c&lang=en#line-348)
 
-Source: [apr_sha1.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=en#line-67) · [LMX adapter: hash.lm2:113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-113) · [apr_sha1.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=en#line-82) · [LMX adapter: hash.lm2:113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-113)
+Source: [apr_sha1.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=en#line-67) · [LMX adapter: hash.lm2:125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-125) · [apr_sha1.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=en#line-82) · [LMX adapter: hash.lm2:125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-125)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8955,7 +8955,7 @@ APU_DECLARE ( void ) apr_sha1_final ( unsigned char digest [ APR_SHA1_DIGESTSIZE
 
 **Native result:** `void`.
 
-**Call shape [`apr_sha1_final`](../hash.lm2#L348):**
+**Call shape [`apr_sha1_final`](../hash.lm2#L359):**
 
 ```lm2
 hash\apr_util\sha1_final(input_digest input_context)
@@ -8963,7 +8963,7 @@ hash\apr_util\sha1_final(input_digest input_context)
 
 **C implementation:** [apr_sha1.c:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_sha1.c&lang=en#line-313)
 
-Source: [apr_sha1.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=en#line-109) · [LMX adapter: hash.lm2:341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-341) · [apr_sha1.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=en#line-114) · [LMX adapter: hash.lm2:341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-341)
+Source: [apr_sha1.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=en#line-109) · [LMX adapter: hash.lm2:352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-352) · [apr_sha1.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=en#line-114) · [LMX adapter: hash.lm2:352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-352)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8985,7 +8985,7 @@ APU_DECLARE ( void ) apr_sha1_init ( apr_sha1_ctx_t * context )
 
 **Native result:** `void`.
 
-**Call shape [`apr_sha1_init`](../hash.lm2#L434):**
+**Call shape [`apr_sha1_init`](../hash.lm2#L444):**
 
 ```lm2
 hash\apr_util\sha1_init(input_context)
@@ -8993,7 +8993,7 @@ hash\apr_util\sha1_init(input_context)
 
 **C implementation:** [apr_sha1.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_sha1.c&lang=en#line-206)
 
-Source: [apr_sha1.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=en#line-84) · [LMX adapter: hash.lm2:429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-429) · [apr_sha1.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=en#line-88) · [LMX adapter: hash.lm2:429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-429)
+Source: [apr_sha1.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=en#line-84) · [LMX adapter: hash.lm2:439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-439) · [apr_sha1.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=en#line-88) · [LMX adapter: hash.lm2:439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-439)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9017,7 +9017,7 @@ APU_DECLARE ( void ) apr_sha1_update ( apr_sha1_ctx_t * context , const char * i
 
 **Native result:** `void`.
 
-**Call shape [`apr_sha1_update`](../hash.lm2#L266):**
+**Call shape [`apr_sha1_update`](../hash.lm2#L277):**
 
 ```lm2
 hash\apr_util\sha1_update(input_context input_input input_inputLen)
@@ -9025,7 +9025,7 @@ hash\apr_util\sha1_update(input_context input_input input_inputLen)
 
 **C implementation:** [apr_sha1.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_sha1.c&lang=en#line-259)
 
-Source: [apr_sha1.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=en#line-90) · [LMX adapter: hash.lm2:257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-257) · [apr_sha1.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=en#line-96) · [LMX adapter: hash.lm2:257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-257)
+Source: [apr_sha1.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=en#line-90) · [LMX adapter: hash.lm2:268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-268) · [apr_sha1.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=en#line-96) · [LMX adapter: hash.lm2:268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-268)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9049,7 +9049,7 @@ APU_DECLARE ( void ) apr_sha1_update_binary ( apr_sha1_ctx_t * context , const u
 
 **Native result:** `void`.
 
-**Call shape [`apr_sha1_update_binary`](../hash.lm2#L280):**
+**Call shape [`apr_sha1_update_binary`](../hash.lm2#L291):**
 
 ```lm2
 hash\apr_util\sha1_update_binary(input_context input_input input_inputLen)
@@ -9057,7 +9057,7 @@ hash\apr_util\sha1_update_binary(input_context input_input input_inputLen)
 
 **C implementation:** [apr_sha1.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_sha1.c&lang=en#line-220)
 
-Source: [apr_sha1.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=en#line-99) · [LMX adapter: hash.lm2:271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-271) · [apr_sha1.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=en#line-105) · [LMX adapter: hash.lm2:271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-271)
+Source: [apr_sha1.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=en#line-99) · [LMX adapter: hash.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-282) · [apr_sha1.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=en#line-105) · [LMX adapter: hash.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-282)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9085,7 +9085,7 @@ APU_DECLARE ( apr_uint64_t ) apr_siphash ( const void * src , apr_size_t len , c
 
 **Result:** The hash value as a 64bit unsigned integer
 
-**Call shape [`apr_siphash`](../hash.lm2#L192):**
+**Call shape [`apr_siphash`](../hash.lm2#L203):**
 
 ```lm2
 hash\apr_util\siphash(input_src input_len input_key input_c input_d)
@@ -9093,7 +9093,7 @@ hash\apr_util\siphash(input_src input_len input_key input_c input_d)
 
 **C implementation:** [apr_siphash.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=en#line-98)
 
-Source: [apr_siphash.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-60) · [LMX adapter: hash.lm2:176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-176) · [apr_siphash.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-70) · [LMX adapter: hash.lm2:176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-176)
+Source: [apr_siphash.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-60) · [LMX adapter: hash.lm2:188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-188) · [apr_siphash.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-70) · [LMX adapter: hash.lm2:188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-188)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9119,7 +9119,7 @@ APU_DECLARE ( apr_uint64_t ) apr_siphash24 ( const void * src , apr_size_t len ,
 
 **Result:** The hash value as a 64bit unsigned integer
 
-**Call shape [`apr_siphash24`](../hash.lm2#L161):**
+**Call shape [`apr_siphash24`](../hash.lm2#L173):**
 
 ```lm2
 hash\apr_util\siphash24(input_src input_len input_key)
@@ -9127,7 +9127,7 @@ hash\apr_util\siphash24(input_src input_len input_key)
 
 **C implementation:** [apr_siphash.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=en#line-131)
 
-Source: [apr_siphash.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-92) · [LMX adapter: hash.lm2:149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-149) · [apr_siphash.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-100) · [LMX adapter: hash.lm2:149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-149)
+Source: [apr_siphash.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-92) · [LMX adapter: hash.lm2:161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-161) · [apr_siphash.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-100) · [LMX adapter: hash.lm2:161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-161)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9152,7 +9152,7 @@ APU_DECLARE ( void ) apr_siphash24_auth ( unsigned char out [ APR_SIPHASH_DSIZE 
 
 **Result:** The hash value as a 64bit unsigned integer
 
-**Call shape [`apr_siphash24_auth`](../hash.lm2#L367):**
+**Call shape [`apr_siphash24_auth`](../hash.lm2#L378):**
 
 ```lm2
 hash\apr_util\siphash24_auth(input_out input_src input_len input_key)
@@ -9160,7 +9160,7 @@ hash\apr_util\siphash24_auth(input_out input_src input_len input_key)
 
 **C implementation:** [apr_siphash.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=en#line-152)
 
-Source: [apr_siphash.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-103) · [LMX adapter: hash.lm2:353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-353) · [apr_siphash.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-114) · [LMX adapter: hash.lm2:353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-353)
+Source: [apr_siphash.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-103) · [LMX adapter: hash.lm2:364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-364) · [apr_siphash.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-114) · [LMX adapter: hash.lm2:364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-364)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9186,7 +9186,7 @@ APU_DECLARE ( apr_uint64_t ) apr_siphash48 ( const void * src , apr_size_t len ,
 
 **Result:** The hash value as a 64bit unsigned integer
 
-**Call shape [`apr_siphash48`](../hash.lm2#L171):**
+**Call shape [`apr_siphash48`](../hash.lm2#L183):**
 
 ```lm2
 hash\apr_util\siphash48(input_src input_len input_key)
@@ -9194,7 +9194,7 @@ hash\apr_util\siphash48(input_src input_len input_key)
 
 **C implementation:** [apr_siphash.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=en#line-161)
 
-Source: [apr_siphash.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-118) · [LMX adapter: hash.lm2:149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-149) · [apr_siphash.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-126) · [LMX adapter: hash.lm2:149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-149)
+Source: [apr_siphash.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-118) · [LMX adapter: hash.lm2:161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-161) · [apr_siphash.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-126) · [LMX adapter: hash.lm2:161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-161)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9219,7 +9219,7 @@ APU_DECLARE ( void ) apr_siphash48_auth ( unsigned char out [ APR_SIPHASH_DSIZE 
 
 **Result:** The hash value as a 64bit unsigned integer
 
-**Call shape [`apr_siphash48_auth`](../hash.lm2#L379):**
+**Call shape [`apr_siphash48_auth`](../hash.lm2#L390):**
 
 ```lm2
 hash\apr_util\siphash48_auth(input_out input_src input_len input_key)
@@ -9227,7 +9227,7 @@ hash\apr_util\siphash48_auth(input_out input_src input_len input_key)
 
 **C implementation:** [apr_siphash.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=en#line-188)
 
-Source: [apr_siphash.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-129) · [LMX adapter: hash.lm2:353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-353) · [apr_siphash.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-140) · [LMX adapter: hash.lm2:353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-353)
+Source: [apr_siphash.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-129) · [LMX adapter: hash.lm2:364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-364) · [apr_siphash.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-140) · [LMX adapter: hash.lm2:364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-364)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9254,7 +9254,7 @@ APU_DECLARE ( void ) apr_siphash_auth ( unsigned char out [ APR_SIPHASH_DSIZE ] 
 
 **Result:** The hash value as a 64bit unsigned integer
 
-**Call shape [`apr_siphash_auth`](../hash.lm2#L402):**
+**Call shape [`apr_siphash_auth`](../hash.lm2#L412):**
 
 ```lm2
 hash\apr_util\siphash_auth(input_out input_src input_len input_key input_c input_d)
@@ -9262,7 +9262,7 @@ hash\apr_util\siphash_auth(input_out input_src input_len input_key input_c input
 
 **C implementation:** [apr_siphash.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=en#line-121)
 
-Source: [apr_siphash.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-74) · [LMX adapter: hash.lm2:384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-384) · [apr_siphash.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-87) · [LMX adapter: hash.lm2:384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-384)
+Source: [apr_siphash.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-74) · [LMX adapter: hash.lm2:395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-395) · [apr_siphash.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=en#line-87) · [LMX adapter: hash.lm2:395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-395)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9289,7 +9289,7 @@ APU_DECLARE ( const char * ) apr_strmatch ( const apr_strmatch_pattern * pattern
 **Result:** A pointer to the first instance of the pattern in s, or
 NULL if not found
 
-**Call shape [`apr_strmatch`](../text.lm2#L9018):**
+**Call shape [`apr_strmatch`](../text.lm2#L9093):**
 
 ```lm2
 text\search\apr_util\strmatch(input_pattern input_s input_slen)
@@ -9307,7 +9307,7 @@ int: hasAddress := address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
-Source: [apr_strmatch.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=en#line-53) · [LMX adapter: text.lm2:9007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9007) · [apr_strmatch.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=en#line-61) · [LMX adapter: text.lm2:9007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9007)
+Source: [apr_strmatch.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=en#line-53) · [LMX adapter: text.lm2:9082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9082) · [apr_strmatch.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=en#line-61) · [LMX adapter: text.lm2:9082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9082)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9333,7 +9333,7 @@ APU_DECLARE ( const apr_strmatch_pattern * ) apr_strmatch_precompile ( apr_pool_
 
 **Result:** a pointer to the compiled pattern, or NULL if compilation fails
 
-**Call shape [`apr_strmatch_precompile`](../text.lm2#L9002):**
+**Call shape [`apr_strmatch_precompile`](../text.lm2#L9077):**
 
 ```lm2
 text\search\apr_util\strmatch_precompile(input_p input_s input_case_sensitive)
@@ -9353,7 +9353,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [apr_strmatch.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fstrmatch%2Fapr_strmatch.c&lang=en#line-82)
 
-Source: [apr_strmatch.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=en#line-67) · [LMX adapter: text.lm2:8991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8991) · [apr_strmatch.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=en#line-74) · [LMX adapter: text.lm2:8991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8991)
+Source: [apr_strmatch.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=en#line-67) · [LMX adapter: text.lm2:9066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9066) · [apr_strmatch.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=en#line-74) · [LMX adapter: text.lm2:9066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9066)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9377,7 +9377,7 @@ APU_DECLARE ( void ) apr_text_append ( apr_pool_t * p , apr_text_header * hdr , 
 
 **Native result:** `void`.
 
-**Call shape [`apr_text_append`](../document.lm2#L107156):**
+**Call shape [`apr_text_append`](../document.lm2#L107185):**
 
 ```lm2
 document\xml\apr_util\text_append(input_p input_hdr input_text)
@@ -9385,7 +9385,7 @@ document\xml\apr_util\text_append(input_p input_hdr input_text)
 
 **C implementation:** [apr_xml.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-572)
 
-Source: [apr_xml.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-71) · [LMX adapter: document.lm2:107147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107147) · [apr_xml.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-77) · [LMX adapter: document.lm2:107147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107147)
+Source: [apr_xml.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-71) · [LMX adapter: document.lm2:107176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107176) · [apr_xml.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-77) · [LMX adapter: document.lm2:107176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107176)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9409,7 +9409,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_busy_count ( apr_thread_pool_t * me )
 
 **Result:** Number of busy threads
 
-**Call shape [`apr_thread_pool_busy_count`](../os.lm2#L10503):**
+**Call shape [`apr_thread_pool_busy_count`](../os.lm2#L10877):**
 
 ```lm2
 os\thread\apr_util\thread_pool_busy_count(input_me)
@@ -9432,7 +9432,7 @@ Calling `run` yields a `apr_size_t` value that another method of the same input 
 
 **C implementation:** [apr_thread_pool.c:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-821)
 
-Source: [apr_thread_pool.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-165) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496) · [apr_thread_pool.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-170) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496)
+Source: [apr_thread_pool.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-165) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870) · [apr_thread_pool.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-170) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9460,7 +9460,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_create ( apr_thread_pool_t * * me ,
 **Result:** APR_SUCCESS if the thread pool was created successfully. Otherwise,
 the error code.
 
-**Call shape [`apr_thread_pool_create`](../os.lm2#L10482):**
+**Call shape [`apr_thread_pool_create`](../os.lm2#L10856):**
 
 ```lm2
 os\thread\apr_util\thread_pool_create(input_me input_init_threads input_max_threads input_pool)
@@ -9468,7 +9468,7 @@ os\thread\apr_util\thread_pool_create(input_me input_init_threads input_max_thre
 
 **C implementation:** [apr_thread_pool.c:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-413)
 
-Source: [apr_thread_pool.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-66) · [LMX adapter: os.lm2:10467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10467) · [apr_thread_pool.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-77) · [LMX adapter: os.lm2:10467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10467)
+Source: [apr_thread_pool.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-66) · [LMX adapter: os.lm2:10842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10842) · [apr_thread_pool.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-77) · [LMX adapter: os.lm2:10842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10842)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9492,7 +9492,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_destroy ( apr_thread_pool_t * me )
 
 **Result:** APR_SUCCESS if all threads are stopped.
 
-**Call shape [`apr_thread_pool_destroy`](../os.lm2#L10583):**
+**Call shape [`apr_thread_pool_destroy`](../os.lm2#L10957):**
 
 ```lm2
 os\thread\apr_util\thread_pool_destroy(input_me)
@@ -9500,7 +9500,7 @@ os\thread\apr_util\thread_pool_destroy(input_me)
 
 **C implementation:** [apr_thread_pool.c:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-453)
 
-Source: [apr_thread_pool.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-82) · [LMX adapter: os.lm2:10576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10576) · [apr_thread_pool.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-86) · [LMX adapter: os.lm2:10576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10576)
+Source: [apr_thread_pool.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-82) · [LMX adapter: os.lm2:10950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10950) · [apr_thread_pool.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-86) · [LMX adapter: os.lm2:10950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10950)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9524,7 +9524,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_count ( apr_thread_pool_t * me )
 
 **Result:** Number of idle threads
 
-**Call shape [`apr_thread_pool_idle_count`](../os.lm2#L10510):**
+**Call shape [`apr_thread_pool_idle_count`](../os.lm2#L10884):**
 
 ```lm2
 os\thread\apr_util\thread_pool_idle_count(input_me)
@@ -9532,7 +9532,7 @@ os\thread\apr_util\thread_pool_idle_count(input_me)
 
 **C implementation:** [apr_thread_pool.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-826)
 
-Source: [apr_thread_pool.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-172) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496) · [apr_thread_pool.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-177) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496)
+Source: [apr_thread_pool.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-172) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870) · [apr_thread_pool.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-177) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9556,7 +9556,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_max_get ( apr_thread_pool_t * me
 
 **Result:** The current maximum number
 
-**Call shape [`apr_thread_pool_idle_max_get`](../os.lm2#L10517):**
+**Call shape [`apr_thread_pool_idle_max_get`](../os.lm2#L10891):**
 
 ```lm2
 os\thread\apr_util\thread_pool_idle_max_get(input_me)
@@ -9564,7 +9564,7 @@ os\thread\apr_util\thread_pool_idle_max_get(input_me)
 
 **C implementation:** [apr_thread_pool.c:856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-856)
 
-Source: [apr_thread_pool.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-221) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496) · [apr_thread_pool.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-226) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496)
+Source: [apr_thread_pool.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-221) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870) · [apr_thread_pool.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-226) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9589,7 +9589,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_max_set ( apr_thread_pool_t * me
 
 **Result:** The number of threads that were stopped.
 
-**Call shape [`apr_thread_pool_idle_max_set`](../os.lm2#L10361):**
+**Call shape [`apr_thread_pool_idle_max_set`](../os.lm2#L10736):**
 
 ```lm2
 os\thread\apr_util\thread_pool_idle_max_set(input_me input_cnt)
@@ -9597,7 +9597,7 @@ os\thread\apr_util\thread_pool_idle_max_set(input_me input_cnt)
 
 **C implementation:** [apr_thread_pool.c:930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-930)
 
-Source: [apr_thread_pool.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-179) · [LMX adapter: os.lm2:10351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10351) · [apr_thread_pool.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-186) · [LMX adapter: os.lm2:10351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10351)
+Source: [apr_thread_pool.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-179) · [LMX adapter: os.lm2:10726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10726) · [apr_thread_pool.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-186) · [LMX adapter: os.lm2:10726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10726)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9619,7 +9619,7 @@ APU_DECLARE ( apr_interval_time_t ) apr_thread_pool_idle_wait_get ( apr_thread_p
 
 **Native result:** `apr_interval_time_t`.
 
-**Call shape [`apr_thread_pool_idle_wait_get`](../os.lm2#L10492):**
+**Call shape [`apr_thread_pool_idle_wait_get`](../os.lm2#L10866):**
 
 ```lm2
 os\thread\apr_util\thread_pool_idle_wait_get(input_me)
@@ -9627,7 +9627,7 @@ os\thread\apr_util\thread_pool_idle_wait_get(input_me)
 
 **C implementation:** [apr_thread_pool.c:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-862)
 
-Source: [apr_thread_pool.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-258) · [LMX adapter: os.lm2:10487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10487) · [apr_thread_pool.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-254) · [LMX adapter: os.lm2:10487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10487)
+Source: [apr_thread_pool.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-258) · [LMX adapter: os.lm2:10861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10861) · [apr_thread_pool.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-254) · [LMX adapter: os.lm2:10861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10861)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9650,7 +9650,7 @@ APU_DECLARE ( apr_interval_time_t ) apr_thread_pool_idle_wait_set ( apr_thread_p
 
 **Native result:** `apr_interval_time_t`.
 
-**Call shape [`apr_thread_pool_idle_wait_set`](../os.lm2#L10346):**
+**Call shape [`apr_thread_pool_idle_wait_set`](../os.lm2#L10721):**
 
 ```lm2
 os\thread\apr_util\thread_pool_idle_wait_set(input_me input_timeout)
@@ -9658,7 +9658,7 @@ os\thread\apr_util\thread_pool_idle_wait_set(input_me input_timeout)
 
 **C implementation:** [apr_thread_pool.c:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-938)
 
-Source: [apr_thread_pool.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-248) · [LMX adapter: os.lm2:10339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10339) · [apr_thread_pool.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-242) · [LMX adapter: os.lm2:10339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10339) · [apr_thread_pool.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-243) · [LMX adapter: os.lm2:10339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10339)
+Source: [apr_thread_pool.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-248) · [LMX adapter: os.lm2:10714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10714) · [apr_thread_pool.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-242) · [LMX adapter: os.lm2:10714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10714) · [apr_thread_pool.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-243) · [LMX adapter: os.lm2:10714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10714)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9686,7 +9686,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_push ( apr_thread_pool_t * me , apr
 
 **Result:** APR_SUCCESS if the task had been scheduled successfully
 
-**Call shape [`apr_thread_pool_push`](../os.lm2#L10402):**
+**Call shape [`apr_thread_pool_push`](../os.lm2#L10777):**
 
 ```lm2
 os\thread\apr_util\thread_pool_push(input_me input_func input_param input_priority input_owner)
@@ -9694,7 +9694,7 @@ os\thread\apr_util\thread_pool_push(input_me input_func input_param input_priori
 
 **C implementation:** [apr_thread_pool.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-671)
 
-Source: [apr_thread_pool.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-88) · [LMX adapter: os.lm2:10387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10387) · [apr_thread_pool.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-97) · [LMX adapter: os.lm2:10387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10387)
+Source: [apr_thread_pool.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-88) · [LMX adapter: os.lm2:10762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10762) · [apr_thread_pool.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-97) · [LMX adapter: os.lm2:10762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10762)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9722,7 +9722,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_schedule ( apr_thread_pool_t * me ,
 
 **Result:** APR_SUCCESS if the task had been scheduled successfully
 
-**Call shape [`apr_thread_pool_schedule`](../os.lm2#L10433):**
+**Call shape [`apr_thread_pool_schedule`](../os.lm2#L10808):**
 
 ```lm2
 os\thread\apr_util\thread_pool_schedule(input_me input_func input_param input_time input_owner)
@@ -9730,7 +9730,7 @@ os\thread\apr_util\thread_pool_schedule(input_me input_func input_param input_ti
 
 **C implementation:** [apr_thread_pool.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-680)
 
-Source: [apr_thread_pool.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-102) · [LMX adapter: os.lm2:10418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10418) · [apr_thread_pool.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-111) · [LMX adapter: os.lm2:10418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10418)
+Source: [apr_thread_pool.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-102) · [LMX adapter: os.lm2:10793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10793) · [apr_thread_pool.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-111) · [LMX adapter: os.lm2:10793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10793)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9754,7 +9754,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_scheduled_tasks_count ( apr_thread_po
 
 **Result:** Number of scheduled tasks in the queue
 
-**Call shape [`apr_thread_pool_scheduled_tasks_count`](../os.lm2#L10524):**
+**Call shape [`apr_thread_pool_scheduled_tasks_count`](../os.lm2#L10898):**
 
 ```lm2
 os\thread\apr_util\thread_pool_scheduled_tasks_count(input_me)
@@ -9762,7 +9762,7 @@ os\thread\apr_util\thread_pool_scheduled_tasks_count(input_me)
 
 **C implementation:** [apr_thread_pool.c:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-811)
 
-Source: [apr_thread_pool.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-151) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496) · [apr_thread_pool.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-156) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496)
+Source: [apr_thread_pool.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-151) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870) · [apr_thread_pool.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-156) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9787,7 +9787,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_task_owner_get ( apr_thread_t * thd
 
 **Result:** APR_SUCCESS if the owner is retrieved successfully
 
-**Call shape [`apr_thread_pool_task_owner_get`](../os.lm2#L10462):**
+**Call shape [`apr_thread_pool_task_owner_get`](../os.lm2#L10837):**
 
 ```lm2
 os\thread\apr_util\thread_pool_task_owner_get(input_thd input_owner)
@@ -9795,7 +9795,7 @@ os\thread\apr_util\thread_pool_task_owner_get(input_thd input_owner)
 
 **C implementation:** [apr_thread_pool.c:995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-995)
 
-Source: [apr_thread_pool.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-283) · [LMX adapter: os.lm2:10453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10453) · [apr_thread_pool.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-289) · [LMX adapter: os.lm2:10453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10453)
+Source: [apr_thread_pool.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-283) · [LMX adapter: os.lm2:10828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10828) · [apr_thread_pool.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-289) · [LMX adapter: os.lm2:10828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10828)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9820,7 +9820,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_tasks_cancel ( apr_thread_pool_t * 
 
 **Result:** APR_SUCCESS if the task has been cancelled successfully
 
-**Call shape [`apr_thread_pool_tasks_cancel`](../os.lm2#L10448):**
+**Call shape [`apr_thread_pool_tasks_cancel`](../os.lm2#L10823):**
 
 ```lm2
 os\thread\apr_util\thread_pool_tasks_cancel(input_me input_owner)
@@ -9836,7 +9836,7 @@ may get stuck forever. The function assert if it detect such a case.
 
 **C implementation:** [apr_thread_pool.c:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-784)
 
-Source: [apr_thread_pool.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-132) · [LMX adapter: os.lm2:10438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10438) · [apr_thread_pool.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-141) · [LMX adapter: os.lm2:10438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10438)
+Source: [apr_thread_pool.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-132) · [LMX adapter: os.lm2:10813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10813) · [apr_thread_pool.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-141) · [LMX adapter: os.lm2:10813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10813)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9860,7 +9860,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_count ( apr_thread_pool_t * me 
 
 **Result:** Number of tasks in the queue
 
-**Call shape [`apr_thread_pool_tasks_count`](../os.lm2#L10531):**
+**Call shape [`apr_thread_pool_tasks_count`](../os.lm2#L10905):**
 
 ```lm2
 os\thread\apr_util\thread_pool_tasks_count(input_me)
@@ -9868,7 +9868,7 @@ os\thread\apr_util\thread_pool_tasks_count(input_me)
 
 **C implementation:** [apr_thread_pool.c:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-805)
 
-Source: [apr_thread_pool.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-144) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496) · [apr_thread_pool.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-149) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496)
+Source: [apr_thread_pool.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-144) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870) · [apr_thread_pool.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-149) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9890,7 +9890,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_high_count ( apr_thread_pool_t 
 
 **Native result:** `apr_size_t`.
 
-**Call shape [`apr_thread_pool_tasks_high_count`](../os.lm2#L10536):**
+**Call shape [`apr_thread_pool_tasks_high_count`](../os.lm2#L10910):**
 
 ```lm2
 os\thread\apr_util\thread_pool_tasks_high_count(input_me)
@@ -9898,7 +9898,7 @@ os\thread\apr_util\thread_pool_tasks_high_count(input_me)
 
 **C implementation:** [apr_thread_pool.c:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-838)
 
-Source: [apr_thread_pool.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-203) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496) · [apr_thread_pool.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-199) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496)
+Source: [apr_thread_pool.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-203) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870) · [apr_thread_pool.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-199) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9920,7 +9920,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_run_count ( apr_thread_pool_t *
 
 **Native result:** `apr_size_t`.
 
-**Call shape [`apr_thread_pool_tasks_run_count`](../os.lm2#L10541):**
+**Call shape [`apr_thread_pool_tasks_run_count`](../os.lm2#L10915):**
 
 ```lm2
 os\thread\apr_util\thread_pool_tasks_run_count(input_me)
@@ -9928,7 +9928,7 @@ os\thread\apr_util\thread_pool_tasks_run_count(input_me)
 
 **C implementation:** [apr_thread_pool.c:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-832)
 
-Source: [apr_thread_pool.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-195) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496) · [apr_thread_pool.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-191) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496)
+Source: [apr_thread_pool.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-195) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870) · [apr_thread_pool.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-191) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9952,7 +9952,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_thread_max_get ( apr_thread_pool_t * 
 
 **Result:** The current maximum number
 
-**Call shape [`apr_thread_pool_thread_max_get`](../os.lm2#L10548):**
+**Call shape [`apr_thread_pool_thread_max_get`](../os.lm2#L10922):**
 
 ```lm2
 os\thread\apr_util\thread_pool_thread_max_get(input_me)
@@ -9960,7 +9960,7 @@ os\thread\apr_util\thread_pool_thread_max_get(input_me)
 
 **C implementation:** [apr_thread_pool.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-949)
 
-Source: [apr_thread_pool.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-260) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496) · [apr_thread_pool.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-265) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496)
+Source: [apr_thread_pool.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-260) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870) · [apr_thread_pool.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-265) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9985,7 +9985,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_thread_max_set ( apr_thread_pool_t * 
 
 **Result:** The original maximum number of threads
 
-**Call shape [`apr_thread_pool_thread_max_set`](../os.lm2#L10369):**
+**Call shape [`apr_thread_pool_thread_max_set`](../os.lm2#L10744):**
 
 ```lm2
 os\thread\apr_util\thread_pool_thread_max_set(input_me input_cnt)
@@ -9993,7 +9993,7 @@ os\thread\apr_util\thread_pool_thread_max_set(input_me input_cnt)
 
 **C implementation:** [apr_thread_pool.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-958)
 
-Source: [apr_thread_pool.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-228) · [LMX adapter: os.lm2:10351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10351) · [apr_thread_pool.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-234) · [LMX adapter: os.lm2:10351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10351)
+Source: [apr_thread_pool.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-228) · [LMX adapter: os.lm2:10726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10726) · [apr_thread_pool.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-234) · [LMX adapter: os.lm2:10726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10726)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10017,7 +10017,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_count ( apr_thread_pool_t * m
 
 **Result:** Total number of threads
 
-**Call shape [`apr_thread_pool_threads_count`](../os.lm2#L10555):**
+**Call shape [`apr_thread_pool_threads_count`](../os.lm2#L10929):**
 
 ```lm2
 os\thread\apr_util\thread_pool_threads_count(input_me)
@@ -10025,7 +10025,7 @@ os\thread\apr_util\thread_pool_threads_count(input_me)
 
 **C implementation:** [apr_thread_pool.c:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-816)
 
-Source: [apr_thread_pool.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-158) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496) · [apr_thread_pool.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-163) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496)
+Source: [apr_thread_pool.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-158) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870) · [apr_thread_pool.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-163) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10047,7 +10047,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_high_count ( apr_thread_pool_
 
 **Native result:** `apr_size_t`.
 
-**Call shape [`apr_thread_pool_threads_high_count`](../os.lm2#L10560):**
+**Call shape [`apr_thread_pool_threads_high_count`](../os.lm2#L10934):**
 
 ```lm2
 os\thread\apr_util\thread_pool_threads_high_count(input_me)
@@ -10055,7 +10055,7 @@ os\thread\apr_util\thread_pool_threads_high_count(input_me)
 
 **C implementation:** [apr_thread_pool.c:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-844)
 
-Source: [apr_thread_pool.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-211) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496) · [apr_thread_pool.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-207) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496)
+Source: [apr_thread_pool.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-211) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870) · [apr_thread_pool.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-207) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10077,7 +10077,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_idle_timeout_count ( apr_thre
 
 **Native result:** `apr_size_t`.
 
-**Call shape [`apr_thread_pool_threads_idle_timeout_count`](../os.lm2#L10565):**
+**Call shape [`apr_thread_pool_threads_idle_timeout_count`](../os.lm2#L10939):**
 
 ```lm2
 os\thread\apr_util\thread_pool_threads_idle_timeout_count(input_me)
@@ -10085,7 +10085,7 @@ os\thread\apr_util\thread_pool_threads_idle_timeout_count(input_me)
 
 **C implementation:** [apr_thread_pool.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-850)
 
-Source: [apr_thread_pool.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-219) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496) · [apr_thread_pool.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-215) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496)
+Source: [apr_thread_pool.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-219) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870) · [apr_thread_pool.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-215) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10109,7 +10109,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_threshold_get ( apr_thread_pool_t * m
 
 **Result:** The current threshold
 
-**Call shape [`apr_thread_pool_threshold_get`](../os.lm2#L10572):**
+**Call shape [`apr_thread_pool_threshold_get`](../os.lm2#L10946):**
 
 ```lm2
 os\thread\apr_util\thread_pool_threshold_get(input_me)
@@ -10117,7 +10117,7 @@ os\thread\apr_util\thread_pool_threshold_get(input_me)
 
 **C implementation:** [apr_thread_pool.c:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-980)
 
-Source: [apr_thread_pool.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-276) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496) · [apr_thread_pool.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-281) · [LMX adapter: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10496)
+Source: [apr_thread_pool.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-276) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870) · [apr_thread_pool.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-281) · [LMX adapter: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10870)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10142,7 +10142,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_threshold_set ( apr_thread_pool_t * m
 
 **Result:** The original threshold
 
-**Call shape [`apr_thread_pool_threshold_set`](../os.lm2#L10382):**
+**Call shape [`apr_thread_pool_threshold_set`](../os.lm2#L10757):**
 
 ```lm2
 os\thread\apr_util\thread_pool_threshold_set(input_me input_val)
@@ -10150,7 +10150,7 @@ os\thread\apr_util\thread_pool_threshold_set(input_me input_val)
 
 **C implementation:** [apr_thread_pool.c:985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-985)
 
-Source: [apr_thread_pool.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-267) · [LMX adapter: os.lm2:10373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10373) · [apr_thread_pool.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-273) · [LMX adapter: os.lm2:10373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10373)
+Source: [apr_thread_pool.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-267) · [LMX adapter: os.lm2:10748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10748) · [apr_thread_pool.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-273) · [LMX adapter: os.lm2:10748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10748)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10178,7 +10178,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_top ( apr_thread_pool_t * me , apr_
 
 **Result:** APR_SUCCESS if the task had been scheduled successfully
 
-**Call shape [`apr_thread_pool_top`](../os.lm2#L10413):**
+**Call shape [`apr_thread_pool_top`](../os.lm2#L10788):**
 
 ```lm2
 os\thread\apr_util\thread_pool_top(input_me input_func input_param input_priority input_owner)
@@ -10186,7 +10186,7 @@ os\thread\apr_util\thread_pool_top(input_me input_func input_param input_priorit
 
 **C implementation:** [apr_thread_pool.c:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-689)
 
-Source: [apr_thread_pool.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-117) · [LMX adapter: os.lm2:10387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10387) · [apr_thread_pool.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-126) · [LMX adapter: os.lm2:10387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10387)
+Source: [apr_thread_pool.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-117) · [LMX adapter: os.lm2:10762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10762) · [apr_thread_pool.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=en#line-126) · [LMX adapter: os.lm2:10762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10762)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10212,7 +10212,7 @@ APU_DECLARE ( apr_status_t ) apr_uri_parse ( apr_pool_t * p , const char * uri ,
 
 **Result:** APR_SUCCESS for success or error code
 
-**Call shape [`apr_uri_parse`](../net.lm2#L1065):**
+**Call shape [`apr_uri_parse`](../net.lm2#L1098):**
 
 ```lm2
 net\apr_util\uri_parse(input_p input_uri input_uptr)
@@ -10220,7 +10220,7 @@ net\apr_util\uri_parse(input_p input_uri input_uptr)
 
 **C implementation:** [apr_uri.c:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=en#line-722)
 
-Source: [apr_uri.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-150) · [LMX adapter: net.lm2:1053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1053) · [apr_uri.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-159) · [LMX adapter: net.lm2:1053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1053)
+Source: [apr_uri.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-150) · [LMX adapter: net.lm2:1086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1086) · [apr_uri.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-159) · [LMX adapter: net.lm2:1086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1086)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10279,7 +10279,7 @@ APU_DECLARE ( apr_status_t ) apr_uri_parse_hostinfo ( apr_pool_t * p , const cha
 
 **Result:** APR_SUCCESS for success or error code
 
-**Call shape [`apr_uri_parse_hostinfo`](../net.lm2#L1049):**
+**Call shape [`apr_uri_parse_hostinfo`](../net.lm2#L1082):**
 
 ```lm2
 net\apr_util\uri_parse_hostinfo(input_p input_hostinfo input_uptr)
@@ -10287,7 +10287,7 @@ net\apr_util\uri_parse_hostinfo(input_p input_hostinfo input_uptr)
 
 **C implementation:** [apr_uri.c:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=en#line-916)
 
-Source: [apr_uri.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-162) · [LMX adapter: net.lm2:1038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1038) · [apr_uri.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-169) · [LMX adapter: net.lm2:1038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1038)
+Source: [apr_uri.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-162) · [LMX adapter: net.lm2:1071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1071) · [apr_uri.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-169) · [LMX adapter: net.lm2:1071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1071)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10311,7 +10311,7 @@ APU_DECLARE ( apr_port_t ) apr_uri_port_of_scheme ( const char * scheme_str )
 
 **Result:** The default port for this scheme
 
-**Call shape [`apr_uri_port_of_scheme`](../net.lm2#L1033):**
+**Call shape [`apr_uri_port_of_scheme`](../net.lm2#L1066):**
 
 ```lm2
 net\apr_util\uri_port_of_scheme(input_scheme_str)
@@ -10334,7 +10334,7 @@ Calling `run` yields a `apr_port_t` value that another method of the same input 
 
 **C implementation:** [apr_uri.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=en#line-73)
 
-Source: [apr_uri.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-121) · [LMX adapter: net.lm2:1025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1025) · [apr_uri.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-127) · [LMX adapter: net.lm2:1025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1025)
+Source: [apr_uri.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-121) · [LMX adapter: net.lm2:1058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1058) · [apr_uri.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-127) · [LMX adapter: net.lm2:1058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1058)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10360,7 +10360,7 @@ APU_DECLARE ( char * ) apr_uri_unparse ( apr_pool_t * p , const apr_uri_t * uptr
 
 **Result:** The uri as a string
 
-**Call shape [`apr_uri_unparse`](../net.lm2#L1085):**
+**Call shape [`apr_uri_unparse`](../net.lm2#L1118):**
 
 ```lm2
 net\apr_util\uri_unparse(input_p input_uptr input_flags)
@@ -10368,7 +10368,7 @@ net\apr_util\uri_unparse(input_p input_uptr input_flags)
 
 **C implementation:** [apr_uri.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=en#line-90)
 
-Source: [apr_uri.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-129) · [LMX adapter: net.lm2:1070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1070) · [apr_uri.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-146) · [LMX adapter: net.lm2:1070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1070)
+Source: [apr_uri.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-129) · [LMX adapter: net.lm2:1103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1103) · [apr_uri.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-146) · [LMX adapter: net.lm2:1103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1103)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10391,7 +10391,7 @@ APU_DECLARE ( void ) apr_uuid_format ( char * buffer , const apr_uuid_t * uuid )
 
 **Native result:** `void`.
 
-**Call shape [`apr_uuid_format`](../random.lm2#L251):**
+**Call shape [`apr_uuid_format`](../random.lm2#L265):**
 
 ```lm2
 random\apr_util\uuid_format(input_buffer input_uuid)
@@ -10399,7 +10399,7 @@ random\apr_util\uuid_format(input_buffer input_uuid)
 
 **C implementation:** [uuid.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fuuid.c&lang=en#line-25)
 
-Source: [apr_uuid.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=en#line-55) · [LMX adapter: random.lm2:243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-243) · [apr_uuid.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=en#line-62) · [LMX adapter: random.lm2:243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-243)
+Source: [apr_uuid.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=en#line-55) · [LMX adapter: random.lm2:257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-257) · [apr_uuid.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=en#line-62) · [LMX adapter: random.lm2:257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-257)
 
 **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10421,7 +10421,7 @@ APU_DECLARE ( void ) apr_uuid_get ( apr_uuid_t * uuid )
 
 **Native result:** `void`.
 
-**Call shape [`apr_uuid_get`](../random.lm2#L261):**
+**Call shape [`apr_uuid_get`](../random.lm2#L275):**
 
 ```lm2
 random\apr_util\uuid_get(input_uuid)
@@ -10429,7 +10429,7 @@ random\apr_util\uuid_get(input_uuid)
 
 **C implementation:** [getuuid.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fgetuuid.c&lang=en#line-175)
 
-Source: [apr_uuid.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=en#line-49) · [LMX adapter: random.lm2:256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-256) · [apr_uuid.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=en#line-53) · [LMX adapter: random.lm2:256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-256)
+Source: [apr_uuid.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=en#line-49) · [LMX adapter: random.lm2:270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-270) · [apr_uuid.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=en#line-53) · [LMX adapter: random.lm2:270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-270)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10454,7 +10454,7 @@ APU_DECLARE ( apr_status_t ) apr_uuid_parse ( apr_uuid_t * uuid , const char * u
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_uuid_parse`](../random.lm2#L238):**
+**Call shape [`apr_uuid_parse`](../random.lm2#L252):**
 
 ```lm2
 random\apr_util\uuid_parse(input_uuid input_uuid_str)
@@ -10462,7 +10462,7 @@ random\apr_util\uuid_parse(input_uuid input_uuid_str)
 
 **C implementation:** [uuid.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fuuid.c&lang=en#line-94)
 
-Source: [apr_uuid.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=en#line-64) · [LMX adapter: random.lm2:230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-230) · [apr_uuid.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=en#line-69) · [LMX adapter: random.lm2:230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-230)
+Source: [apr_uuid.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=en#line-64) · [LMX adapter: random.lm2:244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-244) · [apr_uuid.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=en#line-69) · [LMX adapter: random.lm2:244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-244)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10486,7 +10486,7 @@ APU_DECLARE ( apr_status_t ) apr_xlate_close ( apr_xlate_t * convset )
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_xlate_close`](../text.lm2#L9689):**
+**Call shape [`apr_xlate_close`](../text.lm2#L9782):**
 
 ```lm2
 text\unicode\apr_util\xlate_close(input_convset)
@@ -10502,7 +10502,7 @@ in this instance of apr-util (i.e., APR_HAS_XLATE is undefined).
 
 **C implementation — source variants:** [xlate.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-420) · [xlate.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-455)
 
-Source: [apr_xlate.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-149) · [LMX adapter: text.lm2:9683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9683) · [apr_xlate.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-156) · [LMX adapter: text.lm2:9683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9683)
+Source: [apr_xlate.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-149) · [LMX adapter: text.lm2:9776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9776) · [apr_xlate.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-156) · [LMX adapter: text.lm2:9776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9776)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10530,7 +10530,7 @@ APU_DECLARE ( apr_status_t ) apr_xlate_conv_buffer ( apr_xlate_t * convset , con
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_xlate_conv_buffer`](../text.lm2#L9635):**
+**Call shape [`apr_xlate_conv_buffer`](../text.lm2#L9729):**
 
 ```lm2
 text\unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_left input_outbuf input_outbytes_left)
@@ -10554,7 +10554,7 @@ mode only works from version 1.1.0 onwards)
 
 **C implementation — source variants:** [xlate.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-283) · [xlate.c:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-446)
 
-Source: [apr_xlate.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-95) · [LMX adapter: text.lm2:9619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9619) · [apr_xlate.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-117) · [LMX adapter: text.lm2:9619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9619)
+Source: [apr_xlate.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-95) · [LMX adapter: text.lm2:9713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9713) · [apr_xlate.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-117) · [LMX adapter: text.lm2:9713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9713)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10579,7 +10579,7 @@ APU_DECLARE ( apr_int32_t ) apr_xlate_conv_byte ( apr_xlate_t * convset , unsign
 
 **Native result:** `apr_int32_t`.
 
-**Call shape [`apr_xlate_conv_byte`](../text.lm2#L9661):**
+**Call shape [`apr_xlate_conv_byte`](../text.lm2#L9755):**
 
 ```lm2
 text\unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
@@ -10595,7 +10595,7 @@ warning: This only works when converting between single-byte character sets.
 
 **C implementation — source variants:** [xlate.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-409) · [xlate.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-440)
 
-Source: [apr_xlate.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-138) · [LMX adapter: text.lm2:9653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9653) · [apr_xlate.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-146) · [LMX adapter: text.lm2:9653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9653)
+Source: [apr_xlate.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-138) · [LMX adapter: text.lm2:9747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9747) · [apr_xlate.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-146) · [LMX adapter: text.lm2:9747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9747)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10621,13 +10621,13 @@ APU_DECLARE ( apr_status_t ) apr_xlate_conv_char ( apr_xlate_t * convset , char 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_xlate_conv_char`](../text.lm2#L9614):**
+**Call shape [`apr_xlate_conv_char`](../text.lm2#L9708):**
 
 ```lm2
 text\unicode\apr_util\xlate_conv_char(input_convset input_inchar input_outchar)
 ```
 
-Source: [apr_xlate.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-125) · [LMX adapter: text.lm2:9603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9603) · [apr_xlate.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-134) · [LMX adapter: text.lm2:9603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9603)
+Source: [apr_xlate.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-125) · [LMX adapter: text.lm2:9698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9698) · [apr_xlate.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-134) · [LMX adapter: text.lm2:9698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9698)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10654,7 +10654,7 @@ APU_DECLARE ( apr_status_t ) apr_xlate_open ( apr_xlate_t * * convset , const ch
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_xlate_open`](../text.lm2#L9678):**
+**Call shape [`apr_xlate_open`](../text.lm2#L9771):**
 
 ```lm2
 text\unicode\apr_util\xlate_open(input_convset input_topage input_frompage input_pool)
@@ -10683,7 +10683,7 @@ apr-util at all (i.e., APR_HAS_XLATE is undefined).
 
 **C implementation — source variants:** [xlate.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-198) · [xlate.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-427)
 
-Source: [apr_xlate.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-41) · [LMX adapter: text.lm2:9666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9666) · [apr_xlate.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-66) · [LMX adapter: text.lm2:9666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9666)
+Source: [apr_xlate.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-41) · [LMX adapter: text.lm2:9760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9760) · [apr_xlate.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-66) · [LMX adapter: text.lm2:9760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9760)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10708,7 +10708,7 @@ APU_DECLARE ( apr_status_t ) apr_xlate_sb_get ( apr_xlate_t * convset , int * on
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_xlate_sb_get`](../text.lm2#L9648):**
+**Call shape [`apr_xlate_sb_get`](../text.lm2#L9742):**
 
 ```lm2
 text\unicode\apr_util\xlate_sb_get(input_convset input_onoff)
@@ -10724,7 +10724,7 @@ in this instance of apr-util (i.e., APR_HAS_XLATE is undefined).
 
 **C implementation — source variants:** [xlate.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-277) · [xlate.c:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-435)
 
-Source: [apr_xlate.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-84) · [LMX adapter: text.lm2:9640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9640) · [apr_xlate.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-93) · [LMX adapter: text.lm2:9640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9640)
+Source: [apr_xlate.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-84) · [LMX adapter: text.lm2:9734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9734) · [apr_xlate.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-93) · [LMX adapter: text.lm2:9734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9734)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10749,7 +10749,7 @@ APU_DECLARE ( const char * ) apr_xml_empty_elem ( apr_pool_t * p , const apr_xml
 
 **Result:** the string that was stored in the XML element
 
-**Call shape [`apr_xml_empty_elem`](../document.lm2#L107198):**
+**Call shape [`apr_xml_empty_elem`](../document.lm2#L107227):**
 
 ```lm2
 document\xml\apr_util\xml_empty_elem(input_p input_elem)
@@ -10757,7 +10757,7 @@ document\xml\apr_util\xml_empty_elem(input_p input_elem)
 
 **C implementation:** [apr_xml.c:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-976)
 
-Source: [apr_xml.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-298) · [LMX adapter: document.lm2:107189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107189) · [apr_xml.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-304) · [LMX adapter: document.lm2:107189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107189)
+Source: [apr_xml.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-298) · [LMX adapter: document.lm2:107218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107218) · [apr_xml.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-304) · [LMX adapter: document.lm2:107218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107218)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10782,7 +10782,7 @@ APU_DECLARE ( int ) apr_xml_insert_uri ( apr_array_header_t * uri_array , const 
 
 **Result:** int The uri's index
 
-**Call shape [`apr_xml_insert_uri`](../document.lm2#L107126):**
+**Call shape [`apr_xml_insert_uri`](../document.lm2#L107155):**
 
 ```lm2
 document\xml\apr_util\xml_insert_uri(input_uri_array input_uri)
@@ -10790,7 +10790,7 @@ document\xml\apr_util\xml_insert_uri(input_uri_array input_uri)
 
 **C implementation:** [apr_xml.c:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-991)
 
-Source: [apr_xml.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-329) · [LMX adapter: document.lm2:107117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107117) · [apr_xml.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-335) · [LMX adapter: document.lm2:107117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107117)
+Source: [apr_xml.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-329) · [LMX adapter: document.lm2:107146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107146) · [apr_xml.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-335) · [LMX adapter: document.lm2:107146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107146)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10818,7 +10818,7 @@ APU_DECLARE ( apr_status_t ) apr_xml_parse_file ( apr_pool_t * p , apr_xml_parse
 
 **Result:** Any errors found during parsing.
 
-**Call shape [`apr_xml_parse_file`](../document.lm2#L107243):**
+**Call shape [`apr_xml_parse_file`](../document.lm2#L107272):**
 
 ```lm2
 document\xml\apr_util\xml_parse_file(input_p input_parser input_ppdoc input_xmlfd input_buffer_length)
@@ -10826,7 +10826,7 @@ document\xml\apr_util\xml_parse_file(input_p input_parser input_ppdoc input_xmlf
 
 **C implementation:** [apr_xml.c:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-534)
 
-Source: [apr_xml.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-217) · [LMX adapter: document.lm2:107227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107227) · [apr_xml.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-227) · [LMX adapter: document.lm2:107227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107227)
+Source: [apr_xml.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-217) · [LMX adapter: document.lm2:107256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107256) · [apr_xml.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-227) · [LMX adapter: document.lm2:107256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107256)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10852,7 +10852,7 @@ APU_DECLARE ( apr_status_t ) apr_xml_parser_convert_doc ( apr_pool_t * p , apr_x
 
 **Result:** Any errors found during conversion.
 
-**Call shape [`apr_xml_parser_convert_doc`](../document.lm2#L107172):**
+**Call shape [`apr_xml_parser_convert_doc`](../document.lm2#L107201):**
 
 ```lm2
 document\xml\apr_util\xml_parser_convert_doc(input_p input_pdoc input_convset)
@@ -10860,7 +10860,7 @@ document\xml\apr_util\xml_parser_convert_doc(input_p input_pdoc input_convset)
 
 **C implementation:** [apr_xml.c:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-1067)
 
-Source: [apr_xml.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-342) · [LMX adapter: document.lm2:107161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107161) · [apr_xml.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-349) · [LMX adapter: document.lm2:107161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107161)
+Source: [apr_xml.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-342) · [LMX adapter: document.lm2:107190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107190) · [apr_xml.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-349) · [LMX adapter: document.lm2:107190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107190)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10884,7 +10884,7 @@ APU_DECLARE ( apr_xml_parser * ) apr_xml_parser_create ( apr_pool_t * pool )
 
 **Result:** The new parser.
 
-**Call shape [`apr_xml_parser_create`](../document.lm2#L107302):**
+**Call shape [`apr_xml_parser_create`](../document.lm2#L107331):**
 
 ```lm2
 document\xml\apr_util\xml_parser_create(input_pool)
@@ -10892,7 +10892,7 @@ document\xml\apr_util\xml_parser_create(input_pool)
 
 **C implementation:** [apr_xml.c:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-403)
 
-Source: [apr_xml.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-210) · [LMX adapter: document.lm2:107295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107295) · [apr_xml.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-215) · [LMX adapter: document.lm2:107295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107295)
+Source: [apr_xml.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-210) · [LMX adapter: document.lm2:107324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107324) · [apr_xml.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-215) · [LMX adapter: document.lm2:107324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107324)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10917,7 +10917,7 @@ APU_DECLARE ( apr_status_t ) apr_xml_parser_done ( apr_xml_parser * parser , apr
 
 **Result:** Any errors found during the final stage of parsing.
 
-**Call shape [`apr_xml_parser_done`](../document.lm2#L107290):**
+**Call shape [`apr_xml_parser_done`](../document.lm2#L107319):**
 
 ```lm2
 document\xml\apr_util\xml_parser_done(input_parser input_pdoc)
@@ -10925,7 +10925,7 @@ document\xml\apr_util\xml_parser_done(input_parser input_pdoc)
 
 **C implementation:** [apr_xml.c:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-471)
 
-Source: [apr_xml.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-246) · [LMX adapter: document.lm2:107280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107280) · [apr_xml.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-254) · [LMX adapter: document.lm2:107280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107280)
+Source: [apr_xml.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-246) · [LMX adapter: document.lm2:107309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107309) · [apr_xml.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-254) · [LMX adapter: document.lm2:107309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107309)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10951,7 +10951,7 @@ APU_DECLARE ( apr_status_t ) apr_xml_parser_feed ( apr_xml_parser * parser , con
 
 **Result:** Any errors found during parsing.
 
-**Call shape [`apr_xml_parser_feed`](../document.lm2#L107259):**
+**Call shape [`apr_xml_parser_feed`](../document.lm2#L107288):**
 
 ```lm2
 document\xml\apr_util\xml_parser_feed(input_parser input_data input_len)
@@ -10959,7 +10959,7 @@ document\xml\apr_util\xml_parser_feed(input_parser input_data input_len)
 
 **C implementation:** [apr_xml.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-464)
 
-Source: [apr_xml.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-234) · [LMX adapter: document.lm2:107248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107248) · [apr_xml.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-242) · [LMX adapter: document.lm2:107248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107248)
+Source: [apr_xml.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-234) · [LMX adapter: document.lm2:107277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107277) · [apr_xml.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-242) · [LMX adapter: document.lm2:107277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107277)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10985,7 +10985,7 @@ APU_DECLARE ( char * ) apr_xml_parser_geterror ( apr_xml_parser * parser , char 
 
 **Result:** The error buffer
 
-**Call shape [`apr_xml_parser_geterror`](../document.lm2#L107275):**
+**Call shape [`apr_xml_parser_geterror`](../document.lm2#L107304):**
 
 ```lm2
 document\xml\apr_util\xml_parser_geterror(input_parser input_errbuf input_errbufsize)
@@ -10993,7 +10993,7 @@ document\xml\apr_util\xml_parser_geterror(input_parser input_errbuf input_errbuf
 
 **C implementation:** [apr_xml.c:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-487)
 
-Source: [apr_xml.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-257) · [LMX adapter: document.lm2:107264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107264) · [apr_xml.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-264) · [LMX adapter: document.lm2:107264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107264)
+Source: [apr_xml.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-257) · [LMX adapter: document.lm2:107293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107293) · [apr_xml.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-264) · [LMX adapter: document.lm2:107293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107293)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -11016,7 +11016,7 @@ APU_DECLARE ( void ) apr_xml_quote_elem ( apr_pool_t * p , apr_xml_elem * elem )
 
 **Native result:** `void`.
 
-**Call shape [`apr_xml_quote_elem`](../document.lm2#L107184):**
+**Call shape [`apr_xml_quote_elem`](../document.lm2#L107213):**
 
 ```lm2
 document\xml\apr_util\xml_quote_elem(input_p input_elem)
@@ -11024,7 +11024,7 @@ document\xml\apr_util\xml_quote_elem(input_p input_elem)
 
 **C implementation:** [apr_xml.c:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-925)
 
-Source: [apr_xml.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-320) · [LMX adapter: document.lm2:107177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107177) · [apr_xml.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-325) · [LMX adapter: document.lm2:107177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107177)
+Source: [apr_xml.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-320) · [LMX adapter: document.lm2:107206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107206) · [apr_xml.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-325) · [LMX adapter: document.lm2:107206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107206)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -11050,7 +11050,7 @@ APU_DECLARE ( const char * ) apr_xml_quote_string ( apr_pool_t * p , const char 
 
 **Result:** The quoted string
 
-**Call shape [`apr_xml_quote_string`](../document.lm2#L107142):**
+**Call shape [`apr_xml_quote_string`](../document.lm2#L107171):**
 
 ```lm2
 document\xml\apr_util\xml_quote_string(input_p input_s input_quotes)
@@ -11066,7 +11066,7 @@ duplicated into the pool and the original string is returned.
 
 **C implementation:** [apr_xml.c:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-606)
 
-Source: [apr_xml.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-307) · [LMX adapter: document.lm2:107131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107131) · [apr_xml.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-317) · [LMX adapter: document.lm2:107131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107131)
+Source: [apr_xml.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-307) · [LMX adapter: document.lm2:107160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107160) · [apr_xml.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-317) · [LMX adapter: document.lm2:107160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107160)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -11094,7 +11094,7 @@ APU_DECLARE ( void ) apr_xml_to_text ( apr_pool_t * p , const apr_xml_elem * ele
 
 **Native result:** `void`.
 
-**Call shape [`apr_xml_to_text`](../document.lm2#L107222):**
+**Call shape [`apr_xml_to_text`](../document.lm2#L107251):**
 
 ```lm2
 document\xml\apr_util\xml_to_text(input_p input_elem input_style input_namespaces input_ns_map input_pbuf input_psize)
@@ -11102,7 +11102,7 @@ document\xml\apr_util\xml_to_text(input_p input_elem input_style input_namespace
 
 **C implementation:** [apr_xml.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-959)
 
-Source: [apr_xml.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-269) · [LMX adapter: document.lm2:107203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107203) · [apr_xml.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-286) · [LMX adapter: document.lm2:107203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107203)
+Source: [apr_xml.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-269) · [LMX adapter: document.lm2:107232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107232) · [apr_xml.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=en#line-286) · [LMX adapter: document.lm2:107232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107232)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -11124,7 +11124,7 @@ APU_DECLARE ( void ) apu_version ( apr_version_t * pvsn )
 
 **Native result:** `void`.
 
-**Call shape [`apu_version`](../os.lm2#L1976):**
+**Call shape [`apu_version`](../os.lm2#L2054):**
 
 ```lm2
 os\apr_util\apu_version(input_pvsn)
@@ -11132,7 +11132,7 @@ os\apr_util\apu_version(input_pvsn)
 
 **C implementation:** [apu_version.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapu_version.c&lang=en#line-22)
 
-Source: [apu_version.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=en#line-121) · [LMX adapter: os.lm2:1971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1971) · [apu_version.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=en#line-127) · [LMX adapter: os.lm2:1971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1971)
+Source: [apu_version.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=en#line-121) · [LMX adapter: os.lm2:2049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2049) · [apu_version.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=en#line-127) · [LMX adapter: os.lm2:2049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2049)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -11154,7 +11154,7 @@ APU_DECLARE ( const char * ) apu_version_string ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`apu_version_string`](../os.lm2#L1952):**
+**Call shape [`apu_version_string`](../os.lm2#L2030):**
 
 ```lm2
 os\apr_util\apu_version_string()
@@ -11162,7 +11162,7 @@ os\apr_util\apu_version_string()
 
 **C implementation:** [apu_version.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapu_version.c&lang=en#line-34)
 
-Source: [apu_version.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=en#line-129) · [LMX adapter: os.lm2:1946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1946) · [apu_version.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=en#line-130) · [LMX adapter: os.lm2:1946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1946)
+Source: [apu_version.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=en#line-129) · [LMX adapter: os.lm2:2024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2024) · [apu_version.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=en#line-130) · [LMX adapter: os.lm2:2024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2024)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -11188,7 +11188,7 @@ Reads an LDAP session option into caller-provided storage.
 apr_ldap_get_option(pool, ldap, option, outvalue, result_err);
 ```
 
-**Call shape [`ldap_get_option`](../typed/os.lm2#L68):**
+**Call shape [`ldap_get_option`](../typed/os.lm2#L71):**
 
 ```lm2
 os\apr_util\ldap_get_option(input_pool input_ldap input_option input_outvalue input_result_err)
@@ -11202,8 +11202,9 @@ Read the protocol version of an active OpenLDAP session. Option code 0x0011 deno
 ```lm2
 int: version := 0
 @os\apr_util\apr_ldap_err_t: detail
-int: status := os\apr_util\ldap_get_option(pool ldap 0x0011, @version, @detail)
-int: usesV3 := status = 0 && version = 3
+int:
+    status := os\apr_util\ldap_get_option(pool ldap 0x0011, @version, @detail)
+    usesV3 := status = 0 && version = 3
 ```
 
 A successful read on an LDAP version 3 session gives 1. On error inspect detail for diagnostics.
@@ -11231,7 +11232,7 @@ Reports the LDAP toolkit in the reason field of the returned record.
 apr_ldap_info(pool, result_err);
 ```
 
-**Call shape [`ldap_info`](../typed/os.lm2#L103):**
+**Call shape [`ldap_info`](../typed/os.lm2#L106):**
 
 ```lm2
 os\apr_util\ldap_info(input_pool input_result_err)
@@ -11244,8 +11245,7 @@ Find the LDAP toolkit used by this build. Supply an active APR memory pool and s
 
 ```lm2
 @os\apr_util\apr_ldap_err_t: info
-int: status := os\apr_util\ldap_info(pool, @info)
-int: ready := status = 0 && info != 0
+int: status := os\apr_util\ldap_info(pool, @info), ready := status = 0 && info != 0
 ```
 
 On success the reason field names the toolkit. Read it before clearing the pool.
@@ -11277,7 +11277,7 @@ Initializes an LDAP connection handle for the given host, port and security mode
 apr_ldap_init(pool, ldap, hostname, portno, secure, result_err);
 ```
 
-**Call shape [`ldap_init`](../typed/os.lm2#L56):**
+**Call shape [`ldap_init`](../typed/os.lm2#L59):**
 
 ```lm2
 os\apr_util\ldap_init(input_pool input_ldap input_hostname input_portno input_secure input_result_err)
@@ -11318,7 +11318,7 @@ Initializes the lock that protects the table of credentials for following LDAP r
 apr_ldap_rebind_init(pool);
 ```
 
-**Call shape [`ldap_rebind_init`](../typed/os.lm2#L76):**
+**Call shape [`ldap_rebind_init`](../typed/os.lm2#L79):**
 
 ```lm2
 os\apr_util\ldap_rebind_init(input_pool)
@@ -11362,7 +11362,7 @@ Sets the selected LDAP session option.
 apr_ldap_set_option(pool, ldap, option, invalue, result_err);
 ```
 
-**Call shape [`ldap_set_option`](../typed/os.lm2#L115):**
+**Call shape [`ldap_set_option`](../typed/os.lm2#L118):**
 
 ```lm2
 os\apr_util\ldap_set_option(input_pool input_ldap input_option input_invalue input_result_err)
@@ -11401,7 +11401,7 @@ No arguments.
 apr_ldap_ssl_deinit();
 ```
 
-**Call shape [`ldap_ssl_deinit`](../typed/os.lm2#L83):**
+**Call shape [`ldap_ssl_deinit`](../typed/os.lm2#L86):**
 
 ```lm2
 os\apr_util\ldap_ssl_deinit()
@@ -11413,8 +11413,7 @@ os\apr_util\ldap_ssl_deinit()
 Close all LDAP connections before restarting the service, then finish using its TLS subsystem.
 
 ```lm2
-int: status := os\apr_util\ldap_ssl_deinit()
-int: finished := status = 0
+int: status := os\apr_util\ldap_ssl_deinit(), finished := status = 0
 ```
 
 On success finished is 1. Platforms that need no separate cleanup also return status 0.
@@ -11444,7 +11443,7 @@ Initializes secure LDAP connections using the specified certificate settings.
 apr_ldap_ssl_init(pool, cert_auth_file, cert_file_type, result_err);
 ```
 
-**Call shape [`ldap_ssl_init`](../typed/os.lm2#L94):**
+**Call shape [`ldap_ssl_init`](../typed/os.lm2#L97):**
 
 ```lm2
 os\apr_util\ldap_ssl_init(input_pool input_cert_auth_file input_cert_file_type input_result_err)
@@ -11457,8 +11456,7 @@ Initialize LDAP support for TLS without supplying a certificate file at this sta
 
 ```lm2
 @os\apr_util\apr_ldap_err_t: detail
-int: status := os\apr_util\ldap_ssl_init(pool 0 0, @detail)
-int: initialized := status = 0
+int: status := os\apr_util\ldap_ssl_init(pool 0 0, @detail), initialized := status = 0
 ```
 
 Status 0 confirms initialization. Server certificate verification also requires trusted certificate authorities.

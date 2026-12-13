@@ -22,11 +22,10 @@ bridge:
     basic:
         return: output(level)
     boost:
-        level += 1
-        return: output(level)
+        return: output(level + 1)
     demo:
         @: control := @basic
-        @: output := @radio
+        output := @radio
         int: total := control(4 output)
         output := @speaker
         total += control(4 output)
@@ -301,14 +300,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 314 | 517 | 23 | 1.00× |
+| LMX | 313 | 509 | 22 | 1.00× |
 | Python | 320 | 434 | 22 | 1.02× |
-| Java | 645 | 908 | 35 | 2.05× |
+| Java | 645 | 908 | 35 | 2.06× |
 | C++ | 399 | 538 | 29 | 1.27× |
-| C# | 487 | 732 | 31 | 1.55× |
-| TypeScript | 490 | 637 | 29 | 1.56× |
+| C# | 487 | 732 | 31 | 1.56× |
+| TypeScript | 490 | 637 | 29 | 1.57× |
 | Go | 413 | 556 | 31 | 1.32× |
-| Rust | 425 | 579 | 29 | 1.35× |
+| Rust | 425 | 579 | 29 | 1.36× |
 
 The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
 

@@ -10,8 +10,9 @@ Check:
     return: @
     run:
         Model\const\int\value := 5
-        int: live := Model\inspect()
-        int: named := Model\const\int\value
+        int:
+            live := Model\inspect()
+            named := Model\const\int\value
         Model\const\int\[0]value := 9
         int: occurrence := Model\const\int\[0]value
         Model\const\int\value := 5

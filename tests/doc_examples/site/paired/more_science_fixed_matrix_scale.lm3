@@ -5,9 +5,7 @@ include: "../bindings/extensions/numeric_extra_libfixmath.lm2"
 FixedMatrixScale:
     return: int
     run:
-        math\linear\libfixmatrix\mf16: a
-        math\linear\libfixmatrix\mf16: b
-        math\linear\libfixmatrix\mf16: out
+        math\linear\libfixmatrix\mf16: a b out
         Standard\memset(@a 0 sizeof(a))
         Standard\memset(@b 0 sizeof(b))
         Standard\memset(@out 0 sizeof(out))

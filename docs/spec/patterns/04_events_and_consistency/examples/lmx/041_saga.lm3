@@ -1,7 +1,8 @@
 SagaMessage:
-    int: phase := 0
-    int: kind
-    int: ok
+    int:
+        phase := 0
+        kind
+        ok
     @: transport
     handle:
         int: action := 0

@@ -15,8 +15,9 @@
 ```lmx
 Host:
     int: value := 7
-    @: extension := 0
-    @: addon
+    @:
+        extension := 0
+        addon
     return: @
     install:
         node\@\extension := addon
@@ -98,7 +99,7 @@ def demo():
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 257 | 21 |
+| LMX | 271 | 22 |
 | Java | 285 | 12 |
 | Python | 308 | 16 |
 

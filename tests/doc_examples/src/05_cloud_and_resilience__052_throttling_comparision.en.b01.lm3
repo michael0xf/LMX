@@ -1,0 +1,15 @@
+ThrottleMessage:
+    int:
+        now
+        window := -1
+        count := 0
+    return: int
+    allow:
+        int: current := now / 10
+        if: current != node\int\window
+            node\int\window := current
+            node\int\count := 0
+        if: node\int\count >= 2
+            return: 0
+        node\int\count += 1
+        return: 1

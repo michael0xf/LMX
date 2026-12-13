@@ -18,50 +18,49 @@ BlockingClientMessage:
     int: value
     i64: token
     int: ok
-    @: native
-    @: selfAddress
-    @: lifecycle
-    @: events
-    int: phase := 0
-    int: active := 0
-    i64: next := 0
-    i64: current := 0
+    @: native selfAddress lifecycle events
+    int:
+        phase := 0
+        active := 0
+    i64:
+        next := 0
+        current := 0
     submit:
-        if: node\int\phase != 0 || node\int\active = 1
+        if: node\[2]int\phase != 0 || node\[2]int\active = 1
             events\rejected(1)
             return
-        if: node\i64\next = 9223372036854775807
+        if: node\[1]i64\next = 9223372036854775807
             events\rejected(2)
             return
-        node\i64\next += 1
-        node\i64\current := node\i64\next
-        node\int\active := 1
-        int: admitted := native\submit(node\i64\current value selfAddress)
+        node\[1]i64\next += 1
+        node\[1]i64\current := node\[1]i64\next
+        node\[2]int\active := 1
+        int: admitted := native\submit(node\[1]i64\current value selfAddress)
         if: admitted != 1
-            node\int\active := 0
+            node\[2]int\active := 0
             events\rejected(3)
     completed:
-        if: node\int\active = 0 || token != node\i64\current
+        if: node\[2]int\active = 0 || token != node\[1]i64\current
             return
-        node\int\active := 0
+        node\[2]int\active := 0
         events\finished(token ok value)
-        if: node\int\phase = 1
+        if: node\[2]int\phase = 1
             finishClose()
     beginClose:
-        if: node\int\phase != 0
+        if: node\[2]int\phase != 0
             return
-        node\int\phase := 1
-        if: node\int\active = 0
+        node\[2]int\phase := 1
+        if: node\[2]int\active = 0
             finishClose()
     finishClose:
-        if: node\int\phase != 1 || node\int\active != 0
+        if: node\[2]int\phase != 1 || node\[2]int\active != 0
             return
         native\releaseIdle()
-        node\int\phase := 2
+        node\[2]int\phase := 2
         events\closed()
         lifecycle\requestOwnerClose()
     query:
-        events\status(node\int\phase node\int\active)
+        events\status(node\[2]int\phase node\[2]int\active)
 ```
 
 [Исходник](examples/lmx/112_external_blocking_adapter.lm3)
@@ -160,7 +159,7 @@ blocking_loop(Call, ReleaseIdle, Observer, Token, Active, Closing) ->
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 832 | 49 |
+| LMX | 975 | 48 |
 | Go | 1031 | 37 |
 | Erlang | 1109 | 33 |
 

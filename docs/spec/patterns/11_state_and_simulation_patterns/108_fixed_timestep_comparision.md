@@ -26,11 +26,12 @@ C++ представляет обновление симуляции в движ
 
 ```lmx
 SimulationState:
-    int: step := 0
-    int: lag := 0
-    int: ticks := 0
-    int: position := 0
-    int: velocity := 0
+    int:
+        step := 0
+        lag := 0
+        ticks := 0
+        position := 0
+        velocity := 0
 
 SimulationMake:
     int: step
@@ -40,8 +41,7 @@ SimulationMake:
         throws: InvalidStep InvalidElapsed TimeOverflow
         if: step <= 0
             throw: InvalidStep()
-        int: total := 0
-        int: i := 0
+        int: total := 0, i := 0
         while: i < length(deltas)
             int: elapsed := deltas[i]
             if: elapsed < 0
@@ -81,8 +81,8 @@ Frames:
         sys\resize(output, length(deltas))
         int: frame := 0
         while: frame < length(deltas)
-            state\lag += deltas[frame]
-            while: state\lag >= step
+            state\int\lag += deltas[frame]
+            while: state\int\lag >= step
                 Tick\update(state)
             @: snapshot := (merge(state, ()))
             output[frame] := snapshot
@@ -109,8 +109,8 @@ Frame:
     advance:
         throws: copy(@foldl\throws) copy(@range\throws)
         @: next := (merge(state, ()))
-        next\lag += elapsed
-        foldl(range(0, next\lag / next\int\step), next, @TickFold\advance)
+        next\int\lag += elapsed
+        foldl(range(0, next\int\lag / next\int\step), next, @TickFold\advance)
         return: FxStdPair\make(next next)
 
 Frames:
@@ -119,8 +119,9 @@ Frames:
     return: @
     run:
         throws: copy(@SimulationMake\make\throws) copy(@mapAccumL\throws)
-        @: initial := SimulationMake\make(step deltas)
-        @: result := mapAccumL(deltas, initial, @Frame\advance)
+        @:
+            initial := SimulationMake\make(step deltas)
+            result := mapAccumL(deltas, initial, @Frame\advance)
         return: result\second
 ```
 
@@ -219,8 +220,8 @@ export function frames(step, deltas) {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 941 | 54 |
-| LMX — функциональный | 1104 | 61 |
+| LMX — процедурный | 992 | 54 |
+| LMX — функциональный | 1155 | 62 |
 | C++ | 713 | 28 |
 | JavaScript | <span style="color:#176233"><u>501</u></span> | 20 |
 

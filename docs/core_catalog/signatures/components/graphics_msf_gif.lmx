@@ -5,43 +5,29 @@ C99SignatureData_graphics_msf_gif:
     d_2e033445eadc083a09ee:
         @BridgeAbi\Pointer: arg_handle
     d_32873de35c7d13c9685d:
-        int: arg_a
-        int: arg_b
+        int: arg_a arg_b
         return: int
     d_3977fbb763204a53d2e7:
         @BridgeAbi\Pointer: arg_allocContext
-        int: arg_width
-        int: arg_height
-        int: arg_centiSeconds
+        int: arg_width arg_height arg_centiSeconds
         @BridgeAbi\NativeValue: arg_frame
-        @BridgeAbi\Pointer: arg_handle
-        @BridgeAbi\Pointer: arg_used
-        @BridgeAbi\Pointer: arg_tlb
-        @BridgeAbi\Pointer: arg_lzwMem
+        @BridgeAbi\Pointer: arg_handle arg_used arg_tlb arg_lzwMem
         return: @BridgeAbi\Pointer
     d_60f0aad90e1d60918cf1:
         @BridgeAbi\Pointer: arg_lzw
-        int: arg_tableSize
-        int: arg_stride
+        int: arg_tableSize arg_stride
     d_63e65c367c0245c1d285:
         @BridgeAbi\Pointer: arg_buffer
-        size_t: arg_size
-        size_t: arg_count
+        size_t: arg_size arg_count
         @BridgeAbi\Pointer: arg_stream
         return: size_t
     d_6bcea0c88c283db09544:
-        @BridgeAbi\Pointer: arg_writeHead
-        @BridgeAbi\Pointer: arg_blockBits
+        @BridgeAbi\Pointer: arg_writeHead arg_blockBits
         int: arg_len
         u32: arg_code
     d_9a95d30f695283692227:
-        @BridgeAbi\Pointer: arg_frame
-        @BridgeAbi\Pointer: arg_raw
-        @BridgeAbi\Pointer: arg_used
-        int: arg_width
-        int: arg_height
-        int: arg_pitch
-        int: arg_depth
+        @BridgeAbi\Pointer: arg_frame arg_raw arg_used
+        int: arg_width arg_height arg_pitch arg_depth
 
 C99Signatures_graphics_msf_gif:
     Facades:

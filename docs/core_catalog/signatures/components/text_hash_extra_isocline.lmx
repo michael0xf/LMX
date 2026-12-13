@@ -3,20 +3,16 @@
 
 C99SignatureData_text_hash_extra_isocline:
     d_0cbf2e534d3ac43c46fc:
-        @BridgeAbi\Pointer: arg_cenv
-        @BridgeAbi\Pointer: arg_cursor
+        @BridgeAbi\Pointer: arg_cenv arg_cursor
         return: @BridgeAbi\Pointer
     d_3814278289d171c3aeb5:
         @BridgeAbi\Pointer: arg_p
         size_t: arg_newsize
         return: @BridgeAbi\Pointer
     d_59998075b86d7248665a:
-        @BridgeAbi\Pointer: arg_cenv
-        @BridgeAbi\Pointer: arg_prefix
+        @BridgeAbi\Pointer: arg_cenv arg_prefix
     d_7c8436812ac71034e46c:
-        @BridgeAbi\Callback: arg__malloc
-        @BridgeAbi\Callback: arg__realloc
-        @BridgeAbi\Callback: arg__free
+        @BridgeAbi\Callback: arg__malloc arg__realloc arg__free
     d_7dabbac07221da8be4f9:
         @BridgeAbi\Pointer: arg_s
         long: arg_len
@@ -24,12 +20,9 @@ C99SignatureData_text_hash_extra_isocline:
     d_8a58e86b3523fc2561cb:
         @BridgeAbi\Pointer: arg_p
     d_9c048417d2186619ff8f:
-        @BridgeAbi\Pointer: arg_henv
-        @BridgeAbi\Pointer: arg_input
-        @BridgeAbi\Pointer: arg_arg
+        @BridgeAbi\Pointer: arg_henv arg_input arg_arg
     d_e0734d00258a081be839:
-        @BridgeAbi\Pointer: arg_s
-        @BridgeAbi\Pointer: arg_arg
+        @BridgeAbi\Pointer: arg_s arg_arg
         return: @BridgeAbi\Pointer
     d_e74799e42d4b63abe491:
         size_t: arg_size

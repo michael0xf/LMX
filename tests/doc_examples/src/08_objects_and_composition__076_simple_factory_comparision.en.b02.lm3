@@ -1,0 +1,13 @@
+Factory:
+    int: kind
+    return: @
+    create:
+        if: kind = 0
+            return: (int: cost := 5)
+        return: (int: cost := 9)
+
+Demo:
+    return: int
+    run:
+        @: a := Factory\create(0), b := Factory\create(1)
+        return: a\int\cost + b\int\cost

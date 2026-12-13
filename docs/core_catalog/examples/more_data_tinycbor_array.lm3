@@ -6,13 +6,10 @@ TinycborArray:
     return: int
     run:
         [32]uint8_t: bytes
-        document\binary\tinycbor\CborEncoder: encoder
-        document\binary\tinycbor\CborEncoder: array
+        document\binary\tinycbor\CborEncoder: encoder array
         document\binary\tinycbor\CborParser: parser
-        document\binary\tinycbor\CborValue: root
-        document\binary\tinycbor\CborValue: item
-        int: first
-        int: second
+        document\binary\tinycbor\CborValue: root item
+        int: first second
         document\binary\cbor_encoder_init(@encoder, @bytes[0], 32, 0)
         Standard\assert(document\binary\cbor_encoder_create_array(@encoder, @array, 2) = TinyCborNative\CborNoError())
         Standard\assert(document\binary\cbor_encode_int(@array, 7) = TinyCborNative\CborNoError() && document\binary\cbor_encode_int(@array, -2) = TinyCborNative\CborNoError())

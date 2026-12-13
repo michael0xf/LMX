@@ -14,12 +14,12 @@
 
 ```lmx
 FutureMessage:
-    int: requestId
-    int: next
-    int: ready := 0
-    int: value := 0
-    @: waiters
-    @: replies
+    int:
+        requestId
+        next
+        ready := 0
+        value := 0
+    @: waiters replies
     reply:
         replies\send(requestId node\int\value)
     get:
@@ -82,7 +82,7 @@ LMX/Erlang сохраняют ожидающих у владельца. Go close
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 267 | 21 |
+| LMX | 277 | 21 |
 | Go | 256 | 7 |
 | Erlang | 292 | 11 |
 

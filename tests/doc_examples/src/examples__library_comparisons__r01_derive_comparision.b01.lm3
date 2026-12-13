@@ -1,0 +1,5 @@
+RxDerive:
+    @: base extension
+    return: @
+    derive:
+        return: (merge(base extension))

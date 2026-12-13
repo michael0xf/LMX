@@ -67,7 +67,7 @@ APU_DECLARE ( int ) apr_base64_decode ( char * plain_dst , const char * coded_sr
 
 **Результат:** длина простой текстовой string
 
-**Форма вызова [`apr_base64_decode`](../document.lm2#L583):**
+**Форма вызова [`apr_base64_decode`](../document.lm2#L591):**
 
 ```lm2
 document\binary\apr_util\base64_decode(input_plain_dst input_coded_src)
@@ -75,7 +75,7 @@ document\binary\apr_util\base64_decode(input_plain_dst input_coded_src)
 
 **Реализация C:** [apr_base64.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=ru#line-145)
 
-Источник: [apr_base64.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-91) · [Адаптер LMX: document.lm2:574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-574) · [apr_base64.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-97) · [Адаптер LMX: document.lm2:574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-574)
+Источник: [apr_base64.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-91) · [Адаптер LMX: document.lm2:582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-582) · [apr_base64.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-97) · [Адаптер LMX: document.lm2:582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-582)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Base64](https://ru.wikipedia.org/wiki/Base64) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -100,7 +100,7 @@ APU_DECLARE ( int ) apr_base64_decode_binary ( unsigned char * plain_dst , const
 
 **Результат:** длина простой текстовой string
 
-**Форма вызова [`apr_base64_decode_binary`](../document.lm2#L629):**
+**Форма вызова [`apr_base64_decode_binary`](../document.lm2#L637):**
 
 ```lm2
 document\binary\apr_util\base64_decode_binary(input_plain_dst input_coded_src)
@@ -108,7 +108,7 @@ document\binary\apr_util\base64_decode_binary(input_plain_dst input_coded_src)
 
 **Реализация C:** [apr_base64.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=ru#line-165)
 
-Источник: [apr_base64.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-620) · [apr_base64.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-105) · [Адаптер LMX: document.lm2:620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-620)
+Источник: [apr_base64.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-628) · [apr_base64.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-105) · [Адаптер LMX: document.lm2:628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-628)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Base64](https://ru.wikipedia.org/wiki/Base64) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -132,7 +132,7 @@ APU_DECLARE ( int ) apr_base64_decode_len ( const char * coded_src )
 
 **Результат:** максимальная требуемая длина buffer для простой текстовой string
 
-**Форма вызова [`apr_base64_decode_len`](../document.lm2#L557):**
+**Форма вызова [`apr_base64_decode_len`](../document.lm2#L565):**
 
 ```lm2
 document\binary\apr_util\base64_decode_len(input_coded_src)
@@ -140,7 +140,7 @@ document\binary\apr_util\base64_decode_len(input_coded_src)
 
 **Реализация C:** [apr_base64.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=ru#line-132)
 
-Источник: [apr_base64.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-83) · [Адаптер LMX: document.lm2:550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-550) · [apr_base64.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-89) · [Адаптер LMX: document.lm2:550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-550)
+Источник: [apr_base64.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-83) · [Адаптер LMX: document.lm2:558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-558) · [apr_base64.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-89) · [Адаптер LMX: document.lm2:558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-558)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Base64](https://ru.wikipedia.org/wiki/Base64) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -166,7 +166,7 @@ APU_DECLARE ( int ) apr_base64_encode ( char * coded_dst , const char * plain_sr
 
 **Результат:** длина закодированной string
 
-**Форма вызова [`apr_base64_encode`](../document.lm2#L599):**
+**Форма вызова [`apr_base64_encode`](../document.lm2#L607):**
 
 ```lm2
 document\binary\apr_util\base64_encode(input_coded_dst input_plain_src input_len_plain_src)
@@ -174,7 +174,7 @@ document\binary\apr_util\base64_encode(input_coded_dst input_plain_src input_len
 
 **Реализация C:** [apr_base64.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=ru#line-216)
 
-Источник: [apr_base64.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-62) · [Адаптер LMX: document.lm2:588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-588) · [apr_base64.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-69) · [Адаптер LMX: document.lm2:588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-588)
+Источник: [apr_base64.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-62) · [Адаптер LMX: document.lm2:596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-596) · [apr_base64.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-69) · [Адаптер LMX: document.lm2:596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-596)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Base64](https://ru.wikipedia.org/wiki/Base64) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -200,7 +200,7 @@ APU_DECLARE ( int ) apr_base64_encode_binary ( char * coded_dst , const unsigned
 
 **Результат:** длина закодированной string
 
-**Форма вызова [`apr_base64_encode_binary`](../document.lm2#L615):**
+**Форма вызова [`apr_base64_encode_binary`](../document.lm2#L623):**
 
 ```lm2
 document\binary\apr_util\base64_encode_binary(input_coded_dst input_plain_src input_len_plain_src)
@@ -208,7 +208,7 @@ document\binary\apr_util\base64_encode_binary(input_coded_dst input_plain_src in
 
 **Реализация C:** [apr_base64.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=ru#line-257)
 
-Источник: [apr_base64.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-72) · [Адаптер LMX: document.lm2:604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-604) · [apr_base64.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-79) · [Адаптер LMX: document.lm2:604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-604)
+Источник: [apr_base64.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-72) · [Адаптер LMX: document.lm2:612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-612) · [apr_base64.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-79) · [Адаптер LMX: document.lm2:612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-612)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Base64](https://ru.wikipedia.org/wiki/Base64) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -232,7 +232,7 @@ APU_DECLARE ( int ) apr_base64_encode_len ( int len )
 
 **Результат:** длина string после ее кодирования, включая завершающий \0
 
-**Форма вызова [`apr_base64_encode_len`](../document.lm2#L569):**
+**Форма вызова [`apr_base64_encode_len`](../document.lm2#L577):**
 
 ```lm2
 document\binary\apr_util\base64_encode_len(input_len)
@@ -240,7 +240,7 @@ document\binary\apr_util\base64_encode_len(input_len)
 
 **Реализация C:** [apr_base64.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=ru#line-209)
 
-Источник: [apr_base64.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-53) · [Адаптер LMX: document.lm2:562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-562) · [apr_base64.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-60) · [Адаптер LMX: document.lm2:562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-562)
+Источник: [apr_base64.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-53) · [Адаптер LMX: document.lm2:570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-570) · [apr_base64.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-60) · [Адаптер LMX: document.lm2:570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-570)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Base64](https://ru.wikipedia.org/wiki/Base64) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -269,7 +269,7 @@ APU_DECLARE ( apr_status_t ) apr_bcrypt_encode ( const char * pw , unsigned int 
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_bcrypt_encode`](../hash.lm2#L144):**
+**Форма вызова [`apr_bcrypt_encode`](../hash.lm2#L156):**
 
 ```lm2
 hash\apr_util\bcrypt_encode(input_pw input_count input_salt input_salt_len input_out input_out_len)
@@ -277,7 +277,7 @@ hash\apr_util\bcrypt_encode(input_pw input_count input_salt input_salt_len input
 
 **Реализация C:** [apr_passwd.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_passwd.c&lang=ru#line-302)
 
-Источник: [apr_md5.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-142) · [Адаптер LMX: hash.lm2:128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-128) · [apr_md5.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-151) · [Адаптер LMX: hash.lm2:128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-128)
+Источник: [apr_md5.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-142) · [Адаптер LMX: hash.lm2:140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-140) · [apr_md5.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-151) · [Адаптер LMX: hash.lm2:140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-140)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -301,7 +301,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_cleanup ( void * data )
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_brigade_cleanup`](../seq.lm2#L1927):**
+**Форма вызова [`apr_brigade_cleanup`](../seq.lm2#L1983):**
 
 ```lm2
 seq\apr_util\brigade_cleanup(input_data)
@@ -309,7 +309,7 @@ seq\apr_util\brigade_cleanup(input_data)
 
 **Реализация C:** [apr_brigade.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-37)
 
-Источник: [apr_buckets.h:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-670) · [Адаптер LMX: seq.lm2:1918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1918) · [apr_buckets.h:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-681) · [Адаптер LMX: seq.lm2:1918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1918)
+Источник: [apr_buckets.h:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-670) · [Адаптер LMX: seq.lm2:1974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1974) · [apr_buckets.h:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-681) · [Адаптер LMX: seq.lm2:1974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1974)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -334,7 +334,7 @@ APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_create ( apr_pool_t * p , apr_b
 
 **Результат:** Бригада пустых ведер
 
-**Форма вызова [`apr_brigade_create`](../seq.lm2#L1733):**
+**Форма вызова [`apr_brigade_create`](../seq.lm2#L1791):**
 
 ```lm2
 seq\apr_util\brigade_create(input_p input_list)
@@ -342,7 +342,7 @@ seq\apr_util\brigade_create(input_p input_list)
 
 **Реализация C:** [apr_brigade.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-56)
 
-Источник: [apr_buckets.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-653) · [Адаптер LMX: seq.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1723) · [apr_buckets.h:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-660) · [Адаптер LMX: seq.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1723)
+Источник: [apr_buckets.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-653) · [Адаптер LMX: seq.lm2:1781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1781) · [apr_buckets.h:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-660) · [Адаптер LMX: seq.lm2:1781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1781)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -366,7 +366,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_destroy ( apr_bucket_brigade * b )
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_brigade_destroy`](../seq.lm2#L2028):**
+**Форма вызова [`apr_brigade_destroy`](../seq.lm2#L2084):**
 
 ```lm2
 seq\apr_util\brigade_destroy(input_b)
@@ -374,7 +374,7 @@ seq\apr_util\brigade_destroy(input_b)
 
 **Реализация C:** [apr_brigade.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-50)
 
-Источник: [apr_buckets.h:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-663) · [Адаптер LMX: seq.lm2:2021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2021) · [apr_buckets.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-668) · [Адаптер LMX: seq.lm2:2021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2021)
+Источник: [apr_buckets.h:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-663) · [Адаптер LMX: seq.lm2:2077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2077) · [apr_buckets.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-668) · [Адаптер LMX: seq.lm2:2077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2077)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -400,7 +400,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_flatten ( apr_bucket_brigade * bb , cha
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_brigade_flatten`](../seq.lm2#L1403):**
+**Форма вызова [`apr_brigade_flatten`](../seq.lm2#L1461):**
 
 ```lm2
 seq\apr_util\brigade_flatten(input_bb input_c input_len)
@@ -408,7 +408,7 @@ seq\apr_util\brigade_flatten(input_bb input_c input_len)
 
 **Реализация C:** [apr_brigade.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-223)
 
-Источник: [apr_buckets.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-744) · [Адаптер LMX: seq.lm2:1392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1392) · [apr_buckets.h:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-751) · [Адаптер LMX: seq.lm2:1392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1392)
+Источник: [apr_buckets.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-744) · [Адаптер LMX: seq.lm2:1450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1450) · [apr_buckets.h:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-751) · [Адаптер LMX: seq.lm2:1450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1450)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -436,7 +436,7 @@ APU_DECLARE ( apr_bucket * ) apr_brigade_insert_file ( apr_bucket_brigade * bb ,
 
 **Результат:** последнее ведро вставлено
 
-**Форма вызова [`apr_brigade_insert_file`](../seq.lm2#L1387):**
+**Форма вызова [`apr_brigade_insert_file`](../seq.lm2#L1445):**
 
 ```lm2
 seq\apr_util\brigade_insert_file(input_bb input_f input_start input_len input_p)
@@ -444,7 +444,7 @@ seq\apr_util\brigade_insert_file(input_bb input_f input_start input_len input_p)
 
 **Реализация C:** [apr_brigade.c:717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-717)
 
-Источник: [apr_buckets.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-914) · [Адаптер LMX: seq.lm2:1371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1371) · [apr_buckets.h:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-926) · [Адаптер LMX: seq.lm2:1371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1371)
+Источник: [apr_buckets.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-914) · [Адаптер LMX: seq.lm2:1430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1430) · [apr_buckets.h:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-926) · [Адаптер LMX: seq.lm2:1430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1430)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -470,7 +470,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_length ( apr_bucket_brigade * bb , int 
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_brigade_length`](../seq.lm2#L1314):**
+**Форма вызова [`apr_brigade_length`](../seq.lm2#L1374):**
 
 ```lm2
 seq\apr_util\brigade_length(input_bb input_read_all input_length)
@@ -490,7 +490,7 @@ int: matched := observed = expectedStatus
 
 **Реализация C:** [apr_brigade.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-190)
 
-Источник: [apr_buckets.h:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-732) · [Адаптер LMX: seq.lm2:1303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1303) · [apr_buckets.h:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-740) · [Адаптер LMX: seq.lm2:1303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1303)
+Источник: [apr_buckets.h:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-732) · [Адаптер LMX: seq.lm2:1363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1363) · [apr_buckets.h:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-740) · [Адаптер LMX: seq.lm2:1363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1363)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -516,7 +516,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_partition ( apr_bucket_brigade * b , ap
 
 **Результат:** APR_SUCCESS при успехе, APR_INCOMPLETE, если содержимое бригады было короче `point`, или error code.
 
-**Форма вызова [`apr_brigade_partition`](../seq.lm2#L1298):**
+**Форма вызова [`apr_brigade_partition`](../seq.lm2#L1358):**
 
 ```lm2
 seq\apr_util\brigade_partition(input_b input_point input_after_point)
@@ -524,7 +524,7 @@ seq\apr_util\brigade_partition(input_b input_point input_after_point)
 
 **Реализация C:** [apr_brigade.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-104)
 
-Источник: [apr_buckets.h:716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-716) · [Адаптер LMX: seq.lm2:1284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1284) · [apr_buckets.h:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-728) · [Адаптер LMX: seq.lm2:1284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1284)
+Источник: [apr_buckets.h:716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-716) · [Адаптер LMX: seq.lm2:1344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1344) · [apr_buckets.h:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-728) · [Адаптер LMX: seq.lm2:1344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1344)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -551,7 +551,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_pflatten ( apr_bucket_brigade * bb , ch
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_brigade_pflatten`](../seq.lm2#L1420):**
+**Форма вызова [`apr_brigade_pflatten`](../seq.lm2#L1478):**
 
 ```lm2
 seq\apr_util\brigade_pflatten(input_bb input_c input_len input_pool)
@@ -559,7 +559,7 @@ seq\apr_util\brigade_pflatten(input_bb input_c input_len input_pool)
 
 **Реализация C:** [apr_brigade.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-270)
 
-Источник: [apr_buckets.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-755) · [Адаптер LMX: seq.lm2:1408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1408) · [apr_buckets.h:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-762) · [Адаптер LMX: seq.lm2:1408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1408)
+Источник: [apr_buckets.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-755) · [Адаптер LMX: seq.lm2:1466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1466) · [apr_buckets.h:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-762) · [Адаптер LMX: seq.lm2:1466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1466)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -620,7 +620,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_putc ( apr_bucket_brigade * b , apr_bri
 
 **Результат:** APR_SUCCESS или error code
 
-**Форма вызова [`apr_brigade_putc`](../seq.lm2#L1183):**
+**Форма вызова [`apr_brigade_putc`](../seq.lm2#L1243):**
 
 ```lm2
 seq\apr_util\brigade_putc(input_b input_flush input_ctx input_c)
@@ -628,7 +628,7 @@ seq\apr_util\brigade_putc(input_b input_flush input_ctx input_c)
 
 **Реализация C:** [apr_brigade.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-432)
 
-Источник: [apr_buckets.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-859) · [Адаптер LMX: seq.lm2:1170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1170) · [apr_buckets.h:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-867) · [Адаптер LMX: seq.lm2:1170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1170)
+Источник: [apr_buckets.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-859) · [Адаптер LMX: seq.lm2:1230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1230) · [apr_buckets.h:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-867) · [Адаптер LMX: seq.lm2:1230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1230)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -655,7 +655,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_puts ( apr_bucket_brigade * bb , apr_br
 
 **Результат:** APR_SUCCESS или error code
 
-**Форма вызова [`apr_brigade_puts`](../seq.lm2#L1201):**
+**Форма вызова [`apr_brigade_puts`](../seq.lm2#L1261):**
 
 ```lm2
 seq\apr_util\brigade_puts(input_bb input_flush input_ctx input_str)
@@ -663,7 +663,7 @@ seq\apr_util\brigade_puts(input_bb input_flush input_ctx input_str)
 
 **Реализация C:** [apr_brigade.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-619)
 
-Источник: [apr_buckets.h:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-847) · [Адаптер LMX: seq.lm2:1188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1188) · [apr_buckets.h:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-855) · [Адаптер LMX: seq.lm2:1188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1188)
+Источник: [apr_buckets.h:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-847) · [Адаптер LMX: seq.lm2:1248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1248) · [apr_buckets.h:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-855) · [Адаптер LMX: seq.lm2:1248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1248)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -721,7 +721,7 @@ APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_split ( apr_bucket_brigade * b 
 
 **Результат:** Новая бригада
 
-**Форма вызова [`apr_brigade_split`](../seq.lm2#L1329):**
+**Форма вызова [`apr_brigade_split`](../seq.lm2#L1389):**
 
 ```lm2
 seq\apr_util\brigade_split(input_b input_e)
@@ -736,7 +736,7 @@ seq\apr_util\brigade_split(input_b input_e)
 
 **Реализация C:** [apr_brigade.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-98)
 
-Источник: [apr_buckets.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-702) · [Адаптер LMX: seq.lm2:1319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1319) · [apr_buckets.h:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-713) · [Адаптер LMX: seq.lm2:1319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1319)
+Источник: [apr_buckets.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-702) · [Адаптер LMX: seq.lm2:1379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1379) · [apr_buckets.h:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-713) · [Адаптер LMX: seq.lm2:1379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1379)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -762,7 +762,7 @@ APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_split_ex ( apr_bucket_brigade *
 
 **Результат:** Бригада поставлена в `a` или новая, если `a` был NULL.
 
-**Форма вызова [`apr_brigade_split_ex`](../seq.lm2#L1366):**
+**Форма вызова [`apr_brigade_split_ex`](../seq.lm2#L1425):**
 
 ```lm2
 seq\apr_util\brigade_split_ex(input_b input_e input_a)
@@ -777,7 +777,7 @@ seq\apr_util\brigade_split_ex(input_b input_e input_a)
 
 **Реализация C:** [apr_brigade.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-71)
 
-Источник: [apr_buckets.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-683) · [Адаптер LMX: seq.lm2:1352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1352) · [apr_buckets.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-698) · [Адаптер LMX: seq.lm2:1352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1352)
+Источник: [apr_buckets.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-683) · [Адаптер LMX: seq.lm2:1411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1411) · [apr_buckets.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-698) · [Адаптер LMX: seq.lm2:1411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1411)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -804,7 +804,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_split_line ( apr_bucket_brigade * bbOut
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_brigade_split_line`](../seq.lm2#L1347):**
+**Форма вызова [`apr_brigade_split_line`](../seq.lm2#L1406):**
 
 ```lm2
 seq\apr_util\brigade_split_line(input_bbOut input_bbIn input_block input_maxbytes)
@@ -812,7 +812,7 @@ seq\apr_util\brigade_split_line(input_bbOut input_bbIn input_block input_maxbyte
 
 **Реализация C:** [apr_brigade.c:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-306)
 
-Источник: [apr_buckets.h:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-767) · [Адаптер LMX: seq.lm2:1334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1334) · [apr_buckets.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-775) · [Адаптер LMX: seq.lm2:1334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1334)
+Источник: [apr_buckets.h:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-767) · [Адаптер LMX: seq.lm2:1394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1394) · [apr_buckets.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-775) · [Адаптер LMX: seq.lm2:1394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1394)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -838,7 +838,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_to_iovec ( apr_bucket_brigade * b , str
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_brigade_to_iovec`](../seq.lm2#L1437):**
+**Форма вызова [`apr_brigade_to_iovec`](../seq.lm2#L1495):**
 
 ```lm2
 seq\apr_util\brigade_to_iovec(input_b input_vec input_nvec)
@@ -846,7 +846,7 @@ seq\apr_util\brigade_to_iovec(input_b input_vec input_nvec)
 
 **Реализация C:** [apr_brigade.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-364)
 
-Источник: [apr_buckets.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-780) · [Адаптер LMX: seq.lm2:1425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1425) · [apr_buckets.h:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-789) · [Адаптер LMX: seq.lm2:1425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1425)
+Источник: [apr_buckets.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-780) · [Адаптер LMX: seq.lm2:1483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1483) · [apr_buckets.h:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-789) · [Адаптер LMX: seq.lm2:1483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1483)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -874,7 +874,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_vprintf ( apr_bucket_brigade * b , apr_
 
 **Результат:** APR_SUCCESS или error code
 
-**Форма вызова [`apr_brigade_vprintf`](../seq.lm2#L1241):**
+**Форма вызова [`apr_brigade_vprintf`](../seq.lm2#L1301):**
 
 ```lm2
 seq\apr_util\brigade_vprintf(input_b input_flush input_ctx input_fmt input_va)
@@ -882,7 +882,7 @@ seq\apr_util\brigade_vprintf(input_b input_flush input_ctx input_fmt input_va)
 
 **Реализация C:** [apr_brigade.c:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-687)
 
-Источник: [apr_buckets.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-899) · [Адаптер LMX: seq.lm2:1226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1226) · [apr_buckets.h:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-909) · [Адаптер LMX: seq.lm2:1226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1226)
+Источник: [apr_buckets.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-899) · [Адаптер LMX: seq.lm2:1286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1286) · [apr_buckets.h:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-909) · [Адаптер LMX: seq.lm2:1286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1286)
 
 **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -909,7 +909,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_vputstrs ( apr_bucket_brigade * b , apr
 
 **Результат:** APR_SUCCESS или error code.
 
-**Форма вызова [`apr_brigade_vputstrs`](../seq.lm2#L1279):**
+**Форма вызова [`apr_brigade_vputstrs`](../seq.lm2#L1339):**
 
 ```lm2
 seq\apr_util\brigade_vputstrs(input_b input_flush input_ctx input_va)
@@ -917,7 +917,7 @@ seq\apr_util\brigade_vputstrs(input_b input_flush input_ctx input_va)
 
 **Реализация C:** [apr_brigade.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-399)
 
-Источник: [apr_buckets.h:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-792) · [Адаптер LMX: seq.lm2:1266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1266) · [apr_buckets.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-800) · [Адаптер LMX: seq.lm2:1266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1266)
+Источник: [apr_buckets.h:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-792) · [Адаптер LMX: seq.lm2:1326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1326) · [apr_buckets.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-800) · [Адаптер LMX: seq.lm2:1326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1326)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -945,7 +945,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_write ( apr_bucket_brigade * b , apr_br
 
 **Результат:** APR_SUCCESS или error code
 
-**Форма вызова [`apr_brigade_write`](../seq.lm2#L1221):**
+**Форма вызова [`apr_brigade_write`](../seq.lm2#L1281):**
 
 ```lm2
 seq\apr_util\brigade_write(input_b input_flush input_ctx input_str input_nbyte)
@@ -964,7 +964,7 @@ function apr_brigade_write пытается эффективно обрабат�
 
 **Реализация C:** [apr_brigade.c:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-439)
 
-Источник: [apr_buckets.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-805) · [Адаптер LMX: seq.lm2:1206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1206) · [apr_buckets.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-828) · [Адаптер LMX: seq.lm2:1206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1206)
+Источник: [apr_buckets.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-805) · [Адаптер LMX: seq.lm2:1266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1266) · [apr_buckets.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-828) · [Адаптер LMX: seq.lm2:1266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1266)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -992,7 +992,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_writev ( apr_bucket_brigade * b , apr_b
 
 **Результат:** APR_SUCCESS или error code
 
-**Форма вызова [`apr_brigade_writev`](../seq.lm2#L1261):**
+**Форма вызова [`apr_brigade_writev`](../seq.lm2#L1321):**
 
 ```lm2
 seq\apr_util\brigade_writev(input_b input_flush input_ctx input_vec input_nvec)
@@ -1000,7 +1000,7 @@ seq\apr_util\brigade_writev(input_b input_flush input_ctx input_vec input_nvec)
 
 **Реализация C:** [apr_brigade.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-498)
 
-Источник: [apr_buckets.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-832) · [Адаптер LMX: seq.lm2:1246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1246) · [apr_buckets.h:841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-841) · [Адаптер LMX: seq.lm2:1246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1246)
+Источник: [apr_buckets.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-832) · [Адаптер LMX: seq.lm2:1306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1306) · [apr_buckets.h:841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-841) · [Адаптер LMX: seq.lm2:1306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1306)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1025,7 +1025,7 @@ APU_DECLARE_NONSTD ( void * ) apr_bucket_alloc ( apr_size_t size , apr_bucket_al
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`apr_bucket_alloc`](../seq.lm2#L1033):**
+**Форма вызова [`apr_bucket_alloc`](../seq.lm2#L1093):**
 
 ```lm2
 seq\apr_util\bucket_alloc(input_size input_list)
@@ -1033,7 +1033,7 @@ seq\apr_util\bucket_alloc(input_size input_list)
 
 **Реализация C:** [apr_buckets_alloc.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=ru#line-156)
 
-Источник: [apr_buckets.h:978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-978) · [Адаптер LMX: seq.lm2:1025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1025) · [apr_buckets.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-983) · [Адаптер LMX: seq.lm2:1025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1025)
+Источник: [apr_buckets.h:978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-978) · [Адаптер LMX: seq.lm2:1085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1085) · [apr_buckets.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-983) · [Адаптер LMX: seq.lm2:1085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1085)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1058,7 +1058,7 @@ APU_DECLARE_NONSTD ( apr_size_t ) apr_bucket_alloc_aligned_floor ( apr_bucket_al
 
 **Результат:** Соответствующий размер с выравниванием/настилом.
 
-**Форма вызова [`apr_bucket_alloc_aligned_floor`](../seq.lm2#L1112):**
+**Форма вызова [`apr_bucket_alloc_aligned_floor`](../seq.lm2#L1172):**
 
 ```lm2
 seq\apr_util\bucket_alloc_aligned_floor(input_list input_size)
@@ -1066,7 +1066,7 @@ seq\apr_util\bucket_alloc_aligned_floor(input_list input_size)
 
 **Реализация C:** [apr_buckets_alloc.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=ru#line-125)
 
-Источник: [apr_buckets.h:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-966) · [Адаптер LMX: seq.lm2:1102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1102) · [apr_buckets.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-974) · [Адаптер LMX: seq.lm2:1102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1102)
+Источник: [apr_buckets.h:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-966) · [Адаптер LMX: seq.lm2:1162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1162) · [apr_buckets.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-974) · [Адаптер LMX: seq.lm2:1162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1162)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1090,7 +1090,7 @@ APU_DECLARE_NONSTD ( apr_bucket_alloc_t * ) apr_bucket_alloc_create ( apr_pool_t
 
 **Нативный результат:** `apr_bucket_alloc_t *`.
 
-**Форма вызова [`apr_bucket_alloc_create`](../seq.lm2#L2043):**
+**Форма вызова [`apr_bucket_alloc_create`](../seq.lm2#L2099):**
 
 ```lm2
 seq\apr_util\bucket_alloc_create(input_p)
@@ -1105,7 +1105,7 @@ seq\apr_util\bucket_alloc_create(input_p)
 
 **Реализация C:** [apr_buckets_alloc.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=ru#line-63)
 
-Источник: [apr_buckets.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-935) · [Адаптер LMX: seq.lm2:2033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2033) · [apr_buckets.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-948) · [Адаптер LMX: seq.lm2:2033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2033)
+Источник: [apr_buckets.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-935) · [Адаптер LMX: seq.lm2:2089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2089) · [apr_buckets.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-948) · [Адаптер LMX: seq.lm2:2089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2089)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1129,7 +1129,7 @@ APU_DECLARE_NONSTD ( apr_bucket_alloc_t * ) apr_bucket_alloc_create_ex ( apr_all
 
 **Нативный результат:** `apr_bucket_alloc_t *`.
 
-**Форма вызова [`apr_bucket_alloc_create_ex`](../seq.lm2#L1965):**
+**Форма вызова [`apr_bucket_alloc_create_ex`](../seq.lm2#L2021):**
 
 ```lm2
 seq\apr_util\bucket_alloc_create_ex(input_allocator)
@@ -1144,7 +1144,7 @@ seq\apr_util\bucket_alloc_create_ex(input_allocator)
 
 **Реализация C:** [apr_buckets_alloc.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=ru#line-92)
 
-Источник: [apr_buckets.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-950) · [Адаптер LMX: seq.lm2:1957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1957) · [apr_buckets.h:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-958) · [Адаптер LMX: seq.lm2:1957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1957)
+Источник: [apr_buckets.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-950) · [Адаптер LMX: seq.lm2:2013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2013) · [apr_buckets.h:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-958) · [Адаптер LMX: seq.lm2:2013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2013)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1166,7 +1166,7 @@ APU_DECLARE_NONSTD ( void ) apr_bucket_alloc_destroy ( apr_bucket_alloc_t * list
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_bucket_alloc_destroy`](../seq.lm2#L2016):**
+**Форма вызова [`apr_bucket_alloc_destroy`](../seq.lm2#L2072):**
 
 ```lm2
 seq\apr_util\bucket_alloc_destroy(input_list)
@@ -1174,7 +1174,7 @@ seq\apr_util\bucket_alloc_destroy(input_list)
 
 **Реализация C:** [apr_buckets_alloc.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=ru#line-112)
 
-Источник: [apr_buckets.h:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-960) · [Адаптер LMX: seq.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2011) · [apr_buckets.h:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-964) · [Адаптер LMX: seq.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2011)
+Источник: [apr_buckets.h:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-960) · [Адаптер LMX: seq.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2067) · [apr_buckets.h:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-964) · [Адаптер LMX: seq.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2067)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1199,7 +1199,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_copy_notimpl ( apr_bucket * e , a
 
 **Результат:** APR_ENOTIMPL
 
-**Форма вызова [`apr_bucket_copy_notimpl`](../seq.lm2#L1662):**
+**Форма вызова [`apr_bucket_copy_notimpl`](../seq.lm2#L1720):**
 
 ```lm2
 seq\apr_util\bucket_copy_notimpl(input_e input_c)
@@ -1207,7 +1207,7 @@ seq\apr_util\bucket_copy_notimpl(input_e input_c)
 
 **Реализация C:** [apr_buckets.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=ru#line-37)
 
-Источник: [apr_buckets.h:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1152) · [Адаптер LMX: seq.lm2:1653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1653) · [apr_buckets.h:1159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1159) · [Адаптер LMX: seq.lm2:1653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1653)
+Источник: [apr_buckets.h:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1152) · [Адаптер LMX: seq.lm2:1711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1711) · [apr_buckets.h:1159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1159) · [Адаптер LMX: seq.lm2:1711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1711)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1229,7 +1229,7 @@ APU_DECLARE_NONSTD ( void ) apr_bucket_destroy_noop ( void * data )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_bucket_destroy_noop`](../seq.lm2#L1952):**
+**Форма вызова [`apr_bucket_destroy_noop`](../seq.lm2#L2008):**
 
 ```lm2
 seq\apr_util\bucket_destroy_noop(input_data)
@@ -1237,7 +1237,7 @@ seq\apr_util\bucket_destroy_noop(input_data)
 
 **Реализация C:** [apr_buckets.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=ru#line-43)
 
-Источник: [apr_buckets.h:1162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1162) · [Адаптер LMX: seq.lm2:1944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1944) · [apr_buckets.h:1171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1171) · [Адаптер LMX: seq.lm2:1944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1944)
+Источник: [apr_buckets.h:1162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1162) · [Адаптер LMX: seq.lm2:2000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2000) · [apr_buckets.h:1171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1171) · [Адаптер LMX: seq.lm2:2000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2000)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1261,7 +1261,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_eos_create ( apr_bucket_alloc_t * list )
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_eos_create`](../seq.lm2#L1999):**
+**Форма вызова [`apr_bucket_eos_create`](../seq.lm2#L2055):**
 
 ```lm2
 seq\apr_util\bucket_eos_create(input_list)
@@ -1269,7 +1269,7 @@ seq\apr_util\bucket_eos_create(input_list)
 
 **Реализация C:** [apr_buckets_eos.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_eos.c&lang=ru#line-37)
 
-Источник: [apr_buckets.h:1337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1337) · [Адаптер LMX: seq.lm2:1991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1991) · [apr_buckets.h:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1343) · [Адаптер LMX: seq.lm2:1991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1991)
+Источник: [apr_buckets.h:1337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1337) · [Адаптер LMX: seq.lm2:2047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2047) · [apr_buckets.h:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1343) · [Адаптер LMX: seq.lm2:2047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2047)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1293,7 +1293,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_eos_make ( apr_bucket * b )
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_eos_make`](../seq.lm2#L1978):**
+**Форма вызова [`apr_bucket_eos_make`](../seq.lm2#L2034):**
 
 ```lm2
 seq\apr_util\bucket_eos_make(input_b)
@@ -1313,7 +1313,7 @@ int: hasAddress := address != 0
 
 **Реализация C:** [apr_buckets_eos.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_eos.c&lang=ru#line-27)
 
-Источник: [apr_buckets.h:1345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1345) · [Адаптер LMX: seq.lm2:1970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1970) · [apr_buckets.h:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1352) · [Адаптер LMX: seq.lm2:1970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1970)
+Источник: [apr_buckets.h:1345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1345) · [Адаптер LMX: seq.lm2:2026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2026) · [apr_buckets.h:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1352) · [Адаптер LMX: seq.lm2:2026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2026)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1341,7 +1341,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_file_create ( apr_file_t * fd , apr_off_
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_file_create`](../seq.lm2#L1686):**
+**Форма вызова [`apr_bucket_file_create`](../seq.lm2#L1744):**
 
 ```lm2
 seq\apr_util\bucket_file_create(input_fd input_offset input_len input_p input_list)
@@ -1349,7 +1349,7 @@ seq\apr_util\bucket_file_create(input_fd input_offset input_len input_p input_li
 
 **Реализация C:** [apr_buckets_file.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_file.c&lang=ru#line-174)
 
-Источник: [apr_buckets.h:1537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1537) · [Адаптер LMX: seq.lm2:1667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1667) · [apr_buckets.h:1553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1553) · [Адаптер LMX: seq.lm2:1667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1667)
+Источник: [apr_buckets.h:1537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1537) · [Адаптер LMX: seq.lm2:1725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1725) · [apr_buckets.h:1553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1553) · [Адаптер LMX: seq.lm2:1725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1725)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1374,7 +1374,7 @@ APU_DECLARE ( apr_status_t ) apr_bucket_file_enable_mmap ( apr_bucket * b , int 
 
 **Результат:** APR_SUCCESS в обычном режиме или error code, если операция не удалась.
 
-**Форма вызова [`apr_bucket_file_enable_mmap`](../seq.lm2#L1513):**
+**Форма вызова [`apr_bucket_file_enable_mmap`](../seq.lm2#L1571):**
 
 ```lm2
 seq\apr_util\bucket_file_enable_mmap(input_b input_enabled)
@@ -1382,7 +1382,7 @@ seq\apr_util\bucket_file_enable_mmap(input_b input_enabled)
 
 **Реализация C:** [apr_buckets_file.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_file.c&lang=ru#line-187)
 
-Источник: [apr_buckets.h:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1573) · [Адаптер LMX: seq.lm2:1504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1504) · [apr_buckets.h:1579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1579) · [Адаптер LMX: seq.lm2:1504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1504)
+Источник: [apr_buckets.h:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1573) · [Адаптер LMX: seq.lm2:1562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1562) · [apr_buckets.h:1579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1579) · [Адаптер LMX: seq.lm2:1562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1562)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1410,7 +1410,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_file_make ( apr_bucket * b , apr_file_t 
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_file_make`](../seq.lm2#L1568):**
+**Форма вызова [`apr_bucket_file_make`](../seq.lm2#L1626):**
 
 ```lm2
 seq\apr_util\bucket_file_make(input_b input_fd input_offset input_len input_p)
@@ -1418,7 +1418,7 @@ seq\apr_util\bucket_file_make(input_b input_fd input_offset input_len input_p)
 
 **Реализация C:** [apr_buckets_file.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_file.c&lang=ru#line-154)
 
-Источник: [apr_buckets.h:1559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1559) · [Адаптер LMX: seq.lm2:1552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1552) · [apr_buckets.h:1569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1569) · [Адаптер LMX: seq.lm2:1552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1552)
+Источник: [apr_buckets.h:1559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1559) · [Адаптер LMX: seq.lm2:1610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1610) · [apr_buckets.h:1569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1569) · [Адаптер LMX: seq.lm2:1610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1610)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1443,7 +1443,7 @@ APU_DECLARE ( apr_status_t ) apr_bucket_file_set_buf_size ( apr_bucket * b , apr
 
 **Результат:** APR_SUCCESS в обычном режиме или error code, если операция не удалась.
 
-**Форма вызова [`apr_bucket_file_set_buf_size`](../seq.lm2#L1152):**
+**Форма вызова [`apr_bucket_file_set_buf_size`](../seq.lm2#L1212):**
 
 ```lm2
 seq\apr_util\bucket_file_set_buf_size(input_b input_size)
@@ -1451,7 +1451,7 @@ seq\apr_util\bucket_file_set_buf_size(input_b input_size)
 
 **Реализация C:** [apr_buckets_file.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_file.c&lang=ru#line-199)
 
-Источник: [apr_buckets.h:1582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1582) · [Адаптер LMX: seq.lm2:1142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1142) · [apr_buckets.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1592) · [Адаптер LMX: seq.lm2:1142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1142)
+Источник: [apr_buckets.h:1582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1582) · [Адаптер LMX: seq.lm2:1202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1202) · [apr_buckets.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1592) · [Адаптер LMX: seq.lm2:1202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1202)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1475,7 +1475,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_flush_create ( apr_bucket_alloc_t * list
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_flush_create`](../seq.lm2#L2007):**
+**Форма вызова [`apr_bucket_flush_create`](../seq.lm2#L2063):**
 
 ```lm2
 seq\apr_util\bucket_flush_create(input_list)
@@ -1483,7 +1483,7 @@ seq\apr_util\bucket_flush_create(input_list)
 
 **Реализация C:** [apr_buckets_flush.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_flush.c&lang=ru#line-37)
 
-Источник: [apr_buckets.h:1354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1354) · [Адаптер LMX: seq.lm2:1991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1991) · [apr_buckets.h:1361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1361) · [Адаптер LMX: seq.lm2:1991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1991)
+Источник: [apr_buckets.h:1354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1354) · [Адаптер LMX: seq.lm2:2047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2047) · [apr_buckets.h:1361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1361) · [Адаптер LMX: seq.lm2:2047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2047)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1507,7 +1507,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_flush_make ( apr_bucket * b )
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_flush_make`](../seq.lm2#L1986):**
+**Форма вызова [`apr_bucket_flush_make`](../seq.lm2#L2042):**
 
 ```lm2
 seq\apr_util\bucket_flush_make(input_b)
@@ -1515,7 +1515,7 @@ seq\apr_util\bucket_flush_make(input_b)
 
 **Реализация C:** [apr_buckets_flush.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_flush.c&lang=ru#line-27)
 
-Источник: [apr_buckets.h:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1363) · [Адаптер LMX: seq.lm2:1970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1970) · [apr_buckets.h:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1370) · [Адаптер LMX: seq.lm2:1970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1970)
+Источник: [apr_buckets.h:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1363) · [Адаптер LMX: seq.lm2:2026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2026) · [apr_buckets.h:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1370) · [Адаптер LMX: seq.lm2:2026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2026)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1537,7 +1537,7 @@ APU_DECLARE_NONSTD ( void ) apr_bucket_free ( void * block )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_bucket_free`](../seq.lm2#L1914):**
+**Форма вызова [`apr_bucket_free`](../seq.lm2#L1970):**
 
 ```lm2
 seq\apr_util\bucket_free(input_block)
@@ -1545,7 +1545,7 @@ seq\apr_util\bucket_free(input_block)
 
 **Реализация C:** [apr_buckets_alloc.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=ru#line-221)
 
-Источник: [apr_buckets.h:985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-985) · [Адаптер LMX: seq.lm2:1909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1909) · [apr_buckets.h:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-989) · [Адаптер LMX: seq.lm2:1909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1909)
+Источник: [apr_buckets.h:985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-985) · [Адаптер LMX: seq.lm2:1965](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1965) · [apr_buckets.h:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-989) · [Адаптер LMX: seq.lm2:1965](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1965)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1572,7 +1572,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_heap_create ( const char * buf , apr_siz
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_heap_create`](../seq.lm2#L1054):**
+**Форма вызова [`apr_bucket_heap_create`](../seq.lm2#L1114):**
 
 ```lm2
 seq\apr_util\bucket_heap_create(input_buf input_nbyte input_free_func input_list)
@@ -1580,7 +1580,7 @@ seq\apr_util\bucket_heap_create(input_buf input_nbyte input_free_func input_list
 
 **Реализация C:** [apr_buckets_heap.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_heap.c&lang=ru#line-76)
 
-Источник: [apr_buckets.h:1416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1416) · [Адаптер LMX: seq.lm2:1038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1038) · [apr_buckets.h:1430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1430) · [Адаптер LMX: seq.lm2:1038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1038)
+Источник: [apr_buckets.h:1416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1416) · [Адаптер LMX: seq.lm2:1098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1098) · [apr_buckets.h:1430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1430) · [Адаптер LMX: seq.lm2:1098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1098)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1607,7 +1607,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_heap_make ( apr_bucket * b , const char 
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_heap_make`](../seq.lm2#L1481):**
+**Форма вызова [`apr_bucket_heap_make`](../seq.lm2#L1539):**
 
 ```lm2
 seq\apr_util\bucket_heap_make(input_b input_buf input_nbyte input_free_func)
@@ -1615,7 +1615,7 @@ seq\apr_util\bucket_heap_make(input_b input_buf input_nbyte input_free_func)
 
 **Реализация C:** [apr_buckets_heap.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_heap.c&lang=ru#line-43)
 
-Источник: [apr_buckets.h:1434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1434) · [Адаптер LMX: seq.lm2:1467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1467) · [apr_buckets.h:1443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1443) · [Адаптер LMX: seq.lm2:1467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1467)
+Источник: [apr_buckets.h:1434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1434) · [Адаптер LMX: seq.lm2:1525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1525) · [apr_buckets.h:1443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1443) · [Адаптер LMX: seq.lm2:1525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1525)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1641,7 +1641,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_immortal_create ( const char * buf , apr
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_immortal_create`](../seq.lm2#L1070):**
+**Форма вызова [`apr_bucket_immortal_create`](../seq.lm2#L1130):**
 
 ```lm2
 seq\apr_util\bucket_immortal_create(input_buf input_nbyte input_list)
@@ -1649,7 +1649,7 @@ seq\apr_util\bucket_immortal_create(input_buf input_nbyte input_list)
 
 **Реализация C:** [apr_buckets_simple.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=ru#line-68)
 
-Источник: [apr_buckets.h:1372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1372) · [Адаптер LMX: seq.lm2:1059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1059) · [apr_buckets.h:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1379) · [Адаптер LMX: seq.lm2:1059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1059)
+Источник: [apr_buckets.h:1372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1372) · [Адаптер LMX: seq.lm2:1119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1119) · [apr_buckets.h:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1379) · [Адаптер LMX: seq.lm2:1119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1119)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1675,7 +1675,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_immortal_make ( apr_bucket * b , const c
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_immortal_make`](../seq.lm2#L1453):**
+**Форма вызова [`apr_bucket_immortal_make`](../seq.lm2#L1511):**
 
 ```lm2
 seq\apr_util\bucket_immortal_make(input_b input_buf input_nbyte)
@@ -1683,7 +1683,7 @@ seq\apr_util\bucket_immortal_make(input_b input_buf input_nbyte)
 
 **Реализация C:** [apr_buckets_simple.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=ru#line-56)
 
-Источник: [apr_buckets.h:1383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1383) · [Адаптер LMX: seq.lm2:1442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1442) · [apr_buckets.h:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1390) · [Адаптер LMX: seq.lm2:1442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1442)
+Источник: [apr_buckets.h:1383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1383) · [Адаптер LMX: seq.lm2:1500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1500) · [apr_buckets.h:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1390) · [Адаптер LMX: seq.lm2:1500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1500)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1710,7 +1710,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_mmap_create ( apr_mmap_t * mm , apr_off_
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_mmap_create`](../seq.lm2#L1718):**
+**Форма вызова [`apr_bucket_mmap_create`](../seq.lm2#L1776):**
 
 ```lm2
 seq\apr_util\bucket_mmap_create(input_mm input_start input_length input_list)
@@ -1718,7 +1718,7 @@ seq\apr_util\bucket_mmap_create(input_mm input_start input_length input_list)
 
 **Реализация C:** [apr_buckets_mmap.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_mmap.c&lang=ru#line-90)
 
-Источник: [apr_buckets.h:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1474) · [Адаптер LMX: seq.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1705) · [apr_buckets.h:1483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1483) · [Адаптер LMX: seq.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1705)
+Источник: [apr_buckets.h:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1474) · [Адаптер LMX: seq.lm2:1763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1763) · [apr_buckets.h:1483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1483) · [Адаптер LMX: seq.lm2:1763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1763)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1745,7 +1745,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_mmap_make ( apr_bucket * b , apr_mmap_t 
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_mmap_make`](../seq.lm2#L1586):**
+**Форма вызова [`apr_bucket_mmap_make`](../seq.lm2#L1644):**
 
 ```lm2
 seq\apr_util\bucket_mmap_make(input_b input_mm input_start input_length)
@@ -1753,7 +1753,7 @@ seq\apr_util\bucket_mmap_make(input_b input_mm input_start input_length)
 
 **Реализация C:** [apr_buckets_mmap.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_mmap.c&lang=ru#line-71)
 
-Источник: [apr_buckets.h:1488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1488) · [Адаптер LMX: seq.lm2:1573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1573) · [apr_buckets.h:1497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1497) · [Адаптер LMX: seq.lm2:1573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1573)
+Источник: [apr_buckets.h:1488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1488) · [Адаптер LMX: seq.lm2:1631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1631) · [apr_buckets.h:1497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1497) · [Адаптер LMX: seq.lm2:1631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1631)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1778,7 +1778,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_pipe_create ( apr_file_t * thispipe , ap
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_pipe_create`](../seq.lm2#L1700):**
+**Форма вызова [`apr_bucket_pipe_create`](../seq.lm2#L1758):**
 
 ```lm2
 seq\apr_util\bucket_pipe_create(input_thispipe input_list)
@@ -1786,7 +1786,7 @@ seq\apr_util\bucket_pipe_create(input_thispipe input_list)
 
 **Реализация C:** [apr_buckets_pipe.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_pipe.c&lang=ru#line-101)
 
-Источник: [apr_buckets.h:1519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1519) · [Адаптер LMX: seq.lm2:1691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1691) · [apr_buckets.h:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1525) · [Адаптер LMX: seq.lm2:1691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1691)
+Источник: [apr_buckets.h:1519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1519) · [Адаптер LMX: seq.lm2:1749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1749) · [apr_buckets.h:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1525) · [Адаптер LMX: seq.lm2:1749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1749)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1811,7 +1811,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_pipe_make ( apr_bucket * b , apr_file_t 
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_pipe_make`](../seq.lm2#L1547):**
+**Форма вызова [`apr_bucket_pipe_make`](../seq.lm2#L1605):**
 
 ```lm2
 seq\apr_util\bucket_pipe_make(input_b input_thispipe)
@@ -1819,7 +1819,7 @@ seq\apr_util\bucket_pipe_make(input_b input_thispipe)
 
 **Реализация C:** [apr_buckets_pipe.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_pipe.c&lang=ru#line-78)
 
-Источник: [apr_buckets.h:1528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1528) · [Адаптер LMX: seq.lm2:1538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1538) · [apr_buckets.h:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1534) · [Адаптер LMX: seq.lm2:1538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1538)
+Источник: [apr_buckets.h:1528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1528) · [Адаптер LMX: seq.lm2:1596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1596) · [apr_buckets.h:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1534) · [Адаптер LMX: seq.lm2:1596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1596)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1846,7 +1846,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_pool_create ( const char * buf , apr_siz
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_pool_create`](../seq.lm2#L1097):**
+**Форма вызова [`apr_bucket_pool_create`](../seq.lm2#L1157):**
 
 ```lm2
 seq\apr_util\bucket_pool_create(input_buf input_length input_pool input_list)
@@ -1854,7 +1854,7 @@ seq\apr_util\bucket_pool_create(input_buf input_length input_pool input_list)
 
 **Реализация C:** [apr_buckets_pool.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_pool.c&lang=ru#line-122)
 
-Источник: [apr_buckets.h:1447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1447) · [Адаптер LMX: seq.lm2:1084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1084) · [apr_buckets.h:1456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1456) · [Адаптер LMX: seq.lm2:1084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1084)
+Источник: [apr_buckets.h:1447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1447) · [Адаптер LMX: seq.lm2:1144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1144) · [apr_buckets.h:1456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1456) · [Адаптер LMX: seq.lm2:1144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1144)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1881,7 +1881,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_pool_make ( apr_bucket * b , const char 
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_pool_make`](../seq.lm2#L1499):**
+**Форма вызова [`apr_bucket_pool_make`](../seq.lm2#L1557):**
 
 ```lm2
 seq\apr_util\bucket_pool_make(input_b input_buf input_length input_pool)
@@ -1889,7 +1889,7 @@ seq\apr_util\bucket_pool_make(input_b input_buf input_length input_pool)
 
 **Реализация C:** [apr_buckets_pool.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_pool.c&lang=ru#line-93)
 
-Источник: [apr_buckets.h:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1461) · [Адаптер LMX: seq.lm2:1486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1486) · [apr_buckets.h:1469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1469) · [Адаптер LMX: seq.lm2:1486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1486)
+Источник: [apr_buckets.h:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1461) · [Адаптер LMX: seq.lm2:1544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1544) · [apr_buckets.h:1469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1469) · [Адаптер LMX: seq.lm2:1544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1544)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1914,7 +1914,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_setaside_noop ( apr_bucket * data
 
 **Результат:** APR_SUCCESS
 
-**Форма вызова [`apr_bucket_setaside_noop`](../seq.lm2#L1602):**
+**Форма вызова [`apr_bucket_setaside_noop`](../seq.lm2#L1660):**
 
 ```lm2
 seq\apr_util\bucket_setaside_noop(input_data input_pool)
@@ -1922,7 +1922,7 @@ seq\apr_util\bucket_setaside_noop(input_data input_pool)
 
 **Реализация C:** [apr_buckets.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=ru#line-19)
 
-Источник: [apr_buckets.h:1120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1120) · [Адаптер LMX: seq.lm2:1591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1591) · [apr_buckets.h:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1129) · [Адаптер LMX: seq.lm2:1591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1591)
+Источник: [apr_buckets.h:1120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1120) · [Адаптер LMX: seq.lm2:1649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1649) · [apr_buckets.h:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1129) · [Адаптер LMX: seq.lm2:1649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1649)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1947,7 +1947,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_setaside_notimpl ( apr_bucket * d
 
 **Результат:** APR_ENOTIMPL
 
-**Форма вызова [`apr_bucket_setaside_notimpl`](../seq.lm2#L1610):**
+**Форма вызова [`apr_bucket_setaside_notimpl`](../seq.lm2#L1668):**
 
 ```lm2
 seq\apr_util\bucket_setaside_notimpl(input_data input_pool)
@@ -1955,7 +1955,7 @@ seq\apr_util\bucket_setaside_notimpl(input_data input_pool)
 
 **Реализация C:** [apr_buckets.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=ru#line-25)
 
-Источник: [apr_buckets.h:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1132) · [Адаптер LMX: seq.lm2:1591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1591) · [apr_buckets.h:1139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1139) · [Адаптер LMX: seq.lm2:1591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1591)
+Источник: [apr_buckets.h:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1132) · [Адаптер LMX: seq.lm2:1649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1649) · [apr_buckets.h:1139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1139) · [Адаптер LMX: seq.lm2:1649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1649)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -1980,7 +1980,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_shared_copy ( apr_bucket * a , ap
 
 **Результат:** APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
-**Форма вызова [`apr_bucket_shared_copy`](../seq.lm2#L1639):**
+**Форма вызова [`apr_bucket_shared_copy`](../seq.lm2#L1697):**
 
 ```lm2
 seq\apr_util\bucket_shared_copy(input_a input_b)
@@ -1988,7 +1988,7 @@ seq\apr_util\bucket_shared_copy(input_a input_b)
 
 **Реализация C:** [apr_buckets_refcount.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_refcount.c&lang=ru#line-33)
 
-Источник: [apr_buckets.h:1312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1312) · [Адаптер LMX: seq.lm2:1629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1629) · [apr_buckets.h:1321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1321) · [Адаптер LMX: seq.lm2:1629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1629)
+Источник: [apr_buckets.h:1312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1312) · [Адаптер LMX: seq.lm2:1687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1687) · [apr_buckets.h:1321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1321) · [Адаптер LMX: seq.lm2:1687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1687)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2012,7 +2012,7 @@ APU_DECLARE ( int ) apr_bucket_shared_destroy ( void * data )
 
 **Результат:** TRUE или FALSE; TRUE , если reference count теперь равен нулю, что указывает на то, что сам общий ресурс может быть уничтожен вызывающим объектом.
 
-**Форма вызова [`apr_bucket_shared_destroy`](../seq.lm2#L1940):**
+**Форма вызова [`apr_bucket_shared_destroy`](../seq.lm2#L1996):**
 
 ```lm2
 seq\apr_util\bucket_shared_destroy(input_data)
@@ -2020,7 +2020,7 @@ seq\apr_util\bucket_shared_destroy(input_data)
 
 **Реализация C:** [apr_buckets_refcount.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_refcount.c&lang=ru#line-44)
 
-Источник: [apr_buckets.h:1288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1288) · [Адаптер LMX: seq.lm2:1931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1931) · [apr_buckets.h:1296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1296) · [Адаптер LMX: seq.lm2:1931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1931)
+Источник: [apr_buckets.h:1288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1288) · [Адаптер LMX: seq.lm2:1987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1987) · [apr_buckets.h:1296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1296) · [Адаптер LMX: seq.lm2:1987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1987)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2047,7 +2047,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_shared_make ( apr_bucket * b , void * da
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_shared_make`](../seq.lm2#L1533):**
+**Форма вызова [`apr_bucket_shared_make`](../seq.lm2#L1591):**
 
 ```lm2
 seq\apr_util\bucket_shared_make(input_b input_data input_start input_length)
@@ -2055,7 +2055,7 @@ seq\apr_util\bucket_shared_make(input_b input_data input_start input_length)
 
 **Реализация C:** [apr_buckets_refcount.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_refcount.c&lang=ru#line-51)
 
-Источник: [apr_buckets.h:1270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1270) · [Адаптер LMX: seq.lm2:1518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1518) · [apr_buckets.h:1284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1284) · [Адаптер LMX: seq.lm2:1518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1518)
+Источник: [apr_buckets.h:1270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1270) · [Адаптер LMX: seq.lm2:1576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1576) · [apr_buckets.h:1284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1284) · [Адаптер LMX: seq.lm2:1576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1576)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2080,7 +2080,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_shared_split ( apr_bucket * b , a
 
 **Результат:** APR_EINVAL, если точка не находится внутри сегмента; APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
-**Форма вызова [`apr_bucket_shared_split`](../seq.lm2#L1128):**
+**Форма вызова [`apr_bucket_shared_split`](../seq.lm2#L1188):**
 
 ```lm2
 seq\apr_util\bucket_shared_split(input_b input_point)
@@ -2088,7 +2088,7 @@ seq\apr_util\bucket_shared_split(input_b input_point)
 
 **Реализация C:** [apr_buckets_refcount.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_refcount.c&lang=ru#line-19)
 
-Источник: [apr_buckets.h:1298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1298) · [Адаптер LMX: seq.lm2:1117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1117) · [apr_buckets.h:1309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1309) · [Адаптер LMX: seq.lm2:1117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1117)
+Источник: [apr_buckets.h:1298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1298) · [Адаптер LMX: seq.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1177) · [apr_buckets.h:1309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1309) · [Адаптер LMX: seq.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1177)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2113,7 +2113,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_simple_copy ( apr_bucket * a , ap
 
 **Результат:** APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
-**Форма вызова [`apr_bucket_simple_copy`](../seq.lm2#L1649):**
+**Форма вызова [`apr_bucket_simple_copy`](../seq.lm2#L1707):**
 
 ```lm2
 seq\apr_util\bucket_simple_copy(input_a input_b)
@@ -2121,7 +2121,7 @@ seq\apr_util\bucket_simple_copy(input_a input_b)
 
 **Реализация C:** [apr_buckets_simple.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=ru#line-19)
 
-Источник: [apr_buckets.h:1254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1254) · [Адаптер LMX: seq.lm2:1629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1629) · [apr_buckets.h:1264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1264) · [Адаптер LMX: seq.lm2:1629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1629)
+Источник: [apr_buckets.h:1254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1254) · [Адаптер LMX: seq.lm2:1687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1687) · [apr_buckets.h:1264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1264) · [Адаптер LMX: seq.lm2:1687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1687)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2146,7 +2146,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_simple_split ( apr_bucket * b , a
 
 **Результат:** APR_EINVAL, если точка не находится внутри сегмента; APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
-**Форма вызова [`apr_bucket_simple_split`](../seq.lm2#L1138):**
+**Форма вызова [`apr_bucket_simple_split`](../seq.lm2#L1198):**
 
 ```lm2
 seq\apr_util\bucket_simple_split(input_b input_point)
@@ -2154,7 +2154,7 @@ seq\apr_util\bucket_simple_split(input_b input_point)
 
 **Реализация C:** [apr_buckets_simple.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=ru#line-28)
 
-Источник: [apr_buckets.h:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1240) · [Адаптер LMX: seq.lm2:1117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1117) · [apr_buckets.h:1251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1251) · [Адаптер LMX: seq.lm2:1117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1117)
+Источник: [apr_buckets.h:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1240) · [Адаптер LMX: seq.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1177) · [apr_buckets.h:1251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1251) · [Адаптер LMX: seq.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1177)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2179,7 +2179,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_socket_create ( apr_socket_t * thissock 
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_socket_create`](../seq.lm2#L1857):**
+**Форма вызова [`apr_bucket_socket_create`](../seq.lm2#L1915):**
 
 ```lm2
 seq\apr_util\bucket_socket_create(input_thissock input_list)
@@ -2187,7 +2187,7 @@ seq\apr_util\bucket_socket_create(input_thissock input_list)
 
 **Реализация C:** [apr_buckets_socket.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_socket.c&lang=ru#line-96)
 
-Источник: [apr_buckets.h:1502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1502) · [Адаптер LMX: seq.lm2:1848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1848) · [apr_buckets.h:1508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1508) · [Адаптер LMX: seq.lm2:1848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1848)
+Источник: [apr_buckets.h:1502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1502) · [Адаптер LMX: seq.lm2:1906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1906) · [apr_buckets.h:1508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1508) · [Адаптер LMX: seq.lm2:1906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1906)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сокет (программный интерфейс)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BA%D0%B5%D1%82_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D1%8B%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2212,7 +2212,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_socket_make ( apr_bucket * b , apr_socke
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_socket_make`](../seq.lm2#L1624):**
+**Форма вызова [`apr_bucket_socket_make`](../seq.lm2#L1682):**
 
 ```lm2
 seq\apr_util\bucket_socket_make(input_b input_thissock)
@@ -2220,7 +2220,7 @@ seq\apr_util\bucket_socket_make(input_b input_thissock)
 
 **Реализация C:** [apr_buckets_socket.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_socket.c&lang=ru#line-78)
 
-Источник: [apr_buckets.h:1510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1510) · [Адаптер LMX: seq.lm2:1615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1615) · [apr_buckets.h:1516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1516) · [Адаптер LMX: seq.lm2:1615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1615)
+Источник: [apr_buckets.h:1510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1510) · [Адаптер LMX: seq.lm2:1673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1673) · [apr_buckets.h:1516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1516) · [Адаптер LMX: seq.lm2:1673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1673)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сокет (программный интерфейс)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BA%D0%B5%D1%82_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D1%8B%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2245,7 +2245,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_split_notimpl ( apr_bucket * data
 
 **Результат:** APR_ENOTIMPL
 
-**Форма вызова [`apr_bucket_split_notimpl`](../seq.lm2#L1165):**
+**Форма вызова [`apr_bucket_split_notimpl`](../seq.lm2#L1225):**
 
 ```lm2
 seq\apr_util\bucket_split_notimpl(input_data input_point)
@@ -2253,7 +2253,7 @@ seq\apr_util\bucket_split_notimpl(input_data input_point)
 
 **Реализация C:** [apr_buckets.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=ru#line-31)
 
-Источник: [apr_buckets.h:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1142) · [Адаптер LMX: seq.lm2:1156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1156) · [apr_buckets.h:1149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1149) · [Адаптер LMX: seq.lm2:1156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1156)
+Источник: [apr_buckets.h:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1142) · [Адаптер LMX: seq.lm2:1216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1216) · [apr_buckets.h:1149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1149) · [Адаптер LMX: seq.lm2:1216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1216)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2279,7 +2279,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_transient_create ( const char * buf , ap
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_transient_create`](../seq.lm2#L1079):**
+**Форма вызова [`apr_bucket_transient_create`](../seq.lm2#L1139):**
 
 ```lm2
 seq\apr_util\bucket_transient_create(input_buf input_nbyte input_list)
@@ -2287,7 +2287,7 @@ seq\apr_util\bucket_transient_create(input_buf input_nbyte input_list)
 
 **Реализация C:** [apr_buckets_simple.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=ru#line-109)
 
-Источник: [apr_buckets.h:1394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1394) · [Адаптер LMX: seq.lm2:1059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1059) · [apr_buckets.h:1401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1401) · [Адаптер LMX: seq.lm2:1059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1059)
+Источник: [apr_buckets.h:1394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1394) · [Адаптер LMX: seq.lm2:1119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1119) · [apr_buckets.h:1401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1401) · [Адаптер LMX: seq.lm2:1119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1119)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2313,7 +2313,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_transient_make ( apr_bucket * b , const 
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-**Форма вызова [`apr_bucket_transient_make`](../seq.lm2#L1462):**
+**Форма вызова [`apr_bucket_transient_make`](../seq.lm2#L1520):**
 
 ```lm2
 seq\apr_util\bucket_transient_make(input_b input_buf input_nbyte)
@@ -2321,7 +2321,7 @@ seq\apr_util\bucket_transient_make(input_b input_buf input_nbyte)
 
 **Реализация C:** [apr_buckets_simple.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=ru#line-98)
 
-Источник: [apr_buckets.h:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1405) · [Адаптер LMX: seq.lm2:1442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1442) · [apr_buckets.h:1412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1412) · [Адаптер LMX: seq.lm2:1442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1442)
+Источник: [apr_buckets.h:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1405) · [Адаптер LMX: seq.lm2:1500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1500) · [apr_buckets.h:1412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1412) · [Адаптер LMX: seq.lm2:1500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1500)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2345,7 +2345,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_cleanup ( apr_crypto_block_t * ctx
 
 **Результат:** Возвращает APR_ENOTIMPL, если не поддерживается.
 
-**Форма вызова [`apr_crypto_block_cleanup`](../crypto.lm2#L435):**
+**Форма вызова [`apr_crypto_block_cleanup`](../crypto.lm2#L456):**
 
 ```lm2
 crypto\apr_util\crypto_block_cleanup(input_ctx)
@@ -2360,7 +2360,7 @@ crypto\apr_util\crypto_block_cleanup(input_ctx)
 
 **Реализация C:** [apr_crypto.c:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-635)
 
-Источник: [apr_crypto.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-475) · [Адаптер LMX: crypto.lm2:428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-428) · [apr_crypto.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-481) · [Адаптер LMX: crypto.lm2:428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-428)
+Источник: [apr_crypto.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-475) · [Адаптер LMX: crypto.lm2:449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-449) · [apr_crypto.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-481) · [Адаптер LMX: crypto.lm2:449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-449)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2388,7 +2388,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_decrypt ( unsigned char * * out , 
 
 **Результат:** APR_ECRYPT, если произошла ошибка. Возвращает APR_ENOTIMPL, если не реализовано.
 
-**Форма вызова [`apr_crypto_block_decrypt`](../crypto.lm2#L383):**
+**Форма вызова [`apr_crypto_block_decrypt`](../crypto.lm2#L404):**
 
 ```lm2
 crypto\apr_util\crypto_block_decrypt(input_out input_outlen input_in input_inlen input_ctx)
@@ -2403,7 +2403,7 @@ crypto\apr_util\crypto_block_decrypt(input_out input_outlen input_in input_inlen
 
 **Реализация C:** [apr_crypto.c:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-598)
 
-Источник: [apr_crypto.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-432) · [Адаптер LMX: crypto.lm2:368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-368) · [apr_crypto.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-450) · [Адаптер LMX: crypto.lm2:368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-368)
+Источник: [apr_crypto.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-432) · [Адаптер LMX: crypto.lm2:389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-389) · [apr_crypto.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-450) · [Адаптер LMX: crypto.lm2:389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-389)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2431,7 +2431,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_decrypt_finish ( unsigned char * o
 APR_EPADDING, если заполнение было включено и блок был неправильно отформатирован.
 APR_ENOTIMPL, если не реализовано.
 
-**Форма вызова [`apr_crypto_block_decrypt_finish`](../crypto.lm2#L412):**
+**Форма вызова [`apr_crypto_block_decrypt_finish`](../crypto.lm2#L433):**
 
 ```lm2
 crypto\apr_util\crypto_block_decrypt_finish(input_out input_outlen input_ctx)
@@ -2446,7 +2446,7 @@ crypto\apr_util\crypto_block_decrypt_finish(input_out input_outlen input_ctx)
 
 **Реализация C:** [apr_crypto.c:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-623)
 
-Источник: [apr_crypto.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-454) · [Адаптер LMX: crypto.lm2:399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-399) · [apr_crypto.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-472) · [Адаптер LMX: crypto.lm2:399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-399)
+Источник: [apr_crypto.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-454) · [Адаптер LMX: crypto.lm2:420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-420) · [apr_crypto.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-472) · [Адаптер LMX: crypto.lm2:420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-420)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2475,7 +2475,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_decrypt_init ( apr_crypto_block_t 
 **Результат:** Возвращает APR_ENOIV, если вектор инициализации требуется, но не указан.
 Возвращает APR_EINIT, если серверной части не удалось инициализировать context. Возвращает APR_ENOTIMPL, если не реализовано.
 
-**Форма вызова [`apr_crypto_block_decrypt_init`](../crypto.lm2#L214):**
+**Форма вызова [`apr_crypto_block_decrypt_init`](../crypto.lm2#L237):**
 
 ```lm2
 crypto\apr_util\crypto_block_decrypt_init(input_ctx input_blockSize input_iv input_key input_p)
@@ -2491,7 +2491,7 @@ crypto\apr_util\crypto_block_decrypt_init(input_ctx input_blockSize input_iv inp
 
 **Реализация C:** [apr_crypto.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-573)
 
-Источник: [apr_crypto.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-415) · [Адаптер LMX: crypto.lm2:198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-198) · [apr_crypto.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-428) · [Адаптер LMX: crypto.lm2:198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-198)
+Источник: [apr_crypto.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-415) · [Адаптер LMX: crypto.lm2:221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-221) · [apr_crypto.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-428) · [Адаптер LMX: crypto.lm2:221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-221)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2519,7 +2519,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_encrypt ( unsigned char * * out , 
 
 **Результат:** APR_ECRYPT, если произошла ошибка. Возвращает APR_ENOTIMPL, если не реализовано.
 
-**Форма вызова [`apr_crypto_block_encrypt`](../crypto.lm2#L394):**
+**Форма вызова [`apr_crypto_block_encrypt`](../crypto.lm2#L415):**
 
 ```lm2
 crypto\apr_util\crypto_block_encrypt(input_out input_outlen input_in input_inlen input_ctx)
@@ -2534,7 +2534,7 @@ crypto\apr_util\crypto_block_encrypt(input_out input_outlen input_in input_inlen
 
 **Реализация C:** [apr_crypto.c:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-529)
 
-Источник: [apr_crypto.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-372) · [Адаптер LMX: crypto.lm2:368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-368) · [apr_crypto.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-390) · [Адаптер LMX: crypto.lm2:368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-368)
+Источник: [apr_crypto.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-372) · [Адаптер LMX: crypto.lm2:389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-389) · [apr_crypto.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-390) · [Адаптер LMX: crypto.lm2:389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-389)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2562,7 +2562,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_encrypt_finish ( unsigned char * o
 APR_EPADDING, если заполнение было включено и блок был неправильно отформатирован.
 APR_ENOTIMPL, если не реализовано.
 
-**Форма вызова [`apr_crypto_block_encrypt_finish`](../crypto.lm2#L423):**
+**Форма вызова [`apr_crypto_block_encrypt_finish`](../crypto.lm2#L444):**
 
 ```lm2
 crypto\apr_util\crypto_block_encrypt_finish(input_out input_outlen input_ctx)
@@ -2577,7 +2577,7 @@ crypto\apr_util\crypto_block_encrypt_finish(input_out input_outlen input_ctx)
 
 **Реализация C:** [apr_crypto.c:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-554)
 
-Источник: [apr_crypto.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-394) · [Адаптер LMX: crypto.lm2:399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-399) · [apr_crypto.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-412) · [Адаптер LMX: crypto.lm2:399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-399)
+Источник: [apr_crypto.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-394) · [Адаптер LMX: crypto.lm2:420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-420) · [apr_crypto.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-412) · [Адаптер LMX: crypto.lm2:420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-420)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2606,7 +2606,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_encrypt_init ( apr_crypto_block_t 
 **Результат:** Возвращает APR_ENOIV, если вектор инициализации требуется, но не указан.
 Возвращает APR_EINIT, если серверной части не удалось инициализировать context. Возвращает APR_ENOTIMPL, если не реализовано.
 
-**Форма вызова [`apr_crypto_block_encrypt_init`](../crypto.lm2#L193):**
+**Форма вызова [`apr_crypto_block_encrypt_init`](../crypto.lm2#L216):**
 
 ```lm2
 crypto\apr_util\crypto_block_encrypt_init(input_ctx input_iv input_key input_blockSize input_p)
@@ -2622,7 +2622,7 @@ crypto\apr_util\crypto_block_encrypt_init(input_ctx input_iv input_key input_blo
 
 **Реализация C:** [apr_crypto.c:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-504)
 
-Источник: [apr_crypto.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-352) · [Адаптер LMX: crypto.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-175) · [apr_crypto.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-368) · [Адаптер LMX: crypto.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-175)
+Источник: [apr_crypto.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-352) · [Адаптер LMX: crypto.lm2:198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-198) · [apr_crypto.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-368) · [Адаптер LMX: crypto.lm2:198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-198)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2646,7 +2646,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_cleanup ( apr_crypto_t * f )
 
 **Результат:** Возвращает APR_ENOTIMPL, если не поддерживается.
 
-**Форма вызова [`apr_crypto_cleanup`](../crypto.lm2#L447):**
+**Форма вызова [`apr_crypto_cleanup`](../crypto.lm2#L468):**
 
 ```lm2
 crypto\apr_util\crypto_cleanup(input_f)
@@ -2673,7 +2673,7 @@ int: matched := observed = expectedStatus
 
 **Реализация C:** [apr_crypto.c:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-646)
 
-Источник: [apr_crypto.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-483) · [Адаптер LMX: crypto.lm2:440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-440) · [apr_crypto.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-489) · [Адаптер LMX: crypto.lm2:440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-440)
+Источник: [apr_crypto.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-483) · [Адаптер LMX: crypto.lm2:461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-461) · [apr_crypto.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-489) · [Адаптер LMX: crypto.lm2:461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-461)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2699,7 +2699,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_clear ( apr_pool_t * pool , void * buffe
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_crypto_clear`](../crypto.lm2#L170):**
+**Форма вызова [`apr_crypto_clear`](../crypto.lm2#L193):**
 
 ```lm2
 crypto\apr_util\crypto_clear(input_pool input_buffer input_size)
@@ -2707,7 +2707,7 @@ crypto\apr_util\crypto_clear(input_pool input_buffer input_size)
 
 **Реализация C:** [apr_crypto.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-131)
 
-Источник: [apr_crypto.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-180) · [Адаптер LMX: crypto.lm2:160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-160) · [apr_crypto.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-187) · [Адаптер LMX: crypto.lm2:160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-160)
+Источник: [apr_crypto.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-180) · [Адаптер LMX: crypto.lm2:183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-183) · [apr_crypto.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-187) · [Адаптер LMX: crypto.lm2:183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-183)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2731,7 +2731,7 @@ APU_DECLARE ( const char * ) apr_crypto_driver_name ( const apr_crypto_driver_t 
 
 **Результат:** Имя водителя.
 
-**Форма вызова [`apr_crypto_driver_name`](../crypto.lm2#L482):**
+**Форма вызова [`apr_crypto_driver_name`](../crypto.lm2#L503):**
 
 ```lm2
 crypto\apr_util\crypto_driver_name(input_driver)
@@ -2739,7 +2739,7 @@ crypto\apr_util\crypto_driver_name(input_driver)
 
 **Реализация C:** [apr_crypto.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-353)
 
-Источник: [apr_crypto.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-234) · [Адаптер LMX: crypto.lm2:475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-475) · [apr_crypto.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-240) · [Адаптер LMX: crypto.lm2:475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-475)
+Источник: [apr_crypto.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-234) · [Адаптер LMX: crypto.lm2:496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-496) · [apr_crypto.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-240) · [Адаптер LMX: crypto.lm2:496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-496)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2765,7 +2765,7 @@ APU_DECLARE ( int ) apr_crypto_equals ( const void * buf1 , const void * buf2 , 
 
 **Результат:** 1, если buffer равны, 0 в противном случае.
 
-**Форма вызова [`apr_crypto_equals`](../crypto.lm2#L142):**
+**Форма вызова [`apr_crypto_equals`](../crypto.lm2#L165):**
 
 ```lm2
 crypto\apr_util\crypto_equals(input_buf1 input_buf2 input_size)
@@ -2773,7 +2773,7 @@ crypto\apr_util\crypto_equals(input_buf1 input_buf2 input_size)
 
 **Реализация C:** [apr_crypto.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-219)
 
-Источник: [apr_crypto.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-199) · [Адаптер LMX: crypto.lm2:130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-130) · [apr_crypto.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-208) · [Адаптер LMX: crypto.lm2:130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-130)
+Источник: [apr_crypto.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-199) · [Адаптер LMX: crypto.lm2:154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-154) · [apr_crypto.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-208) · [Адаптер LMX: crypto.lm2:154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-154)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2798,7 +2798,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_error ( const apu_err_t * * result , con
 
 **Результат:** APR_SUCCESS для успеха
 
-**Форма вызова [`apr_crypto_error`](../crypto.lm2#L363):**
+**Форма вызова [`apr_crypto_error`](../crypto.lm2#L384):**
 
 ```lm2
 crypto\apr_util\crypto_error(input_result input_f)
@@ -2806,7 +2806,7 @@ crypto\apr_util\crypto_error(input_result input_f)
 
 **Реализация C:** [apr_crypto.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-366)
 
-Источник: [apr_crypto.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-243) · [Адаптер LMX: crypto.lm2:354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-354) · [apr_crypto.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-250) · [Адаптер LMX: crypto.lm2:354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-354)
+Источник: [apr_crypto.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-243) · [Адаптер LMX: crypto.lm2:375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-375) · [apr_crypto.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-250) · [Адаптер LMX: crypto.lm2:375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-375)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2831,7 +2831,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_get_block_key_modes ( apr_hash_t * * mod
 
 **Результат:** APR_SUCCESS для успеха
 
-**Форма вызова [`apr_crypto_get_block_key_modes`](../crypto.lm2#L314):**
+**Форма вызова [`apr_crypto_get_block_key_modes`](../crypto.lm2#L336):**
 
 ```lm2
 crypto\apr_util\crypto_get_block_key_modes(input_modes input_f)
@@ -2839,7 +2839,7 @@ crypto\apr_util\crypto_get_block_key_modes(input_modes input_f)
 
 **Реализация C:** [apr_crypto.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-421)
 
-Источник: [apr_crypto.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-285) · [Адаптер LMX: crypto.lm2:304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-304) · [apr_crypto.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-294) · [Адаптер LMX: crypto.lm2:304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-304)
+Источник: [apr_crypto.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-285) · [Адаптер LMX: crypto.lm2:326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-326) · [apr_crypto.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-294) · [Адаптер LMX: crypto.lm2:326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-326)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2864,7 +2864,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_get_block_key_types ( apr_hash_t * * typ
 
 **Результат:** APR_SUCCESS для успеха
 
-**Форма вызова [`apr_crypto_get_block_key_types`](../crypto.lm2#L328):**
+**Форма вызова [`apr_crypto_get_block_key_types`](../crypto.lm2#L350):**
 
 ```lm2
 crypto\apr_util\crypto_get_block_key_types(input_types input_f)
@@ -2872,7 +2872,7 @@ crypto\apr_util\crypto_get_block_key_types(input_types input_f)
 
 **Реализация C:** [apr_crypto.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-406)
 
-Источник: [apr_crypto.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-273) · [Адаптер LMX: crypto.lm2:318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-318) · [apr_crypto.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-282) · [Адаптер LMX: crypto.lm2:318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-318)
+Источник: [apr_crypto.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-273) · [Адаптер LMX: crypto.lm2:340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-340) · [apr_crypto.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-282) · [Адаптер LMX: crypto.lm2:340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-340)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2900,7 +2900,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_get_driver ( const apr_crypto_driver_t *
 
 **Результат:** APR_SUCCESS для успеха APR_ENOTIMPL для отсутствия драйвера (когда DSO не включен) APR_EDSOOPEN, если файл драйвера DSO не открывается APR_ESYMNOTFOUND, если файл драйвера не содержит драйвера
 
-**Форма вызова [`apr_crypto_get_driver`](../crypto.lm2#L349):**
+**Форма вызова [`apr_crypto_get_driver`](../crypto.lm2#L370):**
 
 ```lm2
 crypto\apr_util\crypto_get_driver(input_driver input_name input_params input_result input_pool)
@@ -2916,7 +2916,7 @@ OpenSSL: в настоящее время параметры не поддерж
 
 **Реализация C:** [apr_crypto.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-241)
 
-Источник: [apr_crypto.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-211) · [Адаптер LMX: crypto.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-333) · [apr_crypto.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-229) · [Адаптер LMX: crypto.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-333)
+Источник: [apr_crypto.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-211) · [Адаптер LMX: crypto.lm2:355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-355) · [apr_crypto.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-229) · [Адаптер LMX: crypto.lm2:355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-355)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2940,7 +2940,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_init ( apr_pool_t * pool )
 
 **Результат:** APR_NOTIMPL в случае отсутствия поддержки шифрования.
 
-**Форма вызова [`apr_crypto_init`](../crypto.lm2#L459):**
+**Форма вызова [`apr_crypto_init`](../crypto.lm2#L480):**
 
 ```lm2
 crypto\apr_util\crypto_init(input_pool)
@@ -2960,7 +2960,7 @@ int: matched := observed = expectedStatus
 
 **Реализация C:** [apr_crypto.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-94)
 
-Источник: [apr_crypto.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-172) · [Адаптер LMX: crypto.lm2:452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-452) · [apr_crypto.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-178) · [Адаптер LMX: crypto.lm2:452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-452)
+Источник: [apr_crypto.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-172) · [Адаптер LMX: crypto.lm2:473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-473) · [apr_crypto.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-178) · [Адаптер LMX: crypto.lm2:473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-473)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -2988,7 +2988,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_key ( apr_crypto_key_t * * key , const a
 **Результат:** Возвращает APR_ENOKEY, если парольная фраза отсутствует или пуста, или если при создании ключа произошла внутренняя ошибка. APR_ENOCIPHER, если type или режим не поддерживается конкретной серверной частью. APR_EKEYTYPE, если type ключа неизвестен. APR_EPADDING, если заполнение было запрошено, но не поддерживается.
 APR_ENOTIMPL, если не реализовано.
 
-**Форма вызова [`apr_crypto_key`](../crypto.lm2#L277):**
+**Форма вызова [`apr_crypto_key`](../crypto.lm2#L299):**
 
 ```lm2
 crypto\apr_util\crypto_key(input_key input_rec input_f input_p)
@@ -3004,7 +3004,7 @@ crypto\apr_util\crypto_key(input_key input_rec input_f input_p)
 
 **Реализация C:** [apr_crypto.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-443)
 
-Источник: [apr_crypto.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-297) · [Адаптер LMX: crypto.lm2:260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-260) · [apr_crypto.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-313) · [Адаптер LMX: crypto.lm2:260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-260)
+Источник: [apr_crypto.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-297) · [Адаптер LMX: crypto.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-282) · [apr_crypto.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-313) · [Адаптер LMX: crypto.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-282)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3031,7 +3031,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_make ( apr_crypto_t * * f , const apr_cr
 
 **Результат:** APR_EINVAL, если f, driver или pool равен NULL. APR_ENOENGINE, если указанный криптографический механизм не существует. APR_EINITENGINE, если этот механизм невозможно инициализировать.
 
-**Форма вызова [`apr_crypto_make`](../crypto.lm2#L299):**
+**Форма вызова [`apr_crypto_make`](../crypto.lm2#L321):**
 
 ```lm2
 crypto\apr_util\crypto_make(input_f input_driver input_params input_pool)
@@ -3039,7 +3039,7 @@ crypto\apr_util\crypto_make(input_f input_driver input_params input_pool)
 
 **Реализация C:** [apr_crypto.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-387)
 
-Источник: [apr_crypto.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-253) · [Адаптер LMX: crypto.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-282) · [apr_crypto.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-269) · [Адаптер LMX: crypto.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-282)
+Источник: [apr_crypto.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-253) · [Адаптер LMX: crypto.lm2:304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-304) · [apr_crypto.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-269) · [Адаптер LMX: crypto.lm2:304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-304)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3064,7 +3064,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_memzero ( void * buffer , apr_size_t siz
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_crypto_memzero`](../crypto.lm2#L155):**
+**Форма вызова [`apr_crypto_memzero`](../crypto.lm2#L178):**
 
 ```lm2
 crypto\apr_util\crypto_memzero(input_buffer input_size)
@@ -3072,7 +3072,7 @@ crypto\apr_util\crypto_memzero(input_buffer input_size)
 
 **Реализация C:** [apr_crypto.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-155)
 
-Источник: [apr_crypto.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-190) · [Адаптер LMX: crypto.lm2:147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-147) · [apr_crypto.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-197) · [Адаптер LMX: crypto.lm2:147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-147)
+Источник: [apr_crypto.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-190) · [Адаптер LMX: crypto.lm2:170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-170) · [apr_crypto.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-197) · [Адаптер LMX: crypto.lm2:170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-170)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3108,7 +3108,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_passphrase ( apr_crypto_key_t * * key , 
 **Результат:** Возвращает APR_ENOKEY, если парольная фраза отсутствует или пуста, или если при создании ключа произошла внутренняя ошибка. APR_ENOCIPHER, если type или режим не поддерживается конкретной серверной частью. APR_EKEYTYPE, если type ключа неизвестен. APR_EPADDING, если заполнение было запрошено, но не поддерживается.
 APR_ENOTIMPL, если не реализовано.
 
-**Форма вызова [`apr_crypto_passphrase`](../crypto.lm2#L255):**
+**Форма вызова [`apr_crypto_passphrase`](../crypto.lm2#L277):**
 
 ```lm2
 crypto\apr_util\crypto_passphrase(input_key input_ivSize input_pass input_passLen input_salt input_saltLen input_type input_mode input_doPad input_iterations input_f input_p)
@@ -3125,7 +3125,7 @@ crypto\apr_util\crypto_passphrase(input_key input_ivSize input_pass input_passLe
 
 **Реализация C:** [apr_crypto.c:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-477)
 
-Источник: [apr_crypto.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-316) · [Адаптер LMX: crypto.lm2:219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-219) · [apr_crypto.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-345) · [Адаптер LMX: crypto.lm2:219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-219)
+Источник: [apr_crypto.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-316) · [Адаптер LMX: crypto.lm2:242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-242) · [apr_crypto.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-345) · [Адаптер LMX: crypto.lm2:242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-242)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3149,7 +3149,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_shutdown ( const apr_crypto_driver_t * d
 
 **Результат:** Возвращает APR_ENOTIMPL, если не поддерживается.
 
-**Форма вызова [`apr_crypto_shutdown`](../crypto.lm2#L471):**
+**Форма вызова [`apr_crypto_shutdown`](../crypto.lm2#L492):**
 
 ```lm2
 crypto\apr_util\crypto_shutdown(input_driver)
@@ -3164,7 +3164,7 @@ crypto\apr_util\crypto_shutdown(input_driver)
 
 **Реализация C:** [apr_crypto.c:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-657)
 
-Источник: [apr_crypto.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-491) · [Адаптер LMX: crypto.lm2:464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-464) · [apr_crypto.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-497) · [Адаптер LMX: crypto.lm2:464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-464)
+Источник: [apr_crypto.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-491) · [Адаптер LMX: crypto.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-485) · [apr_crypto.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-497) · [Адаптер LMX: crypto.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-485)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3189,7 +3189,7 @@ APU_DECLARE ( int ) apr_date_checkmask ( const char * data , const char * mask )
 
 **Результат:** 1, если string совпадает, 0 в противном случае.
 
-**Форма вызова [`apr_date_checkmask`](../os.lm2#L13935):**
+**Форма вызова [`apr_date_checkmask`](../os.lm2#L14480):**
 
 ```lm2
 os\time\apr_util\date_checkmask(input_data input_mask)
@@ -3197,7 +3197,7 @@ os\time\apr_util\date_checkmask(input_data input_mask)
 
 **Реализация C:** [apr_date.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_date.c&lang=ru#line-55)
 
-Источник: [apr_date.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-45) · [Адаптер LMX: os.lm2:13925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13925) · [apr_date.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-60) · [Адаптер LMX: os.lm2:13925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13925)
+Источник: [apr_date.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-45) · [Адаптер LMX: os.lm2:14471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14471) · [apr_date.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-60) · [Адаптер LMX: os.lm2:14471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14471)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3221,7 +3221,7 @@ APU_DECLARE ( apr_time_t ) apr_date_parse_http ( const char * date )
 
 **Результат:** количество микросекунд apr_time_t с момента 1 января 1970 GMT,  или 0, если оно выходит за пределы диапазона или если дата недействительна.
 
-**Форма вызова [`apr_date_parse_http`](../os.lm2#L13947):**
+**Форма вызова [`apr_date_parse_http`](../os.lm2#L14492):**
 
 ```lm2
 os\time\apr_util\date_parse_http(input_date)
@@ -3238,7 +3238,7 @@ Sun ноя 6 08:49:37 1994       ; ANSI C's asctime() format
 
 **Реализация C:** [apr_date.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_date.c&lang=ru#line-145)
 
-Источник: [apr_date.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-62) · [Адаптер LMX: os.lm2:13939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13939) · [apr_date.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-73) · [Адаптер LMX: os.lm2:13939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13939)
+Источник: [apr_date.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-62) · [Адаптер LMX: os.lm2:14484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14484) · [apr_date.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-73) · [Адаптер LMX: os.lm2:14484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14484)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3262,7 +3262,7 @@ APU_DECLARE ( apr_time_t ) apr_date_parse_rfc ( const char * date )
 
 **Результат:** количество микросекунд apr_time_t с момента 1 января 1970 GMT,  или 0, если оно выходит за пределы диапазона или если дата недействительна.
 
-**Форма вызова [`apr_date_parse_rfc`](../os.lm2#L13956):**
+**Форма вызова [`apr_date_parse_rfc`](../os.lm2#L14501):**
 
 ```lm2
 os\time\apr_util\date_parse_rfc(input_date)
@@ -3284,7 +3284,7 @@ Sun Nov 6 08:49:37 1994       ; ANSI C format asctime() Sun, 6 ноя 1994 08:49
 
 **Реализация C:** [apr_date.c:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_date.c&lang=ru#line-319)
 
-Источник: [apr_date.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-75) · [Адаптер LMX: os.lm2:13939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13939) · [apr_date.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-99) · [Адаптер LMX: os.lm2:13939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13939)
+Источник: [apr_date.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-75) · [Адаптер LMX: os.lm2:14484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14484) · [apr_date.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-99) · [Адаптер LMX: os.lm2:14484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14484)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3310,7 +3310,7 @@ APU_DECLARE ( int ) apr_dbd_check_conn ( const apr_dbd_driver_t * driver , apr_p
 
 **Результат:** APR_SUCCESS или ошибка
 
-**Форма вызова [`apr_dbd_check_conn`](../db.lm2#L21348):**
+**Форма вызова [`apr_dbd_check_conn`](../db.lm2#L21908):**
 
 ```lm2
 db\sql\apr_util\dbd_check_conn(input_driver input_pool input_handle)
@@ -3318,7 +3318,7 @@ db\sql\apr_util\dbd_check_conn(input_driver input_pool input_handle)
 
 **Реализация C:** [apr_dbd.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-293)
 
-Источник: [apr_dbd.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-186) · [Адаптер LMX: db.lm2:21337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21337) · [apr_dbd.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-193) · [Адаптер LMX: db.lm2:21337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21337)
+Источник: [apr_dbd.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-186) · [Адаптер LMX: db.lm2:21897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21897) · [apr_dbd.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-193) · [Адаптер LMX: db.lm2:21897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21897)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3343,7 +3343,7 @@ APU_DECLARE ( apr_status_t ) apr_dbd_close ( const apr_dbd_driver_t * driver , a
 
 **Результат:** APR_SUCCESS для статуса успеха или ошибки.
 
-**Форма вызова [`apr_dbd_close`](../db.lm2#L21178):**
+**Форма вызова [`apr_dbd_close`](../db.lm2#L21738):**
 
 ```lm2
 db\sql\apr_util\dbd_close(input_driver input_handle)
@@ -3351,7 +3351,7 @@ db\sql\apr_util\dbd_close(input_driver input_handle)
 
 **Реализация C:** [apr_dbd.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-276)
 
-Источник: [apr_dbd.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-159) · [Адаптер LMX: db.lm2:21169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21169) · [apr_dbd.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-165) · [Адаптер LMX: db.lm2:21169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21169)
+Источник: [apr_dbd.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-159) · [Адаптер LMX: db.lm2:21729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21729) · [apr_dbd.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-165) · [Адаптер LMX: db.lm2:21729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21729)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3379,7 +3379,7 @@ APU_DECLARE ( apr_status_t ) apr_dbd_datum_get ( const apr_dbd_driver_t * driver
 
 **Результат:** APR_SUCCESS в случае успеха, APR_ENOENT, если данные NULL или APR_EGENERAL.
 
-**Форма вызова [`apr_dbd_datum_get`](../db.lm2#L21164):**
+**Форма вызова [`apr_dbd_datum_get`](../db.lm2#L21724):**
 
 ```lm2
 db\sql\apr_util\dbd_datum_get(input_driver input_row input_col input_type input_data)
@@ -3387,7 +3387,7 @@ db\sql\apr_util\dbd_datum_get(input_driver input_row input_col input_type input_
 
 **Реализация C:** [apr_dbd.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-568)
 
-Источник: [apr_dbd.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-530) · [Адаптер LMX: db.lm2:21149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21149) · [apr_dbd.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-539) · [Адаптер LMX: db.lm2:21149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21149)
+Источник: [apr_dbd.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-530) · [Адаптер LMX: db.lm2:21709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21709) · [apr_dbd.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-539) · [Адаптер LMX: db.lm2:21709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21709)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3413,7 +3413,7 @@ APU_DECLARE ( const char * ) apr_dbd_error ( const apr_dbd_driver_t * driver , a
 
 **Результат:** текущее сообщение об ошибке базы данных или сообщение об errnum (зависит от реализации, игнорируется ли errnum)
 
-**Форма вызова [`apr_dbd_error`](../db.lm2#L21208):**
+**Форма вызова [`apr_dbd_error`](../db.lm2#L21768):**
 
 ```lm2
 db\sql\apr_util\dbd_error(input_driver input_handle input_errnum)
@@ -3421,7 +3421,7 @@ db\sql\apr_util\dbd_error(input_driver input_handle input_errnum)
 
 **Реализация C:** [apr_dbd.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-354)
 
-Источник: [apr_dbd.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-344) · [Адаптер LMX: db.lm2:21196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21196) · [apr_dbd.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-352) · [Адаптер LMX: db.lm2:21196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21196)
+Источник: [apr_dbd.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-344) · [Адаптер LMX: db.lm2:21756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21756) · [apr_dbd.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-352) · [Адаптер LMX: db.lm2:21756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21756)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3448,7 +3448,7 @@ APU_DECLARE ( const char * ) apr_dbd_escape ( const apr_dbd_driver_t * driver , 
 
 **Результат:** сбежавшая, безопасная string
 
-**Форма вызова [`apr_dbd_escape`](../db.lm2#L21274):**
+**Форма вызова [`apr_dbd_escape`](../db.lm2#L21834):**
 
 ```lm2
 db\sql\apr_util\dbd_escape(input_driver input_pool input_string input_handle)
@@ -3456,7 +3456,7 @@ db\sql\apr_util\dbd_escape(input_driver input_pool input_string input_handle)
 
 **Реализация C:** [apr_dbd.c:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-360)
 
-Источник: [apr_dbd.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-355) · [Адаптер LMX: db.lm2:21261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21261) · [apr_dbd.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-363) · [Адаптер LMX: db.lm2:21261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21261)
+Источник: [apr_dbd.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-355) · [Адаптер LMX: db.lm2:21821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21821) · [apr_dbd.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-363) · [Адаптер LMX: db.lm2:21821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21821)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3482,7 +3482,7 @@ APU_DECLARE ( apr_status_t ) apr_dbd_get_driver ( apr_pool_t * pool , const char
 
 **Результат:** APR_SUCCESS для успеха APR_ENOTIMPL для отсутствия драйвера (когда DSO не включен) APR_EDSOOPEN, если файл драйвера DSO не открывается APR_ESYMNOTFOUND, если файл драйвера не содержит драйвера
 
-**Форма вызова [`apr_dbd_get_driver`](../db.lm2#L21090):**
+**Форма вызова [`apr_dbd_get_driver`](../db.lm2#L21650):**
 
 ```lm2
 db\sql\apr_util\dbd_get_driver(input_pool input_name input_driver)
@@ -3490,7 +3490,7 @@ db\sql\apr_util\dbd_get_driver(input_pool input_name input_driver)
 
 **Реализация C:** [apr_dbd.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-155)
 
-Источник: [apr_dbd.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-95) · [Адаптер LMX: db.lm2:21078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21078) · [apr_dbd.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-105) · [Адаптер LMX: db.lm2:21078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21078)
+Источник: [apr_dbd.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-95) · [Адаптер LMX: db.lm2:21638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21638) · [apr_dbd.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-105) · [Адаптер LMX: db.lm2:21638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21638)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3516,7 +3516,7 @@ APU_DECLARE ( const char * ) apr_dbd_get_entry ( const apr_dbd_driver_t * driver
 
 **Результат:** значение из строки или NULL, если столбец выходит за пределы.
 
-**Форма вызова [`apr_dbd_get_entry`](../db.lm2#L21144):**
+**Форма вызова [`apr_dbd_get_entry`](../db.lm2#L21704):**
 
 ```lm2
 db\sql\apr_util\dbd_get_entry(input_driver input_row input_col)
@@ -3524,7 +3524,7 @@ db\sql\apr_util\dbd_get_entry(input_driver input_row input_col)
 
 **Реализация C:** [apr_dbd.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-342)
 
-Источник: [apr_dbd.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-323) · [Адаптер LMX: db.lm2:21133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21133) · [apr_dbd.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-330) · [Адаптер LMX: db.lm2:21133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21133)
+Источник: [apr_dbd.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-323) · [Адаптер LMX: db.lm2:21693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21693) · [apr_dbd.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-330) · [Адаптер LMX: db.lm2:21693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21693)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3550,7 +3550,7 @@ APU_DECLARE ( const char * ) apr_dbd_get_name ( const apr_dbd_driver_t * driver 
 
 **Результат:** имя записи или NULL, если столбец выходит за пределы.
 
-**Форма вызова [`apr_dbd_get_name`](../db.lm2#L21128):**
+**Форма вызова [`apr_dbd_get_name`](../db.lm2#L21688):**
 
 ```lm2
 db\sql\apr_util\dbd_get_name(input_driver input_res input_col)
@@ -3558,7 +3558,7 @@ db\sql\apr_util\dbd_get_name(input_driver input_res input_col)
 
 **Реализация C:** [apr_dbd.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-348)
 
-Источник: [apr_dbd.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-333) · [Адаптер LMX: db.lm2:21117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21117) · [apr_dbd.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-340) · [Адаптер LMX: db.lm2:21117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21117)
+Источник: [apr_dbd.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-333) · [Адаптер LMX: db.lm2:21677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21677) · [apr_dbd.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-340) · [Адаптер LMX: db.lm2:21677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21677)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3586,7 +3586,7 @@ APU_DECLARE ( int ) apr_dbd_get_row ( const apr_dbd_driver_t * driver , apr_pool
 
 **Результат:** 0 — успех, -1 — число строк выходит за пределы допустимого диапазона или данные завершены.
 
-**Форма вызова [`apr_dbd_get_row`](../db.lm2#L21332):**
+**Форма вызова [`apr_dbd_get_row`](../db.lm2#L21892):**
 
 ```lm2
 db\sql\apr_util\dbd_get_row(input_driver input_pool input_res input_row input_rownum)
@@ -3594,7 +3594,7 @@ db\sql\apr_util\dbd_get_row(input_driver input_pool input_res input_row input_ro
 
 **Реализация C:** [apr_dbd.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-334)
 
-Источник: [apr_dbd.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-309) · [Адаптер LMX: db.lm2:21317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21317) · [apr_dbd.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-319) · [Адаптер LMX: db.lm2:21317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21317)
+Источник: [apr_dbd.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-309) · [Адаптер LMX: db.lm2:21877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21877) · [apr_dbd.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-319) · [Адаптер LMX: db.lm2:21877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21877)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3618,7 +3618,7 @@ APU_DECLARE ( apr_status_t ) apr_dbd_init ( apr_pool_t * pool )
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_dbd_init`](../db.lm2#L21553):**
+**Форма вызова [`apr_dbd_init`](../db.lm2#L22111):**
 
 ```lm2
 db\sql\apr_util\dbd_init(input_pool)
@@ -3626,7 +3626,7 @@ db\sql\apr_util\dbd_init(input_pool)
 
 **Реализация C:** [apr_dbd.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-90)
 
-Источник: [apr_dbd.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-89) · [Адаптер LMX: db.lm2:21547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21547) · [apr_dbd.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-93) · [Адаптер LMX: db.lm2:21547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21547)
+Источник: [apr_dbd.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-89) · [Адаптер LMX: db.lm2:22105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22105) · [apr_dbd.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-93) · [Адаптер LMX: db.lm2:22105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22105)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3650,7 +3650,7 @@ APU_DECLARE ( const char * ) apr_dbd_name ( const apr_dbd_driver_t * driver )
 
 **Результат:** - имя
 
-**Форма вызова [`apr_dbd_name`](../db.lm2#L21565):**
+**Форма вызова [`apr_dbd_name`](../db.lm2#L22123):**
 
 ```lm2
 db\sql\apr_util\dbd_name(input_driver)
@@ -3658,7 +3658,7 @@ db\sql\apr_util\dbd_name(input_driver)
 
 **Реализация C:** [apr_dbd.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-282)
 
-Источник: [apr_dbd.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-170) · [Адаптер LMX: db.lm2:21558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21558) · [apr_dbd.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-175) · [Адаптер LMX: db.lm2:21558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21558)
+Источник: [apr_dbd.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-170) · [Адаптер LMX: db.lm2:22116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22116) · [apr_dbd.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-175) · [Адаптер LMX: db.lm2:22116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22116)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3683,7 +3683,7 @@ APU_DECLARE ( void * ) apr_dbd_native_handle ( const apr_dbd_driver_t * driver ,
 
 **Результат:** - родная ручка
 
-**Форма вызова [`apr_dbd_native_handle`](../db.lm2#L21191):**
+**Форма вызова [`apr_dbd_native_handle`](../db.lm2#L21751):**
 
 ```lm2
 db\sql\apr_util\dbd_native_handle(input_driver input_handle)
@@ -3691,7 +3691,7 @@ db\sql\apr_util\dbd_native_handle(input_driver input_handle)
 
 **Реализация C:** [apr_dbd.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-287)
 
-Источник: [apr_dbd.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-177) · [Адаптер LMX: db.lm2:21182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21182) · [apr_dbd.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-183) · [Адаптер LMX: db.lm2:21182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21182)
+Источник: [apr_dbd.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-177) · [Адаптер LMX: db.lm2:21742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21742) · [apr_dbd.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-183) · [Адаптер LMX: db.lm2:21742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21742)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3716,7 +3716,7 @@ APU_DECLARE ( int ) apr_dbd_num_cols ( const apr_dbd_driver_t * driver , apr_dbd
 
 **Результат:** количество столбцов
 
-**Форма вызова [`apr_dbd_num_cols`](../db.lm2#L21104):**
+**Форма вызова [`apr_dbd_num_cols`](../db.lm2#L21664):**
 
 ```lm2
 db\sql\apr_util\dbd_num_cols(input_driver input_res)
@@ -3724,7 +3724,7 @@ db\sql\apr_util\dbd_num_cols(input_driver input_res)
 
 **Реализация C:** [apr_dbd.c:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-322)
 
-Источник: [apr_dbd.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-290) · [Адаптер LMX: db.lm2:21095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21095) · [apr_dbd.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-296) · [Адаптер LMX: db.lm2:21095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21095)
+Источник: [apr_dbd.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-290) · [Адаптер LMX: db.lm2:21655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21655) · [apr_dbd.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-296) · [Адаптер LMX: db.lm2:21655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21655)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3749,7 +3749,7 @@ APU_DECLARE ( int ) apr_dbd_num_tuples ( const apr_dbd_driver_t * driver , apr_d
 
 **Результат:** количество строк или -1, если результаты асинхронные
 
-**Форма вызова [`apr_dbd_num_tuples`](../db.lm2#L21112):**
+**Форма вызова [`apr_dbd_num_tuples`](../db.lm2#L21672):**
 
 ```lm2
 db\sql\apr_util\dbd_num_tuples(input_driver input_res)
@@ -3757,7 +3757,7 @@ db\sql\apr_util\dbd_num_tuples(input_driver input_res)
 
 **Реализация C:** [apr_dbd.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-328)
 
-Источник: [apr_dbd.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-299) · [Адаптер LMX: db.lm2:21095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21095) · [apr_dbd.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-306) · [Адаптер LMX: db.lm2:21095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21095)
+Источник: [apr_dbd.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-299) · [Адаптер LMX: db.lm2:21655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21655) · [apr_dbd.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-306) · [Адаптер LMX: db.lm2:21655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21655)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3784,7 +3784,7 @@ APU_DECLARE ( apr_status_t ) apr_dbd_open ( const apr_dbd_driver_t * driver , ap
 
 **Результат:** APR_SUCCESS для успеха APR_EGENERAL, если драйвер существует, но соединение не удалось
 
-**Форма вызова [`apr_dbd_open`](../db.lm2#L21312):**
+**Форма вызова [`apr_dbd_open`](../db.lm2#L21872):**
 
 ```lm2
 db\sql\apr_util\dbd_open(input_driver input_pool input_params input_handle)
@@ -3799,7 +3799,7 @@ db\sql\apr_util\dbd_open(input_driver input_pool input_params input_handle)
 
 **Реализация C:** [apr_dbd.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-235)
 
-Источник: [apr_dbd.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-145) · [Адаптер LMX: db.lm2:21299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21299) · [apr_dbd.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-155) · [Адаптер LMX: db.lm2:21299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21299)
+Источник: [apr_dbd.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-145) · [Адаптер LMX: db.lm2:21859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21859) · [apr_dbd.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-155) · [Адаптер LMX: db.lm2:21859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21859)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3827,7 +3827,7 @@ APU_DECLARE ( apr_status_t ) apr_dbd_open_ex ( const apr_dbd_driver_t * driver ,
 
 **Результат:** APR_SUCCESS для успеха APR_EGENERAL, если драйвер существует, но соединение не удалось
 
-**Форма вызова [`apr_dbd_open_ex`](../db.lm2#L21294):**
+**Форма вызова [`apr_dbd_open_ex`](../db.lm2#L21854):**
 
 ```lm2
 db\sql\apr_util\dbd_open_ex(input_driver input_pool input_params input_handle input_error)
@@ -3849,7 +3849,7 @@ Oracle: параметры могут иметь ключи "user", "pass", "dbn
 
 **Реализация C:** [apr_dbd.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-213)
 
-Источник: [apr_dbd.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-108) · [Адаптер LMX: db.lm2:21279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21279) · [apr_dbd.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-140) · [Адаптер LMX: db.lm2:21279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21279)
+Источник: [apr_dbd.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-108) · [Адаптер LMX: db.lm2:21839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21839) · [apr_dbd.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-140) · [Адаптер LMX: db.lm2:21839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21839)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3878,7 +3878,7 @@ APU_DECLARE ( int ) apr_dbd_pbquery ( const apr_dbd_driver_t * driver , apr_pool
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова [`apr_dbd_pbquery`](../db.lm2#L21435):**
+**Форма вызова [`apr_dbd_pbquery`](../db.lm2#L21994):**
 
 ```lm2
 db\sql\apr_util\dbd_pbquery(input_driver input_pool input_handle input_nrows input_statement input_args)
@@ -3886,7 +3886,7 @@ db\sql\apr_util\dbd_pbquery(input_driver input_pool input_handle input_nrows inp
 
 **Реализация C:** [apr_dbd.c:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-523)
 
-Источник: [apr_dbd.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-466) · [Адаптер LMX: db.lm2:21418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21418) · [apr_dbd.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-476) · [Адаптер LMX: db.lm2:21418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21418)
+Источник: [apr_dbd.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-466) · [Адаптер LMX: db.lm2:21977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21977) · [apr_dbd.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-476) · [Адаптер LMX: db.lm2:21977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21977)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3916,7 +3916,7 @@ APU_DECLARE ( int ) apr_dbd_pbselect ( const apr_dbd_driver_t * driver , apr_poo
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова [`apr_dbd_pbselect`](../db.lm2#L21477):**
+**Форма вызова [`apr_dbd_pbselect`](../db.lm2#L22036):**
 
 ```lm2
 db\sql\apr_util\dbd_pbselect(input_driver input_pool input_handle input_res input_statement input_random input_args)
@@ -3924,7 +3924,7 @@ db\sql\apr_util\dbd_pbselect(input_driver input_pool input_handle input_res inpu
 
 **Реализация C:** [apr_dbd.c:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-532)
 
-Источник: [apr_dbd.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-481) · [Адаптер LMX: db.lm2:21458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21458) · [apr_dbd.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-492) · [Адаптер LMX: db.lm2:21458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21458)
+Источник: [apr_dbd.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-481) · [Адаптер LMX: db.lm2:22017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22017) · [apr_dbd.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-492) · [Адаптер LMX: db.lm2:22017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22017)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3954,7 +3954,7 @@ APU_DECLARE ( int ) apr_dbd_pquery ( const apr_dbd_driver_t * driver , apr_pool_
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова [`apr_dbd_pquery`](../db.lm2#L21413):**
+**Форма вызова [`apr_dbd_pquery`](../db.lm2#L21972):**
 
 ```lm2
 db\sql\apr_util\dbd_pquery(input_driver input_pool input_handle input_nrows input_statement input_nargs input_args)
@@ -3962,7 +3962,7 @@ db\sql\apr_util\dbd_pquery(input_driver input_pool input_handle input_nrows inpu
 
 **Реализация C:** [apr_dbd.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-478)
 
-Источник: [apr_dbd.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-401) · [Адаптер LMX: db.lm2:21394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21394) · [apr_dbd.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-412) · [Адаптер LMX: db.lm2:21394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21394)
+Источник: [apr_dbd.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-401) · [Адаптер LMX: db.lm2:21953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21953) · [apr_dbd.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-412) · [Адаптер LMX: db.lm2:21953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21953)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -3991,7 +3991,7 @@ APU_DECLARE ( int ) apr_dbd_prepare ( const apr_dbd_driver_t * driver , apr_pool
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова [`apr_dbd_prepare`](../db.lm2#L21389):**
+**Форма вызова [`apr_dbd_prepare`](../db.lm2#L21948):**
 
 ```lm2
 db\sql\apr_util\dbd_prepare(input_driver input_pool input_handle input_query input_label input_statement)
@@ -4016,7 +4016,7 @@ INT), \%ld (LONG), \%lu (UNSIGNED LONG), \%lld (LONG LONG), \%llu (UNSIGNED LONG
 
 **Реализация C:** [apr_dbd.c:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-367)
 
-Источник: [apr_dbd.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-367) · [Адаптер LMX: db.lm2:21371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21371) · [apr_dbd.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-395) · [Адаптер LMX: db.lm2:21371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21371)
+Источник: [apr_dbd.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-367) · [Адаптер LMX: db.lm2:21931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21931) · [apr_dbd.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-395) · [Адаптер LMX: db.lm2:21931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21931)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4047,7 +4047,7 @@ APU_DECLARE ( int ) apr_dbd_pselect ( const apr_dbd_driver_t * driver , apr_pool
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова [`apr_dbd_pselect`](../db.lm2#L21526):**
+**Форма вызова [`apr_dbd_pselect`](../db.lm2#L22084):**
 
 ```lm2
 db\sql\apr_util\dbd_pselect(input_driver input_pool input_handle input_res input_statement input_random input_nargs input_args)
@@ -4055,7 +4055,7 @@ db\sql\apr_util\dbd_pselect(input_driver input_pool input_handle input_res input
 
 **Реализация C:** [apr_dbd.c:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-487)
 
-Источник: [apr_dbd.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-417) · [Адаптер LMX: db.lm2:21505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21505) · [apr_dbd.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-429) · [Адаптер LMX: db.lm2:21505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21505)
+Источник: [apr_dbd.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-417) · [Адаптер LMX: db.lm2:22064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22064) · [apr_dbd.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-429) · [Адаптер LMX: db.lm2:22064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22064)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4252,7 +4252,7 @@ APU_DECLARE ( int ) apr_dbd_query ( const apr_dbd_driver_t * driver , apr_dbd_t 
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова [`apr_dbd_query`](../db.lm2#L21226):**
+**Форма вызова [`apr_dbd_query`](../db.lm2#L21786):**
 
 ```lm2
 db\sql\apr_util\dbd_query(input_driver input_handle input_nrows input_statement)
@@ -4260,7 +4260,7 @@ db\sql\apr_util\dbd_query(input_driver input_handle input_nrows input_statement)
 
 **Реализация C:** [apr_dbd.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-307)
 
-Источник: [apr_dbd.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-263) · [Адаптер LMX: db.lm2:21213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21213) · [apr_dbd.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-271) · [Адаптер LMX: db.lm2:21213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21213)
+Источник: [apr_dbd.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-263) · [Адаптер LMX: db.lm2:21773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21773) · [apr_dbd.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-271) · [Адаптер LMX: db.lm2:21773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21773)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4289,7 +4289,7 @@ APU_DECLARE ( int ) apr_dbd_select ( const apr_dbd_driver_t * driver , apr_pool_
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова [`apr_dbd_select`](../db.lm2#L21500):**
+**Форма вызова [`apr_dbd_select`](../db.lm2#L22059):**
 
 ```lm2
 db\sql\apr_util\dbd_select(input_driver input_pool input_handle input_res input_statement input_random)
@@ -4297,7 +4297,7 @@ db\sql\apr_util\dbd_select(input_driver input_pool input_handle input_res input_
 
 **Реализация C:** [apr_dbd.c:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-314)
 
-Источник: [apr_dbd.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-274) · [Адаптер LMX: db.lm2:21482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21482) · [apr_dbd.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-286) · [Адаптер LMX: db.lm2:21482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21482)
+Источник: [apr_dbd.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-274) · [Адаптер LMX: db.lm2:22041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22041) · [apr_dbd.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-286) · [Адаптер LMX: db.lm2:22041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22041)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4324,7 +4324,7 @@ APU_DECLARE ( int ) apr_dbd_set_dbname ( const apr_dbd_driver_t * driver , apr_p
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова [`apr_dbd_set_dbname`](../db.lm2#L21366):**
+**Форма вызова [`apr_dbd_set_dbname`](../db.lm2#L21926):**
 
 ```lm2
 db\sql\apr_util\dbd_set_dbname(input_driver input_pool input_handle input_name)
@@ -4332,7 +4332,7 @@ db\sql\apr_util\dbd_set_dbname(input_driver input_pool input_handle input_name)
 
 **Реализация C:** [apr_dbd.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-300)
 
-Источник: [apr_dbd.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-196) · [Адаптер LMX: db.lm2:21353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21353) · [apr_dbd.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-204) · [Адаптер LMX: db.lm2:21353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21353)
+Источник: [apr_dbd.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-196) · [Адаптер LMX: db.lm2:21913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21913) · [apr_dbd.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-204) · [Адаптер LMX: db.lm2:21913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21913)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4358,7 +4358,7 @@ APU_DECLARE ( int ) apr_dbd_transaction_end ( const apr_dbd_driver_t * driver , 
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова [`apr_dbd_transaction_end`](../db.lm2#L21542):**
+**Форма вызова [`apr_dbd_transaction_end`](../db.lm2#L22100):**
 
 ```lm2
 db\sql\apr_util\dbd_transaction_end(input_driver input_pool input_trans)
@@ -4366,7 +4366,7 @@ db\sql\apr_util\dbd_transaction_end(input_driver input_pool input_trans)
 
 **Реализация C:** [apr_dbd.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-255)
 
-Источник: [apr_dbd.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-226) · [Адаптер LMX: db.lm2:21531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21531) · [apr_dbd.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-235) · [Адаптер LMX: db.lm2:21531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21531)
+Источник: [apr_dbd.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-226) · [Адаптер LMX: db.lm2:22089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22089) · [apr_dbd.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-235) · [Адаптер LMX: db.lm2:22089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22089)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4391,7 +4391,7 @@ APU_DECLARE ( int ) apr_dbd_transaction_mode_get ( const apr_dbd_driver_t * driv
 
 **Результат:** способ транзакции
 
-**Форма вызова [`apr_dbd_transaction_mode_get`](../db.lm2#L21240):**
+**Форма вызова [`apr_dbd_transaction_mode_get`](../db.lm2#L21800):**
 
 ```lm2
 db\sql\apr_util\dbd_transaction_mode_get(input_driver input_trans)
@@ -4403,15 +4403,16 @@ db\sql\apr_util\dbd_transaction_mode_get(input_driver input_trans)
 Сверим ответ `dbd_transaction_mode_get` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := db\sql\apr_util\dbd_transaction_mode_get(driver trans)
-int: matches := observed = expected
+int:
+    observed := db\sql\apr_util\dbd_transaction_mode_get(driver trans)
+    matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [apr_dbd.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-263)
 
-Источник: [apr_dbd.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-243) · [Адаптер LMX: db.lm2:21231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21231) · [apr_dbd.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-249) · [Адаптер LMX: db.lm2:21231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21231)
+Источник: [apr_dbd.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-243) · [Адаптер LMX: db.lm2:21791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21791) · [apr_dbd.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-249) · [Адаптер LMX: db.lm2:21791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21791)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4437,7 +4438,7 @@ APU_DECLARE ( int ) apr_dbd_transaction_mode_set ( const apr_dbd_driver_t * driv
 
 **Результат:** режим транзакции, действующий после звонка
 
-**Форма вызова [`apr_dbd_transaction_mode_set`](../db.lm2#L21256):**
+**Форма вызова [`apr_dbd_transaction_mode_set`](../db.lm2#L21816):**
 
 ```lm2
 db\sql\apr_util\dbd_transaction_mode_set(input_driver input_trans input_mode)
@@ -4445,7 +4446,7 @@ db\sql\apr_util\dbd_transaction_mode_set(input_driver input_trans input_mode)
 
 **Реализация C:** [apr_dbd.c:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-269)
 
-Источник: [apr_dbd.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-252) · [Адаптер LMX: db.lm2:21245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21245) · [apr_dbd.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-259) · [Адаптер LMX: db.lm2:21245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21245)
+Источник: [apr_dbd.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-252) · [Адаптер LMX: db.lm2:21805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21805) · [apr_dbd.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-259) · [Адаптер LMX: db.lm2:21805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21805)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4472,7 +4473,7 @@ APU_DECLARE ( int ) apr_dbd_transaction_start ( const apr_dbd_driver_t * driver 
 
 **Результат:** 0 для кода успеха или ошибки.
 
-**Форма вызова [`apr_dbd_transaction_start`](../db.lm2#L21453):**
+**Форма вызова [`apr_dbd_transaction_start`](../db.lm2#L22012):**
 
 ```lm2
 db\sql\apr_util\dbd_transaction_start(input_driver input_pool input_handle input_trans)
@@ -4487,7 +4488,7 @@ db\sql\apr_util\dbd_transaction_start(input_driver input_pool input_handle input
 
 **Реализация C:** [apr_dbd.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-242)
 
-Источник: [apr_dbd.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-207) · [Адаптер LMX: db.lm2:21440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21440) · [apr_dbd.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-221) · [Адаптер LMX: db.lm2:21440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21440)
+Источник: [apr_dbd.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-207) · [Адаптер LMX: db.lm2:21999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21999) · [apr_dbd.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-221) · [Адаптер LMX: db.lm2:21999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21999)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4509,7 +4510,7 @@ APU_DECLARE ( void ) apr_dbm_close ( apr_dbm_t * dbm )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_dbm_close`](../db.lm2#L818):**
+**Форма вызова [`apr_dbm_close`](../db.lm2#L840):**
 
 ```lm2
 db\apr_util\dbm_close(input_dbm)
@@ -4517,7 +4518,7 @@ db\apr_util\dbm_close(input_dbm)
 
 **Реализация C:** [apr_dbm.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-215)
 
-Источник: [apr_dbm.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-115) · [Адаптер LMX: db.lm2:813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-813) · [apr_dbm.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-119) · [Адаптер LMX: db.lm2:813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-813)
+Источник: [apr_dbm.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-115) · [Адаптер LMX: db.lm2:835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-835) · [apr_dbm.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-119) · [Адаптер LMX: db.lm2:835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-835)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4542,7 +4543,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_delete ( apr_dbm_t * dbm , apr_datum_t key 
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_dbm_delete`](../db.lm2#L233):**
+**Форма вызова [`apr_dbm_delete`](../db.lm2#L265):**
 
 ```lm2
 db\apr_util\dbm_delete(input_dbm input_key)
@@ -4562,7 +4563,7 @@ int: matched := observed = expectedStatus
 
 **Реализация C:** [apr_dbm.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-232)
 
-Источник: [apr_dbm.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-138) · [Адаптер LMX: db.lm2:225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-225) · [apr_dbm.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-144) · [Адаптер LMX: db.lm2:225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-225)
+Источник: [apr_dbm.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-138) · [Адаптер LMX: db.lm2:257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-257) · [apr_dbm.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-144) · [Адаптер LMX: db.lm2:257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-257)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4587,7 +4588,7 @@ APU_DECLARE ( int ) apr_dbm_exists ( apr_dbm_t * dbm , apr_datum_t key )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`apr_dbm_exists`](../db.lm2#L245):**
+**Форма вызова [`apr_dbm_exists`](../db.lm2#L277):**
 
 ```lm2
 db\apr_util\dbm_exists(input_dbm input_key)
@@ -4595,7 +4596,7 @@ db\apr_util\dbm_exists(input_dbm input_key)
 
 **Реализация C:** [apr_dbm.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-237)
 
-Источник: [apr_dbm.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-146) · [Адаптер LMX: db.lm2:237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-237) · [apr_dbm.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-151) · [Адаптер LMX: db.lm2:237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-237)
+Источник: [apr_dbm.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-146) · [Адаптер LMX: db.lm2:269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-269) · [apr_dbm.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-151) · [Адаптер LMX: db.lm2:269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-269)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4621,7 +4622,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_fetch ( apr_dbm_t * dbm , apr_datum_t key ,
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_dbm_fetch`](../db.lm2#L275):**
+**Форма вызова [`apr_dbm_fetch`](../db.lm2#L306):**
 
 ```lm2
 db\apr_util\dbm_fetch(input_dbm input_key input_pvalue)
@@ -4629,7 +4630,7 @@ db\apr_util\dbm_fetch(input_dbm input_key input_pvalue)
 
 **Реализация C:** [apr_dbm.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-220)
 
-Источник: [apr_dbm.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-121) · [Адаптер LMX: db.lm2:265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-265) · [apr_dbm.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-127) · [Адаптер LMX: db.lm2:265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-265)
+Источник: [apr_dbm.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-121) · [Адаптер LMX: db.lm2:296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-296) · [apr_dbm.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-127) · [Адаптер LMX: db.lm2:296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-296)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4654,7 +4655,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_firstkey ( apr_dbm_t * dbm , apr_datum_t * 
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_dbm_firstkey`](../db.lm2#L288):**
+**Форма вызова [`apr_dbm_firstkey`](../db.lm2#L319):**
 
 ```lm2
 db\apr_util\dbm_firstkey(input_dbm input_pkey)
@@ -4662,7 +4663,7 @@ db\apr_util\dbm_firstkey(input_dbm input_pkey)
 
 **Реализация C:** [apr_dbm.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-242)
 
-Источник: [apr_dbm.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-153) · [Адаптер LMX: db.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-280) · [apr_dbm.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-158) · [Адаптер LMX: db.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-280)
+Источник: [apr_dbm.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-153) · [Адаптер LMX: db.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-311) · [apr_dbm.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-158) · [Адаптер LMX: db.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-311)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4685,7 +4686,7 @@ APU_DECLARE ( void ) apr_dbm_freedatum ( apr_dbm_t * dbm , apr_datum_t data )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_dbm_freedatum`](../db.lm2#L221):**
+**Форма вызова [`apr_dbm_freedatum`](../db.lm2#L253):**
 
 ```lm2
 db\apr_util\dbm_freedatum(input_dbm input_data)
@@ -4693,7 +4694,7 @@ db\apr_util\dbm_freedatum(input_dbm input_data)
 
 **Реализация C:** [apr_dbm.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-252)
 
-Источник: [apr_dbm.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-167) · [Адаптер LMX: db.lm2:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-214) · [apr_dbm.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-172) · [Адаптер LMX: db.lm2:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-214)
+Источник: [apr_dbm.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-167) · [Адаптер LMX: db.lm2:246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-246) · [apr_dbm.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-172) · [Адаптер LMX: db.lm2:246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-246)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4718,7 +4719,7 @@ APU_DECLARE ( void ) apr_dbm_get_usednames ( apr_pool_t * pool , const char * pa
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_dbm_get_usednames`](../db.lm2#L638):**
+**Форма вызова [`apr_dbm_get_usednames`](../db.lm2#L662):**
 
 ```lm2
 db\apr_util\dbm_get_usednames(input_pool input_pathname input_used1 input_used2)
@@ -4726,7 +4727,7 @@ db\apr_util\dbm_get_usednames(input_pool input_pathname input_used1 input_used2)
 
 **Реализация C:** [apr_dbm.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-288)
 
-Источник: [apr_dbm.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-205) · [Адаптер LMX: db.lm2:624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-624) · [apr_dbm.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-217) · [Адаптер LMX: db.lm2:624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-624)
+Источник: [apr_dbm.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-205) · [Адаптер LMX: db.lm2:649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-649) · [apr_dbm.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-217) · [Адаптер LMX: db.lm2:649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-649)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4754,7 +4755,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_get_usednames_ex ( apr_pool_t * pool , cons
 
 **Результат:** Ошибка, если указанный type недействителен.
 
-**Форма вызова [`apr_dbm_get_usednames_ex`](../db.lm2#L619):**
+**Форма вызова [`apr_dbm_get_usednames_ex`](../db.lm2#L644):**
 
 ```lm2
 db\apr_util\dbm_get_usednames_ex(input_pool input_type input_pathname input_used1 input_used2)
@@ -4762,7 +4763,7 @@ db\apr_util\dbm_get_usednames_ex(input_pool input_type input_pathname input_used
 
 **Реализация C:** [apr_dbm.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-272)
 
-Источник: [apr_dbm.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-185) · [Адаптер LMX: db.lm2:601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-601) · [apr_dbm.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-199) · [Адаптер LMX: db.lm2:601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-601)
+Источник: [apr_dbm.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-185) · [Адаптер LMX: db.lm2:628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-628) · [apr_dbm.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-199) · [Адаптер LMX: db.lm2:628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-628)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4789,7 +4790,7 @@ APU_DECLARE ( char * ) apr_dbm_geterror ( apr_dbm_t * dbm , int * errcode , char
 
 **Результат:** parameter errbuf для удобства.
 
-**Форма вызова [`apr_dbm_geterror`](../db.lm2#L313):**
+**Форма вызова [`apr_dbm_geterror`](../db.lm2#L344):**
 
 ```lm2
 db\apr_util\dbm_geterror(input_dbm input_errcode input_errbuf input_errbufsize)
@@ -4797,7 +4798,7 @@ db\apr_util\dbm_geterror(input_dbm input_errcode input_errbuf input_errbufsize)
 
 **Реализация C:** [apr_dbm.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-257)
 
-Источник: [apr_dbm.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-174) · [Адаптер LMX: db.lm2:300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-300) · [apr_dbm.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-183) · [Адаптер LMX: db.lm2:300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-300)
+Источник: [apr_dbm.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-174) · [Адаптер LMX: db.lm2:331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-331) · [apr_dbm.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-183) · [Адаптер LMX: db.lm2:331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-331)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4822,7 +4823,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_nextkey ( apr_dbm_t * dbm , apr_datum_t * p
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_dbm_nextkey`](../db.lm2#L295):**
+**Форма вызова [`apr_dbm_nextkey`](../db.lm2#L326):**
 
 ```lm2
 db\apr_util\dbm_nextkey(input_dbm input_pkey)
@@ -4830,7 +4831,7 @@ db\apr_util\dbm_nextkey(input_dbm input_pkey)
 
 **Реализация C:** [apr_dbm.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-247)
 
-Источник: [apr_dbm.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-160) · [Адаптер LMX: db.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-280) · [apr_dbm.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-165) · [Адаптер LMX: db.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-280)
+Источник: [apr_dbm.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-160) · [Адаптер LMX: db.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-311) · [apr_dbm.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-165) · [Адаптер LMX: db.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-311)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4858,7 +4859,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_open ( apr_dbm_t * * dbm , const char * nam
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_dbm_open`](../db.lm2#L758):**
+**Форма вызова [`apr_dbm_open`](../db.lm2#L781):**
 
 ```lm2
 db\apr_util\dbm_open(input_dbm input_name input_mode input_perm input_cntxt)
@@ -4866,7 +4867,7 @@ db\apr_util\dbm_open(input_dbm input_name input_mode input_perm input_cntxt)
 
 **Реализация C:** [apr_dbm.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-208)
 
-Источник: [apr_dbm.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-95) · [Адаптер LMX: db.lm2:741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-741) · [apr_dbm.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-111) · [Адаптер LMX: db.lm2:741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-741)
+Источник: [apr_dbm.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-95) · [Адаптер LMX: db.lm2:764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-764) · [apr_dbm.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-111) · [Адаптер LMX: db.lm2:764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-764)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4895,7 +4896,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_open_ex ( apr_dbm_t * * dbm , const char * 
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_dbm_open_ex`](../db.lm2#L785):**
+**Форма вызова [`apr_dbm_open_ex`](../db.lm2#L807):**
 
 ```lm2
 db\apr_util\dbm_open_ex(input_dbm input_type input_name input_mode input_perm input_cntxt)
@@ -4903,7 +4904,7 @@ db\apr_util\dbm_open_ex(input_dbm input_type input_name input_mode input_perm in
 
 **Реализация C:** [apr_dbm.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-193)
 
-Источник: [apr_dbm.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-61) · [Адаптер LMX: db.lm2:763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-763) · [apr_dbm.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-89) · [Адаптер LMX: db.lm2:763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-763)
+Источник: [apr_dbm.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-61) · [Адаптер LMX: db.lm2:786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-786) · [apr_dbm.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-89) · [Адаптер LMX: db.lm2:786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-786)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4929,7 +4930,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_store ( apr_dbm_t * dbm , apr_datum_t key ,
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_dbm_store`](../db.lm2#L260):**
+**Форма вызова [`apr_dbm_store`](../db.lm2#L291):**
 
 ```lm2
 db\apr_util\dbm_store(input_dbm input_key input_value)
@@ -4937,7 +4938,7 @@ db\apr_util\dbm_store(input_dbm input_key input_value)
 
 **Реализация C:** [apr_dbm.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-226)
 
-Источник: [apr_dbm.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-129) · [Адаптер LMX: db.lm2:250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-250) · [apr_dbm.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-135) · [Адаптер LMX: db.lm2:250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-250)
+Источник: [apr_dbm.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-129) · [Адаптер LMX: db.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-282) · [apr_dbm.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-135) · [Адаптер LMX: db.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-282)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4958,7 +4959,7 @@ APU_DECLARE_NONSTD ( void ) apr_dynamic_fn_register ( const char * szName , apr_
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_dynamic_fn_register`](../os.lm2#L1904):**
+**Форма вызова [`apr_dynamic_fn_register`](../os.lm2#L1982):**
 
 ```lm2
 os\apr_util\dynamic_fn_register(input_szName input_pfn)
@@ -4966,7 +4967,7 @@ os\apr_util\dynamic_fn_register(input_szName input_pfn)
 
 **Реализация C:** [apr_hooks.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-384)
 
-Источник: [apr_optional.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=ru#line-60) · [Адаптер LMX: os.lm2:1898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1898) · [apr_optional.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=ru#line-61) · [Адаптер LMX: os.lm2:1898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1898)
+Источник: [apr_optional.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=ru#line-60) · [Адаптер LMX: os.lm2:1976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1976) · [apr_optional.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=ru#line-61) · [Адаптер LMX: os.lm2:1976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1976)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -4990,7 +4991,7 @@ APU_DECLARE ( apr_opt_fn_t * ) apr_dynamic_fn_retrieve ( const char * szName )
 
 **Нативный результат:** `apr_opt_fn_t *`.
 
-**Форма вызова [`apr_dynamic_fn_retrieve`](../os.lm2#L1837):**
+**Форма вызова [`apr_dynamic_fn_retrieve`](../os.lm2#L1917):**
 
 ```lm2
 os\apr_util\dynamic_fn_retrieve(input_szName)
@@ -4998,7 +4999,7 @@ os\apr_util\dynamic_fn_retrieve(input_szName)
 
 **Реализация C:** [apr_hooks.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-373)
 
-Источник: [apr_optional.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=ru#line-75) · [Адаптер LMX: os.lm2:1831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1831) · [apr_optional.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=ru#line-78) · [Адаптер LMX: os.lm2:1831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1831)
+Источник: [apr_optional.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=ru#line-75) · [Адаптер LMX: os.lm2:1911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1911) · [apr_optional.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=ru#line-78) · [Адаптер LMX: os.lm2:1911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1911)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5022,7 +5023,7 @@ APU_DECLARE ( void ) apr_hook_debug_show ( const char * szName , const char * co
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_hook_debug_show`](../os.lm2#L1893):**
+**Форма вызова [`apr_hook_debug_show`](../os.lm2#L1971):**
 
 ```lm2
 os\apr_util\hook_debug_show(input_szName input_aszPre input_aszSucc)
@@ -5030,7 +5031,7 @@ os\apr_util\hook_debug_show(input_szName input_aszPre input_aszSucc)
 
 **Реализация C:** [apr_hooks.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-286)
 
-Источник: [apr_hooks.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-337) · [Адаптер LMX: os.lm2:1884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1884) · [apr_hooks.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-344) · [Адаптер LMX: os.lm2:1884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1884)
+Источник: [apr_hooks.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-337) · [Адаптер LMX: os.lm2:1963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1963) · [apr_hooks.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-344) · [Адаптер LMX: os.lm2:1963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1963)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5050,7 +5051,7 @@ APU_DECLARE ( void ) apr_hook_deregister_all ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_hook_deregister_all`](../os.lm2#L1960):**
+**Форма вызова [`apr_hook_deregister_all`](../os.lm2#L2038):**
 
 ```lm2
 os\apr_util\hook_deregister_all()
@@ -5058,7 +5059,7 @@ os\apr_util\hook_deregister_all()
 
 **Реализация C:** [apr_hooks.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-266)
 
-Источник: [apr_hooks.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-348) · [Адаптер LMX: os.lm2:1955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1955) · [apr_hooks.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-351) · [Адаптер LMX: os.lm2:1955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1955)
+Источник: [apr_hooks.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-348) · [Адаптер LMX: os.lm2:2033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2033) · [apr_hooks.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-351) · [Адаптер LMX: os.lm2:2033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2033)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5078,7 +5079,7 @@ APU_DECLARE ( void ) apr_hook_sort_all ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_hook_sort_all`](../os.lm2#L1966):**
+**Форма вызова [`apr_hook_sort_all`](../os.lm2#L2044):**
 
 ```lm2
 os\apr_util\hook_sort_all()
@@ -5086,7 +5087,7 @@ os\apr_util\hook_sort_all()
 
 **Реализация C:** [apr_hooks.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-244)
 
-Источник: [apr_hooks.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-332) · [Адаптер LMX: os.lm2:1955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1955) · [apr_hooks.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-335) · [Адаптер LMX: os.lm2:1955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1955)
+Источник: [apr_hooks.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-332) · [Адаптер LMX: os.lm2:2033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2033) · [apr_hooks.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-335) · [Адаптер LMX: os.lm2:2033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2033)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5109,7 +5110,7 @@ APU_DECLARE ( void ) apr_hook_sort_register ( const char * szHookName , apr_arra
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_hook_sort_register`](../os.lm2#L1916):**
+**Форма вызова [`apr_hook_sort_register`](../os.lm2#L1994):**
 
 ```lm2
 os\apr_util\hook_sort_register(input_szHookName input_aHooks)
@@ -5117,7 +5118,7 @@ os\apr_util\hook_sort_register(input_szHookName input_aHooks)
 
 **Реализация C:** [apr_hooks.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-229)
 
-Источник: [apr_hooks.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-325) · [Адаптер LMX: os.lm2:1909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1909) · [apr_hooks.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-330) · [Адаптер LMX: os.lm2:1909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1909)
+Источник: [apr_hooks.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-325) · [Адаптер LMX: os.lm2:1987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1987) · [apr_hooks.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-330) · [Адаптер LMX: os.lm2:1987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1987)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5141,7 +5142,7 @@ APU_DECLARE ( int ) apr_ldap_is_ldap_url ( const char * url )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`apr_ldap_is_ldap_url`](../os.lm2#L1847):**
+**Форма вызова [`apr_ldap_is_ldap_url`](../os.lm2#L1927):**
 
 ```lm2
 os\apr_util\ldap_is_ldap_url(input_url)
@@ -5153,8 +5154,7 @@ os\apr_util\ldap_is_ldap_url(input_url)
 Сохраним ответ `ldap_is_ldap_url` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0
-int: flag := os\apr_util\ldap_is_ldap_url(url)
+int: matches := 0, flag := os\apr_util\ldap_is_ldap_url(url)
 if: flag
     matches += 1
 ```
@@ -5163,7 +5163,7 @@ if: flag
 
 **Реализация C:** [apr_ldap_url.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=ru#line-117)
 
-Источник: [apr_ldap_url.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-70) · [Адаптер LMX: os.lm2:1841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1841) · [apr_ldap_url.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-74) · [Адаптер LMX: os.lm2:1841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1841)
+Источник: [apr_ldap_url.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-70) · [Адаптер LMX: os.lm2:1921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1921) · [apr_ldap_url.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-74) · [Адаптер LMX: os.lm2:1921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1921)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5187,7 +5187,7 @@ APU_DECLARE ( int ) apr_ldap_is_ldapi_url ( const char * url )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`apr_ldap_is_ldapi_url`](../os.lm2#L1853):**
+**Форма вызова [`apr_ldap_is_ldapi_url`](../os.lm2#L1933):**
 
 ```lm2
 os\apr_util\ldap_is_ldapi_url(input_url)
@@ -5195,7 +5195,7 @@ os\apr_util\ldap_is_ldapi_url(input_url)
 
 **Реализация C:** [apr_ldap_url.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=ru#line-157)
 
-Источник: [apr_ldap_url.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-82) · [Адаптер LMX: os.lm2:1841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1841) · [apr_ldap_url.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-86) · [Адаптер LMX: os.lm2:1841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1841)
+Источник: [apr_ldap_url.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-82) · [Адаптер LMX: os.lm2:1921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1921) · [apr_ldap_url.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-86) · [Адаптер LMX: os.lm2:1921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1921)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5219,7 +5219,7 @@ APU_DECLARE ( int ) apr_ldap_is_ldaps_url ( const char * url )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`apr_ldap_is_ldaps_url`](../os.lm2#L1859):**
+**Форма вызова [`apr_ldap_is_ldaps_url`](../os.lm2#L1939):**
 
 ```lm2
 os\apr_util\ldap_is_ldaps_url(input_url)
@@ -5227,7 +5227,7 @@ os\apr_util\ldap_is_ldaps_url(input_url)
 
 **Реализация C:** [apr_ldap_url.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=ru#line-137)
 
-Источник: [apr_ldap_url.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-76) · [Адаптер LMX: os.lm2:1841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1841) · [apr_ldap_url.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-80) · [Адаптер LMX: os.lm2:1841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1841)
+Источник: [apr_ldap_url.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-76) · [Адаптер LMX: os.lm2:1921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1921) · [apr_ldap_url.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-80) · [Адаптер LMX: os.lm2:1921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1921)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5329,7 +5329,7 @@ APU_DECLARE ( int ) apr_ldap_url_parse ( apr_pool_t * pool , const char * url_in
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`apr_ldap_url_parse`](../os.lm2#L1933):**
+**Форма вызова [`apr_ldap_url_parse`](../os.lm2#L2011):**
 
 ```lm2
 os\apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
@@ -5337,7 +5337,7 @@ os\apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
 
 **Реализация C:** [apr_ldap_url.c:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=ru#line-582)
 
-Источник: [apr_ldap_url.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-100) · [Адаптер LMX: os.lm2:1921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1921) · [apr_ldap_url.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-107) · [Адаптер LMX: os.lm2:1921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1921)
+Источник: [apr_ldap_url.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-100) · [Адаптер LMX: os.lm2:1999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1999) · [apr_ldap_url.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-107) · [Адаптер LMX: os.lm2:1999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1999)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5364,7 +5364,7 @@ APU_DECLARE ( int ) apr_ldap_url_parse_ext ( apr_pool_t * pool , const char * ur
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`apr_ldap_url_parse_ext`](../os.lm2#L1942):**
+**Форма вызова [`apr_ldap_url_parse_ext`](../os.lm2#L2020):**
 
 ```lm2
 os\apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_err)
@@ -5372,7 +5372,7 @@ os\apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_
 
 **Реализация C:** [apr_ldap_url.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=ru#line-259)
 
-Источник: [apr_ldap_url.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-88) · [Адаптер LMX: os.lm2:1921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1921) · [apr_ldap_url.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-95) · [Адаптер LMX: os.lm2:1921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1921)
+Источник: [apr_ldap_url.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-88) · [Адаптер LMX: os.lm2:1999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1999) · [apr_ldap_url.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-95) · [Адаптер LMX: os.lm2:1999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1999)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5398,7 +5398,7 @@ APU_DECLARE ( apr_status_t ) apr_md4 ( unsigned char digest [ APR_MD4_DIGESTSIZE
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_md4`](../hash.lm2#L295):**
+**Форма вызова [`apr_md4`](../hash.lm2#L306):**
 
 ```lm2
 hash\apr_util\md4(input_digest input_input input_inputLen)
@@ -5406,7 +5406,7 @@ hash\apr_util\md4(input_digest input_input input_inputLen)
 
 **Реализация C:** [apr_md4.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md4.c&lang=ru#line-280)
 
-Источник: [apr_md4.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-120) · [Адаптер LMX: hash.lm2:285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-285) · [apr_md4.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-126) · [Адаптер LMX: hash.lm2:285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-285)
+Источник: [apr_md4.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-120) · [Адаптер LMX: hash.lm2:296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-296) · [apr_md4.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-126) · [Адаптер LMX: hash.lm2:296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-296)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5431,7 +5431,7 @@ APU_DECLARE ( apr_status_t ) apr_md4_final ( unsigned char digest [ APR_MD4_DIGE
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_md4_final`](../hash.lm2#L308):**
+**Форма вызова [`apr_md4_final`](../hash.lm2#L319):**
 
 ```lm2
 hash\apr_util\md4_final(input_digest input_context)
@@ -5439,7 +5439,7 @@ hash\apr_util\md4_final(input_digest input_context)
 
 **Реализация C:** [apr_md4.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md4.c&lang=ru#line-246)
 
-Источник: [apr_md4.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-110) · [Адаптер LMX: hash.lm2:300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-300) · [apr_md4.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-116) · [Адаптер LMX: hash.lm2:300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-300)
+Источник: [apr_md4.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-110) · [Адаптер LMX: hash.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-311) · [apr_md4.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-116) · [Адаптер LMX: hash.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-311)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5463,7 +5463,7 @@ APU_DECLARE ( apr_status_t ) apr_md4_init ( apr_md4_ctx_t * context )
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_md4_init`](../hash.lm2#L413):**
+**Форма вызова [`apr_md4_init`](../hash.lm2#L423):**
 
 ```lm2
 hash\apr_util\md4_init(input_context)
@@ -5483,7 +5483,7 @@ int: matched := observed = expectedStatus
 
 **Реализация C:** [apr_md4.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md4.c&lang=ru#line-114)
 
-Источник: [apr_md4.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-80) · [Адаптер LMX: hash.lm2:407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-407) · [apr_md4.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-84) · [Адаптер LMX: hash.lm2:407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-407)
+Источник: [apr_md4.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-80) · [Адаптер LMX: hash.lm2:417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-417) · [apr_md4.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-84) · [Адаптер LMX: hash.lm2:417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-417)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5508,7 +5508,7 @@ APU_DECLARE ( apr_status_t ) apr_md4_set_xlate ( apr_md4_ctx_t * context , apr_x
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_md4_set_xlate`](../hash.lm2#L222):**
+**Форма вызова [`apr_md4_set_xlate`](../hash.lm2#L233):**
 
 ```lm2
 hash\apr_util\md4_set_xlate(input_context input_xlate)
@@ -5516,7 +5516,7 @@ hash\apr_util\md4_set_xlate(input_context input_xlate)
 
 **Реализация C:** [apr_md4.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md4.c&lang=ru#line-136)
 
-Источник: [apr_md4.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-87) · [Адаптер LMX: hash.lm2:213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-213) · [apr_md4.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-93) · [Адаптер LMX: hash.lm2:213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-213)
+Источник: [apr_md4.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-87) · [Адаптер LMX: hash.lm2:224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-224) · [apr_md4.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-93) · [Адаптер LMX: hash.lm2:224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-224)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5542,7 +5542,7 @@ APU_DECLARE ( apr_status_t ) apr_md4_update ( apr_md4_ctx_t * context , const un
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_md4_update`](../hash.lm2#L208):**
+**Форма вызова [`apr_md4_update`](../hash.lm2#L219):**
 
 ```lm2
 hash\apr_util\md4_update(input_context input_input input_inputLen)
@@ -5550,7 +5550,7 @@ hash\apr_util\md4_update(input_context input_input input_inputLen)
 
 **Реализация C:** [apr_md4.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md4.c&lang=ru#line-160)
 
-Источник: [apr_md4.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-99) · [Адаптер LMX: hash.lm2:197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-197) · [apr_md4.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-106) · [Адаптер LMX: hash.lm2:197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-197)
+Источник: [apr_md4.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-99) · [Адаптер LMX: hash.lm2:208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-208) · [apr_md4.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-106) · [Адаптер LMX: hash.lm2:208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-208)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5576,7 +5576,7 @@ APU_DECLARE ( apr_status_t ) apr_md5 ( unsigned char digest [ APR_MD5_DIGESTSIZE
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_md5`](../hash.lm2#L323):**
+**Форма вызова [`apr_md5`](../hash.lm2#L334):**
 
 ```lm2
 hash\apr_util\md5(input_digest input_input input_inputLen)
@@ -5584,7 +5584,7 @@ hash\apr_util\md5(input_digest input_input input_inputLen)
 
 **Реализация C:** [apr_md5.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=ru#line-321)
 
-Источник: [apr_md5.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-122) · [Адаптер LMX: hash.lm2:313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-313) · [apr_md5.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-128) · [Адаптер LMX: hash.lm2:313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-313)
+Источник: [apr_md5.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-122) · [Адаптер LMX: hash.lm2:324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-324) · [apr_md5.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-128) · [Адаптер LMX: hash.lm2:324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-324)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5611,7 +5611,7 @@ APU_DECLARE ( apr_status_t ) apr_md5_encode ( const char * password , const char
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_md5_encode`](../hash.lm2#L108):**
+**Форма вызова [`apr_md5_encode`](../hash.lm2#L120):**
 
 ```lm2
 hash\apr_util\md5_encode(input_password input_salt input_result input_nbytes)
@@ -5619,7 +5619,7 @@ hash\apr_util\md5_encode(input_password input_salt input_result input_nbytes)
 
 **Реализация C:** [apr_md5.c:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=ru#line-504)
 
-Источник: [apr_md5.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-132) · [Адаптер LMX: hash.lm2:96](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-96) · [apr_md5.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-139) · [Адаптер LMX: hash.lm2:96](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-96)
+Источник: [apr_md5.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-132) · [Адаптер LMX: hash.lm2:109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-109) · [apr_md5.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-139) · [Адаптер LMX: hash.lm2:109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-109)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5644,7 +5644,7 @@ APU_DECLARE ( apr_status_t ) apr_md5_final ( unsigned char digest [ APR_MD5_DIGE
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_md5_final`](../hash.lm2#L336):**
+**Форма вызова [`apr_md5_final`](../hash.lm2#L347):**
 
 ```lm2
 hash\apr_util\md5_final(input_digest input_context)
@@ -5652,7 +5652,7 @@ hash\apr_util\md5_final(input_digest input_context)
 
 **Реализация C:** [apr_md5.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=ru#line-288)
 
-Источник: [apr_md5.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-113) · [Адаптер LMX: hash.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-328) · [apr_md5.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-119) · [Адаптер LMX: hash.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-328)
+Источник: [apr_md5.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-113) · [Адаптер LMX: hash.lm2:339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-339) · [apr_md5.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-119) · [Адаптер LMX: hash.lm2:339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-339)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5676,7 +5676,7 @@ APU_DECLARE ( apr_status_t ) apr_md5_init ( apr_md5_ctx_t * context )
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_md5_init`](../hash.lm2#L424):**
+**Форма вызова [`apr_md5_init`](../hash.lm2#L434):**
 
 ```lm2
 hash\apr_util\md5_init(input_context)
@@ -5684,7 +5684,7 @@ hash\apr_util\md5_init(input_context)
 
 **Реализация C:** [apr_md5.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=ru#line-145)
 
-Источник: [apr_md5.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-87) · [Адаптер LMX: hash.lm2:418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-418) · [apr_md5.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-91) · [Адаптер LMX: hash.lm2:418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-418)
+Источник: [apr_md5.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-87) · [Адаптер LMX: hash.lm2:428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-428) · [apr_md5.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-91) · [Адаптер LMX: hash.lm2:428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-428)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5709,7 +5709,7 @@ APU_DECLARE ( apr_status_t ) apr_md5_set_xlate ( apr_md5_ctx_t * context , apr_x
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_md5_set_xlate`](../hash.lm2#L252):**
+**Форма вызова [`apr_md5_set_xlate`](../hash.lm2#L263):**
 
 ```lm2
 hash\apr_util\md5_set_xlate(input_context input_xlate)
@@ -5717,7 +5717,7 @@ hash\apr_util\md5_set_xlate(input_context input_xlate)
 
 **Реализация C:** [apr_md5.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=ru#line-163)
 
-Источник: [apr_md5.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-93) · [Адаптер LMX: hash.lm2:243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-243) · [apr_md5.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-99) · [Адаптер LMX: hash.lm2:243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-243)
+Источник: [apr_md5.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-93) · [Адаптер LMX: hash.lm2:254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-254) · [apr_md5.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-99) · [Адаптер LMX: hash.lm2:254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-254)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5743,7 +5743,7 @@ APU_DECLARE ( apr_status_t ) apr_md5_update ( apr_md5_ctx_t * context , const vo
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_md5_update`](../hash.lm2#L238):**
+**Форма вызова [`apr_md5_update`](../hash.lm2#L249):**
 
 ```lm2
 hash\apr_util\md5_update(input_context input_input input_inputLen)
@@ -5751,7 +5751,7 @@ hash\apr_util\md5_update(input_context input_input input_inputLen)
 
 **Реализация C:** [apr_md5.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=ru#line-278)
 
-Источник: [apr_md5.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-102) · [Адаптер LMX: hash.lm2:227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-227) · [apr_md5.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-109) · [Адаптер LMX: hash.lm2:227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-227)
+Источник: [apr_md5.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-102) · [Адаптер LMX: hash.lm2:238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-238) · [apr_md5.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-109) · [Адаптер LMX: hash.lm2:238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-238)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5780,7 +5780,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_add ( apr_memcache_t * mc , const char
 
 **Результат:** APR_SUCCESS, если ключ был добавлен, APR_EEXIST, если ключ уже существует на сервере.
 
-**Форма вызова [`apr_memcache_add`](../db.lm2#L460):**
+**Форма вызова [`apr_memcache_add`](../db.lm2#L491):**
 
 ```lm2
 db\apr_util\memcache_add(input_mc input_key input_baton input_data_size input_timeout input_flags)
@@ -5788,7 +5788,7 @@ db\apr_util\memcache_add(input_mc input_key input_baton input_data_size input_ti
 
 **Реализация C:** [apr_memcache.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-706)
 
-Источник: [apr_memcache.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-298) · [Адаптер LMX: db.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-443) · [apr_memcache.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-309) · [Адаптер LMX: db.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-443)
+Источник: [apr_memcache.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-298) · [Адаптер LMX: db.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-474) · [apr_memcache.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-309) · [Адаптер LMX: db.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-474)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5812,7 +5812,7 @@ APU_DECLARE ( void ) apr_memcache_add_multget_key ( apr_pool_t * data_pool , con
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_memcache_add_multget_key`](../db.lm2#L652):**
+**Форма вызова [`apr_memcache_add_multget_key`](../db.lm2#L676):**
 
 ```lm2
 db\apr_util\memcache_add_multget_key(input_data_pool input_key input_values)
@@ -5820,7 +5820,7 @@ db\apr_util\memcache_add_multget_key(input_data_pool input_key input_values)
 
 **Реализация C:** [apr_memcache.c:1147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-1147)
 
-Источник: [apr_memcache.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-255) · [Адаптер LMX: db.lm2:643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-643) · [apr_memcache.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-263) · [Адаптер LMX: db.lm2:643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-643)
+Источник: [apr_memcache.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-255) · [Адаптер LMX: db.lm2:667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-667) · [apr_memcache.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-263) · [Адаптер LMX: db.lm2:667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-667)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5845,7 +5845,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_add_server ( apr_memcache_t * mc , apr
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_add_server`](../db.lm2#L515):**
+**Форма вызова [`apr_memcache_add_server`](../db.lm2#L546):**
 
 ```lm2
 db\apr_util\memcache_add_server(input_mc input_server)
@@ -5860,7 +5860,7 @@ db\apr_util\memcache_add_server(input_mc input_server)
 
 **Реализация C:** [apr_memcache.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-132)
 
-Источник: [apr_memcache.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-164) · [Адаптер LMX: db.lm2:507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-507) · [apr_memcache.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-172) · [Адаптер LMX: db.lm2:507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-507)
+Источник: [apr_memcache.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-164) · [Адаптер LMX: db.lm2:538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-538) · [apr_memcache.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-172) · [Адаптер LMX: db.lm2:538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-538)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5887,7 +5887,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_create ( apr_pool_t * p , apr_uint16_t
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_create`](../db.lm2#L571):**
+**Форма вызова [`apr_memcache_create`](../db.lm2#L601):**
 
 ```lm2
 db\apr_util\memcache_create(input_p input_max_servers input_flags input_mc)
@@ -5895,7 +5895,7 @@ db\apr_util\memcache_create(input_p input_max_servers input_flags input_mc)
 
 **Реализация C:** [apr_memcache.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-448)
 
-Источник: [apr_memcache.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-225) · [Адаптер LMX: db.lm2:559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-559) · [apr_memcache.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-232) · [Адаптер LMX: db.lm2:559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-559)
+Источник: [apr_memcache.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-225) · [Адаптер LMX: db.lm2:589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-589) · [apr_memcache.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-232) · [Адаптер LMX: db.lm2:589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-589)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5922,7 +5922,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_decr ( apr_memcache_t * mc , const cha
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_decr`](../db.lm2#L374):**
+**Форма вызова [`apr_memcache_decr`](../db.lm2#L405):**
 
 ```lm2
 db\apr_util\memcache_decr(input_mc input_key input_n input_new_value)
@@ -5930,7 +5930,7 @@ db\apr_util\memcache_decr(input_mc input_key input_n input_new_value)
 
 **Реализация C:** [apr_memcache.c:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-1043)
 
-Источник: [apr_memcache.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-355) · [Адаптер LMX: db.lm2:362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-362) · [apr_memcache.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-362) · [Адаптер LMX: db.lm2:362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-362)
+Источник: [apr_memcache.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-355) · [Адаптер LMX: db.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-393) · [apr_memcache.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-362) · [Адаптер LMX: db.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-393)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5956,7 +5956,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_delete ( apr_memcache_t * mc , const c
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_delete`](../db.lm2#L421):**
+**Форма вызова [`apr_memcache_delete`](../db.lm2#L452):**
 
 ```lm2
 db\apr_util\memcache_delete(input_mc input_key input_timeout)
@@ -5964,7 +5964,7 @@ db\apr_util\memcache_delete(input_mc input_key input_timeout)
 
 **Реализация C:** [apr_memcache.c:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-889)
 
-Источник: [apr_memcache.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-333) · [Адаптер LMX: db.lm2:411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-411) · [apr_memcache.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-339) · [Адаптер LMX: db.lm2:411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-411)
+Источник: [apr_memcache.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-333) · [Адаптер LMX: db.lm2:442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-442) · [apr_memcache.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-339) · [Адаптер LMX: db.lm2:442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-442)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -5989,7 +5989,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_disable_server ( apr_memcache_t * mc ,
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_disable_server`](../db.lm2#L496):**
+**Форма вызова [`apr_memcache_disable_server`](../db.lm2#L527):**
 
 ```lm2
 db\apr_util\memcache_disable_server(input_mc input_ms)
@@ -5997,7 +5997,7 @@ db\apr_util\memcache_disable_server(input_mc input_ms)
 
 **Реализация C:** [apr_memcache.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-283)
 
-Источник: [apr_memcache.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-196) · [Адаптер LMX: db.lm2:488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-488) · [apr_memcache.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-201) · [Адаптер LMX: db.lm2:488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-488)
+Источник: [apr_memcache.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-196) · [Адаптер LMX: db.lm2:519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-519) · [apr_memcache.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-201) · [Адаптер LMX: db.lm2:519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-519)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6022,7 +6022,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_enable_server ( apr_memcache_t * mc , 
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_enable_server`](../db.lm2#L503):**
+**Форма вызова [`apr_memcache_enable_server`](../db.lm2#L534):**
 
 ```lm2
 db\apr_util\memcache_enable_server(input_mc input_ms)
@@ -6030,7 +6030,7 @@ db\apr_util\memcache_enable_server(input_mc input_ms)
 
 **Реализация C:** [apr_memcache.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-271)
 
-Источник: [apr_memcache.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-187) · [Адаптер LMX: db.lm2:488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-488) · [apr_memcache.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-192) · [Адаптер LMX: db.lm2:488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-488)
+Источник: [apr_memcache.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-187) · [Адаптер LMX: db.lm2:519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-519) · [apr_memcache.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-192) · [Адаптер LMX: db.lm2:519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-519)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6056,7 +6056,7 @@ APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server ( apr_memcache_
 
 **Результат:** Сервер с совпадающим именем хоста и портом или NULL, если ничего не найдено.
 
-**Форма вызова [`apr_memcache_find_server`](../db.lm2#L406):**
+**Форма вызова [`apr_memcache_find_server`](../db.lm2#L437):**
 
 ```lm2
 db\apr_util\memcache_find_server(input_mc input_host input_port)
@@ -6064,7 +6064,7 @@ db\apr_util\memcache_find_server(input_mc input_host input_port)
 
 **Реализация C:** [apr_memcache.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-210)
 
-Источник: [apr_memcache.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-176) · [Адаптер LMX: db.lm2:395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-395) · [apr_memcache.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-183) · [Адаптер LMX: db.lm2:395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-395)
+Источник: [apr_memcache.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-176) · [Адаптер LMX: db.lm2:426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-426) · [apr_memcache.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-183) · [Адаптер LMX: db.lm2:426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-426)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6089,7 +6089,7 @@ APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server_hash ( apr_memc
 
 **Результат:** сервер, который контролирует указанный хэш
 
-**Форма вызова [`apr_memcache_find_server_hash`](../db.lm2#L357):**
+**Форма вызова [`apr_memcache_find_server_hash`](../db.lm2#L388):**
 
 ```lm2
 db\apr_util\memcache_find_server_hash(input_mc input_hash)
@@ -6116,7 +6116,7 @@ int: hasAddress := address != 0
 
 **Реализация C:** [apr_memcache.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-149)
 
-Источник: [apr_memcache.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-147) · [Адаптер LMX: db.lm2:348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-348) · [apr_memcache.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-154) · [Адаптер LMX: db.lm2:348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-348)
+Источник: [apr_memcache.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-147) · [Адаптер LMX: db.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-379) · [apr_memcache.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-154) · [Адаптер LMX: db.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-379)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6142,7 +6142,7 @@ APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server_hash_default ( 
 
 **Нативный результат:** `apr_memcache_server_t *`.
 
-**Форма вызова [`apr_memcache_find_server_hash_default`](../db.lm2#L209):**
+**Форма вызова [`apr_memcache_find_server_hash_default`](../db.lm2#L241):**
 
 ```lm2
 db\apr_util\memcache_find_server_hash_default(input_baton input_mc input_hash)
@@ -6150,7 +6150,7 @@ db\apr_util\memcache_find_server_hash_default(input_baton input_mc input_hash)
 
 **Реализация C:** [apr_memcache.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-160)
 
-Источник: [apr_memcache.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-157) · [Адаптер LMX: db.lm2:198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-198) · [apr_memcache.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-160) · [Адаптер LMX: db.lm2:198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-198)
+Источник: [apr_memcache.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-157) · [Адаптер LMX: db.lm2:230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-230) · [apr_memcache.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-160) · [Адаптер LMX: db.lm2:230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-230)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6179,7 +6179,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_getp ( apr_memcache_t * mc , apr_pool_
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_getp`](../db.lm2#L536):**
+**Форма вызова [`apr_memcache_getp`](../db.lm2#L567):**
 
 ```lm2
 db\apr_util\memcache_getp(input_mc input_p input_key input_baton input_len input_flags)
@@ -6187,7 +6187,7 @@ db\apr_util\memcache_getp(input_mc input_p input_key input_baton input_len input
 
 **Реализация C:** [apr_memcache.c:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-757)
 
-Источник: [apr_memcache.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-237) · [Адаптер LMX: db.lm2:520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-520) · [apr_memcache.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-247) · [Адаптер LMX: db.lm2:520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-520)
+Источник: [apr_memcache.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-237) · [Адаптер LMX: db.lm2:551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-551) · [apr_memcache.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-247) · [Адаптер LMX: db.lm2:551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-551)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6213,7 +6213,7 @@ APU_DECLARE ( apr_uint32_t ) apr_memcache_hash ( apr_memcache_t * mc , const cha
 
 **Результат:** crc32 хеш данных
 
-**Форма вызова [`apr_memcache_hash`](../db.lm2#L438):**
+**Форма вызова [`apr_memcache_hash`](../db.lm2#L469):**
 
 ```lm2
 db\apr_util\memcache_hash(input_mc input_data input_data_len)
@@ -6238,7 +6238,7 @@ ReadMemcacheHash:
 
 **Реализация C:** [apr_memcache.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-566)
 
-Источник: [apr_memcache.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-121) · [Адаптер LMX: db.lm2:426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-426) · [apr_memcache.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-129) · [Адаптер LMX: db.lm2:426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-426)
+Источник: [apr_memcache.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-121) · [Адаптер LMX: db.lm2:457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-457) · [apr_memcache.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-129) · [Адаптер LMX: db.lm2:457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-457)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6264,7 +6264,7 @@ APU_DECLARE ( apr_uint32_t ) apr_memcache_hash_crc32 ( void * baton , const char
 
 **Нативный результат:** `apr_uint32_t`.
 
-**Форма вызова [`apr_memcache_hash_crc32`](../db.lm2#L184):**
+**Форма вызова [`apr_memcache_hash_crc32`](../db.lm2#L216):**
 
 ```lm2
 db\apr_util\memcache_hash_crc32(input_baton input_data input_data_len)
@@ -6272,7 +6272,7 @@ db\apr_util\memcache_hash_crc32(input_baton input_data input_data_len)
 
 **Реализация C:** [apr_memcache.c:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-542)
 
-Источник: [apr_memcache.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-133) · [Адаптер LMX: db.lm2:173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-173) · [apr_memcache.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-136) · [Адаптер LMX: db.lm2:173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-173)
+Источник: [apr_memcache.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-133) · [Адаптер LMX: db.lm2:205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-205) · [apr_memcache.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-136) · [Адаптер LMX: db.lm2:205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-205)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6298,7 +6298,7 @@ APU_DECLARE ( apr_uint32_t ) apr_memcache_hash_default ( void * baton , const ch
 
 **Нативный результат:** `apr_uint32_t`.
 
-**Форма вызова [`apr_memcache_hash_default`](../db.lm2#L193):**
+**Форма вызова [`apr_memcache_hash_default`](../db.lm2#L225):**
 
 ```lm2
 db\apr_util\memcache_hash_default(input_baton input_data input_data_len)
@@ -6306,7 +6306,7 @@ db\apr_util\memcache_hash_default(input_baton input_data input_data_len)
 
 **Реализация C:** [apr_memcache.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-556)
 
-Источник: [apr_memcache.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-140) · [Адаптер LMX: db.lm2:173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-173) · [apr_memcache.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-143) · [Адаптер LMX: db.lm2:173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-173)
+Источник: [apr_memcache.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-140) · [Адаптер LMX: db.lm2:205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-205) · [apr_memcache.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-143) · [Адаптер LMX: db.lm2:205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-205)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6333,7 +6333,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_incr ( apr_memcache_t * mc , const cha
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_incr`](../db.lm2#L390):**
+**Форма вызова [`apr_memcache_incr`](../db.lm2#L421):**
 
 ```lm2
 db\apr_util\memcache_incr(input_mc input_key input_n input_nv)
@@ -6341,7 +6341,7 @@ db\apr_util\memcache_incr(input_mc input_key input_n input_nv)
 
 **Реализация C:** [apr_memcache.c:1028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-1028)
 
-Источник: [apr_memcache.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-343) · [Адаптер LMX: db.lm2:378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-378) · [apr_memcache.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-350) · [Адаптер LMX: db.lm2:378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-378)
+Источник: [apr_memcache.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-343) · [Адаптер LMX: db.lm2:409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-409) · [apr_memcache.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-350) · [Адаптер LMX: db.lm2:409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-409)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6368,7 +6368,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_multgetp ( apr_memcache_t * mc , apr_p
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_multgetp`](../db.lm2#L554):**
+**Форма вызова [`apr_memcache_multgetp`](../db.lm2#L584):**
 
 ```lm2
 db\apr_util\memcache_multgetp(input_mc input_temp_pool input_data_pool input_values)
@@ -6376,7 +6376,7 @@ db\apr_util\memcache_multgetp(input_mc input_temp_pool input_data_pool input_val
 
 **Реализация C:** [apr_memcache.c:1206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-1206)
 
-Источник: [apr_memcache.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-267) · [Адаптер LMX: db.lm2:541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-541) · [apr_memcache.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-277) · [Адаптер LMX: db.lm2:541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-541)
+Источник: [apr_memcache.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-267) · [Адаптер LMX: db.lm2:572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-572) · [apr_memcache.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-277) · [Адаптер LMX: db.lm2:572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-572)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6405,7 +6405,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_replace ( apr_memcache_t * mc , const 
 
 **Результат:** APR_SUCCESS, если ключ был добавлен, APR_EEXIST, если ключ не существовал на сервере.
 
-**Форма вызова [`apr_memcache_replace`](../db.lm2#L472):**
+**Форма вызова [`apr_memcache_replace`](../db.lm2#L503):**
 
 ```lm2
 db\apr_util\memcache_replace(input_mc input_key input_baton input_data_size input_timeout input_flags)
@@ -6413,7 +6413,7 @@ db\apr_util\memcache_replace(input_mc input_key input_baton input_data_size inpu
 
 **Реализация C:** [apr_memcache.c:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-721)
 
-Источник: [apr_memcache.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-316) · [Адаптер LMX: db.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-443) · [apr_memcache.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-327) · [Адаптер LMX: db.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-443)
+Источник: [apr_memcache.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-316) · [Адаптер LMX: db.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-474) · [apr_memcache.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-327) · [Адаптер LMX: db.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-474)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6444,7 +6444,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_server_create ( apr_pool_t * p , const
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_server_create`](../db.lm2#L596):**
+**Форма вызова [`apr_memcache_server_create`](../db.lm2#L623):**
 
 ```lm2
 db\apr_util\memcache_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_ns)
@@ -6459,7 +6459,7 @@ db\apr_util\memcache_server_create(input_p input_host input_port input_min input
 
 **Реализация C:** [apr_memcache.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-399)
 
-Источник: [apr_memcache.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-204) · [Адаптер LMX: db.lm2:576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-576) · [apr_memcache.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-217) · [Адаптер LMX: db.lm2:576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-576)
+Источник: [apr_memcache.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-204) · [Адаптер LMX: db.lm2:606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-606) · [apr_memcache.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-217) · [Адаптер LMX: db.lm2:606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-606)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6488,7 +6488,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_set ( apr_memcache_t * mc , const char
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_set`](../db.lm2#L483):**
+**Форма вызова [`apr_memcache_set`](../db.lm2#L514):**
 
 ```lm2
 db\apr_util\memcache_set(input_mc input_key input_baton input_data_size input_timeout input_flags)
@@ -6496,7 +6496,7 @@ db\apr_util\memcache_set(input_mc input_key input_baton input_data_size input_ti
 
 **Реализация C:** [apr_memcache.c:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-691)
 
-Источник: [apr_memcache.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-282) · [Адаптер LMX: db.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-443) · [apr_memcache.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-291) · [Адаптер LMX: db.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-443)
+Источник: [apr_memcache.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-282) · [Адаптер LMX: db.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-474) · [apr_memcache.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-291) · [Адаптер LMX: db.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-474)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6522,7 +6522,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_stats ( apr_memcache_server_t * ms , a
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_stats`](../db.lm2#L328):**
+**Форма вызова [`apr_memcache_stats`](../db.lm2#L359):**
 
 ```lm2
 db\apr_util\memcache_stats(input_ms input_p input_stats)
@@ -6530,7 +6530,7 @@ db\apr_util\memcache_stats(input_ms input_p input_stats)
 
 **Реализация C:** [apr_memcache.c:1687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-1687)
 
-Источник: [apr_memcache.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-427) · [Адаптер LMX: db.lm2:318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-318) · [apr_memcache.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-433) · [Адаптер LMX: db.lm2:318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-318)
+Источник: [apr_memcache.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-427) · [Адаптер LMX: db.lm2:349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-349) · [apr_memcache.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-433) · [Адаптер LMX: db.lm2:349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-349)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6556,7 +6556,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_version ( apr_memcache_server_t * ms ,
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_memcache_version`](../db.lm2#L343):**
+**Форма вызова [`apr_memcache_version`](../db.lm2#L374):**
 
 ```lm2
 db\apr_util\memcache_version(input_ms input_p input_baton)
@@ -6564,7 +6564,7 @@ db\apr_util\memcache_version(input_ms input_p input_baton)
 
 **Реализация C:** [apr_memcache.c:1059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-1059)
 
-Источник: [apr_memcache.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-367) · [Адаптер LMX: db.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-333) · [apr_memcache.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-374) · [Адаптер LMX: db.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-333)
+Источник: [apr_memcache.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-367) · [Адаптер LMX: db.lm2:364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-364) · [apr_memcache.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-374) · [Адаптер LMX: db.lm2:364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-364)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6590,7 +6590,7 @@ APU_DECLARE ( void ) apr_optional_hook_add ( const char * szName , void ( * pfn 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_optional_hook_add`](../os.lm2#L1879):**
+**Форма вызова [`apr_optional_hook_add`](../os.lm2#L1958):**
 
 ```lm2
 os\apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc input_nOrder)
@@ -6605,7 +6605,7 @@ os\apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc 
 
 **Реализация C:** [apr_hooks.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-339)
 
-Источник: [apr_optional_hooks.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=ru#line-35) · [Адаптер LMX: os.lm2:1864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1864) · [apr_optional_hooks.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=ru#line-48) · [Адаптер LMX: os.lm2:1864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1864)
+Источник: [apr_optional_hooks.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=ru#line-35) · [Адаптер LMX: os.lm2:1944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1944) · [apr_optional_hooks.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=ru#line-48) · [Адаптер LMX: os.lm2:1944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1944)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6627,7 +6627,7 @@ APU_DECLARE ( apr_array_header_t * ) apr_optional_hook_get ( const char * szName
 
 **Результат:** structure хука для данного хука
 
-**Форма вызова [`apr_optional_hook_get`](../os.lm2#L1827):**
+**Форма вызова [`apr_optional_hook_get`](../os.lm2#L1907):**
 
 ```lm2
 os\apr_util\optional_hook_get(input_szName)
@@ -6635,7 +6635,7 @@ os\apr_util\optional_hook_get(input_szName)
 
 **Реализация C:** [apr_hooks.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-324)
 
-Источник: [apr_optional_hooks.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=ru#line-69) · [Адаптер LMX: os.lm2:1821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1821) · [apr_optional_hooks.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=ru#line-74) · [Адаптер LMX: os.lm2:1821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1821)
+Источник: [apr_optional_hooks.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=ru#line-69) · [Адаптер LMX: os.lm2:1901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1901) · [apr_optional_hooks.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=ru#line-74) · [Адаптер LMX: os.lm2:1901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1901)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6660,7 +6660,7 @@ APU_DECLARE ( apr_status_t ) apr_password_validate ( const char * passwd , const
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_password_validate`](../hash.lm2#L91):**
+**Форма вызова [`apr_password_validate`](../hash.lm2#L104):**
 
 ```lm2
 hash\apr_util\password_validate(input_passwd input_hash)
@@ -6668,7 +6668,7 @@ hash\apr_util\password_validate(input_passwd input_hash)
 
 **Реализация C:** [apr_passwd.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_passwd.c&lang=ru#line-192)
 
-Источник: [apr_md5.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-157) · [Адаптер LMX: hash.lm2:80](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-80) · [apr_md5.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-167) · [Адаптер LMX: hash.lm2:80](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-80)
+Источник: [apr_md5.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-157) · [Адаптер LMX: hash.lm2:94](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-94) · [apr_md5.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-167) · [Адаптер LMX: hash.lm2:94](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-94)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6694,7 +6694,7 @@ APU_DECLARE ( apr_status_t ) apr_queue_create ( apr_queue_t * * queue , unsigned
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_queue_create`](../seq.lm2#L1872):**
+**Форма вызова [`apr_queue_create`](../seq.lm2#L1930):**
 
 ```lm2
 seq\apr_util\queue_create(input_queue input_queue_capacity input_a)
@@ -6702,7 +6702,7 @@ seq\apr_util\queue_create(input_queue input_queue_capacity input_a)
 
 **Реализация C:** [apr_queue.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=ru#line-101)
 
-Источник: [apr_queue.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-49) · [Адаптер LMX: seq.lm2:1862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1862) · [apr_queue.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-55) · [Адаптер LMX: seq.lm2:1862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1862)
+Источник: [apr_queue.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-49) · [Адаптер LMX: seq.lm2:1920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1920) · [apr_queue.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-55) · [Адаптер LMX: seq.lm2:1920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1920)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6726,7 +6726,7 @@ APU_DECLARE ( apr_status_t ) apr_queue_interrupt_all ( apr_queue_t * queue )
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_queue_interrupt_all`](../seq.lm2#L2054):**
+**Форма вызова [`apr_queue_interrupt_all`](../seq.lm2#L2110):**
 
 ```lm2
 seq\apr_util\queue_interrupt_all(input_queue)
@@ -6734,7 +6734,7 @@ seq\apr_util\queue_interrupt_all(input_queue)
 
 **Реализация C:** [apr_queue.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=ru#line-362)
 
-Источник: [apr_queue.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-115) · [Адаптер LMX: seq.lm2:2048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2048) · [apr_queue.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-120) · [Адаптер LMX: seq.lm2:2048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2048)
+Источник: [apr_queue.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-115) · [Адаптер LMX: seq.lm2:2104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2104) · [apr_queue.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-120) · [Адаптер LMX: seq.lm2:2104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2104)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6759,7 +6759,7 @@ APU_DECLARE ( apr_status_t ) apr_queue_pop ( apr_queue_t * queue , void * * data
 
 **Результат:** APR_EINTR блокировка была прервана (повторите попытку) APR_EOF, если queue была завершена APR_SUCCESS при успешном извлечении
 
-**Форма вызова [`apr_queue_pop`](../seq.lm2#L1772):**
+**Форма вызова [`apr_queue_pop`](../seq.lm2#L1830):**
 
 ```lm2
 seq\apr_util\queue_pop(input_queue input_data)
@@ -6767,7 +6767,7 @@ seq\apr_util\queue_pop(input_queue input_data)
 
 **Реализация C:** [apr_queue.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=ru#line-261)
 
-Источник: [apr_queue.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-70) · [Адаптер LMX: seq.lm2:1762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1762) · [apr_queue.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-79) · [Адаптер LMX: seq.lm2:1762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1762)
+Источник: [apr_queue.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-70) · [Адаптер LMX: seq.lm2:1820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1820) · [apr_queue.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-79) · [Адаптер LMX: seq.lm2:1820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1820)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6792,7 +6792,7 @@ APU_DECLARE ( apr_status_t ) apr_queue_push ( apr_queue_t * queue , void * data 
 
 **Результат:** APR_EINTR блокировка прервана (попробуйте еще раз) APR_EOF queue прекращена APR_SUCCESS при успешной отправке
 
-**Форма вызова [`apr_queue_push`](../seq.lm2#L1748):**
+**Форма вызова [`apr_queue_push`](../seq.lm2#L1806):**
 
 ```lm2
 seq\apr_util\queue_push(input_queue input_data)
@@ -6800,7 +6800,7 @@ seq\apr_util\queue_push(input_queue input_data)
 
 **Реализация C:** [apr_queue.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=ru#line-148)
 
-Источник: [apr_queue.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-59) · [Адаптер LMX: seq.lm2:1738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1738) · [apr_queue.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-68) · [Адаптер LMX: seq.lm2:1738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1738)
+Источник: [apr_queue.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-59) · [Адаптер LMX: seq.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1796) · [apr_queue.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-68) · [Адаптер LMX: seq.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1796)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6824,7 +6824,7 @@ APU_DECLARE ( unsigned int ) apr_queue_size ( apr_queue_t * queue )
 
 **Результат:** размер queue
 
-**Форма вызова [`apr_queue_size`](../seq.lm2#L2071):**
+**Форма вызова [`apr_queue_size`](../seq.lm2#L2127):**
 
 ```lm2
 seq\apr_util\queue_size(input_queue)
@@ -6851,7 +6851,7 @@ int: atLeast16 := measured >= 16
 
 **Реализация C:** [apr_queue.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=ru#line-251)
 
-Источник: [apr_queue.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-105) · [Адаптер LMX: seq.lm2:2064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2064) · [apr_queue.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-113) · [Адаптер LMX: seq.lm2:2064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2064)
+Источник: [apr_queue.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-105) · [Адаптер LMX: seq.lm2:2120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2120) · [apr_queue.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-113) · [Адаптер LMX: seq.lm2:2120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2120)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6875,7 +6875,7 @@ APU_DECLARE ( apr_status_t ) apr_queue_term ( apr_queue_t * queue )
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_queue_term`](../seq.lm2#L2060):**
+**Форма вызова [`apr_queue_term`](../seq.lm2#L2116):**
 
 ```lm2
 seq\apr_util\queue_term(input_queue)
@@ -6883,7 +6883,7 @@ seq\apr_util\queue_term(input_queue)
 
 **Реализация C:** [apr_queue.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=ru#line-379)
 
-Источник: [apr_queue.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-122) · [Адаптер LMX: seq.lm2:2048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2048) · [apr_queue.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-128) · [Адаптер LMX: seq.lm2:2048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2048)
+Источник: [apr_queue.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-122) · [Адаптер LMX: seq.lm2:2104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2104) · [apr_queue.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-128) · [Адаптер LMX: seq.lm2:2104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2104)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6908,7 +6908,7 @@ APU_DECLARE ( apr_status_t ) apr_queue_trypop ( apr_queue_t * queue , void * * d
 
 **Результат:** APR_EINTR операция блокировки была прервана (попробуйте еще раз) APR_EAGAIN queue пуста APR_EOF queue завершена APR_SUCCESS при успешном извлечении
 
-**Форма вызова [`apr_queue_trypop`](../seq.lm2#L1781):**
+**Форма вызова [`apr_queue_trypop`](../seq.lm2#L1839):**
 
 ```lm2
 seq\apr_util\queue_trypop(input_queue input_data)
@@ -6916,7 +6916,7 @@ seq\apr_util\queue_trypop(input_queue input_data)
 
 **Реализация C:** [apr_queue.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=ru#line-325)
 
-Источник: [apr_queue.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-93) · [Адаптер LMX: seq.lm2:1762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1762) · [apr_queue.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-103) · [Адаптер LMX: seq.lm2:1762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1762)
+Источник: [apr_queue.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-93) · [Адаптер LMX: seq.lm2:1820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1820) · [apr_queue.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-103) · [Адаптер LMX: seq.lm2:1820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1820)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6941,7 +6941,7 @@ APU_DECLARE ( apr_status_t ) apr_queue_trypush ( apr_queue_t * queue , void * da
 
 **Результат:** APR_EINTR операция блокировки была прервана (попробуйте еще раз) APR_EAGAIN queue заполнена APR_EOF queue завершена APR_SUCCESS при успешном нажатии
 
-**Форма вызова [`apr_queue_trypush`](../seq.lm2#L1757):**
+**Форма вызова [`apr_queue_trypush`](../seq.lm2#L1815):**
 
 ```lm2
 seq\apr_util\queue_trypush(input_queue input_data)
@@ -6949,7 +6949,7 @@ seq\apr_util\queue_trypush(input_queue input_data)
 
 **Реализация C:** [apr_queue.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=ru#line-211)
 
-Источник: [apr_queue.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-81) · [Адаптер LMX: seq.lm2:1738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1738) · [apr_queue.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-91) · [Адаптер LMX: seq.lm2:1738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1738)
+Источник: [apr_queue.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-81) · [Адаптер LMX: seq.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1796) · [apr_queue.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-91) · [Адаптер LMX: seq.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1796)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -6974,7 +6974,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_add_server ( apr_redis_t * rc , apr_redis
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_add_server`](../db.lm2#L16724):**
+**Форма вызова [`apr_redis_add_server`](../db.lm2#L17096):**
 
 ```lm2
 db\redis\apr_util\redis_add_server(input_rc input_server)
@@ -6989,7 +6989,7 @@ db\redis\apr_util\redis_add_server(input_rc input_server)
 
 **Реализация C:** [apr_redis.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-143)
 
-Источник: [apr_redis.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-176) · [Адаптер LMX: db.lm2:16716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16716) · [apr_redis.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-184) · [Адаптер LMX: db.lm2:16716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16716)
+Источник: [apr_redis.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-176) · [Адаптер LMX: db.lm2:17088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17088) · [apr_redis.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-184) · [Адаптер LMX: db.lm2:17088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17088)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7016,7 +7016,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_create ( apr_pool_t * p , apr_uint16_t ma
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_create`](../db.lm2#L16461):**
+**Форма вызова [`apr_redis_create`](../db.lm2#L16838):**
 
 ```lm2
 db\redis\apr_util\redis_create(input_p input_max_servers input_flags input_rc)
@@ -7024,7 +7024,7 @@ db\redis\apr_util\redis_create(input_p input_max_servers input_flags input_rc)
 
 **Реализация C:** [apr_redis.c:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-483)
 
-Источник: [apr_redis.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-239) · [Адаптер LMX: db.lm2:16449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16449) · [apr_redis.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-246) · [Адаптер LMX: db.lm2:16449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16449)
+Источник: [apr_redis.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-239) · [Адаптер LMX: db.lm2:16826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16826) · [apr_redis.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-246) · [Адаптер LMX: db.lm2:16826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16826)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7051,7 +7051,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_decr ( apr_redis_t * rc , const char * ke
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_decr`](../db.lm2#L16557):**
+**Форма вызова [`apr_redis_decr`](../db.lm2#L16930):**
 
 ```lm2
 db\redis\apr_util\redis_decr(input_rc input_key input_inc input_new_value)
@@ -7059,7 +7059,7 @@ db\redis\apr_util\redis_decr(input_rc input_key input_inc input_new_value)
 
 **Реализация C:** [apr_redis.c:1403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-1403)
 
-Источник: [apr_redis.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-339) · [Адаптер LMX: db.lm2:16545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16545) · [apr_redis.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-346) · [Адаптер LMX: db.lm2:16545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16545)
+Источник: [apr_redis.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-339) · [Адаптер LMX: db.lm2:16918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16918) · [apr_redis.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-346) · [Адаптер LMX: db.lm2:16918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16918)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7085,7 +7085,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_delete ( apr_redis_t * rc , const char * 
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_delete`](../db.lm2#L16597):**
+**Форма вызова [`apr_redis_delete`](../db.lm2#L16970):**
 
 ```lm2
 db\redis\apr_util\redis_delete(input_rc input_key input_timeout)
@@ -7093,7 +7093,7 @@ db\redis\apr_util\redis_delete(input_rc input_key input_timeout)
 
 **Реализация C:** [apr_redis.c:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-1030)
 
-Источник: [apr_redis.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-298) · [Адаптер LMX: db.lm2:16587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16587) · [apr_redis.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-304) · [Адаптер LMX: db.lm2:16587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16587)
+Источник: [apr_redis.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-298) · [Адаптер LMX: db.lm2:16960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16960) · [apr_redis.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-304) · [Адаптер LMX: db.lm2:16960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16960)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7118,7 +7118,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_disable_server ( apr_redis_t * rc , apr_r
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_disable_server`](../db.lm2#L16705):**
+**Форма вызова [`apr_redis_disable_server`](../db.lm2#L17077):**
 
 ```lm2
 db\redis\apr_util\redis_disable_server(input_rc input_rs)
@@ -7126,7 +7126,7 @@ db\redis\apr_util\redis_disable_server(input_rc input_rs)
 
 **Реализация C:** [apr_redis.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-297)
 
-Источник: [apr_redis.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-208) · [Адаптер LMX: db.lm2:16697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16697) · [apr_redis.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-213) · [Адаптер LMX: db.lm2:16697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16697)
+Источник: [apr_redis.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-208) · [Адаптер LMX: db.lm2:17069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17069) · [apr_redis.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-213) · [Адаптер LMX: db.lm2:17069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17069)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7151,7 +7151,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_enable_server ( apr_redis_t * rc , apr_re
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_enable_server`](../db.lm2#L16712):**
+**Форма вызова [`apr_redis_enable_server`](../db.lm2#L17084):**
 
 ```lm2
 db\redis\apr_util\redis_enable_server(input_rc input_rs)
@@ -7159,7 +7159,7 @@ db\redis\apr_util\redis_enable_server(input_rc input_rs)
 
 **Реализация C:** [apr_redis.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-285)
 
-Источник: [apr_redis.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-199) · [Адаптер LMX: db.lm2:16697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16697) · [apr_redis.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-204) · [Адаптер LMX: db.lm2:16697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16697)
+Источник: [apr_redis.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-199) · [Адаптер LMX: db.lm2:17069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17069) · [apr_redis.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-204) · [Адаптер LMX: db.lm2:17069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17069)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7185,7 +7185,7 @@ APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server ( apr_redis_t * rc , 
 
 **Результат:** Сервер с совпадающим именем хоста и портом или NULL, если ничего не найдено.
 
-**Форма вызова [`apr_redis_find_server`](../db.lm2#L16582):**
+**Форма вызова [`apr_redis_find_server`](../db.lm2#L16955):**
 
 ```lm2
 db\redis\apr_util\redis_find_server(input_rc input_host input_port)
@@ -7193,7 +7193,7 @@ db\redis\apr_util\redis_find_server(input_rc input_host input_port)
 
 **Реализация C:** [apr_redis.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-219)
 
-Источник: [apr_redis.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-188) · [Адаптер LMX: db.lm2:16571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16571) · [apr_redis.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-195) · [Адаптер LMX: db.lm2:16571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16571)
+Источник: [apr_redis.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-188) · [Адаптер LMX: db.lm2:16944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16944) · [apr_redis.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-195) · [Адаптер LMX: db.lm2:16944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16944)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7218,7 +7218,7 @@ APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server_hash ( apr_redis_t * 
 
 **Результат:** сервер, который контролирует указанный хэш
 
-**Форма вызова [`apr_redis_find_server_hash`](../db.lm2#L16540):**
+**Форма вызова [`apr_redis_find_server_hash`](../db.lm2#L16913):**
 
 ```lm2
 db\redis\apr_util\redis_find_server_hash(input_rc input_hash)
@@ -7245,7 +7245,7 @@ int: hasAddress := address != 0
 
 **Реализация C:** [apr_redis.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-158)
 
-Источник: [apr_redis.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-159) · [Адаптер LMX: db.lm2:16531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16531) · [apr_redis.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-166) · [Адаптер LMX: db.lm2:16531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16531)
+Источник: [apr_redis.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-159) · [Адаптер LMX: db.lm2:16904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16904) · [apr_redis.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-166) · [Адаптер LMX: db.lm2:16904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16904)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7271,7 +7271,7 @@ APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server_hash_default ( void *
 
 **Нативный результат:** `apr_redis_server_t *`.
 
-**Форма вызова [`apr_redis_find_server_hash_default`](../db.lm2#L16444):**
+**Форма вызова [`apr_redis_find_server_hash_default`](../db.lm2#L16821):**
 
 ```lm2
 db\redis\apr_util\redis_find_server_hash_default(input_baton input_rc input_hash)
@@ -7279,7 +7279,7 @@ db\redis\apr_util\redis_find_server_hash_default(input_baton input_rc input_hash
 
 **Реализация C:** [apr_redis.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-169)
 
-Источник: [apr_redis.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-169) · [Адаптер LMX: db.lm2:16433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16433) · [apr_redis.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-172) · [Адаптер LMX: db.lm2:16433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16433)
+Источник: [apr_redis.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-169) · [Адаптер LMX: db.lm2:16810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16810) · [apr_redis.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-172) · [Адаптер LMX: db.lm2:16810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16810)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7308,7 +7308,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_getp ( apr_redis_t * rc , apr_pool_t * p 
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_getp`](../db.lm2#L16675):**
+**Форма вызова [`apr_redis_getp`](../db.lm2#L17048):**
 
 ```lm2
 db\redis\apr_util\redis_getp(input_rc input_p input_key input_baton input_len input_flags)
@@ -7316,7 +7316,7 @@ db\redis\apr_util\redis_getp(input_rc input_p input_key input_baton input_len in
 
 **Реализация C:** [apr_redis.c:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-938)
 
-Источник: [apr_redis.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-251) · [Адаптер LMX: db.lm2:16659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16659) · [apr_redis.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-261) · [Адаптер LMX: db.lm2:16659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16659)
+Источник: [apr_redis.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-251) · [Адаптер LMX: db.lm2:17032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17032) · [apr_redis.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-261) · [Адаптер LMX: db.lm2:17032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17032)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7342,7 +7342,7 @@ APU_DECLARE ( apr_uint32_t ) apr_redis_hash ( apr_redis_t * rc , const char * da
 
 **Результат:** crc32 хеш данных
 
-**Форма вызова [`apr_redis_hash`](../db.lm2#L16614):**
+**Форма вызова [`apr_redis_hash`](../db.lm2#L16987):**
 
 ```lm2
 db\redis\apr_util\redis_hash(input_rc input_data input_data_len)
@@ -7350,7 +7350,7 @@ db\redis\apr_util\redis_hash(input_rc input_data input_data_len)
 
 **Реализация C:** [apr_redis.c:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-603)
 
-Источник: [apr_redis.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-133) · [Адаптер LMX: db.lm2:16602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16602) · [apr_redis.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-141) · [Адаптер LMX: db.lm2:16602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16602)
+Источник: [apr_redis.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-133) · [Адаптер LMX: db.lm2:16975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16975) · [apr_redis.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-141) · [Адаптер LMX: db.lm2:16975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16975)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7376,7 +7376,7 @@ APU_DECLARE ( apr_uint32_t ) apr_redis_hash_crc32 ( void * baton , const char * 
 
 **Нативный результат:** `apr_uint32_t`.
 
-**Форма вызова [`apr_redis_hash_crc32`](../db.lm2#L16419):**
+**Форма вызова [`apr_redis_hash_crc32`](../db.lm2#L16796):**
 
 ```lm2
 db\redis\apr_util\redis_hash_crc32(input_baton input_data input_data_len)
@@ -7384,7 +7384,7 @@ db\redis\apr_util\redis_hash_crc32(input_baton input_data input_data_len)
 
 **Реализация C:** [apr_redis.c:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-579)
 
-Источник: [apr_redis.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-145) · [Адаптер LMX: db.lm2:16408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16408) · [apr_redis.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-148) · [Адаптер LMX: db.lm2:16408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16408)
+Источник: [apr_redis.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-145) · [Адаптер LMX: db.lm2:16785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16785) · [apr_redis.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-148) · [Адаптер LMX: db.lm2:16785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16785)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7410,7 +7410,7 @@ APU_DECLARE ( apr_uint32_t ) apr_redis_hash_default ( void * baton , const char 
 
 **Нативный результат:** `apr_uint32_t`.
 
-**Форма вызова [`apr_redis_hash_default`](../db.lm2#L16428):**
+**Форма вызова [`apr_redis_hash_default`](../db.lm2#L16805):**
 
 ```lm2
 db\redis\apr_util\redis_hash_default(input_baton input_data input_data_len)
@@ -7418,7 +7418,7 @@ db\redis\apr_util\redis_hash_default(input_baton input_data input_data_len)
 
 **Реализация C:** [apr_redis.c:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-593)
 
-Источник: [apr_redis.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-152) · [Адаптер LMX: db.lm2:16408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16408) · [apr_redis.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-155) · [Адаптер LMX: db.lm2:16408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16408)
+Источник: [apr_redis.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-152) · [Адаптер LMX: db.lm2:16785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16785) · [apr_redis.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-155) · [Адаптер LMX: db.lm2:16785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16785)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7445,7 +7445,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_incr ( apr_redis_t * rc , const char * ke
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_incr`](../db.lm2#L16566):**
+**Форма вызова [`apr_redis_incr`](../db.lm2#L16939):**
 
 ```lm2
 db\redis\apr_util\redis_incr(input_rc input_key input_inc input_new_value)
@@ -7453,7 +7453,7 @@ db\redis\apr_util\redis_incr(input_rc input_key input_inc input_new_value)
 
 **Реализация C:** [apr_redis.c:1397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-1397)
 
-Источник: [apr_redis.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-328) · [Адаптер LMX: db.lm2:16545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16545) · [apr_redis.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-335) · [Адаптер LMX: db.lm2:16545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16545)
+Источник: [apr_redis.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-328) · [Адаптер LMX: db.lm2:16918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16918) · [apr_redis.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-335) · [Адаптер LMX: db.lm2:16918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16918)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7479,7 +7479,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_info ( apr_redis_server_t * rs , apr_pool
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_info`](../db.lm2#L16518):**
+**Форма вызова [`apr_redis_info`](../db.lm2#L16891):**
 
 ```lm2
 db\redis\apr_util\redis_info(input_rs input_p input_baton)
@@ -7487,7 +7487,7 @@ db\redis\apr_util\redis_info(input_rs input_p input_baton)
 
 **Реализация C:** [apr_redis.c:1159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-1159)
 
-Источник: [apr_redis.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-318) · [Адаптер LMX: db.lm2:16508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16508) · [apr_redis.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-324) · [Адаптер LMX: db.lm2:16508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16508)
+Источник: [apr_redis.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-318) · [Адаптер LMX: db.lm2:16881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16881) · [apr_redis.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-324) · [Адаптер LMX: db.lm2:16881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16881)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7514,7 +7514,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_multgetp ( apr_redis_t * rc , apr_pool_t 
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_multgetp`](../db.lm2#L16692):**
+**Форма вызова [`apr_redis_multgetp`](../db.lm2#L17064):**
 
 ```lm2
 db\redis\apr_util\redis_multgetp(input_rc input_temp_pool input_data_pool input_values)
@@ -7522,7 +7522,7 @@ db\redis\apr_util\redis_multgetp(input_rc input_temp_pool input_data_pool input_
 
 **Реализация C:** [apr_redis.c:1409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-1409)
 
-Источник: [apr_redis.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-358) · [Адаптер LMX: db.lm2:16680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16680) · [apr_redis.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-368) · [Адаптер LMX: db.lm2:16680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16680)
+Источник: [apr_redis.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-358) · [Адаптер LMX: db.lm2:17053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17053) · [apr_redis.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-368) · [Адаптер LMX: db.lm2:17053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17053)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7546,7 +7546,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_ping ( apr_redis_server_t * rs )
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_ping`](../db.lm2#L16735):**
+**Форма вызова [`apr_redis_ping`](../db.lm2#L17107):**
 
 ```lm2
 db\redis\apr_util\redis_ping(input_rs)
@@ -7554,7 +7554,7 @@ db\redis\apr_util\redis_ping(input_rs)
 
 **Реализация C:** [apr_redis.c:1112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-1112)
 
-Источник: [apr_redis.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-352) · [Адаптер LMX: db.lm2:16729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16729) · [apr_redis.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-356) · [Адаптер LMX: db.lm2:16729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16729)
+Источник: [apr_redis.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-352) · [Адаптер LMX: db.lm2:17101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17101) · [apr_redis.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-356) · [Адаптер LMX: db.lm2:17101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17101)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7586,7 +7586,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_server_create ( apr_pool_t * p , const ch
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_server_create`](../db.lm2#L16488):**
+**Форма вызова [`apr_redis_server_create`](../db.lm2#L16861):**
 
 ```lm2
 db\redis\apr_util\redis_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_rwto input_ns)
@@ -7601,7 +7601,7 @@ db\redis\apr_util\redis_server_create(input_p input_host input_port input_min in
 
 **Реализация C:** [apr_redis.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-425)
 
-Источник: [apr_redis.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-216) · [Адаптер LMX: db.lm2:16466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16466) · [apr_redis.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-230) · [Адаптер LMX: db.lm2:16466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16466)
+Источник: [apr_redis.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-216) · [Адаптер LMX: db.lm2:16843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16843) · [apr_redis.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-230) · [Адаптер LMX: db.lm2:16843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16843)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7629,7 +7629,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_set ( apr_redis_t * rc , const char * key
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_set`](../db.lm2#L16633):**
+**Форма вызова [`apr_redis_set`](../db.lm2#L17006):**
 
 ```lm2
 db\redis\apr_util\redis_set(input_rc input_key input_baton input_data_size input_flags)
@@ -7637,7 +7637,7 @@ db\redis\apr_util\redis_set(input_rc input_key input_baton input_data_size input
 
 **Реализация C:** [apr_redis.c:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-639)
 
-Источник: [apr_redis.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-268) · [Адаптер LMX: db.lm2:16619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16619) · [apr_redis.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-276) · [Адаптер LMX: db.lm2:16619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16619)
+Источник: [apr_redis.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-268) · [Адаптер LMX: db.lm2:16992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16992) · [apr_redis.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-276) · [Адаптер LMX: db.lm2:16992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16992)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7666,7 +7666,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_setex ( apr_redis_t * rc , const char * k
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_setex`](../db.lm2#L16654):**
+**Форма вызова [`apr_redis_setex`](../db.lm2#L17027):**
 
 ```lm2
 db\redis\apr_util\redis_setex(input_rc input_key input_baton input_data_size input_timeout input_flags)
@@ -7674,7 +7674,7 @@ db\redis\apr_util\redis_setex(input_rc input_key input_baton input_data_size inp
 
 **Реализация C:** [apr_redis.c:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-740)
 
-Источник: [apr_redis.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-282) · [Адаптер LMX: db.lm2:16638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16638) · [apr_redis.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-291) · [Адаптер LMX: db.lm2:16638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16638)
+Источник: [apr_redis.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-282) · [Адаптер LMX: db.lm2:17011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17011) · [apr_redis.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-291) · [Адаптер LMX: db.lm2:17011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17011)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7700,7 +7700,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_stats ( apr_redis_server_t * rs , apr_poo
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_stats`](../db.lm2#L16503):**
+**Форма вызова [`apr_redis_stats`](../db.lm2#L16876):**
 
 ```lm2
 db\redis\apr_util\redis_stats(input_rs input_p input_stats)
@@ -7708,7 +7708,7 @@ db\redis\apr_util\redis_stats(input_rs input_p input_stats)
 
 **Реализация C:** [apr_redis.c:1520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-1520)
 
-Источник: [apr_redis.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-443) · [Адаптер LMX: db.lm2:16493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16493) · [apr_redis.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-449) · [Адаптер LMX: db.lm2:16493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16493)
+Источник: [apr_redis.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-443) · [Адаптер LMX: db.lm2:16866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16866) · [apr_redis.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-449) · [Адаптер LMX: db.lm2:16866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16866)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7734,7 +7734,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_version ( apr_redis_server_t * rs , apr_p
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_redis_version`](../db.lm2#L16526):**
+**Форма вызова [`apr_redis_version`](../db.lm2#L16899):**
 
 ```lm2
 db\redis\apr_util\redis_version(input_rs input_p input_baton)
@@ -7742,7 +7742,7 @@ db\redis\apr_util\redis_version(input_rs input_p input_baton)
 
 **Реализация C:** [apr_redis.c:1221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-1221)
 
-Источник: [apr_redis.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-308) · [Адаптер LMX: db.lm2:16508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16508) · [apr_redis.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-314) · [Адаптер LMX: db.lm2:16508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16508)
+Источник: [apr_redis.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-308) · [Адаптер LMX: db.lm2:16881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16881) · [apr_redis.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-314) · [Адаптер LMX: db.lm2:16881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16881)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7767,7 +7767,7 @@ APU_DECLARE ( apr_status_t ) apr_reslist_acquire ( apr_reslist_t * reslist , voi
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_reslist_acquire`](../seq.lm2#L1843):**
+**Форма вызова [`apr_reslist_acquire`](../seq.lm2#L1901):**
 
 ```lm2
 seq\apr_util\reslist_acquire(input_reslist input_resource)
@@ -7775,7 +7775,7 @@ seq\apr_util\reslist_acquire(input_reslist input_resource)
 
 **Реализация C:** [apr_reslist.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=ru#line-330)
 
-Источник: [apr_reslist.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-110) · [Адаптер LMX: seq.lm2:1834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1834) · [apr_reslist.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-118) · [Адаптер LMX: seq.lm2:1834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1834)
+Источник: [apr_reslist.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-110) · [Адаптер LMX: seq.lm2:1892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1892) · [apr_reslist.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-118) · [Адаптер LMX: seq.lm2:1892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1892)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7799,7 +7799,7 @@ APU_DECLARE ( apr_uint32_t ) apr_reslist_acquired_count ( apr_reslist_t * reslis
 
 **Нативный результат:** `apr_uint32_t`.
 
-**Форма вызова [`apr_reslist_acquired_count`](../seq.lm2#L2102):**
+**Форма вызова [`apr_reslist_acquired_count`](../seq.lm2#L2158):**
 
 ```lm2
 seq\apr_util\reslist_acquired_count(input_reslist)
@@ -7807,7 +7807,7 @@ seq\apr_util\reslist_acquired_count(input_reslist)
 
 **Реализация C:** [apr_reslist.c:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=ru#line-439)
 
-Источник: [apr_reslist.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-138) · [Адаптер LMX: seq.lm2:2096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2096) · [apr_reslist.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-142) · [Адаптер LMX: seq.lm2:2096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2096)
+Источник: [apr_reslist.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-138) · [Адаптер LMX: seq.lm2:2152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2152) · [apr_reslist.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-142) · [Адаптер LMX: seq.lm2:2152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2152)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7830,7 +7830,7 @@ APU_DECLARE ( void ) apr_reslist_cleanup_order_set ( apr_reslist_t * reslist , a
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_reslist_cleanup_order_set`](../seq.lm2#L1808):**
+**Форма вызова [`apr_reslist_cleanup_order_set`](../seq.lm2#L1866):**
 
 ```lm2
 seq\apr_util\reslist_cleanup_order_set(input_reslist input_mode)
@@ -7838,7 +7838,7 @@ seq\apr_util\reslist_cleanup_order_set(input_reslist input_mode)
 
 **Реализация C:** [apr_reslist.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=ru#line-470)
 
-Источник: [apr_reslist.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-161) · [Адаптер LMX: seq.lm2:1798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1798) · [apr_reslist.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-174) · [Адаптер LMX: seq.lm2:1798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1798)
+Источник: [apr_reslist.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-161) · [Адаптер LMX: seq.lm2:1856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1856) · [apr_reslist.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-174) · [Адаптер LMX: seq.lm2:1856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1856)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7870,7 +7870,7 @@ APU_DECLARE ( apr_status_t ) apr_reslist_create ( apr_reslist_t * * reslist , in
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_reslist_create`](../seq.lm2#L1904):**
+**Форма вызова [`apr_reslist_create`](../seq.lm2#L1960):**
 
 ```lm2
 seq\apr_util\reslist_create(input_reslist input_min input_smax input_hmax input_ttl input_con input_de input_params input_pool)
@@ -7878,7 +7878,7 @@ seq\apr_util\reslist_create(input_reslist input_min input_smax input_hmax input_
 
 **Реализация C:** [apr_reslist.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=ru#line-255)
 
-Источник: [apr_reslist.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-66) · [Адаптер LMX: seq.lm2:1877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1877) · [apr_reslist.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-89) · [Адаптер LMX: seq.lm2:1877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1877)
+Источник: [apr_reslist.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-66) · [Адаптер LMX: seq.lm2:1935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1935) · [apr_reslist.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-89) · [Адаптер LMX: seq.lm2:1935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1935)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7902,7 +7902,7 @@ APU_DECLARE ( apr_status_t ) apr_reslist_destroy ( apr_reslist_t * reslist )
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_reslist_destroy`](../seq.lm2#L2085):**
+**Форма вызова [`apr_reslist_destroy`](../seq.lm2#L2141):**
 
 ```lm2
 seq\apr_util\reslist_destroy(input_reslist)
@@ -7910,7 +7910,7 @@ seq\apr_util\reslist_destroy(input_reslist)
 
 **Реализация C:** [apr_reslist.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=ru#line-325)
 
-Источник: [apr_reslist.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-97) · [Адаптер LMX: seq.lm2:2076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2076) · [apr_reslist.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-108) · [Адаптер LMX: seq.lm2:2076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2076)
+Источник: [apr_reslist.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-97) · [Адаптер LMX: seq.lm2:2132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2132) · [apr_reslist.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-108) · [Адаптер LMX: seq.lm2:2132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2132)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7935,7 +7935,7 @@ APU_DECLARE ( apr_status_t ) apr_reslist_invalidate ( apr_reslist_t * reslist , 
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_reslist_invalidate`](../seq.lm2#L1822):**
+**Форма вызова [`apr_reslist_invalidate`](../seq.lm2#L1880):**
 
 ```lm2
 seq\apr_util\reslist_invalidate(input_reslist input_resource)
@@ -7943,7 +7943,7 @@ seq\apr_util\reslist_invalidate(input_reslist input_resource)
 
 **Реализация C:** [apr_reslist.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=ru#line-454)
 
-Источник: [apr_reslist.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-144) · [Адаптер LMX: seq.lm2:1813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1813) · [apr_reslist.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-151) · [Адаптер LMX: seq.lm2:1813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1813)
+Источник: [apr_reslist.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-144) · [Адаптер LMX: seq.lm2:1871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1871) · [apr_reslist.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-151) · [Адаптер LMX: seq.lm2:1871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1871)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -7967,7 +7967,7 @@ APU_DECLARE ( apr_status_t ) apr_reslist_maintain ( apr_reslist_t * reslist )
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_reslist_maintain`](../seq.lm2#L2092):**
+**Форма вызова [`apr_reslist_maintain`](../seq.lm2#L2148):**
 
 ```lm2
 seq\apr_util\reslist_maintain(input_reslist)
@@ -7975,7 +7975,7 @@ seq\apr_util\reslist_maintain(input_reslist)
 
 **Реализация C:** [apr_reslist.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=ru#line-178)
 
-Источник: [apr_reslist.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-154) · [Адаптер LMX: seq.lm2:2076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2076) · [apr_reslist.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-159) · [Адаптер LMX: seq.lm2:2076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2076)
+Источник: [apr_reslist.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-154) · [Адаптер LMX: seq.lm2:2132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2132) · [apr_reslist.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-159) · [Адаптер LMX: seq.lm2:2132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2132)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8000,7 +8000,7 @@ APU_DECLARE ( apr_status_t ) apr_reslist_release ( apr_reslist_t * reslist , voi
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_reslist_release`](../seq.lm2#L1829):**
+**Форма вызова [`apr_reslist_release`](../seq.lm2#L1887):**
 
 ```lm2
 seq\apr_util\reslist_release(input_reslist input_resource)
@@ -8008,7 +8008,7 @@ seq\apr_util\reslist_release(input_reslist input_resource)
 
 **Реализация C:** [apr_reslist.c:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=ru#line-414)
 
-Источник: [apr_reslist.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-121) · [Адаптер LMX: seq.lm2:1813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1813) · [apr_reslist.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-126) · [Адаптер LMX: seq.lm2:1813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1813)
+Источник: [apr_reslist.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-121) · [Адаптер LMX: seq.lm2:1871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1871) · [apr_reslist.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-126) · [Адаптер LMX: seq.lm2:1871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1871)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8031,7 +8031,7 @@ APU_DECLARE ( void ) apr_reslist_timeout_set ( apr_reslist_t * reslist , apr_int
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_reslist_timeout_set`](../seq.lm2#L1793):**
+**Форма вызова [`apr_reslist_timeout_set`](../seq.lm2#L1851):**
 
 ```lm2
 seq\apr_util\reslist_timeout_set(input_reslist input_timeout)
@@ -8039,7 +8039,7 @@ seq\apr_util\reslist_timeout_set(input_reslist input_timeout)
 
 **Реализация C:** [apr_reslist.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=ru#line-433)
 
-Источник: [apr_reslist.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-129) · [Адаптер LMX: seq.lm2:1786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1786) · [apr_reslist.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-135) · [Адаптер LMX: seq.lm2:1786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1786)
+Источник: [apr_reslist.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-129) · [Адаптер LMX: seq.lm2:1844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1844) · [apr_reslist.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-135) · [Адаптер LMX: seq.lm2:1844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1844)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8064,7 +8064,7 @@ APU_DECLARE ( void * ) apr_rmm_addr_get ( apr_rmm_t * rmm , apr_rmm_off_t entity
 
 **Результат:** адрес Адрес, выровненный по APR_ALIGN_DEFAULT.
 
-**Форма вызова [`apr_rmm_addr_get`](../os.lm2#L4417):**
+**Форма вызова [`apr_rmm_addr_get`](../os.lm2#L4587):**
 
 ```lm2
 os\memory\apr_util\rmm_addr_get(input_rmm input_entity)
@@ -8084,7 +8084,7 @@ int: hasAddress := address != 0
 
 **Реализация C:** [apr_rmm.c:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-434)
 
-Источник: [apr_rmm.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-111) · [Адаптер LMX: os.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4408) · [apr_rmm.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-117) · [Адаптер LMX: os.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4408)
+Источник: [apr_rmm.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-111) · [Адаптер LMX: os.lm2:4578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4578) · [apr_rmm.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-117) · [Адаптер LMX: os.lm2:4578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4578)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8111,7 +8111,7 @@ APU_DECLARE ( apr_status_t ) apr_rmm_attach ( apr_rmm_t * * rmm , apr_anylock_t 
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_rmm_attach`](../os.lm2#L4502):**
+**Форма вызова [`apr_rmm_attach`](../os.lm2#L4672):**
 
 ```lm2
 os\memory\apr_util\rmm_attach(input_rmm input_lock input_membuf input_cont)
@@ -8119,7 +8119,7 @@ os\memory\apr_util\rmm_attach(input_rmm input_lock input_membuf input_cont)
 
 **Реализация C:** [apr_rmm.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-281)
 
-Источник: [apr_rmm.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-66) · [Адаптер LMX: os.lm2:4490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4490) · [apr_rmm.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-73) · [Адаптер LMX: os.lm2:4490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4490)
+Источник: [apr_rmm.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-66) · [Адаптер LMX: os.lm2:4660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4660) · [apr_rmm.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-73) · [Адаптер LMX: os.lm2:4660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4660)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8144,7 +8144,7 @@ APU_DECLARE ( apr_rmm_off_t ) apr_rmm_calloc ( apr_rmm_t * rmm , apr_size_t reqs
 
 **Нативный результат:** `apr_rmm_off_t`.
 
-**Форма вызова [`apr_rmm_calloc`](../os.lm2#L4430):**
+**Форма вызова [`apr_rmm_calloc`](../os.lm2#L4600):**
 
 ```lm2
 os\memory\apr_util\rmm_calloc(input_rmm input_reqsize)
@@ -8152,7 +8152,7 @@ os\memory\apr_util\rmm_calloc(input_rmm input_reqsize)
 
 **Реализация C:** [apr_rmm.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-330)
 
-Источник: [apr_rmm.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-97) · [Адаптер LMX: os.lm2:4422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4422) · [apr_rmm.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-102) · [Адаптер LMX: os.lm2:4422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4422)
+Источник: [apr_rmm.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-97) · [Адаптер LMX: os.lm2:4592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4592) · [apr_rmm.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-102) · [Адаптер LMX: os.lm2:4592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4592)
 
 **По теме:** [DevDocs: calloc (связанная операция C)](https://devdocs.io/c/memory/calloc) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8176,7 +8176,7 @@ APU_DECLARE ( apr_status_t ) apr_rmm_destroy ( apr_rmm_t * rmm )
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_rmm_destroy`](../os.lm2#L4513):**
+**Форма вызова [`apr_rmm_destroy`](../os.lm2#L4683):**
 
 ```lm2
 os\memory\apr_util\rmm_destroy(input_rmm)
@@ -8196,7 +8196,7 @@ int: matched := observed = expectedStatus
 
 **Реализация C:** [apr_rmm.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-248)
 
-Источник: [apr_rmm.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-60) · [Адаптер LMX: os.lm2:4507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4507) · [apr_rmm.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-64) · [Адаптер LMX: os.lm2:4507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4507)
+Источник: [apr_rmm.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-60) · [Адаптер LMX: os.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4677) · [apr_rmm.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-64) · [Адаптер LMX: os.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4677)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8220,7 +8220,7 @@ APU_DECLARE ( apr_status_t ) apr_rmm_detach ( apr_rmm_t * rmm )
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_rmm_detach`](../os.lm2#L4519):**
+**Форма вызова [`apr_rmm_detach`](../os.lm2#L4689):**
 
 ```lm2
 os\memory\apr_util\rmm_detach(input_rmm)
@@ -8228,7 +8228,7 @@ os\memory\apr_util\rmm_detach(input_rmm)
 
 **Реализация C:** [apr_rmm.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-301)
 
-Источник: [apr_rmm.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-76) · [Адаптер LMX: os.lm2:4507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4507) · [apr_rmm.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-80) · [Адаптер LMX: os.lm2:4507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4507)
+Источник: [apr_rmm.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-76) · [Адаптер LMX: os.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4677) · [apr_rmm.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-80) · [Адаптер LMX: os.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4677)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8253,7 +8253,7 @@ APU_DECLARE ( apr_status_t ) apr_rmm_free ( apr_rmm_t * rmm , apr_rmm_off_t enti
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_rmm_free`](../os.lm2#L4404):**
+**Форма вызова [`apr_rmm_free`](../os.lm2#L4574):**
 
 ```lm2
 os\memory\apr_util\rmm_free(input_rmm input_entity)
@@ -8261,7 +8261,7 @@ os\memory\apr_util\rmm_free(input_rmm input_entity)
 
 **Реализация C:** [apr_rmm.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-386)
 
-Источник: [apr_rmm.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-104) · [Адаптер LMX: os.lm2:4396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4396) · [apr_rmm.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-109) · [Адаптер LMX: os.lm2:4396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4396)
+Источник: [apr_rmm.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-104) · [Адаптер LMX: os.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4566) · [apr_rmm.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-109) · [Адаптер LMX: os.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4566)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8289,7 +8289,7 @@ APU_DECLARE ( apr_status_t ) apr_rmm_init ( apr_rmm_t * * rmm , apr_anylock_t * 
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_rmm_init`](../os.lm2#L4485):**
+**Форма вызова [`apr_rmm_init`](../os.lm2#L4655):**
 
 ```lm2
 os\memory\apr_util\rmm_init(input_rmm input_lock input_membuf input_memsize input_cont)
@@ -8297,7 +8297,7 @@ os\memory\apr_util\rmm_init(input_rmm input_lock input_membuf input_memsize inpu
 
 **Реализация C:** [apr_rmm.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-213)
 
-Источник: [apr_rmm.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-45) · [Адаптер LMX: os.lm2:4470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4470) · [apr_rmm.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-56) · [Адаптер LMX: os.lm2:4470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4470)
+Источник: [apr_rmm.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-45) · [Адаптер LMX: os.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4640) · [apr_rmm.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-56) · [Адаптер LMX: os.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4640)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8322,7 +8322,7 @@ APU_DECLARE ( apr_rmm_off_t ) apr_rmm_malloc ( apr_rmm_t * rmm , apr_size_t reqs
 
 **Нативный результат:** `apr_rmm_off_t`.
 
-**Форма вызова [`apr_rmm_malloc`](../os.lm2#L4437):**
+**Форма вызова [`apr_rmm_malloc`](../os.lm2#L4607):**
 
 ```lm2
 os\memory\apr_util\rmm_malloc(input_rmm input_reqsize)
@@ -8330,7 +8330,7 @@ os\memory\apr_util\rmm_malloc(input_rmm input_reqsize)
 
 **Реализация C:** [apr_rmm.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-307)
 
-Источник: [apr_rmm.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-82) · [Адаптер LMX: os.lm2:4422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4422) · [apr_rmm.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-87) · [Адаптер LMX: os.lm2:4422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4422)
+Источник: [apr_rmm.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-82) · [Адаптер LMX: os.lm2:4592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4592) · [apr_rmm.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-87) · [Адаптер LMX: os.lm2:4592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4592)
 
 **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8355,7 +8355,7 @@ APU_DECLARE ( apr_rmm_off_t ) apr_rmm_offset_get ( apr_rmm_t * rmm , void * enti
 
 **Нативный результат:** `apr_rmm_off_t`.
 
-**Форма вызова [`apr_rmm_offset_get`](../os.lm2#L4450):**
+**Форма вызова [`apr_rmm_offset_get`](../os.lm2#L4620):**
 
 ```lm2
 os\memory\apr_util\rmm_offset_get(input_rmm input_entity)
@@ -8363,7 +8363,7 @@ os\memory\apr_util\rmm_offset_get(input_rmm input_entity)
 
 **Реализация C:** [apr_rmm.c:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-441)
 
-Источник: [apr_rmm.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-119) · [Адаптер LMX: os.lm2:4442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4442) · [apr_rmm.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-124) · [Адаптер LMX: os.lm2:4442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4442)
+Источник: [apr_rmm.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-119) · [Адаптер LMX: os.lm2:4612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4612) · [apr_rmm.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-124) · [Адаптер LMX: os.lm2:4612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4612)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8387,7 +8387,7 @@ APU_DECLARE ( apr_size_t ) apr_rmm_overhead_get ( int n )
 
 **Нативный результат:** `apr_size_t`.
 
-**Форма вызова [`apr_rmm_overhead_get`](../os.lm2#L4391):**
+**Форма вызова [`apr_rmm_overhead_get`](../os.lm2#L4561):**
 
 ```lm2
 os\memory\apr_util\rmm_overhead_get(input_n)
@@ -8395,7 +8395,7 @@ os\memory\apr_util\rmm_overhead_get(input_n)
 
 **Реализация C:** [apr_rmm.c:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-451)
 
-Источник: [apr_rmm.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-126) · [Адаптер LMX: os.lm2:4385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4385) · [apr_rmm.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-130) · [Адаптер LMX: os.lm2:4385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4385)
+Источник: [apr_rmm.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-126) · [Адаптер LMX: os.lm2:4555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4555) · [apr_rmm.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-130) · [Адаптер LMX: os.lm2:4555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4555)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8421,7 +8421,7 @@ APU_DECLARE ( apr_rmm_off_t ) apr_rmm_realloc ( apr_rmm_t * rmm , void * entity 
 
 **Нативный результат:** `apr_rmm_off_t`.
 
-**Форма вызова [`apr_rmm_realloc`](../os.lm2#L4465):**
+**Форма вызова [`apr_rmm_realloc`](../os.lm2#L4635):**
 
 ```lm2
 os\memory\apr_util\rmm_realloc(input_rmm input_entity input_reqsize)
@@ -8429,7 +8429,7 @@ os\memory\apr_util\rmm_realloc(input_rmm input_entity input_reqsize)
 
 **Реализация C:** [apr_rmm.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-354)
 
-Источник: [apr_rmm.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-89) · [Адаптер LMX: os.lm2:4455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4455) · [apr_rmm.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-95) · [Адаптер LMX: os.lm2:4455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4455)
+Источник: [apr_rmm.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-89) · [Адаптер LMX: os.lm2:4625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4625) · [apr_rmm.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-95) · [Адаптер LMX: os.lm2:4625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4625)
 
 **По теме:** [DevDocs: realloc (связанная операция C)](https://devdocs.io/c/memory/realloc) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8453,7 +8453,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_close ( apr_sdbm_t * db )
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_sdbm_close`](../db.lm2#L829):**
+**Форма вызова [`apr_sdbm_close`](../db.lm2#L851):**
 
 ```lm2
 db\apr_util\sdbm_close(input_db)
@@ -8461,7 +8461,7 @@ db\apr_util\sdbm_close(input_db)
 
 **Реализация C:** [sdbm.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=ru#line-181)
 
-Источник: [apr_sdbm.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-90) · [Адаптер LMX: db.lm2:823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-823) · [apr_sdbm.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-94) · [Адаптер LMX: db.lm2:823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-823)
+Источник: [apr_sdbm.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-90) · [Адаптер LMX: db.lm2:845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-845) · [apr_sdbm.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-94) · [Адаптер LMX: db.lm2:845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-845)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8486,7 +8486,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_delete ( apr_sdbm_t * db , const apr_sdbm_
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_sdbm_delete`](../db.lm2#L683):**
+**Форма вызова [`apr_sdbm_delete`](../db.lm2#L706):**
 
 ```lm2
 db\apr_util\sdbm_delete(input_db input_key)
@@ -8494,7 +8494,7 @@ db\apr_util\sdbm_delete(input_db input_key)
 
 **Реализация C:** [sdbm.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=ru#line-218)
 
-Источник: [apr_sdbm.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-143) · [Адаптер LMX: db.lm2:675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-675) · [apr_sdbm.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-149) · [Адаптер LMX: db.lm2:675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-675)
+Источник: [apr_sdbm.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-143) · [Адаптер LMX: db.lm2:698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-698) · [apr_sdbm.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-149) · [Адаптер LMX: db.lm2:698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-698)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8520,7 +8520,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_fetch ( apr_sdbm_t * db , apr_sdbm_datum_t
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_sdbm_fetch`](../db.lm2#L736):**
+**Форма вызова [`apr_sdbm_fetch`](../db.lm2#L759):**
 
 ```lm2
 db\apr_util\sdbm_fetch(input_db input_value input_key)
@@ -8528,7 +8528,7 @@ db\apr_util\sdbm_fetch(input_db input_value input_key)
 
 **Реализация C:** [sdbm.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=ru#line-186)
 
-Источник: [apr_sdbm.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-119) · [Адаптер LMX: db.lm2:726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-726) · [apr_sdbm.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-125) · [Адаптер LMX: db.lm2:726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-726)
+Источник: [apr_sdbm.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-119) · [Адаптер LMX: db.lm2:749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-749) · [apr_sdbm.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-125) · [Адаптер LMX: db.lm2:749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-749)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8553,7 +8553,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_firstkey ( apr_sdbm_t * db , apr_sdbm_datu
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_sdbm_firstkey`](../db.lm2#L714):**
+**Форма вызова [`apr_sdbm_firstkey`](../db.lm2#L737):**
 
 ```lm2
 db\apr_util\sdbm_firstkey(input_db input_key)
@@ -8561,7 +8561,7 @@ db\apr_util\sdbm_firstkey(input_db input_key)
 
 **Реализация C:** [sdbm.c:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=ru#line-405)
 
-Источник: [apr_sdbm.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-152) · [Адаптер LMX: db.lm2:704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-704) · [apr_sdbm.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-161) · [Адаптер LMX: db.lm2:704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-704)
+Источник: [apr_sdbm.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-152) · [Адаптер LMX: db.lm2:727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-727) · [apr_sdbm.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-161) · [Адаптер LMX: db.lm2:727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-727)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8586,7 +8586,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_lock ( apr_sdbm_t * db , int type )
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_sdbm_lock`](../db.lm2#L699):**
+**Форма вызова [`apr_sdbm_lock`](../db.lm2#L722):**
 
 ```lm2
 db\apr_util\sdbm_lock(input_db input_type)
@@ -8594,7 +8594,7 @@ db\apr_util\sdbm_lock(input_db input_type)
 
 **Реализация C:** [sdbm_lock.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm_lock.c&lang=ru#line-25)
 
-Источник: [apr_sdbm.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-96) · [Адаптер LMX: db.lm2:688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-688) · [apr_sdbm.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-111) · [Адаптер LMX: db.lm2:688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-688)
+Источник: [apr_sdbm.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-96) · [Адаптер LMX: db.lm2:711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-711) · [apr_sdbm.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-111) · [Адаптер LMX: db.lm2:711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-711)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8619,7 +8619,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_nextkey ( apr_sdbm_t * db , apr_sdbm_datum
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_sdbm_nextkey`](../db.lm2#L721):**
+**Форма вызова [`apr_sdbm_nextkey`](../db.lm2#L744):**
 
 ```lm2
 db\apr_util\sdbm_nextkey(input_db input_key)
@@ -8627,7 +8627,7 @@ db\apr_util\sdbm_nextkey(input_db input_key)
 
 **Реализация C:** [sdbm.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=ru#line-427)
 
-Источник: [apr_sdbm.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-163) · [Адаптер LMX: db.lm2:704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-704) · [apr_sdbm.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-168) · [Адаптер LMX: db.lm2:704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-704)
+Источник: [apr_sdbm.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-163) · [Адаптер LMX: db.lm2:727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-727) · [apr_sdbm.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-168) · [Адаптер LMX: db.lm2:727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-727)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8655,7 +8655,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_open ( apr_sdbm_t * * db , const char * na
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_sdbm_open`](../db.lm2#L808):**
+**Форма вызова [`apr_sdbm_open`](../db.lm2#L830):**
 
 ```lm2
 db\apr_util\sdbm_open(input_db input_name input_mode input_perms input_p)
@@ -8663,7 +8663,7 @@ db\apr_util\sdbm_open(input_db input_name input_mode input_perms input_p)
 
 **Реализация C:** [sdbm.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=ru#line-171)
 
-Источник: [apr_sdbm.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-68) · [Адаптер LMX: db.lm2:790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-790) · [apr_sdbm.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-86) · [Адаптер LMX: db.lm2:790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-790)
+Источник: [apr_sdbm.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-68) · [Адаптер LMX: db.lm2:812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-812) · [apr_sdbm.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-86) · [Адаптер LMX: db.lm2:812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-812)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8687,7 +8687,7 @@ APU_DECLARE ( int ) apr_sdbm_rdonly ( apr_sdbm_t * db )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`apr_sdbm_rdonly`](../db.lm2#L845):**
+**Форма вызова [`apr_sdbm_rdonly`](../db.lm2#L867):**
 
 ```lm2
 db\apr_util\sdbm_rdonly(input_db)
@@ -8695,7 +8695,7 @@ db\apr_util\sdbm_rdonly(input_db)
 
 **Реализация C:** [sdbm.c:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=ru#line-577)
 
-Источник: [apr_sdbm.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-170) · [Адаптер LMX: db.lm2:839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-839) · [apr_sdbm.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-174) · [Адаптер LMX: db.lm2:839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-839)
+Источник: [apr_sdbm.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-170) · [Адаптер LMX: db.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-861) · [apr_sdbm.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-174) · [Адаптер LMX: db.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-861)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8722,7 +8722,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_store ( apr_sdbm_t * db , apr_sdbm_datum_t
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_sdbm_store`](../db.lm2#L670):**
+**Форма вызова [`apr_sdbm_store`](../db.lm2#L693):**
 
 ```lm2
 db\apr_util\sdbm_store(input_db input_key input_value input_opt)
@@ -8730,7 +8730,7 @@ db\apr_util\sdbm_store(input_db input_key input_value input_opt)
 
 **Реализация C:** [sdbm.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=ru#line-244)
 
-Источник: [apr_sdbm.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-129) · [Адаптер LMX: db.lm2:657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-657) · [apr_sdbm.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-140) · [Адаптер LMX: db.lm2:657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-657)
+Источник: [apr_sdbm.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-129) · [Адаптер LMX: db.lm2:681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-681) · [apr_sdbm.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-140) · [Адаптер LMX: db.lm2:681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-681)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8754,7 +8754,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_unlock ( apr_sdbm_t * db )
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_sdbm_unlock`](../db.lm2#L835):**
+**Форма вызова [`apr_sdbm_unlock`](../db.lm2#L857):**
 
 ```lm2
 db\apr_util\sdbm_unlock(input_db)
@@ -8762,7 +8762,7 @@ db\apr_util\sdbm_unlock(input_db)
 
 **Реализация C:** [sdbm_lock.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm_lock.c&lang=ru#line-71)
 
-Источник: [apr_sdbm.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-113) · [Адаптер LMX: db.lm2:823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-823) · [apr_sdbm.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-117) · [Адаптер LMX: db.lm2:823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-823)
+Источник: [apr_sdbm.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-113) · [Адаптер LMX: db.lm2:845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-845) · [apr_sdbm.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-117) · [Адаптер LMX: db.lm2:845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-845)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8786,7 +8786,7 @@ APU_DECLARE ( void ) apr_sha1_base64 ( const char * clear , int len , char * out
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_sha1_base64`](../hash.lm2#L123):**
+**Форма вызова [`apr_sha1_base64`](../hash.lm2#L135):**
 
 ```lm2
 hash\apr_util\sha1_base64(input_clear input_len input_out)
@@ -8801,7 +8801,7 @@ hash\apr_util\sha1_base64(input_clear input_len input_out)
 
 **Реализация C:** [apr_sha1.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_sha1.c&lang=ru#line-348)
 
-Источник: [apr_sha1.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-67) · [Адаптер LMX: hash.lm2:113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-113) · [apr_sha1.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-82) · [Адаптер LMX: hash.lm2:113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-113)
+Источник: [apr_sha1.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-67) · [Адаптер LMX: hash.lm2:125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-125) · [apr_sha1.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-82) · [Адаптер LMX: hash.lm2:125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-125)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Base64](https://ru.wikipedia.org/wiki/Base64) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8824,7 +8824,7 @@ APU_DECLARE ( void ) apr_sha1_final ( unsigned char digest [ APR_SHA1_DIGESTSIZE
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_sha1_final`](../hash.lm2#L348):**
+**Форма вызова [`apr_sha1_final`](../hash.lm2#L359):**
 
 ```lm2
 hash\apr_util\sha1_final(input_digest input_context)
@@ -8832,7 +8832,7 @@ hash\apr_util\sha1_final(input_digest input_context)
 
 **Реализация C:** [apr_sha1.c:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_sha1.c&lang=ru#line-313)
 
-Источник: [apr_sha1.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-109) · [Адаптер LMX: hash.lm2:341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-341) · [apr_sha1.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-114) · [Адаптер LMX: hash.lm2:341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-341)
+Источник: [apr_sha1.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-109) · [Адаптер LMX: hash.lm2:352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-352) · [apr_sha1.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-114) · [Адаптер LMX: hash.lm2:352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-352)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8854,7 +8854,7 @@ APU_DECLARE ( void ) apr_sha1_init ( apr_sha1_ctx_t * context )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_sha1_init`](../hash.lm2#L434):**
+**Форма вызова [`apr_sha1_init`](../hash.lm2#L444):**
 
 ```lm2
 hash\apr_util\sha1_init(input_context)
@@ -8862,7 +8862,7 @@ hash\apr_util\sha1_init(input_context)
 
 **Реализация C:** [apr_sha1.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_sha1.c&lang=ru#line-206)
 
-Источник: [apr_sha1.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-84) · [Адаптер LMX: hash.lm2:429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-429) · [apr_sha1.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-88) · [Адаптер LMX: hash.lm2:429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-429)
+Источник: [apr_sha1.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-84) · [Адаптер LMX: hash.lm2:439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-439) · [apr_sha1.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-88) · [Адаптер LMX: hash.lm2:439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-439)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8886,7 +8886,7 @@ APU_DECLARE ( void ) apr_sha1_update ( apr_sha1_ctx_t * context , const char * i
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_sha1_update`](../hash.lm2#L266):**
+**Форма вызова [`apr_sha1_update`](../hash.lm2#L277):**
 
 ```lm2
 hash\apr_util\sha1_update(input_context input_input input_inputLen)
@@ -8894,7 +8894,7 @@ hash\apr_util\sha1_update(input_context input_input input_inputLen)
 
 **Реализация C:** [apr_sha1.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_sha1.c&lang=ru#line-259)
 
-Источник: [apr_sha1.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-90) · [Адаптер LMX: hash.lm2:257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-257) · [apr_sha1.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-96) · [Адаптер LMX: hash.lm2:257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-257)
+Источник: [apr_sha1.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-90) · [Адаптер LMX: hash.lm2:268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-268) · [apr_sha1.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-96) · [Адаптер LMX: hash.lm2:268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-268)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8918,7 +8918,7 @@ APU_DECLARE ( void ) apr_sha1_update_binary ( apr_sha1_ctx_t * context , const u
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_sha1_update_binary`](../hash.lm2#L280):**
+**Форма вызова [`apr_sha1_update_binary`](../hash.lm2#L291):**
 
 ```lm2
 hash\apr_util\sha1_update_binary(input_context input_input input_inputLen)
@@ -8926,7 +8926,7 @@ hash\apr_util\sha1_update_binary(input_context input_input input_inputLen)
 
 **Реализация C:** [apr_sha1.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_sha1.c&lang=ru#line-220)
 
-Источник: [apr_sha1.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-99) · [Адаптер LMX: hash.lm2:271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-271) · [apr_sha1.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-105) · [Адаптер LMX: hash.lm2:271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-271)
+Источник: [apr_sha1.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-99) · [Адаптер LMX: hash.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-282) · [apr_sha1.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-105) · [Адаптер LMX: hash.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-282)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8954,7 +8954,7 @@ APU_DECLARE ( apr_uint64_t ) apr_siphash ( const void * src , apr_size_t len , c
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-**Форма вызова [`apr_siphash`](../hash.lm2#L192):**
+**Форма вызова [`apr_siphash`](../hash.lm2#L203):**
 
 ```lm2
 hash\apr_util\siphash(input_src input_len input_key input_c input_d)
@@ -8962,7 +8962,7 @@ hash\apr_util\siphash(input_src input_len input_key input_c input_d)
 
 **Реализация C:** [apr_siphash.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=ru#line-98)
 
-Источник: [apr_siphash.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-60) · [Адаптер LMX: hash.lm2:176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-176) · [apr_siphash.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-70) · [Адаптер LMX: hash.lm2:176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-176)
+Источник: [apr_siphash.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-60) · [Адаптер LMX: hash.lm2:188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-188) · [apr_siphash.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-70) · [Адаптер LMX: hash.lm2:188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-188)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -8988,7 +8988,7 @@ APU_DECLARE ( apr_uint64_t ) apr_siphash24 ( const void * src , apr_size_t len ,
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-**Форма вызова [`apr_siphash24`](../hash.lm2#L161):**
+**Форма вызова [`apr_siphash24`](../hash.lm2#L173):**
 
 ```lm2
 hash\apr_util\siphash24(input_src input_len input_key)
@@ -8996,7 +8996,7 @@ hash\apr_util\siphash24(input_src input_len input_key)
 
 **Реализация C:** [apr_siphash.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=ru#line-131)
 
-Источник: [apr_siphash.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-92) · [Адаптер LMX: hash.lm2:149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-149) · [apr_siphash.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-100) · [Адаптер LMX: hash.lm2:149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-149)
+Источник: [apr_siphash.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-92) · [Адаптер LMX: hash.lm2:161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-161) · [apr_siphash.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-100) · [Адаптер LMX: hash.lm2:161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-161)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9021,7 +9021,7 @@ APU_DECLARE ( void ) apr_siphash24_auth ( unsigned char out [ APR_SIPHASH_DSIZE 
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-**Форма вызова [`apr_siphash24_auth`](../hash.lm2#L367):**
+**Форма вызова [`apr_siphash24_auth`](../hash.lm2#L378):**
 
 ```lm2
 hash\apr_util\siphash24_auth(input_out input_src input_len input_key)
@@ -9029,7 +9029,7 @@ hash\apr_util\siphash24_auth(input_out input_src input_len input_key)
 
 **Реализация C:** [apr_siphash.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=ru#line-152)
 
-Источник: [apr_siphash.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-103) · [Адаптер LMX: hash.lm2:353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-353) · [apr_siphash.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-114) · [Адаптер LMX: hash.lm2:353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-353)
+Источник: [apr_siphash.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-103) · [Адаптер LMX: hash.lm2:364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-364) · [apr_siphash.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-114) · [Адаптер LMX: hash.lm2:364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-364)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9055,7 +9055,7 @@ APU_DECLARE ( apr_uint64_t ) apr_siphash48 ( const void * src , apr_size_t len ,
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-**Форма вызова [`apr_siphash48`](../hash.lm2#L171):**
+**Форма вызова [`apr_siphash48`](../hash.lm2#L183):**
 
 ```lm2
 hash\apr_util\siphash48(input_src input_len input_key)
@@ -9063,7 +9063,7 @@ hash\apr_util\siphash48(input_src input_len input_key)
 
 **Реализация C:** [apr_siphash.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=ru#line-161)
 
-Источник: [apr_siphash.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-118) · [Адаптер LMX: hash.lm2:149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-149) · [apr_siphash.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-126) · [Адаптер LMX: hash.lm2:149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-149)
+Источник: [apr_siphash.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-118) · [Адаптер LMX: hash.lm2:161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-161) · [apr_siphash.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-126) · [Адаптер LMX: hash.lm2:161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-161)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9088,7 +9088,7 @@ APU_DECLARE ( void ) apr_siphash48_auth ( unsigned char out [ APR_SIPHASH_DSIZE 
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-**Форма вызова [`apr_siphash48_auth`](../hash.lm2#L379):**
+**Форма вызова [`apr_siphash48_auth`](../hash.lm2#L390):**
 
 ```lm2
 hash\apr_util\siphash48_auth(input_out input_src input_len input_key)
@@ -9096,7 +9096,7 @@ hash\apr_util\siphash48_auth(input_out input_src input_len input_key)
 
 **Реализация C:** [apr_siphash.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=ru#line-188)
 
-Источник: [apr_siphash.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-129) · [Адаптер LMX: hash.lm2:353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-353) · [apr_siphash.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-140) · [Адаптер LMX: hash.lm2:353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-353)
+Источник: [apr_siphash.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-129) · [Адаптер LMX: hash.lm2:364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-364) · [apr_siphash.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-140) · [Адаптер LMX: hash.lm2:364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-364)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9123,7 +9123,7 @@ APU_DECLARE ( void ) apr_siphash_auth ( unsigned char out [ APR_SIPHASH_DSIZE ] 
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
-**Форма вызова [`apr_siphash_auth`](../hash.lm2#L402):**
+**Форма вызова [`apr_siphash_auth`](../hash.lm2#L412):**
 
 ```lm2
 hash\apr_util\siphash_auth(input_out input_src input_len input_key input_c input_d)
@@ -9131,7 +9131,7 @@ hash\apr_util\siphash_auth(input_out input_src input_len input_key input_c input
 
 **Реализация C:** [apr_siphash.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=ru#line-121)
 
-Источник: [apr_siphash.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-74) · [Адаптер LMX: hash.lm2:384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-384) · [apr_siphash.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-87) · [Адаптер LMX: hash.lm2:384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-384)
+Источник: [apr_siphash.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-74) · [Адаптер LMX: hash.lm2:395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-395) · [apr_siphash.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-87) · [Адаптер LMX: hash.lm2:395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-395)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9157,7 +9157,7 @@ APU_DECLARE ( const char * ) apr_strmatch ( const apr_strmatch_pattern * pattern
 
 **Результат:** pointer на первый instance шаблона в s или NULL, если не найден.
 
-**Форма вызова [`apr_strmatch`](../text.lm2#L9018):**
+**Форма вызова [`apr_strmatch`](../text.lm2#L9093):**
 
 ```lm2
 text\search\apr_util\strmatch(input_pattern input_s input_slen)
@@ -9175,7 +9175,7 @@ int: hasAddress := address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
-Источник: [apr_strmatch.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=ru#line-53) · [Адаптер LMX: text.lm2:9007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9007) · [apr_strmatch.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=ru#line-61) · [Адаптер LMX: text.lm2:9007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9007)
+Источник: [apr_strmatch.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=ru#line-53) · [Адаптер LMX: text.lm2:9082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9082) · [apr_strmatch.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=ru#line-61) · [Адаптер LMX: text.lm2:9082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9082)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9201,7 +9201,7 @@ APU_DECLARE ( const apr_strmatch_pattern * ) apr_strmatch_precompile ( apr_pool_
 
 **Результат:** pointer на скомпилированный шаблон или NULL, если компиляция не удалась.
 
-**Форма вызова [`apr_strmatch_precompile`](../text.lm2#L9002):**
+**Форма вызова [`apr_strmatch_precompile`](../text.lm2#L9077):**
 
 ```lm2
 text\search\apr_util\strmatch_precompile(input_p input_s input_case_sensitive)
@@ -9221,7 +9221,7 @@ int: hasAddress := address != 0
 
 **Реализация C:** [apr_strmatch.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fstrmatch%2Fapr_strmatch.c&lang=ru#line-82)
 
-Источник: [apr_strmatch.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=ru#line-67) · [Адаптер LMX: text.lm2:8991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8991) · [apr_strmatch.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=ru#line-74) · [Адаптер LMX: text.lm2:8991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8991)
+Источник: [apr_strmatch.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=ru#line-67) · [Адаптер LMX: text.lm2:9066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9066) · [apr_strmatch.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=ru#line-74) · [Адаптер LMX: text.lm2:9066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9066)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9245,7 +9245,7 @@ APU_DECLARE ( void ) apr_text_append ( apr_pool_t * p , apr_text_header * hdr , 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_text_append`](../document.lm2#L107156):**
+**Форма вызова [`apr_text_append`](../document.lm2#L107185):**
 
 ```lm2
 document\xml\apr_util\text_append(input_p input_hdr input_text)
@@ -9253,7 +9253,7 @@ document\xml\apr_util\text_append(input_p input_hdr input_text)
 
 **Реализация C:** [apr_xml.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-572)
 
-Источник: [apr_xml.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-71) · [Адаптер LMX: document.lm2:107147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107147) · [apr_xml.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-77) · [Адаптер LMX: document.lm2:107147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107147)
+Источник: [apr_xml.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-71) · [Адаптер LMX: document.lm2:107176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107176) · [apr_xml.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-77) · [Адаптер LMX: document.lm2:107176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107176)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9277,7 +9277,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_busy_count ( apr_thread_pool_t * me )
 
 **Результат:** Количество занятых thread
 
-**Форма вызова [`apr_thread_pool_busy_count`](../os.lm2#L10503):**
+**Форма вызова [`apr_thread_pool_busy_count`](../os.lm2#L10877):**
 
 ```lm2
 os\thread\apr_util\thread_pool_busy_count(input_me)
@@ -9300,7 +9300,7 @@ ReadThreadPoolBusyCount:
 
 **Реализация C:** [apr_thread_pool.c:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-821)
 
-Источник: [apr_thread_pool.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-165) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-170) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
+Источник: [apr_thread_pool.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-165) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870) · [apr_thread_pool.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-170) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9327,7 +9327,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_create ( apr_thread_pool_t * * me ,
 
 **Результат:** APR_SUCCESS, если thread pool был создан успешно. В противном случае error code.
 
-**Форма вызова [`apr_thread_pool_create`](../os.lm2#L10482):**
+**Форма вызова [`apr_thread_pool_create`](../os.lm2#L10856):**
 
 ```lm2
 os\thread\apr_util\thread_pool_create(input_me input_init_threads input_max_threads input_pool)
@@ -9335,7 +9335,7 @@ os\thread\apr_util\thread_pool_create(input_me input_init_threads input_max_thre
 
 **Реализация C:** [apr_thread_pool.c:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-413)
 
-Источник: [apr_thread_pool.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-66) · [Адаптер LMX: os.lm2:10467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10467) · [apr_thread_pool.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-77) · [Адаптер LMX: os.lm2:10467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10467)
+Источник: [apr_thread_pool.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-66) · [Адаптер LMX: os.lm2:10842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10842) · [apr_thread_pool.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-77) · [Адаптер LMX: os.lm2:10842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10842)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9359,7 +9359,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_destroy ( apr_thread_pool_t * me )
 
 **Результат:** APR_SUCCESS, если все thread остановлены.
 
-**Форма вызова [`apr_thread_pool_destroy`](../os.lm2#L10583):**
+**Форма вызова [`apr_thread_pool_destroy`](../os.lm2#L10957):**
 
 ```lm2
 os\thread\apr_util\thread_pool_destroy(input_me)
@@ -9367,7 +9367,7 @@ os\thread\apr_util\thread_pool_destroy(input_me)
 
 **Реализация C:** [apr_thread_pool.c:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-453)
 
-Источник: [apr_thread_pool.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-82) · [Адаптер LMX: os.lm2:10576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10576) · [apr_thread_pool.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-86) · [Адаптер LMX: os.lm2:10576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10576)
+Источник: [apr_thread_pool.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-82) · [Адаптер LMX: os.lm2:10950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10950) · [apr_thread_pool.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-86) · [Адаптер LMX: os.lm2:10950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10950)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9391,7 +9391,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_count ( apr_thread_pool_t * me )
 
 **Результат:** Количество простаивающих thread
 
-**Форма вызова [`apr_thread_pool_idle_count`](../os.lm2#L10510):**
+**Форма вызова [`apr_thread_pool_idle_count`](../os.lm2#L10884):**
 
 ```lm2
 os\thread\apr_util\thread_pool_idle_count(input_me)
@@ -9399,7 +9399,7 @@ os\thread\apr_util\thread_pool_idle_count(input_me)
 
 **Реализация C:** [apr_thread_pool.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-826)
 
-Источник: [apr_thread_pool.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-172) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-177) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
+Источник: [apr_thread_pool.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-172) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870) · [apr_thread_pool.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-177) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9423,7 +9423,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_max_get ( apr_thread_pool_t * me
 
 **Результат:** Текущее максимальное количество
 
-**Форма вызова [`apr_thread_pool_idle_max_get`](../os.lm2#L10517):**
+**Форма вызова [`apr_thread_pool_idle_max_get`](../os.lm2#L10891):**
 
 ```lm2
 os\thread\apr_util\thread_pool_idle_max_get(input_me)
@@ -9431,7 +9431,7 @@ os\thread\apr_util\thread_pool_idle_max_get(input_me)
 
 **Реализация C:** [apr_thread_pool.c:856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-856)
 
-Источник: [apr_thread_pool.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-221) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-226) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
+Источник: [apr_thread_pool.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-221) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870) · [apr_thread_pool.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-226) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9456,7 +9456,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_max_set ( apr_thread_pool_t * me
 
 **Результат:** Количество остановленных thread.
 
-**Форма вызова [`apr_thread_pool_idle_max_set`](../os.lm2#L10361):**
+**Форма вызова [`apr_thread_pool_idle_max_set`](../os.lm2#L10736):**
 
 ```lm2
 os\thread\apr_util\thread_pool_idle_max_set(input_me input_cnt)
@@ -9464,7 +9464,7 @@ os\thread\apr_util\thread_pool_idle_max_set(input_me input_cnt)
 
 **Реализация C:** [apr_thread_pool.c:930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-930)
 
-Источник: [apr_thread_pool.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-179) · [Адаптер LMX: os.lm2:10351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10351) · [apr_thread_pool.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-186) · [Адаптер LMX: os.lm2:10351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10351)
+Источник: [apr_thread_pool.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-179) · [Адаптер LMX: os.lm2:10726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10726) · [apr_thread_pool.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-186) · [Адаптер LMX: os.lm2:10726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10726)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9486,7 +9486,7 @@ APU_DECLARE ( apr_interval_time_t ) apr_thread_pool_idle_wait_get ( apr_thread_p
 
 **Нативный результат:** `apr_interval_time_t`.
 
-**Форма вызова [`apr_thread_pool_idle_wait_get`](../os.lm2#L10492):**
+**Форма вызова [`apr_thread_pool_idle_wait_get`](../os.lm2#L10866):**
 
 ```lm2
 os\thread\apr_util\thread_pool_idle_wait_get(input_me)
@@ -9494,7 +9494,7 @@ os\thread\apr_util\thread_pool_idle_wait_get(input_me)
 
 **Реализация C:** [apr_thread_pool.c:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-862)
 
-Источник: [apr_thread_pool.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-258) · [Адаптер LMX: os.lm2:10487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10487) · [apr_thread_pool.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-254) · [Адаптер LMX: os.lm2:10487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10487)
+Источник: [apr_thread_pool.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-258) · [Адаптер LMX: os.lm2:10861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10861) · [apr_thread_pool.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-254) · [Адаптер LMX: os.lm2:10861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10861)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9517,7 +9517,7 @@ APU_DECLARE ( apr_interval_time_t ) apr_thread_pool_idle_wait_set ( apr_thread_p
 
 **Нативный результат:** `apr_interval_time_t`.
 
-**Форма вызова [`apr_thread_pool_idle_wait_set`](../os.lm2#L10346):**
+**Форма вызова [`apr_thread_pool_idle_wait_set`](../os.lm2#L10721):**
 
 ```lm2
 os\thread\apr_util\thread_pool_idle_wait_set(input_me input_timeout)
@@ -9525,7 +9525,7 @@ os\thread\apr_util\thread_pool_idle_wait_set(input_me input_timeout)
 
 **Реализация C:** [apr_thread_pool.c:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-938)
 
-Источник: [apr_thread_pool.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-248) · [Адаптер LMX: os.lm2:10339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10339) · [apr_thread_pool.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-242) · [Адаптер LMX: os.lm2:10339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10339) · [apr_thread_pool.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-243) · [Адаптер LMX: os.lm2:10339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10339)
+Источник: [apr_thread_pool.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-248) · [Адаптер LMX: os.lm2:10714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10714) · [apr_thread_pool.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-242) · [Адаптер LMX: os.lm2:10714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10714) · [apr_thread_pool.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-243) · [Адаптер LMX: os.lm2:10714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10714)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9553,7 +9553,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_push ( apr_thread_pool_t * me , apr
 
 **Результат:** APR_SUCCESS, если задача была запланирована успешно
 
-**Форма вызова [`apr_thread_pool_push`](../os.lm2#L10402):**
+**Форма вызова [`apr_thread_pool_push`](../os.lm2#L10777):**
 
 ```lm2
 os\thread\apr_util\thread_pool_push(input_me input_func input_param input_priority input_owner)
@@ -9561,7 +9561,7 @@ os\thread\apr_util\thread_pool_push(input_me input_func input_param input_priori
 
 **Реализация C:** [apr_thread_pool.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-671)
 
-Источник: [apr_thread_pool.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-88) · [Адаптер LMX: os.lm2:10387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10387) · [apr_thread_pool.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-97) · [Адаптер LMX: os.lm2:10387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10387)
+Источник: [apr_thread_pool.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-88) · [Адаптер LMX: os.lm2:10762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10762) · [apr_thread_pool.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-97) · [Адаптер LMX: os.lm2:10762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10762)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9589,7 +9589,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_schedule ( apr_thread_pool_t * me ,
 
 **Результат:** APR_SUCCESS, если задача была запланирована успешно
 
-**Форма вызова [`apr_thread_pool_schedule`](../os.lm2#L10433):**
+**Форма вызова [`apr_thread_pool_schedule`](../os.lm2#L10808):**
 
 ```lm2
 os\thread\apr_util\thread_pool_schedule(input_me input_func input_param input_time input_owner)
@@ -9597,7 +9597,7 @@ os\thread\apr_util\thread_pool_schedule(input_me input_func input_param input_ti
 
 **Реализация C:** [apr_thread_pool.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-680)
 
-Источник: [apr_thread_pool.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-102) · [Адаптер LMX: os.lm2:10418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10418) · [apr_thread_pool.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-111) · [Адаптер LMX: os.lm2:10418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10418)
+Источник: [apr_thread_pool.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-102) · [Адаптер LMX: os.lm2:10793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10793) · [apr_thread_pool.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-111) · [Адаптер LMX: os.lm2:10793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10793)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9621,7 +9621,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_scheduled_tasks_count ( apr_thread_po
 
 **Результат:** Количество запланированных задач в queue
 
-**Форма вызова [`apr_thread_pool_scheduled_tasks_count`](../os.lm2#L10524):**
+**Форма вызова [`apr_thread_pool_scheduled_tasks_count`](../os.lm2#L10898):**
 
 ```lm2
 os\thread\apr_util\thread_pool_scheduled_tasks_count(input_me)
@@ -9629,7 +9629,7 @@ os\thread\apr_util\thread_pool_scheduled_tasks_count(input_me)
 
 **Реализация C:** [apr_thread_pool.c:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-811)
 
-Источник: [apr_thread_pool.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-151) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-156) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
+Источник: [apr_thread_pool.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-151) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870) · [apr_thread_pool.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-156) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9654,7 +9654,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_task_owner_get ( apr_thread_t * thd
 
 **Результат:** APR_SUCCESS, если владелец найден успешно
 
-**Форма вызова [`apr_thread_pool_task_owner_get`](../os.lm2#L10462):**
+**Форма вызова [`apr_thread_pool_task_owner_get`](../os.lm2#L10837):**
 
 ```lm2
 os\thread\apr_util\thread_pool_task_owner_get(input_thd input_owner)
@@ -9662,7 +9662,7 @@ os\thread\apr_util\thread_pool_task_owner_get(input_thd input_owner)
 
 **Реализация C:** [apr_thread_pool.c:995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-995)
 
-Источник: [apr_thread_pool.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-283) · [Адаптер LMX: os.lm2:10453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10453) · [apr_thread_pool.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-289) · [Адаптер LMX: os.lm2:10453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10453)
+Источник: [apr_thread_pool.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-283) · [Адаптер LMX: os.lm2:10828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10828) · [apr_thread_pool.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-289) · [Адаптер LMX: os.lm2:10828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10828)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9687,7 +9687,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_tasks_cancel ( apr_thread_pool_t * 
 
 **Результат:** APR_SUCCESS, если задача была успешно отменена
 
-**Форма вызова [`apr_thread_pool_tasks_cancel`](../os.lm2#L10448):**
+**Форма вызова [`apr_thread_pool_tasks_cancel`](../os.lm2#L10823):**
 
 ```lm2
 os\thread\apr_util\thread_pool_tasks_cancel(input_me input_owner)
@@ -9702,7 +9702,7 @@ os\thread\apr_util\thread_pool_tasks_cancel(input_me input_owner)
 
 **Реализация C:** [apr_thread_pool.c:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-784)
 
-Источник: [apr_thread_pool.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-132) · [Адаптер LMX: os.lm2:10438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10438) · [apr_thread_pool.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-141) · [Адаптер LMX: os.lm2:10438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10438)
+Источник: [apr_thread_pool.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-132) · [Адаптер LMX: os.lm2:10813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10813) · [apr_thread_pool.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-141) · [Адаптер LMX: os.lm2:10813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10813)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9726,7 +9726,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_count ( apr_thread_pool_t * me 
 
 **Результат:** Количество задач в queue
 
-**Форма вызова [`apr_thread_pool_tasks_count`](../os.lm2#L10531):**
+**Форма вызова [`apr_thread_pool_tasks_count`](../os.lm2#L10905):**
 
 ```lm2
 os\thread\apr_util\thread_pool_tasks_count(input_me)
@@ -9734,7 +9734,7 @@ os\thread\apr_util\thread_pool_tasks_count(input_me)
 
 **Реализация C:** [apr_thread_pool.c:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-805)
 
-Источник: [apr_thread_pool.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-144) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-149) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
+Источник: [apr_thread_pool.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-144) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870) · [apr_thread_pool.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-149) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9756,7 +9756,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_high_count ( apr_thread_pool_t 
 
 **Нативный результат:** `apr_size_t`.
 
-**Форма вызова [`apr_thread_pool_tasks_high_count`](../os.lm2#L10536):**
+**Форма вызова [`apr_thread_pool_tasks_high_count`](../os.lm2#L10910):**
 
 ```lm2
 os\thread\apr_util\thread_pool_tasks_high_count(input_me)
@@ -9764,7 +9764,7 @@ os\thread\apr_util\thread_pool_tasks_high_count(input_me)
 
 **Реализация C:** [apr_thread_pool.c:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-838)
 
-Источник: [apr_thread_pool.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-203) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-199) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
+Источник: [apr_thread_pool.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-203) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870) · [apr_thread_pool.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-199) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9786,7 +9786,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_run_count ( apr_thread_pool_t *
 
 **Нативный результат:** `apr_size_t`.
 
-**Форма вызова [`apr_thread_pool_tasks_run_count`](../os.lm2#L10541):**
+**Форма вызова [`apr_thread_pool_tasks_run_count`](../os.lm2#L10915):**
 
 ```lm2
 os\thread\apr_util\thread_pool_tasks_run_count(input_me)
@@ -9794,7 +9794,7 @@ os\thread\apr_util\thread_pool_tasks_run_count(input_me)
 
 **Реализация C:** [apr_thread_pool.c:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-832)
 
-Источник: [apr_thread_pool.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-195) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-191) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
+Источник: [apr_thread_pool.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-195) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870) · [apr_thread_pool.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-191) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9818,7 +9818,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_thread_max_get ( apr_thread_pool_t * 
 
 **Результат:** Текущее максимальное количество
 
-**Форма вызова [`apr_thread_pool_thread_max_get`](../os.lm2#L10548):**
+**Форма вызова [`apr_thread_pool_thread_max_get`](../os.lm2#L10922):**
 
 ```lm2
 os\thread\apr_util\thread_pool_thread_max_get(input_me)
@@ -9826,7 +9826,7 @@ os\thread\apr_util\thread_pool_thread_max_get(input_me)
 
 **Реализация C:** [apr_thread_pool.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-949)
 
-Источник: [apr_thread_pool.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-260) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-265) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
+Источник: [apr_thread_pool.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-260) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870) · [apr_thread_pool.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-265) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9851,7 +9851,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_thread_max_set ( apr_thread_pool_t * 
 
 **Результат:** Исходное максимальное количество thread
 
-**Форма вызова [`apr_thread_pool_thread_max_set`](../os.lm2#L10369):**
+**Форма вызова [`apr_thread_pool_thread_max_set`](../os.lm2#L10744):**
 
 ```lm2
 os\thread\apr_util\thread_pool_thread_max_set(input_me input_cnt)
@@ -9859,7 +9859,7 @@ os\thread\apr_util\thread_pool_thread_max_set(input_me input_cnt)
 
 **Реализация C:** [apr_thread_pool.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-958)
 
-Источник: [apr_thread_pool.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-228) · [Адаптер LMX: os.lm2:10351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10351) · [apr_thread_pool.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-234) · [Адаптер LMX: os.lm2:10351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10351)
+Источник: [apr_thread_pool.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-228) · [Адаптер LMX: os.lm2:10726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10726) · [apr_thread_pool.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-234) · [Адаптер LMX: os.lm2:10726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10726)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9883,7 +9883,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_count ( apr_thread_pool_t * m
 
 **Результат:** Общее количество thread
 
-**Форма вызова [`apr_thread_pool_threads_count`](../os.lm2#L10555):**
+**Форма вызова [`apr_thread_pool_threads_count`](../os.lm2#L10929):**
 
 ```lm2
 os\thread\apr_util\thread_pool_threads_count(input_me)
@@ -9891,7 +9891,7 @@ os\thread\apr_util\thread_pool_threads_count(input_me)
 
 **Реализация C:** [apr_thread_pool.c:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-816)
 
-Источник: [apr_thread_pool.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-158) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-163) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
+Источник: [apr_thread_pool.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-158) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870) · [apr_thread_pool.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-163) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9913,7 +9913,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_high_count ( apr_thread_pool_
 
 **Нативный результат:** `apr_size_t`.
 
-**Форма вызова [`apr_thread_pool_threads_high_count`](../os.lm2#L10560):**
+**Форма вызова [`apr_thread_pool_threads_high_count`](../os.lm2#L10934):**
 
 ```lm2
 os\thread\apr_util\thread_pool_threads_high_count(input_me)
@@ -9921,7 +9921,7 @@ os\thread\apr_util\thread_pool_threads_high_count(input_me)
 
 **Реализация C:** [apr_thread_pool.c:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-844)
 
-Источник: [apr_thread_pool.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-211) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-207) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
+Источник: [apr_thread_pool.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-211) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870) · [apr_thread_pool.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-207) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9943,7 +9943,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_idle_timeout_count ( apr_thre
 
 **Нативный результат:** `apr_size_t`.
 
-**Форма вызова [`apr_thread_pool_threads_idle_timeout_count`](../os.lm2#L10565):**
+**Форма вызова [`apr_thread_pool_threads_idle_timeout_count`](../os.lm2#L10939):**
 
 ```lm2
 os\thread\apr_util\thread_pool_threads_idle_timeout_count(input_me)
@@ -9951,7 +9951,7 @@ os\thread\apr_util\thread_pool_threads_idle_timeout_count(input_me)
 
 **Реализация C:** [apr_thread_pool.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-850)
 
-Источник: [apr_thread_pool.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-219) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-215) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
+Источник: [apr_thread_pool.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-219) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870) · [apr_thread_pool.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-215) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -9975,7 +9975,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_threshold_get ( apr_thread_pool_t * m
 
 **Результат:** Текущий порог
 
-**Форма вызова [`apr_thread_pool_threshold_get`](../os.lm2#L10572):**
+**Форма вызова [`apr_thread_pool_threshold_get`](../os.lm2#L10946):**
 
 ```lm2
 os\thread\apr_util\thread_pool_threshold_get(input_me)
@@ -9983,7 +9983,7 @@ os\thread\apr_util\thread_pool_threshold_get(input_me)
 
 **Реализация C:** [apr_thread_pool.c:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-980)
 
-Источник: [apr_thread_pool.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-276) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-281) · [Адаптер LMX: os.lm2:10496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
+Источник: [apr_thread_pool.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-276) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870) · [apr_thread_pool.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-281) · [Адаптер LMX: os.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10870)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10008,7 +10008,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_threshold_set ( apr_thread_pool_t * m
 
 **Результат:** Исходный порог
 
-**Форма вызова [`apr_thread_pool_threshold_set`](../os.lm2#L10382):**
+**Форма вызова [`apr_thread_pool_threshold_set`](../os.lm2#L10757):**
 
 ```lm2
 os\thread\apr_util\thread_pool_threshold_set(input_me input_val)
@@ -10016,7 +10016,7 @@ os\thread\apr_util\thread_pool_threshold_set(input_me input_val)
 
 **Реализация C:** [apr_thread_pool.c:985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-985)
 
-Источник: [apr_thread_pool.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-267) · [Адаптер LMX: os.lm2:10373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10373) · [apr_thread_pool.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-273) · [Адаптер LMX: os.lm2:10373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10373)
+Источник: [apr_thread_pool.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-267) · [Адаптер LMX: os.lm2:10748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10748) · [apr_thread_pool.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-273) · [Адаптер LMX: os.lm2:10748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10748)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10044,7 +10044,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_top ( apr_thread_pool_t * me , apr_
 
 **Результат:** APR_SUCCESS, если задача была запланирована успешно
 
-**Форма вызова [`apr_thread_pool_top`](../os.lm2#L10413):**
+**Форма вызова [`apr_thread_pool_top`](../os.lm2#L10788):**
 
 ```lm2
 os\thread\apr_util\thread_pool_top(input_me input_func input_param input_priority input_owner)
@@ -10052,7 +10052,7 @@ os\thread\apr_util\thread_pool_top(input_me input_func input_param input_priorit
 
 **Реализация C:** [apr_thread_pool.c:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-689)
 
-Источник: [apr_thread_pool.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-117) · [Адаптер LMX: os.lm2:10387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10387) · [apr_thread_pool.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-126) · [Адаптер LMX: os.lm2:10387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10387)
+Источник: [apr_thread_pool.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-117) · [Адаптер LMX: os.lm2:10762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10762) · [apr_thread_pool.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-126) · [Адаптер LMX: os.lm2:10762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10762)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10078,7 +10078,7 @@ APU_DECLARE ( apr_status_t ) apr_uri_parse ( apr_pool_t * p , const char * uri ,
 
 **Результат:** APR_SUCCESS для кода успеха или ошибки.
 
-**Форма вызова [`apr_uri_parse`](../net.lm2#L1065):**
+**Форма вызова [`apr_uri_parse`](../net.lm2#L1098):**
 
 ```lm2
 net\apr_util\uri_parse(input_p input_uri input_uptr)
@@ -10086,7 +10086,7 @@ net\apr_util\uri_parse(input_p input_uri input_uptr)
 
 **Реализация C:** [apr_uri.c:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=ru#line-722)
 
-Источник: [apr_uri.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-150) · [Адаптер LMX: net.lm2:1053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1053) · [apr_uri.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-159) · [Адаптер LMX: net.lm2:1053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1053)
+Источник: [apr_uri.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-150) · [Адаптер LMX: net.lm2:1086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1086) · [apr_uri.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-159) · [Адаптер LMX: net.lm2:1086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1086)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10145,7 +10145,7 @@ APU_DECLARE ( apr_status_t ) apr_uri_parse_hostinfo ( apr_pool_t * p , const cha
 
 **Результат:** APR_SUCCESS для кода успеха или ошибки.
 
-**Форма вызова [`apr_uri_parse_hostinfo`](../net.lm2#L1049):**
+**Форма вызова [`apr_uri_parse_hostinfo`](../net.lm2#L1082):**
 
 ```lm2
 net\apr_util\uri_parse_hostinfo(input_p input_hostinfo input_uptr)
@@ -10153,7 +10153,7 @@ net\apr_util\uri_parse_hostinfo(input_p input_hostinfo input_uptr)
 
 **Реализация C:** [apr_uri.c:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=ru#line-916)
 
-Источник: [apr_uri.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-162) · [Адаптер LMX: net.lm2:1038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1038) · [apr_uri.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-169) · [Адаптер LMX: net.lm2:1038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1038)
+Источник: [apr_uri.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-162) · [Адаптер LMX: net.lm2:1071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1071) · [apr_uri.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-169) · [Адаптер LMX: net.lm2:1071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1071)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10177,7 +10177,7 @@ APU_DECLARE ( apr_port_t ) apr_uri_port_of_scheme ( const char * scheme_str )
 
 **Результат:** Порт по умолчанию для этой схемы
 
-**Форма вызова [`apr_uri_port_of_scheme`](../net.lm2#L1033):**
+**Форма вызова [`apr_uri_port_of_scheme`](../net.lm2#L1066):**
 
 ```lm2
 net\apr_util\uri_port_of_scheme(input_scheme_str)
@@ -10200,7 +10200,7 @@ ReadUriPortOfScheme:
 
 **Реализация C:** [apr_uri.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=ru#line-73)
 
-Источник: [apr_uri.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-121) · [Адаптер LMX: net.lm2:1025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1025) · [apr_uri.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-127) · [Адаптер LMX: net.lm2:1025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1025)
+Источник: [apr_uri.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-121) · [Адаптер LMX: net.lm2:1058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1058) · [apr_uri.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-127) · [Адаптер LMX: net.lm2:1058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1058)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10226,7 +10226,7 @@ APU_DECLARE ( char * ) apr_uri_unparse ( apr_pool_t * p , const apr_uri_t * uptr
 
 **Результат:** URI как string
 
-**Форма вызова [`apr_uri_unparse`](../net.lm2#L1085):**
+**Форма вызова [`apr_uri_unparse`](../net.lm2#L1118):**
 
 ```lm2
 net\apr_util\uri_unparse(input_p input_uptr input_flags)
@@ -10234,7 +10234,7 @@ net\apr_util\uri_unparse(input_p input_uptr input_flags)
 
 **Реализация C:** [apr_uri.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=ru#line-90)
 
-Источник: [apr_uri.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-129) · [Адаптер LMX: net.lm2:1070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1070) · [apr_uri.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-146) · [Адаптер LMX: net.lm2:1070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1070)
+Источник: [apr_uri.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-129) · [Адаптер LMX: net.lm2:1103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1103) · [apr_uri.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-146) · [Адаптер LMX: net.lm2:1103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1103)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10257,7 +10257,7 @@ APU_DECLARE ( void ) apr_uuid_format ( char * buffer , const apr_uuid_t * uuid )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_uuid_format`](../random.lm2#L251):**
+**Форма вызова [`apr_uuid_format`](../random.lm2#L265):**
 
 ```lm2
 random\apr_util\uuid_format(input_buffer input_uuid)
@@ -10265,7 +10265,7 @@ random\apr_util\uuid_format(input_buffer input_uuid)
 
 **Реализация C:** [uuid.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fuuid.c&lang=ru#line-25)
 
-Источник: [apr_uuid.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=ru#line-55) · [Адаптер LMX: random.lm2:243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-243) · [apr_uuid.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=ru#line-62) · [Адаптер LMX: random.lm2:243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-243)
+Источник: [apr_uuid.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=ru#line-55) · [Адаптер LMX: random.lm2:257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-257) · [apr_uuid.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=ru#line-62) · [Адаптер LMX: random.lm2:257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-257)
 
 **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10287,7 +10287,7 @@ APU_DECLARE ( void ) apr_uuid_get ( apr_uuid_t * uuid )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_uuid_get`](../random.lm2#L261):**
+**Форма вызова [`apr_uuid_get`](../random.lm2#L275):**
 
 ```lm2
 random\apr_util\uuid_get(input_uuid)
@@ -10295,7 +10295,7 @@ random\apr_util\uuid_get(input_uuid)
 
 **Реализация C:** [getuuid.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fgetuuid.c&lang=ru#line-175)
 
-Источник: [apr_uuid.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=ru#line-49) · [Адаптер LMX: random.lm2:256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-256) · [apr_uuid.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=ru#line-53) · [Адаптер LMX: random.lm2:256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-256)
+Источник: [apr_uuid.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=ru#line-49) · [Адаптер LMX: random.lm2:270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-270) · [apr_uuid.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=ru#line-53) · [Адаптер LMX: random.lm2:270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-270)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10320,7 +10320,7 @@ APU_DECLARE ( apr_status_t ) apr_uuid_parse ( apr_uuid_t * uuid , const char * u
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_uuid_parse`](../random.lm2#L238):**
+**Форма вызова [`apr_uuid_parse`](../random.lm2#L252):**
 
 ```lm2
 random\apr_util\uuid_parse(input_uuid input_uuid_str)
@@ -10328,7 +10328,7 @@ random\apr_util\uuid_parse(input_uuid input_uuid_str)
 
 **Реализация C:** [uuid.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fuuid.c&lang=ru#line-94)
 
-Источник: [apr_uuid.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=ru#line-64) · [Адаптер LMX: random.lm2:230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-230) · [apr_uuid.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=ru#line-69) · [Адаптер LMX: random.lm2:230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-230)
+Источник: [apr_uuid.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=ru#line-64) · [Адаптер LMX: random.lm2:244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-244) · [apr_uuid.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=ru#line-69) · [Адаптер LMX: random.lm2:244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-244)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10352,7 +10352,7 @@ APU_DECLARE ( apr_status_t ) apr_xlate_close ( apr_xlate_t * convset )
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_xlate_close`](../text.lm2#L9689):**
+**Форма вызова [`apr_xlate_close`](../text.lm2#L9782):**
 
 ```lm2
 text\unicode\apr_util\xlate_close(input_convset)
@@ -10367,7 +10367,7 @@ text\unicode\apr_util\xlate_close(input_convset)
 
 **Реализация C — варианты исходников:** [xlate.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-420) · [xlate.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-455)
 
-Источник: [apr_xlate.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-149) · [Адаптер LMX: text.lm2:9683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9683) · [apr_xlate.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-156) · [Адаптер LMX: text.lm2:9683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9683)
+Источник: [apr_xlate.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-149) · [Адаптер LMX: text.lm2:9776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9776) · [apr_xlate.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-156) · [Адаптер LMX: text.lm2:9776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9776)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10395,7 +10395,7 @@ APU_DECLARE ( apr_status_t ) apr_xlate_conv_buffer ( apr_xlate_t * convset , con
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_xlate_conv_buffer`](../text.lm2#L9635):**
+**Форма вызова [`apr_xlate_conv_buffer`](../text.lm2#L9729):**
 
 ```lm2
 text\unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_left input_outbuf input_outbytes_left)
@@ -10413,7 +10413,7 @@ text\unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_
 
 **Реализация C — варианты исходников:** [xlate.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-283) · [xlate.c:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-446)
 
-Источник: [apr_xlate.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-95) · [Адаптер LMX: text.lm2:9619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9619) · [apr_xlate.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-117) · [Адаптер LMX: text.lm2:9619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9619)
+Источник: [apr_xlate.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-95) · [Адаптер LMX: text.lm2:9713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9713) · [apr_xlate.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-117) · [Адаптер LMX: text.lm2:9713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9713)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10438,7 +10438,7 @@ APU_DECLARE ( apr_int32_t ) apr_xlate_conv_byte ( apr_xlate_t * convset , unsign
 
 **Нативный результат:** `apr_int32_t`.
 
-**Форма вызова [`apr_xlate_conv_byte`](../text.lm2#L9661):**
+**Форма вызова [`apr_xlate_conv_byte`](../text.lm2#L9755):**
 
 ```lm2
 text\unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
@@ -10454,7 +10454,7 @@ text\unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
 
 **Реализация C — варианты исходников:** [xlate.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-409) · [xlate.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-440)
 
-Источник: [apr_xlate.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-138) · [Адаптер LMX: text.lm2:9653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9653) · [apr_xlate.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-146) · [Адаптер LMX: text.lm2:9653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9653)
+Источник: [apr_xlate.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-138) · [Адаптер LMX: text.lm2:9747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9747) · [apr_xlate.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-146) · [Адаптер LMX: text.lm2:9747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9747)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10480,13 +10480,13 @@ APU_DECLARE ( apr_status_t ) apr_xlate_conv_char ( apr_xlate_t * convset , char 
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_xlate_conv_char`](../text.lm2#L9614):**
+**Форма вызова [`apr_xlate_conv_char`](../text.lm2#L9708):**
 
 ```lm2
 text\unicode\apr_util\xlate_conv_char(input_convset input_inchar input_outchar)
 ```
 
-Источник: [apr_xlate.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-125) · [Адаптер LMX: text.lm2:9603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9603) · [apr_xlate.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-134) · [Адаптер LMX: text.lm2:9603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9603)
+Источник: [apr_xlate.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-125) · [Адаптер LMX: text.lm2:9698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9698) · [apr_xlate.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-134) · [Адаптер LMX: text.lm2:9698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9698)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10513,7 +10513,7 @@ APU_DECLARE ( apr_status_t ) apr_xlate_open ( apr_xlate_t * * convset , const ch
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_xlate_open`](../text.lm2#L9678):**
+**Форма вызова [`apr_xlate_open`](../text.lm2#L9771):**
 
 ```lm2
 text\unicode\apr_util\xlate_open(input_convset input_topage input_frompage input_pool)
@@ -10533,7 +10533,7 @@ APR_DEFAULT_CHARSET бесполезен, если исходный код вы�
 
 **Реализация C — варианты исходников:** [xlate.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-198) · [xlate.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-427)
 
-Источник: [apr_xlate.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-41) · [Адаптер LMX: text.lm2:9666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9666) · [apr_xlate.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-66) · [Адаптер LMX: text.lm2:9666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9666)
+Источник: [apr_xlate.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-41) · [Адаптер LMX: text.lm2:9760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9760) · [apr_xlate.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-66) · [Адаптер LMX: text.lm2:9760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9760)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10558,7 +10558,7 @@ APU_DECLARE ( apr_status_t ) apr_xlate_sb_get ( apr_xlate_t * convset , int * on
 
 **Нативный результат:** `apr_status_t`.
 
-**Форма вызова [`apr_xlate_sb_get`](../text.lm2#L9648):**
+**Форма вызова [`apr_xlate_sb_get`](../text.lm2#L9742):**
 
 ```lm2
 text\unicode\apr_util\xlate_sb_get(input_convset input_onoff)
@@ -10573,7 +10573,7 @@ text\unicode\apr_util\xlate_sb_get(input_convset input_onoff)
 
 **Реализация C — варианты исходников:** [xlate.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-277) · [xlate.c:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-435)
 
-Источник: [apr_xlate.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-84) · [Адаптер LMX: text.lm2:9640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9640) · [apr_xlate.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-93) · [Адаптер LMX: text.lm2:9640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9640)
+Источник: [apr_xlate.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-84) · [Адаптер LMX: text.lm2:9734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9734) · [apr_xlate.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-93) · [Адаптер LMX: text.lm2:9734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9734)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10598,7 +10598,7 @@ APU_DECLARE ( const char * ) apr_xml_empty_elem ( apr_pool_t * p , const apr_xml
 
 **Результат:** string, которая хранилась в элементе XML
 
-**Форма вызова [`apr_xml_empty_elem`](../document.lm2#L107198):**
+**Форма вызова [`apr_xml_empty_elem`](../document.lm2#L107227):**
 
 ```lm2
 document\xml\apr_util\xml_empty_elem(input_p input_elem)
@@ -10606,7 +10606,7 @@ document\xml\apr_util\xml_empty_elem(input_p input_elem)
 
 **Реализация C:** [apr_xml.c:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-976)
 
-Источник: [apr_xml.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-298) · [Адаптер LMX: document.lm2:107189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107189) · [apr_xml.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-304) · [Адаптер LMX: document.lm2:107189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107189)
+Источник: [apr_xml.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-298) · [Адаптер LMX: document.lm2:107218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107218) · [apr_xml.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-304) · [Адаптер LMX: document.lm2:107218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107218)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10631,7 +10631,7 @@ APU_DECLARE ( int ) apr_xml_insert_uri ( apr_array_header_t * uri_array , const 
 
 **Результат:** int index uri
 
-**Форма вызова [`apr_xml_insert_uri`](../document.lm2#L107126):**
+**Форма вызова [`apr_xml_insert_uri`](../document.lm2#L107155):**
 
 ```lm2
 document\xml\apr_util\xml_insert_uri(input_uri_array input_uri)
@@ -10639,7 +10639,7 @@ document\xml\apr_util\xml_insert_uri(input_uri_array input_uri)
 
 **Реализация C:** [apr_xml.c:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-991)
 
-Источник: [apr_xml.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-329) · [Адаптер LMX: document.lm2:107117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107117) · [apr_xml.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-335) · [Адаптер LMX: document.lm2:107117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107117)
+Источник: [apr_xml.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-329) · [Адаптер LMX: document.lm2:107146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107146) · [apr_xml.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-335) · [Адаптер LMX: document.lm2:107146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107146)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10667,7 +10667,7 @@ APU_DECLARE ( apr_status_t ) apr_xml_parse_file ( apr_pool_t * p , apr_xml_parse
 
 **Результат:** Любые ошибки, обнаруженные при разборе.
 
-**Форма вызова [`apr_xml_parse_file`](../document.lm2#L107243):**
+**Форма вызова [`apr_xml_parse_file`](../document.lm2#L107272):**
 
 ```lm2
 document\xml\apr_util\xml_parse_file(input_p input_parser input_ppdoc input_xmlfd input_buffer_length)
@@ -10675,7 +10675,7 @@ document\xml\apr_util\xml_parse_file(input_p input_parser input_ppdoc input_xmlf
 
 **Реализация C:** [apr_xml.c:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-534)
 
-Источник: [apr_xml.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-217) · [Адаптер LMX: document.lm2:107227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107227) · [apr_xml.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-227) · [Адаптер LMX: document.lm2:107227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107227)
+Источник: [apr_xml.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-217) · [Адаптер LMX: document.lm2:107256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107256) · [apr_xml.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-227) · [Адаптер LMX: document.lm2:107256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107256)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10701,7 +10701,7 @@ APU_DECLARE ( apr_status_t ) apr_xml_parser_convert_doc ( apr_pool_t * p , apr_x
 
 **Результат:** Любые ошибки, обнаруженные при конвертации.
 
-**Форма вызова [`apr_xml_parser_convert_doc`](../document.lm2#L107172):**
+**Форма вызова [`apr_xml_parser_convert_doc`](../document.lm2#L107201):**
 
 ```lm2
 document\xml\apr_util\xml_parser_convert_doc(input_p input_pdoc input_convset)
@@ -10709,7 +10709,7 @@ document\xml\apr_util\xml_parser_convert_doc(input_p input_pdoc input_convset)
 
 **Реализация C:** [apr_xml.c:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-1067)
 
-Источник: [apr_xml.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-342) · [Адаптер LMX: document.lm2:107161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107161) · [apr_xml.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-349) · [Адаптер LMX: document.lm2:107161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107161)
+Источник: [apr_xml.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-342) · [Адаптер LMX: document.lm2:107190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107190) · [apr_xml.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-349) · [Адаптер LMX: document.lm2:107190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107190)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10733,7 +10733,7 @@ APU_DECLARE ( apr_xml_parser * ) apr_xml_parser_create ( apr_pool_t * pool )
 
 **Результат:** Новый parser.
 
-**Форма вызова [`apr_xml_parser_create`](../document.lm2#L107302):**
+**Форма вызова [`apr_xml_parser_create`](../document.lm2#L107331):**
 
 ```lm2
 document\xml\apr_util\xml_parser_create(input_pool)
@@ -10741,7 +10741,7 @@ document\xml\apr_util\xml_parser_create(input_pool)
 
 **Реализация C:** [apr_xml.c:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-403)
 
-Источник: [apr_xml.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-210) · [Адаптер LMX: document.lm2:107295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107295) · [apr_xml.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-215) · [Адаптер LMX: document.lm2:107295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107295)
+Источник: [apr_xml.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-210) · [Адаптер LMX: document.lm2:107324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107324) · [apr_xml.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-215) · [Адаптер LMX: document.lm2:107324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107324)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10766,7 +10766,7 @@ APU_DECLARE ( apr_status_t ) apr_xml_parser_done ( apr_xml_parser * parser , apr
 
 **Результат:** Любые ошибки, обнаруженные на заключительном этапе синтаксического анализа.
 
-**Форма вызова [`apr_xml_parser_done`](../document.lm2#L107290):**
+**Форма вызова [`apr_xml_parser_done`](../document.lm2#L107319):**
 
 ```lm2
 document\xml\apr_util\xml_parser_done(input_parser input_pdoc)
@@ -10774,7 +10774,7 @@ document\xml\apr_util\xml_parser_done(input_parser input_pdoc)
 
 **Реализация C:** [apr_xml.c:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-471)
 
-Источник: [apr_xml.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-246) · [Адаптер LMX: document.lm2:107280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107280) · [apr_xml.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-254) · [Адаптер LMX: document.lm2:107280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107280)
+Источник: [apr_xml.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-246) · [Адаптер LMX: document.lm2:107309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107309) · [apr_xml.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-254) · [Адаптер LMX: document.lm2:107309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107309)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10800,7 +10800,7 @@ APU_DECLARE ( apr_status_t ) apr_xml_parser_feed ( apr_xml_parser * parser , con
 
 **Результат:** Любые ошибки, обнаруженные при разборе.
 
-**Форма вызова [`apr_xml_parser_feed`](../document.lm2#L107259):**
+**Форма вызова [`apr_xml_parser_feed`](../document.lm2#L107288):**
 
 ```lm2
 document\xml\apr_util\xml_parser_feed(input_parser input_data input_len)
@@ -10808,7 +10808,7 @@ document\xml\apr_util\xml_parser_feed(input_parser input_data input_len)
 
 **Реализация C:** [apr_xml.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-464)
 
-Источник: [apr_xml.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-234) · [Адаптер LMX: document.lm2:107248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107248) · [apr_xml.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-242) · [Адаптер LMX: document.lm2:107248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107248)
+Источник: [apr_xml.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-234) · [Адаптер LMX: document.lm2:107277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107277) · [apr_xml.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-242) · [Адаптер LMX: document.lm2:107277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107277)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10834,7 +10834,7 @@ APU_DECLARE ( char * ) apr_xml_parser_geterror ( apr_xml_parser * parser , char 
 
 **Результат:** buffer ошибок
 
-**Форма вызова [`apr_xml_parser_geterror`](../document.lm2#L107275):**
+**Форма вызова [`apr_xml_parser_geterror`](../document.lm2#L107304):**
 
 ```lm2
 document\xml\apr_util\xml_parser_geterror(input_parser input_errbuf input_errbufsize)
@@ -10842,7 +10842,7 @@ document\xml\apr_util\xml_parser_geterror(input_parser input_errbuf input_errbuf
 
 **Реализация C:** [apr_xml.c:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-487)
 
-Источник: [apr_xml.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-257) · [Адаптер LMX: document.lm2:107264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107264) · [apr_xml.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-264) · [Адаптер LMX: document.lm2:107264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107264)
+Источник: [apr_xml.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-257) · [Адаптер LMX: document.lm2:107293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107293) · [apr_xml.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-264) · [Адаптер LMX: document.lm2:107293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107293)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10865,7 +10865,7 @@ APU_DECLARE ( void ) apr_xml_quote_elem ( apr_pool_t * p , apr_xml_elem * elem )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_xml_quote_elem`](../document.lm2#L107184):**
+**Форма вызова [`apr_xml_quote_elem`](../document.lm2#L107213):**
 
 ```lm2
 document\xml\apr_util\xml_quote_elem(input_p input_elem)
@@ -10873,7 +10873,7 @@ document\xml\apr_util\xml_quote_elem(input_p input_elem)
 
 **Реализация C:** [apr_xml.c:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-925)
 
-Источник: [apr_xml.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-320) · [Адаптер LMX: document.lm2:107177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107177) · [apr_xml.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-325) · [Адаптер LMX: document.lm2:107177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107177)
+Источник: [apr_xml.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-320) · [Адаптер LMX: document.lm2:107206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107206) · [apr_xml.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-325) · [Адаптер LMX: document.lm2:107206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107206)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10899,7 +10899,7 @@ APU_DECLARE ( const char * ) apr_xml_quote_string ( apr_pool_t * p , const char 
 
 **Результат:** string в кавычках
 
-**Форма вызова [`apr_xml_quote_string`](../document.lm2#L107142):**
+**Форма вызова [`apr_xml_quote_string`](../document.lm2#L107171):**
 
 ```lm2
 document\xml\apr_util\xml_quote_string(input_p input_s input_quotes)
@@ -10914,7 +10914,7 @@ document\xml\apr_util\xml_quote_string(input_p input_s input_quotes)
 
 **Реализация C:** [apr_xml.c:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-606)
 
-Источник: [apr_xml.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-307) · [Адаптер LMX: document.lm2:107131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107131) · [apr_xml.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-317) · [Адаптер LMX: document.lm2:107131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107131)
+Источник: [apr_xml.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-307) · [Адаптер LMX: document.lm2:107160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107160) · [apr_xml.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-317) · [Адаптер LMX: document.lm2:107160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107160)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10942,7 +10942,7 @@ APU_DECLARE ( void ) apr_xml_to_text ( apr_pool_t * p , const apr_xml_elem * ele
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apr_xml_to_text`](../document.lm2#L107222):**
+**Форма вызова [`apr_xml_to_text`](../document.lm2#L107251):**
 
 ```lm2
 document\xml\apr_util\xml_to_text(input_p input_elem input_style input_namespaces input_ns_map input_pbuf input_psize)
@@ -10950,7 +10950,7 @@ document\xml\apr_util\xml_to_text(input_p input_elem input_style input_namespace
 
 **Реализация C:** [apr_xml.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-959)
 
-Источник: [apr_xml.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-269) · [Адаптер LMX: document.lm2:107203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107203) · [apr_xml.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-286) · [Адаптер LMX: document.lm2:107203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107203)
+Источник: [apr_xml.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-269) · [Адаптер LMX: document.lm2:107232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107232) · [apr_xml.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-286) · [Адаптер LMX: document.lm2:107232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107232)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -10972,7 +10972,7 @@ APU_DECLARE ( void ) apu_version ( apr_version_t * pvsn )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`apu_version`](../os.lm2#L1976):**
+**Форма вызова [`apu_version`](../os.lm2#L2054):**
 
 ```lm2
 os\apr_util\apu_version(input_pvsn)
@@ -10980,7 +10980,7 @@ os\apr_util\apu_version(input_pvsn)
 
 **Реализация C:** [apu_version.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapu_version.c&lang=ru#line-22)
 
-Источник: [apu_version.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=ru#line-121) · [Адаптер LMX: os.lm2:1971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1971) · [apu_version.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=ru#line-127) · [Адаптер LMX: os.lm2:1971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1971)
+Источник: [apu_version.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=ru#line-121) · [Адаптер LMX: os.lm2:2049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2049) · [apu_version.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=ru#line-127) · [Адаптер LMX: os.lm2:2049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2049)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -11002,7 +11002,7 @@ APU_DECLARE ( const char * ) apu_version_string ( void )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`apu_version_string`](../os.lm2#L1952):**
+**Форма вызова [`apu_version_string`](../os.lm2#L2030):**
 
 ```lm2
 os\apr_util\apu_version_string()
@@ -11010,7 +11010,7 @@ os\apr_util\apu_version_string()
 
 **Реализация C:** [apu_version.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapu_version.c&lang=ru#line-34)
 
-Источник: [apu_version.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=ru#line-129) · [Адаптер LMX: os.lm2:1946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1946) · [apu_version.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=ru#line-130) · [Адаптер LMX: os.lm2:1946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1946)
+Источник: [apu_version.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=ru#line-129) · [Адаптер LMX: os.lm2:2024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2024) · [apu_version.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=ru#line-130) · [Адаптер LMX: os.lm2:2024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2024)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
@@ -11036,7 +11036,7 @@ os\apr_util\apu_version_string()
 apr_ldap_get_option(pool, ldap, option, outvalue, result_err);
 ```
 
-**Форма вызова [`ldap_get_option`](../typed/os.lm2#L68):**
+**Форма вызова [`ldap_get_option`](../typed/os.lm2#L71):**
 
 ```lm2
 os\apr_util\ldap_get_option(input_pool input_ldap input_option input_outvalue input_result_err)
@@ -11050,8 +11050,9 @@ os\apr_util\ldap_get_option(input_pool input_ldap input_option input_outvalue in
 ```lm2
 int: version := 0
 @os\apr_util\apr_ldap_err_t: detail
-int: status := os\apr_util\ldap_get_option(pool ldap 0x0011, @version, @detail)
-int: usesV3 := status = 0 && version = 3
+int:
+    status := os\apr_util\ldap_get_option(pool ldap 0x0011, @version, @detail)
+    usesV3 := status = 0 && version = 3
 ```
 
 Для сеанса LDAP версии 3 при успешном чтении получим единицу. При ошибке подробности доступны через detail.
@@ -11079,7 +11080,7 @@ int: usesV3 := status = 0 && version = 3
 apr_ldap_info(pool, result_err);
 ```
 
-**Форма вызова [`ldap_info`](../typed/os.lm2#L103):**
+**Форма вызова [`ldap_info`](../typed/os.lm2#L106):**
 
 ```lm2
 os\apr_util\ldap_info(input_pool input_result_err)
@@ -11092,8 +11093,7 @@ os\apr_util\ldap_info(input_pool input_result_err)
 
 ```lm2
 @os\apr_util\apr_ldap_err_t: info
-int: status := os\apr_util\ldap_info(pool, @info)
-int: ready := status = 0 && info != 0
+int: status := os\apr_util\ldap_info(pool, @info), ready := status = 0 && info != 0
 ```
 
 При успехе поле reason содержит название реализации. Прочитайте его до очистки пула.
@@ -11125,7 +11125,7 @@ int: ready := status = 0 && info != 0
 apr_ldap_init(pool, ldap, hostname, portno, secure, result_err);
 ```
 
-**Форма вызова [`ldap_init`](../typed/os.lm2#L56):**
+**Форма вызова [`ldap_init`](../typed/os.lm2#L59):**
 
 ```lm2
 os\apr_util\ldap_init(input_pool input_ldap input_hostname input_portno input_secure input_result_err)
@@ -11166,7 +11166,7 @@ int: status := os\apr_util\ldap_init(pool, @connection, host 636 1, @detail)
 apr_ldap_rebind_init(pool);
 ```
 
-**Форма вызова [`ldap_rebind_init`](../typed/os.lm2#L76):**
+**Форма вызова [`ldap_rebind_init`](../typed/os.lm2#L79):**
 
 ```lm2
 os\apr_util\ldap_rebind_init(input_pool)
@@ -11210,7 +11210,7 @@ int: ready := status = 0
 apr_ldap_set_option(pool, ldap, option, invalue, result_err);
 ```
 
-**Форма вызова [`ldap_set_option`](../typed/os.lm2#L115):**
+**Форма вызова [`ldap_set_option`](../typed/os.lm2#L118):**
 
 ```lm2
 os\apr_util\ldap_set_option(input_pool input_ldap input_option input_invalue input_result_err)
@@ -11249,7 +11249,7 @@ int: status := os\apr_util\ldap_set_option(pool ldap 0x0011, @version, @detail)
 apr_ldap_ssl_deinit();
 ```
 
-**Форма вызова [`ldap_ssl_deinit`](../typed/os.lm2#L83):**
+**Форма вызова [`ldap_ssl_deinit`](../typed/os.lm2#L86):**
 
 ```lm2
 os\apr_util\ldap_ssl_deinit()
@@ -11261,8 +11261,7 @@ os\apr_util\ldap_ssl_deinit()
 Перед перезапуском службы закроем все соединения LDAP и завершим работу подсистемы TLS.
 
 ```lm2
-int: status := os\apr_util\ldap_ssl_deinit()
-int: finished := status = 0
+int: status := os\apr_util\ldap_ssl_deinit(), finished := status = 0
 ```
 
 При успехе получим 1. На платформах, где отдельная очистка не нужна, функция тоже возвращает код 0.
@@ -11292,7 +11291,7 @@ int: finished := status = 0
 apr_ldap_ssl_init(pool, cert_auth_file, cert_file_type, result_err);
 ```
 
-**Форма вызова [`ldap_ssl_init`](../typed/os.lm2#L94):**
+**Форма вызова [`ldap_ssl_init`](../typed/os.lm2#L97):**
 
 ```lm2
 os\apr_util\ldap_ssl_init(input_pool input_cert_auth_file input_cert_file_type input_result_err)
@@ -11305,8 +11304,7 @@ os\apr_util\ldap_ssl_init(input_pool input_cert_auth_file input_cert_file_type i
 
 ```lm2
 @os\apr_util\apr_ldap_err_t: detail
-int: status := os\apr_util\ldap_ssl_init(pool 0 0, @detail)
-int: initialized := status = 0
+int: status := os\apr_util\ldap_ssl_init(pool 0 0, @detail), initialized := status = 0
 ```
 
 Код 0 подтверждает завершение инициализации. Для проверки сертификата сервера потребуются настройки доверенных центров сертификации.

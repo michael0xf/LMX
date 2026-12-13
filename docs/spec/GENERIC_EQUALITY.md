@@ -43,9 +43,7 @@ FxEqualityTypes:
         []: value
 
 FxValueSame:
-    @: first
-    @: second
-    @: same := 0
+    @: first second same := 0
     return: int
     test:
         throws: copy(@FxThrows\predicate)
@@ -88,24 +86,19 @@ FxValueSame:
 
 ```lmx
 FxUnique:
-    @: items
-    @: same := 0
+    @: items same := 0
     return: @
     unique:
         throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
-        @: heldItems := items
-        @: info := FxSeqInfo\get(heldItems)
+        @: heldItems := items, info := FxSeqInfo\get(heldItems)
         int: count := length(heldItems)
-        @: result := FxSeqAllocate\make(info\arrayType count)
-        @: heldSame := 0
+        @: result := FxSeqAllocate\make(info\lmx\arrayType count), heldSame := 0
         if: count > 1
             heldSame := same
-        int: used := 0
-        int: i := 0
+        int: used := 0, i := 0
         while: i < count
             @: item := FxSeqRead\read(heldItems i)
-            int: duplicate := 0
-            int: j := 0
+            int: duplicate := 0, j := 0
             while: j < used
                 @: previous := FxSeqRead\read(result j)
                 if: FxValueSame\test(previous item heldSame) != 0
@@ -120,7 +113,7 @@ FxUnique:
         return: result
 ```
 
-Результат выделяется по `info\arrayType`. Поэтому плотный массив сохраняет свой фактический тип; превращать весь вход в `[]@` не требуется. Чтение и запись остаются типизированными и проходят через существующие [src/sequences_core.lmx](patterns/LMX_Fn_Receivers/src/sequences_core.lmx).
+Результат выделяется по `info\lmx\arrayType`. Поэтому плотный массив сохраняет свой фактический тип; превращать весь вход в `[]@` не требуется. Чтение и запись остаются типизированными и проходят через существующие [src/sequences_core.lmx](patterns/LMX_Fn_Receivers/src/sequences_core.lmx).
 
 Алгоритм делает не более `n(n−1)/2` сравнений верхнего уровня для `n` входных элементов. Стоимость каждого сравнения зависит от значений, особенно для вложенных последовательностей. Дополнительный внешний контейнер занимает `O(n)` мест; рекурсивное сравнение использует стек по глубине вложенности. Хеширование не требуется, поэтому пользовательское отношение равенства не обязано сопровождаться отдельным хешером.
 
@@ -198,15 +191,15 @@ Example:
 
 | Пример | Новый основной вызов |
 | --- | --- |
-| [Julia J21](patterns/examples/julia_comparison/source/lmx/J21.lm3) | `unique(xs)` |
-| [Perl P09](patterns/examples/perl_comparison/source/lmx/P09.lm3) | `unique(items)` |
-| [SBCL S08](patterns/examples/SBCL_comparison/source/lmx/S08.lm3) | `unique(items)` |
+| [Julia J21](comparision/julia_comparison/source/lmx/J21.lm3) | `unique(xs)` |
+| [Perl P09](comparision/perl_comparison/source/lmx/P09.lm3) | `unique(items)` |
+| [SBCL S08](comparision/SBCL_comparison/source/lmx/S08.lm3) | `unique(items)` |
 
 Если исходный пример действительно использует особое равенство, его предикат сохраняется. Реальный выбор ключа, преобразование записи или сравнение по отдельному полю не считаются пустой обёрткой.
 
 Общее правило аудита остаётся прежним: возможность оператора или стандартной библиотеки сравниваемого языка, которая сокращает запись, должна иметь соответствующую удобную возможность ядра LMX. Тот же общий выбор равенства следует использовать при дальнейшей проверке `groupBy`, `groupAdjacent`, операций принадлежности и множеств, поиска ключей и мемоизации, не размножая реализации сравнения.
 
-`groupBy(items, keyOf := 0, sameKey := 0)` использует уже прочитанную полную запись элемента как ключ по умолчанию. Явный `keyOf` вызывается один раз на элемент; `sameKey = 0` выбирает общее равенство. Таков также короткий вызов в примере Perl P10. `FxIdentity\identity(typeToken)` остаётся фабрикой типизированной функции и не выдаётся за уже готовое универсальное тождество.
+`groupBy(items, keyOf := 0, sameKey := 0)` использует уже прочитанную полную запись элемента как ключ по умолчанию. Явный `keyOf` вызывается один раз на элемент; `sameKey = 0` выбирает общее равенство. Таков также короткий вызов в примере Perl P10. `FxIdentity\identity(type(x) x)` возвращает само значение `x`. Для `keyOf` нужен метод с одним входом. Чтобы получить его из `identity`, сначала связывают `T`.
 
 Статистика и PDF/XLS рассчитываются по полным текущим клиентским исходникам. Функциональное сравнение содержит самостоятельные процедурную и функциональную LMX-формы одного договора; все объявления ошибок и ссылки `copy(target\throws)` учитываются целиком. Списки копируются из фактически выбранных методов, без неоднозначного выбора первой перегрузки. Зелёным отмечаются минимальные полные значения в сопоставимой строке; статистического сокращения Throws нет. Алгоритм `unique` в библиотеке остаётся одним общим телом.
 

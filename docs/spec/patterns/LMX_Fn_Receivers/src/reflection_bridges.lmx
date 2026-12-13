@@ -26,9 +26,7 @@ RxNames:
 # Переименовываются выбранные owning fields новой копии; исходник неизменён.
 # indices — обычная Structure int-записей; labels — @[]char/uninit:@[]char.
 RxRename:
-    @: source
-    @: indices
-    @: labels
+    @: source indices labels
     return: @
     rename:
         throws: FxArity FxIndex FxKernelFailure FxTypeToken

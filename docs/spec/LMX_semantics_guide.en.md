@@ -349,12 +349,10 @@ A dynamic Array's reserve is proportional to the written axes; the language pres
 
 Ordinary assignment does not resize. It obtains the right-hand side first, validates the exact shape and copies elements into existing storage. The destination's descriptor, parent, type, length and storage pointer remain unchanged.
 
-`type(arr)` returns a reference to the canonical system TYPE Structure,
-not an int. A saved TypeRef remains immutable; reserve and admitted resize leave
-fresh queries equal to that saved reference. Passing through a generic requirement
-does not retag the target. Rebinding a pointer to a different target changes what a fresh target query selects, without changing an old type description. Array value assignment keeps the original destination descriptor and TypeRef. Ordinary directed
-compatibility remains distinct from identity of TypeRefs. Address and reference-
-place queries retain their own contract without recursive dereferencing.
+`type(arr)` returns an `lmx` reference to the shared descriptor of the Array’s declared type.
+Reserving storage, admitted resizing and copying elements preserve the reference.
+For `[]int: arr` and `@[]int: p := @arr`, the query `type(p)` gives `@[]int` and `type@(p)` reaches the Array
+and gives `[]int`. Assigning `p := 0` preserves the pointer type. Now `type@(p)` gives `nil`.
 
 A negative Array index is invalid; backward address offsets use a pointer. L3
 and interpreted L2 reduce a full adjacent coordinate chain to one linear index
@@ -402,10 +400,11 @@ promoted to this branch.
 ```lmx
 []int: obj := [1 2 3]
 lmx: savedType := type(obj)
-@: valueFields := sys\descriptor(obj)
-@: typeInfo := sys\descriptor(savedType)
-@: currentTypeInfo := sys\descriptor(type(obj))
-@: primitiveTypeInfo := sys\descriptor(int)
+@:
+    valueFields := sys\descriptor(obj)
+    typeInfo := sys\descriptor(savedType)
+    currentTypeInfo := sys\descriptor(type(obj))
+    primitiveTypeInfo := sys\descriptor(int)
 ```
 
 Here `obj` is a typed array value. `savedType` already refers to its type
@@ -417,12 +416,9 @@ initializer rows manufactures per-object shape metadata.
 
 `sys\capacity(obj)` reads a dynamic Array's optional reserve entry or returns its length if that entry is absent. Fixed Arrays have no capacity. Every Array has its primary descriptor in value. Every mentioned Array TYPE has a shared canonical description, including the target TYPE behind `@[]int`; pointer-only declarations and TYPE inspection do not create an Array instance or execute an initializer.
 
-A saved TypeRef and its canonical description remain immutable. Reserve or an
-admitted resize does not change the Array's type, so fresh and saved queries
-agree. Rebinding a pointer to another target or explicitly replacing a graph fragment selects
-the new value on a fresh query and does not mutate the old description. Address
-and reference-place queries retain their own contract; this is no universal
-recursive dereference rule. System TYPE Structures themselves have a finite
+A fresh lookup after graph replacement reads the new record. Rebinding `p`
+changes the target of `type@(p)`. The variable retains its declared `type(p)`.
+System TYPE Structures themselves have a finite
 bootstrapped meta-description: `type(savedType)` uses ordinary graph links,
 including permitted cycles, without an infinite tower of allocations. See
 [the complete TYPE-descriptor contract](ARRAY_STORAGE.en.md#type-descriptor).
@@ -452,14 +448,29 @@ A named signature requirement instead compares the number and ordered LMX types 
 result description. Parameter names, initializer values, and method-body trees are not comparison keys. Defaults,
 required inputs, and throws still belong to the actual candidate and govern each concrete call.
 
-For a used call interface, contracts with inputs (int: x; int: y 5) and (int: x) both permit `f(1)`, but the written
+For a used call interface, contracts with inputs `(int: x y := 5)` and `(int: x)` both permit `f(1)`, but the written
 call `f(1, y := 25)` requires the former. The written call sets the requirements. If the receiving expression specifies `test`, it executes after interface checking.
 See [admission](LMX_semantics.en.md#admission) and [named signatures](#fn-signature).
 
 <a id="method-pointer"></a>
 ## A method name and a pointer to it
 
-`myFunc()` calls the selected method. `@: ptr := @myFunc` declares a whole method pointer; `ptr()` calls it. Assign another compatible target with `ptr := @otherFunc`. Executing a second distinct `@: ptr ...` at that level in CODE raises a duplicate-declaration error. A bare myFunc is an lmx link and follows common expression processing; explicit `@myFunc` passes it whole. For an ordinary pointer variable, `@ptr` instead addresses its selected logical cell and must not be substituted for reading an already stored pointer. `(@...)` creates no hidden lifetime extension.
+Call a known method by name, for example `closed()`. When the choice changes, one pointer is enough. Suppose both `closed` and `opened` take no arguments.
+
+```lmx
+@: state := @closed
+state()
+state := @opened
+state()
+```
+
+The first `state()` calls `closed` and the second calls `opened`. Target selection precedes argument binding. Writing `state(state)` would pass one argument. A call through a pointer keeps the method’s original parent.
+
+Here `state` is a CODE local. Assignment changes it in the current frame. If the parent structure instead declares a field `@: state := @closed`, its explicit graph path is `node\@\state`. For a field `lmx: state := @closed`, the path is `node\lmx\state`. Both paths include the type. A graph write leaves the value already received by a frame variable of the same name unchanged.
+
+For an ordinary pointer, `@state` addresses the pointer’s own place. For an `lmx` link, `@` addresses the target structure. Taking an address does not extend its lifetime.
+
+In this example `state := @opened` updates the existing variable. Another distinct declaration `@: state` at the same CODE level would be a duplicate. A bare `closed` is an `lmx` link subject to expression grouping. The form `@closed` passes the whole method.
 
 <a id="native-structures"></a>
 ## Native and interpreter frames
@@ -561,10 +572,10 @@ A Structure declaration already binds its name permanently in the frame. When an
     7
 )
 size_t: i := 1
-int: selected := S\[i]field
+int: selected := S\[i]int\field
 ```
 
-`S` retains both `field` records and both `7` literals. `S\[0]field` gives 10, and `S\[i]field` gives 20 when `i = 1`. In `S\[choose()]field` any call to `choose()` returning `size_t` is valid as the index. The grammar builds the graph and the direct path reads the selected record. If these two variable declarations appear at one level in executing CODE, the second is an error.
+`S` has two occurrences of `int` separated by a literal `7`. The path `S\[0]int\field` gives 10 and `S\[i]int\field` gives 20 when `i = 1`. In `S\[nextIndex()]int\field` the index computation returning `size_t` runs once. Preparing a call with two declarations of the same variable at the same level fails.
 
 ```lmx
 @: D := (
@@ -576,7 +587,7 @@ int: selected := S\[i]field
 int: result := D\Run()
 ```
 
-Here `parent(Run) = D`. The call `D\Run()` fails to compile because its DATA declares the variable `v` twice at one level. Changing the call to `D\Run(v := 5)` gives the same error before the argument is bound or the body runs. Without the call the two fields are accessible through `D\[0]v` and `D\[1]v`. A different method that does not use `D` can compile with both records present. [Declaration levels](LMX_semantics.en.md#shadowing-levels)
+Here `parent(Run) = D`. The call `D\Run()` fails to compile because its DATA declares the variable `v` twice at one level. Changing the call to `D\Run(v := 5)` gives the same error before the argument is bound or the body runs. Without the call the two fields are accessible through `D\[0]int\v` and `D\[1]int\v`. A different method that does not use `D` can compile with both records present. [Declaration levels](LMX_semantics.en.md#shadowing-levels)
 
 
 <a id="root-entry"></a>
@@ -592,9 +603,9 @@ See [root startup and observations](LMX_semantics.en.md#source-entry-profiles). 
 <a id="removed-builtins"></a>
 Removed built-in meanings are the special data name, a separate call-DATA parameter, fncall, sub, and executable
 fn. The former named signature method is also removed: `Name :: DATA` replaces it without a public `fn` alias. The word data can still be an ordinary user name or a role description. Reserved node remains the lexical
-operator: `node\x` starts in the lexical space above the selected method and stays fixed throughout its activation,
+operator: `node\int\x` starts in the lexical space above the selected method and stays fixed throughout its activation,
 including nested control bodies. It is not a general synonym for `parent(C)`, the current namespace, or the recipient
-of a copied field stream. Use an ordinary explicit path such as `D\x` when that is the intended graph source.
+of a copied field stream. Use an ordinary explicit path such as `D\int\x` when that is the intended graph source.
 See [names and paths](LMX_semantics.en.md#fields).
 
 <a id="fn-signature"></a>
@@ -605,11 +616,10 @@ See [names and paths](LMX_semantics.en.md#fields).
 `Name :: A B` has two right arguments; `Name :: (A B)` has one whole right Structure. The signature contract consumes one DATA description through the common immediate-field reader; [structural grouping](LMX_semantics.en.md#expression-structural-grouping) does not recursively flatten it. `::` opens no extra Frame and creates no automatic `end: Name` target. It introduces a constant signature name and creates no executable body or native entry. `return` describes the result and is not an input; omitting it describes a procedure. The term signature match below retains its positional compatibility meaning, not a public method named `fn`.
 
 ~~~lmx
-SumSignature :: (int: a; int: b; return: int)
+SumSignature :: (int: a b; return: int)
 
 SumContext:
-    int: lhs
-    int: rhs
+    int: lhs rhs
     return: int
     sum:
         return: lhs + rhs
@@ -672,8 +682,7 @@ A structural result is described normally inside return, for example:
 PairData:
     int: count
     return:
-        int: x
-        int: y
+        int: x y
 
 PairSignature :: @PairData
 ~~~
@@ -852,7 +861,7 @@ fallback without an active lexical owner, the retained place of an active outer 
 of later source-field replacement without deep-copying referenced objects.
 
 A write to an own local has no copy-out;
-an admitted write through transparent binding changes the caller's place immediately, with source dynamic and ordinary lexical write conditions. Explicit `D\x` := value stores
+an admitted write through transparent binding changes the caller's place immediately, with source dynamic and ordinary lexical write conditions. Explicit `D\int\x := value` stores
 the value into the `{type value}` record of the addressed field under the normal type and write restrictions. For a
 field without a value and for the Structure of a computed declaration such a write is impossible.
 
@@ -890,8 +899,7 @@ The following complete example was supplied by the author to clarify the rule; t
 
 ~~~lmx
 cycles:
-    @: iteration
-    @: body
+    @: iteration body
     iterate:
         while: 1
             iteration()
@@ -1040,22 +1048,23 @@ Copy receives one whole source through `@Source`. It copies the addresses held i
 
 ```lmx
 Source:
-    int: x := 5
-    int: y := 8
+    int:
+        x := 5
+        y := 8
 
-Destination:
-    copy(@Source)
+@: destination := (copy(@Source\int))
 
-[]@: sourceSlots := @Source
-[]@: destinationSlots := @Destination
+@[]@:
+    sourceSlots := @Source\int
+    destinationSlots := destination
 ```
 
-Initially each pair of corresponding slots holds the same address. `destinationSlots[0] := sourceSlots[1]` changes the address held in destination slot 0, whose name remains x. Source slot 0 is unchanged. A named write `Destination\x := 9` now changes the shared record selected by destination x; Source's y sees that value. The names remain properties of their slots, not of the shared record.
+Both `@[]@` variables point to existing slots. Corresponding slots initially hold the same addresses. Writing `destinationSlots[0] := sourceSlots[1]` replaces the address in destination slot `x` and preserves its name. Now `destination\x := 9` changes the record `Source\int\y`. The value at `Source\int\x` stays 5.
 
 <a id="stream-grouping"></a>
 ### Groups and sources
 
-The source graph retains every written group boundary. `f((a b))` has one group, while `f(a b)` has two occurrences. A data lmx link, including a computed result, retains one grouped occurrence. When evaluating an Expression, the runtime removes single-element wrappers: `(((1)))` → `1`, `(((1 2 3)))` → `(1 2 3)`. The graph retains all Structures as written; nothing is unwrapped in it. A multi-field group remains one outer argument. Use `@Destination` when passing an existing Structure where a pointer is expected. A raw `[]@` address is not by itself an lmx link; reading it as one requires the ordinary address and target-type checks.
+The source graph retains every written group boundary. `f((a b))` has one group, while `f(a b)` has two occurrences. A data lmx link, including a computed result, retains one grouped occurrence. When evaluating an Expression, the runtime removes single-element wrappers: `(((1)))` → `1`, `(((1 2 3)))` → `(1 2 3)`. The graph retains all Structures as written; nothing is unwrapped in it. A multi-field group remains one outer argument. Use `@Source` when passing an existing Structure where a pointer is expected. A raw `[]@` address is not by itself an lmx link; reading it as one requires the ordinary address and target-type checks.
 
 <a id="import-selection"></a>
 ### Names and import
@@ -1094,9 +1103,10 @@ Factory:
 Demo:
     return: int
     run:
-        @Product: first := Factory\small()
-        @Product: second := Factory\large()
-        Product\payload := 99
+        @Product:
+            first := Factory\small()
+            second := Factory\large()
+        Product\int\payload := 99
         return: first\read() + second\read()
 ```
 
@@ -1164,7 +1174,7 @@ Within an expression, parentheses, short form and block form are **fully equival
 
 The full grouping and execution rules appear in the [expression section](LMX_semantics.en.md#assignment-inside-expression).
 
-The grouper selects source occurrences without executing them and establishes Expression boundaries. A binary operator binds one left and one right side; a unary operator binds its declared side. A data link S retains its group: with `S: 2 + 3`, `10 * S` corresponds to `10 * (2 + 3)` and yields 50. In `1 + 2 + S1 S2 + 4`, the space between S1 and S2 separates two Expressions: `1 + 2 + S1` and `S2 + 4`. Here S1 and S2 are data, not operators.
+The grouper selects source occurrences without executing them and establishes Expression boundaries. An infix use binds one occurrence per side, a prefix use one on the right and a suffix use one on the left. The `required` declarations constrain the permitted forms. A data link S retains its group: with `S: 2 + 3`, `10 * S` corresponds to `10 * (2 + 3)` and yields 50. In `1 + 2 + S1 S2 + 4`, the space between S1 and S2 separates two Expressions: `1 + 2 + S1` and `S2 + 4`. Here S1 and S2 are data, not operators.
 
 Their evaluated results form an LMX group with two elements: with `S1: 3` and `S2: 5`, the result is `(6 9)`. Each result occupies one position, including a result that is itself an Array. When evaluating an Expression, the runtime removes single-element wrappers: `(((1)))` → `1`, `(((1 2 3)))` → `(1 2 3)`. The graph retains all Structures as written; nothing is unwrapped in it. Empty and multi-field groups remain single occurrences. Every group is an LMX Structure and Array; parentheses delimit its contents. Grouping does not change source nodes.
 
@@ -1254,8 +1264,7 @@ operators:
 The grouper does not run the selected arguments. Each operation consumes its occurrence as a VALUE, PLACE, DATA or retained expression according to its contract. For `(a b c) op (d e f)`, the resolved operation receives two whole groups and decides what to do with their elements. Short-circuiting can leave a selected branch unexecuted; a retained expression is executed only when its contract demands it, using the common evaluator.
 
 ```lmx
-int: normal := 2 + 3 * 4
-int: sequential := linear(2 + 3 * 4)
+int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
 ```
 
 Normal gives 14, linear gives 20. `linear` processes left to right without priorities at that level, with the same group boundaries and consuming contracts. It does not change operator arity or execute skipped branches.
@@ -1390,9 +1399,10 @@ method remains unquoted in its ordinary use.
 
 ```lmx
 []int: values := [1 2 3]
-@: selected := compress(source := values, mask := values > 1)
-@: joined := concat(parts := (values, values))
-@: found := index(items := values, accepts := @Positive\run)
+@:
+    selected := compress(source := values, mask := values > 1)
+    joined := concat(parts := (values, values))
+    found := index(items := values, accepts := @Positive\run)
 ```
 
 Here Positive\run is an ordinary predicate declared by the example's caller. Found is Maybe, not an index sentinel. Values has dense int storage; selection retains that storage profile. `[]: pending` has a dynamic instance descriptor with an untyped element contract and implied element size `sizeof(unsigned char)`; it is not uninit:Array. `[]int: []` is an empty int Array. Absent names use `uninit:@[]char`; a ready name is a pointer to an existing character Array. `[]@int` and `@[]int` differ. Use `@node\x`, not the compact declaration `@(node\x)`, for the address of a graph field. [Full examples and contracts](CORE_SEQUENCES_REGEX.en.md).

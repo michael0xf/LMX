@@ -3,25 +3,29 @@ include: "lmx_native/orbits_sgp4.h"
 orbit:
     sgp4:
         ElsetRec:
-            []char: lmxType "ElsetRec"
-            []char: cType "ElsetRec"
-            []char: cRole "any"
-            []char: header "SGP4.h|TLE.h"
-            []char: binding "native_alias"
-            []char: component "orbits:sgp4"
-            []char: target "LMX::sgp4"
-            []char: source "third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.h|third_party/lmx_c99_compact/vendor/sgp4/src/c/TLE.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ElsetRec"
+                cType := "ElsetRec"
+                cRole := "any"
+                header := "SGP4.h|TLE.h"
+                binding := "native_alias"
+                component := "orbits:sgp4"
+                target := "LMX::sgp4"
+                source := "third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.h|third_party/lmx_c99_compact/vendor/sgp4/src/c/TLE.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         TLE:
-            []char: lmxType "TLE"
-            []char: cType "TLE"
-            []char: cRole "any"
-            []char: header "TLE.h"
-            []char: binding "native_alias"
-            []char: component "orbits:sgp4"
-            []char: target "LMX::sgp4"
-            []char: source "third_party/lmx_c99_compact/vendor/sgp4/src/c/TLE.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "TLE"
+                cType := "TLE"
+                cRole := "any"
+                header := "TLE.h"
+                binding := "native_alias"
+                component := "orbits:sgp4"
+                target := "LMX::sgp4"
+                source := "third_party/lmx_c99_compact/vendor/sgp4/src/c/TLE.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         double:
             jdut1:
                 double: jdut1
@@ -48,38 +52,7 @@ orbit:
         ---
         mixed_double_double_double_double_double_double_double_double_double_e2950d4f8855:
             e3_ee2_peo_pgho_pho_pinco_plo_se2_se3_sgh2_sgh3_sgh4_sh2_sh3_si2_si3_2f6b38ea2cdf:
-                double: e3
-                double: ee2
-                double: peo
-                double: pgho
-                double: pho
-                double: pinco
-                double: plo
-                double: se2
-                double: se3
-                double: sgh2
-                double: sgh3
-                double: sgh4
-                double: sh2
-                double: sh3
-                double: si2
-                double: si3
-                double: sl2
-                double: sl3
-                double: sl4
-                double: t
-                double: xgh2
-                double: xgh3
-                double: xgh4
-                double: xh2
-                double: xh3
-                double: xi2
-                double: xi3
-                double: xl2
-                double: xl3
-                double: xl4
-                double: zmol
-                double: zmos
+                double: e3 ee2 peo pgho pho pinco plo se2 se3 sgh2 sgh3 sgh4 sh2 sh3 si2 si3 sl2 sl3 sl4 t xgh2 xgh3 xgh4 xh2 xh3 xi2 xi3 xl2 xl3 xl4 zmol zmos
                 char: init
                 @ElsetRec: rec
                 char: opsmode
@@ -127,13 +100,7 @@ orbit:
         ---
         mixed_double_double_double_double_double_double_double_ref_ElsetRec:
             epoch_ep_argpp_tc_inclp_nodep_np_rec_to_void:
-                double: epoch
-                double: ep
-                double: argpp
-                double: tc
-                double: inclp
-                double: nodep
-                double: np
+                double: epoch ep argpp tc inclp nodep np
                 @ElsetRec: rec
                 # Arguments:
                 #   epoch (double): Epoch expressed in days from 0 January 1950 (31 December 1949), using the SGP4 epoch
@@ -153,8 +120,7 @@ orbit:
         ---
         mixed_double_double_ref_ElsetRec:
             tc_xpidot_rec_to_void:
-                double: tc
-                double: xpidot
+                double: tc xpidot
                 @ElsetRec: rec
                 # Arguments:
                 #   tc (double): Time offset in minutes used to compute the deep-space phase and sidereal-time terms.
@@ -193,14 +159,9 @@ orbit:
         ---
         mixed_int_int_int_int_int_double_ref_double_ref_double:
             year_mon_day_hr_minute_sec_jd_jdfrac_to_void:
-                int: year
-                int: mon
-                int: day
-                int: hr
-                int: minute
+                int: year mon day hr minute
                 double: sec
-                @double: jd
-                @double: jdfrac
+                @double: jd jdfrac
                 # Arguments:
                 #   year (int): year 1900 .. 2100
                 #   mon (int): month 1 .. 12
@@ -232,8 +193,7 @@ orbit:
             satrec_tsince_r_v_to_native_bool:
                 @ElsetRec: satrec
                 double: tsince
-                @double: r
-                @double: v
+                @double: r v
                 return: native_bool
                 # Arguments:
                 #   satrec (ElsetRec *): initialised structure from sgp4init() call.
@@ -262,8 +222,7 @@ orbit:
             tle_minutesAfterEpoch_r_v_to_void:
                 @TLE: tle
                 double: minutesAfterEpoch
-                @[]double: r
-                @[]double: v
+                @[]double: r v
                 # Arguments:
                 #   tle (TLE *): Two-line element data together with the initialized SGP4 record and propagation status.
                 #   minutesAfterEpoch (double): Propagation time in minutes relative to the TLE epoch.
@@ -277,8 +236,7 @@ orbit:
             tle_millisSince1970_r_v_to_void:
                 @TLE: tle
                 long: millisSince1970
-                @[]double: r
-                @[]double: v
+                @[]double: r v
                 # Arguments:
                 #   tle (TLE *): Two-line element data together with the initialized SGP4 record and propagation status.
                 #   millisSince1970 (long): Requested propagation date expressed as milliseconds since the Unix epoch.
@@ -291,8 +249,7 @@ orbit:
         mixed_ref_TLE_ref_char_ref_char:
             tle_line1_line2_to_void:
                 @TLE: tle
-                @char: line1
-                @char: line2
+                @char: line1 line2
                 # Arguments:
                 #   tle (TLE *): Two-line element data together with the initialized SGP4 record and propagation status.
                 #   line1 (char *): First TLE text line, containing the satellite identifier, epoch and drag-related elements.

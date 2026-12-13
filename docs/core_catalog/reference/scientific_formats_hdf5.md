@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/scientific_formats_hdf5.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\hdf5](../bindings/document.lm2#L39623) · [document\table](../bindings/document.lm2#L106401) · [image\hdf5](../bindings/image.lm2#L66214).
+Адаптеры: [document\hdf5](../bindings/document.lm2#L40337) · [document\table](../bindings/document.lm2#L106430) · [image\hdf5](../bindings/image.lm2#L65486).
 
 Версия: `2.3.0`.
 Записей: **1525**; кандидатов вызова: **1047**; scalar prototypes: **0**.

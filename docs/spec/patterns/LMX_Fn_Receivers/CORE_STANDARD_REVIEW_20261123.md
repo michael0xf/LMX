@@ -28,7 +28,7 @@
 
 Текстовое повторение — профиль общего `cycle`, соединение — общего `join`, decimal-builder использует точный целочисленный профиль `format`. `compare`, trim, padding, поиск и affix-операции принимают общие последовательности; текстовые defaults не ограничивают общий договор. Варианты trim, padding, удаления affix и поиска экстремума используют по одному общему алгоритму с направлением. Различие настоящих договоров сохраняется: например, `orElse` возвращает payload с уже вычисленным fallback, `orElseGet` вызывает fallback лениво, а `orElseOption` возвращает контейнер Maybe.
 
-Преобразование обычного callable в operand выполняет `asOperand`. Бинарное применение имеет форму `left myOp right`: две стороны определены явно, а потребление их значений задаёт контракт метода. Массив сохраняет свою границу группы. Полный пример настройки приведён в [разборе Expression](../examples/SBCL_comparison/EXPRESSION_REVIEW.md).
+Преобразование обычного callable в operand выполняет `asOperand`. Бинарное применение имеет форму `left myOp right`: две стороны определены явно, а потребление их значений задаёт контракт метода. Массив сохраняет свою границу группы. Полный пример настройки приведён в [разборе Expression](../../comparision/SBCL_comparison/EXPRESSION_REVIEW.md).
 
 `unique(items)` использует общий default `FxValueSame` и единый диапазонный проход `FxSequenceDifference`; локальный equality-helper не требуется. `bind` объединяет имя Maybe/Result/Array при разных явных требованиях, `then` составляет любые Patterns. `some(x)` скрывает единственный capture-adapter, `->` ставит TYPE результата последним, `type` возвращает физический код целого значения. Все ресиверы уже принимаются Expression; транслятор обеспечивает обе формы с исходными ролями и точными результатами. Полные договоры: [GENERIC_EQUALITY](../../GENERIC_EQUALITY.md), [MONADIC_OPERATIONS](../../MONADIC_OPERATIONS.md), [GENERIC_OPERATIONS](../../GENERIC_OPERATIONS.md), [OPERATION_FORMS](../../OPERATION_FORMS.md).
 
@@ -39,14 +39,14 @@
 | Haskell, Scala, Python, Rust: конечные последовательности и множества | Новые общие алгоритмы и явные расхождения по порядку, callback-ошибкам, конечности и типам результата описаны в functional review и его metadata. |
 | Java, Rust, Scala, C++, C#, TypeScript/JavaScript, Go, Erlang: optional/result/object/resource | [54 позиции обзора](STANDARD_OBJECT_COVERAGE.csv), с разделением существующих операций, добавленных тел, композиции и семантически неравнозначных возможностей. |
 | Julia и Perl: массивы, строки, числа, regex и управление ресурсом | Реальные примеры и отдельные implementation comparisons; новые text/numeric helpers включены также для задач вне примеров. Полные Unicode/locale-профили не подменены байтовой реализацией. |
-| Common Lisp | [Полный реестр 978 внешних символов COMMON-LISP](../examples/SBCL_comparison/COMMON_LISP_COVERAGE.json), полученный из SBCL 2.2.9. Каждый символ классифицирован; известные пробелы не помечены реализованными. |
-| SBCL-specific concurrency и системные интерфейсы | Использованы настоящие SBCL API в контрольном коде. Незавершённый LMX host bootstrap вынесен в [Message fixture](../examples/SBCL_comparison/MESSAGE_FIXTURE.md), поэтому S24 остаётся поясняющей аналогией. |
+| Common Lisp | [Полный реестр 978 внешних символов COMMON-LISP](../../comparision/SBCL_comparison/COMMON_LISP_COVERAGE.json), полученный из SBCL 2.2.9. Каждый символ классифицирован; известные пробелы не помечены реализованными. |
+| SBCL-specific concurrency и системные интерфейсы | Использованы настоящие SBCL API в контрольном коде. Незавершённый LMX host bootstrap вынесен в [Message fixture](../../comparision/SBCL_comparison/MESSAGE_FIXTURE.md), поэтому S24 остаётся поясняющей аналогией. |
 
 Полный реестр Common Lisp не означает, что реализованы все 978 его возможностей. В нём явно отмечены требуемые профили, диалектные различия и отсутствующие runtime/provider-возможности. Для остальных языков этот пакет содержит перечисленные тематические обзоры, а не выдуманный полный экспортный индекс всех их стандартных библиотек.
 
 ## Оставшиеся границы
 
-[Standard Lisp and Expression](../examples/SBCL_comparison/STANDARD_LISP_AND_EXPRESSION.md) разделяет реально добавленные тела и оставшиеся группы работы: полный reader/printer и FORMAT, числовые и Unicode-профили, системные streams/files/processes, packages и readtable, CLOS и restart/condition semantics, прочие отмеченные там интерфейсы. Наличие вызываемого имени в другом языке не разрешает обещать такой договор без его реализации.
+[Standard Lisp and Expression](../../comparision/SBCL_comparison/STANDARD_LISP_AND_EXPRESSION.md) разделяет реально добавленные тела и оставшиеся группы работы: полный reader/printer и FORMAT, числовые и Unicode-профили, системные streams/files/processes, packages и readtable, CLOS и restart/condition semantics, прочие отмеченные там интерфейсы. Наличие вызываемого имени в другом языке не разрешает обещать такой договор без его реализации.
 
 Часть возможностей уже выражается через обычные DATA, copy/merge, конечные declared failures и Message/post, но их наблюдаемая семантика не автоматически равна foreign API. Например, простой finally не объявляется Java suppressed-exception policy, физические поля Structure — не JavaScript prototype lookup, и owning Message — не lock-free atomic shared memory.
 

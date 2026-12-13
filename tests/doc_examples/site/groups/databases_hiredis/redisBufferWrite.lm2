@@ -1,2 +1,1 @@
-int: observed db\redis\hiredis\redisBufferWrite(c done)
-int: matches observed = expected
+int: observed := db\redis\hiredis\redisBufferWrite(c done), matches := observed = expected

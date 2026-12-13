@@ -1,0 +1,4 @@
+Replacement:
+    int: y := 9
+Combined:
+    merge(@Original\int @Replacement\int)

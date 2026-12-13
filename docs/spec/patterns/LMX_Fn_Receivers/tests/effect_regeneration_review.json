@@ -9,7 +9,7 @@
   "runtime_executed": false,
   "effect_inference_performed": false,
   "normalizer": "tools/sync_effects.py",
-  "contracts": 420,
+  "contracts": 421,
   "explicit_declarations": 397,
   "shared_lists": 20,
   "all_explicit_contracts_preserved": true,
@@ -17,7 +17,7 @@
   "non_throws_code_unchanged": true,
   "idempotent": true,
   "second_run_changed_files": [],
-  "resolved_contracts_sha256": "997da0433fe6eedd1403d0b63a070b2181922ce685e570ad0b315b29459124b0",
+  "resolved_contracts_sha256": "a824435047af4c3d480182dc619e93c98897aae2c4e1f517a2ce1acad8a4283f",
   "limitations": [
     "Existing conservative overdeclarations are intentionally preserved, including old blanket fixture names.",
     "No calls, implicit failures, dynamic targets, catch coverage, or rethrows are inferred or proved.",

@@ -22,9 +22,9 @@ FxFilterOption:
     filterOption:
         throws: copy(@FxThrows\predicate)
         @: heldInput := input
-        if: heldInput\present = 0
+        if: heldInput\int\present = 0
             return: heldInput
-        @: accepted := FxApply\apply(accepts, FxOne\make(heldInput\value))
+        @: accepted := FxApply\apply(accepts, FxOne\make(heldInput\@\value))
         if: FxSeqPredicate\truth(accepted) = 0
             return: FxNone\none()
         return: heldInput
@@ -68,8 +68,7 @@ FxOrElseOption:
 # algorithm is embedded in this eliminator.
 FxFoldOption:
     @FxMaybe: input
-    @: whenEmpty
-    @: whenPresent
+    @: whenEmpty whenPresent
     return: @
     foldOption:
         throws: copy(@FxThrows\call)
@@ -123,13 +122,11 @@ FxOrElseResult:
 
 FxFoldResult:
     @FxResult: input
-    @: onError
-    @: onSuccess
+    @: onError onSuccess
     return: @
     foldResult:
         throws: copy(@FxThrows\call)
-        @: operation
-        @: value
+        @: operation value
         if: input\int\ok != 0
             operation := onSuccess
             value := input\@\value
@@ -143,22 +140,20 @@ FxFoldResult:
 # original failure name, payload and void/result distinction. Kernel/admission
 # failures still propagate normally rather than becoming fake user errors.
 FxAttemptResult:
-    @: operation
-    @: args := ()
+    @: operation args := ()
     return: @
     attempt:
         throws: copy(@FxThrows\kernel) FxRecordArity
         @: outcome := FxTry\attempt(operation args)
-        if: outcome\ok != 0
-            return: FxOk\ok(value := outcome\value)
+        if: outcome\int\ok != 0
+            return: FxOk\ok(value := outcome\@\value)
         @: reason := FxRecords\reference(outcome)
         return: FxErr\err(reason := reason)
 
 # Scala tap / value inspection: execute the effect once and return exactly
 # the original typed record. Referenced mutable targets are not deep-copied.
 FxTap:
-    @: value
-    @: action
+    @: value action
     return: @
     tap:
         throws: copy(@FxThrows\call)
@@ -182,8 +177,7 @@ FxFindField:
         if: occurrence < 0
             throw: FxIndex()
         @: labels := RxNames\names(source)
-        int: i := 0
-        int: matched := 0
+        int: i := 0, matched := 0
         while: i < length(labels)
             @[]char: candidate := \labels[i]
             if: candidate != nil

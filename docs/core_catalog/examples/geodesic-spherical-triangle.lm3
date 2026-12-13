@@ -5,12 +5,14 @@ include: "../bindings/math.lm2"
 GeodesicSphericalTriangle:
     return: int
     run:
-        double: radius := 6371000.0
-        double: pi := 3.14159265358979323846
+        double:
+            radius := 6371000.0
+            pi := 3.14159265358979323846
         geo\geodesic\struct_geod_geodesic: sphere
         geo\geodesic\struct_geod_polygon: triangle
-        double: area := 0.0
-        double: perimeter := 0.0
+        double:
+            area := 0.0
+            perimeter := 0.0
         geo\geod_init(@sphere radius 0.0)
         geo\geod_polygon_init(@triangle 0)
         geo\geod_polygon_addpoint(@sphere @triangle 0.0 0.0)

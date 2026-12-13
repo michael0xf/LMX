@@ -9,12 +9,12 @@ const TEXT_EXTENSIONS = new Set([
   "cs", "erl", "hrl", "go", "hs", "lhs", "java", "js", "mjs", "cjs", "jsx", "json", "jl", "lisp", "cl", "lsp",
   "pl", "pm", "py", "py3", "rs", "scala", "sc", "sh", "bash", "zsh", "ts", "mts", "cts", "tsx", "ebnf", "bnf",
   "css", "html", "htm", "xml", "yaml", "yml", "toml", "ini", "cfg", "csv", "tsv", "sql", "cmake", "proto",
-  "log", "sha256", "list", "patch",
+  "log", "sha256", "list", "patch", "cabal",
 ]);
 // Published build helpers and vendor notices without a usual text extension.
 // This only admits literal display; none of these files are executed.
 const TEXT_BASENAMES = new Set([
-  "config.guess", "config.sub", "configure", "compile", "missing",
+  "cabal.project", "read.me", "config.guess", "config.sub", "configure", "compile", "missing",
   "libhydrogen_license", "strobe_license", "tcl_license_terms", "bsd-3-clause", "bsd-license",
   "third_party_notices", "bzip2_license", "stb_image_resize_license", "stb_sprintf_license",
 ]);

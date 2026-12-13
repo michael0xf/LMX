@@ -4,8 +4,7 @@
 C99SignatureData_systems_libvterm:
     d_09ab80d5a8b837481db2:
         @BridgeAbi\NativeValue: arg_rect
-        int: arg_downward
-        int: arg_rightward
+        int: arg_downward arg_rightward
         @BridgeAbi\Pointer: arg_user
         return: int
     d_1eefcf73dc54b3d46e14:
@@ -14,14 +13,11 @@ C99SignatureData_systems_libvterm:
         return: @BridgeAbi\Pointer
     d_1f43e25b00de75f8755e:
         int: arg_row
-        @BridgeAbi\Pointer: arg_newinfo
-        @BridgeAbi\Pointer: arg_oldinfo
-        @BridgeAbi\Pointer: arg_user
+        @BridgeAbi\Pointer: arg_newinfo arg_oldinfo arg_user
         return: int
     d_2e852c417e98cd1d9f70:
         int: arg_cols
-        @BridgeAbi\Pointer: arg_cells
-        @BridgeAbi\Pointer: arg_user
+        @BridgeAbi\Pointer: arg_cells arg_user
         return: int
     d_2f0c5d2c85be9c913e03:
         @BridgeAbi\Pointer: arg_user
@@ -46,8 +42,7 @@ C99SignatureData_systems_libvterm:
         @BridgeAbi\Pointer: arg_user
         return: int
     d_6bd63a72a72b4d13b6f0:
-        @BridgeAbi\Pointer: arg_ptr
-        @BridgeAbi\Pointer: arg_allocdata
+        @BridgeAbi\Pointer: arg_ptr arg_allocdata
     d_70b36bdd162166c08bb9:
         @BridgeAbi\NativeValue: arg_frag
         @BridgeAbi\Pointer: arg_user
@@ -63,19 +58,16 @@ C99SignatureData_systems_libvterm:
         @BridgeAbi\Pointer: arg_user
         return: int
     d_831b77fb47779e1afa56:
-        @BridgeAbi\NativeValue: arg_mask
-        @BridgeAbi\NativeValue: arg_frag
+        @BridgeAbi\NativeValue: arg_mask arg_frag
         @BridgeAbi\Pointer: arg_user
         return: int
     d_ba03678ac4dcedb7f14f:
-        @BridgeAbi\NativeValue: arg_dest
-        @BridgeAbi\NativeValue: arg_src
+        @BridgeAbi\NativeValue: arg_dest arg_src
         @BridgeAbi\Pointer: arg_user
         return: int
     d_bad080f2206c0e383a8e:
         @BridgeAbi\NativeValue: arg_attr
-        @BridgeAbi\Pointer: arg_val
-        @BridgeAbi\Pointer: arg_user
+        @BridgeAbi\Pointer: arg_val arg_user
         return: int
     d_c05d670123e5d7829604:
         @BridgeAbi\Pointer: arg_info
@@ -84,20 +76,17 @@ C99SignatureData_systems_libvterm:
         return: int
     d_c1cc0c78a83c6cda344b:
         @BridgeAbi\NativeValue: arg_prop
-        @BridgeAbi\Pointer: arg_val
-        @BridgeAbi\Pointer: arg_user
+        @BridgeAbi\Pointer: arg_val arg_user
         return: int
     d_c66a04fff6a290d4502e:
         @BridgeAbi\NativeValue: arg_mask
         @BridgeAbi\Pointer: arg_user
         return: int
     d_c873c90b6c9cd10031eb:
-        @BridgeAbi\NativeValue: arg_dest
-        @BridgeAbi\NativeValue: arg_src
+        @BridgeAbi\NativeValue: arg_dest arg_src
         @BridgeAbi\Pointer: arg_user
     d_d2a94662ca952dd2833b:
-        @BridgeAbi\NativeValue: arg_src
-        @BridgeAbi\NativeValue: arg_dest
+        @BridgeAbi\NativeValue: arg_src arg_dest
         @BridgeAbi\Pointer: arg_user
         return: int
     d_d89fde7f0d38aa785f1b:
@@ -105,8 +94,7 @@ C99SignatureData_systems_libvterm:
         @BridgeAbi\Pointer: arg_user
         return: int
     d_de3e5b39d14f673798a8:
-        @BridgeAbi\NativeValue: arg_pos
-        @BridgeAbi\NativeValue: arg_oldpos
+        @BridgeAbi\NativeValue: arg_pos arg_oldpos
         int: arg_visible
         @BridgeAbi\Pointer: arg_user
         return: int

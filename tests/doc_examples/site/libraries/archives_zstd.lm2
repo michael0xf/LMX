@@ -1,5 +1,5 @@
 HasZstd16:
     return: int
     run:
-        uint: version archive\zstd\versionNumber()
+        uint: version := archive\zstd\versionNumber()
         return: version >= 10600

@@ -3,8 +3,7 @@
 # Infix has one left and one right; neither side is a variadic transport vector.
 # This ordinary collector makes a two-element pointer array for a binary consumer.
 RxLogicalArguments:
-    @: left
-    @: right
+    @: left right
     return: []@
     collect:
         return: [left right]
@@ -60,12 +59,11 @@ RxAlternativeDispatchResult:
 # Called inside the existing binary | body. A non-Pattern branch keeps that
 # body's original inputs, properties and VALUE/PLACE/RAW consumer contract.
 RxAlternativeDispatch:
-    @: left
-    @: right
+    @: left right
     return: @
     probe:
         throws: copy(@FxThrows\pattern)
-        @: out := (int: handled := 0; @: value := 0)
+        @: out := (merge(@RxAlternativeDispatchResult, ()))
         if: RxIsPattern\test(value := left) = 0 && RxIsPattern\test(value := right) = 0
             return: out
         out\@\value := RxChoice\choice(patterns := [left right])

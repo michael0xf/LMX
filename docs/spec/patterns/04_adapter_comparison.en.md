@@ -12,15 +12,17 @@ The call `adapter\demo()` returns **5**.
 
 ```lmx
 legacy:
-    int: right
-    int: left
+    int:
+        right
+        left
     return: int
     subtract:
         return: left - right
 
 adapter:
-    int: left
-    int: right
+    int:
+        left
+        right
     return: int
     subtract:
         return: legacy\subtract(right left)
@@ -173,14 +175,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 163 | 251 | 15 | 1.00× |
-| Python | 160 | 194 | 10 | 0.98× |
-| Java | 203 | 289 | 13 | 1.25× |
-| C++ | 165 | 207 | 11 | 1.01× |
-| C# | 209 | 308 | 17 | 1.28× |
-| TypeScript | 217 | 262 | 11 | 1.33× |
-| Go | 179 | 225 | 13 | 1.10× |
-| Rust | 165 | 211 | 11 | 1.01× |
+| LMX | 153 | 263 | 17 | 1.00× |
+| Python | 160 | 194 | 10 | 1.05× |
+| Java | 203 | 289 | 13 | 1.33× |
+| C++ | 165 | 207 | 11 | 1.08× |
+| C# | 209 | 308 | 17 | 1.37× |
+| TypeScript | 217 | 262 | 11 | 1.42× |
+| Go | 179 | 225 | 13 | 1.17× |
+| Rust | 165 | 211 | 11 | 1.08× |
 
 ## Sources
 

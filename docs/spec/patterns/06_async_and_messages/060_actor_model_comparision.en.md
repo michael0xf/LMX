@@ -14,8 +14,7 @@ There is no shared sender-clock ordering, exactly-once delivery, or automatic ro
 
 ```lmx
 CounterMessage:
-    int: delta
-    int: total := 0
+    int: delta total := 0
     return: int
     add:
         node\int\total += delta
@@ -71,7 +70,7 @@ Message directly corresponds to the selected actor model: a single owner of a mu
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 100 | 9 |
+| LMX | 106 | 8 |
 | Go | 141 | 8 |
 | Erlang | 144 | 7 |
 

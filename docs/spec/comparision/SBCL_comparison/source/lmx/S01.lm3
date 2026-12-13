@@ -1,0 +1,7 @@
+Example:
+    []int: items
+    int: gain offset
+    return: @
+    run:
+        []int: calibrated := items * gain + offset
+        return: (calibrated; (+ 0 copy(calibrated)))

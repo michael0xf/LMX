@@ -25,26 +25,26 @@ RxTextBuild:
     make:
         throws: copy(@FxThrows\pattern)
         @: info := FxSeqInfo\get(source := source)
-        if: info\elementBits != 8
+        if: info\int\elementBits != 8
             throw: PatternEncoding()
         if: profile != 0 && profile != 1
             throw: PatternArgument()
-        []int: units := []
-        []int: offsets := []
+        []int: units := [], offsets := []
         # Exact upper bounds: an octet cannot create more than one scalar.
         @: unitInfo := FxSeqInfo\get(source := units)
-        int: unitCapacity := FxSeqSize\sum(0, length(source), unitInfo\maxLength)
-        int: offsetCapacity := FxSeqSize\sum(length(source), 1, unitInfo\maxLength)
+        int:
+            unitCapacity := FxSeqSize\sum(0, length(source), unitInfo\int\maxLength)
+            offsetCapacity := FxSeqSize\sum(length(source), 1, unitInfo\int\maxLength)
         sys\resize(units unitCapacity)
         sys\resize(offsets offsetCapacity)
-        int: byteAt := 0
-        int: used := 0
+        int: byteAt := 0, used := 0
         while: byteAt < length(source)
             offsets[used] := byteAt
-            int: first := RxOctet\read(source byteAt)
-            int: code := first
-            int: width := 1
-            int: lower := 0
+            int:
+                first := RxOctet\read(source byteAt)
+                code := first
+                width := 1
+                lower := 0
             if: profile = 0
                 if: first < 128
                     width := 1
@@ -86,7 +86,7 @@ RxTextBuild:
         offsets[used] := byteAt
         sys\resize(units used)
         sys\resize(offsets, used + 1)
-        @: out := (@TextView: view := 0; int: profile := 0; @[]char: source := 0; []int: units := []; []int: byteOffsets := [])
+        @: out := (merge(@RxPreparedText, ()))
         out\int\profile := profile
         out\@[]char\source := source
         sys\resize(out\[]int\units, length(units))
@@ -102,8 +102,9 @@ RxTextViewMake:
     int: profile
     return: @
     make:
-        @: validated := RxTextBuild\make(source := source, profile := profile)
-        @: out := (@: prepare := @RxTextPrepareSource\make; int: profile := 0; @[]char: source := 0)
+        @:
+            validated := RxTextBuild\make(source := source, profile := profile)
+            out := (merge(@TextView, ()))
         out\@[]char\source := source
         out\int\profile := profile
         return: out
@@ -113,7 +114,7 @@ RxPrepare:
     return: @
     make:
         @: prepared := RxTextBuild\make(source := source\@[]char\source, profile := source\int\profile)
-        prepared\view := source
+        prepared\@TextView\view := source
         return: prepared
 
 RxUtf8Text:
@@ -130,8 +131,7 @@ RxByteText:
 
 RxTextSlice:
     @RxPreparedText: source
-    int: begin
-    int: end
+    int: begin end
     return: []char
     copyText:
         throws: copy(@FxThrows\pattern)

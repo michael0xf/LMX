@@ -3,23 +3,18 @@
 
 C99SignatureData_bundles_extra_cute_c2:
     d_055c45351d81c549530b:
-        float: arg_da
-        float: arg_db
+        float: arg_da arg_db
         return: float
     d_13e89097b42ec3c68b00:
-        @BridgeAbi\NativeValue: arg_A
-        @BridgeAbi\NativeValue: arg_dir
+        @BridgeAbi\NativeValue: arg_A arg_dir
         return: @BridgeAbi\NativeValue
     d_37def5155b90dbbab48e:
         @BridgeAbi\Pointer: arg_seg
-        @BridgeAbi\NativeValue: arg_ra
-        @BridgeAbi\NativeValue: arg_rb
+        @BridgeAbi\NativeValue: arg_ra arg_rb
         @BridgeAbi\Pointer: arg_h
         return: int
     d_5cb6e4bf34e2ffcf4b18:
-        float: arg_p
-        float: arg_n
-        float: arg_d
+        float: arg_p arg_n arg_d
         return: float
     d_72bd4bdef6fdbeea69c8:
         @BridgeAbi\Pointer: arg_A
@@ -56,29 +51,23 @@ C99SignatureData_bundles_extra_cute_c2:
         @BridgeAbi\Pointer: arg_s
         return: @BridgeAbi\NativeValue
     d_b4752ec3f00c4acc3521:
-        @BridgeAbi\Pointer: arg_s
-        @BridgeAbi\Pointer: arg_a
-        @BridgeAbi\Pointer: arg_b
+        @BridgeAbi\Pointer: arg_s arg_a arg_b
         return: @BridgeAbi\NativeValue
     d_be477a2a5e8122604e93:
-        @BridgeAbi\Pointer: arg_incident
-        @BridgeAbi\Pointer: arg_ip
-        @BridgeAbi\NativeValue: arg_ix
-        @BridgeAbi\NativeValue: arg_rn_in_incident_space
+        @BridgeAbi\Pointer: arg_incident arg_ip
+        @BridgeAbi\NativeValue: arg_ix arg_rn_in_incident_space
     d_c76d72ffcca09b37c58c:
         @BridgeAbi\NativeValue: arg_cap
         @BridgeAbi\Pointer: arg_p
         @BridgeAbi\NativeValue: arg_x
-        @BridgeAbi\Pointer: arg_face_out
-        @BridgeAbi\Pointer: arg_n_out
+        @BridgeAbi\Pointer: arg_face_out arg_n_out
     d_dd34db9272190613eea5:
         @BridgeAbi\Pointer: arg_shape
         @BridgeAbi\NativeValue: arg_type
         @BridgeAbi\Pointer: arg_p
         return: @BridgeAbi\NativeValue
     d_f6de6d30d589836acd1a:
-        @BridgeAbi\NativeValue: arg_A
-        @BridgeAbi\NativeValue: arg_B
+        @BridgeAbi\NativeValue: arg_A arg_B
         return: int
     d_fb376ace2f574f331083:
         @BridgeAbi\Pointer: arg_p

@@ -4,7 +4,7 @@ include: "../bindings/extensions/geospatial_shapelib.lm2"
 AttributeTableRoundtrip:
     return: int
     run:
-        geo\shapelib\DBFHandle: table geo\DBFCreate("attributes.dbf")
+        geo\shapelib\DBFHandle: table := geo\DBFCreate("attributes.dbf")
         Standard\assert(table != 0)
         Standard\assert(geo\DBFAddField(table "HEIGHT" ShapelibNative\doubleField() 10 2) = 0)
         Standard\assert(geo\DBFWriteDoubleAttribute(table 0 0 31.25))

@@ -1,2 +1,1 @@
-int: observed number\decimal\mpdecimal\exp_digits(exp)
-int: matches observed = expected
+int: observed := number\decimal\mpdecimal\exp_digits(exp), matches := observed = expected

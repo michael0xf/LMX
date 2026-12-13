@@ -1,2 +1,3 @@
-int: status document\netcdf\pnetcdf\ncmpi_put_var_uchar(ncid varid op)
-int: succeeded status = 0
+int:
+    status := document\netcdf\pnetcdf\ncmpi_put_var_uchar(ncid varid op)
+    succeeded := status = 0

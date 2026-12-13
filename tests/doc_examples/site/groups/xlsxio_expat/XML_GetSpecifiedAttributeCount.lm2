@@ -1,2 +1,3 @@
-int: measured document\markup\expat\XML_GetSpecifiedAttributeCount(parser)
-int: atLeast16 measured >= 16
+int:
+    measured := document\markup\expat\XML_GetSpecifiedAttributeCount(parser)
+    atLeast16 := measured >= 16

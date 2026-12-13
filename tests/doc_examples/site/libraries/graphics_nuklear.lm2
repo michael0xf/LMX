@@ -2,5 +2,5 @@ CaptionStorage:
     const: @char: text
     return: int
     run:
-        int: length ui\nuklear\nk_strlen(text)
+        int: length := ui\nuklear\nk_strlen(text)
         return: length + 1

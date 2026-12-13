@@ -14,9 +14,10 @@ Two monotonic rules on a positive fixture. Arbitrary rules require an agenda, co
 
 ```lmx
 Board:
-    int: raw := 4
-    int: normalized := 0
-    int: result := 0
+    int:
+        raw := 4
+        normalized := 0
+        result := 0
 
 Experts:
     @: board := @Board
@@ -102,7 +103,7 @@ The B→A order demonstrates the difference from a fixed filter chain. A knowled
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 355 | 24 |
+| LMX | 397 | 25 |
 | Java | 351 | 18 |
 | Go | 325 | 18 |
 

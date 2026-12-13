@@ -14,8 +14,7 @@
 
 ```lmx
 Policy:
-    int: income
-    int: expense
+    int: income expense
     return: int
     eligible:
         return: income - expense >= 30
@@ -29,8 +28,7 @@ Presenter:
         return: 422
 
 UseCase:
-    int: income
-    int: expense
+    int: income expense
     @: output
     return: int
     execute:
@@ -81,7 +79,7 @@ func demo() int { return execute(100, 60, render) }
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 300 | 22 |
+| LMX | 292 | 20 |
 | Java | 341 | 9 |
 | Go | 268 | 7 |
 

@@ -1,6 +1,7 @@
 Account:
-    int: balance := 100
-    int: amount
+    int:
+        balance := 100
+        amount
     return: int
     debit:
         throws: Funds

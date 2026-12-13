@@ -11,8 +11,9 @@ XlsCells:
         Standard\assert(book != 0 && error = XlsNative\LIBXLS_OK() && book\sheets\count > 0)
         @document\sheet\libxls\xlsWorkSheet: worksheet := document\sheet\xls_getWorkSheet(book, 0)
         Standard\assert(worksheet != 0 && document\sheet\xls_parseWorkSheet(worksheet) = XlsNative\LIBXLS_OK())
-        @document\sheet\libxls\xlsCell: first := document\sheet\xls_cell(worksheet, 0, 0)
-        @document\sheet\libxls\xlsCell: eighth := document\sheet\xls_cell(worksheet, 0, 7)
+        @document\sheet\libxls\xlsCell:
+            first := document\sheet\xls_cell(worksheet, 0, 0)
+            eighth := document\sheet\xls_cell(worksheet, 0, 7)
         Standard\assert(first != 0 && first\str != 0 && Standard\strcmp(first\str, "a") = 0)
         Standard\assert(eighth != 0 && eighth\str != 0 && Standard\strcmp(eighth\str, "h") = 0)
         document\sheet\xls_close_WS(worksheet)

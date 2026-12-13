@@ -20,8 +20,8 @@ class SourceBoundaryChecks(unittest.TestCase):
     def setUpClass(cls):
         cls.audit = load("comparison_level_audit", "LMX_Fn_Receivers/tools/audit_new_sources.py")
         cls.receivers = load("comparison_receiver_check", "LMX_Fn_Receivers/tools/check_static.py")
-        cls.julia = load("comparison_julia_check", "examples/julia_comparison/tools/check.py")
-        cls.perl = load("comparison_perl_check", "examples/perl_comparison/tools/validate.py")
+        cls.julia = load("comparison_julia_check", "../comparision/julia_comparison/tools/check.py")
+        cls.perl = load("comparison_perl_check", "../comparision/perl_comparison/tools/validate.py")
 
     def findings(self, text):
         with tempfile.TemporaryDirectory() as folder:

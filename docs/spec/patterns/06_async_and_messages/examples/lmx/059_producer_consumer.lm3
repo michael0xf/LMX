@@ -9,8 +9,7 @@ ProducerMessage:
                 consumer\finish()
 
 ConsumerMessage:
-    int: value
-    int: total := 0
+    int: value total := 0
     @: sink
     accept:
         node\int\total += value

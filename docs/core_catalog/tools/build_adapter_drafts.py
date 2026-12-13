@@ -591,10 +591,66 @@ def iterate_adapter_plans(root):
         yield from _read_component(path)
 
 
+def grouped_fields(lines):
+    """Group adjacent entries of one type in generated DATA, in field order."""
+    out = []
+    start = 0
+    while start < len(lines):
+        head, sep, value = lines[start].partition(": ")
+        if head == "const":
+            head, sep, value = lines[start].rpartition(": ")
+        stop = start + 1
+        if sep and head != "return":
+            while stop < len(lines) and lines[stop].startswith(head + ": "):
+                stop += 1
+        fields = [line[len(head) + 2:] for line in lines[start:stop]]
+        if stop == start + 1:
+            out.append(lines[start])
+        elif all(name.isidentifier() for name in fields):
+            out.append(head + ": " + " ".join(fields))
+        else:
+            out.append(head + ":")
+            out.extend("    " + field for field in fields)
+        start = stop
+    return out
+
+
+def compact_aliases(lines):
+    """Group initialized references, leaving :: signatures in place."""
+    result = []
+    start = 0
+    while start < len(lines):
+        if not lines[start].startswith("@") or " := " not in lines[start]:
+            result.append(lines[start])
+            start += 1
+            continue
+        end = start + 1
+        while end < len(lines) and lines[end].startswith("@") and " := " in lines[end]:
+            end += 1
+        result.extend(grouped_fields(lines[start:end]))
+        start = end
+    return result
+
+
+def alias_rows(text):
+    """Keep original coordinates while exposing the type for each grouped reference."""
+    prefix = None
+    for line in text.splitlines():
+        if prefix and line.startswith(prefix[0] + "    "):
+            yield prefix[0] + prefix[1] + " " + line.strip()
+            continue
+        prefix = None
+        if line.lstrip().startswith("@") and line.endswith(":"):
+            prefix = (line[:len(line) - len(line.lstrip())], line.strip())
+            yield ""
+        else:
+            yield line
+
+
 def source_locations(text):
     """Index the generator's restricted declaration forms after normalization."""
     stack, locations = [], {}
-    for number, line in enumerate(text.splitlines(), 1):
+    for number, line in enumerate(alias_rows(text), 1):
         if not line.strip() or line.lstrip().startswith(("#", "---")):
             continue
         indent = len(line) - len(line.lstrip(" "))
@@ -954,12 +1010,12 @@ def grouped_sources(root, components, plans_by_component, project=None):
         indent = "    " * depth
         lines.extend(indent + value for value in current["before"])
         lines.append(indent + name + ":")
-        lines.extend(indent + "    " + value for value in (current["data"] or []))
+        lines.extend(indent + "    " + value for value in grouped_fields(current["data"] or []))
         if current["code"] is not None:
             lines.extend(indent + "    " + value for value in current["code"])
         for child, value in sorted(current["children"].items()):
             render(child, value, depth + 1, lines)
-        lines.extend(indent + "    " + value for value in current["after"])
+        lines.extend(indent + "    " + value for value in compact_aliases(current["after"]))
 
     for top, value in sorted(tree["children"].items()):
         lines = ["include: " + catalog.q(h) for h in sorted(headers[top])]

@@ -1,2 +1,2 @@
-@: address code\channel\libcorrect\create_viterbi27(num_decoded_bits)
-int: hasAddress address != 0
+@: address := code\channel\libcorrect\create_viterbi27(num_decoded_bits)
+int: hasAddress := address != 0

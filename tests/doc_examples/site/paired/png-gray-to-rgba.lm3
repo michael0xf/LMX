@@ -5,13 +5,15 @@ include: "../bindings/extensions/lodepng.lm2"
 PngGrayToRgba:
     return: int
     run:
-        []uchar: gray [0 85 170 255]
-        @uchar: png 0
-        @uchar: rgba 0
-        size_t: size 0
-        uint: width 0
-        uint: height 0
-        uint: error image\lodepng_encode_memory(@png @size @gray[0] 4 1 LodepngNative\LCT_GREY() 8)
+        []uchar: gray := [0 85 170 255]
+        @uchar:
+            png := 0
+            rgba := 0
+        size_t: size := 0
+        uint:
+            width := 0
+            height := 0
+            error := image\lodepng_encode_memory(@png @size @gray[0] 4 1 LodepngNative\LCT_GREY() 8)
         if: error != 0
             Standard\free(png)
             return: 1
@@ -27,8 +29,8 @@ PngGrayToRgba:
         if: error != 0
             Standard\free(rgba)
             return: 1
-        int: ok width = 4 && height = 1
-        uint: i 0
+        int: ok := width = 4 && height = 1
+        uint: i := 0
         while: i < 4
             if: rgba[4 * i] != gray[i] || rgba[4 * i + 1] != gray[i] || rgba[4 * i + 2] != gray[i] || rgba[4 * i + 3] != 255
                 ok := 0

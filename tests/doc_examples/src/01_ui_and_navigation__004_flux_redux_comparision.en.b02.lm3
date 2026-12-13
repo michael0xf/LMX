@@ -1,0 +1,21 @@
+Reducer:
+    int: state delta
+    return: int
+    reduce:
+        return: state + delta
+
+Store:
+    int:
+        state := 0
+        delta
+    dispatch:
+        node\int\state := Reducer\reduce(node\int\state delta)
+
+Demo:
+    return: int
+    run:
+        Store\int\state := 0
+        Store\dispatch(delta := 2)
+        int: previous := Store\int\state
+        Store\dispatch(delta := 3)
+        return: previous * 10 + Store\int\state

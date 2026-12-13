@@ -2,6 +2,6 @@ RecordChecksum:
     const: @: bytes
     return: uint32_t
     run:
-        uint32_t: initial 0
-        size_t: count 9
+        uint32_t: initial := 0
+        size_t: count := 9
         return: db\flash\flashdb\fdb_calc_crc32(initial bytes count)

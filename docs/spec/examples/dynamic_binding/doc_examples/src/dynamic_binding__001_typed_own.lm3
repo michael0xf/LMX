@@ -8,6 +8,5 @@ TypedInput:
 RunTypedOwn:
     return: int
     run:
-        int: x := 5
-        int: received := TypedInput\write()
+        int: x := 5, received := TypedInput\write()
         return: received * 10 + x

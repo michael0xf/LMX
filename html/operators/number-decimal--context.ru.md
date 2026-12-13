@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| decNumber | [Справка](../../docs/core_catalog/bindings/base_decnumber.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L3674) | Десятичная арифметика с явными контекстами точности, округления и состояния. |
-| mpdecimal | [Справка](../../docs/core_catalog/bindings/base_mpdecimal.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L6937) | Десятичная арифметика произвольной точности с явными контекстами округления и состояния. |
+| decNumber | [Справка](../../docs/core_catalog/bindings/base_decnumber.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L3673) | Десятичная арифметика с явными контекстами точности, округления и состояния. |
+| mpdecimal | [Справка](../../docs/core_catalog/bindings/base_mpdecimal.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L6981) | Десятичная арифметика произвольной точности с явными контекстами округления и состояния. |
 
 <a id="purpose-context"></a>
 ## Контексты, память и диагностика
@@ -27,9 +27,9 @@
 | `arg1` | В `decContext*` — изменяемый/читаемый контекст. В `TestSavedStatus` — ранее сохранённые флаги. |
 | `arg2`, `arg3` | Маска/сохраняемые флаги; `RestoreStatus` получает значение в `arg2` и маску в `arg3`. У `Default` `arg2` выбирает стандартный набор настроек. |
 
-- [`number\decimal\decContextZeroStatus`](../../docs/core_catalog/bindings/number.lm2#L6452)
+- [`number\decimal\decContextZeroStatus`](../../docs/core_catalog/bindings/number.lm2#L6458)
 
-  **Форма вызова [`decContextZeroStatus`](../../docs/core_catalog/bindings/number.lm2#L6452):**
+  **Форма вызова [`decContextZeroStatus`](../../docs/core_catalog/bindings/number.lm2#L6458):**
 
   ```lm2
   number\decimal\decnumber\decContextZeroStatus(input_arg1)
@@ -37,17 +37,17 @@
 
   **Реализация C:** [decContext.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-433)
 
-  Источник: [decContext.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-252) · [Адаптер LMX: number.lm2:6447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6447) · [decContext.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-428)
+  Источник: [decContext.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-252) · [Адаптер LMX: number.lm2:6453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6453) · [decContext.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-428)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_8f521121c6d065f1).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
-- [`number\decimal\decContextClearStatus`](../../docs/core_catalog/bindings/number.lm2#L4374)
+- [`number\decimal\decContextClearStatus`](../../docs/core_catalog/bindings/number.lm2#L4395)
 
   decContext подпрограммы
 
-  **Форма вызова [`decContextClearStatus`](../../docs/core_catalog/bindings/number.lm2#L4374):**
+  **Форма вызова [`decContextClearStatus`](../../docs/core_catalog/bindings/number.lm2#L4395):**
 
   ```lm2
   number\decimal\decnumber\decContextClearStatus(input_arg1 input_arg2)
@@ -55,15 +55,15 @@
 
   **Реализация C:** [decContext.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-54)
 
-  Источник: [decContext.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-236) · [Адаптер LMX: number.lm2:4365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4365) · [decContext.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-237) · [Адаптер LMX: number.lm2:4365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4365)
+  Источник: [decContext.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-236) · [Адаптер LMX: number.lm2:4386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4386) · [decContext.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-237) · [Адаптер LMX: number.lm2:4386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4386)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_e168a2c7676bcdcf).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
-- [`number\decimal\decContextDefault`](../../docs/core_catalog/bindings/number.lm2#L4360)
+- [`number\decimal\decContextDefault`](../../docs/core_catalog/bindings/number.lm2#L4381)
 
-  **Форма вызова [`decContextDefault`](../../docs/core_catalog/bindings/number.lm2#L4360):**
+  **Форма вызова [`decContextDefault`](../../docs/core_catalog/bindings/number.lm2#L4381):**
 
   ```lm2
   number\decimal\decnumber\decContextDefault(input_arg1 input_arg2)
@@ -71,15 +71,15 @@
 
   **Реализация C:** [decContext.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-72)
 
-  Источник: [decContext.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-238) · [Адаптер LMX: number.lm2:4352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4352) · [decContext.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-72)
+  Источник: [decContext.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-238) · [Адаптер LMX: number.lm2:4373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4373) · [decContext.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-72)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_b25d302a4f4d2d32).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
-- [`number\decimal\decContextRestoreStatus`](../../docs/core_catalog/bindings/number.lm2#L4424)
+- [`number\decimal\decContextRestoreStatus`](../../docs/core_catalog/bindings/number.lm2#L4444)
 
-  **Форма вызова [`decContextRestoreStatus`](../../docs/core_catalog/bindings/number.lm2#L4424):**
+  **Форма вызова [`decContextRestoreStatus`](../../docs/core_catalog/bindings/number.lm2#L4444):**
 
   ```lm2
   number\decimal\decnumber\decContextRestoreStatus(input_arg1 input_arg2 input_arg3)
@@ -87,15 +87,15 @@
 
   **Реализация C:** [decContext.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-165)
 
-  Источник: [decContext.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-241) · [Адаптер LMX: number.lm2:4414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4414) · [decContext.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-165)
+  Источник: [decContext.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-241) · [Адаптер LMX: number.lm2:4435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4435) · [decContext.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-165)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_59fc33ed9502cdf6).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
-- [`number\decimal\decContextSaveStatus`](../../docs/core_catalog/bindings/number.lm2#L4402)
+- [`number\decimal\decContextSaveStatus`](../../docs/core_catalog/bindings/number.lm2#L4423)
 
-  **Форма вызова [`decContextSaveStatus`](../../docs/core_catalog/bindings/number.lm2#L4402):**
+  **Форма вызова [`decContextSaveStatus`](../../docs/core_catalog/bindings/number.lm2#L4423):**
 
   ```lm2
   number\decimal\decnumber\decContextSaveStatus(input_arg1 input_arg2)
@@ -103,15 +103,15 @@
 
   **Реализация C:** [decContext.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-182)
 
-  Источник: [decContext.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-242) · [Адаптер LMX: number.lm2:4394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4394) · [decContext.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-182)
+  Источник: [decContext.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-242) · [Адаптер LMX: number.lm2:4415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4415) · [decContext.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-182)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_064ff5fc33edb5ac).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
-- [`number\decimal\decContextTestSavedStatus`](../../docs/core_catalog/bindings/number.lm2#L6528)
+- [`number\decimal\decContextTestSavedStatus`](../../docs/core_catalog/bindings/number.lm2#L6533)
 
-  **Форма вызова [`decContextTestSavedStatus`](../../docs/core_catalog/bindings/number.lm2#L6528):**
+  **Форма вызова [`decContextTestSavedStatus`](../../docs/core_catalog/bindings/number.lm2#L6533):**
 
   ```lm2
   number\decimal\decnumber\decContextTestSavedStatus(input_arg1 input_arg2)
@@ -119,15 +119,15 @@
 
   **Реализация C:** [decContext.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-407)
 
-  Источник: [decContext.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-250) · [Адаптер LMX: number.lm2:6521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6521) · [decContext.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-407)
+  Источник: [decContext.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-250) · [Адаптер LMX: number.lm2:6527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6527) · [decContext.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-407)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_29b390a260c00729).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
-- [`number\decimal\decContextTestStatus`](../../docs/core_catalog/bindings/number.lm2#L4409)
+- [`number\decimal\decContextTestStatus`](../../docs/core_catalog/bindings/number.lm2#L4430)
 
-  **Форма вызова [`decContextTestStatus`](../../docs/core_catalog/bindings/number.lm2#L4409):**
+  **Форма вызова [`decContextTestStatus`](../../docs/core_catalog/bindings/number.lm2#L4430):**
 
   ```lm2
   number\decimal\decnumber\decContextTestStatus(input_arg1 input_arg2)
@@ -147,7 +147,7 @@
 
   **Реализация C:** [decContext.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-421)
 
-  Источник: [decContext.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-251) · [Адаптер LMX: number.lm2:4394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4394) · [decContext.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-421)
+  Источник: [decContext.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-251) · [Адаптер LMX: number.lm2:4415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4415) · [decContext.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-421)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_fe75137035c1e9cb).
 
@@ -162,14 +162,13 @@
 SavedFlag:
     return: uint32_t
     run:
-        uint32_t: status := 5
-        uint32_t: mask := 1
+        uint32_t: status := 5, mask := 1
         return: number\decimal\decnumber\decContextTestSavedStatus(status mask)
 ```
 
 Результат 1 подтверждает, что этот флаг установлен. Для проверки второго из установленных битов подойдёт маска 4.
 
-[`decContextTestSavedStatus`](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_29b390a260c00729) · [Исходные данные](../../docs/core_catalog/bindings/base_decnumber.help.lm2#L52) · [Проверка вызова](../../docs/core_catalog/bindings/base_decnumber.help.lm2#L66)
+[`decContextTestSavedStatus`](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_29b390a260c00729) · [Исходные данные](../../docs/core_catalog/bindings/base_decnumber.help.lm2#L58) · [Проверка вызова](../../docs/core_catalog/bindings/base_decnumber.help.lm2#L72)
 
 **Практические примеры**
 
@@ -180,9 +179,9 @@ SavedFlag:
 
 **Аргументы:** `arg1`, `arg2` — В `Copy*`: `arg1` — назначение, `arg2` — источник. `Digits`/`Radix` читают `arg1`; `Version` вызывается без аргументов и возвращает строку версии.
 
-- [`number\decimal\decDoubleCopy`](../../docs/core_catalog/bindings/number.lm2#L4533)
+- [`number\decimal\decDoubleCopy`](../../docs/core_catalog/bindings/number.lm2#L4553)
 
-  **Форма вызова [`decDoubleCopy`](../../docs/core_catalog/bindings/number.lm2#L4533):**
+  **Форма вызова [`decDoubleCopy`](../../docs/core_catalog/bindings/number.lm2#L4553):**
 
   ```lm2
   number\decimal\decnumber\decDoubleCopy(input_arg1 input_arg2)
@@ -190,15 +189,15 @@ SavedFlag:
 
   **Реализация C:** [decBasic.c:1817 (decFloatCopy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1817)
 
-  Источник: [decDouble.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-122) · [Адаптер LMX: number.lm2:4519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4519) · [decBasic.c:1811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1811)
+  Источник: [decDouble.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-122) · [Адаптер LMX: number.lm2:4539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4539) · [decBasic.c:1811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1811)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_62b186fcc3abcae4).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
-- [`number\decimal\decDoubleCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4539)
+- [`number\decimal\decDoubleCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4559)
 
-  **Форма вызова [`decDoubleCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4539):**
+  **Форма вызова [`decDoubleCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4559):**
 
   ```lm2
   number\decimal\decnumber\decDoubleCopyAbs(input_arg1 input_arg2)
@@ -206,15 +205,15 @@ SavedFlag:
 
   **Реализация C:** [decBasic.c:1831 (decFloatCopyAbs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1831)
 
-  Источник: [decDouble.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-123) · [Адаптер LMX: number.lm2:4519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4519) · [decBasic.c:1825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1825)
+  Источник: [decDouble.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-123) · [Адаптер LMX: number.lm2:4539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4539) · [decBasic.c:1825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1825)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_29bc7fb87f8142ad).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
-- [`number\decimal\decDoubleCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4545)
+- [`number\decimal\decDoubleCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4565)
 
-  **Форма вызова [`decDoubleCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4545):**
+  **Форма вызова [`decDoubleCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4565):**
 
   ```lm2
   number\decimal\decnumber\decDoubleCopyNegate(input_arg1 input_arg2)
@@ -222,15 +221,15 @@ SavedFlag:
 
   **Реализация C:** [decBasic.c:1846 (decFloatCopyNegate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1846)
 
-  Источник: [decDouble.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-124) · [Адаптер LMX: number.lm2:4519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4519) · [decBasic.c:1840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1840)
+  Источник: [decDouble.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-124) · [Адаптер LMX: number.lm2:4539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4539) · [decBasic.c:1840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1840)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_7bf8ed02a46de527).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
-- [`number\decimal\decDoubleDigits`](../../docs/core_catalog/bindings/number.lm2#L6188)
+- [`number\decimal\decDoubleDigits`](../../docs/core_catalog/bindings/number.lm2#L6195)
 
-  **Форма вызова [`decDoubleDigits`](../../docs/core_catalog/bindings/number.lm2#L6188):**
+  **Форма вызова [`decDoubleDigits`](../../docs/core_catalog/bindings/number.lm2#L6195):**
 
   ```lm2
   number\decimal\decnumber\decDoubleDigits(input_arg1)
@@ -238,15 +237,15 @@ SavedFlag:
 
   **Реализация C:** [decBasic.c:1891 (decFloatDigits)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1891)
 
-  Источник: [decDouble.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-130) · [Адаптер LMX: number.lm2:6183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183) · [decBasic.c:1891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1891)
+  Источник: [decDouble.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-130) · [Адаптер LMX: number.lm2:6190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6190) · [decBasic.c:1891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1891)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_7d69e9d849e87b9c).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
-- [`number\decimal\decDoubleRadix`](../../docs/core_catalog/bindings/number.lm2#L6264)
+- [`number\decimal\decDoubleRadix`](../../docs/core_catalog/bindings/number.lm2#L6271)
 
-  **Форма вызова [`decDoubleRadix`](../../docs/core_catalog/bindings/number.lm2#L6264):**
+  **Форма вызова [`decDoubleRadix`](../../docs/core_catalog/bindings/number.lm2#L6271):**
 
   ```lm2
   number\decimal\decnumber\decDoubleRadix(input_arg1)
@@ -254,15 +253,15 @@ SavedFlag:
 
   **Реализация C:** [decCommon.c:1142 (decFloatRadix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1142)
 
-  Источник: [decDouble.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-145) · [Адаптер LMX: number.lm2:6183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183) · [decCommon.c:1140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1140)
+  Источник: [decDouble.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-145) · [Адаптер LMX: number.lm2:6190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6190) · [decCommon.c:1140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1140)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_20fbfc867f74baea).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
-- [`number\decimal\decDoubleVersion`](../../docs/core_catalog/bindings/number.lm2#L6114)
+- [`number\decimal\decDoubleVersion`](../../docs/core_catalog/bindings/number.lm2#L6122)
 
-  **Форма вызова [`decDoubleVersion`](../../docs/core_catalog/bindings/number.lm2#L6114):**
+  **Форма вызова [`decDoubleVersion`](../../docs/core_catalog/bindings/number.lm2#L6122):**
 
   ```lm2
   number\decimal\decnumber\decDoubleVersion()
@@ -282,7 +281,7 @@ SavedFlag:
 
   **Реализация C:** [decCommon.c:1748 (decFloatVersion)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1748)
 
-  Источник: [decDouble.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-147) · [Адаптер LMX: number.lm2:6109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6109)
+  Источник: [decDouble.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-147) · [Адаптер LMX: number.lm2:6117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6117)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_4f60a11ef1901a7d).
 
@@ -299,9 +298,9 @@ SavedFlag:
 | `prec`, `ctx` | Точность в десятичных цифрах и контекст с округлением, пределами экспоненты и флагами состояния. |
 | `status` | Место для флагов результата у quiet-форм `mpd_q*`; обычные формы обновляют состояние контекста. |
 
-- [`number\decimal\decNumberCopy`](../../docs/core_catalog/bindings/number.lm2#L4957)
+- [`number\decimal\decNumberCopy`](../../docs/core_catalog/bindings/number.lm2#L4973)
 
-  **Форма вызова [`decNumberCopy`](../../docs/core_catalog/bindings/number.lm2#L4957):**
+  **Форма вызова [`decNumberCopy`](../../docs/core_catalog/bindings/number.lm2#L4973):**
 
   ```lm2
   number\decimal\decnumber\decNumberCopy(input_arg1 input_arg2)
@@ -309,15 +308,15 @@ SavedFlag:
 
   **Реализация C:** [decNumber.c:3350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3350)
 
-  Источник: [decNumber.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-153) · [Адаптер LMX: number.lm2:4950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4950) · [decNumber.c:3342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3342)
+  Источник: [decNumber.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-153) · [Адаптер LMX: number.lm2:4966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4966) · [decNumber.c:3342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3342)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_567ad1de010d57de).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
-- [`number\decimal\decNumberCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4963)
+- [`number\decimal\decNumberCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4979)
 
-  **Форма вызова [`decNumberCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4963):**
+  **Форма вызова [`decNumberCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4979):**
 
   ```lm2
   number\decimal\decnumber\decNumberCopyAbs(input_arg1 input_arg2)
@@ -325,15 +324,15 @@ SavedFlag:
 
   **Реализация C:** [decNumber.c:3390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3390)
 
-  Источник: [decNumber.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-154) · [Адаптер LMX: number.lm2:4950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4950) · [decNumber.c:3383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3383)
+  Источник: [decNumber.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-154) · [Адаптер LMX: number.lm2:4966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4966) · [decNumber.c:3383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3383)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_5a86896751c0e88c).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
-- [`number\decimal\decNumberCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4969)
+- [`number\decimal\decNumberCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4985)
 
-  **Форма вызова [`decNumberCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4969):**
+  **Форма вызова [`decNumberCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4985):**
 
   ```lm2
   number\decimal\decnumber\decNumberCopyNegate(input_arg1 input_arg2)
@@ -341,15 +340,15 @@ SavedFlag:
 
   **Реализация C:** [decNumber.c:3411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3411)
 
-  Источник: [decNumber.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-155) · [Адаптер LMX: number.lm2:4950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4950) · [decNumber.c:3404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3404)
+  Источник: [decNumber.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-155) · [Адаптер LMX: number.lm2:4966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4966) · [decNumber.c:3404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3404)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_3b45f7cde7459643).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
-- [`number\decimal\decNumberVersion`](../../docs/core_catalog/bindings/number.lm2#L6119)
+- [`number\decimal\decNumberVersion`](../../docs/core_catalog/bindings/number.lm2#L6127)
 
-  **Форма вызова [`decNumberVersion`](../../docs/core_catalog/bindings/number.lm2#L6119):**
+  **Форма вызова [`decNumberVersion`](../../docs/core_catalog/bindings/number.lm2#L6127):**
 
   ```lm2
   number\decimal\decnumber\decNumberVersion()
@@ -357,17 +356,17 @@ SavedFlag:
 
   **Реализация C:** [decNumber.c:3573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3573)
 
-  Источник: [decNumber.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-161) · [Адаптер LMX: number.lm2:6109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6109)
+  Источник: [decNumber.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-161) · [Адаптер LMX: number.lm2:6117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6117)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_3ce24317240c3f25).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
-- [`number\decimal\alloc`](../../docs/core_catalog/bindings/number.lm2#L10622)
+- [`number\decimal\alloc`](../../docs/core_catalog/bindings/number.lm2#L10640)
 
   malloc с проверкой переполнения
 
-  **Форма вызова [`mpd_alloc`](../../docs/core_catalog/bindings/number.lm2#L10622):**
+  **Форма вызова [`mpd_alloc`](../../docs/core_catalog/bindings/number.lm2#L10640):**
 
   ```lm2
   number\decimal\mpdecimal\alloc(input_nmemb input_size)
@@ -375,15 +374,15 @@ SavedFlag:
 
   **Реализация C:** [mpalloc.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-81)
 
-  Источник: [mpalloc.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-79) · [mpdecimal.h.in:780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-780) · [Адаптер LMX: number.lm2:10614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10614)
+  Источник: [mpalloc.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-79) · [mpdecimal.h.in:780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-780) · [Адаптер LMX: number.lm2:10633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10633)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_5b44749eaae8e04f).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\basiccontext`](../../docs/core_catalog/bindings/number.lm2#L11172)
+- [`number\decimal\basiccontext`](../../docs/core_catalog/bindings/number.lm2#L11197)
 
-  **Форма вызова [`mpd_basiccontext`](../../docs/core_catalog/bindings/number.lm2#L11172):**
+  **Форма вызова [`mpd_basiccontext`](../../docs/core_catalog/bindings/number.lm2#L11197):**
 
   ```lm2
   number\decimal\mpdecimal\basiccontext(input_ctx)
@@ -391,17 +390,17 @@ SavedFlag:
 
   **Реализация C:** [context.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=ru#line-114)
 
-  Источник: [mpdecimal.h.in:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-273) · [Адаптер LMX: number.lm2:11167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11167) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-203) · [Адаптер LMX: number.lm2:11167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11167)
+  Источник: [mpdecimal.h.in:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-273) · [Адаптер LMX: number.lm2:11192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11192) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-203) · [Адаптер LMX: number.lm2:11192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11192)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_1fa56f95eb64471d).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\calloc`](../../docs/core_catalog/bindings/number.lm2#L10629)
+- [`number\decimal\calloc`](../../docs/core_catalog/bindings/number.lm2#L10647)
 
   calloc с проверкой переполнения
 
-  **Форма вызова [`mpd_calloc`](../../docs/core_catalog/bindings/number.lm2#L10629):**
+  **Форма вызова [`mpd_calloc`](../../docs/core_catalog/bindings/number.lm2#L10647):**
 
   ```lm2
   number\decimal\mpdecimal\calloc(input_nmemb input_size)
@@ -409,17 +408,17 @@ SavedFlag:
 
   **Реализация C:** [mpalloc.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-95)
 
-  Источник: [mpalloc.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-93) · [mpdecimal.h.in:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-781) · [Адаптер LMX: number.lm2:10614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10614)
+  Источник: [mpalloc.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-93) · [mpdecimal.h.in:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-781) · [Адаптер LMX: number.lm2:10633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10633)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_c6b7d5595383d43f).
 
   **По теме:** [DevDocs: calloc (связанная операция C)](https://devdocs.io/c/memory/calloc) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\callocfunc_em`](../../docs/core_catalog/bindings/number.lm2#L11329)
+- [`number\decimal\callocfunc_em`](../../docs/core_catalog/bindings/number.lm2#L11353)
 
   эмулировать calloc, если он недоступен
 
-  **Форма вызова [`mpd_callocfunc_em`](../../docs/core_catalog/bindings/number.lm2#L11329):**
+  **Форма вызова [`mpd_callocfunc_em`](../../docs/core_catalog/bindings/number.lm2#L11353):**
 
   ```lm2
   number\decimal\mpdecimal\callocfunc_em(input_nmemb input_size)
@@ -427,17 +426,17 @@ SavedFlag:
 
   **Реализация C:** [mpalloc.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-56)
 
-  Источник: [mpalloc.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-54) · [mpdecimal.h.in:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-778) · [Адаптер LMX: number.lm2:11321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11321)
+  Источник: [mpalloc.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-54) · [mpdecimal.h.in:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-778) · [Адаптер LMX: number.lm2:11346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11346)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_bedc06eac1fdc8ca).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\clear_flags`](../../docs/core_catalog/bindings/number.lm2#L11216)
+- [`number\decimal\clear_flags`](../../docs/core_catalog/bindings/number.lm2#L11241)
 
   Очистить flag, сохранив атрибуты memory.
 
-  **Форма вызова [`mpd_clear_flags`](../../docs/core_catalog/bindings/number.lm2#L11216):**
+  **Форма вызова [`mpd_clear_flags`](../../docs/core_catalog/bindings/number.lm2#L11241):**
 
   ```lm2
   number\decimal\mpdecimal\clear_flags(input_result)
@@ -445,15 +444,15 @@ SavedFlag:
 
   **Реализация C:** [mpdecimal.c:725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-725)
 
-  Источник: [mpdecimal.c:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-723) · [mpdecimal.h.in:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-749) · [Адаптер LMX: number.lm2:11210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11210)
+  Источник: [mpdecimal.c:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-723) · [mpdecimal.h.in:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-749) · [Адаптер LMX: number.lm2:11235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11235)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_3ab4989bee4c367e).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\copy`](../../docs/core_catalog/bindings/number.lm2#L9768)
+- [`number\decimal\copy`](../../docs/core_catalog/bindings/number.lm2#L9788)
 
-  **Форма вызова [`mpd_copy`](../../docs/core_catalog/bindings/number.lm2#L9768):**
+  **Форма вызова [`mpd_copy`](../../docs/core_catalog/bindings/number.lm2#L9788):**
 
   ```lm2
   number\decimal\mpdecimal\copy(input_result input_a input_ctx)
@@ -461,15 +460,15 @@ SavedFlag:
 
   **Реализация C:** [mpsignal.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-332)
 
-  Источник: [mpdecimal.h.in:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-582) · [Адаптер LMX: number.lm2:9730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-9730) · [mpsignal.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-332)
+  Источник: [mpdecimal.h.in:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-582) · [Адаптер LMX: number.lm2:9750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-9750) · [mpsignal.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-332)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_b98bc7f7cfa2925c).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\copy_abs`](../../docs/core_catalog/bindings/number.lm2#L9777)
+- [`number\decimal\copy_abs`](../../docs/core_catalog/bindings/number.lm2#L9797)
 
-  **Форма вызова [`mpd_copy_abs`](../../docs/core_catalog/bindings/number.lm2#L9777):**
+  **Форма вызова [`mpd_copy_abs`](../../docs/core_catalog/bindings/number.lm2#L9797):**
 
   ```lm2
   number\decimal\mpdecimal\copy_abs(input_result input_a input_ctx)
@@ -477,17 +476,17 @@ SavedFlag:
 
   **Реализация C:** [mpsignal.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-347)
 
-  Источник: [mpdecimal.h.in:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-584) · [Адаптер LMX: number.lm2:9730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-9730) · [mpsignal.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-347)
+  Источник: [mpdecimal.h.in:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-584) · [Адаптер LMX: number.lm2:9750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-9750) · [mpsignal.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-347)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_c9321b91f625da4d).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\copy_flags`](../../docs/core_catalog/bindings/number.lm2#L8034)
+- [`number\decimal\copy_flags`](../../docs/core_catalog/bindings/number.lm2#L8075)
 
   Копировать flag, сохраняя атрибуты результата в memory.
 
-  **Форма вызова [`mpd_copy_flags`](../../docs/core_catalog/bindings/number.lm2#L8034):**
+  **Форма вызова [`mpd_copy_flags`](../../docs/core_catalog/bindings/number.lm2#L8075):**
 
   ```lm2
   number\decimal\mpdecimal\copy_flags(input_result input_a)
@@ -495,15 +494,15 @@ SavedFlag:
 
   **Реализация C:** [mpdecimal.c:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-740)
 
-  Источник: [mpdecimal.c:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-738) · [mpdecimal.h.in:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-751) · [Адаптер LMX: number.lm2:8025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-8025)
+  Источник: [mpdecimal.c:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-738) · [mpdecimal.h.in:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-751) · [Адаптер LMX: number.lm2:8066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-8066)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_3e9e565af4d31c34).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\copy_negate`](../../docs/core_catalog/bindings/number.lm2#L9786)
+- [`number\decimal\copy_negate`](../../docs/core_catalog/bindings/number.lm2#L9806)
 
-  **Форма вызова [`mpd_copy_negate`](../../docs/core_catalog/bindings/number.lm2#L9786):**
+  **Форма вызова [`mpd_copy_negate`](../../docs/core_catalog/bindings/number.lm2#L9806):**
 
   ```lm2
   number\decimal\mpdecimal\copy_negate(input_result input_a input_ctx)
@@ -511,15 +510,15 @@ SavedFlag:
 
   **Реализация C:** [mpsignal.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-356)
 
-  Источник: [mpdecimal.h.in:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-585) · [Адаптер LMX: number.lm2:9730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-9730) · [mpsignal.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-356)
+  Источник: [mpdecimal.h.in:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-585) · [Адаптер LMX: number.lm2:9750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-9750) · [mpsignal.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-356)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_547d9548bddad85a).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\defaultcontext`](../../docs/core_catalog/bindings/number.lm2#L11178)
+- [`number\decimal\defaultcontext`](../../docs/core_catalog/bindings/number.lm2#L11203)
 
-  **Форма вызова [`mpd_defaultcontext`](../../docs/core_catalog/bindings/number.lm2#L11178):**
+  **Форма вызова [`mpd_defaultcontext`](../../docs/core_catalog/bindings/number.lm2#L11203):**
 
   ```lm2
   number\decimal\mpdecimal\defaultcontext(input_ctx)
@@ -527,17 +526,17 @@ SavedFlag:
 
   **Реализация C:** [context.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=ru#line-100)
 
-  Источник: [mpdecimal.h.in:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-272) · [Адаптер LMX: number.lm2:11167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11167) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-203) · [Адаптер LMX: number.lm2:11167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11167)
+  Источник: [mpdecimal.h.in:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-272) · [Адаптер LMX: number.lm2:11192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11192) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-203) · [Адаптер LMX: number.lm2:11192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11192)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_65243e90af971d6b).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\del`](../../docs/core_catalog/bindings/number.lm2#L11206)
+- [`number\decimal\del`](../../docs/core_catalog/bindings/number.lm2#L11231)
 
   Бесплатная десятичная дробь
 
-  **Форма вызова [`mpd_del`](../../docs/core_catalog/bindings/number.lm2#L11206):**
+  **Форма вызова [`mpd_del`](../../docs/core_catalog/bindings/number.lm2#L11231):**
 
   ```lm2
   number\decimal\mpdecimal\del(input_dec)
@@ -545,15 +544,15 @@ SavedFlag:
 
   **Реализация C:** [mpdecimal.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-463)
 
-  Источник: [mpdecimal.c:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-461) · [mpdecimal.h.in:788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-788) · [Адаптер LMX: number.lm2:11200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11200)
+  Источник: [mpdecimal.c:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-461) · [mpdecimal.h.in:788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-788) · [Адаптер LMX: number.lm2:11225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11225)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_61aef8140fda7f80).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\dflt_traphandler`](../../docs/core_catalog/bindings/number.lm2#L11152)
+- [`number\decimal\dflt_traphandler`](../../docs/core_catalog/bindings/number.lm2#L11177)
 
-  **Форма вызова [`mpd_dflt_traphandler`](../../docs/core_catalog/bindings/number.lm2#L11152):**
+  **Форма вызова [`mpd_dflt_traphandler`](../../docs/core_catalog/bindings/number.lm2#L11177):**
 
   ```lm2
   number\decimal\mpdecimal\dflt_traphandler(input_arg1)
@@ -561,17 +560,17 @@ SavedFlag:
 
   **Реализация C:** [context.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=ru#line-36)
 
-  Источник: [mpdecimal.h.in:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-266) · [Адаптер LMX: number.lm2:11147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11147) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-203) · [Адаптер LMX: number.lm2:11147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11147)
+  Источник: [mpdecimal.h.in:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-266) · [Адаптер LMX: number.lm2:11172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11172) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-203) · [Адаптер LMX: number.lm2:11172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11172)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_89dbb5502f148d02).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\etiny`](../../docs/core_catalog/bindings/number.lm2#L10833)
+- [`number\decimal\etiny`](../../docs/core_catalog/bindings/number.lm2#L10859)
 
   Этини
 
-  **Форма вызова [`mpd_etiny`](../../docs/core_catalog/bindings/number.lm2#L10833):**
+  **Форма вызова [`mpd_etiny`](../../docs/core_catalog/bindings/number.lm2#L10859):**
 
   ```lm2
   number\decimal\mpdecimal\etiny(input_ctx)
@@ -579,17 +578,17 @@ SavedFlag:
 
   **Реализация C:** [mpdecimal.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-208)
 
-  Источник: [mpdecimal.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-206) · [mpdecimal.h.in:679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-679) · [Адаптер LMX: number.lm2:10826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10826)
+  Источник: [mpdecimal.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-206) · [mpdecimal.h.in:679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-679) · [Адаптер LMX: number.lm2:10852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10852)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_4d622cdac52ff6a9).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\etop`](../../docs/core_catalog/bindings/number.lm2#L10840)
+- [`number\decimal\etop`](../../docs/core_catalog/bindings/number.lm2#L10866)
 
   Etop: используется для складывания с зажимом IEEE.
 
-  **Форма вызова [`mpd_etop`](../../docs/core_catalog/bindings/number.lm2#L10840):**
+  **Форма вызова [`mpd_etop`](../../docs/core_catalog/bindings/number.lm2#L10866):**
 
   ```lm2
   number\decimal\mpdecimal\etop(input_ctx)
@@ -597,15 +596,15 @@ SavedFlag:
 
   **Реализация C:** [mpdecimal.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-215)
 
-  Источник: [mpdecimal.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-213) · [mpdecimal.h.in:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-680) · [Адаптер LMX: number.lm2:10826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10826)
+  Источник: [mpdecimal.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-213) · [mpdecimal.h.in:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-680) · [Адаптер LMX: number.lm2:10852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10852)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_9af891476ec58b63).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\init`](../../docs/core_catalog/bindings/number.lm2#L7454)
+- [`number\decimal\init`](../../docs/core_catalog/bindings/number.lm2#L7495)
 
-  **Форма вызова [`mpd_init`](../../docs/core_catalog/bindings/number.lm2#L7454):**
+  **Форма вызова [`mpd_init`](../../docs/core_catalog/bindings/number.lm2#L7495):**
 
   ```lm2
   number\decimal\mpdecimal\init(input_ctx input_prec)
@@ -613,17 +612,17 @@ SavedFlag:
 
   **Реализация C:** [context.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=ru#line-67)
 
-  Источник: [mpdecimal.h.in:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-269) · [Адаптер LMX: number.lm2:7447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-7447) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-203) · [Адаптер LMX: number.lm2:7447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-7447)
+  Источник: [mpdecimal.h.in:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-269) · [Адаптер LMX: number.lm2:7488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-7488) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-203) · [Адаптер LMX: number.lm2:7488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-7488)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_a6f52e7342ecca20).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\lsd`](../../docs/core_catalog/bindings/number.lm2#L10747)
+- [`number\decimal\lsd`](../../docs/core_catalog/bindings/number.lm2#L10773)
 
   младшая значащая цифра слова
 
-  **Форма вызова [`mpd_lsd`](../../docs/core_catalog/bindings/number.lm2#L10747):**
+  **Форма вызова [`mpd_lsd`](../../docs/core_catalog/bindings/number.lm2#L10773):**
 
   ```lm2
   number\decimal\mpdecimal\lsd(input_word)
@@ -638,17 +637,17 @@ SavedFlag:
 
   **Реализация C:** [mpdecimal.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-240)
 
-  Источник: [mpdecimal.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-238) · [mpdecimal.h.in:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-685) · [Адаптер LMX: number.lm2:10740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10740)
+  Источник: [mpdecimal.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-238) · [mpdecimal.h.in:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-685) · [Адаптер LMX: number.lm2:10766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10766)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_acb9bf6efca24a86).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\msd`](../../docs/core_catalog/bindings/number.lm2#L10754)
+- [`number\decimal\msd`](../../docs/core_catalog/bindings/number.lm2#L10780)
 
   самая значащая цифра слова
 
-  **Форма вызова [`mpd_msd`](../../docs/core_catalog/bindings/number.lm2#L10754):**
+  **Форма вызова [`mpd_msd`](../../docs/core_catalog/bindings/number.lm2#L10780):**
 
   ```lm2
   number\decimal\mpdecimal\msd(input_word)
@@ -663,17 +662,17 @@ SavedFlag:
 
   **Реализация C:** [mpdecimal.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-230)
 
-  Источник: [mpdecimal.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-228) · [mpdecimal.h.in:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-683) · [Адаптер LMX: number.lm2:10740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10740)
+  Источник: [mpdecimal.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-228) · [mpdecimal.h.in:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-683) · [Адаптер LMX: number.lm2:10766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10766)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_751febe7d1019078).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\msword`](../../docs/core_catalog/bindings/number.lm2#L11122)
+- [`number\decimal\msword`](../../docs/core_catalog/bindings/number.lm2#L11147)
 
   Самое значимое слово
 
-  **Форма вызова [`mpd_msword`](../../docs/core_catalog/bindings/number.lm2#L11122):**
+  **Форма вызова [`mpd_msword`](../../docs/core_catalog/bindings/number.lm2#L11147):**
 
   ```lm2
   number\decimal\mpdecimal\msword(input_dec)
@@ -681,17 +680,17 @@ SavedFlag:
 
   **Реализация C:** [mpdecimal.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-222)
 
-  Источник: [mpdecimal.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-220) · [mpdecimal.h.in:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-681) · [Адаптер LMX: number.lm2:11115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11115)
+  Источник: [mpdecimal.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-220) · [mpdecimal.h.in:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-681) · [Адаптер LMX: number.lm2:11140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11140)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_e04b279200f89c9e).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\new`](../../docs/core_catalog/bindings/number.lm2#L11163)
+- [`number\decimal\new`](../../docs/core_catalog/bindings/number.lm2#L11188)
 
   Выделите новую десятичную дробь. Вызывающий абонент может проверить NULL или MPD_Malloc_error. Вызывается при ошибке.
 
-  **Форма вызова [`mpd_new`](../../docs/core_catalog/bindings/number.lm2#L11163):**
+  **Форма вызова [`mpd_new`](../../docs/core_catalog/bindings/number.lm2#L11188):**
 
   ```lm2
   number\decimal\mpdecimal\new(input_ctx)
@@ -699,17 +698,17 @@ SavedFlag:
 
   **Реализация C:** [mpalloc.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-189)
 
-  Источник: [mpalloc.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-186) · [mpdecimal.h.in:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-786) · [Адаптер LMX: number.lm2:11156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11156)
+  Источник: [mpalloc.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-186) · [mpdecimal.h.in:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-786) · [Адаптер LMX: number.lm2:11181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11181)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_a5ecc508be7676bd).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\qcopy`](../../docs/core_catalog/bindings/number.lm2#L9950)
+- [`number\decimal\qcopy`](../../docs/core_catalog/bindings/number.lm2#L9970)
 
   Скопируйте десятичную дробь. В случае ошибки статус устанавливается на MPD_Malloc_error.
 
-  **Форма вызова [`mpd_qcopy`](../../docs/core_catalog/bindings/number.lm2#L9950):**
+  **Форма вызова [`mpd_qcopy`](../../docs/core_catalog/bindings/number.lm2#L9970):**
 
   ```lm2
   number\decimal\mpdecimal\qcopy(input_result input_a input_status)
@@ -717,17 +716,17 @@ SavedFlag:
 
   **Реализация C:** [mpdecimal.c:2001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-2001)
 
-  Источник: [mpdecimal.c:1997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1997) · [mpdecimal.h.in:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-438) · [Адаптер LMX: number.lm2:9938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-9938)
+  Источник: [mpdecimal.c:1997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1997) · [mpdecimal.h.in:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-438) · [Адаптер LMX: number.lm2:9958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-9958)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_9b320d3db0ab648d).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\qcopy_abs`](../../docs/core_catalog/bindings/number.lm2#L9960)
+- [`number\decimal\qcopy_abs`](../../docs/core_catalog/bindings/number.lm2#L9980)
 
   Скопируйте десятичную дробь и установите положительный знак. В случае ошибки статус устанавливается на MPD_Malloc_error.
 
-  **Форма вызова [`mpd_qcopy_abs`](../../docs/core_catalog/bindings/number.lm2#L9960):**
+  **Форма вызова [`mpd_qcopy_abs`](../../docs/core_catalog/bindings/number.lm2#L9980):**
 
   ```lm2
   number\decimal\mpdecimal\qcopy_abs(input_result input_a input_status)
@@ -735,17 +734,17 @@ SavedFlag:
 
   **Реализация C:** [mpdecimal.c:2080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-2080)
 
-  Источник: [mpdecimal.c:2075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-2075) · [mpdecimal.h.in:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-441) · [Адаптер LMX: number.lm2:9938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-9938)
+  Источник: [mpdecimal.c:2075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-2075) · [mpdecimal.h.in:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-441) · [Адаптер LMX: number.lm2:9958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-9958)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_c5a62eca2e305b12).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\qcopy_cxx`](../../docs/core_catalog/bindings/number.lm2#L8021)
+- [`number\decimal\qcopy_cxx`](../../docs/core_catalog/bindings/number.lm2#L8062)
 
   То же, что mpd_qcopy, но в случае ошибки не присваивайте результату значение NaN.
 
-  **Форма вызова [`mpd_qcopy_cxx`](../../docs/core_catalog/bindings/number.lm2#L8021):**
+  **Форма вызова [`mpd_qcopy_cxx`](../../docs/core_catalog/bindings/number.lm2#L8062):**
 
   ```lm2
   number\decimal\mpdecimal\qcopy_cxx(input_result input_a)
@@ -753,17 +752,17 @@ SavedFlag:
 
   **Реализация C:** [mpdecimal.c:2020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-2020)
 
-  Источник: [mpdecimal.c:2018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-2018) · [mpdecimal.h.in:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-439) · [Адаптер LMX: number.lm2:8011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-8011)
+  Источник: [mpdecimal.c:2018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-2018) · [mpdecimal.h.in:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-439) · [Адаптер LMX: number.lm2:8052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-8052)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_8659fee3d7ef72f3).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\qcopy_negate`](../../docs/core_catalog/bindings/number.lm2#L9970)
+- [`number\decimal\qcopy_negate`](../../docs/core_catalog/bindings/number.lm2#L9990)
 
   Скопируйте десятичную дробь и отмените знак. В случае ошибки статус устанавливается на MPD_Malloc_error.
 
-  **Форма вызова [`mpd_qcopy_negate`](../../docs/core_catalog/bindings/number.lm2#L9970):**
+  **Форма вызова [`mpd_qcopy_negate`](../../docs/core_catalog/bindings/number.lm2#L9990):**
 
   ```lm2
   number\decimal\mpdecimal\qcopy_negate(input_result input_a input_status)
@@ -771,17 +770,17 @@ SavedFlag:
 
   **Реализация C:** [mpdecimal.c:2094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-2094)
 
-  Источник: [mpdecimal.c:2089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-2089) · [mpdecimal.h.in:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-442) · [Адаптер LMX: number.lm2:9938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-9938)
+  Источник: [mpdecimal.c:2089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-2089) · [mpdecimal.h.in:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-442) · [Адаптер LMX: number.lm2:9958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-9958)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_75203af1e97af0bd).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\qcopy_sign`](../../docs/core_catalog/bindings/number.lm2#L9709)
+- [`number\decimal\qcopy_sign`](../../docs/core_catalog/bindings/number.lm2#L9729)
 
   Скопируйте десятичную дробь, установив знак первого операнда на знак второго операнда. В случае ошибки статус устанавливается на MPD_Malloc_error.
 
-  **Форма вызова [`mpd_qcopy_sign`](../../docs/core_catalog/bindings/number.lm2#L9709):**
+  **Форма вызова [`mpd_qcopy_sign`](../../docs/core_catalog/bindings/number.lm2#L9729):**
 
   ```lm2
   number\decimal\mpdecimal\qcopy_sign(input_result input_a input_b input_status)
@@ -789,17 +788,17 @@ SavedFlag:
 
   **Реализация C:** [mpdecimal.c:2108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-2108)
 
-  Источник: [mpdecimal.c:2103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-2103) · [mpdecimal.h.in:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-443) · [Адаптер LMX: number.lm2:9694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-9694)
+  Источник: [mpdecimal.c:2103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-2103) · [mpdecimal.h.in:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-443) · [Адаптер LMX: number.lm2:9715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-9715)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_149f4d77a49a1627).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\qncopy`](../../docs/core_catalog/bindings/number.lm2#L10897)
+- [`number\decimal\qncopy`](../../docs/core_catalog/bindings/number.lm2#L10923)
 
   Верните вновь выделенную копию операнда. В случае ошибки статус устанавливается на MPD_Malloc_error, а return value — NULL.
 
-  **Форма вызова [`mpd_qncopy`](../../docs/core_catalog/bindings/number.lm2#L10897):**
+  **Форма вызова [`mpd_qncopy`](../../docs/core_catalog/bindings/number.lm2#L10923):**
 
   ```lm2
   number\decimal\mpdecimal\qncopy(input_a)
@@ -807,17 +806,17 @@ SavedFlag:
 
   **Реализация C:** [mpdecimal.c:2059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-2059)
 
-  Источник: [mpdecimal.c:2054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-2054) · [mpdecimal.h.in:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-440) · [Адаптер LMX: number.lm2:10889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10889)
+  Источник: [mpdecimal.c:2054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-2054) · [mpdecimal.h.in:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-440) · [Адаптер LMX: number.lm2:10915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10915)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_19c3ecc32242fd28).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\qnew`](../../docs/core_catalog/bindings/number.lm2#L10799)
+- [`number\decimal\qnew`](../../docs/core_catalog/bindings/number.lm2#L10825)
 
   Выделите новую десятичную дробь с коэффициентом длины MPD_MINALLOC. В случае ошибки return value — NULL.
 
-  **Форма вызова [`mpd_qnew`](../../docs/core_catalog/bindings/number.lm2#L10799):**
+  **Форма вызова [`mpd_qnew`](../../docs/core_catalog/bindings/number.lm2#L10825):**
 
   ```lm2
   number\decimal\mpdecimal\qnew()
@@ -825,17 +824,17 @@ SavedFlag:
 
   **Реализация C:** [mpalloc.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-181)
 
-  Источник: [mpalloc.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-178) · [mpdecimal.h.in:785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-785) · [Адаптер LMX: number.lm2:10793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10793)
+  Источник: [mpalloc.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-178) · [mpdecimal.h.in:785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-785) · [Адаптер LMX: number.lm2:10819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10819)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_b31e30c78061e850).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\qnew_size`](../../docs/core_catalog/bindings/number.lm2#L10705)
+- [`number\decimal\qnew_size`](../../docs/core_catalog/bindings/number.lm2#L10725)
 
   Выделите новую десятичную дробь с коэффициентом длины 'nwords'. В случае ошибки return value — NULL.
 
-  **Форма вызова [`mpd_qnew_size`](../../docs/core_catalog/bindings/number.lm2#L10705):**
+  **Форма вызова [`mpd_qnew_size`](../../docs/core_catalog/bindings/number.lm2#L10725):**
 
   ```lm2
   number\decimal\mpdecimal\qnew_size(input_nwords)
@@ -855,17 +854,17 @@ SavedFlag:
 
   **Реализация C:** [mpalloc.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-152)
 
-  Источник: [mpalloc.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-149) · [mpdecimal.h.in:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-787) · [Адаптер LMX: number.lm2:10699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10699)
+  Источник: [mpalloc.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-149) · [mpdecimal.h.in:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-787) · [Адаптер LMX: number.lm2:10719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10719)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_745e861197f94930).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\qresize`](../../docs/core_catalog/bindings/number.lm2#L7893)
+- [`number\decimal\qresize`](../../docs/core_catalog/bindings/number.lm2#L7934)
 
   Измените размер коэффициента. Существующие данные до 'nwords' остаются нетронутыми. В случае успеха верните 1, в противном случае — 0.
 
-  **Форма вызова [`mpd_qresize`](../../docs/core_catalog/bindings/number.lm2#L7893):**
+  **Форма вызова [`mpd_qresize`](../../docs/core_catalog/bindings/number.lm2#L7934):**
 
   ```lm2
   number\decimal\mpdecimal\qresize(input_result input_nwords input_status)
@@ -897,17 +896,17 @@ SavedFlag:
 
   **Реализация C:** [mpdecimal.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-498)
 
-  Источник: [mpdecimal.c:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-473) · [mpdecimal.h.in:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-791) · [Адаптер LMX: number.lm2:7881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-7881)
+  Источник: [mpdecimal.c:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-473) · [mpdecimal.h.in:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-791) · [Адаптер LMX: number.lm2:7922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-7922)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_920e4c6e112d2fa5).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\qresize_zero`](../../docs/core_catalog/bindings/number.lm2#L7903)
+- [`number\decimal\qresize_zero`](../../docs/core_catalog/bindings/number.lm2#L7944)
 
   То же, что mpd_qresize, но полный коэффициент (включая старую область memory!) инициализируется нулем.
 
-  **Форма вызова [`mpd_qresize_zero`](../../docs/core_catalog/bindings/number.lm2#L7903):**
+  **Форма вызова [`mpd_qresize_zero`](../../docs/core_catalog/bindings/number.lm2#L7944):**
 
   ```lm2
   number\decimal\mpdecimal\qresize_zero(input_result input_nwords input_status)
@@ -915,17 +914,17 @@ SavedFlag:
 
   **Реализация C:** [mpdecimal.c:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-543)
 
-  Источник: [mpdecimal.c:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-540) · [mpdecimal.h.in:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-792) · [Адаптер LMX: number.lm2:7881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-7881)
+  Источник: [mpdecimal.c:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-540) · [mpdecimal.h.in:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-792) · [Адаптер LMX: number.lm2:7922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-7922)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_3a751992f1d4af59).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\radix`](../../docs/core_catalog/bindings/number.lm2#L10790)
+- [`number\decimal\radix`](../../docs/core_catalog/bindings/number.lm2#L10816)
 
   Радикс
 
-  **Форма вызова [`mpd_radix`](../../docs/core_catalog/bindings/number.lm2#L10790):**
+  **Форма вызова [`mpd_radix`](../../docs/core_catalog/bindings/number.lm2#L10816):**
 
   ```lm2
   number\decimal\mpdecimal\radix()
@@ -933,17 +932,17 @@ SavedFlag:
 
   **Реализация C:** [mpdecimal.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-398)
 
-  Источник: [mpdecimal.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-396) · [mpdecimal.h.in:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-719) · [Адаптер LMX: number.lm2:10784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10784)
+  Источник: [mpdecimal.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-396) · [mpdecimal.h.in:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-719) · [Адаптер LMX: number.lm2:10810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10810)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_f065b1982630f0cd).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\realloc`](../../docs/core_catalog/bindings/number.lm2#L6965)
+- [`number\decimal\realloc`](../../docs/core_catalog/bindings/number.lm2#L7008)
 
   realloc с проверкой переполнения
 
-  **Форма вызова [`mpd_realloc`](../../docs/core_catalog/bindings/number.lm2#L6965):**
+  **Форма вызова [`mpd_realloc`](../../docs/core_catalog/bindings/number.lm2#L7008):**
 
   ```lm2
   number\decimal\mpdecimal\realloc(input_ptr input_nmemb input_size input_err)
@@ -951,15 +950,15 @@ SavedFlag:
 
   **Реализация C:** [mpalloc.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-109)
 
-  Источник: [mpalloc.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-107) · [mpdecimal.h.in:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-782) · [Адаптер LMX: number.lm2:6953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6953)
+  Источник: [mpalloc.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-107) · [mpdecimal.h.in:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-782) · [Адаптер LMX: number.lm2:6997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6997)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_7432ef6918014c08).
 
   **По теме:** [DevDocs: realloc (связанная операция C)](https://devdocs.io/c/memory/realloc) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\resize`](../../docs/core_catalog/bindings/number.lm2#L7867)
+- [`number\decimal\resize`](../../docs/core_catalog/bindings/number.lm2#L7908)
 
-  **Форма вызова [`mpd_resize`](../../docs/core_catalog/bindings/number.lm2#L7867):**
+  **Форма вызова [`mpd_resize`](../../docs/core_catalog/bindings/number.lm2#L7908):**
 
   ```lm2
   number\decimal\mpdecimal\resize(input_result input_nwords input_ctx)
@@ -967,15 +966,15 @@ SavedFlag:
 
   **Реализация C:** [mpdecimal.c:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-588)
 
-  Источник: [mpdecimal.h.in:795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-795) · [Адаптер LMX: number.lm2:7856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-7856) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-203) · [Адаптер LMX: number.lm2:7856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-7856)
+  Источник: [mpdecimal.h.in:795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-795) · [Адаптер LMX: number.lm2:7897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-7897) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-203) · [Адаптер LMX: number.lm2:7897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-7897)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_01ef105f22ef7c50).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\resize_zero`](../../docs/core_catalog/bindings/number.lm2#L7876)
+- [`number\decimal\resize_zero`](../../docs/core_catalog/bindings/number.lm2#L7917)
 
-  **Форма вызова [`mpd_resize_zero`](../../docs/core_catalog/bindings/number.lm2#L7876):**
+  **Форма вызова [`mpd_resize_zero`](../../docs/core_catalog/bindings/number.lm2#L7917):**
 
   ```lm2
   number\decimal\mpdecimal\resize_zero(input_result input_nwords input_ctx)
@@ -983,17 +982,17 @@ SavedFlag:
 
   **Реализация C:** [mpdecimal.c:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-599)
 
-  Источник: [mpdecimal.h.in:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-796) · [Адаптер LMX: number.lm2:7856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-7856) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-203) · [Адаптер LMX: number.lm2:7856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-7856)
+  Источник: [mpdecimal.h.in:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-796) · [Адаптер LMX: number.lm2:7897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-7897) · [mpdecimal.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-203) · [Адаптер LMX: number.lm2:7897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-7897)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_887ddb8c87d29948).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\sh_alloc`](../../docs/core_catalog/bindings/number.lm2#L10643)
+- [`number\decimal\sh_alloc`](../../docs/core_catalog/bindings/number.lm2#L10659)
 
   struct hack malloc с проверкой переполнения
 
-  **Форма вызова [`mpd_sh_alloc`](../../docs/core_catalog/bindings/number.lm2#L10643):**
+  **Форма вызова [`mpd_sh_alloc`](../../docs/core_catalog/bindings/number.lm2#L10659):**
 
   ```lm2
   number\decimal\mpdecimal\sh_alloc(input_struct_size input_nmemb input_size)
@@ -1001,17 +1000,17 @@ SavedFlag:
 
   **Реализация C:** [mpalloc.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-131)
 
-  Источник: [mpalloc.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-129) · [mpdecimal.h.in:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-783) · [Адаптер LMX: number.lm2:10633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10633)
+  Источник: [mpalloc.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpalloc.c&lang=ru#line-129) · [mpdecimal.h.in:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-783) · [Адаптер LMX: number.lm2:10651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10651)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_ff500135bebfbb6d).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\sizeinbase`](../../docs/core_catalog/bindings/number.lm2#L7362)
+- [`number\decimal\sizeinbase`](../../docs/core_catalog/bindings/number.lm2#L7403)
 
   Пространство, необходимое для представления integer mpd_t в базе 'base'.
 
-  **Форма вызова [`mpd_sizeinbase`](../../docs/core_catalog/bindings/number.lm2#L7362):**
+  **Форма вызова [`mpd_sizeinbase`](../../docs/core_catalog/bindings/number.lm2#L7403):**
 
   ```lm2
   number\decimal\mpdecimal\sizeinbase(input_a input_base)
@@ -1019,17 +1018,17 @@ SavedFlag:
 
   **Реализация C:** [mpdecimal.c:8225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-8225)
 
-  Источник: [mpdecimal.c:8223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-8223) · [mpdecimal.h.in:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-533) · [Адаптер LMX: number.lm2:7353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-7353)
+  Источник: [mpdecimal.c:8223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-8223) · [mpdecimal.h.in:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-533) · [Адаптер LMX: number.lm2:7394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-7394)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_ec944a3a3d0217e0).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\trail_zeros`](../../docs/core_catalog/bindings/number.lm2#L11111)
+- [`number\decimal\trail_zeros`](../../docs/core_catalog/bindings/number.lm2#L11136)
 
   Возвращает количество конечных нулей. Никакие ошибки невозможны.
 
-  **Форма вызова [`mpd_trail_zeros`](../../docs/core_catalog/bindings/number.lm2#L11111):**
+  **Форма вызова [`mpd_trail_zeros`](../../docs/core_catalog/bindings/number.lm2#L11136):**
 
   ```lm2
   number\decimal\mpdecimal\trail_zeros(input_dec)
@@ -1037,15 +1036,15 @@ SavedFlag:
 
   **Реализация C:** [mpdecimal.c:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-927)
 
-  Источник: [mpdecimal.c:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-925) · [mpdecimal.h.in:726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-726) · [Адаптер LMX: number.lm2:11097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11097)
+  Источник: [mpdecimal.c:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-925) · [mpdecimal.h.in:726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-726) · [Адаптер LMX: number.lm2:11122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11122)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_d473c0bb2cc674ce).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\validate_lconv`](../../docs/core_catalog/bindings/number.lm2#L11195)
+- [`number\decimal\validate_lconv`](../../docs/core_catalog/bindings/number.lm2#L11220)
 
-  **Форма вызова [`mpd_validate_lconv`](../../docs/core_catalog/bindings/number.lm2#L11195):**
+  **Форма вызова [`mpd_validate_lconv`](../../docs/core_catalog/bindings/number.lm2#L11220):**
 
   ```lm2
   number\decimal\mpdecimal\validate_lconv(input_spec)
@@ -1053,15 +1052,15 @@ SavedFlag:
 
   **Реализация C:** [io.c:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=ru#line-767)
 
-  Источник: [mpdecimal.h.in:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-372) · [Адаптер LMX: number.lm2:11189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11189) · [mpdecimal.h.in:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-354) · [Адаптер LMX: number.lm2:11189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11189)
+  Источник: [mpdecimal.h.in:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-372) · [Адаптер LMX: number.lm2:11214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11214) · [mpdecimal.h.in:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-354) · [Адаптер LMX: number.lm2:11214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-11214)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_3f01da1f9709f10c).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\version`](../../docs/core_catalog/bindings/number.lm2#L10781)
+- [`number\decimal\version`](../../docs/core_catalog/bindings/number.lm2#L10807)
 
-  **Форма вызова [`mpd_version`](../../docs/core_catalog/bindings/number.lm2#L10781):**
+  **Форма вызова [`mpd_version`](../../docs/core_catalog/bindings/number.lm2#L10807):**
 
   ```lm2
   number\decimal\mpdecimal\version()
@@ -1069,17 +1068,17 @@ SavedFlag:
 
   **Реализация C:** [mpdecimal.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-129)
 
-  Источник: [mpdecimal.h.in:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-76) · [Адаптер LMX: number.lm2:10776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10776)
+  Источник: [mpdecimal.h.in:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-76) · [Адаптер LMX: number.lm2:10802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10802)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_e8ef50354fd09630).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
-- [`number\decimal\word_digits`](../../docs/core_catalog/bindings/number.lm2#L10772)
+- [`number\decimal\word_digits`](../../docs/core_catalog/bindings/number.lm2#L10798)
 
   Цифры в слове, в первую очередь, полезны для самого значимого слова.
 
-  **Форма вызова [`mpd_word_digits`](../../docs/core_catalog/bindings/number.lm2#L10772):**
+  **Форма вызова [`mpd_word_digits`](../../docs/core_catalog/bindings/number.lm2#L10798):**
 
   ```lm2
   number\decimal\mpdecimal\word_digits(input_word)
@@ -1087,7 +1086,7 @@ SavedFlag:
 
   **Реализация C — варианты исходников:** [mpdecimal.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-142) · [mpdecimal.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-179)
 
-  Источник: [mpdecimal.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-140) · [mpdecimal.h.in:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-682) · [Адаптер LMX: number.lm2:10758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10758)
+  Источник: [mpdecimal.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-140) · [mpdecimal.h.in:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.h.in&lang=ru#line-682) · [Адаптер LMX: number.lm2:10784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-10784)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_d105d3542d797f06).
 
@@ -1108,7 +1107,7 @@ HundredsPlace:
 
 Основание равно 10. Каждый шаг влево умножает вес разряда на 10, поэтому два шага дают 100.
 
-[`mpd_radix`](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_f065b1982630f0cd) · [Исходные данные](../../docs/core_catalog/bindings/base_mpdecimal.help.lm2#L45) · [Проверка вызова](../../docs/core_catalog/bindings/base_mpdecimal.help.lm2#L57)
+[`mpd_radix`](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_f065b1982630f0cd) · [Исходные данные](../../docs/core_catalog/bindings/base_mpdecimal.help.lm2#L49) · [Проверка вызова](../../docs/core_catalog/bindings/base_mpdecimal.help.lm2#L62)
 
 **Практические примеры**
 
@@ -1119,9 +1118,9 @@ HundredsPlace:
 
 **Аргументы:** `arg1`, `arg2` — В `Copy*`: `arg1` — назначение, `arg2` — источник. `Digits`/`Radix` читают `arg1`; `Version` вызывается без аргументов и возвращает строку версии.
 
-- [`number\decimal\decQuadCopy`](../../docs/core_catalog/bindings/number.lm2#L5492)
+- [`number\decimal\decQuadCopy`](../../docs/core_catalog/bindings/number.lm2#L5504)
 
-  **Форма вызова [`decQuadCopy`](../../docs/core_catalog/bindings/number.lm2#L5492):**
+  **Форма вызова [`decQuadCopy`](../../docs/core_catalog/bindings/number.lm2#L5504):**
 
   ```lm2
   number\decimal\decnumber\decQuadCopy(input_arg1 input_arg2)
@@ -1129,15 +1128,15 @@ HundredsPlace:
 
   **Реализация C:** [decBasic.c:1817 (decFloatCopy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1817)
 
-  Источник: [decQuad.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-144) · [Адаптер LMX: number.lm2:5478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5478) · [decBasic.c:1811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1811)
+  Источник: [decQuad.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-144) · [Адаптер LMX: number.lm2:5490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5490) · [decBasic.c:1811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1811)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_311a1f9e2d2060e7).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
-- [`number\decimal\decQuadCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L5498)
+- [`number\decimal\decQuadCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L5510)
 
-  **Форма вызова [`decQuadCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L5498):**
+  **Форма вызова [`decQuadCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L5510):**
 
   ```lm2
   number\decimal\decnumber\decQuadCopyAbs(input_arg1 input_arg2)
@@ -1145,15 +1144,15 @@ HundredsPlace:
 
   **Реализация C:** [decBasic.c:1831 (decFloatCopyAbs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1831)
 
-  Источник: [decQuad.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-145) · [Адаптер LMX: number.lm2:5478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5478) · [decBasic.c:1825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1825)
+  Источник: [decQuad.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-145) · [Адаптер LMX: number.lm2:5490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5490) · [decBasic.c:1825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1825)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_43990465891fc55e).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
-- [`number\decimal\decQuadCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L5504)
+- [`number\decimal\decQuadCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L5516)
 
-  **Форма вызова [`decQuadCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L5504):**
+  **Форма вызова [`decQuadCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L5516):**
 
   ```lm2
   number\decimal\decnumber\decQuadCopyNegate(input_arg1 input_arg2)
@@ -1161,15 +1160,15 @@ HundredsPlace:
 
   **Реализация C:** [decBasic.c:1846 (decFloatCopyNegate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1846)
 
-  Источник: [decQuad.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-146) · [Адаптер LMX: number.lm2:5478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5478) · [decBasic.c:1840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1840)
+  Источник: [decQuad.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-146) · [Адаптер LMX: number.lm2:5490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5490) · [decBasic.c:1840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1840)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_c4d90fb21ebffe82).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
-- [`number\decimal\decQuadDigits`](../../docs/core_catalog/bindings/number.lm2#L6313)
+- [`number\decimal\decQuadDigits`](../../docs/core_catalog/bindings/number.lm2#L6319)
 
-  **Форма вызова [`decQuadDigits`](../../docs/core_catalog/bindings/number.lm2#L6313):**
+  **Форма вызова [`decQuadDigits`](../../docs/core_catalog/bindings/number.lm2#L6319):**
 
   ```lm2
   number\decimal\decnumber\decQuadDigits(input_arg1)
@@ -1177,15 +1176,15 @@ HundredsPlace:
 
   **Реализация C:** [decBasic.c:1891 (decFloatDigits)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1891)
 
-  Источник: [decQuad.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-152) · [Адаптер LMX: number.lm2:6308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308) · [decBasic.c:1891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1891)
+  Источник: [decQuad.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-152) · [Адаптер LMX: number.lm2:6314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6314) · [decBasic.c:1891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1891)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_1614b84cbfc18272).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
-- [`number\decimal\decQuadRadix`](../../docs/core_catalog/bindings/number.lm2#L6389)
+- [`number\decimal\decQuadRadix`](../../docs/core_catalog/bindings/number.lm2#L6395)
 
-  **Форма вызова [`decQuadRadix`](../../docs/core_catalog/bindings/number.lm2#L6389):**
+  **Форма вызова [`decQuadRadix`](../../docs/core_catalog/bindings/number.lm2#L6395):**
 
   ```lm2
   number\decimal\decnumber\decQuadRadix(input_arg1)
@@ -1193,15 +1192,15 @@ HundredsPlace:
 
   **Реализация C:** [decCommon.c:1142 (decFloatRadix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1142)
 
-  Источник: [decQuad.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-167) · [Адаптер LMX: number.lm2:6308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308) · [decCommon.c:1140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1140)
+  Источник: [decQuad.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-167) · [Адаптер LMX: number.lm2:6314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6314) · [decCommon.c:1140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1140)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_588137a24a5c4945).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
-- [`number\decimal\decQuadVersion`](../../docs/core_catalog/bindings/number.lm2#L6124)
+- [`number\decimal\decQuadVersion`](../../docs/core_catalog/bindings/number.lm2#L6132)
 
-  **Форма вызова [`decQuadVersion`](../../docs/core_catalog/bindings/number.lm2#L6124):**
+  **Форма вызова [`decQuadVersion`](../../docs/core_catalog/bindings/number.lm2#L6132):**
 
   ```lm2
   number\decimal\decnumber\decQuadVersion()
@@ -1221,7 +1220,7 @@ HundredsPlace:
 
   **Реализация C:** [decCommon.c:1748 (decFloatVersion)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1748)
 
-  Источник: [decQuad.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-169) · [Адаптер LMX: number.lm2:6109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6109)
+  Источник: [decQuad.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-169) · [Адаптер LMX: number.lm2:6117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6117)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_711a0c6df7239916).
 
@@ -1232,11 +1231,11 @@ HundredsPlace:
 
 **Аргументы:** `arg1` — В `Copy*`: `arg1` — назначение, `arg2` — источник. `Digits`/`Radix` читают `arg1`; `Version` вызывается без аргументов и возвращает строку версии.
 
-- [`number\decimal\decSingleRadix`](../../docs/core_catalog/bindings/number.lm2#L6409)
+- [`number\decimal\decSingleRadix`](../../docs/core_catalog/bindings/number.lm2#L6415)
 
   Невычислительный
 
-  **Форма вызова [`decSingleRadix`](../../docs/core_catalog/bindings/number.lm2#L6409):**
+  **Форма вызова [`decSingleRadix`](../../docs/core_catalog/bindings/number.lm2#L6415):**
 
   ```lm2
   number\decimal\decnumber\decSingleRadix(input_arg1)
@@ -1244,15 +1243,15 @@ HundredsPlace:
 
   **Реализация C:** [decCommon.c:1142 (decFloatRadix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1142)
 
-  Источник: [decSingle.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-76) · [Адаптер LMX: number.lm2:6403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6403) · [decSingle.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-77) · [Адаптер LMX: number.lm2:6403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6403)
+  Источник: [decSingle.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-76) · [Адаптер LMX: number.lm2:6409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6409) · [decSingle.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-77) · [Адаптер LMX: number.lm2:6409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6409)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_795af580c465a8b8).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
-- [`number\decimal\decSingleVersion`](../../docs/core_catalog/bindings/number.lm2#L6129)
+- [`number\decimal\decSingleVersion`](../../docs/core_catalog/bindings/number.lm2#L6137)
 
-  **Форма вызова [`decSingleVersion`](../../docs/core_catalog/bindings/number.lm2#L6129):**
+  **Форма вызова [`decSingleVersion`](../../docs/core_catalog/bindings/number.lm2#L6137):**
 
   ```lm2
   number\decimal\decnumber\decSingleVersion()
@@ -1272,7 +1271,7 @@ HundredsPlace:
 
   **Реализация C:** [decCommon.c:1748 (decFloatVersion)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1748)
 
-  Источник: [decSingle.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-78) · [Адаптер LMX: number.lm2:6109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6109)
+  Источник: [decSingle.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-78) · [Адаптер LMX: number.lm2:6117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6117)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_d3220ab9fa421e28).
 

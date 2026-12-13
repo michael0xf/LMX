@@ -8,4 +8,4 @@ MicrotarNative:
             return: c.MTAR_ESUCCESS
     ---
     MTAR_ESUCCESSCallSignature :: MTAR_ESUCCESSCall
-    @MTAR_ESUCCESSCallSignature: MTAR_ESUCCESS MTAR_ESUCCESSCall\run
+    @MTAR_ESUCCESSCallSignature: MTAR_ESUCCESS := MTAR_ESUCCESSCall\run

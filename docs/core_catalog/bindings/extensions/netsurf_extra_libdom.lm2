@@ -8,4 +8,4 @@ DomNative:
             return: c.DOM_NO_ERR
     ---
     DOM_NO_ERRCallSignature :: DOM_NO_ERRCall
-    @DOM_NO_ERRCallSignature: DOM_NO_ERR DOM_NO_ERRCall\run
+    @DOM_NO_ERRCallSignature: DOM_NO_ERR := DOM_NO_ERRCall\run

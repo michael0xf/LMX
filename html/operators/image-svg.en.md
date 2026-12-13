@@ -10,7 +10,7 @@ Group: `image\svg`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LibSVGTiny | [Help](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2) · [Example](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L79670) | Parse a supported SVG subset into a diagram of paths, text and colors with explicit diagram ownership. |
+| LibSVGTiny | [Help](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2) · [Example](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L78955) | Parse a supported SVG subset into a diagram of paths, text and colors with explicit diagram ownership. |
 
 <a id="purpose-operations"></a>
 ## Parsing SVG into vector shapes
@@ -26,11 +26,11 @@ The SVG parser produces vector shapes and paths. Allocate a diagram, parse the t
 | `buffer`, `size` | SVG source bytes and length. |
 | `url` | Document base URL. |
 
-- [`image\svg\svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L79699)
+- [`image\svg\svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L78983)
 
   Create a new svgtiny_diagram structure.
 
-  **Call shape [`svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L79699):**
+  **Call shape [`svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L78983):**
 
   ```lm2
   image\svg\libsvgtiny\svgtiny_create()
@@ -50,17 +50,17 @@ The SVG parser produces vector shapes and paths. Allocate a diagram, parse the t
 
   **C implementation:** [svgtiny.c:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=en#line-1300)
 
-  Source: [svgtiny.c:1297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=en#line-1297) · [svgtiny.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=en#line-66) · [LMX adapter: image.lm2:79693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79693)
+  Source: [svgtiny.c:1297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=en#line-1297) · [svgtiny.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=en#line-66) · [LMX adapter: image.lm2:78977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78977)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.md#method-capi_6cf4d2e35be6982c).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: SVG](https://en.wikipedia.org/wiki/SVG) · [C source: svgtiny.h:66 (libsvgtiny: svgtiny_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=en#line-66) · [LMX adapter: image.lm2:79693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79693)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: SVG](https://en.wikipedia.org/wiki/SVG) · [C source: svgtiny.h:66 (libsvgtiny: svgtiny_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=en#line-66) · [LMX adapter: image.lm2:78977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78977)
 
-- [`image\svg\svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L79710)
+- [`image\svg\svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L78994)
 
   Free all memory used by a diagram.
 
-  **Call shape [`svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L79710):**
+  **Call shape [`svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L78994):**
 
   ```lm2
   image\svg\libsvgtiny\svgtiny_free(input_svg)
@@ -68,17 +68,17 @@ The SVG parser produces vector shapes and paths. Allocate a diagram, parse the t
 
   **C implementation:** [svgtiny.c:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=en#line-1356)
 
-  Source: [svgtiny.c:1353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=en#line-1353) · [svgtiny.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=en#line-70) · [LMX adapter: image.lm2:79704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79704)
+  Source: [svgtiny.c:1353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=en#line-1353) · [svgtiny.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=en#line-70) · [LMX adapter: image.lm2:78988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78988)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.md#method-capi_352a1c0fb5fe6ac7).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: SVG](https://en.wikipedia.org/wiki/SVG) · [C source: svgtiny.h:70 (libsvgtiny: svgtiny_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=en#line-70) · [LMX adapter: image.lm2:79704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79704)
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: SVG](https://en.wikipedia.org/wiki/SVG) · [C source: svgtiny.h:70 (libsvgtiny: svgtiny_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=en#line-70) · [LMX adapter: image.lm2:78988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78988)
 
-- [`image\svg\svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L79689)
+- [`image\svg\svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L78973)
 
   Parse a block of memory into a svgtiny_diagram.
 
-  **Call shape [`svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L79689):**
+  **Call shape [`svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L78973):**
 
   ```lm2
   image\svg\libsvgtiny\svgtiny_parse(input_diagram input_buffer input_size input_url input_width input_height)
@@ -86,11 +86,11 @@ The SVG parser produces vector shapes and paths. Allocate a diagram, parse the t
 
   **C implementation:** [svgtiny.c:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=en#line-1313)
 
-  Source: [svgtiny.c:1310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=en#line-1310) · [svgtiny.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=en#line-67) · [LMX adapter: image.lm2:79673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79673)
+  Source: [svgtiny.c:1310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=en#line-1310) · [svgtiny.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=en#line-67) · [LMX adapter: image.lm2:78958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78958)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.md#method-capi_58bd4a7e8160fa7a).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: SVG](https://en.wikipedia.org/wiki/SVG) · [C source: svgtiny.h:67 (libsvgtiny: svgtiny_parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=en#line-67) · [LMX adapter: image.lm2:79673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79673)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: SVG](https://en.wikipedia.org/wiki/SVG) · [C source: svgtiny.h:67 (libsvgtiny: svgtiny_parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=en#line-67) · [LMX adapter: image.lm2:78958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78958)
 
   <a id="scenario-more_data_svgtiny_rectangle"></a>
   **Convert an SVG rectangle into a path**
@@ -134,14 +134,13 @@ ReadRectangle:
     return: image\svg\libsvgtiny\svgtiny_code
     run:
         size_t: length := 108
-        int: width := 16
-        int: height := 8
+        int: width := 16, height := 8
         return: image\svg\libsvgtiny\svgtiny_parse(diagram svg length url width height)
 ```
 
 Status 0 leaves one 4 × 2 rectangle in a 16 × 8 diagram. Release the diagram with `svgtiny_free` after use.
 
-[`svgtiny_parse`](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.md#method-capi_58bd4a7e8160fa7a) · [Reference inputs](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L77) · [Call check](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L113)
+[`svgtiny_parse`](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.md#method-capi_58bd4a7e8160fa7a) · [Reference inputs](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L87) · [Call check](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L126)
 
 **Practical examples**
 

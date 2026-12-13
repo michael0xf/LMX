@@ -1,6 +1,5 @@
 CandidateMessage:
-    @: coordinator
-    @: resource
+    @: coordinator resource
     int: id
     return: int
     attempt:

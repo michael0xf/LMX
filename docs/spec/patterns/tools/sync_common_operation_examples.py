@@ -22,8 +22,7 @@ SELECT = {
     97: ["FxRetryValue"],
 }
 POLICY = """Http503:
-    int: status
-    int: attempt
+    int: status attempt
     return: int
     retryOn:
         return: status = 503
@@ -171,20 +170,21 @@ def main():
                 "retain the stated application profile. A comparison for one profile does not establish equal "
                 "library coverage or speed; complete cost includes shared dependencies and each runtime."
             )
-            row["summary_ru"] = {
+            # Keep edited catalogue summaries across core resynchronizations.
+            row.setdefault("summary_ru", {
                 93:"Общий pipe применяет стадии к значению; его фактический тип может меняться между стадиями.",
                 94:"Общий findFirst возвращает Maybe первого элемента по переданному предикату.",
                 95:"Общий allOf строит callable произвольной совместимой сигнатуры с коротким замыканием.",
                 96:"Общий equals сравнивает значения через явную проекцию и единое равенство.",
                 97:"Общий retry сохраняет фактический результат и использует явные retryOn/delay/limit."
-            }[ident]
-            row["summary_en"] = {
+            }[ident])
+            row.setdefault("summary_en", {
                 93:"Generic pipe applies stages to a value whose actual type may change between stages.",
                 94:"Generic findFirst returns Maybe of the first element accepted by the supplied predicate.",
                 95:"Generic allOf builds a short-circuit callable with the actual compatible signature.",
                 96:"Generic equals applies an explicit projection and the shared equality dispatch.",
                 97:"Generic retry preserves the actual result and uses explicit retryOn/delay/limit policies."
-            }[ident]
+            }[ident])
             source = path.parent/"examples/lmx"/f"{ident:03d}_{row['slug']}.lm3"
             if args.dependencies_only:
                 if source.read_text().strip()!=code.strip():

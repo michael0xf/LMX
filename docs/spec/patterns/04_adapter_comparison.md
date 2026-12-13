@@ -12,15 +12,17 @@
 
 ```lmx
 legacy:
-    int: right
-    int: left
+    int:
+        right
+        left
     return: int
     subtract:
         return: left - right
 
 adapter:
-    int: left
-    int: right
+    int:
+        left
+        right
     return: int
     subtract:
         return: legacy\subtract(right left)
@@ -173,14 +175,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 161 | 249 | 15 | 1.00× |
-| Python | 160 | 194 | 10 | 0.99× |
-| Java | 203 | 289 | 13 | 1.26× |
-| C++ | 165 | 207 | 11 | 1.02× |
-| C# | 209 | 308 | 17 | 1.30× |
-| TypeScript | 217 | 262 | 11 | 1.35× |
-| Go | 179 | 225 | 13 | 1.11× |
-| Rust | 165 | 211 | 11 | 1.02× |
+| LMX | 153 | 263 | 17 | 1.00× |
+| Python | 160 | 194 | 10 | 1.05× |
+| Java | 203 | 289 | 13 | 1.33× |
+| C++ | 165 | 207 | 11 | 1.08× |
+| C# | 209 | 308 | 17 | 1.37× |
+| TypeScript | 217 | 262 | 11 | 1.42× |
+| Go | 179 | 225 | 13 | 1.17× |
+| Rust | 165 | 211 | 11 | 1.08× |
 
 ## Источники
 

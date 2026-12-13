@@ -102,7 +102,7 @@ All three versions retain the three roles. LMX holds model references in DATA; t
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 210 | 19 |
+| LMX | 228 | 19 |
 | TypeScript | 302 | 14 |
 | C# | 422 | 21 |
 

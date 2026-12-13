@@ -1,0 +1,21 @@
+Product:
+    int: payload := 0
+    return: int
+    read:
+        return: payload
+
+Factory:
+    return: Product
+    small:
+        return: (merge(@Product (int: payload := 10)))
+    large:
+        return: (merge(@Product (int: payload := 20)))
+
+Demo:
+    return: int
+    run:
+        @Product:
+            first := Factory\small()
+            second := Factory\large()
+        Product\int\payload := 99
+        return: first\read() + second\read()

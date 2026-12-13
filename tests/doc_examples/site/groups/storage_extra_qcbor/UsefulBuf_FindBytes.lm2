@@ -1,2 +1,2 @@
-size_t: observed document\binary\qcbor\UsefulBuf_FindBytes(BytesToSearch BytesToFind)
-int: matches observed = expected
+size_t: observed := document\binary\qcbor\UsefulBuf_FindBytes(BytesToSearch BytesToFind)
+int: matches := observed = expected

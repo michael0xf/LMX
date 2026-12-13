@@ -17,8 +17,7 @@ C99SignatureData_netsurf_extra_libnsgif:
         @BridgeAbi\Pointer: arg_bitmap
         _Bool: arg_opaque
     d_e2f125c921ed37f3717d:
-        int: arg_width
-        int: arg_height
+        int: arg_width arg_height
         return: @BridgeAbi\Pointer
 
 C99Signatures_netsurf_extra_libnsgif:

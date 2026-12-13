@@ -6,8 +6,7 @@ C99SignatureData_knowledge_extra_matio:
         int: arg_log_level
         @BridgeAbi\Pointer: arg_message
     d_9463066c349c981b89ed:
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_name arg_user_data
         return: int
 
 C99Signatures_knowledge_extra_matio:

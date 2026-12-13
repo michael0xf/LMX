@@ -23,9 +23,7 @@ JobQueueMessage:
 
 WorkerMessage:
     int: job
-    @: queueOwner
-    @: selfAddress
-    @: process
+    @: queueOwner selfAddress process
     start:
         post:
             ask:
@@ -86,7 +84,7 @@ Workers do not compete to execute one LMX Thread: requests compete at QueueMessa
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 242 | 24 |
+| LMX | 238 | 22 |
 | Go | 233 | 9 |
 | C# | 445 | 11 |
 

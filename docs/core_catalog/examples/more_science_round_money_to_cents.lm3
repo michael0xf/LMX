@@ -10,9 +10,10 @@ RoundMoneyToCents:
         context\prec := 28
         context\round := MpDecimalNative\roundHalfEven()
         context\traps := 0
-        @number\decimal\mpdecimal\mpd_t: amount := number\decimal\qnew()
-        @number\decimal\mpdecimal\mpd_t: quantum := number\decimal\qnew()
-        @number\decimal\mpdecimal\mpd_t: rounded := number\decimal\qnew()
+        @number\decimal\mpdecimal\mpd_t:
+            amount := number\decimal\qnew()
+            quantum := number\decimal\qnew()
+            rounded := number\decimal\qnew()
         Standard\assert(amount != 0 && quantum != 0 && rounded != 0)
         number\decimal\qset_string(amount "1.005" @context @status)
         number\decimal\qset_string(quantum "0.01" @context @status)

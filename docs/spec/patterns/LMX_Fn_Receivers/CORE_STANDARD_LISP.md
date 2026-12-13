@@ -105,11 +105,7 @@ O(nm) в худшем случае; обещания KMP или универса
 
 ```lmx
 Numbers:
-    int: a
-    int: b
-    int: c
-    int: d
-    int: e
+    int: a b c d e
     return: int
     add:
         return: a + b + c + d + e
@@ -158,4 +154,4 @@ CL источники задают сравниваемую задачу и ра
 стандарт CL, его `:key/:test-not`, символические property lists, cons-mutation,
 произвольные multiple values и вся keyword-матрица не объявлены реализованными
 одной этой таблицей функций. Полная поимённая ревизия находится в
-[SBCL comparison](../examples/SBCL_comparison/COMMON_LISP_COVERAGE.md).
+[SBCL comparison](../../comparision/SBCL_comparison/COMMON_LISP_COVERAGE.md).

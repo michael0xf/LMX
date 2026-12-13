@@ -54,15 +54,15 @@ CUTE_C2_API int c2AABBtoAABB ( c2AABB A , c2AABB B )
 
 **Native result:** `int`.
 
-**Call shape [`c2AABBtoAABB`](../geo.lm2#L43):**
+**Call shape [`c2AABBtoAABB`](../geo.lm2#L46):**
 
 ```lm2
 geo\collision\cute_c2\c2AABBtoAABB(input_A input_B)
 ```
 
-**Implementation in header:** [cute_c2.h:1376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1376) · [LMX adapter: geo.lm2:35](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-35)
+**Implementation in header:** [cute_c2.h:1376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1376) · [LMX adapter: geo.lm2:39](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-39)
 
-Source: [cute_c2.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-289) · [LMX adapter: geo.lm2:35](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-35)
+Source: [cute_c2.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-289) · [LMX adapter: geo.lm2:39](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-39)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -84,15 +84,15 @@ CUTE_C2_API void c2AABBtoAABBManifold ( c2AABB A , c2AABB B , c2Manifold * m )
 
 **Native result:** `void`.
 
-**Call shape [`c2AABBtoAABBManifold`](../geo.lm2#L441):**
+**Call shape [`c2AABBtoAABBManifold`](../geo.lm2#L459):**
 
 ```lm2
 geo\collision\cute_c2\c2AABBtoAABBManifold(input_A input_B input_m)
 ```
 
-**Implementation in header:** [cute_c2.h:1784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1784) · [LMX adapter: geo.lm2:432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-432)
+**Implementation in header:** [cute_c2.h:1784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1784) · [LMX adapter: geo.lm2:451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-451)
 
-Source: [cute_c2.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-314) · [LMX adapter: geo.lm2:432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-432)
+Source: [cute_c2.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-314) · [LMX adapter: geo.lm2:451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-451)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -115,15 +115,15 @@ CUTE_C2_API int c2AABBtoCapsule ( c2AABB A , c2Capsule B )
 
 **Native result:** `int`.
 
-**Call shape [`c2AABBtoCapsule`](../geo.lm2#L454):**
+**Call shape [`c2AABBtoCapsule`](../geo.lm2#L472):**
 
 ```lm2
 geo\collision\cute_c2\c2AABBtoCapsule(input_A input_B)
 ```
 
-**Implementation in header:** [cute_c2.h:1429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1429) · [LMX adapter: geo.lm2:446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-446)
+**Implementation in header:** [cute_c2.h:1429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1429) · [LMX adapter: geo.lm2:464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-464)
 
-Source: [cute_c2.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-290) · [LMX adapter: geo.lm2:446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-446)
+Source: [cute_c2.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-290) · [LMX adapter: geo.lm2:464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-464)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -145,15 +145,15 @@ CUTE_C2_API void c2AABBtoCapsuleManifold ( c2AABB A , c2Capsule B , c2Manifold *
 
 **Native result:** `void`.
 
-**Call shape [`c2AABBtoCapsuleManifold`](../geo.lm2#L468):**
+**Call shape [`c2AABBtoCapsuleManifold`](../geo.lm2#L486):**
 
 ```lm2
 geo\collision\cute_c2\c2AABBtoCapsuleManifold(input_A input_B input_m)
 ```
 
-**Implementation in header:** [cute_c2.h:1841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1841) · [LMX adapter: geo.lm2:459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-459)
+**Implementation in header:** [cute_c2.h:1841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1841) · [LMX adapter: geo.lm2:477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-477)
 
-Source: [cute_c2.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-315) · [LMX adapter: geo.lm2:459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-459)
+Source: [cute_c2.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-315) · [LMX adapter: geo.lm2:477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-477)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -177,15 +177,15 @@ CUTE_C2_API int c2AABBtoPoly ( c2AABB A , const c2Poly * B , const c2x * bx )
 
 **Native result:** `int`.
 
-**Call shape [`c2AABBtoPoly`](../geo.lm2#L485):**
+**Call shape [`c2AABBtoPoly`](../geo.lm2#L503):**
 
 ```lm2
 geo\collision\cute_c2\c2AABBtoPoly(input_A input_B input_bx)
 ```
 
-**Implementation in header:** [cute_c2.h:1447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1447) · [LMX adapter: geo.lm2:473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-473)
+**Implementation in header:** [cute_c2.h:1447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1447) · [LMX adapter: geo.lm2:491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-491)
 
-Source: [cute_c2.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-293) · [LMX adapter: geo.lm2:473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-473)
+Source: [cute_c2.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-293) · [LMX adapter: geo.lm2:491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-491)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -210,15 +210,15 @@ CUTE_C2_API void c2AABBtoPolyManifold ( c2AABB A , const c2Poly * B , const c2x 
 
 **Native result:** `void`.
 
-**Call shape [`c2AABBtoPolyManifold`](../geo.lm2#L504):**
+**Call shape [`c2AABBtoPolyManifold`](../geo.lm2#L522):**
 
 ```lm2
 geo\collision\cute_c2\c2AABBtoPolyManifold(input_A input_B input_bx input_m)
 ```
 
-**Implementation in header:** [cute_c2.h:1932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1932) · [LMX adapter: geo.lm2:490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-490)
+**Implementation in header:** [cute_c2.h:1932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1932) · [LMX adapter: geo.lm2:508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-508)
 
-Source: [cute_c2.h:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1931) · [LMX adapter: geo.lm2:490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-490) · [cute_c2.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-318) · [LMX adapter: geo.lm2:490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-490)
+Source: [cute_c2.h:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1931) · [LMX adapter: geo.lm2:508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-508) · [cute_c2.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-318) · [LMX adapter: geo.lm2:508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-508)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -240,15 +240,15 @@ C2_INLINE c2v c2Absv ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Absv`](../geo.lm2#L263):**
+**Call shape [`c2Absv`](../geo.lm2#L286):**
 
 ```lm2
 geo\collision\cute_c2\c2Absv(input_a)
 ```
 
-**Implementation in header:** [cute_c2.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-474) · [LMX adapter: geo.lm2:258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-258)
+**Implementation in header:** [cute_c2.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-474) · [LMX adapter: geo.lm2:281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-281)
 
-Source: [cute_c2.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-474) · [LMX adapter: geo.lm2:258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-258)
+Source: [cute_c2.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-474) · [LMX adapter: geo.lm2:281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-281)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -271,15 +271,15 @@ C2_INLINE c2v c2Add ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Add`](../geo.lm2#L331):**
+**Call shape [`c2Add`](../geo.lm2#L351):**
 
 ```lm2
 geo\collision\cute_c2\c2Add(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-462) · [LMX adapter: geo.lm2:324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-324)
+**Implementation in header:** [cute_c2.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-462) · [LMX adapter: geo.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-345)
 
-Source: [cute_c2.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-462) · [LMX adapter: geo.lm2:324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-324)
+Source: [cute_c2.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-462) · [LMX adapter: geo.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-345)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -300,15 +300,15 @@ C2_INLINE void c2BBVerts ( c2v * out , c2AABB * bb )
 
 **Native result:** `C2_INLINE void`.
 
-**Call shape [`c2BBVerts`](../geo.lm2#L1084):**
+**Call shape [`c2BBVerts`](../geo.lm2#L1094):**
 
 ```lm2
 geo\collision\cute_c2\c2BBVerts(input_out input_bb)
 ```
 
-**Implementation in header:** [cute_c2.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-521) · [LMX adapter: geo.lm2:1078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1078)
+**Implementation in header:** [cute_c2.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-521) · [LMX adapter: geo.lm2:1088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1088)
 
-Source: [cute_c2.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-521) · [LMX adapter: geo.lm2:1078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1078)
+Source: [cute_c2.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-521) · [LMX adapter: geo.lm2:1088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1088)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -330,15 +330,15 @@ C2_INLINE c2v c2CCW90 ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2CCW90`](../geo.lm2#L268):**
+**Call shape [`c2CCW90`](../geo.lm2#L291):**
 
 ```lm2
 geo\collision\cute_c2\c2CCW90(input_a)
 ```
 
-**Implementation in header:** [cute_c2.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-469) · [LMX adapter: geo.lm2:258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-258)
+**Implementation in header:** [cute_c2.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-469) · [LMX adapter: geo.lm2:281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-281)
 
-Source: [cute_c2.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-469) · [LMX adapter: geo.lm2:258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-258)
+Source: [cute_c2.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-469) · [LMX adapter: geo.lm2:281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-281)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -361,15 +361,15 @@ CUTE_C2_API int c2CapsuletoCapsule ( c2Capsule A , c2Capsule B )
 
 **Native result:** `int`.
 
-**Call shape [`c2CapsuletoCapsule`](../geo.lm2#L66):**
+**Call shape [`c2CapsuletoCapsule`](../geo.lm2#L70):**
 
 ```lm2
 geo\collision\cute_c2\c2CapsuletoCapsule(input_A input_B)
 ```
 
-**Implementation in header:** [cute_c2.h:1435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1435) · [LMX adapter: geo.lm2:58](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-58)
+**Implementation in header:** [cute_c2.h:1435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1435) · [LMX adapter: geo.lm2:63](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-63)
 
-Source: [cute_c2.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-291) · [LMX adapter: geo.lm2:58](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-58)
+Source: [cute_c2.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-291) · [LMX adapter: geo.lm2:63](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-63)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -391,15 +391,15 @@ CUTE_C2_API void c2CapsuletoCapsuleManifold ( c2Capsule A , c2Capsule B , c2Mani
 
 **Native result:** `void`.
 
-**Call shape [`c2CapsuletoCapsuleManifold`](../geo.lm2#L518):**
+**Call shape [`c2CapsuletoCapsuleManifold`](../geo.lm2#L535):**
 
 ```lm2
 geo\collision\cute_c2\c2CapsuletoCapsuleManifold(input_A input_B input_m)
 ```
 
-**Implementation in header:** [cute_c2.h:1852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1852) · [LMX adapter: geo.lm2:509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-509)
+**Implementation in header:** [cute_c2.h:1852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1852) · [LMX adapter: geo.lm2:527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-527)
 
-Source: [cute_c2.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-316) · [LMX adapter: geo.lm2:509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-509)
+Source: [cute_c2.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-316) · [LMX adapter: geo.lm2:527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-527)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -423,15 +423,15 @@ CUTE_C2_API int c2CapsuletoPoly ( c2Capsule A , const c2Poly * B , const c2x * b
 
 **Native result:** `int`.
 
-**Call shape [`c2CapsuletoPoly`](../geo.lm2#L535):**
+**Call shape [`c2CapsuletoPoly`](../geo.lm2#L552):**
 
 ```lm2
 geo\collision\cute_c2\c2CapsuletoPoly(input_A input_B input_bx)
 ```
 
-**Implementation in header:** [cute_c2.h:1453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1453) · [LMX adapter: geo.lm2:523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-523)
+**Implementation in header:** [cute_c2.h:1453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1453) · [LMX adapter: geo.lm2:540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-540)
 
-Source: [cute_c2.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-294) · [LMX adapter: geo.lm2:523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-523)
+Source: [cute_c2.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-294) · [LMX adapter: geo.lm2:540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-540)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -454,15 +454,15 @@ CUTE_C2_API void c2CapsuletoPolyManifold ( c2Capsule A , const c2Poly * B , cons
 
 **Native result:** `void`.
 
-**Call shape [`c2CapsuletoPolyManifold`](../geo.lm2#L553):**
+**Call shape [`c2CapsuletoPolyManifold`](../geo.lm2#L570):**
 
 ```lm2
 geo\collision\cute_c2\c2CapsuletoPolyManifold(input_A input_B input_bx input_m)
 ```
 
-**Implementation in header:** [cute_c2.h:2052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-2052) · [LMX adapter: geo.lm2:540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-540)
+**Implementation in header:** [cute_c2.h:2052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-2052) · [LMX adapter: geo.lm2:557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-557)
 
-Source: [cute_c2.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-319) · [LMX adapter: geo.lm2:540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-540)
+Source: [cute_c2.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-319) · [LMX adapter: geo.lm2:557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-557)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -488,15 +488,15 @@ CUTE_C2_API int c2CastRay ( c2Ray A , const void * B , const c2x * bx , C2_TYPE 
 
 **Native result:** `int`.
 
-**Call shape [`c2CastRay`](../geo.lm2#L723):**
+**Call shape [`c2CastRay`](../geo.lm2#L739):**
 
 ```lm2
 geo\collision\cute_c2\c2CastRay(input_A input_B input_bx input_typeB input_out)
 ```
 
-**Implementation in header:** [cute_c2.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-637) · [LMX adapter: geo.lm2:709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-709)
+**Implementation in header:** [cute_c2.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-637) · [LMX adapter: geo.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-725)
 
-Source: [cute_c2.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-429) · [LMX adapter: geo.lm2:709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-709)
+Source: [cute_c2.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-429) · [LMX adapter: geo.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-725)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -519,15 +519,15 @@ CUTE_C2_API int c2CircletoAABB ( c2Circle A , c2AABB B )
 
 **Native result:** `int`.
 
-**Call shape [`c2CircletoAABB`](../geo.lm2#L566):**
+**Call shape [`c2CircletoAABB`](../geo.lm2#L583):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoAABB(input_A input_B)
 ```
 
-**Implementation in header:** [cute_c2.h:1367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1367) · [LMX adapter: geo.lm2:558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-558)
+**Implementation in header:** [cute_c2.h:1367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1367) · [LMX adapter: geo.lm2:575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-575)
 
-Source: [cute_c2.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-287) · [LMX adapter: geo.lm2:558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-558)
+Source: [cute_c2.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-287) · [LMX adapter: geo.lm2:575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-575)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -549,15 +549,15 @@ CUTE_C2_API void c2CircletoAABBManifold ( c2Circle A , c2AABB B , c2Manifold * m
 
 **Native result:** `void`.
 
-**Call shape [`c2CircletoAABBManifold`](../geo.lm2#L580):**
+**Call shape [`c2CircletoAABBManifold`](../geo.lm2#L597):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoAABBManifold(input_A input_B input_m)
 ```
 
-**Implementation in header:** [cute_c2.h:1708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1708) · [LMX adapter: geo.lm2:571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-571)
+**Implementation in header:** [cute_c2.h:1708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1708) · [LMX adapter: geo.lm2:588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-588)
 
-Source: [cute_c2.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-312) · [LMX adapter: geo.lm2:571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-571)
+Source: [cute_c2.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-312) · [LMX adapter: geo.lm2:588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-588)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -582,7 +582,7 @@ CUTE_C2_API int c2CircletoCapsule ( c2Circle A , c2Capsule B )
 
 **Native result:** `int`.
 
-**Call shape [`c2CircletoCapsule`](../geo.lm2#L594):**
+**Call shape [`c2CircletoCapsule`](../geo.lm2#L611):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoCapsule(input_A input_B)
@@ -594,15 +594,16 @@ geo\collision\cute_c2\c2CircletoCapsule(input_A input_B)
 Compare the result of `c2CircletoCapsule` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := geo\collision\cute_c2\c2CircletoCapsule(A B)
-int: matches := observed = expected
+int:
+    observed := geo\collision\cute_c2\c2CircletoCapsule(A B)
+    matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
-**Implementation in header:** [cute_c2.h:1402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1402) · [LMX adapter: geo.lm2:585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-585)
+**Implementation in header:** [cute_c2.h:1402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1402) · [LMX adapter: geo.lm2:602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-602)
 
-Source: [cute_c2.h:1401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1401) · [LMX adapter: geo.lm2:585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-585) · [cute_c2.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-288) · [LMX adapter: geo.lm2:585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-585)
+Source: [cute_c2.h:1401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1401) · [LMX adapter: geo.lm2:602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-602) · [cute_c2.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-288) · [LMX adapter: geo.lm2:602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-602)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -624,15 +625,15 @@ CUTE_C2_API void c2CircletoCapsuleManifold ( c2Circle A , c2Capsule B , c2Manifo
 
 **Native result:** `void`.
 
-**Call shape [`c2CircletoCapsuleManifold`](../geo.lm2#L608):**
+**Call shape [`c2CircletoCapsuleManifold`](../geo.lm2#L625):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoCapsuleManifold(input_A input_B input_m)
 ```
 
-**Implementation in header:** [cute_c2.h:1765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1765) · [LMX adapter: geo.lm2:599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-599)
+**Implementation in header:** [cute_c2.h:1765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1765) · [LMX adapter: geo.lm2:616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-616)
 
-Source: [cute_c2.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-313) · [LMX adapter: geo.lm2:599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-599)
+Source: [cute_c2.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-313) · [LMX adapter: geo.lm2:616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-616)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -657,15 +658,15 @@ CUTE_C2_API int c2CircletoCircle ( c2Circle A , c2Circle B )
 
 **Native result:** `int`.
 
-**Call shape [`c2CircletoCircle`](../geo.lm2#L90):**
+**Call shape [`c2CircletoCircle`](../geo.lm2#L95):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoCircle(input_A input_B)
 ```
 
-**Implementation in header:** [cute_c2.h:1358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1358) · [LMX adapter: geo.lm2:81](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-81)
+**Implementation in header:** [cute_c2.h:1358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1358) · [LMX adapter: geo.lm2:87](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-87)
 
-Source: [cute_c2.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-284) · [LMX adapter: geo.lm2:81](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-81) · [cute_c2.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-286) · [LMX adapter: geo.lm2:81](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-81)
+Source: [cute_c2.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-284) · [LMX adapter: geo.lm2:87](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-87) · [cute_c2.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-286) · [LMX adapter: geo.lm2:87](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-87)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -681,8 +682,7 @@ include: "../bindings/standard.lm2"
 MoreSystemsCircleContact:
     return: int
     run:
-        geo\collision\cute_c2\c2Circle: a
-        geo\collision\cute_c2\c2Circle: b
+        geo\collision\cute_c2\c2Circle: a b
         geo\collision\cute_c2\c2Manifold: contact
         a\p\x := 0
         a\p\y := 0
@@ -724,15 +724,15 @@ CUTE_C2_API void c2CircletoCircleManifold ( c2Circle A , c2Circle B , c2Manifold
 
 **Native result:** `void`.
 
-**Call shape [`c2CircletoCircleManifold`](../geo.lm2#L625):**
+**Call shape [`c2CircletoCircleManifold`](../geo.lm2#L641):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoCircleManifold(input_A input_B input_m)
 ```
 
-**Implementation in header:** [cute_c2.h:1691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1691) · [LMX adapter: geo.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-613)
+**Implementation in header:** [cute_c2.h:1691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1691) · [LMX adapter: geo.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-630)
 
-Source: [cute_c2.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-306) · [LMX adapter: geo.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-613) · [cute_c2.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-311) · [LMX adapter: geo.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-613)
+Source: [cute_c2.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-306) · [LMX adapter: geo.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-630) · [cute_c2.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-311) · [LMX adapter: geo.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-630)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -756,15 +756,15 @@ CUTE_C2_API int c2CircletoPoly ( c2Circle A , const c2Poly * B , const c2x * bx 
 
 **Native result:** `int`.
 
-**Call shape [`c2CircletoPoly`](../geo.lm2#L642):**
+**Call shape [`c2CircletoPoly`](../geo.lm2#L658):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoPoly(input_A input_B input_bx)
 ```
 
-**Implementation in header:** [cute_c2.h:1441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1441) · [LMX adapter: geo.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-630)
+**Implementation in header:** [cute_c2.h:1441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1441) · [LMX adapter: geo.lm2:646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-646)
 
-Source: [cute_c2.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-292) · [LMX adapter: geo.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-630)
+Source: [cute_c2.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-292) · [LMX adapter: geo.lm2:646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-646)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -787,15 +787,15 @@ CUTE_C2_API void c2CircletoPolyManifold ( c2Circle A , const c2Poly * B , const 
 
 **Native result:** `void`.
 
-**Call shape [`c2CircletoPolyManifold`](../geo.lm2#L660):**
+**Call shape [`c2CircletoPolyManifold`](../geo.lm2#L676):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoPolyManifold(input_A input_B input_bx input_m)
 ```
 
-**Implementation in header:** [cute_c2.h:1879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1879) · [LMX adapter: geo.lm2:647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-647)
+**Implementation in header:** [cute_c2.h:1879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1879) · [LMX adapter: geo.lm2:663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-663)
 
-Source: [cute_c2.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-317) · [LMX adapter: geo.lm2:647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-647)
+Source: [cute_c2.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-317) · [LMX adapter: geo.lm2:663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-663)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -819,15 +819,15 @@ C2_INLINE c2v c2Clampv ( c2v a , c2v lo , c2v hi )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Clampv`](../geo.lm2#L301):**
+**Call shape [`c2Clampv`](../geo.lm2#L322):**
 
 ```lm2
 geo\collision\cute_c2\c2Clampv(input_a input_lo input_hi)
 ```
 
-**Implementation in header:** [cute_c2.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-473) · [LMX adapter: geo.lm2:292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-292)
+**Implementation in header:** [cute_c2.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-473) · [LMX adapter: geo.lm2:315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-315)
 
-Source: [cute_c2.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-473) · [LMX adapter: geo.lm2:292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-292)
+Source: [cute_c2.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-473) · [LMX adapter: geo.lm2:315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-315)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -853,15 +853,15 @@ CUTE_C2_API void c2Collide ( const void * A , const c2x * ax , C2_TYPE typeA , c
 
 **Native result:** `void`.
 
-**Call shape [`c2Collide`](../geo.lm2#L1005):**
+**Call shape [`c2Collide`](../geo.lm2#L1016):**
 
 ```lm2
 geo\collision\cute_c2\c2Collide(input_A input_ax input_typeA input_B input_bx input_typeB input_m)
 ```
 
-**Implementation in header:** [cute_c2.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-589) · [LMX adapter: geo.lm2:986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-986)
+**Implementation in header:** [cute_c2.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-589) · [LMX adapter: geo.lm2:997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-997)
 
-Source: [cute_c2.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-428) · [LMX adapter: geo.lm2:986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-986)
+Source: [cute_c2.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-428) · [LMX adapter: geo.lm2:997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-997)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -890,15 +890,15 @@ CUTE_C2_API int c2Collided ( const void * A , const c2x * ax , C2_TYPE typeA , c
 
 **Native result:** `int`.
 
-**Call shape [`c2Collided`](../geo.lm2#L1032):**
+**Call shape [`c2Collided`](../geo.lm2#L1043):**
 
 ```lm2
 geo\collision\cute_c2\c2Collided(input_A input_ax input_typeA input_B input_bx input_typeB)
 ```
 
-**Implementation in header:** [cute_c2.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-536) · [LMX adapter: geo.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1010)
+**Implementation in header:** [cute_c2.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-536) · [LMX adapter: geo.lm2:1021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1021)
 
-Source: [cute_c2.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-423) · [LMX adapter: geo.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1010) · [cute_c2.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-427) · [LMX adapter: geo.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1010)
+Source: [cute_c2.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-423) · [LMX adapter: geo.lm2:1021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1021) · [cute_c2.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-427) · [LMX adapter: geo.lm2:1021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1021)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -921,15 +921,15 @@ C2_INLINE float c2Det2 ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape [`c2Det2`](../geo.lm2#L366):**
+**Call shape [`c2Det2`](../geo.lm2#L385):**
 
 ```lm2
 geo\collision\cute_c2\c2Det2(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-470) · [LMX adapter: geo.lm2:359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-359)
+**Implementation in header:** [cute_c2.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-470) · [LMX adapter: geo.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-379)
 
-Source: [cute_c2.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-470) · [LMX adapter: geo.lm2:359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-359)
+Source: [cute_c2.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-470) · [LMX adapter: geo.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-379)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -952,15 +952,15 @@ C2_INLINE float c2Dist ( c2h h , c2v p )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape [`c2Dist`](../geo.lm2#L764):**
+**Call shape [`c2Dist`](../geo.lm2#L780):**
 
 ```lm2
 geo\collision\cute_c2\c2Dist(input_h input_p)
 ```
 
-**Implementation in header:** [cute_c2.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-515) · [LMX adapter: geo.lm2:757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-757)
+**Implementation in header:** [cute_c2.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-515) · [LMX adapter: geo.lm2:773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-773)
 
-Source: [cute_c2.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-515) · [LMX adapter: geo.lm2:757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-757)
+Source: [cute_c2.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-515) · [LMX adapter: geo.lm2:773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-773)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -983,15 +983,15 @@ C2_INLINE c2v c2Div ( c2v a , float b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Div`](../geo.lm2#L857):**
+**Call shape [`c2Div`](../geo.lm2#L869):**
 
 ```lm2
 geo\collision\cute_c2\c2Div(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-467) · [LMX adapter: geo.lm2:850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-850)
+**Implementation in header:** [cute_c2.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-467) · [LMX adapter: geo.lm2:862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-862)
 
-Source: [cute_c2.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-467) · [LMX adapter: geo.lm2:850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-850)
+Source: [cute_c2.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-467) · [LMX adapter: geo.lm2:862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-862)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1014,7 +1014,7 @@ C2_INLINE float c2Dot ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape [`c2Dot`](../geo.lm2#L372):**
+**Call shape [`c2Dot`](../geo.lm2#L391):**
 
 ```lm2
 geo\collision\cute_c2\c2Dot(input_a input_b)
@@ -1026,15 +1026,14 @@ geo\collision\cute_c2\c2Dot(input_a input_b)
 Measure how far the result of `c2Dot` lies from `reference`.
 
 ```lm2
-float: observed := geo\collision\cute_c2\c2Dot(a b)
-float: difference := observed - reference
+float: observed := geo\collision\cute_c2\c2Dot(a b), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
-**Implementation in header:** [cute_c2.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-464) · [LMX adapter: geo.lm2:359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-359)
+**Implementation in header:** [cute_c2.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-464) · [LMX adapter: geo.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-379)
 
-Source: [cute_c2.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-464) · [LMX adapter: geo.lm2:359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-359)
+Source: [cute_c2.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-464) · [LMX adapter: geo.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-379)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1068,7 +1067,7 @@ CUTE_C2_API float c2GJK ( const void * A , C2_TYPE typeA , const c2x * ax_ptr , 
 
 **Native result:** `float`.
 
-**Call shape [`c2GJK`](../geo.lm2#L981):**
+**Call shape [`c2GJK`](../geo.lm2#L992):**
 
 ```lm2
 geo\collision\cute_c2\c2GJK(input_A input_typeA input_ax_ptr input_B input_typeB input_bx_ptr input_outA input_outB input_use_radius input_iterations input_cache)
@@ -1094,9 +1093,9 @@ cute c2 function, and simply render the geometry larger on-screen by scaling it 
 
 </details>
 
-**Implementation in header:** [cute_c2.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-901) · [LMX adapter: geo.lm2:950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-950)
+**Implementation in header:** [cute_c2.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-901) · [LMX adapter: geo.lm2:962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-962)
 
-Source: [cute_c2.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-342) · [LMX adapter: geo.lm2:950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-950) · [cute_c2.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-358) · [LMX adapter: geo.lm2:950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-950)
+Source: [cute_c2.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-342) · [LMX adapter: geo.lm2:962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-962) · [cute_c2.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-358) · [LMX adapter: geo.lm2:962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-962)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1118,15 +1117,15 @@ C2_INLINE float c2Hmax ( c2v a )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape [`c2Hmax`](../geo.lm2#L310):**
+**Call shape [`c2Hmax`](../geo.lm2#L331):**
 
 ```lm2
 geo\collision\cute_c2\c2Hmax(input_a)
 ```
 
-**Implementation in header:** [cute_c2.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-476) · [LMX adapter: geo.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-305)
+**Implementation in header:** [cute_c2.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-476) · [LMX adapter: geo.lm2:326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-326)
 
-Source: [cute_c2.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-476) · [LMX adapter: geo.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-305)
+Source: [cute_c2.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-476) · [LMX adapter: geo.lm2:326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-326)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1148,15 +1147,15 @@ C2_INLINE float c2Hmin ( c2v a )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape [`c2Hmin`](../geo.lm2#L315):**
+**Call shape [`c2Hmin`](../geo.lm2#L336):**
 
 ```lm2
 geo\collision\cute_c2\c2Hmin(input_a)
 ```
 
-**Implementation in header:** [cute_c2.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-475) · [LMX adapter: geo.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-305)
+**Implementation in header:** [cute_c2.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-475) · [LMX adapter: geo.lm2:326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-326)
 
-Source: [cute_c2.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-475) · [LMX adapter: geo.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-305)
+Source: [cute_c2.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-475) · [LMX adapter: geo.lm2:326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-326)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1181,15 +1180,15 @@ CUTE_C2_API int c2Hull ( c2v * verts , int count )
 
 **Native result:** `int`.
 
-**Call shape [`c2Hull`](../geo.lm2#L1073):**
+**Call shape [`c2Hull`](../geo.lm2#L1083):**
 
 ```lm2
 geo\collision\cute_c2\c2Hull(input_verts input_count)
 ```
 
-**Implementation in header:** [cute_c2.h:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1195) · [LMX adapter: geo.lm2:1064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1064)
+**Implementation in header:** [cute_c2.h:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1195) · [LMX adapter: geo.lm2:1074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1074)
 
-Source: [cute_c2.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-415) · [LMX adapter: geo.lm2:1064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1064) · [cute_c2.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-417) · [LMX adapter: geo.lm2:1064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1064)
+Source: [cute_c2.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-415) · [LMX adapter: geo.lm2:1074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1074) · [cute_c2.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-417) · [LMX adapter: geo.lm2:1074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1074)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1213,7 +1212,7 @@ CUTE_C2_API void c2Inflate ( void * shape , C2_TYPE type , float skin_factor )
 
 **Native result:** `void`.
 
-**Call shape [`c2Inflate`](../geo.lm2#L1059):**
+**Call shape [`c2Inflate`](../geo.lm2#L1069):**
 
 ```lm2
 geo\collision\cute_c2\c2Inflate(input_shape input_type input_skin_factor)
@@ -1235,9 +1234,9 @@ appropriately small skin factor, for example 1.0e-6f.
 
 </details>
 
-**Implementation in header:** [cute_c2.h:1326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1326) · [LMX adapter: geo.lm2:1050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1050)
+**Implementation in header:** [cute_c2.h:1326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1326) · [LMX adapter: geo.lm2:1060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1060)
 
-Source: [cute_c2.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-401) · [LMX adapter: geo.lm2:1050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1050) · [cute_c2.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-413) · [LMX adapter: geo.lm2:1050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1050)
+Source: [cute_c2.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-401) · [LMX adapter: geo.lm2:1060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1060) · [cute_c2.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-413) · [LMX adapter: geo.lm2:1060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1060)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1262,15 +1261,15 @@ C2_INLINE c2v c2Intersect ( c2v a , c2v b , float da , float db )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Intersect`](../geo.lm2#L845):**
+**Call shape [`c2Intersect`](../geo.lm2#L857):**
 
 ```lm2
 geo\collision\cute_c2\c2Intersect(input_a input_b input_da input_db)
 ```
 
-**Implementation in header:** [cute_c2.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-519) · [LMX adapter: geo.lm2:834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-834)
+**Implementation in header:** [cute_c2.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-519) · [LMX adapter: geo.lm2:848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-848)
 
-Source: [cute_c2.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-519) · [LMX adapter: geo.lm2:834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-834)
+Source: [cute_c2.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-519) · [LMX adapter: geo.lm2:848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-848)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1292,15 +1291,15 @@ C2_INLINE float c2Len ( c2v a )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape [`c2Len`](../geo.lm2#L320):**
+**Call shape [`c2Len`](../geo.lm2#L341):**
 
 ```lm2
 geo\collision\cute_c2\c2Len(input_a)
 ```
 
-**Implementation in header:** [cute_c2.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-477) · [LMX adapter: geo.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-305)
+**Implementation in header:** [cute_c2.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-477) · [LMX adapter: geo.lm2:326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-326)
 
-Source: [cute_c2.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-477) · [LMX adapter: geo.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-305)
+Source: [cute_c2.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-477) · [LMX adapter: geo.lm2:326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-326)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1324,15 +1323,15 @@ C2_INLINE c2v c2Lerp ( c2v a , c2v b , float t )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Lerp`](../geo.lm2#L829):**
+**Call shape [`c2Lerp`](../geo.lm2#L843):**
 
 ```lm2
 geo\collision\cute_c2\c2Lerp(input_a input_b input_t)
 ```
 
-**Implementation in header:** [cute_c2.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-481) · [LMX adapter: geo.lm2:820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-820)
+**Implementation in header:** [cute_c2.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-481) · [LMX adapter: geo.lm2:835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-835)
 
-Source: [cute_c2.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-481) · [LMX adapter: geo.lm2:820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-820)
+Source: [cute_c2.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-481) · [LMX adapter: geo.lm2:835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-835)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1354,15 +1353,15 @@ CUTE_C2_API void c2MakePoly ( c2Poly * p )
 
 **Native result:** `void`.
 
-**Call shape [`c2MakePoly`](../geo.lm2#L1170):**
+**Call shape [`c2MakePoly`](../geo.lm2#L1179):**
 
 ```lm2
 geo\collision\cute_c2\c2MakePoly(input_p)
 ```
 
-**Implementation in header:** [cute_c2.h:1261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1261) · [LMX adapter: geo.lm2:1165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1165)
+**Implementation in header:** [cute_c2.h:1261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1261) · [LMX adapter: geo.lm2:1174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1174)
 
-Source: [cute_c2.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-420) · [LMX adapter: geo.lm2:1165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1165) · [cute_c2.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-421) · [LMX adapter: geo.lm2:1165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1165)
+Source: [cute_c2.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-420) · [LMX adapter: geo.lm2:1174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1174) · [cute_c2.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-421) · [LMX adapter: geo.lm2:1174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1174)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1385,15 +1384,15 @@ C2_INLINE c2v c2Maxv ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Maxv`](../geo.lm2#L337):**
+**Call shape [`c2Maxv`](../geo.lm2#L357):**
 
 ```lm2
 geo\collision\cute_c2\c2Maxv(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-472) · [LMX adapter: geo.lm2:324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-324)
+**Implementation in header:** [cute_c2.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-472) · [LMX adapter: geo.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-345)
 
-Source: [cute_c2.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-472) · [LMX adapter: geo.lm2:324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-324)
+Source: [cute_c2.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-472) · [LMX adapter: geo.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-345)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1416,15 +1415,15 @@ C2_INLINE c2v c2Minv ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Minv`](../geo.lm2#L343):**
+**Call shape [`c2Minv`](../geo.lm2#L363):**
 
 ```lm2
 geo\collision\cute_c2\c2Minv(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-471) · [LMX adapter: geo.lm2:324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-324)
+**Implementation in header:** [cute_c2.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-471) · [LMX adapter: geo.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-345)
 
-Source: [cute_c2.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-471) · [LMX adapter: geo.lm2:324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-324)
+Source: [cute_c2.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-471) · [LMX adapter: geo.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-345)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1447,15 +1446,15 @@ C2_INLINE c2m c2Mulmm ( c2m a , c2m b )
 
 **Native result:** `C2_INLINE c2m`.
 
-**Call shape [`c2Mulmm`](../geo.lm2#L193):**
+**Call shape [`c2Mulmm`](../geo.lm2#L213):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulmm(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-502) · [LMX adapter: geo.lm2:186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-186)
+**Implementation in header:** [cute_c2.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-502) · [LMX adapter: geo.lm2:207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-207)
 
-Source: [cute_c2.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-502) · [LMX adapter: geo.lm2:186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-186)
+Source: [cute_c2.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-502) · [LMX adapter: geo.lm2:207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-207)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1478,15 +1477,15 @@ C2_INLINE c2m c2MulmmT ( c2m a , c2m b )
 
 **Native result:** `C2_INLINE c2m`.
 
-**Call shape [`c2MulmmT`](../geo.lm2#L199):**
+**Call shape [`c2MulmmT`](../geo.lm2#L219):**
 
 ```lm2
 geo\collision\cute_c2\c2MulmmT(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-503) · [LMX adapter: geo.lm2:186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-186)
+**Implementation in header:** [cute_c2.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-503) · [LMX adapter: geo.lm2:207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-207)
 
-Source: [cute_c2.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-503) · [LMX adapter: geo.lm2:186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-186)
+Source: [cute_c2.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-503) · [LMX adapter: geo.lm2:207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-207)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1509,15 +1508,15 @@ C2_INLINE c2v c2Mulmv ( c2m a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Mulmv`](../geo.lm2#L776):**
+**Call shape [`c2Mulmv`](../geo.lm2#L792):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulmv(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-500) · [LMX adapter: geo.lm2:769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-769)
+**Implementation in header:** [cute_c2.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-500) · [LMX adapter: geo.lm2:785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-785)
 
-Source: [cute_c2.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-500) · [LMX adapter: geo.lm2:769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-769)
+Source: [cute_c2.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-500) · [LMX adapter: geo.lm2:785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-785)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1540,15 +1539,15 @@ C2_INLINE c2v c2MulmvT ( c2m a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2MulmvT`](../geo.lm2#L782):**
+**Call shape [`c2MulmvT`](../geo.lm2#L798):**
 
 ```lm2
 geo\collision\cute_c2\c2MulmvT(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-501) · [LMX adapter: geo.lm2:769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-769)
+**Implementation in header:** [cute_c2.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-501) · [LMX adapter: geo.lm2:785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-785)
 
-Source: [cute_c2.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-501) · [LMX adapter: geo.lm2:769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-769)
+Source: [cute_c2.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-501) · [LMX adapter: geo.lm2:785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-785)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1571,15 +1570,15 @@ C2_INLINE c2r c2Mulrr ( c2r a , c2r b )
 
 **Native result:** `C2_INLINE c2r`.
 
-**Call shape [`c2Mulrr`](../geo.lm2#L222):**
+**Call shape [`c2Mulrr`](../geo.lm2#L243):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulrr(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-497) · [LMX adapter: geo.lm2:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-214)
+**Implementation in header:** [cute_c2.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-497) · [LMX adapter: geo.lm2:236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-236)
 
-Source: [cute_c2.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-497) · [LMX adapter: geo.lm2:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-214)
+Source: [cute_c2.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-497) · [LMX adapter: geo.lm2:236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-236)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1602,15 +1601,15 @@ C2_INLINE c2r c2MulrrT ( c2r a , c2r b )
 
 **Native result:** `C2_INLINE c2r`.
 
-**Call shape [`c2MulrrT`](../geo.lm2#L229):**
+**Call shape [`c2MulrrT`](../geo.lm2#L250):**
 
 ```lm2
 geo\collision\cute_c2\c2MulrrT(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-498) · [LMX adapter: geo.lm2:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-214)
+**Implementation in header:** [cute_c2.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-498) · [LMX adapter: geo.lm2:236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-236)
 
-Source: [cute_c2.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-498) · [LMX adapter: geo.lm2:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-214)
+Source: [cute_c2.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-498) · [LMX adapter: geo.lm2:236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-236)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1633,15 +1632,15 @@ C2_INLINE c2v c2Mulrv ( c2r a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Mulrv`](../geo.lm2#L795):**
+**Call shape [`c2Mulrv`](../geo.lm2#L811):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulrv(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-495) · [LMX adapter: geo.lm2:787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-787)
+**Implementation in header:** [cute_c2.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-495) · [LMX adapter: geo.lm2:803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-803)
 
-Source: [cute_c2.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-495) · [LMX adapter: geo.lm2:787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-787)
+Source: [cute_c2.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-495) · [LMX adapter: geo.lm2:803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-803)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1664,15 +1663,15 @@ C2_INLINE c2v c2MulrvT ( c2r a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2MulrvT`](../geo.lm2#L802):**
+**Call shape [`c2MulrvT`](../geo.lm2#L818):**
 
 ```lm2
 geo\collision\cute_c2\c2MulrvT(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-496) · [LMX adapter: geo.lm2:787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-787)
+**Implementation in header:** [cute_c2.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-496) · [LMX adapter: geo.lm2:803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-803)
 
-Source: [cute_c2.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-496) · [LMX adapter: geo.lm2:787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-787)
+Source: [cute_c2.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-496) · [LMX adapter: geo.lm2:803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-803)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1695,15 +1694,15 @@ C2_INLINE c2v c2Mulvs ( c2v a , float b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Mulvs`](../geo.lm2#L863):**
+**Call shape [`c2Mulvs`](../geo.lm2#L875):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulvs(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-465) · [LMX adapter: geo.lm2:850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-850)
+**Implementation in header:** [cute_c2.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-465) · [LMX adapter: geo.lm2:862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-862)
 
-Source: [cute_c2.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-465) · [LMX adapter: geo.lm2:850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-850)
+Source: [cute_c2.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-465) · [LMX adapter: geo.lm2:862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-862)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1726,15 +1725,15 @@ C2_INLINE c2v c2Mulvv ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Mulvv`](../geo.lm2#L349):**
+**Call shape [`c2Mulvv`](../geo.lm2#L369):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulvv(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-466) · [LMX adapter: geo.lm2:324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-324)
+**Implementation in header:** [cute_c2.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-466) · [LMX adapter: geo.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-345)
 
-Source: [cute_c2.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-466) · [LMX adapter: geo.lm2:324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-324)
+Source: [cute_c2.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-466) · [LMX adapter: geo.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-345)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1757,15 +1756,15 @@ C2_INLINE c2h c2Mulxh ( c2x a , c2h b )
 
 **Native result:** `C2_INLINE c2h`.
 
-**Call shape [`c2Mulxh`](../geo.lm2#L887):**
+**Call shape [`c2Mulxh`](../geo.lm2#L899):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulxh(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-517) · [LMX adapter: geo.lm2:879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-879)
+**Implementation in header:** [cute_c2.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-517) · [LMX adapter: geo.lm2:891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-891)
 
-Source: [cute_c2.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-517) · [LMX adapter: geo.lm2:879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-879)
+Source: [cute_c2.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-517) · [LMX adapter: geo.lm2:891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-891)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1788,15 +1787,15 @@ C2_INLINE c2h c2MulxhT ( c2x a , c2h b )
 
 **Native result:** `C2_INLINE c2h`.
 
-**Call shape [`c2MulxhT`](../geo.lm2#L894):**
+**Call shape [`c2MulxhT`](../geo.lm2#L906):**
 
 ```lm2
 geo\collision\cute_c2\c2MulxhT(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-518) · [LMX adapter: geo.lm2:879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-879)
+**Implementation in header:** [cute_c2.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-518) · [LMX adapter: geo.lm2:891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-891)
 
-Source: [cute_c2.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-518) · [LMX adapter: geo.lm2:879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-879)
+Source: [cute_c2.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-518) · [LMX adapter: geo.lm2:891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-891)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1819,15 +1818,15 @@ C2_INLINE c2v c2Mulxv ( c2x a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Mulxv`](../geo.lm2#L907):**
+**Call shape [`c2Mulxv`](../geo.lm2#L919):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulxv(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-507) · [LMX adapter: geo.lm2:899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-899)
+**Implementation in header:** [cute_c2.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-507) · [LMX adapter: geo.lm2:911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-911)
 
-Source: [cute_c2.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-507) · [LMX adapter: geo.lm2:899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-899)
+Source: [cute_c2.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-507) · [LMX adapter: geo.lm2:911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-911)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1850,15 +1849,15 @@ C2_INLINE c2v c2MulxvT ( c2x a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2MulxvT`](../geo.lm2#L914):**
+**Call shape [`c2MulxvT`](../geo.lm2#L926):**
 
 ```lm2
 geo\collision\cute_c2\c2MulxvT(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-508) · [LMX adapter: geo.lm2:899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-899)
+**Implementation in header:** [cute_c2.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-508) · [LMX adapter: geo.lm2:911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-911)
 
-Source: [cute_c2.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-508) · [LMX adapter: geo.lm2:899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-899)
+Source: [cute_c2.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-508) · [LMX adapter: geo.lm2:911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-911)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1881,15 +1880,15 @@ C2_INLINE c2x c2Mulxx ( c2x a , c2x b )
 
 **Native result:** `C2_INLINE c2x`.
 
-**Call shape [`c2Mulxx`](../geo.lm2#L395):**
+**Call shape [`c2Mulxx`](../geo.lm2#L415):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulxx(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-509) · [LMX adapter: geo.lm2:387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-387)
+**Implementation in header:** [cute_c2.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-509) · [LMX adapter: geo.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-408)
 
-Source: [cute_c2.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-509) · [LMX adapter: geo.lm2:387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-387)
+Source: [cute_c2.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-509) · [LMX adapter: geo.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-408)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1912,15 +1911,15 @@ C2_INLINE c2x c2MulxxT ( c2x a , c2x b )
 
 **Native result:** `C2_INLINE c2x`.
 
-**Call shape [`c2MulxxT`](../geo.lm2#L402):**
+**Call shape [`c2MulxxT`](../geo.lm2#L422):**
 
 ```lm2
 geo\collision\cute_c2\c2MulxxT(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-510) · [LMX adapter: geo.lm2:387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-387)
+**Implementation in header:** [cute_c2.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-510) · [LMX adapter: geo.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-408)
 
-Source: [cute_c2.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-510) · [LMX adapter: geo.lm2:387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-387)
+Source: [cute_c2.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-510) · [LMX adapter: geo.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-408)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1942,15 +1941,15 @@ C2_INLINE c2v c2Neg ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Neg`](../geo.lm2#L273):**
+**Call shape [`c2Neg`](../geo.lm2#L296):**
 
 ```lm2
 geo\collision\cute_c2\c2Neg(input_a)
 ```
 
-**Implementation in header:** [cute_c2.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-480) · [LMX adapter: geo.lm2:258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-258)
+**Implementation in header:** [cute_c2.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-480) · [LMX adapter: geo.lm2:281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-281)
 
-Source: [cute_c2.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-480) · [LMX adapter: geo.lm2:258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-258)
+Source: [cute_c2.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-480) · [LMX adapter: geo.lm2:281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-281)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -1972,15 +1971,15 @@ C2_INLINE c2v c2Norm ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Norm`](../geo.lm2#L278):**
+**Call shape [`c2Norm`](../geo.lm2#L301):**
 
 ```lm2
 geo\collision\cute_c2\c2Norm(input_a)
 ```
 
-**Implementation in header:** [cute_c2.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-478) · [LMX adapter: geo.lm2:258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-258)
+**Implementation in header:** [cute_c2.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-478) · [LMX adapter: geo.lm2:281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-281)
 
-Source: [cute_c2.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-478) · [LMX adapter: geo.lm2:258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-258)
+Source: [cute_c2.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-478) · [LMX adapter: geo.lm2:281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-281)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -2002,15 +2001,15 @@ CUTE_C2_API void c2Norms ( c2v * verts , c2v * norms , int count )
 
 **Native result:** `void`.
 
-**Call shape [`c2Norms`](../geo.lm2#L1097):**
+**Call shape [`c2Norms`](../geo.lm2#L1106):**
 
 ```lm2
 geo\collision\cute_c2\c2Norms(input_verts input_norms input_count)
 ```
 
-**Implementation in header:** [cute_c2.h:1250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1250) · [LMX adapter: geo.lm2:1089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1089)
+**Implementation in header:** [cute_c2.h:1250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1250) · [LMX adapter: geo.lm2:1099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1099)
 
-Source: [cute_c2.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-418) · [LMX adapter: geo.lm2:1089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1089)
+Source: [cute_c2.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-418) · [LMX adapter: geo.lm2:1099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1099)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -2034,15 +2033,15 @@ C2_INLINE c2v c2Origin ( c2h h )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Origin`](../geo.lm2#L171):**
+**Call shape [`c2Origin`](../geo.lm2#L190):**
 
 ```lm2
 geo\collision\cute_c2\c2Origin(input_h)
 ```
 
-**Implementation in header:** [cute_c2.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-514) · [LMX adapter: geo.lm2:165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-165)
+**Implementation in header:** [cute_c2.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-514) · [LMX adapter: geo.lm2:184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-184)
 
-Source: [cute_c2.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-513) · [LMX adapter: geo.lm2:165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-165) · [cute_c2.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-514) · [LMX adapter: geo.lm2:165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-165)
+Source: [cute_c2.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-513) · [LMX adapter: geo.lm2:184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-184) · [cute_c2.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-514) · [LMX adapter: geo.lm2:184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-184)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -2066,15 +2065,15 @@ C2_INLINE int c2Parallel ( c2v a , c2v b , float kTol )
 
 **Native result:** `C2_INLINE int`.
 
-**Call shape [`c2Parallel`](../geo.lm2#L816):**
+**Call shape [`c2Parallel`](../geo.lm2#L831):**
 
 ```lm2
 geo\collision\cute_c2\c2Parallel(input_a input_b input_kTol)
 ```
 
-**Implementation in header:** [cute_c2.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-482) · [LMX adapter: geo.lm2:807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-807)
+**Implementation in header:** [cute_c2.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-482) · [LMX adapter: geo.lm2:823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-823)
 
-Source: [cute_c2.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-482) · [LMX adapter: geo.lm2:807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-807)
+Source: [cute_c2.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-482) · [LMX adapter: geo.lm2:823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-823)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -2099,15 +2098,15 @@ CUTE_C2_API int c2PolytoPoly ( const c2Poly * A , const c2x * ax , const c2Poly 
 
 **Native result:** `int`.
 
-**Call shape [`c2PolytoPoly`](../geo.lm2#L1117):**
+**Call shape [`c2PolytoPoly`](../geo.lm2#L1126):**
 
 ```lm2
 geo\collision\cute_c2\c2PolytoPoly(input_A input_ax input_B input_bx)
 ```
 
-**Implementation in header:** [cute_c2.h:1459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1459) · [LMX adapter: geo.lm2:1102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1102)
+**Implementation in header:** [cute_c2.h:1459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1459) · [LMX adapter: geo.lm2:1111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1111)
 
-Source: [cute_c2.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-295) · [LMX adapter: geo.lm2:1102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1102)
+Source: [cute_c2.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-295) · [LMX adapter: geo.lm2:1111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1111)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -2133,15 +2132,15 @@ CUTE_C2_API void c2PolytoPolyManifold ( const c2Poly * A , const c2x * ax , cons
 
 **Native result:** `void`.
 
-**Call shape [`c2PolytoPolyManifold`](../geo.lm2#L1142):**
+**Call shape [`c2PolytoPolyManifold`](../geo.lm2#L1151):**
 
 ```lm2
 geo\collision\cute_c2\c2PolytoPolyManifold(input_A input_ax input_B input_bx input_m)
 ```
 
-**Implementation in header:** [cute_c2.h:2195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-2195) · [LMX adapter: geo.lm2:1122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1122)
+**Implementation in header:** [cute_c2.h:2195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-2195) · [LMX adapter: geo.lm2:1131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1131)
 
-Source: [cute_c2.h:2187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-2187) · [LMX adapter: geo.lm2:1122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1122) · [cute_c2.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-320) · [LMX adapter: geo.lm2:1122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1122)
+Source: [cute_c2.h:2187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-2187) · [LMX adapter: geo.lm2:1131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1131) · [cute_c2.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-320) · [LMX adapter: geo.lm2:1131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1131)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -2164,7 +2163,7 @@ C2_INLINE c2v c2Project ( c2h h , c2v p )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Project`](../geo.lm2#L753):**
+**Call shape [`c2Project`](../geo.lm2#L769):**
 
 ```lm2
 geo\collision\cute_c2\c2Project(input_h input_p)
@@ -2186,9 +2185,9 @@ ReadC2Project:
 
 Calling `run` yields a `c2v` value that another method of the same input type can receive.
 
-**Implementation in header:** [cute_c2.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-516) · [LMX adapter: geo.lm2:746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-746)
+**Implementation in header:** [cute_c2.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-516) · [LMX adapter: geo.lm2:762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-762)
 
-Source: [cute_c2.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-516) · [LMX adapter: geo.lm2:746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-746)
+Source: [cute_c2.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-516) · [LMX adapter: geo.lm2:762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-762)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -2212,15 +2211,15 @@ CUTE_C2_API int c2RaytoAABB ( c2Ray A , c2AABB B , c2Raycast * out )
 
 **Native result:** `int`.
 
-**Call shape [`c2RaytoAABB`](../geo.lm2#L674):**
+**Call shape [`c2RaytoAABB`](../geo.lm2#L690):**
 
 ```lm2
 geo\collision\cute_c2\c2RaytoAABB(input_A input_B input_out)
 ```
 
-**Implementation in header:** [cute_c2.h:1502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1502) · [LMX adapter: geo.lm2:665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-665)
+**Implementation in header:** [cute_c2.h:1502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1502) · [LMX adapter: geo.lm2:681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-681)
 
-Source: [cute_c2.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-302) · [LMX adapter: geo.lm2:665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-665)
+Source: [cute_c2.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-302) · [LMX adapter: geo.lm2:681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-681)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -2244,15 +2243,15 @@ CUTE_C2_API int c2RaytoCapsule ( c2Ray A , c2Capsule B , c2Raycast * out )
 
 **Native result:** `int`.
 
-**Call shape [`c2RaytoCapsule`](../geo.lm2#L688):**
+**Call shape [`c2RaytoCapsule`](../geo.lm2#L704):**
 
 ```lm2
 geo\collision\cute_c2\c2RaytoCapsule(input_A input_B input_out)
 ```
 
-**Implementation in header:** [cute_c2.h:1581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1581) · [LMX adapter: geo.lm2:679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-679)
+**Implementation in header:** [cute_c2.h:1581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1581) · [LMX adapter: geo.lm2:695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-695)
 
-Source: [cute_c2.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-303) · [LMX adapter: geo.lm2:679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-679)
+Source: [cute_c2.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-303) · [LMX adapter: geo.lm2:695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-695)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -2278,15 +2277,15 @@ CUTE_C2_API int c2RaytoCircle ( c2Ray A , c2Circle B , c2Raycast * out )
 
 **Native result:** `int`.
 
-**Call shape [`c2RaytoCircle`](../geo.lm2#L704):**
+**Call shape [`c2RaytoCircle`](../geo.lm2#L720):**
 
 ```lm2
 geo\collision\cute_c2\c2RaytoCircle(input_A input_B input_out)
 ```
 
-**Implementation in header:** [cute_c2.h:1465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1465) · [LMX adapter: geo.lm2:693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-693)
+**Implementation in header:** [cute_c2.h:1465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1465) · [LMX adapter: geo.lm2:709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-709)
 
-Source: [cute_c2.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-297) · [LMX adapter: geo.lm2:693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-693) · [cute_c2.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-301) · [LMX adapter: geo.lm2:693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-693)
+Source: [cute_c2.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-297) · [LMX adapter: geo.lm2:709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-709) · [cute_c2.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-301) · [LMX adapter: geo.lm2:709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-709)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -2311,15 +2310,15 @@ CUTE_C2_API int c2RaytoPoly ( c2Ray A , const c2Poly * B , const c2x * bx_ptr , 
 
 **Native result:** `int`.
 
-**Call shape [`c2RaytoPoly`](../geo.lm2#L741):**
+**Call shape [`c2RaytoPoly`](../geo.lm2#L757):**
 
 ```lm2
 geo\collision\cute_c2\c2RaytoPoly(input_A input_B input_bx_ptr input_out)
 ```
 
-**Implementation in header:** [cute_c2.h:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1654) · [LMX adapter: geo.lm2:728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-728)
+**Implementation in header:** [cute_c2.h:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1654) · [LMX adapter: geo.lm2:744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-744)
 
-Source: [cute_c2.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-304) · [LMX adapter: geo.lm2:728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-728)
+Source: [cute_c2.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-304) · [LMX adapter: geo.lm2:744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-744)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -2343,15 +2342,15 @@ C2_INLINE c2r c2Rot ( float radians )
 
 **Native result:** `C2_INLINE c2r`.
 
-**Call shape [`c2Rot`](../geo.lm2#L413):**
+**Call shape [`c2Rot`](../geo.lm2#L433):**
 
 ```lm2
 geo\collision\cute_c2\c2Rot(input_radians)
 ```
 
-**Implementation in header:** [cute_c2.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-491) · [LMX adapter: geo.lm2:407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-407)
+**Implementation in header:** [cute_c2.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-491) · [LMX adapter: geo.lm2:427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-427)
 
-Source: [cute_c2.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-490) · [LMX adapter: geo.lm2:407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-407) · [cute_c2.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-491) · [LMX adapter: geo.lm2:407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-407)
+Source: [cute_c2.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-490) · [LMX adapter: geo.lm2:427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-427) · [cute_c2.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-491) · [LMX adapter: geo.lm2:427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-427)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -2371,15 +2370,15 @@ C2_INLINE c2r c2RotIdentity ( void )
 
 **Native result:** `C2_INLINE c2r`.
 
-**Call shape [`c2RotIdentity`](../geo.lm2#L1151):**
+**Call shape [`c2RotIdentity`](../geo.lm2#L1160):**
 
 ```lm2
 geo\collision\cute_c2\c2RotIdentity()
 ```
 
-**Implementation in header:** [cute_c2.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-492) · [LMX adapter: geo.lm2:1146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1146)
+**Implementation in header:** [cute_c2.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-492) · [LMX adapter: geo.lm2:1155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1155)
 
-Source: [cute_c2.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-492) · [LMX adapter: geo.lm2:1146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1146)
+Source: [cute_c2.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-492) · [LMX adapter: geo.lm2:1155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1155)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -2401,15 +2400,15 @@ C2_INLINE c2v c2RotX ( c2r r )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2RotX`](../geo.lm2#L238):**
+**Call shape [`c2RotX`](../geo.lm2#L259):**
 
 ```lm2
 geo\collision\cute_c2\c2RotX(input_r)
 ```
 
-**Implementation in header:** [cute_c2.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-493) · [LMX adapter: geo.lm2:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-233)
+**Implementation in header:** [cute_c2.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-493) · [LMX adapter: geo.lm2:254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-254)
 
-Source: [cute_c2.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-493) · [LMX adapter: geo.lm2:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-233)
+Source: [cute_c2.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-493) · [LMX adapter: geo.lm2:254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-254)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -2431,15 +2430,15 @@ C2_INLINE c2v c2RotY ( c2r r )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2RotY`](../geo.lm2#L243):**
+**Call shape [`c2RotY`](../geo.lm2#L264):**
 
 ```lm2
 geo\collision\cute_c2\c2RotY(input_r)
 ```
 
-**Implementation in header:** [cute_c2.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-494) · [LMX adapter: geo.lm2:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-233)
+**Implementation in header:** [cute_c2.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-494) · [LMX adapter: geo.lm2:254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-254)
 
-Source: [cute_c2.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-494) · [LMX adapter: geo.lm2:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-233)
+Source: [cute_c2.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-494) · [LMX adapter: geo.lm2:254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-254)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -2461,15 +2460,15 @@ C2_INLINE c2v c2SafeNorm ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2SafeNorm`](../geo.lm2#L283):**
+**Call shape [`c2SafeNorm`](../geo.lm2#L306):**
 
 ```lm2
 geo\collision\cute_c2\c2SafeNorm(input_a)
 ```
 
-**Implementation in header:** [cute_c2.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-479) · [LMX adapter: geo.lm2:258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-258)
+**Implementation in header:** [cute_c2.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-479) · [LMX adapter: geo.lm2:281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-281)
 
-Source: [cute_c2.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-479) · [LMX adapter: geo.lm2:258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-258)
+Source: [cute_c2.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-479) · [LMX adapter: geo.lm2:281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-281)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -2491,15 +2490,15 @@ C2_INLINE void c2SinCos ( float radians , float * s , float * c )
 
 **Native result:** `C2_INLINE void`.
 
-**Call shape [`c2SinCos`](../geo.lm2#L1045):**
+**Call shape [`c2SinCos`](../geo.lm2#L1055):**
 
 ```lm2
 geo\collision\cute_c2\c2SinCos(input_radians input_s input_c)
 ```
 
-**Implementation in header:** [cute_c2.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-447) · [LMX adapter: geo.lm2:1037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1037)
+**Implementation in header:** [cute_c2.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-447) · [LMX adapter: geo.lm2:1048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1048)
 
-Source: [cute_c2.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-447) · [LMX adapter: geo.lm2:1037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1037)
+Source: [cute_c2.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-447) · [LMX adapter: geo.lm2:1048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1048)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -2521,15 +2520,15 @@ C2_INLINE c2v c2Skew ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Skew`](../geo.lm2#L288):**
+**Call shape [`c2Skew`](../geo.lm2#L311):**
 
 ```lm2
 geo\collision\cute_c2\c2Skew(input_a)
 ```
 
-**Implementation in header:** [cute_c2.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-468) · [LMX adapter: geo.lm2:258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-258)
+**Implementation in header:** [cute_c2.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-468) · [LMX adapter: geo.lm2:281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-281)
 
-Source: [cute_c2.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-468) · [LMX adapter: geo.lm2:258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-258)
+Source: [cute_c2.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-468) · [LMX adapter: geo.lm2:281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-281)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -2552,15 +2551,15 @@ C2_INLINE c2v c2Sub ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Sub`](../geo.lm2#L355):**
+**Call shape [`c2Sub`](../geo.lm2#L375):**
 
 ```lm2
 geo\collision\cute_c2\c2Sub(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-463) · [LMX adapter: geo.lm2:324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-324)
+**Implementation in header:** [cute_c2.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-463) · [LMX adapter: geo.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-345)
 
-Source: [cute_c2.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-463) · [LMX adapter: geo.lm2:324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-324)
+Source: [cute_c2.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-463) · [LMX adapter: geo.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-345)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -2592,7 +2591,7 @@ CUTE_C2_API c2TOIResult c2TOI ( const void * A , C2_TYPE typeA , const c2x * ax_
 
 **Native result:** `c2TOIResult`.
 
-**Call shape [`c2TOI`](../geo.lm2#L945):**
+**Call shape [`c2TOI`](../geo.lm2#L957):**
 
 ```lm2
 geo\collision\cute_c2\c2TOI(input_A input_typeA input_ax_ptr input_vA input_B input_typeB input_bx_ptr input_vB input_use_radius)
@@ -2635,9 +2634,9 @@ See the function `c2Inflate` for some more details.
 
 </details>
 
-**Implementation in header:** [cute_c2.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1088) · [LMX adapter: geo.lm2:919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-919)
+**Implementation in header:** [cute_c2.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1088) · [LMX adapter: geo.lm2:931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-931)
 
-Source: [cute_c2.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-370) · [LMX adapter: geo.lm2:919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-919) · [cute_c2.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-399) · [LMX adapter: geo.lm2:919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-919)
+Source: [cute_c2.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-370) · [LMX adapter: geo.lm2:931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-931) · [cute_c2.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-399) · [LMX adapter: geo.lm2:931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-931)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -2660,15 +2659,15 @@ C2_INLINE c2x c2Transform ( c2v p , float radians )
 
 **Native result:** `C2_INLINE c2x`.
 
-**Call shape [`c2Transform`](../geo.lm2#L874):**
+**Call shape [`c2Transform`](../geo.lm2#L886):**
 
 ```lm2
 geo\collision\cute_c2\c2Transform(input_p input_radians)
 ```
 
-**Implementation in header:** [cute_c2.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-511) · [LMX adapter: geo.lm2:867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-867)
+**Implementation in header:** [cute_c2.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-511) · [LMX adapter: geo.lm2:879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-879)
 
-Source: [cute_c2.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-511) · [LMX adapter: geo.lm2:867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-867)
+Source: [cute_c2.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-511) · [LMX adapter: geo.lm2:879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-879)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -2693,7 +2692,7 @@ C2_INLINE c2v c2V ( float x , float y )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2V`](../geo.lm2#L427):**
+**Call shape [`c2V`](../geo.lm2#L446):**
 
 ```lm2
 geo\collision\cute_c2\c2V(input_x input_y)
@@ -2711,9 +2710,9 @@ vector ops
 
 </details>
 
-**Implementation in header:** [cute_c2.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-461) · [LMX adapter: geo.lm2:417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-417)
+**Implementation in header:** [cute_c2.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-461) · [LMX adapter: geo.lm2:437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-437)
 
-Source: [cute_c2.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-450) · [LMX adapter: geo.lm2:417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-417) · [cute_c2.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-461) · [LMX adapter: geo.lm2:417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-417)
+Source: [cute_c2.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-450) · [LMX adapter: geo.lm2:437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-437) · [cute_c2.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-461) · [LMX adapter: geo.lm2:437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-437)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
@@ -2735,14 +2734,14 @@ C2_INLINE c2x c2xIdentity ( void )
 
 **Native result:** `C2_INLINE c2x`.
 
-**Call shape [`c2xIdentity`](../geo.lm2#L1160):**
+**Call shape [`c2xIdentity`](../geo.lm2#L1169):**
 
 ```lm2
 geo\collision\cute_c2\c2xIdentity()
 ```
 
-**Implementation in header:** [cute_c2.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-506) · [LMX adapter: geo.lm2:1154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1154)
+**Implementation in header:** [cute_c2.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-506) · [LMX adapter: geo.lm2:1163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1163)
 
-Source: [cute_c2.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-505) · [LMX adapter: geo.lm2:1154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1154) · [cute_c2.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-506) · [LMX adapter: geo.lm2:1154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1154)
+Source: [cute_c2.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-505) · [LMX adapter: geo.lm2:1163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1163) · [cute_c2.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-506) · [LMX adapter: geo.lm2:1163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1163)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)

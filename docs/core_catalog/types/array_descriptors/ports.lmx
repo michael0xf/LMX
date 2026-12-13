@@ -3,8 +3,8 @@
 # Load after the common BridgeLowerError declaration used by catalogue ports.
 
 ArrayAxisConstraint:
-    int: known 0
-    size_t: extent 0
+    int: known := 0
+    size_t: extent := 0
 # known=0 means unspecified; extent is then not consumed. Zero with known=1 is
 # an exact empty axis. A mutable result must have its own records (merge, not copy).
 
@@ -26,8 +26,9 @@ ArrayDescriptorPort:
 # for the target. Admission precedes any prefix load. Numeric/null address
 # admission to a pointer does not by itself admit an Array metadata read.
 # actualType returns the EXACT canonical TypeRef stored before the target value.
-# typeof(source) would describe the pointer; arrayInfo.arrayType is an
-# unconstrained linear result requirement. Neither substitutes for actualType.
+# type(source) describes the pointer. type@(source) follows the whole chain.
+# arrayInfo.arrayType describes an unconstrained linear result. The port
+# checks admission before reading the actual array type.
 # The prefix is one TypeRef occupying LMX_POINTER_SIZE bytes, defined by the
 # platform as sizeof(TypeRef). No equality with sizeof(size_t) is required.
 # typeRank/typeAxis borrow the canonical description; no permanent axis vector

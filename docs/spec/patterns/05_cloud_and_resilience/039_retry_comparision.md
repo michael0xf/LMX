@@ -16,8 +16,7 @@
 
 ```lmx
 RetryMessage:
-    @: request
-    @: delay
+    @: request delay
     return: int
     Wait:
         @: delay
@@ -76,7 +75,7 @@ static int Retry(System.Func<int> request, System.Action<int> delay) {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 264 | 13 |
+| LMX | 262 | 12 |
 | Go | 112 | 4 |
 | C# | 125 | 4 |
 

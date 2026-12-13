@@ -1,2 +1,2 @@
-size_t: measured db\redis\hiredis\sdsAllocSize(s)
-int: atLeast16 measured >= 16
+size_t: measured := db\redis\hiredis\sdsAllocSize(s)
+int: atLeast16 := measured >= 16

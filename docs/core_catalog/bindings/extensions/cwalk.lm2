@@ -7,4 +7,4 @@ CwalkNative:
             return: c.CWK_STYLE_UNIX
     ---
     CWK_STYLE_UNIXValueSignature :: CWK_STYLE_UNIXValue
-    @CWK_STYLE_UNIXValueSignature: CWK_STYLE_UNIX CWK_STYLE_UNIXValue\get
+    @CWK_STYLE_UNIXValueSignature: CWK_STYLE_UNIX := CWK_STYLE_UNIXValue\get

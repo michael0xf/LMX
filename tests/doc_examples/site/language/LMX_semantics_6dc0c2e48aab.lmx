@@ -1,0 +1,7 @@
+Original:
+    int:
+        x := 5
+        y := 8
+
+Copied:
+    copy(@Original\int)

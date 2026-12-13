@@ -36,9 +36,9 @@ Demo:
     run:
         @: room := (merge(@Room, ()))
         room\control\toggle()
-        int: first := room\fan\running
+        int: first := room\fan\int\running
         room\fan\stop()
-        return: first * 10 + room\control\enabled
+        return: first * 10 + room\control\int\enabled
 ```
 
 ## 2. Python
@@ -356,14 +356,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 350 | 605 | 28 | 1.00× |
-| Python | 538 | 787 | 35 | 1.54× |
-| Java | 406 | 687 | 33 | 1.16× |
-| C++ | 529 | 744 | 36 | 1.51× |
-| C# | 610 | 909 | 41 | 1.74× |
-| TypeScript | 425 | 661 | 30 | 1.21× |
-| Go | 513 | 697 | 41 | 1.47× |
-| Rust | 625 | 862 | 40 | 1.79× |
+| LMX | 395 | 655 | 28 | 1.00× |
+| Python | 538 | 787 | 35 | 1.36× |
+| Java | 406 | 687 | 33 | 1.03× |
+| C++ | 529 | 744 | 36 | 1.34× |
+| C# | 610 | 909 | 41 | 1.54× |
+| TypeScript | 425 | 661 | 30 | 1.08× |
+| Go | 513 | 697 | 41 | 1.30× |
+| Rust | 625 | 862 | 40 | 1.58× |
 
 The combined table for these five patterns is available in [Excel](LMX_Comparison_19-23.xlsx) and [PDF](LMX_Comparison_19-23.pdf).
 

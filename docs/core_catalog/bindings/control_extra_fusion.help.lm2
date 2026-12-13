@@ -1,59 +1,64 @@
 C99Help_control_extra_fusion:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "control_extra:fusion"
-    []char: revision "2026-12-06"
-    []char: adapterFile "sensor.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/control_extra_fusion.lmx"
-    []char: methodGuide "help/control_extra_fusion.md#method-capi_dfee8ba25a523c7d"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "control_extra:fusion"
+        revision := "2026-12-06"
+        adapterFile := "sensor.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/control_extra_fusion.lmx"
+        methodGuide := "help/control_extra_fusion.md#method-capi_dfee8ba25a523c7d"
     Brief:
-        []char: title "Fusion sensor orientation"
-        []char: summary "Inertial-sensor orientation estimation and vector/quaternion math. State estimators retain their settings; angle helpers operate on plain floats."
-        []char: operation "Convert 180 degrees to radians."
-        []char: nativeSymbol "FusionDegreesToRadians"
-        []char: cDeclaration "static FUSION_INLINE float FusionDegreesToRadians ( const float degrees )"
-        []char: nativeResult "FUSION_INLINE float"
-        []char: resultModel "float"
-        []char: adapterResult "float"
-        []char: version "snapshot a8d7224f36a0"
-        []char: license "MIT"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "Fusion sensor orientation"
+            summary := "Inertial-sensor orientation estimation and vector/quaternion math. State estimators retain their settings; angle helpers operate on plain floats."
+            operation := "Convert 180 degrees to radians."
+            nativeSymbol := "FusionDegreesToRadians"
+            cDeclaration := "static FUSION_INLINE float FusionDegreesToRadians ( const float degrees )"
+            nativeResult := "FUSION_INLINE float"
+            resultModel := "float"
+            adapterResult := "float"
+            version := "snapshot a8d7224f36a0"
+            license := "MIT"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "Fusion — ориентация по датчикам"
-            []char: summary "Оценка ориентации по инерциальным датчикам, операции с векторами и кватернионами. Оцениватели сохраняют настройки; преобразования углов работают с float."
-            []char: operation "Перевод 180 градусов в радианы."
+            []char:
+                title := "Fusion — ориентация по датчикам"
+                summary := "Оценка ориентации по инерциальным датчикам, операции с векторами и кватернионами. Оцениватели сохраняют настройки; преобразования углов работают с float."
+                operation := "Перевод 180 градусов в радианы."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        []char: load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
     ---
     Fixture:
-        []char: entry "capi_dfee8ba25a523c7d"
-        []char: adapter "sensor\\FusionDegreesToRadians"
-        []char: call "sensor\\FusionDegreesToRadians"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_dfee8ba25a523c7d"
+            adapter := "sensor\\FusionDegreesToRadians"
+            call := "sensor\\FusionDegreesToRadians"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
         usage:
-            const: float: degrees 180.0
+            const: float: degrees := 180.0
             return: float
             run:
                 return: sensor\FusionDegreesToRadians(degrees)
     ---
     Tests:
-        []char: file "control_extra_fusion.help.lm2"
-        []char: entry "C99Help_control_extra_fusion\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_control_extra_fusion\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "Convert 180 degrees to radians."
+        []char:
+            file := "control_extra_fusion.help.lm2"
+            entry := "C99Help_control_extra_fusion\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_control_extra_fusion\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "Convert 180 degrees to radians."
         behavior:
             return: int
             check:
-                const: float: input00_00 180.0
-                float: actual00 C99Help_control_extra_fusion\Examples\usage\run(input00_00)
+                const: float: input00_00 := 180.0
+                float: actual00 := C99Help_control_extra_fusion\Examples\usage\run(input00_00)
                 if: actual00 < (3.141592653589793) - (0.000001)
                     return: 0
                 if: (actual00 <= (3.141592653589793) + (0.000001)) = 0
@@ -62,32 +67,38 @@ C99Help_control_extra_fusion:
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
-            int: line 123
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Returns degrees*((float)M_PI/180)."
-            []char: sha256 "c7f8a14111418ccc2e8c81ab7718baa7c2b3a6f87756954a2922579405d056a0"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            int: line := 123
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Returns degrees*((float)M_PI/180)."
+                sha256 := "c7f8a14111418ccc2e8c81ab7718baa7c2b3a6f87756954a2922579405d056a0"
         local001:
-            []char: file "sensor.lm2"
-            int: line 462
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Authoritative grouped scalar adapter DATA and method body, including the scalar return type."
-            []char: sha256 "7d7de325cc0ad3cfbe8521d2947c1a8383125e990e750d07c1f1799ba2e03034"
+            []char: file := "sensor.lm2"
+            int: line := 482
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Authoritative grouped scalar adapter DATA and method body, including the scalar return type."
+                sha256 := "1cd1fb012c222038a8d7c92ac1d626f342ac6eda8c0eae0eb263cd4069a41ef6"
         upstream000:
-            []char: url "https://github.com/xioTechnologies/Fusion"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/xioTechnologies/Fusion"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char: url "https://github.com/xioTechnologies/Fusion/commit/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/xioTechnologies/Fusion/commit/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream002:
-            []char: url "https://codeload.github.com/xioTechnologies/Fusion/tar.gz/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://codeload.github.com/xioTechnologies/Fusion/tar.gz/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
-            int: line 123
-            []char: kind "header_inline"
-            []char: symbol "FusionDegreesToRadians"
-            []char: sha256 "c7f8a14111418ccc2e8c81ab7718baa7c2b3a6f87756954a2922579405d056a0"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-123"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-123"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            int: line := 123
+            []char:
+                kind := "header_inline"
+                symbol := "FusionDegreesToRadians"
+                sha256 := "c7f8a14111418ccc2e8c81ab7718baa7c2b3a6f87756954a2922579405d056a0"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-123"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-123"

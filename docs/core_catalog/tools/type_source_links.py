@@ -146,8 +146,17 @@ class TypeSourceResolver:
             indent = len(body[data_line - 1]) - len(body[data_line - 1].lstrip()) + 4
             declaration = ("return: " + use.public_type if use.role == "result"
                            else use.public_type + ": " + use.name)
-            matches = [number for number in range(data_line + 1, adapter.line)
-                       if body[number - 1] == " " * indent + declaration]
+            matches = []
+            for number in range(data_line + 1, adapter.line):
+                line = body[number - 1]
+                if use.role == "result":
+                    matched = line == " " * indent + declaration
+                else:
+                    prefix = " " * indent + use.public_type + ": "
+                    names = line[len(prefix):].split() if line.startswith(prefix) else []
+                    matched = use.name in names and all(name.isidentifier() for name in names)
+                if matched:
+                    matches.append(number)
             if len(matches) != 1:
                 raise ValueError(f"Stale LMX type declaration for {symbol}: "
                                  f"{adapter.path}: {declaration}")

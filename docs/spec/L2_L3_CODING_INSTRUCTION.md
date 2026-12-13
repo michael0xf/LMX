@@ -616,7 +616,7 @@ Moving it to the common call model does not turn it into an ordinary function.
 Write a named signature with the ordinary `::` operand, a declaration name on the left and one whole DATA description on the right:
 
 ~~~lmx
-SumSignature :: (int: left; int: right; return: int)
+SumSignature :: (int: left right; return: int)
 ~~~
 
 The name is a constant signature declaration. The template uses the ordinary

@@ -8,18 +8,18 @@ DmtxNative:
             return: c.DmtxFalse
     ---
     DmtxFalseCallSignature :: DmtxFalseCall
-    @DmtxFalseCallSignature: DmtxFalse DmtxFalseCall\run
+    @DmtxFalseCallSignature: DmtxFalse := DmtxFalseCall\run
     DmtxPassCall:
         return: image\barcode\libdmtx\DmtxPassFail
         run:
             return: c.DmtxPass
     ---
     DmtxPassCallSignature :: DmtxPassCall
-    @DmtxPassCallSignature: DmtxPass DmtxPassCall\run
+    @DmtxPassCallSignature: DmtxPass := DmtxPassCall\run
     DmtxUndefinedCall:
         return: int
         run:
             return: c.DmtxUndefined
     ---
     DmtxUndefinedCallSignature :: DmtxUndefinedCall
-    @DmtxUndefinedCallSignature: DmtxUndefined DmtxUndefinedCall\run
+    @DmtxUndefinedCallSignature: DmtxUndefined := DmtxUndefinedCall\run

@@ -3,6 +3,7 @@ SameEntryName:
     const: @char: second
     return: int
     run:
-        int: mode 2
-        int: order archive\minizip\unzStringFileNameCompare(first second mode)
+        int:
+            mode := 2
+            order := archive\minizip\unzStringFileNameCompare(first second mode)
         return: order = 0

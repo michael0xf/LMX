@@ -6,13 +6,13 @@ MoreSystemsReedSolomonRepair:
     return: int
     run:
         [247]uchar: message
-        int: i 0
+        int: i := 0
         while: i < 247
             message[i] := i
             i += 1
         [255]uchar: encoded
         [247]uchar: restored
-        @code\channel\libcorrect\correct_reed_solomon: codec code\channel\libcorrect\correct_reed_solomon_create(CorrectNative\correct_rs_primitive_polynomial_8_4_3_2_0() 1 1 8)
+        @code\channel\libcorrect\correct_reed_solomon: codec := code\channel\libcorrect\correct_reed_solomon_create(CorrectNative\correct_rs_primitive_polynomial_8_4_3_2_0() 1 1 8)
         Standard\assert(codec != 0)
         Standard\assert(code\channel\libcorrect\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)
         encoded[1] := encoded[1] ^ 0x55

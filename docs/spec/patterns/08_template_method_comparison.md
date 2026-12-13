@@ -13,8 +13,7 @@
 ```lmx
 pipeline:
     int: value
-    @: prepare
-    @: finish
+    @: prepare finish
     return: int
     increment:
         return: value + 1
@@ -272,7 +271,7 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 247 | 381 | 17 | 1.00× |
+| LMX | 247 | 377 | 16 | 1.00× |
 | Python | 305 | 398 | 19 | 1.23× |
 | Java | 543 | 773 | 29 | 2.20× |
 | C++ | 376 | 495 | 26 | 1.52× |

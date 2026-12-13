@@ -14,8 +14,9 @@ Two screens and one event. History, session restoration, back navigation, and tr
 
 ```lmx
 Navigation:
-    int: screen := 1
-    int: valid
+    int:
+        screen := 1
+        valid
     return: int
     submit:
         if: node\int\screen = 1 && valid != 0
@@ -74,7 +75,7 @@ The purpose of the pattern is to concentrate transition rules. None of the three
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 148 | 11 |
+| LMX | 162 | 12 |
 | TypeScript | 165 | 8 |
 | C# | 177 | 10 |
 

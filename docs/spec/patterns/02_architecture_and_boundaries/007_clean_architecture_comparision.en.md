@@ -14,8 +14,7 @@ The numeric response is the presenter's work, rather than an HTTP transmission. 
 
 ```lmx
 Policy:
-    int: income
-    int: expense
+    int: income expense
     return: int
     eligible:
         return: income - expense >= 30
@@ -29,8 +28,7 @@ Presenter:
         return: 422
 
 UseCase:
-    int: income
-    int: expense
+    int: income expense
     @: output
     return: int
     execute:
@@ -81,7 +79,7 @@ The dependency direction toward policy/use case matters. One file shows the rela
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 300 | 22 |
+| LMX | 292 | 20 |
 | Java | 341 | 9 |
 | Go | 268 | 7 |
 

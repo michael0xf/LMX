@@ -4,13 +4,14 @@ include: "../bindings/math.lm2"
 LinmathUnitDirection:
     return: int
     run:
-        math\linear\linmath\vec3: start [1.0, 2.0, 3.0]
-        math\linear\linmath\vec3: target [4.0, 6.0, 3.0]
-        math\linear\linmath\vec3: difference [0.0, 0.0, 0.0]
-        math\linear\linmath\vec3: direction [0.0, 0.0, 0.0]
-        math\linear\linmath\vec3: step [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3:
+            start := [1.0, 2.0, 3.0]
+            target := [4.0, 6.0, 3.0]
+            difference := [0.0, 0.0, 0.0]
+            direction := [0.0, 0.0, 0.0]
+            step := [0.0, 0.0, 0.0]
         math\linear\linmath\vec3_sub(difference target start)
-        float: distance math\linear\vec3_len(difference)
+        float: distance := math\linear\vec3_len(difference)
         Standard\assert(distance > 0.0)
         math\linear\linmath\vec3_norm(direction difference)
         math\linear\linmath\vec3_scale(step direction 2.0)

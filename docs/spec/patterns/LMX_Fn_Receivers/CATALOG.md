@@ -18,7 +18,7 @@ One template starts with a `lmx` input for the common operation type. `operatorP
 | `uncurry` | `uncurry(operation contract failures)` | **default** [`FxUncurry\uncurry`](src/generic_functions.lmx) → `FxUncurry\uncurry` (role-aware-translator) |
 | `flip` | `flip(operation)` | **default** [`FxFlip\flip`](src/generic_functions.lmx) → `StandardOperands\const\@\flip` (asOperand) |
 | `compose` | `compose(outer inner)` | **default** [`FxCompose\compose`](src/generic_combinators.lmx) → `StandardOperands\const\@\compose` (asOperand) |
-| `identity` | `identity(typeToken)` | **default** [`FxIdentity\identity`](src/generic_combinators.lmx) → `FxIdentity\identity` (role-aware-translator) |
+| `identity` | `identity(T arg)` | **default** [`FxIdentity\identity`](src/generic_combinators.lmx) → `FxIdentity\identity` (role-aware-translator) |
 | `map` | `map(items transform)` | **default** [`FxMap\map`](src/collections.lmx) → `StandardOperands\const\@\map` (asOperand) |
 | `filter` | `filter(items accepts)` | **default** [`FxFilter\filter`](src/collections.lmx) → `StandardOperands\const\@\filter` (asOperand) |
 | `foldl` | `foldl(items seed step)` | **default** [`FxFold\fold`](src/collections.lmx) → `StandardOperands\const\@\foldl` (asOperand) |
@@ -237,7 +237,7 @@ One template starts with a `lmx` input for the common operation type. `operatorP
 - **uncurry** — explicit full target contract and stage failures, callable result preserved. Roles: CALLABLE, TYPE, FAILURE_NAMES.
 - **flip** — swap first two positions of N>=2 with full input types. Roles: DECLARED_INPUT_ROLES.
 - **compose** — inner arbitrary arity; outer consumes its one result; exact final R. Roles: DECLARED_INPUT_ROLES.
-- **identity** — typed T -> T for any valid value type. Roles: TYPE.
+- **identity** — Return arg directly with declared type T, supplied as the first lmx input. Roles: TYPE, VALUE.
 - **map** — universal sequence, ordinary callback admission/defaults, result reference vector. Roles: DECLARED_INPUT_ROLES.
 - **filter** — universal sequence; stable storage-preserving selection and int predicate. Roles: DECLARED_INPUT_ROLES.
 - **foldl** — left fold over any accumulator/item/result records. Roles: DECLARED_INPUT_ROLES.

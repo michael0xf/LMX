@@ -7,8 +7,7 @@ C99SignatureData_media_TinySoundFont:
         int: arg_channel
         @BridgeAbi\Pointer: arg_c
     d_0f896a0b0a52a588bb14:
-        @BridgeAbi\Pointer: arg_f
-        @BridgeAbi\Pointer: arg_v
+        @BridgeAbi\Pointer: arg_f arg_v
     d_13bfa9b0b00040ba4f0f:
         @BridgeAbi\Pointer: arg_e
         int: arg_numSamples
@@ -30,24 +29,18 @@ C99SignatureData_media_TinySoundFont:
         unsigned: arg_count
         return: int
     d_2d99c8c612f899fe5555:
-        @BridgeAbi\Pointer: arg_rawBuffer
-        @BridgeAbi\Pointer: arg_pFloatBuffer
-        @BridgeAbi\Pointer: arg_pSmplCount
-        @BridgeAbi\Pointer: arg_hydra
+        @BridgeAbi\Pointer: arg_rawBuffer arg_pFloatBuffer arg_pSmplCount arg_hydra
         return: int
     d_320c8daaccc7ed4533bb:
         @BridgeAbi\Pointer: arg_e
         double: arg_In
         return: float
     d_472840edf9eb19d33a5d:
-        @BridgeAbi\Pointer: arg_parent
-        @BridgeAbi\Pointer: arg_chunk
-        @BridgeAbi\Pointer: arg_stream
+        @BridgeAbi\Pointer: arg_parent arg_chunk arg_stream
         return: @BridgeAbi\NativeValue
     d_4c20f51dd6ef6cfe6497:
         @BridgeAbi\Pointer: arg_v
-        float: arg_pitchShift
-        float: arg_outSampleRate
+        float: arg_pitchShift arg_outSampleRate
     d_5905f941e4e9c78b4d5a:
         @BridgeAbi\Pointer: arg_p
         @BridgeAbi\NativeValue: arg_sustainIsGain
@@ -55,13 +48,11 @@ C99SignatureData_media_TinySoundFont:
         @BridgeAbi\Pointer: arg_p
         return: int
     d_5f9dc7571f379f06b6d6:
-        @BridgeAbi\Pointer: arg_m
-        @BridgeAbi\Pointer: arg_ptr
+        @BridgeAbi\Pointer: arg_m arg_ptr
         unsigned: arg_size
         return: int
     d_631841c4c18469192ae6:
-        @BridgeAbi\Pointer: arg_f
-        @BridgeAbi\Pointer: arg_p
+        @BridgeAbi\Pointer: arg_f arg_p
         return: int
     d_635d01f079af2752f20a:
         float: arg_timecents
@@ -71,8 +62,7 @@ C99SignatureData_media_TinySoundFont:
         unsigned: arg_count
         return: int
     d_67d9fa0196bd31be608b:
-        @BridgeAbi\Pointer: arg_f
-        @BridgeAbi\Pointer: arg_ptr
+        @BridgeAbi\Pointer: arg_f arg_ptr
         unsigned: arg_size
         return: int
     d_93cd182818b86c6a00b5:
@@ -89,30 +79,23 @@ C99SignatureData_media_TinySoundFont:
     d_a7a6511376b6dcc63ec3:
         @BridgeAbi\Pointer: arg_v
     d_be33aad81ae908ac05eb:
-        @BridgeAbi\Pointer: arg_f
-        @BridgeAbi\Pointer: arg_voice
+        @BridgeAbi\Pointer: arg_f arg_voice
     d_beb881f33fd1a7f336aa:
         @BridgeAbi\Pointer: arg_f
         int: arg_channel
         return: @BridgeAbi\Pointer
     d_c41232748792b933ca16:
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_ptr
+        @BridgeAbi\Pointer: arg_data arg_ptr
         unsigned: arg_size
         return: int
     d_c62bf36de5db182cee4c:
         float: arg_db
         return: float
     d_c960422d904bad2b4af6:
-        @BridgeAbi\Pointer: arg_pRawBuffer
-        @BridgeAbi\Pointer: arg_pFloatBuffer
-        @BridgeAbi\Pointer: arg_pSmplCount
-        @BridgeAbi\Pointer: arg_chunkSmpl
-        @BridgeAbi\Pointer: arg_stream
+        @BridgeAbi\Pointer: arg_pRawBuffer arg_pFloatBuffer arg_pSmplCount arg_chunkSmpl arg_stream
         return: int
     d_d35ca3abc873eff432af:
-        @BridgeAbi\Pointer: arg_e
-        @BridgeAbi\Pointer: arg_new_parameters
+        @BridgeAbi\Pointer: arg_e arg_new_parameters
         int: arg_midiNoteNumber
         short: arg_midiVelocity
         @BridgeAbi\NativeValue: arg_isAmpEnv
@@ -127,32 +110,23 @@ C99SignatureData_media_TinySoundFont:
         @BridgeAbi\Pointer: arg_e
         float: arg_Fc
     d_e2387b8cd238f0e8a232:
-        @BridgeAbi\Pointer: arg_i
-        @BridgeAbi\Pointer: arg_stream
+        @BridgeAbi\Pointer: arg_i arg_stream
     d_ebc16970f27f5777c745:
-        @BridgeAbi\Pointer: arg_f
-        @BridgeAbi\Pointer: arg_v
-        @BridgeAbi\Pointer: arg_outputBuffer
+        @BridgeAbi\Pointer: arg_f arg_v arg_outputBuffer
         int: arg_numSamples
     d_ec772525f29512b41892:
         @BridgeAbi\Pointer: arg_region
         ushort: arg_genOper
-        @BridgeAbi\Pointer: arg_amount
-        @BridgeAbi\Pointer: arg_merge_region
+        @BridgeAbi\Pointer: arg_amount arg_merge_region
     d_ee2891c4045e5167953b:
         float: arg_cents
         return: float
     d_f2797902ec0210fe28a1:
-        @BridgeAbi\Pointer: arg_pSmpl
-        @BridgeAbi\Pointer: arg_pSmplEnd
-        @BridgeAbi\Pointer: arg_pRes
-        @BridgeAbi\Pointer: arg_pResNum
-        @BridgeAbi\Pointer: arg_pResMax
+        @BridgeAbi\Pointer: arg_pSmpl arg_pSmplEnd arg_pRes arg_pResNum arg_pResMax
         unsigned: arg_resInitial
         return: int
     d_f765d5572ce5776f79ab:
-        @BridgeAbi\Pointer: arg_res
-        @BridgeAbi\Pointer: arg_hydra
+        @BridgeAbi\Pointer: arg_res arg_hydra
         unsigned: arg_fontSampleCount
         return: int
 

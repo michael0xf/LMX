@@ -13,10 +13,14 @@
 <!-- counted-code: LMX -->
 ```lmx
 operands:
-    copy: sys\OPERANDS_TEMPLATE
-    return: int
+    lmx: T
+    T: left
+    operatorPriority: "+"
+    T: right
+    required: left right
+    return: T
     add:
-        return: \left + \right
+        return: left + right
     example:
         int: n
         return: int
@@ -30,16 +34,6 @@ operands:
 
 Первый вход `lmx` получает общий тип операции. `operatorPriority` разделяет левую и правую стороны, по одному аргументу с каждой стороны. Способ применения определяется присутствующими сторонами и `required`. Явный `depth` передают последним по имени.
 
-<!-- uncounted-code: kernel-reference -->
-```lmx
-sys:
-    OPERANDS_TEMPLATE:
-        lmx: T
-        @: left
-        operatorPriority: "+"
-        @: right
-        required: left right
-```
 
 ## 2. Python
 
@@ -244,14 +238,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 156 | 263 | 12 | 1.00× |
-| Python | 185 | 247 | 13 | 1.19× |
-| Java | 406 | 540 | 23 | 2.60× |
-| C++ | 312 | 404 | 21 | 2.00× |
-| C# | 379 | 509 | 23 | 2.43× |
-| TypeScript | 324 | 421 | 19 | 2.08× |
-| Go | 286 | 381 | 21 | 1.83× |
-| Rust | 340 | 502 | 24 | 2.18× |
+| LMX | 182 | 314 | 16 | 1.00× |
+| Python | 185 | 247 | 13 | 1.02× |
+| Java | 406 | 540 | 23 | 2.23× |
+| C++ | 312 | 404 | 21 | 1.71× |
+| C# | 379 | 509 | 23 | 2.08× |
+| TypeScript | 324 | 421 | 19 | 1.78× |
+| Go | 286 | 381 | 21 | 1.57× |
+| Rust | 340 | 502 | 24 | 1.87× |
 
 Общая таблица этой пятёрки доступна в [Excel](LMX_Comparison_19-23.xlsx) и [PDF](LMX_Comparison_19-23.pdf).
 

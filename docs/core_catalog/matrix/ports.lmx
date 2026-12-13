@@ -7,12 +7,11 @@ MatrixBackendThrows:
 MatrixNativeCallAPI :: (@BridgeData\CallRequest: request; return: @BridgeData\CallResult; throws: BridgeLowerError)
 
 # A prepared call retains ordinary DATA only. Native frames and leases live
-# exclusively inside the library prepared group / BridgeLower open-finish-release.
+# only for the managed provider’s open, finish and release sequence.
 MatrixPreparedCall:
     @MatrixNativeCallAPI: call
     @BridgeData\CallRequest: request
-    @: profile
-    @: context
+    @: profile context
 
 # operands borrows one already constructed Array. Passing its pointer does not
 # copy a variable number of elements into a retained, initially empty DATA Array.

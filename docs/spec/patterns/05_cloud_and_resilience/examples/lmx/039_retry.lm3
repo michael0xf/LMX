@@ -1,6 +1,5 @@
 RetryMessage:
-    @: request
-    @: delay
+    @: request delay
     return: int
     Wait:
         @: delay

@@ -1,0 +1,23 @@
+Operands:
+    lmx: T
+    T: left
+    operatorPriority: "+"
+    T: right
+    required: left right
+    return: T
+    add:
+        return: left + right
+    Calculation:
+        int: n
+        return: int
+        calculate:
+            return: (n add 4) add n
+        demo:
+            int:
+                zero := calculate(0)
+                negative := calculate(-3)
+                positive := calculate(8)
+                repeated := calculate(8)
+            if: positive != repeated
+                return: -999
+            return: zero + negative + positive

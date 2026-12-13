@@ -78,4 +78,4 @@
 
 Метаданные: [text](CORE_STANDARD_TEXT_ADDITIONS.json), [numeric](CORE_STANDARD_NUMERIC_ADDITIONS.json). Граничные случаи: [standard_text_numeric_cases.json](tests/standard_text_numeric_cases.json). Файлы включены в общий catalog/public/assemble; новых FxKernel-примитивов эти тела не требуют.
 
-Полный Unicode case folding/нормализация, универсальный object printer, полный форматтер Common Lisp FORMAT, locale и операционные системы не добавлены под видом этих узких функций. Их профили и границы определены в [общем обзоре](CORE_STANDARD_REVIEW_20261123.md) и [Standard Lisp and Expression](../examples/SBCL_comparison/STANDARD_LISP_AND_EXPRESSION.md).
+Полный Unicode case folding/нормализация, универсальный object printer, полный форматтер Common Lisp FORMAT, locale и операционные системы не добавлены под видом этих узких функций. Их профили и границы определены в [общем обзоре](CORE_STANDARD_REVIEW_20261123.md) и [Standard Lisp and Expression](../../comparision/SBCL_comparison/STANDARD_LISP_AND_EXPRESSION.md).

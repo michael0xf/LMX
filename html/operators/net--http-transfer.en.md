@@ -12,9 +12,9 @@ A transfer begins with a URL, data callbacks and request options. The easy inter
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libcurl | [Help](../../docs/core_catalog/bindings/base_curl.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_curl.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L1883) | URL transfers, protocol helpers and easy/multi handles. |
-| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) · [Example](../../docs/core_catalog/bindings/help/control_extra_lwip.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L18701) | Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L982) | Additional APR services: encoding, containers, XML and data access. |
+| libcurl | [Help](../../docs/core_catalog/bindings/base_curl.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_curl.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L1934) | URL transfers, protocol helpers and easy/multi handles. |
+| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) · [Example](../../docs/core_catalog/bindings/help/control_extra_lwip.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L19306) | Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L1007) | Additional APR services: encoding, containers, XML and data access. |
 
 <a id="purpose-http-transfer"></a>
 ## Data transfers and requests
@@ -25,11 +25,11 @@ After a transfer you can ask for the server response code, byte count or elapsed
 
 The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the method’s return code first. Zero means the query succeeded. The variable you supplied holds the HTTP code, which could be 404.
 
-- [`net\curl\curl_easy_getinfo_certinfo`](../../docs/core_catalog/bindings/typed/curl.lm2#L401)
+- [`net\curl\curl_easy_getinfo_certinfo`](../../docs/core_catalog/bindings/typed/curl.lm2#L440)
 
   Stores a pointer to the server certificate details. Enable CURLOPT_CERTINFO before the transfer to collect them.
 
-  **Call shape [`curl_easy_getinfo_certinfo`](../../docs/core_catalog/bindings/typed/curl.lm2#L401):**
+  **Call shape [`curl_easy_getinfo_certinfo`](../../docs/core_catalog/bindings/typed/curl.lm2#L440):**
 
   ```lm2
   net\curl\curl_easy_getinfo_certinfo(input_easy input_certificates)
@@ -54,11 +54,11 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_getinfo_size_download_t`](../../docs/core_catalog/bindings/typed/curl.lm2#L409)
+- [`net\curl\curl_easy_getinfo_size_download_t`](../../docs/core_catalog/bindings/typed/curl.lm2#L448)
 
   Stores the size of the downloaded data in bytes, excluding headers.
 
-  **Call shape [`curl_easy_getinfo_size_download_t`](../../docs/core_catalog/bindings/typed/curl.lm2#L409):**
+  **Call shape [`curl_easy_getinfo_size_download_t`](../../docs/core_catalog/bindings/typed/curl.lm2#L448):**
 
   ```lm2
   net\curl\curl_easy_getinfo_size_download_t(input_easy input_bytes)
@@ -83,11 +83,11 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_getinfo_cookielist`](../../docs/core_catalog/bindings/typed/curl.lm2#L417)
+- [`net\curl\curl_easy_getinfo_cookielist`](../../docs/core_catalog/bindings/typed/curl.lm2#L456)
 
   Writes the list of known cookies to cookies. The caller releases the list with curl_slist_free_all.
 
-  **Call shape [`curl_easy_getinfo_cookielist`](../../docs/core_catalog/bindings/typed/curl.lm2#L417):**
+  **Call shape [`curl_easy_getinfo_cookielist`](../../docs/core_catalog/bindings/typed/curl.lm2#L456):**
 
   ```lm2
   net\curl\curl_easy_getinfo_cookielist(input_easy input_cookies)
@@ -114,11 +114,11 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_getinfo_activesocket`](../../docs/core_catalog/bindings/typed/curl.lm2#L425)
+- [`net\curl\curl_easy_getinfo_activesocket`](../../docs/core_catalog/bindings/typed/curl.lm2#L464)
 
   Stores the active connection socket or CURL_SOCKET_BAD if no socket is available.
 
-  **Call shape [`curl_easy_getinfo_activesocket`](../../docs/core_catalog/bindings/typed/curl.lm2#L425):**
+  **Call shape [`curl_easy_getinfo_activesocket`](../../docs/core_catalog/bindings/typed/curl.lm2#L464):**
 
   ```lm2
   net\curl\curl_easy_getinfo_activesocket(input_easy input_socket)
@@ -143,11 +143,11 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_getinfo_tls_ssl_ptr`](../../docs/core_catalog/bindings/typed/curl.lm2#L433)
+- [`net\curl\curl_easy_getinfo_tls_ssl_ptr`](../../docs/core_catalog/bindings/typed/curl.lm2#L472)
 
   Provides details of the current TLS session through a pointer owned by libcurl.
 
-  **Call shape [`curl_easy_getinfo_tls_ssl_ptr`](../../docs/core_catalog/bindings/typed/curl.lm2#L433):**
+  **Call shape [`curl_easy_getinfo_tls_ssl_ptr`](../../docs/core_catalog/bindings/typed/curl.lm2#L472):**
 
   ```lm2
   net\curl\curl_easy_getinfo_tls_ssl_ptr(input_easy input_session)
@@ -172,11 +172,11 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_getinfo_total_time`](../../docs/core_catalog/bindings/typed/curl.lm2#L441)
+- [`net\curl\curl_easy_getinfo_total_time`](../../docs/core_catalog/bindings/typed/curl.lm2#L480)
 
   Stores the total duration of the last transfer in seconds, including connection setup.
 
-  **Call shape [`curl_easy_getinfo_total_time`](../../docs/core_catalog/bindings/typed/curl.lm2#L441):**
+  **Call shape [`curl_easy_getinfo_total_time`](../../docs/core_catalog/bindings/typed/curl.lm2#L480):**
 
   ```lm2
   net\curl\curl_easy_getinfo_total_time(input_easy input_seconds)
@@ -201,11 +201,11 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_getinfo_response_code`](../../docs/core_catalog/bindings/typed/curl.lm2#L449)
+- [`net\curl\curl_easy_getinfo_response_code`](../../docs/core_catalog/bindings/typed/curl.lm2#L488)
 
   Stores the last server response code. The field is zero if no response has arrived.
 
-  **Call shape [`curl_easy_getinfo_response_code`](../../docs/core_catalog/bindings/typed/curl.lm2#L449):**
+  **Call shape [`curl_easy_getinfo_response_code`](../../docs/core_catalog/bindings/typed/curl.lm2#L488):**
 
   ```lm2
   net\curl\curl_easy_getinfo_response_code(input_easy input_status)
@@ -230,11 +230,11 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_getinfo_effective_url`](../../docs/core_catalog/bindings/typed/curl.lm2#L457)
+- [`net\curl\curl_easy_getinfo_effective_url`](../../docs/core_catalog/bindings/typed/curl.lm2#L496)
 
   Stores a pointer to the last requested URL after redirects. The string belongs to libcurl.
 
-  **Call shape [`curl_easy_getinfo_effective_url`](../../docs/core_catalog/bindings/typed/curl.lm2#L457):**
+  **Call shape [`curl_easy_getinfo_effective_url`](../../docs/core_catalog/bindings/typed/curl.lm2#L496):**
 
   ```lm2
   net\curl\curl_easy_getinfo_effective_url(input_easy input_url)
@@ -265,11 +265,11 @@ Start with a URL and a timeout. Each method passes the option constant and a val
 
 To have libcurl call your code, supply a callback. For example, `curl_easy_setopt_writefunction` selects the function that receives each part of the response. Use `curl_easy_setopt_writedata` to pass it the address of the object that collects the data.
 
-- [`net\curl\curl_easy_setopt_share`](../../docs/core_catalog/bindings/typed/curl.lm2#L465)
+- [`net\curl\curl_easy_setopt_share`](../../docs/core_catalog/bindings/typed/curl.lm2#L504)
 
   Attaches a shared data handle to a transfer. Several transfers can use the same CURLSH.
 
-  **Call shape [`curl_easy_setopt_share`](../../docs/core_catalog/bindings/typed/curl.lm2#L465):**
+  **Call shape [`curl_easy_setopt_share`](../../docs/core_catalog/bindings/typed/curl.lm2#L504):**
 
   ```lm2
   net\curl\curl_easy_setopt_share(input_easy input_share)
@@ -293,11 +293,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_stderr`](../../docs/core_catalog/bindings/typed/curl.lm2#L473)
+- [`net\curl\curl_easy_setopt_stderr`](../../docs/core_catalog/bindings/typed/curl.lm2#L512)
 
   Directs libcurl diagnostics to an open stream.
 
-  **Call shape [`curl_easy_setopt_stderr`](../../docs/core_catalog/bindings/typed/curl.lm2#L473):**
+  **Call shape [`curl_easy_setopt_stderr`](../../docs/core_catalog/bindings/typed/curl.lm2#L512):**
 
   ```lm2
   net\curl\curl_easy_setopt_stderr(input_easy input_stream)
@@ -321,11 +321,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_writedata`](../../docs/core_catalog/bindings/typed/curl.lm2#L481)
+- [`net\curl\curl_easy_setopt_writedata`](../../docs/core_catalog/bindings/typed/curl.lm2#L520)
 
   Supplies application data to the write callback. Keep the context alive while the callback can run.
 
-  **Call shape [`curl_easy_setopt_writedata`](../../docs/core_catalog/bindings/typed/curl.lm2#L481):**
+  **Call shape [`curl_easy_setopt_writedata`](../../docs/core_catalog/bindings/typed/curl.lm2#L520):**
 
   ```lm2
   net\curl\curl_easy_setopt_writedata(input_easy input_context)
@@ -349,11 +349,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_chunk_bgn_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L489)
+- [`net\curl\curl_easy_setopt_chunk_bgn_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L528)
 
   Installs a callback for the start of each file in a wildcard transfer.
 
-  **Call shape [`curl_easy_setopt_chunk_bgn_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L489):**
+  **Call shape [`curl_easy_setopt_chunk_bgn_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L528):**
 
   ```lm2
   net\curl\curl_easy_setopt_chunk_bgn_function(input_easy input_onBegin)
@@ -377,11 +377,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_chunk_end_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L497)
+- [`net\curl\curl_easy_setopt_chunk_end_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L536)
 
   Installs a callback for the end of each file in a wildcard transfer.
 
-  **Call shape [`curl_easy_setopt_chunk_end_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L497):**
+  **Call shape [`curl_easy_setopt_chunk_end_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L536):**
 
   ```lm2
   net\curl\curl_easy_setopt_chunk_end_function(input_easy input_onEnd)
@@ -405,11 +405,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_closesocketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L505)
+- [`net\curl\curl_easy_setopt_closesocketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L544)
 
   Asks the application to close sockets that libcurl no longer needs.
 
-  **Call shape [`curl_easy_setopt_closesocketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L505):**
+  **Call shape [`curl_easy_setopt_closesocketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L544):**
 
   ```lm2
   net\curl\curl_easy_setopt_closesocketfunction(input_easy input_closeSocket)
@@ -433,11 +433,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_conv_from_network_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L513)
+- [`net\curl\curl_easy_setopt_conv_from_network_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L552)
 
   Passes the legacy network character conversion callback. This libcurl version returns CURLE_UNKNOWN_OPTION for this option.
 
-  **Call shape [`curl_easy_setopt_conv_from_network_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L513):**
+  **Call shape [`curl_easy_setopt_conv_from_network_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L552):**
 
   ```lm2
   net\curl\curl_easy_setopt_conv_from_network_function(input_easy input_convert)
@@ -461,11 +461,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_stream_depends`](../../docs/core_catalog/bindings/typed/curl.lm2#L521)
+- [`net\curl\curl_easy_setopt_stream_depends`](../../docs/core_catalog/bindings/typed/curl.lm2#L559)
 
   Passes the former dependency on another transfer. This version accepts the option without changing priorities.
 
-  **Call shape [`curl_easy_setopt_stream_depends`](../../docs/core_catalog/bindings/typed/curl.lm2#L521):**
+  **Call shape [`curl_easy_setopt_stream_depends`](../../docs/core_catalog/bindings/typed/curl.lm2#L559):**
 
   ```lm2
   net\curl\curl_easy_setopt_stream_depends(input_easy input_parentTransfer)
@@ -489,11 +489,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_httppost`](../../docs/core_catalog/bindings/typed/curl.lm2#L529)
+- [`net\curl\curl_easy_setopt_httppost`](../../docs/core_catalog/bindings/typed/curl.lm2#L567)
 
   Sets a multipart HTTP form in the legacy format. Use CURLOPT_MIMEPOST for a curl_mime form.
 
-  **Call shape [`curl_easy_setopt_httppost`](../../docs/core_catalog/bindings/typed/curl.lm2#L529):**
+  **Call shape [`curl_easy_setopt_httppost`](../../docs/core_catalog/bindings/typed/curl.lm2#L567):**
 
   ```lm2
   net\curl\curl_easy_setopt_httppost(input_easy input_form)
@@ -517,11 +517,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_mimepost`](../../docs/core_catalog/bindings/typed/curl.lm2#L537)
+- [`net\curl\curl_easy_setopt_mimepost`](../../docs/core_catalog/bindings/typed/curl.lm2#L575)
 
   Sets the MIME parts to send. Keep the form alive until the transfer ends.
 
-  **Call shape [`curl_easy_setopt_mimepost`](../../docs/core_catalog/bindings/typed/curl.lm2#L537):**
+  **Call shape [`curl_easy_setopt_mimepost`](../../docs/core_catalog/bindings/typed/curl.lm2#L575):**
 
   ```lm2
   net\curl\curl_easy_setopt_mimepost(input_easy input_form)
@@ -545,11 +545,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_infilesize_large`](../../docs/core_catalog/bindings/typed/curl.lm2#L545)
+- [`net\curl\curl_easy_setopt_infilesize_large`](../../docs/core_catalog/bindings/typed/curl.lm2#L583)
 
   Specifies the upload file size in bytes. The curl_off_t type accommodates large files.
 
-  **Call shape [`curl_easy_setopt_infilesize_large`](../../docs/core_catalog/bindings/typed/curl.lm2#L545):**
+  **Call shape [`curl_easy_setopt_infilesize_large`](../../docs/core_catalog/bindings/typed/curl.lm2#L583):**
 
   ```lm2
   net\curl\curl_easy_setopt_infilesize_large(input_easy input_bytes)
@@ -574,11 +574,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_httpheader`](../../docs/core_catalog/bindings/typed/curl.lm2#L553)
+- [`net\curl\curl_easy_setopt_httpheader`](../../docs/core_catalog/bindings/typed/curl.lm2#L591)
 
   Supplies HTTP request headers. Keep the list alive while a transfer uses it.
 
-  **Call shape [`curl_easy_setopt_httpheader`](../../docs/core_catalog/bindings/typed/curl.lm2#L553):**
+  **Call shape [`curl_easy_setopt_httpheader`](../../docs/core_catalog/bindings/typed/curl.lm2#L591):**
 
   ```lm2
   net\curl\curl_easy_setopt_httpheader(input_easy input_headers)
@@ -602,11 +602,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_curlu`](../../docs/core_catalog/bindings/typed/curl.lm2#L561)
+- [`net\curl\curl_easy_setopt_curlu`](../../docs/core_catalog/bindings/typed/curl.lm2#L599)
 
   Sets the request address from an existing CURLU handle.
 
-  **Call shape [`curl_easy_setopt_curlu`](../../docs/core_catalog/bindings/typed/curl.lm2#L561):**
+  **Call shape [`curl_easy_setopt_curlu`](../../docs/core_catalog/bindings/typed/curl.lm2#L599):**
 
   ```lm2
   net\curl\curl_easy_setopt_curlu(input_easy input_address)
@@ -630,11 +630,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_debugfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L569)
+- [`net\curl\curl_easy_setopt_debugfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L607)
 
   Routes detailed diagnostics to the application callback when CURLOPT_VERBOSE is enabled.
 
-  **Call shape [`curl_easy_setopt_debugfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L569):**
+  **Call shape [`curl_easy_setopt_debugfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L607):**
 
   ```lm2
   net\curl\curl_easy_setopt_debugfunction(input_easy input_onDebug)
@@ -658,11 +658,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_errorbuffer`](../../docs/core_catalog/bindings/typed/curl.lm2#L577)
+- [`net\curl\curl_easy_setopt_errorbuffer`](../../docs/core_catalog/bindings/typed/curl.lm2#L615)
 
   Supplies a writable error buffer of at least CURL_ERROR_SIZE bytes. Keep it valid until detached or until the handle is cleaned up.
 
-  **Call shape [`curl_easy_setopt_errorbuffer`](../../docs/core_catalog/bindings/typed/curl.lm2#L577):**
+  **Call shape [`curl_easy_setopt_errorbuffer`](../../docs/core_catalog/bindings/typed/curl.lm2#L615):**
 
   ```lm2
   net\curl\curl_easy_setopt_errorbuffer(input_easy input_buffer)
@@ -687,11 +687,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_fnmatch_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L585)
+- [`net\curl\curl_easy_setopt_fnmatch_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L623)
 
   Supplies the filename matcher for wildcard transfers.
 
-  **Call shape [`curl_easy_setopt_fnmatch_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L585):**
+  **Call shape [`curl_easy_setopt_fnmatch_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L623):**
 
   ```lm2
   net\curl\curl_easy_setopt_fnmatch_function(input_easy input_match)
@@ -715,11 +715,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_hstsreadfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L593)
+- [`net\curl\curl_easy_setopt_hstsreadfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L631)
 
   Tells libcurl how to read stored HTTP Strict Transport Security rules one entry at a time.
 
-  **Call shape [`curl_easy_setopt_hstsreadfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L593):**
+  **Call shape [`curl_easy_setopt_hstsreadfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L631):**
 
   ```lm2
   net\curl\curl_easy_setopt_hstsreadfunction(input_easy input_readEntry)
@@ -743,11 +743,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_hstswritefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L601)
+- [`net\curl\curl_easy_setopt_hstswritefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L639)
 
   Installs a callback to save HTTP Strict Transport Security rules from the libcurl cache.
 
-  **Call shape [`curl_easy_setopt_hstswritefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L601):**
+  **Call shape [`curl_easy_setopt_hstswritefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L639):**
 
   ```lm2
   net\curl\curl_easy_setopt_hstswritefunction(input_easy input_writeEntry)
@@ -771,11 +771,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_interleavefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L609)
+- [`net\curl\curl_easy_setopt_interleavefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L647)
 
   Delivers RTP data interleaved with RTSP commands on the same connection.
 
-  **Call shape [`curl_easy_setopt_interleavefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L609):**
+  **Call shape [`curl_easy_setopt_interleavefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L647):**
 
   ```lm2
   net\curl\curl_easy_setopt_interleavefunction(input_easy input_receiveFrame)
@@ -799,11 +799,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_ioctlfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L617)
+- [`net\curl\curl_easy_setopt_ioctlfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L655)
 
   Sets the legacy I/O control callback. To rewind a source, use CURLOPT_SEEKFUNCTION.
 
-  **Call shape [`curl_easy_setopt_ioctlfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L617):**
+  **Call shape [`curl_easy_setopt_ioctlfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L655):**
 
   ```lm2
   net\curl\curl_easy_setopt_ioctlfunction(input_easy input_onControl)
@@ -827,11 +827,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_timeout_ms`](../../docs/core_catalog/bindings/typed/curl.lm2#L625)
+- [`net\curl\curl_easy_setopt_timeout_ms`](../../docs/core_catalog/bindings/typed/curl.lm2#L663)
 
   Sets the time limit for the entire transfer in milliseconds. Zero removes this limit.
 
-  **Call shape [`curl_easy_setopt_timeout_ms`](../../docs/core_catalog/bindings/typed/curl.lm2#L625):**
+  **Call shape [`curl_easy_setopt_timeout_ms`](../../docs/core_catalog/bindings/typed/curl.lm2#L663):**
 
   ```lm2
   net\curl\curl_easy_setopt_timeout_ms(input_easy input_milliseconds)
@@ -856,11 +856,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_opensocketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L633)
+- [`net\curl\curl_easy_setopt_opensocketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L671)
 
   Asks the application to create a socket for a connection to the given address.
 
-  **Call shape [`curl_easy_setopt_opensocketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L633):**
+  **Call shape [`curl_easy_setopt_opensocketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L671):**
 
   ```lm2
   net\curl\curl_easy_setopt_opensocketfunction(input_easy input_openSocket)
@@ -884,11 +884,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_postfields`](../../docs/core_catalog/bindings/typed/curl.lm2#L641)
+- [`net\curl\curl_easy_setopt_postfields`](../../docs/core_catalog/bindings/typed/curl.lm2#L679)
 
   Supplies a POST body without copying it. Keep the buffer alive through the transfer and specify a length separately for binary data.
 
-  **Call shape [`curl_easy_setopt_postfields`](../../docs/core_catalog/bindings/typed/curl.lm2#L641):**
+  **Call shape [`curl_easy_setopt_postfields`](../../docs/core_catalog/bindings/typed/curl.lm2#L679):**
 
   ```lm2
   net\curl\curl_easy_setopt_postfields(input_easy input_body)
@@ -912,11 +912,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_prereqfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L649)
+- [`net\curl\curl_easy_setopt_prereqfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L687)
 
   Installs a callback that runs after connection setup and before the request is sent.
 
-  **Call shape [`curl_easy_setopt_prereqfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L649):**
+  **Call shape [`curl_easy_setopt_prereqfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L687):**
 
   ```lm2
   net\curl\curl_easy_setopt_prereqfunction(input_easy input_beforeRequest)
@@ -940,11 +940,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_progressfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L657)
+- [`net\curl\curl_easy_setopt_progressfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L695)
 
   Installs the legacy progress callback with double counters. Use CURLOPT_XFERINFOFUNCTION for integer counters.
 
-  **Call shape [`curl_easy_setopt_progressfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L657):**
+  **Call shape [`curl_easy_setopt_progressfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L695):**
 
   ```lm2
   net\curl\curl_easy_setopt_progressfunction(input_easy input_onProgress)
@@ -968,11 +968,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_readfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L665)
+- [`net\curl\curl_easy_setopt_readfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L703)
 
   Installs a callback to fill the upload buffer with data to send.
 
-  **Call shape [`curl_easy_setopt_readfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L665):**
+  **Call shape [`curl_easy_setopt_readfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L703):**
 
   ```lm2
   net\curl\curl_easy_setopt_readfunction(input_easy input_readBody)
@@ -996,11 +996,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_resolver_start_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L673)
+- [`net\curl\curl_easy_setopt_resolver_start_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L711)
 
   Sets the callback that runs before a host name is resolved to a network address.
 
-  **Call shape [`curl_easy_setopt_resolver_start_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L673):**
+  **Call shape [`curl_easy_setopt_resolver_start_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L711):**
 
   ```lm2
   net\curl\curl_easy_setopt_resolver_start_function(input_easy input_beforeResolve)
@@ -1024,11 +1024,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_seekfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L681)
+- [`net\curl\curl_easy_setopt_seekfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L719)
 
   Allows libcurl to reposition the upload source when it needs to resend data.
 
-  **Call shape [`curl_easy_setopt_seekfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L681):**
+  **Call shape [`curl_easy_setopt_seekfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L719):**
 
   ```lm2
   net\curl\curl_easy_setopt_seekfunction(input_easy input_seek)
@@ -1052,11 +1052,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_sockoptfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L689)
+- [`net\curl\curl_easy_setopt_sockoptfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L727)
 
   Installs a socket setup callback that runs after socket creation and before connection.
 
-  **Call shape [`curl_easy_setopt_sockoptfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L689):**
+  **Call shape [`curl_easy_setopt_sockoptfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L727):**
 
   ```lm2
   net\curl\curl_easy_setopt_sockoptfunction(input_easy input_configureSocket)
@@ -1080,11 +1080,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_ssh_hostkeyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L697)
+- [`net\curl\curl_easy_setopt_ssh_hostkeyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L735)
 
   Asks the application to check an SSH server key before the connection proceeds.
 
-  **Call shape [`curl_easy_setopt_ssh_hostkeyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L697):**
+  **Call shape [`curl_easy_setopt_ssh_hostkeyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L735):**
 
   ```lm2
   net\curl\curl_easy_setopt_ssh_hostkeyfunction(input_easy input_checkHostKey)
@@ -1108,11 +1108,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_ssh_keyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L705)
+- [`net\curl\curl_easy_setopt_ssh_keyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L743)
 
   Installs a callback to compare an SSH server key against the known-host record.
 
-  **Call shape [`curl_easy_setopt_ssh_keyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L705):**
+  **Call shape [`curl_easy_setopt_ssh_keyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L743):**
 
   ```lm2
   net\curl\curl_easy_setopt_ssh_keyfunction(input_easy input_compareKeys)
@@ -1136,11 +1136,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_ssl_ctx_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L713)
+- [`net\curl\curl_easy_setopt_ssl_ctx_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L751)
 
   Allows the application to configure the TLS context before the handshake.
 
-  **Call shape [`curl_easy_setopt_ssl_ctx_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L713):**
+  **Call shape [`curl_easy_setopt_ssl_ctx_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L751):**
 
   ```lm2
   net\curl\curl_easy_setopt_ssl_ctx_function(input_easy input_configureTls)
@@ -1164,11 +1164,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_url`](../../docs/core_catalog/bindings/typed/curl.lm2#L721)
+- [`net\curl\curl_easy_setopt_url`](../../docs/core_catalog/bindings/typed/curl.lm2#L759)
 
   Sets the URL for the next transfer. Libcurl copies the null-terminated string.
 
-  **Call shape [`curl_easy_setopt_url`](../../docs/core_catalog/bindings/typed/curl.lm2#L721):**
+  **Call shape [`curl_easy_setopt_url`](../../docs/core_catalog/bindings/typed/curl.lm2#L759):**
 
   ```lm2
   net\curl\curl_easy_setopt_url(input_easy input_url)
@@ -1193,11 +1193,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_trailerfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L729)
+- [`net\curl\curl_easy_setopt_trailerfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L767)
 
   Supplies a callback to build trailing headers sent after the request body.
 
-  **Call shape [`curl_easy_setopt_trailerfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L729):**
+  **Call shape [`curl_easy_setopt_trailerfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L767):**
 
   ```lm2
   net\curl\curl_easy_setopt_trailerfunction(input_easy input_appendHeaders)
@@ -1221,11 +1221,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_writefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L737)
+- [`net\curl\curl_easy_setopt_writefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L775)
 
   Installs the callback that receives each block of downloaded data.
 
-  **Call shape [`curl_easy_setopt_writefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L737):**
+  **Call shape [`curl_easy_setopt_writefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L775):**
 
   ```lm2
   net\curl\curl_easy_setopt_writefunction(input_easy input_receiveBody)
@@ -1249,11 +1249,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_easy_setopt_xferinfofunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L745)
+- [`net\curl\curl_easy_setopt_xferinfofunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L783)
 
   Sets a progress callback with integer byte counts. Disable CURLOPT_NOPROGRESS to receive notifications.
 
-  **Call shape [`curl_easy_setopt_xferinfofunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L745):**
+  **Call shape [`curl_easy_setopt_xferinfofunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L783):**
 
   ```lm2
   net\curl\curl_easy_setopt_xferinfofunction(input_easy input_onProgress)
@@ -1277,11 +1277,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_multi_setopt_socketdata`](../../docs/core_catalog/bindings/typed/curl.lm2#L753)
+- [`net\curl\curl_multi_setopt_socketdata`](../../docs/core_catalog/bindings/typed/curl.lm2#L791)
 
   Supplies the socket callback with application data shared by the transfer group.
 
-  **Call shape [`curl_multi_setopt_socketdata`](../../docs/core_catalog/bindings/typed/curl.lm2#L753):**
+  **Call shape [`curl_multi_setopt_socketdata`](../../docs/core_catalog/bindings/typed/curl.lm2#L791):**
 
   ```lm2
   net\curl\curl_multi_setopt_socketdata(input_multi input_context)
@@ -1305,11 +1305,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_multi_setopt_pipelining_site_bl`](../../docs/core_catalog/bindings/typed/curl.lm2#L761)
+- [`net\curl\curl_multi_setopt_pipelining_site_bl`](../../docs/core_catalog/bindings/typed/curl.lm2#L799)
 
   Passes the former HTTP pipelining exclusion list. This version accepts the list without changing its behaviour.
 
-  **Call shape [`curl_multi_setopt_pipelining_site_bl`](../../docs/core_catalog/bindings/typed/curl.lm2#L761):**
+  **Call shape [`curl_multi_setopt_pipelining_site_bl`](../../docs/core_catalog/bindings/typed/curl.lm2#L799):**
 
   ```lm2
   net\curl\curl_multi_setopt_pipelining_site_bl(input_multi input_sites)
@@ -1333,11 +1333,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_multi_setopt_content_length_penalty_size`](../../docs/core_catalog/bindings/typed/curl.lm2#L769)
+- [`net\curl\curl_multi_setopt_content_length_penalty_size`](../../docs/core_catalog/bindings/typed/curl.lm2#L807)
 
   Passes the former HTTP pipelining response size threshold. This option has no scheduling effect in this version.
 
-  **Call shape [`curl_multi_setopt_content_length_penalty_size`](../../docs/core_catalog/bindings/typed/curl.lm2#L769):**
+  **Call shape [`curl_multi_setopt_content_length_penalty_size`](../../docs/core_catalog/bindings/typed/curl.lm2#L807):**
 
   ```lm2
   net\curl\curl_multi_setopt_content_length_penalty_size(input_multi input_bytes)
@@ -1361,11 +1361,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_multi_setopt_max_total_connections`](../../docs/core_catalog/bindings/typed/curl.lm2#L777)
+- [`net\curl\curl_multi_setopt_max_total_connections`](../../docs/core_catalog/bindings/typed/curl.lm2#L815)
 
   Limits the total number of simultaneous connections for a transfer group. Zero removes the limit.
 
-  **Call shape [`curl_multi_setopt_max_total_connections`](../../docs/core_catalog/bindings/typed/curl.lm2#L777):**
+  **Call shape [`curl_multi_setopt_max_total_connections`](../../docs/core_catalog/bindings/typed/curl.lm2#L815):**
 
   ```lm2
   net\curl\curl_multi_setopt_max_total_connections(input_multi input_limit)
@@ -1390,11 +1390,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_multi_setopt_notifyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L785)
+- [`net\curl\curl_multi_setopt_notifyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L823)
 
   Registers a notification callback for the transfer group. Select the events of interest separately.
 
-  **Call shape [`curl_multi_setopt_notifyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L785):**
+  **Call shape [`curl_multi_setopt_notifyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L823):**
 
   ```lm2
   net\curl\curl_multi_setopt_notifyfunction(input_multi input_onNotify)
@@ -1418,11 +1418,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_multi_setopt_pushfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L793)
+- [`net\curl\curl_multi_setopt_pushfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L831)
 
   Lets the application accept or decline a transfer offered by an HTTP/2 server.
 
-  **Call shape [`curl_multi_setopt_pushfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L793):**
+  **Call shape [`curl_multi_setopt_pushfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L831):**
 
   ```lm2
   net\curl\curl_multi_setopt_pushfunction(input_multi input_onPush)
@@ -1446,11 +1446,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_multi_setopt_socketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L801)
+- [`net\curl\curl_multi_setopt_socketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L839)
 
   Tells the event loop when to start or stop monitoring a socket.
 
-  **Call shape [`curl_multi_setopt_socketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L801):**
+  **Call shape [`curl_multi_setopt_socketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L839):**
 
   ```lm2
   net\curl\curl_multi_setopt_socketfunction(input_multi input_onSocket)
@@ -1474,11 +1474,11 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl\curl_multi_setopt_timerfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L809)
+- [`net\curl\curl_multi_setopt_timerfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L847)
 
   Tells the event loop when to schedule the timer for its next call to libcurl.
 
-  **Call shape [`curl_multi_setopt_timerfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L809):**
+  **Call shape [`curl_multi_setopt_timerfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L847):**
 
   ```lm2
   net\curl\curl_multi_setopt_timerfunction(input_multi input_onTimer)
@@ -1513,13 +1513,13 @@ Supporting functions compare and convert textual values.
 | `s1`, `s2`, `n`, `variable`, `unused` | S1/s2 are strings to compare; n limits comparison length. Variable names an environment variable. Getdate unused is reserved and passed as NULL. |
 | `arg1`, `arg2`, `arg3`, `arg4` | For fread/fwrite, arg1 is the output/input buffer, arg2 the element size in bytes, arg3 the element count, and arg4 the stream. For strcasecmp/strncasecmp, arg1/arg2 are strings and arg3 is the comparison limit. |
 
-- [`net\uri_parse`](../../docs/core_catalog/bindings/net.lm2#L1065)
+- [`net\uri_parse`](../../docs/core_catalog/bindings/net.lm2#L1098)
 
   Parse a given URI, fill in all supplied fields of a apr_uri_t structure. This eliminates the necessity of extracting host, port, path, query info repeatedly in the modules.
 
   **Result:** APR_SUCCESS for success or error code
 
-  **Call shape [`apr_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L1065):**
+  **Call shape [`apr_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L1098):**
 
   ```lm2
   net\apr_util\uri_parse(input_p input_uri input_uptr)
@@ -1527,7 +1527,7 @@ Supporting functions compare and convert textual values.
 
   **C implementation:** [apr_uri.c:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=en#line-722)
 
-  Source: [apr_uri.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-150) · [LMX adapter: net.lm2:1053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1053) · [apr_uri.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-159) · [LMX adapter: net.lm2:1053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1053)
+  Source: [apr_uri.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-150) · [LMX adapter: net.lm2:1086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1086) · [apr_uri.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-159) · [LMX adapter: net.lm2:1086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1086)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3e5d83a8f4dbb99d).
 
@@ -1566,13 +1566,13 @@ Supporting functions compare and convert textual values.
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apu_uri_components.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apu_uri_components.lm3&lang=en&ref=main#line-1)
 
-- [`net\uri_parse_hostinfo`](../../docs/core_catalog/bindings/net.lm2#L1049)
+- [`net\uri_parse_hostinfo`](../../docs/core_catalog/bindings/net.lm2#L1082)
 
   Special case for CONNECT parsing: it comes with the hostinfo part only
 
   **Result:** APR_SUCCESS for success or error code
 
-  **Call shape [`apr_uri_parse_hostinfo`](../../docs/core_catalog/bindings/net.lm2#L1049):**
+  **Call shape [`apr_uri_parse_hostinfo`](../../docs/core_catalog/bindings/net.lm2#L1082):**
 
   ```lm2
   net\apr_util\uri_parse_hostinfo(input_p input_hostinfo input_uptr)
@@ -1580,19 +1580,19 @@ Supporting functions compare and convert textual values.
 
   **C implementation:** [apr_uri.c:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=en#line-916)
 
-  Source: [apr_uri.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-162) · [LMX adapter: net.lm2:1038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1038) · [apr_uri.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-169) · [LMX adapter: net.lm2:1038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1038)
+  Source: [apr_uri.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-162) · [LMX adapter: net.lm2:1071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1071) · [apr_uri.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-169) · [LMX adapter: net.lm2:1071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1071)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_91c7f4fd77a10eaf).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`net\uri_port_of_scheme`](../../docs/core_catalog/bindings/net.lm2#L1033)
+- [`net\uri_port_of_scheme`](../../docs/core_catalog/bindings/net.lm2#L1066)
 
   Return the default port for a given scheme. The schemes recognized are http, ftp, https, gopher, wais, nntp, snews, and prospero
 
   **Result:** The default port for this scheme
 
-  **Call shape [`apr_uri_port_of_scheme`](../../docs/core_catalog/bindings/net.lm2#L1033):**
+  **Call shape [`apr_uri_port_of_scheme`](../../docs/core_catalog/bindings/net.lm2#L1066):**
 
   ```lm2
   net\apr_util\uri_port_of_scheme(input_scheme_str)
@@ -1615,19 +1615,19 @@ Supporting functions compare and convert textual values.
 
   **C implementation:** [apr_uri.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=en#line-73)
 
-  Source: [apr_uri.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-121) · [LMX adapter: net.lm2:1025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1025) · [apr_uri.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-127) · [LMX adapter: net.lm2:1025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1025)
+  Source: [apr_uri.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-121) · [LMX adapter: net.lm2:1058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1058) · [apr_uri.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-127) · [LMX adapter: net.lm2:1058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1058)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_83d297b6a90ebddd).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`net\uri_unparse`](../../docs/core_catalog/bindings/net.lm2#L1085)
+- [`net\uri_unparse`](../../docs/core_catalog/bindings/net.lm2#L1118)
 
   Unparse a apr_uri_t structure to an URI string. Optionally suppress the password for security reasons.
 
   **Result:** The uri as a string
 
-  **Call shape [`apr_uri_unparse`](../../docs/core_catalog/bindings/net.lm2#L1085):**
+  **Call shape [`apr_uri_unparse`](../../docs/core_catalog/bindings/net.lm2#L1118):**
 
   ```lm2
   net\apr_util\uri_unparse(input_p input_uptr input_flags)
@@ -1635,17 +1635,17 @@ Supporting functions compare and convert textual values.
 
   **C implementation:** [apr_uri.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=en#line-90)
 
-  Source: [apr_uri.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-129) · [LMX adapter: net.lm2:1070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1070) · [apr_uri.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-146) · [LMX adapter: net.lm2:1070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1070)
+  Source: [apr_uri.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-129) · [LMX adapter: net.lm2:1103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1103) · [apr_uri.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=en#line-146) · [LMX adapter: net.lm2:1103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1103)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_264d6a2fe0d67480).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`net\curl_getdate`](../../docs/core_catalog/bindings/net.lm2#L2424)
+- [`net\curl_getdate`](../../docs/core_catalog/bindings/net.lm2#L2541)
 
   NAME curl_getdate()
 
-  **Call shape [`curl_getdate`](../../docs/core_catalog/bindings/net.lm2#L2424):**
+  **Call shape [`curl_getdate`](../../docs/core_catalog/bindings/net.lm2#L2541):**
 
   ```lm2
   net\curl\curl_getdate(input_p input_unused)
@@ -1664,17 +1664,17 @@ Supporting functions compare and convert textual values.
 
   **C implementation:** [parsedate.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fparsedate.c&lang=en#line-718)
 
-  Source: [curl.h:2890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2890) · [LMX adapter: net.lm2:2415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2415) · [curl.h:2899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2899) · [LMX adapter: net.lm2:2415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2415)
+  Source: [curl.h:2890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2890) · [LMX adapter: net.lm2:2532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2532) · [curl.h:2899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2899) · [LMX adapter: net.lm2:2532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2532)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_025e62202beef778).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_getdate](https://curl.se/libcurl/c/curl_getdate.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_getenv`](../../docs/core_catalog/bindings/net.lm2#L2181)
+- [`net\curl_getenv`](../../docs/core_catalog/bindings/net.lm2#L2266)
 
   NAME curl_getenv()
 
-  **Call shape [`curl_getenv`](../../docs/core_catalog/bindings/net.lm2#L2181):**
+  **Call shape [`curl_getenv`](../../docs/core_catalog/bindings/net.lm2#L2266):**
 
   ```lm2
   net\curl\curl_getenv(input_variable)
@@ -1692,7 +1692,7 @@ Supporting functions compare and convert textual values.
 
   **C implementation:** [getenv.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fgetenv.c&lang=en#line-26)
 
-  Source: [curl.h:2700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2700) · [LMX adapter: net.lm2:2175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2175) · [curl.h:2708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2708) · [LMX adapter: net.lm2:2175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2175)
+  Source: [curl.h:2700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2700) · [LMX adapter: net.lm2:2260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2260) · [curl.h:2708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2708) · [LMX adapter: net.lm2:2260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2260)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c02ce1a818ab347d).
 
@@ -1758,9 +1758,9 @@ Supporting functions compare and convert textual values.
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_msprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_mvaprintf`](../../docs/core_catalog/bindings/net.lm2#L2447)
+- [`net\curl_mvaprintf`](../../docs/core_catalog/bindings/net.lm2#L2564)
 
-  **Call shape [`curl_mvaprintf`](../../docs/core_catalog/bindings/net.lm2#L2447):**
+  **Call shape [`curl_mvaprintf`](../../docs/core_catalog/bindings/net.lm2#L2564):**
 
   ```lm2
   net\curl\curl_mvaprintf(input_format input_args)
@@ -1768,15 +1768,15 @@ Supporting functions compare and convert textual values.
 
   **C implementation:** [mprintf.c:1395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1395)
 
-  Source: [mprintf.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-76) · [LMX adapter: net.lm2:2440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2440)
+  Source: [mprintf.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-76) · [LMX adapter: net.lm2:2557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2557)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b6cb9c4558a62f17).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mvaprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_mvfprintf`](../../docs/core_catalog/bindings/net.lm2#L2951)
+- [`net\curl_mvfprintf`](../../docs/core_catalog/bindings/net.lm2#L3065)
 
-  **Call shape [`curl_mvfprintf`](../../docs/core_catalog/bindings/net.lm2#L2951):**
+  **Call shape [`curl_mvfprintf`](../../docs/core_catalog/bindings/net.lm2#L3065):**
 
   ```lm2
   net\curl\curl_mvfprintf(input_fd input_format input_args)
@@ -1784,15 +1784,15 @@ Supporting functions compare and convert textual values.
 
   **C implementation:** [mprintf.c:1476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1476)
 
-  Source: [mprintf.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-67) · [LMX adapter: net.lm2:2942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2942)
+  Source: [mprintf.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-67) · [LMX adapter: net.lm2:3056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3056)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2c55277186ea4d38).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mvfprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_mvprintf`](../../docs/core_catalog/bindings/net.lm2#L2436)
+- [`net\curl_mvprintf`](../../docs/core_catalog/bindings/net.lm2#L2553)
 
-  **Call shape [`curl_mvprintf`](../../docs/core_catalog/bindings/net.lm2#L2436):**
+  **Call shape [`curl_mvprintf`](../../docs/core_catalog/bindings/net.lm2#L2553):**
 
   ```lm2
   net\curl\curl_mvprintf(input_format input_args)
@@ -1800,15 +1800,15 @@ Supporting functions compare and convert textual values.
 
   **C implementation:** [mprintf.c:1515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1515)
 
-  Source: [mprintf.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-65) · [LMX adapter: net.lm2:2429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2429)
+  Source: [mprintf.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-65) · [LMX adapter: net.lm2:2546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2546)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b47b652328fdee2b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mvprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_mvsnprintf`](../../docs/core_catalog/bindings/net.lm2#L2997)
+- [`net\curl_mvsnprintf`](../../docs/core_catalog/bindings/net.lm2#L3110)
 
-  **Call shape [`curl_mvsnprintf`](../../docs/core_catalog/bindings/net.lm2#L2997):**
+  **Call shape [`curl_mvsnprintf`](../../docs/core_catalog/bindings/net.lm2#L3110):**
 
   ```lm2
   net\curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
@@ -1816,15 +1816,15 @@ Supporting functions compare and convert textual values.
 
   **C implementation:** [mprintf.c:1247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1247)
 
-  Source: [mprintf.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-71) · [LMX adapter: net.lm2:2986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2986)
+  Source: [mprintf.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-71) · [LMX adapter: net.lm2:3099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3099)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d2cc9e88a0d69e8e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mvsnprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_mvsprintf`](../../docs/core_catalog/bindings/net.lm2#L2981)
+- [`net\curl_mvsprintf`](../../docs/core_catalog/bindings/net.lm2#L3094)
 
-  **Call shape [`curl_mvsprintf`](../../docs/core_catalog/bindings/net.lm2#L2981):**
+  **Call shape [`curl_mvsprintf`](../../docs/core_catalog/bindings/net.lm2#L3094):**
 
   ```lm2
   net\curl\curl_mvsprintf(input_buffer input_format input_args)
@@ -1832,17 +1832,17 @@ Supporting functions compare and convert textual values.
 
   **C implementation:** [mprintf.c:1508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1508)
 
-  Source: [mprintf.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-69) · [LMX adapter: net.lm2:2972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2972)
+  Source: [mprintf.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-69) · [LMX adapter: net.lm2:3085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3085)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_57feed99c313c3b5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mvsprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_strequal`](../../docs/core_catalog/bindings/net.lm2#L2171)
+- [`net\curl_strequal`](../../docs/core_catalog/bindings/net.lm2#L2256)
 
   curl_strequal() and curl_strnequal() are subject for removal in a future release
 
-  **Call shape [`curl_strequal`](../../docs/core_catalog/bindings/net.lm2#L2171):**
+  **Call shape [`curl_strequal`](../../docs/core_catalog/bindings/net.lm2#L2256):**
 
   ```lm2
   net\curl\curl_strequal(input_s1 input_s2)
@@ -1857,17 +1857,17 @@ Supporting functions compare and convert textual values.
 
   **C implementation:** [strequal.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=en#line-76)
 
-  Source: [strequal.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=en#line-75) · [curl.h:2451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2451) · [LMX adapter: net.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2163)
+  Source: [strequal.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=en#line-75) · [curl.h:2451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2451) · [LMX adapter: net.lm2:2249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2249)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_24a6fc47304e058f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_strequal](https://curl.se/libcurl/c/curl_strequal.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_strnequal`](../../docs/core_catalog/bindings/net.lm2#L2390)
+- [`net\curl_strnequal`](../../docs/core_catalog/bindings/net.lm2#L2507)
 
   --- public function ---
 
-  **Call shape [`curl_strnequal`](../../docs/core_catalog/bindings/net.lm2#L2390):**
+  **Call shape [`curl_strnequal`](../../docs/core_catalog/bindings/net.lm2#L2507):**
 
   ```lm2
   net\curl\curl_strnequal(input_s1 input_s2 input_n)
@@ -1875,27 +1875,27 @@ Supporting functions compare and convert textual values.
 
   **C implementation:** [strequal.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=en#line-87)
 
-  Source: [strequal.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=en#line-86) · [curl.h:2454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2454) · [LMX adapter: net.lm2:2380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2380)
+  Source: [strequal.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=en#line-86) · [curl.h:2454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2454) · [LMX adapter: net.lm2:2498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2498)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_fbbdc53a0aa06eeb).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_strnequal](https://curl.se/libcurl/c/curl_strnequal.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\fread`](../../docs/core_catalog/bindings/net.lm2#L2967)
+- [`net\fread`](../../docs/core_catalog/bindings/net.lm2#L3080)
 
-  **Call shape [`fread`](../../docs/core_catalog/bindings/net.lm2#L2967):**
+  **Call shape [`fread`](../../docs/core_catalog/bindings/net.lm2#L3080):**
 
   ```lm2
   net\curl\fread(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
-  Source: [stdcheaders.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-29) · [LMX adapter: net.lm2:2956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2956)
+  Source: [stdcheaders.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-29) · [LMX adapter: net.lm2:3070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3070)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_0163eb10f6af60f4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\fwrite`](../../docs/core_catalog/bindings/net.lm2#L2463)
+- [`net\fwrite`](../../docs/core_catalog/bindings/net.lm2#L2579)
 
   **Upstream usage excerpt:**
 
@@ -1917,41 +1917,41 @@ Supporting functions compare and convert textual values.
 
   Use an SSH/SFTP server, an account and an SSH agent holding a key supported by libssh2. Example license — curl; COPYING retained.
 
-  **Call shape [`fwrite`](../../docs/core_catalog/bindings/net.lm2#L2463):**
+  **Call shape [`fwrite`](../../docs/core_catalog/bindings/net.lm2#L2579):**
 
   ```lm2
   net\curl\fwrite(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
-  Source: [stdcheaders.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-30) · [LMX adapter: net.lm2:2452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2452) · [sftpget.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fsftpget.c&lang=en#line-62)
+  Source: [stdcheaders.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-30) · [LMX adapter: net.lm2:2569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2569) · [sftpget.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fsftpget.c&lang=en#line-62)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_91398fd9669fc0ef).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L2140)
+- [`net\strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L2226)
 
-  **Call shape [`strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L2140):**
+  **Call shape [`strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L2226):**
 
   ```lm2
   net\curl\strcasecmp(input_arg1 input_arg2)
   ```
 
-  Source: [stdcheaders.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-32) · [LMX adapter: net.lm2:2133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2133)
+  Source: [stdcheaders.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-32) · [LMX adapter: net.lm2:2220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2220)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1899621977d001ce).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L2376)
+- [`net\strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L2494)
 
-  **Call shape [`strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L2376):**
+  **Call shape [`strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L2494):**
 
   ```lm2
   net\curl\strncasecmp(input_arg1 input_arg2 input_arg3)
   ```
 
-  Source: [stdcheaders.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-33) · [LMX adapter: net.lm2:2367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2367)
+  Source: [stdcheaders.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-33) · [LMX adapter: net.lm2:2486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2486)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b62ca0d2b02e9f8c).
 
@@ -1973,7 +1973,7 @@ SameProtocol:
 
 A result of 1 means the names match when ASCII letter case is ignored.
 
-[`curl_strequal`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_24a6fc47304e058f) · [Reference inputs](../../docs/core_catalog/bindings/base_curl.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/base_curl.help.lm2#L71)
+[`curl_strequal`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_24a6fc47304e058f) · [Reference inputs](../../docs/core_catalog/bindings/base_curl.help.lm2#L63) · [Call check](../../docs/core_catalog/bindings/base_curl.help.lm2#L77)
 
 **Practical examples**
 
@@ -1990,7 +1990,7 @@ Create an easy object, set options, perform the transfer and query its result.
 | `buffer`, `buflen`, `n` | Send reads buffer; recv fills it; buflen is the available byte count. N receives the number of bytes actually transferred. |
 | `export_fn`, `userptr`, `session_key`, `shmac`, `shmac_len`, `sdata`, `sdata_len` | Export_fn receives cached TLS sessions with userptr. Import takes previously exported session_key, shmac, and sdata; both lengths are byte counts. |
 
-- [`net\curl_easy_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3295)
+- [`net\curl_easy_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3408)
 
   curl_easy_cleanup() is the external interface to cleaning/freeing the given easy handle.
 
@@ -2011,7 +2011,7 @@ Create an easy object, set options, perform the transfer and query its result.
 
   Replace `postit.example.com` with the address of your POST handler. Example license — curl; COPYING retained.
 
-  **Call shape [`curl_easy_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3295):**
+  **Call shape [`curl_easy_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3408):**
 
   ```lm2
   net\curl\curl_easy_cleanup(input_curl)
@@ -2019,17 +2019,17 @@ Create an easy object, set options, perform the transfer and query its result.
 
   **C implementation:** [easy.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-883)
 
-  Source: [easy.c:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-879) · [easy.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-44) · [LMX adapter: net.lm2:3290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3290)
+  Source: [easy.c:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-879) · [easy.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-44) · [LMX adapter: net.lm2:3403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3403)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_225046a52fbf3ea1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_cleanup](https://curl.se/libcurl/c/curl_easy_cleanup.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_easy_duphandle`](../../docs/core_catalog/bindings/net.lm2#L3260)
+- [`net\curl_easy_duphandle`](../../docs/core_catalog/bindings/net.lm2#L3373)
 
   NAME curl_easy_duphandle()
 
-  **Call shape [`curl_easy_duphandle`](../../docs/core_catalog/bindings/net.lm2#L3260):**
+  **Call shape [`curl_easy_duphandle`](../../docs/core_catalog/bindings/net.lm2#L3373):**
 
   ```lm2
   net\curl\curl_easy_duphandle(input_curl)
@@ -2055,7 +2055,7 @@ Create an easy object, set options, perform the transfer and query its result.
 
   **C implementation:** [easy.c:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1002)
 
-  Source: [easy.c:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-997) · [easy.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-61) · [LMX adapter: net.lm2:3254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3254)
+  Source: [easy.c:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-997) · [easy.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-61) · [LMX adapter: net.lm2:3367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3367)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_beaf9af516f52561).
 
@@ -2110,7 +2110,7 @@ Create an easy object, set options, perform the transfer and query its result.
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_getinfo](https://curl.se/libcurl/c/curl_easy_getinfo.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_easy_init`](../../docs/core_catalog/bindings/net.lm2#L3195)
+- [`net\curl_easy_init`](../../docs/core_catalog/bindings/net.lm2#L3308)
 
   curl_easy_init() is the external interface to alloc, setup and init an easy handle that is returned. If anything goes wrong, NULL is returned.
 
@@ -2134,7 +2134,7 @@ Create an easy object, set options, perform the transfer and query its result.
 
   Replace `postit.example.com` with the address of your POST handler. Example license — curl; COPYING retained.
 
-  **Call shape [`curl_easy_init`](../../docs/core_catalog/bindings/net.lm2#L3195):**
+  **Call shape [`curl_easy_init`](../../docs/core_catalog/bindings/net.lm2#L3308):**
 
   ```lm2
   net\curl\curl_easy_init()
@@ -2142,15 +2142,15 @@ Create an easy object, set options, perform the transfer and query its result.
 
   **C implementation:** [easy.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-368)
 
-  Source: [easy.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-364) · [easy.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-41) · [LMX adapter: net.lm2:3188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3188)
+  Source: [easy.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-364) · [easy.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-41) · [LMX adapter: net.lm2:3301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3301)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_bb3a1e7def17c747).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_init](https://curl.se/libcurl/c/curl_easy_init.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_easy_option_by_id`](../../docs/core_catalog/bindings/net.lm2#L2097)
+- [`net\curl_easy_option_by_id`](../../docs/core_catalog/bindings/net.lm2#L2180)
 
-  **Call shape [`curl_easy_option_by_id`](../../docs/core_catalog/bindings/net.lm2#L2097):**
+  **Call shape [`curl_easy_option_by_id`](../../docs/core_catalog/bindings/net.lm2#L2180):**
 
   ```lm2
   net\curl\curl_easy_option_by_id(input_id)
@@ -2158,15 +2158,15 @@ Create an easy object, set options, perform the transfer and query its result.
 
   **C implementation — source variants:** [easygetopt.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-59) · [easygetopt.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-85)
 
-  Source: [options.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=en#line-62) · [LMX adapter: net.lm2:2092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2092)
+  Source: [options.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=en#line-62) · [LMX adapter: net.lm2:2175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2175)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d83f346608fa9c1c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_option_by_id](https://curl.se/libcurl/c/curl_easy_option_by_id.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_easy_option_by_name`](../../docs/core_catalog/bindings/net.lm2#L2159)
+- [`net\curl_easy_option_by_name`](../../docs/core_catalog/bindings/net.lm2#L2245)
 
-  **Call shape [`curl_easy_option_by_name`](../../docs/core_catalog/bindings/net.lm2#L2159):**
+  **Call shape [`curl_easy_option_by_name`](../../docs/core_catalog/bindings/net.lm2#L2245):**
 
   ```lm2
   net\curl\curl_easy_option_by_name(input_name)
@@ -2174,17 +2174,17 @@ Create an easy object, set options, perform the transfer and query its result.
 
   **C implementation — source variants:** [easygetopt.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-53) · [easygetopt.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-79)
 
-  Source: [options.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=en#line-59) · [LMX adapter: net.lm2:2154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2154)
+  Source: [options.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=en#line-59) · [LMX adapter: net.lm2:2240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2240)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_aaf3d553857445ad).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_option_by_name](https://curl.se/libcurl/c/curl_easy_option_by_name.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_easy_option_next`](../../docs/core_catalog/bindings/net.lm2#L3387)
+- [`net\curl_easy_option_next`](../../docs/core_catalog/bindings/net.lm2#L3500)
 
   Iterates over available options
 
-  **Call shape [`curl_easy_option_next`](../../docs/core_catalog/bindings/net.lm2#L3387):**
+  **Call shape [`curl_easy_option_next`](../../docs/core_catalog/bindings/net.lm2#L3500):**
 
   ```lm2
   net\curl\curl_easy_option_next(input_prev)
@@ -2192,17 +2192,17 @@ Create an easy object, set options, perform the transfer and query its result.
 
   **C implementation — source variants:** [easygetopt.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-65) · [easygetopt.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-91)
 
-  Source: [easygetopt.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-64) · [options.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=en#line-65) · [LMX adapter: net.lm2:3381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3381)
+  Source: [easygetopt.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-64) · [options.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=en#line-65) · [LMX adapter: net.lm2:3494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3494)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_3631c6d89d8fbb87).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_option_next](https://curl.se/libcurl/c/curl_easy_option_next.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_easy_pause`](../../docs/core_catalog/bindings/net.lm2#L2851)
+- [`net\curl_easy_pause`](../../docs/core_catalog/bindings/net.lm2#L2965)
 
   NAME curl_easy_pause()
 
-  **Call shape [`curl_easy_pause`](../../docs/core_catalog/bindings/net.lm2#L2851):**
+  **Call shape [`curl_easy_pause`](../../docs/core_catalog/bindings/net.lm2#L2965):**
 
   ```lm2
   net\curl\curl_easy_pause(input_curl input_action)
@@ -2232,17 +2232,17 @@ Create an easy object, set options, perform the transfer and query its result.
 
   **C implementation:** [easy.c:1194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1194)
 
-  Source: [easy.c:1181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1181) · [curl.h:3273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3273) · [LMX adapter: net.lm2:2843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2843)
+  Source: [easy.c:1181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1181) · [curl.h:3273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3273) · [LMX adapter: net.lm2:2957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2957)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ab559074f9c3151d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_pause](https://curl.se/libcurl/c/curl_easy_pause.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_easy_recv`](../../docs/core_catalog/bindings/net.lm2#L2868)
+- [`net\curl_easy_recv`](../../docs/core_catalog/bindings/net.lm2#L2982)
 
   NAME curl_easy_recv()
 
-  **Call shape [`curl_easy_recv`](../../docs/core_catalog/bindings/net.lm2#L2868):**
+  **Call shape [`curl_easy_recv`](../../docs/core_catalog/bindings/net.lm2#L2982):**
 
   ```lm2
   net\curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
@@ -2260,17 +2260,17 @@ Create an easy object, set options, perform the transfer and query its result.
 
   **C implementation:** [easy.c:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1300)
 
-  Source: [easy.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-88) · [LMX adapter: net.lm2:2856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2856) · [easy.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-96) · [LMX adapter: net.lm2:2856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2856)
+  Source: [easy.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-88) · [LMX adapter: net.lm2:2970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2970) · [easy.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-96) · [LMX adapter: net.lm2:2970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2970)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_92223f22e4fb4985).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_recv](https://curl.se/libcurl/c/curl_easy_recv.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_easy_reset`](../../docs/core_catalog/bindings/net.lm2#L3301)
+- [`net\curl_easy_reset`](../../docs/core_catalog/bindings/net.lm2#L3414)
 
   NAME curl_easy_reset()
 
-  **Call shape [`curl_easy_reset`](../../docs/core_catalog/bindings/net.lm2#L3301):**
+  **Call shape [`curl_easy_reset`](../../docs/core_catalog/bindings/net.lm2#L3414):**
 
   ```lm2
   net\curl\curl_easy_reset(input_curl)
@@ -2294,17 +2294,17 @@ Create an easy object, set options, perform the transfer and query its result.
 
   **C implementation:** [easy.c:1142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1142)
 
-  Source: [easy.c:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1138) · [easy.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-75) · [LMX adapter: net.lm2:3290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3290)
+  Source: [easy.c:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1138) · [easy.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-75) · [LMX adapter: net.lm2:3403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3403)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_3a658951007c2916).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_reset](https://curl.se/libcurl/c/curl_easy_reset.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_easy_send`](../../docs/core_catalog/bindings/net.lm2#L2817)
+- [`net\curl_easy_send`](../../docs/core_catalog/bindings/net.lm2#L2931)
 
   NAME curl_easy_send()
 
-  **Call shape [`curl_easy_send`](../../docs/core_catalog/bindings/net.lm2#L2817):**
+  **Call shape [`curl_easy_send`](../../docs/core_catalog/bindings/net.lm2#L2931):**
 
   ```lm2
   net\curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
@@ -2325,7 +2325,7 @@ Create an easy object, set options, perform the transfer and query its result.
 
   **C implementation:** [easy.c:1371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1371)
 
-  Source: [easy.c:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1367) · [easy.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-99) · [LMX adapter: net.lm2:2805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2805)
+  Source: [easy.c:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1367) · [easy.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-99) · [LMX adapter: net.lm2:2919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2919)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b9ff88788ecc8aaf).
 
@@ -2363,11 +2363,11 @@ Create an easy object, set options, perform the transfer and query its result.
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_setopt](https://curl.se/libcurl/c/curl_easy_setopt.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_easy_ssls_export`](../../docs/core_catalog/bindings/net.lm2#L2904)
+- [`net\curl_easy_ssls_export`](../../docs/core_catalog/bindings/net.lm2#L3018)
 
   NAME curl_easy_ssls_export()
 
-  **Call shape [`curl_easy_ssls_export`](../../docs/core_catalog/bindings/net.lm2#L2904):**
+  **Call shape [`curl_easy_ssls_export`](../../docs/core_catalog/bindings/net.lm2#L3018):**
 
   ```lm2
   net\curl\curl_easy_ssls_export(input_curl input_export_fn input_userptr)
@@ -2386,17 +2386,17 @@ Create an easy object, set options, perform the transfer and query its result.
 
   **C implementation:** [easy.c:1437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1437)
 
-  Source: [curl.h:3322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3322) · [LMX adapter: net.lm2:2893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2893) · [curl.h:3332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3332) · [LMX adapter: net.lm2:2893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2893)
+  Source: [curl.h:3322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3322) · [LMX adapter: net.lm2:3007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3007) · [curl.h:3332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3332) · [LMX adapter: net.lm2:3007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3007)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_fbe67489847645ac).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_ssls_export](https://curl.se/libcurl/c/curl_easy_ssls_export.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_easy_ssls_import`](../../docs/core_catalog/bindings/net.lm2#L2745)
+- [`net\curl_easy_ssls_import`](../../docs/core_catalog/bindings/net.lm2#L2859)
 
   NAME curl_easy_ssls_import()
 
-  **Call shape [`curl_easy_ssls_import`](../../docs/core_catalog/bindings/net.lm2#L2745):**
+  **Call shape [`curl_easy_ssls_import`](../../docs/core_catalog/bindings/net.lm2#L2859):**
 
   ```lm2
   net\curl\curl_easy_ssls_import(input_curl input_session_key input_shmac input_shmac_len input_sdata input_sdata_len)
@@ -2414,13 +2414,13 @@ Create an easy object, set options, perform the transfer and query its result.
 
   **C implementation:** [easy.c:1409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1409)
 
-  Source: [curl.h:3293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3293) · [LMX adapter: net.lm2:2729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2729) · [curl.h:3301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3301) · [LMX adapter: net.lm2:2729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2729)
+  Source: [curl.h:3293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3293) · [LMX adapter: net.lm2:2843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2843) · [curl.h:3301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3301) · [LMX adapter: net.lm2:2843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2843)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b214fdcd95bfb5d9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_ssls_import](https://curl.se/libcurl/c/curl_easy_ssls_import.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_easy_strerror`](../../docs/core_catalog/bindings/net.lm2#L2077)
+- [`net\curl_easy_strerror`](../../docs/core_catalog/bindings/net.lm2#L2158)
 
   NAME curl_easy_strerror()
 
@@ -2444,7 +2444,7 @@ Create an easy object, set options, perform the transfer and query its result.
 
   Replace `postit.example.com` with the address of your POST handler. Example license — curl; COPYING retained.
 
-  **Call shape [`curl_easy_strerror`](../../docs/core_catalog/bindings/net.lm2#L2077):**
+  **Call shape [`curl_easy_strerror`](../../docs/core_catalog/bindings/net.lm2#L2158):**
 
   ```lm2
   net\curl\curl_easy_strerror(input_error)
@@ -2475,17 +2475,17 @@ Create an easy object, set options, perform the transfer and query its result.
 
   **C implementation:** [strerror.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=en#line-34)
 
-  Source: [curl.h:3251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3251) · [LMX adapter: net.lm2:2071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2071) · [curl.h:3260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3260) · [LMX adapter: net.lm2:2071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2071)
+  Source: [curl.h:3251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3251) · [LMX adapter: net.lm2:2152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2152) · [curl.h:3260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3260) · [LMX adapter: net.lm2:2152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2152)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2f7fae68b63fb233).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_strerror](https://curl.se/libcurl/c/curl_easy_strerror.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_easy_upkeep`](../../docs/core_catalog/bindings/net.lm2#L3276)
+- [`net\curl_easy_upkeep`](../../docs/core_catalog/bindings/net.lm2#L3389)
 
   NAME curl_easy_upkeep()
 
-  **Call shape [`curl_easy_upkeep`](../../docs/core_catalog/bindings/net.lm2#L3276):**
+  **Call shape [`curl_easy_upkeep`](../../docs/core_catalog/bindings/net.lm2#L3389):**
 
   ```lm2
   net\curl\curl_easy_upkeep(input_curl)
@@ -2504,7 +2504,7 @@ Create an easy object, set options, perform the transfer and query its result.
 
   **C implementation:** [easy.c:1396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1396)
 
-  Source: [easy.c:1393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1393) · [easy.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-110) · [LMX adapter: net.lm2:3264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3264)
+  Source: [easy.c:1393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1393) · [easy.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-110) · [LMX adapter: net.lm2:3377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3377)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e4c4e2223f807aab).
 
@@ -2521,11 +2521,11 @@ URL parsing and encoding are separate from constructing and reading request head
 | `list`, `data`, `u`, `in`, `what`, `part`, `flags`, `error` | Slist_append adds string data to list. U/in is a URL object; what selects a URL part. Set reads part; get returns an allocated string through part; flags controls behavior. Error selects an error description. |
 | `p`, `q`, `header_size_increment`, `header_size`, `size` | P/q is a pbuf. Add_header reserves header_size_increment bytes before the payload; remove/free_header removes the specified bytes. Positive pbuf_header header_size adds space; negative values remove it. |
 
-- [`net\curl_easy_escape`](../../docs/core_catalog/bindings/net.lm2#L2760)
+- [`net\curl_easy_escape`](../../docs/core_catalog/bindings/net.lm2#L2874)
 
   NAME curl_easy_escape()
 
-  **Call shape [`curl_easy_escape`](../../docs/core_catalog/bindings/net.lm2#L2760):**
+  **Call shape [`curl_easy_escape`](../../docs/core_catalog/bindings/net.lm2#L2874):**
 
   ```lm2
   net\curl\curl_easy_escape(input_curl input_string input_length)
@@ -2547,13 +2547,13 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **C implementation:** [escape.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-156)
 
-  Source: [escape.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-153) · [curl.h:2719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2719) · [LMX adapter: net.lm2:2750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2750)
+  Source: [escape.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-153) · [curl.h:2719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2719) · [LMX adapter: net.lm2:2864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2864)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d906f296f48c763b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_escape](https://curl.se/libcurl/c/curl_easy_escape.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_easy_header`](../../docs/core_catalog/bindings/net.lm2#L2800)
+- [`net\curl_easy_header`](../../docs/core_catalog/bindings/net.lm2#L2914)
 
   public API
 
@@ -2577,7 +2577,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-  **Call shape [`curl_easy_header`](../../docs/core_catalog/bindings/net.lm2#L2800):**
+  **Call shape [`curl_easy_header`](../../docs/core_catalog/bindings/net.lm2#L2914):**
 
   ```lm2
   net\curl\curl_easy_header(input_curl input_name input_nameindex input_origin input_request input_hout)
@@ -2585,13 +2585,13 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **C implementation — source variants:** [headers.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-56) · [headers.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-485)
 
-  Source: [headers.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-55) · [header.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fheader.h&lang=en#line-58) · [LMX adapter: net.lm2:2782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2782)
+  Source: [headers.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-55) · [header.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fheader.h&lang=en#line-58) · [LMX adapter: net.lm2:2896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2896)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d0c2ec1b38c6544e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_header](https://curl.se/libcurl/c/curl_easy_header.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_easy_nextheader`](../../docs/core_catalog/bindings/net.lm2#L2937)
+- [`net\curl_easy_nextheader`](../../docs/core_catalog/bindings/net.lm2#L3051)
 
   public API
 
@@ -2615,7 +2615,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-  **Call shape [`curl_easy_nextheader`](../../docs/core_catalog/bindings/net.lm2#L2937):**
+  **Call shape [`curl_easy_nextheader`](../../docs/core_catalog/bindings/net.lm2#L3051):**
 
   ```lm2
   net\curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
@@ -2623,17 +2623,17 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **C implementation — source variants:** [headers.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-218) · [headers.c:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-501)
 
-  Source: [headers.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-217) · [header.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fheader.h&lang=en#line-65) · [LMX adapter: net.lm2:2924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2924)
+  Source: [headers.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-217) · [header.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fheader.h&lang=en#line-65) · [LMX adapter: net.lm2:3038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3038)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2a234657cd441322).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_nextheader](https://curl.se/libcurl/c/curl_easy_nextheader.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_easy_unescape`](../../docs/core_catalog/bindings/net.lm2#L2777)
+- [`net\curl_easy_unescape`](../../docs/core_catalog/bindings/net.lm2#L2891)
 
   NAME curl_easy_unescape()
 
-  **Call shape [`curl_easy_unescape`](../../docs/core_catalog/bindings/net.lm2#L2777):**
+  **Call shape [`curl_easy_unescape`](../../docs/core_catalog/bindings/net.lm2#L2891):**
 
   ```lm2
   net\curl\curl_easy_unescape(input_curl input_string input_inlength input_outlength)
@@ -2662,17 +2662,17 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **C implementation:** [escape.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-312)
 
-  Source: [escape.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-305) · [curl.h:2736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2736) · [LMX adapter: net.lm2:2765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2765)
+  Source: [escape.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-305) · [curl.h:2736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2736) · [LMX adapter: net.lm2:2879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2879)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_31b6df92ceabde26).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_unescape](https://curl.se/libcurl/c/curl_easy_unescape.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_escape`](../../docs/core_catalog/bindings/net.lm2#L2403)
+- [`net\curl_escape`](../../docs/core_catalog/bindings/net.lm2#L2520)
 
   the previous version:
 
-  **Call shape [`curl_escape`](../../docs/core_catalog/bindings/net.lm2#L2403):**
+  **Call shape [`curl_escape`](../../docs/core_catalog/bindings/net.lm2#L2520):**
 
   ```lm2
   net\curl\curl_escape(input_string input_length)
@@ -2687,17 +2687,17 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **C implementation:** [escape.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-36)
 
-  Source: [escape.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-35) · [curl.h:2732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2732) · [LMX adapter: net.lm2:2395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2395)
+  Source: [escape.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-35) · [curl.h:2732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2732) · [LMX adapter: net.lm2:2512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2512)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_da64c0f3926c796e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_escape](https://curl.se/libcurl/c/curl_escape.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_pushheader_byname`](../../docs/core_catalog/bindings/net.lm2#L3159)
+- [`net\curl_pushheader_byname`](../../docs/core_catalog/bindings/net.lm2#L3272)
 
   push header access function. Only to be used from within the push callback
 
-  **Call shape [`curl_pushheader_byname`](../../docs/core_catalog/bindings/net.lm2#L3159):**
+  **Call shape [`curl_pushheader_byname`](../../docs/core_catalog/bindings/net.lm2#L3272):**
 
   ```lm2
   net\curl\curl_pushheader_byname(input_h input_name)
@@ -2705,15 +2705,15 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **C implementation — source variants:** [http2.c:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=en#line-696) · [http2.c:3009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=en#line-3009)
 
-  Source: [http2.c:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=en#line-693) · [multi.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-513) · [LMX adapter: net.lm2:3151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3151)
+  Source: [http2.c:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=en#line-693) · [multi.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-513) · [LMX adapter: net.lm2:3264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3264)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_3f88402d7ade763e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_pushheader_byname](https://curl.se/libcurl/c/curl_pushheader_byname.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_pushheader_bynum`](../../docs/core_catalog/bindings/net.lm2#L3171)
+- [`net\curl_pushheader_bynum`](../../docs/core_catalog/bindings/net.lm2#L3284)
 
-  **Call shape [`curl_pushheader_bynum`](../../docs/core_catalog/bindings/net.lm2#L3171):**
+  **Call shape [`curl_pushheader_bynum`](../../docs/core_catalog/bindings/net.lm2#L3284):**
 
   ```lm2
   net\curl\curl_pushheader_bynum(input_h input_num)
@@ -2733,13 +2733,13 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **C implementation — source variants:** [http2.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=en#line-680) · [http2.c:3002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=en#line-3002)
 
-  Source: [multi.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-511) · [LMX adapter: net.lm2:3164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3164)
+  Source: [multi.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-511) · [LMX adapter: net.lm2:3277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3277)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_51bbd504ea7aa380).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_pushheader_bynum](https://curl.se/libcurl/c/curl_pushheader_bynum.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_slist_append`](../../docs/core_catalog/bindings/net.lm2#L3184)
+- [`net\curl_slist_append`](../../docs/core_catalog/bindings/net.lm2#L3297)
 
   NAME curl_slist_append()
 
@@ -2763,7 +2763,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Provide a local HTTP server or replace the localhost address in the source. Example license — curl; COPYING retained.
 
-  **Call shape [`curl_slist_append`](../../docs/core_catalog/bindings/net.lm2#L3184):**
+  **Call shape [`curl_slist_append`](../../docs/core_catalog/bindings/net.lm2#L3297):**
 
   ```lm2
   net\curl\curl_slist_append(input_list input_data)
@@ -2787,13 +2787,13 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **C implementation:** [slist.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=en#line-85)
 
-  Source: [slist.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=en#line-78) · [curl.h:2870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2870) · [LMX adapter: net.lm2:3176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3176)
+  Source: [slist.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=en#line-78) · [curl.h:2870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2870) · [LMX adapter: net.lm2:3289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3289)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_77ed6ee7f7815598).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_slist_append](https://curl.se/libcurl/c/curl_slist_append.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_slist_free_all`](../../docs/core_catalog/bindings/net.lm2#L3417)
+- [`net\curl_slist_free_all`](../../docs/core_catalog/bindings/net.lm2#L3530)
 
   NAME curl_slist_free_all()
 
@@ -2814,7 +2814,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   Provide a local HTTP server or replace the localhost address in the source. Example license — curl; COPYING retained.
 
-  **Call shape [`curl_slist_free_all`](../../docs/core_catalog/bindings/net.lm2#L3417):**
+  **Call shape [`curl_slist_free_all`](../../docs/core_catalog/bindings/net.lm2#L3530):**
 
   ```lm2
   net\curl\curl_slist_free_all(input_list)
@@ -2833,17 +2833,17 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **C implementation:** [slist.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=en#line-124)
 
-  Source: [slist.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=en#line-123) · [curl.h:2881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2881) · [LMX adapter: net.lm2:3412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3412)
+  Source: [slist.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=en#line-123) · [curl.h:2881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2881) · [LMX adapter: net.lm2:3525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3525)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_92dbb5fb8e17cde2).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_slist_free_all](https://curl.se/libcurl/c/curl_slist_free_all.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_unescape`](../../docs/core_catalog/bindings/net.lm2#L2410)
+- [`net\curl_unescape`](../../docs/core_catalog/bindings/net.lm2#L2527)
 
   the previous version
 
-  **Call shape [`curl_unescape`](../../docs/core_catalog/bindings/net.lm2#L2410):**
+  **Call shape [`curl_unescape`](../../docs/core_catalog/bindings/net.lm2#L2527):**
 
   ```lm2
   net\curl\curl_unescape(input_string input_length)
@@ -2858,13 +2858,13 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **C implementation:** [escape.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-42)
 
-  Source: [escape.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-41) · [curl.h:2752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2752) · [LMX adapter: net.lm2:2395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2395)
+  Source: [escape.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-41) · [curl.h:2752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2752) · [LMX adapter: net.lm2:2512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2512)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_9c8f34182d0750e1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_unescape](https://curl.se/libcurl/c/curl_unescape.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_url`](../../docs/core_catalog/bindings/net.lm2#L3222)
+- [`net\curl_url`](../../docs/core_catalog/bindings/net.lm2#L3335)
 
   curl_url() creates a new CURLU handle and returns a pointer to it. Must be freed with curl_url_cleanup().
 
@@ -2888,7 +2888,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-  **Call shape [`curl_url`](../../docs/core_catalog/bindings/net.lm2#L3222):**
+  **Call shape [`curl_url`](../../docs/core_catalog/bindings/net.lm2#L3335):**
 
   ```lm2
   net\curl\curl_url()
@@ -2896,7 +2896,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **C implementation:** [urlapi.c:1412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-1412)
 
-  Source: [urlapi.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-110) · [LMX adapter: net.lm2:3216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3216) · [urlapi.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-114) · [LMX adapter: net.lm2:3216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3216)
+  Source: [urlapi.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-110) · [LMX adapter: net.lm2:3329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3329) · [urlapi.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-114) · [LMX adapter: net.lm2:3329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3329)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c6d8a63c6aafabe5).
 
@@ -2937,7 +2937,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_curl_url_parts.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_curl_url_parts.lm3&lang=en&ref=main#line-1)
 
-- [`net\curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3363)
+- [`net\curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3476)
 
   curl_url_cleanup() frees the CURLU handle and related resources used for the URL parsing. It does not free strings previously returned with the URL API.
 
@@ -2958,7 +2958,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-  **Call shape [`curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3363):**
+  **Call shape [`curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3476):**
 
   ```lm2
   net\curl\curl_url_cleanup(input_u)
@@ -2966,17 +2966,17 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **C implementation:** [urlapi.c:1417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-1417)
 
-  Source: [urlapi.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-116) · [LMX adapter: net.lm2:3357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3357) · [urlapi.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-121) · [LMX adapter: net.lm2:3357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3357)
+  Source: [urlapi.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-116) · [LMX adapter: net.lm2:3470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3470) · [urlapi.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-121) · [LMX adapter: net.lm2:3470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3470)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_4c6a748e9b425ef1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_url_cleanup](https://curl.se/libcurl/c/curl_url_cleanup.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_url_dup`](../../docs/core_catalog/bindings/net.lm2#L3376)
+- [`net\curl_url_dup`](../../docs/core_catalog/bindings/net.lm2#L3489)
 
   curl_url_dup() duplicates a CURLU handle and returns a new copy. The new handle must also be freed with curl_url_cleanup().
 
-  **Call shape [`curl_url_dup`](../../docs/core_catalog/bindings/net.lm2#L3376):**
+  **Call shape [`curl_url_dup`](../../docs/core_catalog/bindings/net.lm2#L3489):**
 
   ```lm2
   net\curl\curl_url_dup(input_in)
@@ -2984,17 +2984,17 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **C implementation:** [urlapi.c:1434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-1434)
 
-  Source: [urlapi.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-123) · [LMX adapter: net.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3368) · [urlapi.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-127) · [LMX adapter: net.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3368)
+  Source: [urlapi.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-123) · [LMX adapter: net.lm2:3481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3481) · [urlapi.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-127) · [LMX adapter: net.lm2:3481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3481)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d77164632747734a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_url_dup](https://curl.se/libcurl/c/curl_url_dup.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_url_get`](../../docs/core_catalog/bindings/net.lm2#L3016)
+- [`net\curl_url_get`](../../docs/core_catalog/bindings/net.lm2#L3129)
 
   curl_url_get() extracts a specific part of the URL from a CURLU handle. Returns error code. The returned pointer MUST be freed with curl_free() afterwards.
 
-  **Call shape [`curl_url_get`](../../docs/core_catalog/bindings/net.lm2#L3016):**
+  **Call shape [`curl_url_get`](../../docs/core_catalog/bindings/net.lm2#L3129):**
 
   ```lm2
   net\curl\curl_url_get(input_u input_what input_part input_flags)
@@ -3002,13 +3002,13 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **C implementation:** [urlapi.c:1682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-1682)
 
-  Source: [urlapi.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-129) · [LMX adapter: net.lm2:3002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3002) · [urlapi.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-134) · [LMX adapter: net.lm2:3002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3002)
+  Source: [urlapi.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-129) · [LMX adapter: net.lm2:3115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3115) · [urlapi.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-134) · [LMX adapter: net.lm2:3115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_9361f87c1683fde4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_url_get](https://curl.se/libcurl/c/curl_url_get.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_url_set`](../../docs/core_catalog/bindings/net.lm2#L2724)
+- [`net\curl_url_set`](../../docs/core_catalog/bindings/net.lm2#L2838)
 
   curl_url_set() sets a specific part of the URL in a CURLU handle. Returns error code. The passed in string is copied. Passing a NULL instead of a part string, clears that part.
 
@@ -3032,7 +3032,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-  **Call shape [`curl_url_set`](../../docs/core_catalog/bindings/net.lm2#L2724):**
+  **Call shape [`curl_url_set`](../../docs/core_catalog/bindings/net.lm2#L2838):**
 
   ```lm2
   net\curl\curl_url_set(input_u input_what input_part input_flags)
@@ -3040,13 +3040,13 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **C implementation:** [urlapi.c:2090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-2090)
 
-  Source: [urlapi.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-137) · [LMX adapter: net.lm2:2711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2711) · [urlapi.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-142) · [LMX adapter: net.lm2:2711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2711)
+  Source: [urlapi.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-137) · [LMX adapter: net.lm2:2825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2825) · [urlapi.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-142) · [LMX adapter: net.lm2:2825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2825)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f5e5d0ca05df4fe6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_url_set](https://curl.se/libcurl/c/curl_url_set.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_url_strerror`](../../docs/core_catalog/bindings/net.lm2#L2056)
+- [`net\curl_url_strerror`](../../docs/core_catalog/bindings/net.lm2#L2135)
 
   curl_url_strerror() turns a CURLUcode value into the equivalent human readable error string. This is useful for printing meaningful error messages.
 
@@ -3070,7 +3070,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-  **Call shape [`curl_url_strerror`](../../docs/core_catalog/bindings/net.lm2#L2056):**
+  **Call shape [`curl_url_strerror`](../../docs/core_catalog/bindings/net.lm2#L2135):**
 
   ```lm2
   net\curl\curl_url_strerror(input_error)
@@ -3078,19 +3078,19 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **C implementation:** [strerror.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=en#line-420)
 
-  Source: [urlapi.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-145) · [LMX adapter: net.lm2:2049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2049) · [urlapi.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-150) · [LMX adapter: net.lm2:2049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2049)
+  Source: [urlapi.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-145) · [LMX adapter: net.lm2:2128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2128) · [urlapi.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-150) · [LMX adapter: net.lm2:2128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2128)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f8fddac1b197a527).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_url_strerror](https://curl.se/libcurl/c/curl_url_strerror.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\pbuf_add_header`](../../docs/core_catalog/bindings/net.lm2#L22143)
+- [`net\pbuf_add_header`](../../docs/core_catalog/bindings/net.lm2#L22738)
 
   Adjusts the payload pointer to reveal headers in the payload.
 
   **Result:** non-zero on failure, zero on success.
 
-  **Call shape [`pbuf_add_header`](../../docs/core_catalog/bindings/net.lm2#L22143):**
+  **Call shape [`pbuf_add_header`](../../docs/core_catalog/bindings/net.lm2#L22738):**
 
   ```lm2
   net\lwip\pbuf_add_header(input_p input_header_size_increment)
@@ -3108,17 +3108,17 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **C implementation:** [pbuf.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-556)
 
-  Source: [pbuf.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-535) · [pbuf.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-288) · [LMX adapter: net.lm2:22131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22131)
+  Source: [pbuf.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-535) · [pbuf.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-288) · [LMX adapter: net.lm2:22726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22726)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3673f12eb7816299).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:288 (lwip: pbuf_add_header)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-288) · [LMX adapter: net.lm2:22131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22131)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:288 (lwip: pbuf_add_header)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-288) · [LMX adapter: net.lm2:22726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22726)
 
-- [`net\pbuf_add_header_force`](../../docs/core_catalog/bindings/net.lm2#L22151)
+- [`net\pbuf_add_header_force`](../../docs/core_catalog/bindings/net.lm2#L22746)
 
   Same as `pbuf_add_header` but does not check if 'header_size > 0' is allowed. This is used internally only, to allow PBUF_REF for RX.
 
-  **Call shape [`pbuf_add_header_force`](../../docs/core_catalog/bindings/net.lm2#L22151):**
+  **Call shape [`pbuf_add_header_force`](../../docs/core_catalog/bindings/net.lm2#L22746):**
 
   ```lm2
   net\lwip\pbuf_add_header_force(input_p input_header_size_increment)
@@ -3126,19 +3126,19 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **C implementation:** [pbuf.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-566)
 
-  Source: [pbuf.c:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-561) · [pbuf.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-289) · [LMX adapter: net.lm2:22131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22131)
+  Source: [pbuf.c:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-561) · [pbuf.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-289) · [LMX adapter: net.lm2:22726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22726)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f8a1dfc1fd2cd4bb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:289 (lwip: pbuf_add_header_force)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-289) · [LMX adapter: net.lm2:22131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22131)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:289 (lwip: pbuf_add_header_force)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-289) · [LMX adapter: net.lm2:22726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22726)
 
-- [`net\pbuf_free_header`](../../docs/core_catalog/bindings/net.lm2#L22192)
+- [`net\pbuf_free_header`](../../docs/core_catalog/bindings/net.lm2#L22787)
 
   Similar to pbuf_header(-size) but de-refs header pbufs for (size >= p->len)
 
   **Result:** the new head pbuf
 
-  **Call shape [`pbuf_free_header`](../../docs/core_catalog/bindings/net.lm2#L22192):**
+  **Call shape [`pbuf_free_header`](../../docs/core_catalog/bindings/net.lm2#L22787):**
 
   ```lm2
   net\lwip\pbuf_free_header(input_q input_size)
@@ -3146,19 +3146,19 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **C implementation:** [pbuf.c:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-676)
 
-  Source: [pbuf.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-666) · [pbuf.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-291) · [LMX adapter: net.lm2:22182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22182)
+  Source: [pbuf.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-666) · [pbuf.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-291) · [LMX adapter: net.lm2:22777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22777)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fa7f683291442755).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:291 (lwip: pbuf_free_header)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-291) · [LMX adapter: net.lm2:22182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22182)
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:291 (lwip: pbuf_free_header)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-291) · [LMX adapter: net.lm2:22777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22777)
 
-- [`net\pbuf_header`](../../docs/core_catalog/bindings/net.lm2#L22117)
+- [`net\pbuf_header`](../../docs/core_catalog/bindings/net.lm2#L22712)
 
   Adjusts the payload pointer to hide or reveal headers in the payload.
 
   **Result:** non-zero on failure, zero on success.
 
-  **Call shape [`pbuf_header`](../../docs/core_catalog/bindings/net.lm2#L22117):**
+  **Call shape [`pbuf_header`](../../docs/core_catalog/bindings/net.lm2#L22712):**
 
   ```lm2
   net\lwip\pbuf_header(input_p input_header_size)
@@ -3176,17 +3176,17 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **C implementation:** [pbuf.c:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-651)
 
-  Source: [pbuf.c:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-630) · [pbuf.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-286) · [LMX adapter: net.lm2:22104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22104)
+  Source: [pbuf.c:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-630) · [pbuf.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-286) · [LMX adapter: net.lm2:22699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22699)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_893076b6f59346b4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:286 (lwip: pbuf_header)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-286) · [LMX adapter: net.lm2:22104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22104)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:286 (lwip: pbuf_header)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-286) · [LMX adapter: net.lm2:22699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22699)
 
-- [`net\pbuf_header_force`](../../docs/core_catalog/bindings/net.lm2#L22126)
+- [`net\pbuf_header_force`](../../docs/core_catalog/bindings/net.lm2#L22721)
 
   Same as pbuf_header but does not check if 'header_size > 0' is allowed. This is used internally only, to allow PBUF_REF for RX.
 
-  **Call shape [`pbuf_header_force`](../../docs/core_catalog/bindings/net.lm2#L22126):**
+  **Call shape [`pbuf_header_force`](../../docs/core_catalog/bindings/net.lm2#L22721):**
 
   ```lm2
   net\lwip\pbuf_header_force(input_p input_header_size)
@@ -3194,19 +3194,19 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **C implementation:** [pbuf.c:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-661)
 
-  Source: [pbuf.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-656) · [pbuf.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-287) · [LMX adapter: net.lm2:22104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22104)
+  Source: [pbuf.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-656) · [pbuf.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-287) · [LMX adapter: net.lm2:22699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22699)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5c1d7fd536950af0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:287 (lwip: pbuf_header_force)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-287) · [LMX adapter: net.lm2:22104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22104)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:287 (lwip: pbuf_header_force)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-287) · [LMX adapter: net.lm2:22699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22699)
 
-- [`net\pbuf_remove_header`](../../docs/core_catalog/bindings/net.lm2#L22165)
+- [`net\pbuf_remove_header`](../../docs/core_catalog/bindings/net.lm2#L22760)
 
   Adjusts the payload pointer to hide headers in the payload.
 
   **Result:** non-zero on failure, zero on success.
 
-  **Call shape [`pbuf_remove_header`](../../docs/core_catalog/bindings/net.lm2#L22165):**
+  **Call shape [`pbuf_remove_header`](../../docs/core_catalog/bindings/net.lm2#L22760):**
 
   ```lm2
   net\lwip\pbuf_remove_header(input_p input_header_size)
@@ -3224,11 +3224,11 @@ URL parsing and encoding are separate from constructing and reading request head
 
   **C implementation:** [pbuf.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-587)
 
-  Source: [pbuf.c:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-571) · [pbuf.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-290) · [LMX adapter: net.lm2:22155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22155)
+  Source: [pbuf.c:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-571) · [pbuf.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-290) · [LMX adapter: net.lm2:22750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22750)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3ad1a9c7b5b5781c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:290 (lwip: pbuf_remove_header)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-290) · [LMX adapter: net.lm2:22155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22155)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:290 (lwip: pbuf_remove_header)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-290) · [LMX adapter: net.lm2:22750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22750)
 
 ### Request bodies and multipart
 
@@ -3241,7 +3241,7 @@ Multipart parts specify data, field names and associated request-body headers.
 | `readfunc`, `seekfunc`, `freefunc`, `append`, `arg`, `varargs` | Data_cb takes read, seek, and release callbacks with shared arg. Formget passes serialized chunks to append with arg. Formadd varargs supplies properties of the new part. |
 | `headers`, `take_ownership` | Headers is the part-header list; take_ownership determines whether the MIME object frees it. |
 
-- [`net\curl_easy_perform`](../../docs/core_catalog/bindings/net.lm2#L3270)
+- [`net\curl_easy_perform`](../../docs/core_catalog/bindings/net.lm2#L3383)
 
   curl_easy_perform() is the external interface that performs a blocking transfer as previously setup.
 
@@ -3265,7 +3265,7 @@ Multipart parts specify data, field names and associated request-body headers.
 
   Replace `postit.example.com` with the address of your POST handler. Example license — curl; COPYING retained.
 
-  **Call shape [`curl_easy_perform`](../../docs/core_catalog/bindings/net.lm2#L3270):**
+  **Call shape [`curl_easy_perform`](../../docs/core_catalog/bindings/net.lm2#L3383):**
 
   ```lm2
   net\curl\curl_easy_perform(input_curl)
@@ -3273,7 +3273,7 @@ Multipart parts specify data, field names and associated request-body headers.
 
   **C implementation:** [easy.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-849)
 
-  Source: [easy.c:845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-845) · [easy.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-43) · [LMX adapter: net.lm2:3264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3264)
+  Source: [easy.c:845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-845) · [easy.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-43) · [LMX adapter: net.lm2:3377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3377)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e6f36bbff10761af).
 
@@ -3319,11 +3319,11 @@ Multipart parts specify data, field names and associated request-body headers.
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_formget](https://curl.se/libcurl/c/curl_formget.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_mime_addpart`](../../docs/core_catalog/bindings/net.lm2#L3398)
+- [`net\curl_mime_addpart`](../../docs/core_catalog/bindings/net.lm2#L3511)
 
   NAME curl_mime_addpart()
 
-  **Call shape [`curl_mime_addpart`](../../docs/core_catalog/bindings/net.lm2#L3398):**
+  **Call shape [`curl_mime_addpart`](../../docs/core_catalog/bindings/net.lm2#L3511):**
 
   ```lm2
   net\curl\curl_mime_addpart(input_mime)
@@ -3343,17 +3343,17 @@ Multipart parts specify data, field names and associated request-body headers.
 
   **C implementation — source variants:** [mime.c:1278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1278) · [mime.c:2245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2245)
 
-  Source: [mime.c:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1277) · [curl.h:2482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2482) · [LMX adapter: net.lm2:3392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3392)
+  Source: [mime.c:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1277) · [curl.h:2482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2482) · [LMX adapter: net.lm2:3505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3505)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_9b1e48e1140819a7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_addpart](https://curl.se/libcurl/c/curl_mime_addpart.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_mime_data`](../../docs/core_catalog/bindings/net.lm2#L3093)
+- [`net\curl_mime_data`](../../docs/core_catalog/bindings/net.lm2#L3206)
 
   NAME curl_mime_data()
 
-  **Call shape [`curl_mime_data`](../../docs/core_catalog/bindings/net.lm2#L3093):**
+  **Call shape [`curl_mime_data`](../../docs/core_catalog/bindings/net.lm2#L3206):**
 
   ```lm2
   net\curl\curl_mime_data(input_part input_data input_datasize)
@@ -3372,17 +3372,17 @@ Multipart parts specify data, field names and associated request-body headers.
 
   **C implementation — source variants:** [mime.c:1337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1337) · [mime.c:2279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2279)
 
-  Source: [mime.c:1336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1336) · [curl.h:2530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2530) · [LMX adapter: net.lm2:3082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3082)
+  Source: [mime.c:1336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1336) · [curl.h:2530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2530) · [LMX adapter: net.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3195)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6cc3058b3d13ee35).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_data](https://curl.se/libcurl/c/curl_mime_data.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_mime_data_cb`](../../docs/core_catalog/bindings/net.lm2#L3116)
+- [`net\curl_mime_data_cb`](../../docs/core_catalog/bindings/net.lm2#L3229)
 
   NAME curl_mime_data_cb()
 
-  **Call shape [`curl_mime_data_cb`](../../docs/core_catalog/bindings/net.lm2#L3116):**
+  **Call shape [`curl_mime_data_cb`](../../docs/core_catalog/bindings/net.lm2#L3229):**
 
   ```lm2
   net\curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfunc input_freefunc input_arg)
@@ -3401,17 +3401,17 @@ Multipart parts specify data, field names and associated request-body headers.
 
   **C implementation — source variants:** [mime.c:1479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1479) · [mime.c:2294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2294)
 
-  Source: [mime.c:1478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1478) · [curl.h:2550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2550) · [LMX adapter: net.lm2:3098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3098)
+  Source: [mime.c:1478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1478) · [curl.h:2550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2550) · [LMX adapter: net.lm2:3211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3211)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_91ae41d0baab0760).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_data_cb](https://curl.se/libcurl/c/curl_mime_data_cb.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_mime_encoder`](../../docs/core_catalog/bindings/net.lm2#L3030)
+- [`net\curl_mime_encoder`](../../docs/core_catalog/bindings/net.lm2#L3143)
 
   NAME curl_mime_encoder()
 
-  **Call shape [`curl_mime_encoder`](../../docs/core_catalog/bindings/net.lm2#L3030):**
+  **Call shape [`curl_mime_encoder`](../../docs/core_catalog/bindings/net.lm2#L3143):**
 
   ```lm2
   net\curl\curl_mime_encoder(input_part input_encoding)
@@ -3430,17 +3430,17 @@ Multipart parts specify data, field names and associated request-body headers.
 
   **C implementation — source variants:** [mime.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1438) · [mime.c:2272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2272)
 
-  Source: [mime.c:1437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1437) · [curl.h:2520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2520) · [LMX adapter: net.lm2:3021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3021)
+  Source: [mime.c:1437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1437) · [curl.h:2520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2520) · [LMX adapter: net.lm2:3134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3134)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_930fa55d6f440a7f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_encoder](https://curl.se/libcurl/c/curl_mime_encoder.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_mime_filedata`](../../docs/core_catalog/bindings/net.lm2#L3043)
+- [`net\curl_mime_filedata`](../../docs/core_catalog/bindings/net.lm2#L3156)
 
   NAME curl_mime_filedata()
 
-  **Call shape [`curl_mime_filedata`](../../docs/core_catalog/bindings/net.lm2#L3043):**
+  **Call shape [`curl_mime_filedata`](../../docs/core_catalog/bindings/net.lm2#L3156):**
 
   ```lm2
   net\curl\curl_mime_filedata(input_part input_filename)
@@ -3459,17 +3459,17 @@ Multipart parts specify data, field names and associated request-body headers.
 
   **C implementation — source variants:** [mime.c:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1364) · [mime.c:2287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2287)
 
-  Source: [mime.c:1363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1363) · [curl.h:2540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2540) · [LMX adapter: net.lm2:3034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3034)
+  Source: [mime.c:1363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1363) · [curl.h:2540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2540) · [LMX adapter: net.lm2:3147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3147)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_09ee675dbb504652).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_filedata](https://curl.se/libcurl/c/curl_mime_filedata.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_mime_filename`](../../docs/core_catalog/bindings/net.lm2#L3051)
+- [`net\curl_mime_filename`](../../docs/core_catalog/bindings/net.lm2#L3164)
 
   NAME curl_mime_filename()
 
-  **Call shape [`curl_mime_filename`](../../docs/core_catalog/bindings/net.lm2#L3051):**
+  **Call shape [`curl_mime_filename`](../../docs/core_catalog/bindings/net.lm2#L3164):**
 
   ```lm2
   net\curl\curl_mime_filename(input_part input_filename)
@@ -3504,17 +3504,17 @@ Multipart parts specify data, field names and associated request-body headers.
 
   **C implementation — source variants:** [mime.c:1320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1320) · [mime.c:2258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2258)
 
-  Source: [mime.c:1319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1319) · [curl.h:2501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2501) · [LMX adapter: net.lm2:3034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3034)
+  Source: [mime.c:1319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1319) · [curl.h:2501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2501) · [LMX adapter: net.lm2:3147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3147)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_702a710aae35a2f4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_filename](https://curl.se/libcurl/c/curl_mime_filename.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_mime_free`](../../docs/core_catalog/bindings/net.lm2#L3407)
+- [`net\curl_mime_free`](../../docs/core_catalog/bindings/net.lm2#L3520)
 
   NAME curl_mime_free()
 
-  **Call shape [`curl_mime_free`](../../docs/core_catalog/bindings/net.lm2#L3407):**
+  **Call shape [`curl_mime_free`](../../docs/core_catalog/bindings/net.lm2#L3520):**
 
   ```lm2
   net\curl\curl_mime_free(input_mime)
@@ -3533,17 +3533,17 @@ Multipart parts specify data, field names and associated request-body headers.
 
   **C implementation — source variants:** [mime.c:1094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1094) · [mime.c:2240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2240)
 
-  Source: [mime.c:1093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1093) · [curl.h:2473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2473) · [LMX adapter: net.lm2:3402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3402)
+  Source: [mime.c:1093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1093) · [curl.h:2473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2473) · [LMX adapter: net.lm2:3515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b481787d032f339a).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_free](https://curl.se/libcurl/c/curl_mime_free.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_mime_headers`](../../docs/core_catalog/bindings/net.lm2#L3146)
+- [`net\curl_mime_headers`](../../docs/core_catalog/bindings/net.lm2#L3259)
 
   NAME curl_mime_headers()
 
-  **Call shape [`curl_mime_headers`](../../docs/core_catalog/bindings/net.lm2#L3146):**
+  **Call shape [`curl_mime_headers`](../../docs/core_catalog/bindings/net.lm2#L3259):**
 
   ```lm2
   net\curl\curl_mime_headers(input_part input_headers input_take_ownership)
@@ -3562,17 +3562,17 @@ Multipart parts specify data, field names and associated request-body headers.
 
   **C implementation — source variants:** [mime.c:1461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1461) · [mime.c:2316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2316)
 
-  Source: [mime.c:1460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1460) · [curl.h:2573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2573) · [LMX adapter: net.lm2:3135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3135)
+  Source: [mime.c:1460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1460) · [curl.h:2573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2573) · [LMX adapter: net.lm2:3248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3248)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_830f31febd312f8f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_headers](https://curl.se/libcurl/c/curl_mime_headers.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_mime_init`](../../docs/core_catalog/bindings/net.lm2#L3311)
+- [`net\curl_mime_init`](../../docs/core_catalog/bindings/net.lm2#L3424)
 
   NAME curl_mime_init()
 
-  **Call shape [`curl_mime_init`](../../docs/core_catalog/bindings/net.lm2#L3311):**
+  **Call shape [`curl_mime_init`](../../docs/core_catalog/bindings/net.lm2#L3424):**
 
   ```lm2
   net\curl\curl_mime_init(input_easy)
@@ -3592,17 +3592,17 @@ Multipart parts specify data, field names and associated request-body headers.
 
   **C implementation — source variants:** [mime.c:1246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1246) · [mime.c:2234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2234)
 
-  Source: [mime.c:2233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2233) · [curl.h:2463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2463) · [LMX adapter: net.lm2:3305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3305)
+  Source: [mime.c:2233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2233) · [curl.h:2463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2463) · [LMX adapter: net.lm2:3418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3418)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_3632f1ce8af6a479).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_init](https://curl.se/libcurl/c/curl_mime_init.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_mime_name`](../../docs/core_catalog/bindings/net.lm2#L3077)
+- [`net\curl_mime_name`](../../docs/core_catalog/bindings/net.lm2#L3190)
 
   NAME curl_mime_name()
 
-  **Call shape [`curl_mime_name`](../../docs/core_catalog/bindings/net.lm2#L3077):**
+  **Call shape [`curl_mime_name`](../../docs/core_catalog/bindings/net.lm2#L3190):**
 
   ```lm2
   net\curl\curl_mime_name(input_part input_name)
@@ -3621,17 +3621,17 @@ Multipart parts specify data, field names and associated request-body headers.
 
   **C implementation — source variants:** [mime.c:1303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1303) · [mime.c:2251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2251)
 
-  Source: [mime.c:1302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1302) · [curl.h:2492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2492) · [LMX adapter: net.lm2:3068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3068)
+  Source: [mime.c:1302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1302) · [curl.h:2492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2492) · [LMX adapter: net.lm2:3181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3181)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e64a5792f2125256).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_name](https://curl.se/libcurl/c/curl_mime_name.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_mime_subparts`](../../docs/core_catalog/bindings/net.lm2#L3130)
+- [`net\curl_mime_subparts`](../../docs/core_catalog/bindings/net.lm2#L3243)
 
   NAME curl_mime_subparts()
 
-  **Call shape [`curl_mime_subparts`](../../docs/core_catalog/bindings/net.lm2#L3130):**
+  **Call shape [`curl_mime_subparts`](../../docs/core_catalog/bindings/net.lm2#L3243):**
 
   ```lm2
   net\curl\curl_mime_subparts(input_part input_subparts)
@@ -3648,17 +3648,17 @@ Multipart parts specify data, field names and associated request-body headers.
 
   **C implementation — source variants:** [mime.c:1553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1553) · [mime.c:2309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2309)
 
-  Source: [curl.h:2564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2564) · [LMX adapter: net.lm2:3121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3121) · [curl.h:2571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2571) · [LMX adapter: net.lm2:3121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3121)
+  Source: [curl.h:2564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2564) · [LMX adapter: net.lm2:3234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3234) · [curl.h:2571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2571) · [LMX adapter: net.lm2:3234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3234)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_af47510b16345f1c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_subparts](https://curl.se/libcurl/c/curl_mime_subparts.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_mime_type`](../../docs/core_catalog/bindings/net.lm2#L3064)
+- [`net\curl_mime_type`](../../docs/core_catalog/bindings/net.lm2#L3177)
 
   NAME curl_mime_type()
 
-  **Call shape [`curl_mime_type`](../../docs/core_catalog/bindings/net.lm2#L3064):**
+  **Call shape [`curl_mime_type`](../../docs/core_catalog/bindings/net.lm2#L3177):**
 
   ```lm2
   net\curl\curl_mime_type(input_part input_mimetype)
@@ -3677,7 +3677,7 @@ Multipart parts specify data, field names and associated request-body headers.
 
   **C implementation — source variants:** [mime.c:1412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1412) · [mime.c:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2265)
 
-  Source: [mime.c:1411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1411) · [curl.h:2511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2511) · [LMX adapter: net.lm2:3055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3055)
+  Source: [mime.c:1411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1411) · [curl.h:2511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2511) · [LMX adapter: net.lm2:3168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3168)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_09eb18e37e6575a5).
 
@@ -3689,11 +3689,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 `p` is memory returned by a libcurl allocation-producing function; curl_free releases that allocation.
 
-- [`net\curl_free`](../../docs/core_catalog/bindings/net.lm2#L3249)
+- [`net\curl_free`](../../docs/core_catalog/bindings/net.lm2#L3362)
 
   NAME curl_free()
 
-  **Call shape [`curl_free`](../../docs/core_catalog/bindings/net.lm2#L3249):**
+  **Call shape [`curl_free`](../../docs/core_catalog/bindings/net.lm2#L3362):**
 
   ```lm2
   net\curl\curl_free(input_p)
@@ -3728,7 +3728,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [escape.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-339)
 
-  Source: [escape.c:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-336) · [curl.h:2756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2756) · [LMX adapter: net.lm2:3244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3244)
+  Source: [escape.c:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-336) · [curl.h:2756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2756) · [LMX adapter: net.lm2:3357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3357)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_570104005b07b024).
 
@@ -3744,7 +3744,7 @@ Creation and initialization prepare working state; reset returns it to the start
 | `id`, `name`, `avail` | Sslset selects a TLS backend by id or name; avail returns the available backends. |
 | `config`, `stamp` | Config selects trace categories. Stamp identifies the version-information structure requested by version_info. |
 
-- [`net\curl_global_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3239)
+- [`net\curl_global_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3352)
 
   NAME curl_global_cleanup()
 
@@ -3763,7 +3763,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Replace `postit.example.com` with the address of your POST handler. Example license — curl; COPYING retained.
 
-  **Call shape [`curl_global_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3239):**
+  **Call shape [`curl_global_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3352):**
 
   ```lm2
   net\curl\curl_global_cleanup()
@@ -3783,13 +3783,13 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [easy.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-289)
 
-  Source: [easy.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-286) · [curl.h:2799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2799) · [LMX adapter: net.lm2:3234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3234)
+  Source: [easy.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-286) · [curl.h:2799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2799) · [LMX adapter: net.lm2:3347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3347)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_393d7668044fb391).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_global_cleanup](https://curl.se/libcurl/c/curl_global_cleanup.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_global_init`](../../docs/core_catalog/bindings/net.lm2#L2362)
+- [`net\curl_global_init`](../../docs/core_catalog/bindings/net.lm2#L2481)
 
   NAME curl_global_init()
 
@@ -3813,7 +3813,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Replace `postit.example.com` with the address of your POST handler. Example license — curl; COPYING retained.
 
-  **Call shape [`curl_global_init`](../../docs/core_catalog/bindings/net.lm2#L2362):**
+  **Call shape [`curl_global_init`](../../docs/core_catalog/bindings/net.lm2#L2481):**
 
   ```lm2
   net\curl\curl_global_init(input_flags)
@@ -3837,17 +3837,17 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [easy.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-233)
 
-  Source: [easy.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-229) · [curl.h:2766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2766) · [LMX adapter: net.lm2:2356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2356)
+  Source: [easy.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-229) · [curl.h:2766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2766) · [LMX adapter: net.lm2:2475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2475)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_0f3b55fc07f96b64).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_global_init](https://curl.se/libcurl/c/curl_global_init.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_global_init_mem`](../../docs/core_catalog/bindings/net.lm2#L2499)
+- [`net\curl_global_init_mem`](../../docs/core_catalog/bindings/net.lm2#L2615)
 
   NAME curl_global_init_mem()
 
-  **Call shape [`curl_global_init_mem`](../../docs/core_catalog/bindings/net.lm2#L2499):**
+  **Call shape [`curl_global_init_mem`](../../docs/core_catalog/bindings/net.lm2#L2615):**
 
   ```lm2
   net\curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_c)
@@ -3873,17 +3873,17 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [easy.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-249)
 
-  Source: [easy.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-245) · [curl.h:2779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2779) · [LMX adapter: net.lm2:2483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2483)
+  Source: [easy.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-245) · [curl.h:2779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2779) · [LMX adapter: net.lm2:2599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2599)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_963668ef3b257294).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_global_init_mem](https://curl.se/libcurl/c/curl_global_init_mem.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_global_sslset`](../../docs/core_catalog/bindings/net.lm2#L2478)
+- [`net\curl_global_sslset`](../../docs/core_catalog/bindings/net.lm2#L2594)
 
   curl_global_sslset() globally initializes the SSL backend to use.
 
-  **Call shape [`curl_global_sslset`](../../docs/core_catalog/bindings/net.lm2#L2478):**
+  **Call shape [`curl_global_sslset`](../../docs/core_catalog/bindings/net.lm2#L2594):**
 
   ```lm2
   net\curl\curl_global_sslset(input_id input_name input_avail)
@@ -3891,17 +3891,17 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [easy.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-350)
 
-  Source: [easy.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-347) · [curl.h:2867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2867) · [LMX adapter: net.lm2:2468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2468)
+  Source: [easy.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-347) · [curl.h:2867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2867) · [LMX adapter: net.lm2:2584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2584)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_a4f0df4269109bcd).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_global_sslset](https://curl.se/libcurl/c/curl_global_sslset.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_global_trace`](../../docs/core_catalog/bindings/net.lm2#L2150)
+- [`net\curl_global_trace`](../../docs/core_catalog/bindings/net.lm2#L2236)
 
   NAME curl_global_trace()
 
-  **Call shape [`curl_global_trace`](../../docs/core_catalog/bindings/net.lm2#L2150):**
+  **Call shape [`curl_global_trace`](../../docs/core_catalog/bindings/net.lm2#L2236):**
 
   ```lm2
   net\curl\curl_global_trace(input_config)
@@ -3924,17 +3924,17 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [easy.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-330)
 
-  Source: [easy.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-327) · [curl.h:2809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2809) · [LMX adapter: net.lm2:2144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2144)
+  Source: [easy.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-327) · [curl.h:2809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2809) · [LMX adapter: net.lm2:2230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2230)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_9b1e58ae188d4e29).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_global_trace](https://curl.se/libcurl/c/curl_global_trace.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_version`](../../docs/core_catalog/bindings/net.lm2#L3231)
+- [`net\curl_version`](../../docs/core_catalog/bindings/net.lm2#L3344)
 
   NAME curl_version()
 
-  **Call shape [`curl_version`](../../docs/core_catalog/bindings/net.lm2#L3231):**
+  **Call shape [`curl_version`](../../docs/core_catalog/bindings/net.lm2#L3344):**
 
   ```lm2
   net\curl\curl_version()
@@ -3957,17 +3957,17 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [version.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=en#line-140)
 
-  Source: [version.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=en#line-130) · [curl.h:2710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2710) · [LMX adapter: net.lm2:3225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3225)
+  Source: [version.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=en#line-130) · [curl.h:2710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2710) · [LMX adapter: net.lm2:3338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3338)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_73b66e32017748d9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_version](https://curl.se/libcurl/c/curl_version.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_version_info`](../../docs/core_catalog/bindings/net.lm2#L2128)
+- [`net\curl_version_info`](../../docs/core_catalog/bindings/net.lm2#L2215)
 
   NAME curl_version_info()
 
-  **Call shape [`curl_version_info`](../../docs/core_catalog/bindings/net.lm2#L2128):**
+  **Call shape [`curl_version_info`](../../docs/core_catalog/bindings/net.lm2#L2215):**
 
   ```lm2
   net\curl\curl_version_info(input_stamp)
@@ -3997,7 +3997,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [version.c:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=en#line-574)
 
-  Source: [curl.h:3241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3241) · [LMX adapter: net.lm2:2122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2122) · [curl.h:3249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3249) · [LMX adapter: net.lm2:2122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2122)
+  Source: [curl.h:3241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3241) · [LMX adapter: net.lm2:2209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2209) · [curl.h:3249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3249) · [LMX adapter: net.lm2:2209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2209)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_8de366afb6fc7876).
 
@@ -4015,7 +4015,7 @@ Multi combines transfers and reports socket, timer and completion work.
 | `extra_fds`, `extra_nfds`, `timeout_ms`, `ret` | Poll/wait includes extra_nfds extra descriptors in extra_fds, waits up to timeout_ms milliseconds, and returns the ready count through ret. Multi_timeout writes the recommended delay to timeout_ms. |
 | `ufds`, `size`, `fd_count` | Waitfds fills ufds with capacity size entries; fd_count reports the required descriptor count. |
 
-- [`net\curl_multi_add_handle`](../../docs/core_catalog/bindings/net.lm2#L2561)
+- [`net\curl_multi_add_handle`](../../docs/core_catalog/bindings/net.lm2#L2677)
 
   Name: curl_multi_add_handle()
 
@@ -4041,7 +4041,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-  **Call shape [`curl_multi_add_handle`](../../docs/core_catalog/bindings/net.lm2#L2561):**
+  **Call shape [`curl_multi_add_handle`](../../docs/core_catalog/bindings/net.lm2#L2677):**
 
   ```lm2
   net\curl\curl_multi_add_handle(input_m input_curl)
@@ -4056,19 +4056,19 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **C implementation:** [multi.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-573)
 
-  Source: [multi.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-128) · [LMX adapter: net.lm2:2552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2552) · [multi.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-135) · [LMX adapter: net.lm2:2552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2552)
+  Source: [multi.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-128) · [LMX adapter: net.lm2:2668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2668) · [multi.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-135) · [LMX adapter: net.lm2:2668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2668)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6221abd410beecac).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_add_handle](https://curl.se/libcurl/c/curl_multi_add_handle.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_multi_assign`](../../docs/core_catalog/bindings/net.lm2#L2547)
+- [`net\curl_multi_assign`](../../docs/core_catalog/bindings/net.lm2#L2663)
 
   Name: curl_multi_assign()
 
   **Result:** CURLM error code.
 
-  **Call shape [`curl_multi_assign`](../../docs/core_catalog/bindings/net.lm2#L2547):**
+  **Call shape [`curl_multi_assign`](../../docs/core_catalog/bindings/net.lm2#L2663):**
 
   ```lm2
   net\curl\curl_multi_assign(input_m input_sockfd input_sockp)
@@ -4085,13 +4085,13 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **C implementation:** [multi.c:3835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3835)
 
-  Source: [multi.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-441) · [LMX adapter: net.lm2:2536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2536) · [multi.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-450) · [LMX adapter: net.lm2:2536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2536)
+  Source: [multi.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-441) · [LMX adapter: net.lm2:2652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2652) · [multi.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-450) · [LMX adapter: net.lm2:2652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2652)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cb05bf14aa944f2f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_assign](https://curl.se/libcurl/c/curl_multi_assign.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_multi_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3323)
+- [`net\curl_multi_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3436)
 
   Name: curl_multi_cleanup()
 
@@ -4117,7 +4117,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-  **Call shape [`curl_multi_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3323):**
+  **Call shape [`curl_multi_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3436):**
 
   ```lm2
   net\curl\curl_multi_cleanup(input_m)
@@ -4135,19 +4135,19 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **C implementation:** [multi.c:2984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-2984)
 
-  Source: [multi.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-219) · [LMX adapter: net.lm2:3316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3316) · [multi.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-229) · [LMX adapter: net.lm2:3316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3316)
+  Source: [multi.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-219) · [LMX adapter: net.lm2:3429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3429) · [multi.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-229) · [LMX adapter: net.lm2:3429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3429)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2b628589caaae459).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_cleanup](https://curl.se/libcurl/c/curl_multi_cleanup.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_multi_fdset`](../../docs/core_catalog/bindings/net.lm2#L2592)
+- [`net\curl_multi_fdset`](../../docs/core_catalog/bindings/net.lm2#L2706)
 
   Name: curl_multi_fdset()
 
   **Result:** CURLMcode type, general multi error code.
 
-  **Call shape [`curl_multi_fdset`](../../docs/core_catalog/bindings/net.lm2#L2592):**
+  **Call shape [`curl_multi_fdset`](../../docs/core_catalog/bindings/net.lm2#L2706):**
 
   ```lm2
   net\curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc_fd_set input_max_fd)
@@ -4164,19 +4164,19 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **C implementation:** [multi.c:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-1240)
 
-  Source: [multi.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-148) · [LMX adapter: net.lm2:2574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2574) · [multi.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-157) · [LMX adapter: net.lm2:2574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2574)
+  Source: [multi.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-148) · [LMX adapter: net.lm2:2690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2690) · [multi.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-157) · [LMX adapter: net.lm2:2690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2690)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6894d80b99b9bf51).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_fdset](https://curl.se/libcurl/c/curl_multi_fdset.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_multi_get_handles`](../../docs/core_catalog/bindings/net.lm2#L3341)
+- [`net\curl_multi_get_handles`](../../docs/core_catalog/bindings/net.lm2#L3454)
 
   Name: curl_multi_get_handles()
 
   **Result:** NULL on failure, otherwise a CURL **array pointer
 
-  **Call shape [`curl_multi_get_handles`](../../docs/core_catalog/bindings/net.lm2#L3341):**
+  **Call shape [`curl_multi_get_handles`](../../docs/core_catalog/bindings/net.lm2#L3454):**
 
   ```lm2
   net\curl\curl_multi_get_handles(input_m)
@@ -4206,19 +4206,19 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **C implementation:** [multi.c:3916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3916)
 
-  Source: [multi.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-453) · [LMX adapter: net.lm2:3334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3334) · [multi.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-463) · [LMX adapter: net.lm2:3334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3334)
+  Source: [multi.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-453) · [LMX adapter: net.lm2:3447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3447) · [multi.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-463) · [LMX adapter: net.lm2:3447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3447)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_8a04cab82b5f6cf5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_get_handles](https://curl.se/libcurl/c/curl_multi_get_handles.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_multi_get_offt`](../../docs/core_catalog/bindings/net.lm2#L2515)
+- [`net\curl_multi_get_offt`](../../docs/core_catalog/bindings/net.lm2#L2631)
 
   Name: curl_multi_get_offt()
 
   **Result:** CULRM_OK or error when value could not be obtained.
 
-  **Call shape [`curl_multi_get_offt`](../../docs/core_catalog/bindings/net.lm2#L2515):**
+  **Call shape [`curl_multi_get_offt`](../../docs/core_catalog/bindings/net.lm2#L2631):**
 
   ```lm2
   net\curl\curl_multi_get_offt(input_m input_info input_pvalue)
@@ -4233,13 +4233,13 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **C implementation:** [multi.c:3946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3946)
 
-  Source: [multi.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-485) · [LMX adapter: net.lm2:2504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2504) · [multi.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-492) · [LMX adapter: net.lm2:2504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2504)
+  Source: [multi.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-485) · [LMX adapter: net.lm2:2620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2620) · [multi.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-492) · [LMX adapter: net.lm2:2620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2620)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_76cacf19caab702f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_get_offt](https://curl.se/libcurl/c/curl_multi_get_offt.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_multi_info_read`](../../docs/core_catalog/bindings/net.lm2#L2607)
+- [`net\curl_multi_info_read`](../../docs/core_catalog/bindings/net.lm2#L2721)
 
   Name: curl_multi_info_read()
 
@@ -4248,7 +4248,7 @@ Multi combines transfers and reports socket, timer and completion work.
   queue (after this read) in the integer the second argument points
   to.
 
-  **Call shape [`curl_multi_info_read`](../../docs/core_catalog/bindings/net.lm2#L2607):**
+  **Call shape [`curl_multi_info_read`](../../docs/core_catalog/bindings/net.lm2#L2721):**
 
   ```lm2
   net\curl\curl_multi_info_read(input_m input_msgs_in_queue)
@@ -4286,13 +4286,13 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **C implementation:** [multi.c:3094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3094)
 
-  Source: [multi.c:3087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3087) · [multi.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-231) · [LMX adapter: net.lm2:2597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2597)
+  Source: [multi.c:3087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3087) · [multi.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-231) · [LMX adapter: net.lm2:2711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2711)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_4f4cb555673f7a53).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_info_read](https://curl.se/libcurl/c/curl_multi_info_read.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_multi_init`](../../docs/core_catalog/bindings/net.lm2#L3205)
+- [`net\curl_multi_init`](../../docs/core_catalog/bindings/net.lm2#L3318)
 
   Name: curl_multi_init()
 
@@ -4318,7 +4318,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-  **Call shape [`curl_multi_init`](../../docs/core_catalog/bindings/net.lm2#L3205):**
+  **Call shape [`curl_multi_init`](../../docs/core_catalog/bindings/net.lm2#L3318):**
 
   ```lm2
   net\curl\curl_multi_init()
@@ -4333,15 +4333,15 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **C implementation:** [multi.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-377)
 
-  Source: [multi.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-119) · [LMX adapter: net.lm2:3198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3198) · [multi.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-126) · [LMX adapter: net.lm2:3198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3198)
+  Source: [multi.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-119) · [LMX adapter: net.lm2:3311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3311) · [multi.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-126) · [LMX adapter: net.lm2:3311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3311)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_75f95689eb694736).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_init](https://curl.se/libcurl/c/curl_multi_init.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_multi_notify_disable`](../../docs/core_catalog/bindings/net.lm2#L2700)
+- [`net\curl_multi_notify_disable`](../../docs/core_catalog/bindings/net.lm2#L2814)
 
-  **Call shape [`curl_multi_notify_disable`](../../docs/core_catalog/bindings/net.lm2#L2700):**
+  **Call shape [`curl_multi_notify_disable`](../../docs/core_catalog/bindings/net.lm2#L2814):**
 
   ```lm2
   net\curl\curl_multi_notify_disable(input_m input_notification)
@@ -4349,15 +4349,15 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **C implementation:** [multi.c:4226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-4226)
 
-  Source: [multi.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-551) · [LMX adapter: net.lm2:2693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2693)
+  Source: [multi.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-551) · [LMX adapter: net.lm2:2807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2807)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cbe9e8522921dcf7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_notify_disable](https://curl.se/libcurl/c/curl_multi_notify_disable.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_multi_notify_enable`](../../docs/core_catalog/bindings/net.lm2#L2706)
+- [`net\curl_multi_notify_enable`](../../docs/core_catalog/bindings/net.lm2#L2820)
 
-  **Call shape [`curl_multi_notify_enable`](../../docs/core_catalog/bindings/net.lm2#L2706):**
+  **Call shape [`curl_multi_notify_enable`](../../docs/core_catalog/bindings/net.lm2#L2820):**
 
   ```lm2
   net\curl\curl_multi_notify_enable(input_m input_notification)
@@ -4365,13 +4365,13 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **C implementation:** [multi.c:4214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-4214)
 
-  Source: [multi.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-554) · [LMX adapter: net.lm2:2693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2693)
+  Source: [multi.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-554) · [LMX adapter: net.lm2:2807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2807)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c0f53e28574d6bb9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_notify_enable](https://curl.se/libcurl/c/curl_multi_notify_enable.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_multi_perform`](../../docs/core_catalog/bindings/net.lm2#L2621)
+- [`net\curl_multi_perform`](../../docs/core_catalog/bindings/net.lm2#L2735)
 
   Name: curl_multi_perform()
 
@@ -4400,7 +4400,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-  **Call shape [`curl_multi_perform`](../../docs/core_catalog/bindings/net.lm2#L2621):**
+  **Call shape [`curl_multi_perform`](../../docs/core_catalog/bindings/net.lm2#L2735):**
 
   ```lm2
   net\curl\curl_multi_perform(input_m input_running_handles)
@@ -4421,13 +4421,13 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **C implementation:** [multi.c:2972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-2972)
 
-  Source: [multi.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-200) · [LMX adapter: net.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2611) · [multi.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-216) · [LMX adapter: net.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2611)
+  Source: [multi.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-200) · [LMX adapter: net.lm2:2725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2725) · [multi.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-216) · [LMX adapter: net.lm2:2725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2725)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_eaefb387b512de84).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_perform](https://curl.se/libcurl/c/curl_multi_perform.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_multi_poll`](../../docs/core_catalog/bindings/net.lm2#L2676)
+- [`net\curl_multi_poll`](../../docs/core_catalog/bindings/net.lm2#L2790)
 
   Name: curl_multi_poll()
 
@@ -4453,7 +4453,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-  **Call shape [`curl_multi_poll`](../../docs/core_catalog/bindings/net.lm2#L2676):**
+  **Call shape [`curl_multi_poll`](../../docs/core_catalog/bindings/net.lm2#L2790):**
 
   ```lm2
   net\curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
@@ -4469,13 +4469,13 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **C implementation:** [multi.c:1660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-1660)
 
-  Source: [multi.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-177) · [LMX adapter: net.lm2:2660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2660) · [multi.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-185) · [LMX adapter: net.lm2:2660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2660)
+  Source: [multi.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-177) · [LMX adapter: net.lm2:2774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2774) · [multi.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-185) · [LMX adapter: net.lm2:2774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2774)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d0627e579b718477).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_poll](https://curl.se/libcurl/c/curl_multi_poll.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_multi_remove_handle`](../../docs/core_catalog/bindings/net.lm2#L2569)
+- [`net\curl_multi_remove_handle`](../../docs/core_catalog/bindings/net.lm2#L2685)
 
   Name: curl_multi_remove_handle()
 
@@ -4501,7 +4501,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
-  **Call shape [`curl_multi_remove_handle`](../../docs/core_catalog/bindings/net.lm2#L2569):**
+  **Call shape [`curl_multi_remove_handle`](../../docs/core_catalog/bindings/net.lm2#L2685):**
 
   ```lm2
   net\curl\curl_multi_remove_handle(input_m input_curl)
@@ -4516,7 +4516,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **C implementation:** [multi.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-884)
 
-  Source: [multi.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-138) · [LMX adapter: net.lm2:2552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2552) · [multi.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-145) · [LMX adapter: net.lm2:2552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2552)
+  Source: [multi.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-138) · [LMX adapter: net.lm2:2668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2668) · [multi.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-145) · [LMX adapter: net.lm2:2668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2668)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_834406933edd29b2).
 
@@ -4559,9 +4559,9 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_socket](https://curl.se/libcurl/c/curl_multi_socket.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_multi_socket_action`](../../docs/core_catalog/bindings/net.lm2#L2531)
+- [`net\curl_multi_socket_action`](../../docs/core_catalog/bindings/net.lm2#L2647)
 
-  **Call shape [`curl_multi_socket_action`](../../docs/core_catalog/bindings/net.lm2#L2531):**
+  **Call shape [`curl_multi_socket_action`](../../docs/core_catalog/bindings/net.lm2#L2647):**
 
   ```lm2
   net\curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running_handles)
@@ -4569,7 +4569,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **C implementation:** [multi.c:3476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3476)
 
-  Source: [multi.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-319) · [LMX adapter: net.lm2:2520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2520)
+  Source: [multi.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-319) · [LMX adapter: net.lm2:2636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2636)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_522636ed3c383508).
 
@@ -4587,13 +4587,13 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_socket_all](https://curl.se/libcurl/c/curl_multi_socket_all.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_multi_strerror`](../../docs/core_catalog/bindings/net.lm2#L1943)
+- [`net\curl_multi_strerror`](../../docs/core_catalog/bindings/net.lm2#L2004)
 
   Name: curl_multi_strerror()
 
   **Result:** A pointer to a null-terminated error message.
 
-  **Call shape [`curl_multi_strerror`](../../docs/core_catalog/bindings/net.lm2#L1943):**
+  **Call shape [`curl_multi_strerror`](../../docs/core_catalog/bindings/net.lm2#L2004):**
 
   ```lm2
   net\curl\curl_multi_strerror(input_error)
@@ -4610,19 +4610,19 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **C implementation:** [strerror.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=en#line-326)
 
-  Source: [multi.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-262) · [LMX adapter: net.lm2:1936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1936) · [multi.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-271) · [LMX adapter: net.lm2:1936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1936)
+  Source: [multi.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-262) · [LMX adapter: net.lm2:1997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1997) · [multi.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-271) · [LMX adapter: net.lm2:1997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1997)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_27f1032fcae3c447).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_strerror](https://curl.se/libcurl/c/curl_multi_strerror.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_multi_timeout`](../../docs/core_catalog/bindings/net.lm2#L2636)
+- [`net\curl_multi_timeout`](../../docs/core_catalog/bindings/net.lm2#L2750)
 
   Name: curl_multi_timeout()
 
   **Result:** CURLM error code.
 
-  **Call shape [`curl_multi_timeout`](../../docs/core_catalog/bindings/net.lm2#L2636):**
+  **Call shape [`curl_multi_timeout`](../../docs/core_catalog/bindings/net.lm2#L2750):**
 
   ```lm2
   net\curl\curl_multi_timeout(input_m input_timeout_ms)
@@ -4639,19 +4639,19 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **C implementation:** [multi.c:3562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3562)
 
-  Source: [multi.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-334) · [LMX adapter: net.lm2:2626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2626) · [multi.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-343) · [LMX adapter: net.lm2:2626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2626)
+  Source: [multi.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-334) · [LMX adapter: net.lm2:2740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2740) · [multi.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-343) · [LMX adapter: net.lm2:2740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2740)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_5ce1f93c1fee37d8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_timeout](https://curl.se/libcurl/c/curl_multi_timeout.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_multi_wait`](../../docs/core_catalog/bindings/net.lm2#L2688)
+- [`net\curl_multi_wait`](../../docs/core_catalog/bindings/net.lm2#L2802)
 
   Name: curl_multi_wait()
 
   **Result:** CURLMcode type, general multi error code.
 
-  **Call shape [`curl_multi_wait`](../../docs/core_catalog/bindings/net.lm2#L2688):**
+  **Call shape [`curl_multi_wait`](../../docs/core_catalog/bindings/net.lm2#L2802):**
 
   ```lm2
   net\curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
@@ -4667,19 +4667,19 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **C implementation:** [multi.c:1644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-1644)
 
-  Source: [multi.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-163) · [LMX adapter: net.lm2:2660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2660) · [multi.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-171) · [LMX adapter: net.lm2:2660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2660)
+  Source: [multi.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-163) · [LMX adapter: net.lm2:2774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2774) · [multi.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-171) · [LMX adapter: net.lm2:2774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2774)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ba9e42482d3e61cd).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_wait](https://curl.se/libcurl/c/curl_multi_wait.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_multi_waitfds`](../../docs/core_catalog/bindings/net.lm2#L2655)
+- [`net\curl_multi_waitfds`](../../docs/core_catalog/bindings/net.lm2#L2769)
 
   Name: curl_multi_waitfds()
 
   **Result:** CURLMcode type, general multi error code.
 
-  **Call shape [`curl_multi_waitfds`](../../docs/core_catalog/bindings/net.lm2#L2655):**
+  **Call shape [`curl_multi_waitfds`](../../docs/core_catalog/bindings/net.lm2#L2769):**
 
   ```lm2
   net\curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
@@ -4696,19 +4696,19 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **C implementation:** [multi.c:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-1295)
 
-  Source: [multi.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-522) · [LMX adapter: net.lm2:2641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2641) · [multi.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-531) · [LMX adapter: net.lm2:2641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2641)
+  Source: [multi.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-522) · [LMX adapter: net.lm2:2755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2755) · [multi.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-531) · [LMX adapter: net.lm2:2755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2755)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b5834e5ab3ef66e6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_waitfds](https://curl.se/libcurl/c/curl_multi_waitfds.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_multi_wakeup`](../../docs/core_catalog/bindings/net.lm2#L3330)
+- [`net\curl_multi_wakeup`](../../docs/core_catalog/bindings/net.lm2#L3443)
 
   Name: curl_multi_wakeup()
 
   **Result:** CURLMcode type, general multi error code.
 
-  **Call shape [`curl_multi_wakeup`](../../docs/core_catalog/bindings/net.lm2#L3330):**
+  **Call shape [`curl_multi_wakeup`](../../docs/core_catalog/bindings/net.lm2#L3443):**
 
   ```lm2
   net\curl\curl_multi_wakeup(input_m)
@@ -4723,7 +4723,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   **C implementation:** [multi.c:1676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-1676)
 
-  Source: [multi.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-191) · [LMX adapter: net.lm2:3316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3316) · [multi.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-198) · [LMX adapter: net.lm2:3316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3316)
+  Source: [multi.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-191) · [LMX adapter: net.lm2:3429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3429) · [multi.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-198) · [LMX adapter: net.lm2:3429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3429)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_469c91b150b07d33).
 
@@ -4735,9 +4735,9 @@ A share object shares selected data between transfers and specifies locking call
 
 `sh`, `option`, `varargs`, `error` — Sh holds shared transfer data. Option selects shared data or a locking callback and determines its additional argument. Error selects an error description.
 
-- [`net\curl_share_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3352)
+- [`net\curl_share_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3465)
 
-  **Call shape [`curl_share_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3352):**
+  **Call shape [`curl_share_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3465):**
 
   ```lm2
   net\curl\curl_share_cleanup(input_sh)
@@ -4745,15 +4745,15 @@ A share object shares selected data between transfers and specifies locking call
 
   **C implementation:** [curl_share.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fcurl_share.c&lang=en#line-359)
 
-  Source: [curl.h:3111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3111) · [LMX adapter: net.lm2:3346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3346)
+  Source: [curl.h:3111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3111) · [LMX adapter: net.lm2:3459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3459)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_688125b227f6fc79).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_share_cleanup](https://curl.se/libcurl/c/curl_share_cleanup.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_share_init`](../../docs/core_catalog/bindings/net.lm2#L3213)
+- [`net\curl_share_init`](../../docs/core_catalog/bindings/net.lm2#L3326)
 
-  **Call shape [`curl_share_init`](../../docs/core_catalog/bindings/net.lm2#L3213):**
+  **Call shape [`curl_share_init`](../../docs/core_catalog/bindings/net.lm2#L3326):**
 
   ```lm2
   net\curl\curl_share_init()
@@ -4761,7 +4761,7 @@ A share object shares selected data between transfers and specifies locking call
 
   **C implementation:** [curl_share.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fcurl_share.c&lang=en#line-71)
 
-  Source: [curl.h:3109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3109) · [LMX adapter: net.lm2:3208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3208)
+  Source: [curl.h:3109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3109) · [LMX adapter: net.lm2:3321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3321)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d160282d49209f43).
 
@@ -4779,11 +4779,11 @@ A share object shares selected data between transfers and specifies locking call
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_share_setopt](https://curl.se/libcurl/c/curl_share_setopt.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_share_strerror`](../../docs/core_catalog/bindings/net.lm2#L2004)
+- [`net\curl_share_strerror`](../../docs/core_catalog/bindings/net.lm2#L2075)
 
   NAME curl_share_strerror()
 
-  **Call shape [`curl_share_strerror`](../../docs/core_catalog/bindings/net.lm2#L2004):**
+  **Call shape [`curl_share_strerror`](../../docs/core_catalog/bindings/net.lm2#L2075):**
 
   ```lm2
   net\curl\curl_share_strerror(input_error)
@@ -4814,7 +4814,7 @@ A share object shares selected data between transfers and specifies locking call
 
   **C implementation:** [strerror.c:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=en#line-385)
 
-  Source: [curl.h:3262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3262) · [LMX adapter: net.lm2:1998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1998) · [curl.h:3271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3271) · [LMX adapter: net.lm2:1998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1998)
+  Source: [curl.h:3262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3262) · [LMX adapter: net.lm2:2069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2069) · [curl.h:3271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3271) · [LMX adapter: net.lm2:2069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2069)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1696662a194137b0).
 
@@ -4829,11 +4829,11 @@ Operations transfer the next chunk or report received data; interpret the result
 | `curl`, `buffer`, `buffer_arg`, `buflen`, `recv`, `sent`, `metap` | Curl is the WebSocket connection. Recv fills buffer and returns the byte count through recv and frame metadata through metap. Send reads buflen bytes from buffer_arg and returns sent. |
 | `flags`, `fragsize`, `frame_len` | Flags selects frame type and send behavior. With CURLWS_OFFSET, fragsize declares the full frame size when sending in parts; frame_len supplies the start_frame payload size. Sizes are byte counts. |
 
-- [`net\curl_ws_meta`](../../docs/core_catalog/bindings/net.lm2#L3286)
+- [`net\curl_ws_meta`](../../docs/core_catalog/bindings/net.lm2#L3399)
 
   bits for the CURLOPT_WS_OPTIONS bitmask:
 
-  **Call shape [`curl_ws_meta`](../../docs/core_catalog/bindings/net.lm2#L3286):**
+  **Call shape [`curl_ws_meta`](../../docs/core_catalog/bindings/net.lm2#L3399):**
 
   ```lm2
   net\curl\curl_ws_meta(input_curl)
@@ -4853,17 +4853,17 @@ Operations transfer the next chunk or report received data; interpret the result
 
   **C implementation — source variants:** [ws.c:1948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-1948) · [ws.c:2060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-2060)
 
-  Source: [websockets.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-88) · [LMX adapter: net.lm2:3280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3280) · [websockets.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-92) · [LMX adapter: net.lm2:3280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3280)
+  Source: [websockets.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-88) · [LMX adapter: net.lm2:3393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3393) · [websockets.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-92) · [LMX adapter: net.lm2:3393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3393)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c968663621a573d8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_ws_meta](https://curl.se/libcurl/c/curl_ws_meta.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_ws_recv`](../../docs/core_catalog/bindings/net.lm2#L2888)
+- [`net\curl_ws_recv`](../../docs/core_catalog/bindings/net.lm2#L3002)
 
   NAME curl_ws_recv()
 
-  **Call shape [`curl_ws_recv`](../../docs/core_catalog/bindings/net.lm2#L2888):**
+  **Call shape [`curl_ws_recv`](../../docs/core_catalog/bindings/net.lm2#L3002):**
 
   ```lm2
   net\curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_metap)
@@ -4881,17 +4881,17 @@ Operations transfer the next chunk or report received data; interpret the result
 
   **C implementation — source variants:** [ws.c:1596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-1596) · [ws.c:2034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-2034)
 
-  Source: [websockets.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-47) · [LMX adapter: net.lm2:2873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2873) · [websockets.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-55) · [LMX adapter: net.lm2:2873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2873)
+  Source: [websockets.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-47) · [LMX adapter: net.lm2:2987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2987) · [websockets.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-55) · [LMX adapter: net.lm2:2987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2987)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7269e28ba48a2bf5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_ws_recv](https://curl.se/libcurl/c/curl_ws_recv.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_ws_send`](../../docs/core_catalog/bindings/net.lm2#L2838)
+- [`net\curl_ws_send`](../../docs/core_catalog/bindings/net.lm2#L2952)
 
   NAME curl_ws_send()
 
-  **Call shape [`curl_ws_send`](../../docs/core_catalog/bindings/net.lm2#L2838):**
+  **Call shape [`curl_ws_send`](../../docs/core_catalog/bindings/net.lm2#L2952):**
 
   ```lm2
   net\curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_fragsize input_flags)
@@ -4909,17 +4909,17 @@ Operations transfer the next chunk or report received data; interpret the result
 
   **C implementation — source variants:** [ws.c:1855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-1855) · [ws.c:2046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-2046)
 
-  Source: [websockets.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-62) · [LMX adapter: net.lm2:2822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2822) · [websockets.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-70) · [LMX adapter: net.lm2:2822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2822)
+  Source: [websockets.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-62) · [LMX adapter: net.lm2:2936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2936) · [websockets.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-70) · [LMX adapter: net.lm2:2936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2936)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_bf206ba5de51853b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_ws_send](https://curl.se/libcurl/c/curl_ws_send.html) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\curl_ws_start_frame`](../../docs/core_catalog/bindings/net.lm2#L2919)
+- [`net\curl_ws_start_frame`](../../docs/core_catalog/bindings/net.lm2#L3033)
 
   NAME curl_ws_start_frame()
 
-  **Call shape [`curl_ws_start_frame`](../../docs/core_catalog/bindings/net.lm2#L2919):**
+  **Call shape [`curl_ws_start_frame`](../../docs/core_catalog/bindings/net.lm2#L3033):**
 
   ```lm2
   net\curl\curl_ws_start_frame(input_curl input_flags input_frame_len)
@@ -4938,7 +4938,7 @@ Operations transfer the next chunk or report received data; interpret the result
 
   **C implementation — source variants:** [ws.c:1963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-1963) · [ws.c:2066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-2066)
 
-  Source: [websockets.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-75) · [LMX adapter: net.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2909) · [websockets.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-84) · [LMX adapter: net.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2909)
+  Source: [websockets.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-75) · [LMX adapter: net.lm2:3023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3023) · [websockets.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-84) · [LMX adapter: net.lm2:3023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3023)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_9583a41df0c18242).
 

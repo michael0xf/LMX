@@ -1,8 +1,8 @@
 # LMX and other languages: brevity, typing and execution model
 
-Updated **21 November 2026**. [Русская версия](about_languages_comparision.ru.md).
+Updated **13 December 2026**. [Русская версия](about_languages_comparision.ru.md).
 
-**In this collection, LMX is shorter than Python in 14 of 23 examples**, with **11.00%** less application source overall. The model combines compact notation with typing, actor-style concurrency, low-level operations, and interpretation or native execution. These figures describe the current programs and the stated application/kernel counting boundary.
+**In this collection, LMX is shorter than Python in 20 of 23 examples**, with **11.95%** less application source overall. The model combines compact notation with typing, actor-style concurrency, low-level operations, and interpretation or native execution. These figures describe the current programs and the stated application/kernel counting boundary.
 
 The discussion concerns the model and the cost of its operations. Native performance comparable to optimized JVM execution is an architectural possibility: typed calculations and known calls can lower to ordinary C, while an external compiler performs machine-code optimization.
 
@@ -20,7 +20,7 @@ Individual comparisons contain complete listings, expected results and scenario 
 
 The primary metric counts non-whitespace characters in the **main application listing**. Necessary imports, use of library facilities, declarations, wrappers and demo are included. Whitespace is excluded only from this metric. Full size and line count use LF, no blank lines at either edge and one final LF.
 
-The external launch, a launch-only main, printing, test harness and kernel/standard-library source are excluded. In example 23, `copy: sys\OPERANDS_TEMPLATE` is counted; the separately displayed definition of the supplied DATA fragment is not. This is the explicit counting boundary used for all languages.
+Example 23 includes the entire operator declaration. The counts exclude the external launch, printing, test harness and standard library internals.
 
 Names are not normalized; Python omits optional type annotations. Each language uses suitable functions, closures, structures, interfaces or enum variants. A general LMX @ is not presented as a full static signature of every callable. Written types, results and requirements are included in the measured code.
 
@@ -36,25 +36,30 @@ LMX was reviewed against the model and its results are expectations. All 161 lis
 
 | Examples | LMX | Python | Overall LMX reduction | LMX shorter than Python |
 | --- | ---: | ---: | ---: | --- |
-| 1–9 | 2263 | 2592 | 12.69% | 6 of 9 |
-| 10–18 | 2485 | 2651 | 6.26% | 4 of 9 |
-| 19–23 | 1366 | 1627 | 16.04% | 4 of 5 |
-| All 1–23 | 6114 | 6870 | 11.00% | 14 of 23 |
+| 1–9 | 2187 | 2592 | 15.62% | 9 of 9 |
+| 10–18 | 2394 | 2651 | 9.69% | 7 of 9 |
+| 19–23 | 1468 | 1627 | 9.77% | 4 of 5 |
+| All 1–23 | 6049 | 6870 | 11.95% | 20 of 23 |
 
-The first 18 examples total **4748 versus 5243**, a **9.44%** reduction. LMX is shorter than Python in 10 of 18 cases and shortest among eight languages in 8. Python has the smallest total among the other seven; C++ is shorter than Python for Factory, Builder, Prototype and Memento. In Factory, C++ is also shorter than LMX: **297 versus 306**.
+The first 18 examples total **4581 versus 5243**, a **12.63%** reduction. LMX is shorter than Python in 16 of 18 cases and shortest among eight languages in 14. Python has the smallest total among the other seven; C++ is shorter than Python for Factory, Builder, Prototype and Memento. In Factory, C++ is also shorter than LMX: **297 versus 306**.
 
-Across the full collection, LMX is shortest among eight languages in **17 of 23** cases. Python is the minimum among the other seven in **17 of 23** rows. Other language totals are Java **9809**, C++ **7743**, C# **9105**, TypeScript **8843**, Go **8241**, and Rust **8890**.
+LMX has the minimum among eight languages in 11 of 23 cases. Among the seven controls Python has the minimum in 17 cases.
 
-There are four exceptions relative to Python:
+The following LMX listings are longer than the corresponding Python listings. The last column gives the difference relative to Python.
 
-| Example | LMX | Python | LMX longer |
+| Pattern | LMX | Python | Difference |
 | --- | ---: | ---: | ---: |
+| Strategy | 213 | 204 | 4.41% |
+| Factory | 338 | 328 | 3.05% |
 | Adapter | 161 | 160 | 0.63% |
-| Composite | 301 | 295 | 2.03% |
-| Proxy | 198 | 181 | 9.39% |
-| Singleton | 141 | 127 | 11.02% |
-
-Substantial reductions include Observer **48.24%**, State **39.20%**, Builder **28.86%**, and Template Method **25.25%**. Explicit stream grouping enlarged several LMX listings. Prototype now uses the shorter bindFields operation of the single current kernel; its procedural equivalent remains beside it. These are alternative algorithms, not different library versions. Interpreter became shorter through reuse of a common header.
+| Command | 224 | 185 | 21.08% |
+| State | 291 | 250 | 16.40% |
+| Chain of Responsibility | 317 | 297 | 6.73% |
+| Composite | 311 | 295 | 5.42% |
+| Proxy | 183 | 181 | 1.10% |
+| Facade | 205 | 204 | 0.49% |
+| Bridge | 321 | 320 | 0.31% |
+| Singleton | 154 | 127 | 21.26% |
 
 ## Flyweight and Interpreter
 
@@ -64,7 +69,7 @@ Substantial reductions include Observer **48.24%**, State **39.20%**, Builder **
 
 The first `lmx` input receives the common operation type. `operatorPriority` separates at most one left input from at most one right input. The supplied sides determine the use, subject to `required`. Only explicit depth adds a final named argument.
 
-The LMX application uses **159** non-whitespace characters against Python’s **185**, **14.05% fewer**. Full formatted size is **266 versus 247**, **7.69% larger**, with **12 versus 13** lines. The template definition is shown for understanding and excluded from the application count; its copy line is included. The external call `operands\example\demo()` is excluded too.
+Interpreter uses 182 non-whitespace characters in LMX and 185 in Python. Including spaces and line endings gives 314 and 247 respectively.
 
 ## Typing and structural contracts
 

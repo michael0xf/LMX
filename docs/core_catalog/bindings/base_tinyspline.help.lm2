@@ -1,44 +1,50 @@
 C99Help_base_tinyspline:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "base:tinyspline"
-    []char: revision "2026-12-06"
-    []char: adapterFile "math.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/base_tinyspline.lmx"
-    []char: methodGuide "help/base_tinyspline.md#method-capi_b9568333041150bd"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "base:tinyspline"
+        revision := "2026-12-06"
+        adapterFile := "math.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/base_tinyspline.lmx"
+        methodGuide := "help/base_tinyspline.md#method-capi_b9568333041150bd"
     Brief:
-        []char: title "TinySpline B-splines"
-        []char: summary "B-spline construction, evaluation and knot/control-point operations. Spline and evaluation result objects have explicit init/free lifetimes."
-        []char: operation "Read the degree of a prepared cubic spline."
-        []char: nativeSymbol "ts_bspline_degree"
-        []char: cDeclaration "size_t TINYSPLINE_API ts_bspline_degree ( const tsBSpline * spline )"
-        []char: nativeResult "size_t"
-        []char: resultModel "size_t"
-        []char: adapterResult "size_t"
-        []char: version "0.6.0"
-        []char: license "MIT"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "TinySpline B-splines"
+            summary := "B-spline construction, evaluation and knot/control-point operations. Spline and evaluation result objects have explicit init/free lifetimes."
+            operation := "Read the degree of a prepared cubic spline."
+            nativeSymbol := "ts_bspline_degree"
+            cDeclaration := "size_t TINYSPLINE_API ts_bspline_degree ( const tsBSpline * spline )"
+            nativeResult := "size_t"
+            resultModel := "size_t"
+            adapterResult := "size_t"
+            version := "0.6.0"
+            license := "MIT"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "TinySpline — B-сплайны"
-            []char: summary "Построение и вычисление B-сплайнов, операции с узлами и контрольными точками. Сплайны и результаты вычислений имеют явные операции init/free."
-            []char: operation "Чтение степени подготовленного кубического сплайна."
+            []char:
+                title := "TinySpline — B-сплайны"
+                summary := "Построение и вычисление B-сплайнов, операции с узлами и контрольными точками. Сплайны и результаты вычислений имеют явные операции init/free."
+                operation := "Чтение степени подготовленного кубического сплайна."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-        []char: condition00 "Construct the valid spline with ts_bspline_new and retain it through the query; free it with ts_bspline_free afterward."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+            condition00 := "Construct the valid spline with ts_bspline_new and retain it through the query; free it with ts_bspline_free afterward."
     ---
     Fixture:
-        []char: entry "capi_b9568333041150bd"
-        []char: adapter "math\\spline\\ts_bspline_degree"
-        []char: call "math\\spline\\ts_bspline_degree"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_b9568333041150bd"
+            adapter := "math\\spline\\ts_bspline_degree"
+            call := "math\\spline\\ts_bspline_degree"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "spline"
-            []char: meaning "A successfully constructed tsBSpline with 4 control points, dimension 2, degree 3 and clamped knots."
+            []char:
+                name := "spline"
+                meaning := "A successfully constructed tsBSpline with 4 control points, dimension 2, degree 3 and clamped knots."
     ---
     Examples:
         usage:
@@ -48,41 +54,46 @@ C99Help_base_tinyspline:
                 return: math\spline\ts_bspline_degree(spline)
     ---
     Tests:
-        []char: file "base_tinyspline.help.lm2"
-        []char: entry "C99Help_base_tinyspline\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_base_tinyspline\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "Read the degree of a prepared cubic spline."
+        []char:
+            file := "base_tinyspline.help.lm2"
+            entry := "C99Help_base_tinyspline\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_base_tinyspline\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "Read the degree of a prepared cubic spline."
         behavior:
             const: @math\spline\tinyspline\tsBSpline: spline
             return: int
             check:
-                const: @math\spline\tinyspline\tsBSpline: input00_00 spline
-                size_t: actual00 C99Help_base_tinyspline\Examples\usage\run(input00_00)
+                const: @math\spline\tinyspline\tsBSpline: input00_00 := spline
+                size_t: actual00 := C99Help_base_tinyspline\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.c"
-            int: line 165
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Degree accessor returns the stored pImpl->deg."
-            []char: sha256 "39d5e8ee19e378dab0c5b17c4d67e3c7eb8948c1b1354f8bd5e52fee9532617e"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.c"
+            int: line := 165
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Degree accessor returns the stored pImpl->deg."
+                sha256 := "39d5e8ee19e378dab0c5b17c4d67e3c7eb8948c1b1354f8bd5e52fee9532617e"
         upstream000:
-            []char: url "https://codeload.github.com/msteinbeck/tinyspline/tar.gz/v0.6.0"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://codeload.github.com/msteinbeck/tinyspline/tar.gz/v0.6.0"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char: url "https://github.com/msteinbeck/tinyspline"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/msteinbeck/tinyspline"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.c"
-            int: line 165
-            []char: kind "c_source"
-            []char: symbol "ts_bspline_degree"
-            []char: sha256 "39d5e8ee19e378dab0c5b17c4d67e3c7eb8948c1b1354f8bd5e52fee9532617e"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-165"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-165"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.c"
+            int: line := 165
+            []char:
+                kind := "c_source"
+                symbol := "ts_bspline_degree"
+                sha256 := "39d5e8ee19e378dab0c5b17c4d67e3c7eb8948c1b1354f8bd5e52fee9532617e"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-165"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-165"

@@ -4,8 +4,8 @@ operator_depth__001_nested_values	docs/spec/examples/operator_depth/README.md	bl
 operator_depth__002_assignment_levels	docs/spec/examples/operator_depth/002_assignment_levels.lm3	file	-	1
 operator_depth__002_assignment_levels	docs/spec/examples/operator_depth/README.md	block	2	39
 operator_depth__003_custom_dynamic_depth	docs/spec/examples/operator_depth/003_custom_dynamic_depth.lm3	file	-	1
-operator_depth__003_custom_dynamic_depth	docs/spec/examples/operator_depth/README.md	block	3	56
+operator_depth__003_custom_dynamic_depth	docs/spec/examples/operator_depth/README.md	block	3	57
 operator_depth__004_receiver_depth	docs/spec/examples/operator_depth/004_receiver_depth.lm3	file	-	1
-operator_depth__004_receiver_depth	docs/spec/examples/operator_depth/README.md	block	4	90
+operator_depth__004_receiver_depth	docs/spec/examples/operator_depth/README.md	block	4	92
 operator_depth__005_lazy_depth	docs/spec/examples/operator_depth/005_lazy_depth.lm3	file	-	1
-operator_depth__005_lazy_depth	docs/spec/examples/operator_depth/README.md	block	5	103
+operator_depth__005_lazy_depth	docs/spec/examples/operator_depth/README.md	block	5	105

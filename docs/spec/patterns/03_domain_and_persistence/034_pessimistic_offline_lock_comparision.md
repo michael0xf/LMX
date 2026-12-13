@@ -14,12 +14,8 @@
 
 ```lmx
 Edit:
-    @: locks
-    @: db
-    int: id
-    int: session
-    int: token
-    int: cents
+    @: locks db
+    int: id session token cents
     return: int
     acquire:
         return: locks\reserve(id session)
@@ -73,7 +69,7 @@ public sealed class Edit(ILocks locks,IDb db) {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 194 | 14 |
+| LMX | 180 | 10 |
 | Python | 295 | 8 |
 | C# | 438 | 10 |
 

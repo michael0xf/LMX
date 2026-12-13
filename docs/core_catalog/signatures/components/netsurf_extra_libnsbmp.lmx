@@ -5,8 +5,7 @@ C99SignatureData_netsurf_extra_libnsbmp:
     d_48d4b66adebf3e13bc30:
         @BridgeAbi\Pointer: arg_bitmap
     d_5c3dcc67c5611dff5ddc:
-        int: arg_width
-        int: arg_height
+        int: arg_width arg_height
         unsigned: arg_state
         return: @BridgeAbi\Pointer
     d_87017af87a32b11ede5c:

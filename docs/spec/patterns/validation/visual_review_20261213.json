@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "scope": "Visual sample of three first pages and three summary sheets, including the two GoF tables.",
+  "source_sha256": "02857c413c94f1b84ef622dec87e1255a010a3b01384659977a6bb3c2598516f",
+  "automated_report_sha256": "1e4df3163b054f9a1a7af37acda00554ff564e971f002550618d23fbe99c09be",
+  "visually_reviewed_pdf_pages": 3,
+  "visually_reviewed_xlsx_sheets": 3,
+  "files": [
+    {
+      "file": "01_ui_and_navigation/LMX_Comparison_01_ui_and_navigation.pdf",
+      "sha256": "c4b39cb2dfd3eff7f35d1e88fa016ec41c82da0162a6e05fdc35c6ae21381f0f",
+      "page": 1
+    },
+    {
+      "file": "../comparision/STATISTICS.pdf",
+      "sha256": "c363ecbb4d30d91ec03d08ccc7ff997dca6f2f1ce4c579b3588935d744062990",
+      "page": 1
+    },
+    {
+      "file": "STATISTICS_2026-11-22.pdf",
+      "sha256": "9c5c517dc442a2bdda69951fde844a44aeed80711dbae62f0120b8de88d94050",
+      "page": 1
+    },
+    {
+      "file": "../comparision/STATISTICS.xlsx",
+      "sha256": "853db6fe3b2ce50ae39213e8e03d627ba57d8d7b450068e3f97505e80d240b5e",
+      "sheet": "Обзор"
+    },
+    {
+      "file": "LMX_Comparison_10-18.xlsx",
+      "sha256": "5173629a9ad0866ff25b868a154e256dfa08a487385699d7897f7d9209c27daa",
+      "sheet": "Шаблоны 10–18"
+    },
+    {
+      "file": "LMX_Comparison_19-23.xlsx",
+      "sha256": "f7420fa7931bc404c99b92df410e6bb6f3c84693b60dbe34caf602787f6acc4c",
+      "sheet": "Шаблоны 19–23"
+    }
+  ]
+}

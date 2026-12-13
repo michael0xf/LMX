@@ -69,7 +69,7 @@ void gumbo_destroy_output ( const GumboOptions * options , GumboOutput * output 
 
 Передайте исходный файл HTML. Лицензия примера — Apache-2.0.
 
-**Форма вызова [`gumbo_destroy_output`](../document.lm2#L68619):**
+**Форма вызова [`gumbo_destroy_output`](../document.lm2#L69390):**
 
 ```lm2
 document\markup\gumbo\gumbo_destroy_output(input_options input_output)
@@ -77,9 +77,9 @@ document\markup\gumbo\gumbo_destroy_output(input_options input_output)
 
 **Реализация C:** [parser.c:4177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-4177)
 
-Источник: [gumbo.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-664) · [Адаптер LMX: document.lm2:68611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68611) · [gumbo.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-665) · [Адаптер LMX: document.lm2:68611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68611) · [get_title.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgumbo%2Fexamples%2Fget_title.c&lang=ru#line-91)
+Источник: [gumbo.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-664) · [Адаптер LMX: document.lm2:69382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69382) · [gumbo.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-665) · [Адаптер LMX: document.lm2:69382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69382) · [get_title.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgumbo%2Fexamples%2Fget_title.c&lang=ru#line-91)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:665 (gumbo: gumbo_destroy_output)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-665) · [Адаптер LMX: document.lm2:68611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68611)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:665 (gumbo: gumbo_destroy_output)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-665) · [Адаптер LMX: document.lm2:69382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69382)
 
 
 <a id="method-capi_ae6679635bb5e163"></a>
@@ -102,7 +102,7 @@ GumboAttribute * gumbo_get_attribute ( const GumboVector * attrs , const char * 
 
 **Нативный результат:** `GumboAttribute *`.
 
-**Форма вызова [`gumbo_get_attribute`](../document.lm2#L68633):**
+**Форма вызова [`gumbo_get_attribute`](../document.lm2#L69404):**
 
 ```lm2
 document\markup\gumbo\gumbo_get_attribute(input_attrs input_name)
@@ -110,9 +110,9 @@ document\markup\gumbo\gumbo_get_attribute(input_attrs input_name)
 
 **Реализация C:** [attribute.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fattribute.c&lang=ru#line-28)
 
-Источник: [gumbo.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-280) · [Адаптер LMX: document.lm2:68624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68624) · [gumbo.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-285) · [Адаптер LMX: document.lm2:68624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68624)
+Источник: [gumbo.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-280) · [Адаптер LMX: document.lm2:69395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69395) · [gumbo.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-285) · [Адаптер LMX: document.lm2:69395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69395)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:285 (gumbo: gumbo_get_attribute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-285) · [Адаптер LMX: document.lm2:68624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68624)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:285 (gumbo: gumbo_get_attribute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-285) · [Адаптер LMX: document.lm2:69395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69395)
 
 
 <a id="method-capi_dd70a688154d68a9"></a>
@@ -134,7 +134,7 @@ const char * gumbo_normalize_svg_tagname ( const GumboStringPiece * tagname )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`gumbo_normalize_svg_tagname`](../document.lm2#L68680):**
+**Форма вызова [`gumbo_normalize_svg_tagname`](../document.lm2#L69450):**
 
 ```lm2
 document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
@@ -151,9 +151,9 @@ document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
 
 **Реализация C:** [parser.c:1671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-1671)
 
-Источник: [gumbo.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-186) · [Адаптер LMX: document.lm2:68670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68670) · [gumbo.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-198) · [Адаптер LMX: document.lm2:68670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68670)
+Источник: [gumbo.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-186) · [Адаптер LMX: document.lm2:69440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69440) · [gumbo.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-198) · [Адаптер LMX: document.lm2:69440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69440)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:198 (gumbo: gumbo_normalize_svg_tagname)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-198) · [Адаптер LMX: document.lm2:68670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68670)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:198 (gumbo: gumbo_normalize_svg_tagname)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-198) · [Адаптер LMX: document.lm2:69440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69440)
 
 
 <a id="method-capi_0e1e4b31c44256f7"></a>
@@ -175,7 +175,7 @@ const char * gumbo_normalized_tagname ( GumboTag tag )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`gumbo_normalized_tagname`](../document.lm2#L68531):**
+**Форма вызова [`gumbo_normalized_tagname`](../document.lm2#L69300):**
 
 ```lm2
 document\markup\gumbo\gumbo_normalized_tagname(input_tag)
@@ -183,9 +183,9 @@ document\markup\gumbo\gumbo_normalized_tagname(input_tag)
 
 **Реализация C:** [tag.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-35)
 
-Источник: [gumbo.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-167) · [Адаптер LMX: document.lm2:68524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68524) · [gumbo.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-172) · [Адаптер LMX: document.lm2:68524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68524)
+Источник: [gumbo.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-167) · [Адаптер LMX: document.lm2:69293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69293) · [gumbo.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-172) · [Адаптер LMX: document.lm2:69293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69293)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:172 (gumbo: gumbo_normalized_tagname)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-172) · [Адаптер LMX: document.lm2:68524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68524)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:172 (gumbo: gumbo_normalized_tagname)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-172) · [Адаптер LMX: document.lm2:69293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69293)
 
 
 <a id="method-capi_c9ebbb232ddc24bc"></a>
@@ -207,7 +207,7 @@ GumboOutput * gumbo_parse ( const char * buffer )
 
 **Нативный результат:** `GumboOutput *`.
 
-**Форма вызова [`gumbo_parse`](../document.lm2#L68553):**
+**Форма вызова [`gumbo_parse`](../document.lm2#L69324):**
 
 ```lm2
 document\markup\gumbo\gumbo_parse(input_buffer)
@@ -222,9 +222,9 @@ document\markup\gumbo\gumbo_parse(input_buffer)
 
 **Реализация C:** [parser.c:4066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-4066)
 
-Источник: [gumbo.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-648) · [Адаптер LMX: document.lm2:68546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68546) · [gumbo.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-655) · [Адаптер LMX: document.lm2:68546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68546)
+Источник: [gumbo.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-648) · [Адаптер LMX: document.lm2:69317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69317) · [gumbo.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-655) · [Адаптер LMX: document.lm2:69317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69317)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:655 (gumbo: gumbo_parse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-655) · [Адаптер LMX: document.lm2:68546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68546)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:655 (gumbo: gumbo_parse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-655) · [Адаптер LMX: document.lm2:69317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69317)
 
 <a id="scenario-more_data_gumbo_html"></a>
 **Получить атрибут из восстановленного HTML**
@@ -241,9 +241,10 @@ GumboHtml:
     run:
         @document\markup\gumbo\GumboOutput: output := document\markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
         Standard\assert(output != 0 && output\root\v\element\tag = GumboNative\GUMBO_TAG_HTML())
-        @GumboNative\Node: body := (cast: (@GumboNative\Node) output\root\v\element\children\data[1])
-        @GumboNative\Node: paragraph := (cast: (@GumboNative\Node) body\v\element\children\data[0])
-        @GumboNative\Node: text := (cast: (@GumboNative\Node) paragraph\v\element\children\data[0])
+        @GumboNative\Node:
+            body := (cast: (@GumboNative\Node) output\root\v\element\children\data[1])
+            paragraph := (cast: (@GumboNative\Node) body\v\element\children\data[0])
+            text := (cast: (@GumboNative\Node) paragraph\v\element\children\data[0])
         Standard\assert(body\v\element\tag = GumboNative\GUMBO_TAG_BODY() && paragraph\v\element\tag = GumboNative\GUMBO_TAG_P())
         @document\markup\gumbo\GumboAttribute: id := document\markup\gumbo_get_attribute(@paragraph\v\element\attributes, "id")
         Standard\assert(id != 0 && Standard\strcmp(id\value, "notice") = 0)
@@ -298,7 +299,7 @@ GumboOutput * gumbo_parse_with_options ( const GumboOptions * options , const ch
 
 Передайте исходный файл HTML. Лицензия примера — Apache-2.0.
 
-**Форма вызова [`gumbo_parse_with_options`](../document.lm2#L68606):**
+**Форма вызова [`gumbo_parse_with_options`](../document.lm2#L69377):**
 
 ```lm2
 document\markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_buffer_length)
@@ -306,9 +307,9 @@ document\markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_
 
 **Реализация C:** [parser.c:4071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-4071)
 
-Источник: [gumbo.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-657) · [Адаптер LMX: document.lm2:68595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68595) · [gumbo.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-661) · [Адаптер LMX: document.lm2:68595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68595) · [get_title.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgumbo%2Fexamples%2Fget_title.c&lang=ru#line-87)
+Источник: [gumbo.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-657) · [Адаптер LMX: document.lm2:69366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69366) · [gumbo.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-661) · [Адаптер LMX: document.lm2:69366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69366) · [get_title.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgumbo%2Fexamples%2Fget_title.c&lang=ru#line-87)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:661 (gumbo: gumbo_parse_with_options)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-661) · [Адаптер LMX: document.lm2:68595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68595)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:661 (gumbo: gumbo_parse_with_options)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-661) · [Адаптер LMX: document.lm2:69366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69366)
 
 
 <a id="method-capi_cafcbfab56552dae"></a>
@@ -331,7 +332,7 @@ bool gumbo_string_equals ( const GumboStringPiece * str1 , const GumboStringPiec
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`gumbo_string_equals`](../document.lm2#L68659):**
+**Форма вызова [`gumbo_string_equals`](../document.lm2#L69429):**
 
 ```lm2
 document\markup\gumbo\gumbo_string_equals(input_str1 input_str2)
@@ -339,9 +340,9 @@ document\markup\gumbo\gumbo_string_equals(input_str1 input_str2)
 
 **Реализация C:** [string_piece.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=ru#line-30)
 
-Источник: [gumbo.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:68651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68651) · [gumbo.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-103) · [Адаптер LMX: document.lm2:68651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68651)
+Источник: [gumbo.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:69422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69422) · [gumbo.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-103) · [Адаптер LMX: document.lm2:69422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69422)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:103 (gumbo: gumbo_string_equals)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-103) · [Адаптер LMX: document.lm2:68651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68651)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:103 (gumbo: gumbo_string_equals)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-103) · [Адаптер LMX: document.lm2:69422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69422)
 
 
 <a id="method-capi_b28737df7f011191"></a>
@@ -364,7 +365,7 @@ bool gumbo_string_equals_ignore_case ( const GumboStringPiece * str1 , const Gum
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`gumbo_string_equals_ignore_case`](../document.lm2#L68666):**
+**Форма вызова [`gumbo_string_equals_ignore_case`](../document.lm2#L69436):**
 
 ```lm2
 document\markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
@@ -372,9 +373,9 @@ document\markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
 
 **Реализация C:** [string_piece.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=ru#line-36)
 
-Источник: [gumbo.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-106) · [Адаптер LMX: document.lm2:68651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68651) · [gumbo.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-110) · [Адаптер LMX: document.lm2:68651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68651)
+Источник: [gumbo.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-106) · [Адаптер LMX: document.lm2:69422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69422) · [gumbo.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-110) · [Адаптер LMX: document.lm2:69422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69422)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:110 (gumbo: gumbo_string_equals_ignore_case)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-110) · [Адаптер LMX: document.lm2:68651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68651)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:110 (gumbo: gumbo_string_equals_ignore_case)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-110) · [Адаптер LMX: document.lm2:69422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69422)
 
 
 <a id="method-capi_1e16ec3fea535930"></a>
@@ -396,7 +397,7 @@ GumboTag gumbo_tag_enum ( const char * tagname )
 
 **Нативный результат:** `GumboTag`.
 
-**Форма вызова [`gumbo_tag_enum`](../document.lm2#L68564):**
+**Форма вызова [`gumbo_tag_enum`](../document.lm2#L69335):**
 
 ```lm2
 document\markup\gumbo\gumbo_tag_enum(input_tagname)
@@ -419,9 +420,9 @@ ReadGumboTagEnum:
 
 **Реализация C:** [tag.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-93)
 
-Источник: [gumbo.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-200) · [Адаптер LMX: document.lm2:68557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68557) · [gumbo.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-204) · [Адаптер LMX: document.lm2:68557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68557)
+Источник: [gumbo.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-200) · [Адаптер LMX: document.lm2:69328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69328) · [gumbo.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-204) · [Адаптер LMX: document.lm2:69328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69328)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:204 (gumbo: gumbo_tag_enum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-204) · [Адаптер LMX: document.lm2:68557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68557)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:204 (gumbo: gumbo_tag_enum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-204) · [Адаптер LMX: document.lm2:69328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69328)
 
 
 <a id="method-capi_7888b70b8f37675f"></a>
@@ -441,7 +442,7 @@ void gumbo_tag_from_original_text ( GumboStringPiece * text )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`gumbo_tag_from_original_text`](../document.lm2#L68646):**
+**Форма вызова [`gumbo_tag_from_original_text`](../document.lm2#L69417):**
 
 ```lm2
 document\markup\gumbo\gumbo_tag_from_original_text(input_text)
@@ -449,9 +450,9 @@ document\markup\gumbo\gumbo_tag_from_original_text(input_text)
 
 **Реализация C:** [tag.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-40)
 
-Источник: [gumbo.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-174) · [Адаптер LMX: document.lm2:68638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68638) · [gumbo.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-184) · [Адаптер LMX: document.lm2:68638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68638)
+Источник: [gumbo.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-174) · [Адаптер LMX: document.lm2:69409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69409) · [gumbo.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-184) · [Адаптер LMX: document.lm2:69409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69409)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:184 (gumbo: gumbo_tag_from_original_text)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-184) · [Адаптер LMX: document.lm2:68638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68638)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:184 (gumbo: gumbo_tag_from_original_text)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-184) · [Адаптер LMX: document.lm2:69409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69409)
 
 
 <a id="method-capi_b63b50c074d02711"></a>
@@ -472,7 +473,7 @@ GumboTag gumbo_tagn_enum ( const char * tagname , unsigned int length )
 
 **Нативный результат:** `GumboTag`.
 
-**Форма вызова [`gumbo_tagn_enum`](../document.lm2#L68576):**
+**Форма вызова [`gumbo_tagn_enum`](../document.lm2#L69347):**
 
 ```lm2
 document\markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
@@ -480,9 +481,9 @@ document\markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
 
 **Реализация C:** [tag.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-80)
 
-Источник: [gumbo.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-205) · [Адаптер LMX: document.lm2:68569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68569)
+Источник: [gumbo.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-205) · [Адаптер LMX: document.lm2:69340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69340)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:205 (gumbo: gumbo_tagn_enum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-205) · [Адаптер LMX: document.lm2:68569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68569)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:205 (gumbo: gumbo_tagn_enum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-205) · [Адаптер LMX: document.lm2:69340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69340)
 
 
 <a id="method-capi_2671948aec07e0bd"></a>
@@ -505,7 +506,7 @@ int gumbo_vector_index_of ( GumboVector * vector , const void * element )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`gumbo_vector_index_of`](../document.lm2#L68590):**
+**Форма вызова [`gumbo_vector_index_of`](../document.lm2#L69361):**
 
 ```lm2
 document\markup\gumbo\gumbo_vector_index_of(input_vector input_element)
@@ -513,6 +514,6 @@ document\markup\gumbo\gumbo_vector_index_of(input_vector input_element)
 
 **Реализация C:** [vector.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fvector.c&lang=ru#line-85)
 
-Источник: [gumbo.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-138) · [Адаптер LMX: document.lm2:68581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68581) · [gumbo.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-142) · [Адаптер LMX: document.lm2:68581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68581)
+Источник: [gumbo.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-138) · [Адаптер LMX: document.lm2:69352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69352) · [gumbo.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-142) · [Адаптер LMX: document.lm2:69352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69352)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:142 (gumbo: gumbo_vector_index_of)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-142) · [Адаптер LMX: document.lm2:68581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68581)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: gumbo.h:142 (gumbo: gumbo_vector_index_of)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-142) · [Адаптер LMX: document.lm2:69352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69352)

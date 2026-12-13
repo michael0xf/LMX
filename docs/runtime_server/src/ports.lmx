@@ -13,21 +13,21 @@ LmxServerPortThrows:
 
 LmxServerPrepareTextAPI :: ([]char: source; @: scope; return: @LmxServerStage; throws: copy(@LmxServerPortThrows))
 
-LmxServerPrepareGraphAPI :: (@: graph; @: scope; return: @LmxServerStage; throws: copy(@LmxServerPortThrows))
+LmxServerPrepareGraphAPI :: (@: graph scope; return: @LmxServerStage; throws: copy(@LmxServerPortThrows))
 
 LmxServerExecuteAPI :: (@: prepared; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
 
 LmxServerPresentAPI :: (@LmxServerReceipt: receipt; return: []char; throws: copy(@LmxServerPortThrows))
 
-LmxServerInspectAPI :: (@: scope; @: target; @: projection; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
+LmxServerInspectAPI :: (@: scope target projection; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
 
-LmxServerInsertAPI :: (@: scope; @: target; @: source; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
+LmxServerInsertAPI :: (@: scope target source; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
 
-LmxServerCopyToAPI :: (@: scope; @: target; @: source; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
+LmxServerCopyToAPI :: (@: scope target source; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
 
-LmxServerStepAPI :: (@: scope; @: execution; []char: action; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
+LmxServerStepAPI :: (@: scope execution; []char: action; return: @LmxServerReceipt; throws: copy(@LmxServerPortThrows))
 
-LmxServerAdmitHandlerAPI :: (@: candidate; @: scope; return: @LmxServerHandlerAPI; throws: copy(@LmxServerPortThrows))
+LmxServerAdmitHandlerAPI :: (@: candidate scope; return: @LmxServerHandlerAPI; throws: copy(@LmxServerPortThrows))
 
 # prepareText uses sys\fromLmx, producing the ordinary clean graph suitable for
 # compilation, then the common command preparation and admission mechanism.

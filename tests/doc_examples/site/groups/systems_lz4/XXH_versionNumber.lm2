@@ -1,2 +1,2 @@
-uint: versionCode archive\lz4\XXH_versionNumber()
-int: sameVersion versionCode = expectedVersion
+uint: versionCode := archive\lz4\XXH_versionNumber()
+int: sameVersion := versionCode = expectedVersion

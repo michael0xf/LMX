@@ -2,6 +2,6 @@ BetweenLetters:
     const: @char: language
     return: int
     run:
-        text\unicode\libunibreak\utf32_t: left 97
-        text\unicode\libunibreak\utf32_t: right 98
+        text\unicode\libunibreak\utf32_t: left := 97
+        text\unicode\libunibreak\utf32_t: right := 98
         return: text\unicode\libunibreak\is_line_breakable(left right language)

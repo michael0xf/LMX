@@ -12,9 +12,9 @@ expression_slices__005_overlap_reverse	docs/spec/examples/expression_slices/READ
 expression_slices__006_group_rotation	docs/spec/examples/expression_slices/006_group_rotation.lm3	file	-	1
 expression_slices__006_group_rotation	docs/spec/examples/expression_slices/README.md	block	6	106
 expression_slices__007_pointer_neighbor	docs/spec/examples/expression_slices/007_pointer_neighbor.lm3	file	-	1
-expression_slices__007_pointer_neighbor	docs/spec/examples/expression_slices/README.md	block	7	120
+expression_slices__007_pointer_neighbor	docs/spec/examples/expression_slices/README.md	block	7	121
 expression_slices__008_nested_conditional	docs/spec/examples/expression_slices/008_nested_conditional.lm3	file	-	1
-expression_slices__008_nested_conditional	docs/spec/examples/expression_slices/README.md	block	8	132
+expression_slices__008_nested_conditional	docs/spec/examples/expression_slices/README.md	block	8	133
 expression_slices__009_conditional_bound	docs/spec/examples/expression_slices/009_conditional_bound.lm3	file	-	1
 expression_slices__009_conditional_bound	docs/spec/examples/expression_slices/README.md	block	9	143
 expression_slices__010_slice_zero_step	docs/spec/examples/expression_slices/010_slice_zero_step.lm3	file	-	1

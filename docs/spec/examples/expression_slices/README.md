@@ -107,9 +107,10 @@ GroupRotation:
     return: @
     run:
         throws: copy(@`:=`\throws)
-        int: a := 1
-        int: b := 2
-        int: c := 3
+        int:
+            a := 1
+            b := 2
+            c := 3
         (a b c) := (b c a)
         return: (a b c)
 ```
@@ -130,8 +131,7 @@ PointerNeighbor:
 
 ```lmx
 NestedConditional:
-    int: first
-    int: second
+    int: first second
     return: int
     run:
         return: first ? 10 : second ? 20 : 30

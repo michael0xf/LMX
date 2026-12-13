@@ -3,20 +3,15 @@
 
 C99SignatureData_media_miniaudio:
     d_009b9ec4676f2bdd57f8:
-        @BridgeAbi\Pointer: arg_pVTable
-        @BridgeAbi\Pointer: arg_pVTableUserData
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pDecoder
+        @BridgeAbi\Pointer: arg_pVTable arg_pVTableUserData arg_pConfig arg_pDecoder
         return: @BridgeAbi\NativeValue
     d_00a8075d287441803e24:
         @BridgeAbi\Pointer: arg_pDevice
         @BridgeAbi\NativeValue: arg_frameCount
-        @BridgeAbi\Pointer: arg_pFramesInInternalFormat
-        @BridgeAbi\Pointer: arg_pRB
+        @BridgeAbi\Pointer: arg_pFramesInInternalFormat arg_pRB
         return: @BridgeAbi\NativeValue
     d_00d44f65efad8376605e:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pData
+        @BridgeAbi\Pointer: arg_pUserData arg_pData
         size_t: arg_bytesToWrite
         return: @BridgeAbi\NativeValue
     d_012f456c7c0dacf1a8da:
@@ -31,15 +26,12 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pSemaphore
         return: @BridgeAbi\NativeValue
     d_016cfc4d31957b31cf30:
-        @BridgeAbi\Pointer: arg_pcm
-        @BridgeAbi\Pointer: arg_pfds
+        @BridgeAbi\Pointer: arg_pcm arg_pfds
         unsigned: arg_nfds
         @BridgeAbi\Pointer: arg_revents
         return: int
     d_01c36b54a940dab82cdb:
-        @BridgeAbi\Pointer: arg_grbuf
-        @BridgeAbi\Pointer: arg_scratch
-        @BridgeAbi\Pointer: arg_sfb
+        @BridgeAbi\Pointer: arg_grbuf arg_scratch arg_sfb
     d_01d540958fac1bdb1c1e:
         @BridgeAbi\Pointer: arg_bs
         @BridgeAbi\NativeValue: arg_streaminfoBitsPerSample
@@ -47,42 +39,26 @@ C99SignatureData_media_miniaudio:
         return: @BridgeAbi\NativeValue
     d_02a007da54c765590f6e:
         @BridgeAbi\Pointer: arg_pInit
-        @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Callback: arg_onSeek
-        @BridgeAbi\Callback: arg_onMeta
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pUserDataMD
+        @BridgeAbi\Callback: arg_onRead arg_onSeek arg_onMeta
+        @BridgeAbi\Pointer: arg_pUserData arg_pUserDataMD
         @BridgeAbi\NativeValue: arg_relaxed
         return: @BridgeAbi\NativeValue
     d_02a0ad2ab50dd038a52e:
-        @BridgeAbi\Pointer: arg_pcm
-        @BridgeAbi\Pointer: arg_params
-        @BridgeAbi\Pointer: arg_val
-        @BridgeAbi\Pointer: arg_dir
+        @BridgeAbi\Pointer: arg_pcm arg_params arg_val arg_dir
         return: int
     d_02af14b9981fae311306:
-        @BridgeAbi\Pointer: arg_pParser
-        @BridgeAbi\Pointer: arg_pBufferOut
+        @BridgeAbi\Pointer: arg_pParser arg_pBufferOut
         size_t: arg_bytesToRead
         @BridgeAbi\Pointer: arg_pCursor
         return: @BridgeAbi\NativeValue
     d_02dbfda57c977cca11fb:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pFilePath
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
-        @BridgeAbi\Pointer: arg_ppBackend
+        @BridgeAbi\Pointer: arg_pUserData arg_pFilePath arg_pConfig arg_pAllocationCallbacks arg_ppBackend
         return: @BridgeAbi\NativeValue
     d_03c82b7056b4e6586b12:
-        @BridgeAbi\Pointer: arg_pcm
-        @BridgeAbi\Pointer: arg_areas
-        @BridgeAbi\Pointer: arg_offset
-        @BridgeAbi\Pointer: arg_frames
+        @BridgeAbi\Pointer: arg_pcm arg_areas arg_offset arg_frames
         return: int
     d_03e31b20f86b37347606:
-        @BridgeAbi\Pointer: arg_pStream
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pAudioData
+        @BridgeAbi\Pointer: arg_pStream arg_pUserData arg_pAudioData
         i32: arg_numFrames
         return: i32
     d_03f5c791932bae095f80:
@@ -91,14 +67,11 @@ C99SignatureData_media_miniaudio:
     d_041c2040ca5f734401a1:
         @BridgeAbi\NativeValue: arg_cf
     d_04283e115da409eced5c:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pDataIn
+        @BridgeAbi\Pointer: arg_pUserData arg_pDataIn
         size_t: arg_bytesToWrite
         return: @BridgeAbi\NativeValue
     d_043340062e1bd9e4b104:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pActivateResult
-        @BridgeAbi\Pointer: arg_ppActivatedInterface
+        @BridgeAbi\Pointer: arg_pThis arg_pActivateResult arg_ppActivatedInterface
         return: @BridgeAbi\NativeValue
     d_046270bce5116f96cc63:
         @BridgeAbi\Pointer: arg_pMP3
@@ -113,25 +86,15 @@ C99SignatureData_media_miniaudio:
         return: @BridgeAbi\NativeValue
     d_05a7c3aeb9930179d2a1:
         @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\NativeValue: arg_bitsPerSample
-        @BridgeAbi\NativeValue: arg_count
-        @BridgeAbi\NativeValue: arg_riceParam
-        @BridgeAbi\NativeValue: arg_lpcOrder
-        @BridgeAbi\NativeValue: arg_lpcShift
-        @BridgeAbi\NativeValue: arg_lpcPrecision
-        @BridgeAbi\Pointer: arg_coefficients
-        @BridgeAbi\Pointer: arg_pSamplesOut
+        @BridgeAbi\NativeValue: arg_bitsPerSample arg_count arg_riceParam arg_lpcOrder arg_lpcShift arg_lpcPrecision
+        @BridgeAbi\Pointer: arg_coefficients arg_pSamplesOut
         return: @BridgeAbi\NativeValue
     d_05b2458a86ff3d5eefbe:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pMMDevice
-        @BridgeAbi\Pointer: arg_pAudioClient
-        @BridgeAbi\Pointer: arg_pInfo
+        @BridgeAbi\Pointer: arg_pContext arg_pMMDevice arg_pAudioClient arg_pInfo
         return: @BridgeAbi\NativeValue
     d_05f18e388843772baa4d:
         @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\NativeValue: arg_numFramesWritten
-        @BridgeAbi\NativeValue: arg_dwFlags
+        @BridgeAbi\NativeValue: arg_numFramesWritten arg_dwFlags
         return: @BridgeAbi\NativeValue
     d_0683406f3ecac2732faa:
         size_t: arg_sz
@@ -144,23 +107,16 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_category
         return: @BridgeAbi\NativeValue
     d_07698cf48a5cb74d8ecd:
-        @BridgeAbi\Pointer: arg_pWav
-        @BridgeAbi\Pointer: arg_pFile
-        @BridgeAbi\Pointer: arg_pFormat
-        @BridgeAbi\NativeValue: arg_totalSampleCount
-        @BridgeAbi\NativeValue: arg_isSequential
+        @BridgeAbi\Pointer: arg_pWav arg_pFile arg_pFormat
+        @BridgeAbi\NativeValue: arg_totalSampleCount arg_isSequential
         @BridgeAbi\Pointer: arg_pAllocationCallbacks
         return: @BridgeAbi\NativeValue
     d_07f260b893b38b85e000:
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pHeap
-        @BridgeAbi\Pointer: arg_pBPF
+        @BridgeAbi\Pointer: arg_pConfig arg_pHeap arg_pBPF
         @BridgeAbi\NativeValue: arg_isNew
         return: @BridgeAbi\NativeValue
     d_087f5d471852e31dac8b:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pCallbacks
+        @BridgeAbi\Pointer: arg_pContext arg_pConfig arg_pCallbacks
         return: @BridgeAbi\NativeValue
     d_08896be2c6da41363a8c:
         return: @BridgeAbi\NativeValue
@@ -168,8 +124,7 @@ C99SignatureData_media_miniaudio:
         i32: arg_resultAA
         return: @BridgeAbi\NativeValue
     d_09174e6e52a36988a8bb:
-        @BridgeAbi\Pointer: arg_oggbs
-        @BridgeAbi\Pointer: arg_pBytesRemainingInSeg
+        @BridgeAbi\Pointer: arg_oggbs arg_pBytesRemainingInSeg
         return: @BridgeAbi\NativeValue
     d_093faaff73d342a49c93:
         @BridgeAbi\Pointer: arg_pStream
@@ -177,12 +132,8 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pUserData
     d_09b1f575eed11ca3b2f7:
         @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\NativeValue: arg_count
-        @BridgeAbi\NativeValue: arg_riceParam
-        @BridgeAbi\NativeValue: arg_order
-        @BridgeAbi\NativeValue: arg_shift
-        @BridgeAbi\Pointer: arg_coefficients
-        @BridgeAbi\Pointer: arg_pSamplesOut
+        @BridgeAbi\NativeValue: arg_count arg_riceParam arg_order arg_shift
+        @BridgeAbi\Pointer: arg_coefficients arg_pSamplesOut
         return: @BridgeAbi\NativeValue
     d_0a6b925a0ee058475676:
         @BridgeAbi\Pointer: arg_pMP3
@@ -205,40 +156,32 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_seed
         return: @BridgeAbi\NativeValue
     d_0b3298eb120ac1952833:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pBackend
-        @BridgeAbi\NativeValue: arg_sampleRateIn
-        @BridgeAbi\NativeValue: arg_sampleRateOut
+        @BridgeAbi\Pointer: arg_pUserData arg_pBackend
+        @BridgeAbi\NativeValue: arg_sampleRateIn arg_sampleRateOut
         return: @BridgeAbi\NativeValue
     d_0b494976c1675dbd6dac:
         @BridgeAbi\Pointer: arg_pThis
         @BridgeAbi\NativeValue: arg_volume
         return: @BridgeAbi\NativeValue
     d_0b8747d08f88cac4069b:
-        @BridgeAbi\Pointer: arg_pDevice
-        @BridgeAbi\Pointer: arg_pFrames
+        @BridgeAbi\Pointer: arg_pDevice arg_pFrames
         @BridgeAbi\NativeValue: arg_frameCount
         @BridgeAbi\Pointer: arg_pFramesRead
         return: @BridgeAbi\NativeValue
     d_0b992d95e748c769335d:
-        float: arg_x
-        float: arg_y
-        float: arg_a
+        float: arg_x arg_y arg_a
         return: @BridgeAbi\NativeValue
     d_0bd6f489576203cbfd37:
         @BridgeAbi\Pointer: arg_pSemaphore
     d_0c12033912968c5e3d21:
-        @BridgeAbi\Pointer: arg_pParser
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Pointer: arg_pParser arg_pAllocationCallbacks
         return: @BridgeAbi\NativeValue
     d_0c208e56422ffd607b1e:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pCursor
+        @BridgeAbi\Pointer: arg_pUserData arg_pCursor
         return: @BridgeAbi\NativeValue
     d_0c3eb4db674cd3f32f62:
         @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\NativeValue: arg_pMainLoop
-        @BridgeAbi\NativeValue: arg_pPulseContext
+        @BridgeAbi\NativeValue: arg_pMainLoop arg_pPulseContext
         return: @BridgeAbi\NativeValue
     d_0c483acd7a70dc03276c:
         @BridgeAbi\NativeValue: arg_inObjectID
@@ -250,10 +193,8 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pContext
         @BridgeAbi\NativeValue: arg_deviceType
         @BridgeAbi\Pointer: arg_pDeviceID
-        @BridgeAbi\NativeValue: arg_loopbackProcessID
-        @BridgeAbi\NativeValue: arg_loopbackProcessExclude
-        @BridgeAbi\Pointer: arg_ppAudioClient
-        @BridgeAbi\Pointer: arg_ppDeviceInterface
+        @BridgeAbi\NativeValue: arg_loopbackProcessID arg_loopbackProcessExclude
+        @BridgeAbi\Pointer: arg_ppAudioClient arg_ppDeviceInterface
         return: @BridgeAbi\NativeValue
     d_0c9aaefc2294d4b75fb2:
         @BridgeAbi\Pointer: arg_pDataBufferNode
@@ -266,34 +207,26 @@ C99SignatureData_media_miniaudio:
     d_0cddaaabe28eba2f9a76:
         @BridgeAbi\Pointer: arg_pUserData
     d_0d45e07f2fc6b2e0c837:
-        @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\Pointer: arg_pSubframe
+        @BridgeAbi\Pointer: arg_bs arg_pSubframe
         return: @BridgeAbi\NativeValue
     d_0d7ac2043d5ab734c7e6:
         @BridgeAbi\NativeValue: arg_inObjectID
         @BridgeAbi\Pointer: arg_inAddress
         @BridgeAbi\NativeValue: arg_inQualifierDataSize
-        @BridgeAbi\Pointer: arg_inQualifierData
-        @BridgeAbi\Pointer: arg_ioDataSize
-        @BridgeAbi\Pointer: arg_outData
+        @BridgeAbi\Pointer: arg_inQualifierData arg_ioDataSize arg_outData
         return: @BridgeAbi\NativeValue
     d_0da52b4d5bba3654d4a0:
         @BridgeAbi\NativeValue: arg_inUnit
         return: @BridgeAbi\NativeValue
     d_0dcf62a1226e30695eaf:
-        @BridgeAbi\Pointer: arg_c
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_ss
-        @BridgeAbi\Pointer: arg_map
+        @BridgeAbi\Pointer: arg_c arg_name arg_ss arg_map
         return: @BridgeAbi\Pointer
     d_0df52febd978dce5184b:
-        @BridgeAbi\NativeValue: arg_container
-        @BridgeAbi\NativeValue: arg_chunkSize
+        @BridgeAbi\NativeValue: arg_container arg_chunkSize
         return: @BridgeAbi\NativeValue
     d_0e1df84ca06f5ba9b96c:
         @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\NativeValue: arg_dataFlow
-        @BridgeAbi\NativeValue: arg_dwStateMask
+        @BridgeAbi\NativeValue: arg_dataFlow arg_dwStateMask
         @BridgeAbi\Pointer: arg_ppDevices
         return: @BridgeAbi\NativeValue
     d_0e4c14c17c04c9b2c18b:
@@ -302,8 +235,7 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pPropKey
         return: @BridgeAbi\NativeValue
     d_0e58649236aafb2ef0a5:
-        @BridgeAbi\Pointer: arg_pPulseContext
-        @BridgeAbi\Pointer: arg_pInfo
+        @BridgeAbi\Pointer: arg_pPulseContext arg_pInfo
         int: arg_endOfList
         @BridgeAbi\Pointer: arg_pUserData
     d_0e666381d810f2483f9c:
@@ -329,19 +261,12 @@ C99SignatureData_media_miniaudio:
         return: @BridgeAbi\NativeValue
     d_0f155a2b0256ad7d04ca:
         @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\NativeValue: arg_shareMode
-        @BridgeAbi\NativeValue: arg_streamFlags
-        @BridgeAbi\NativeValue: arg_bufferDuration
-        @BridgeAbi\NativeValue: arg_periodicity
-        @BridgeAbi\Pointer: arg_pFormat
-        @BridgeAbi\Pointer: arg_pAudioSessionGuid
+        @BridgeAbi\NativeValue: arg_shareMode arg_streamFlags arg_bufferDuration arg_periodicity
+        @BridgeAbi\Pointer: arg_pFormat arg_pAudioSessionGuid
         return: @BridgeAbi\NativeValue
     d_0f31cd6455a76b08ffe6:
-        @BridgeAbi\NativeValue: arg_format
-        @BridgeAbi\NativeValue: arg_channels
-        @BridgeAbi\NativeValue: arg_sampleRate
-        @BridgeAbi\Pointer: arg_channelMap
-        @BridgeAbi\Pointer: arg_pDataFormat
+        @BridgeAbi\NativeValue: arg_format arg_channels arg_sampleRate
+        @BridgeAbi\Pointer: arg_channelMap arg_pDataFormat
         return: @BridgeAbi\NativeValue
     d_0f48c38b16cb19944f63:
         @BridgeAbi\Pointer: arg_pUserData
@@ -354,93 +279,65 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pResult
         return: @BridgeAbi\NativeValue
     d_1025bce204504d993580:
-        @BridgeAbi\Pointer: arg_params
-        @BridgeAbi\Pointer: arg_mask
+        @BridgeAbi\Pointer: arg_params arg_mask
     d_102915826c4f9a8cb217:
         @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\NativeValue: arg_deviceObjectID
-        @BridgeAbi\NativeValue: arg_deviceType
-        @BridgeAbi\Pointer: arg_pSampleRateRangesCount
-        @BridgeAbi\Pointer: arg_ppSampleRateRanges
+        @BridgeAbi\NativeValue: arg_deviceObjectID arg_deviceType
+        @BridgeAbi\Pointer: arg_pSampleRateRangesCount arg_ppSampleRateRanges
         return: @BridgeAbi\NativeValue
     d_1030f26eb013d314a672:
-        @BridgeAbi\Pointer: arg_s
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_nbytes
+        @BridgeAbi\Pointer: arg_s arg_data arg_nbytes
         return: int
     d_10611aef17768fd797b4:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pDeviceID
+        @BridgeAbi\Pointer: arg_pThis arg_pDeviceID
         @BridgeAbi\NativeValue: arg_dwNewState
         return: @BridgeAbi\NativeValue
     d_107573ce75ddc8513f49:
         @BridgeAbi\Pointer: arg_bs
         return: @BridgeAbi\NativeValue
     d_1087b653b6b9c7c3107f:
-        @BridgeAbi\Pointer: arg_pResampler
-        @BridgeAbi\Pointer: arg_pFramesIn
-        @BridgeAbi\Pointer: arg_pFrameCountIn
-        @BridgeAbi\Pointer: arg_pFramesOut
-        @BridgeAbi\Pointer: arg_pFrameCountOut
+        @BridgeAbi\Pointer: arg_pResampler arg_pFramesIn arg_pFrameCountIn arg_pFramesOut arg_pFrameCountOut
         return: @BridgeAbi\NativeValue
     d_11a72fae95284d542946:
         @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\NativeValue: arg_blockSize
-        @BridgeAbi\NativeValue: arg_subframeBitsPerSample
-        @BridgeAbi\NativeValue: arg_lpcOrder
-        @BridgeAbi\Pointer: arg_pDecodedSamplesS32
-        @BridgeAbi\Pointer: arg_pDecodedSamplesS64
+        @BridgeAbi\NativeValue: arg_blockSize arg_subframeBitsPerSample arg_lpcOrder
+        @BridgeAbi\Pointer: arg_pDecodedSamplesS32 arg_pDecodedSamplesS64
         return: @BridgeAbi\NativeValue
     d_12c281f012a0b6af7f3a:
-        @BridgeAbi\Pointer: arg_pcm
-        @BridgeAbi\Pointer: arg_buffer
+        @BridgeAbi\Pointer: arg_pcm arg_buffer
         @BridgeAbi\NativeValue: arg_size
         return: @BridgeAbi\NativeValue
     d_12dc26ddc20b50d498f1:
         @BridgeAbi\NativeValue: arg_result
         return: @BridgeAbi\NativeValue
     d_1315dafba4c0326a116f:
-        unsigned: arg_bits
-        unsigned: arg_bps
-        unsigned: arg_sig
-        unsigned: arg_le
-        unsigned: arg_msb
+        unsigned: arg_bits arg_bps arg_sig arg_le arg_msb
         return: @BridgeAbi\NativeValue
     d_140d65be33f9a2359d92:
-        @BridgeAbi\Pointer: arg_s
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_s arg_data
         size_t: arg_nbytes
         @BridgeAbi\Callback: arg_free_cb
         i64: arg_offset
         @BridgeAbi\NativeValue: arg_seek
         return: int
     d_14a609bbda3b1de1713b:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_dst
+        @BridgeAbi\Pointer: arg_pContext arg_dst
         size_t: arg_dstSize
         @BridgeAbi\Pointer: arg_src
         return: int
     d_14f0d9ef12664703f626:
-        @BridgeAbi\Pointer: arg_pcm
-        @BridgeAbi\Pointer: arg_params
-        @BridgeAbi\Pointer: arg_min
-        @BridgeAbi\Pointer: arg_mindir
-        @BridgeAbi\Pointer: arg_max
-        @BridgeAbi\Pointer: arg_maxdir
+        @BridgeAbi\Pointer: arg_pcm arg_params arg_min arg_mindir arg_max arg_maxdir
         return: int
     d_15105c6a1eb9276f4cd0:
         @BridgeAbi\Pointer: arg_s
         size_t: arg_nbytes
         @BridgeAbi\Pointer: arg_userdata
     d_15dc8db82c51ebfee303:
-        @BridgeAbi\Pointer: arg_pNodeGraph
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pHeapLayout
+        @BridgeAbi\Pointer: arg_pNodeGraph arg_pConfig arg_pHeapLayout
         return: @BridgeAbi\NativeValue
     d_15de32f8053ac06728e3:
         @BridgeAbi\NativeValue: arg_speakerConfig
-        @BridgeAbi\Pointer: arg_pChannelsOut
-        @BridgeAbi\Pointer: arg_pChannelMapOut
+        @BridgeAbi\Pointer: arg_pChannelsOut arg_pChannelMapOut
     d_16108487cadb3ef53f62:
         @BridgeAbi\Pointer: arg_bs
         size_t: arg_bitsToSeek
@@ -452,15 +349,13 @@ C99SignatureData_media_miniaudio:
         return: @BridgeAbi\Pointer
     d_16c0dae7afee92192cf2:
         @BridgeAbi\Pointer: arg_pLCG
-        @BridgeAbi\NativeValue: arg_lo
-        @BridgeAbi\NativeValue: arg_hi
+        @BridgeAbi\NativeValue: arg_lo arg_hi
         return: @BridgeAbi\NativeValue
     d_16c8e74e8aa37e5f8e33:
         unsigned: arg_x
         return: @BridgeAbi\NativeValue
     d_176d161f1bac4e323af3:
-        @BridgeAbi\Pointer: arg_pPulseContext
-        @BridgeAbi\Pointer: arg_pSourceInfo
+        @BridgeAbi\Pointer: arg_pPulseContext arg_pSourceInfo
         int: arg_endOfList
         @BridgeAbi\Pointer: arg_pUserData
     d_179856b727ba055f699f:
@@ -469,19 +364,15 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pUserData
     d_17a75ed50f5dd36be994:
         @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\NativeValue: arg_pMainLoop
-        @BridgeAbi\NativeValue: arg_pPulseContext
-        @BridgeAbi\Pointer: arg_pDeviceName
-        @BridgeAbi\Pointer: arg_pSourceInfo
+        @BridgeAbi\NativeValue: arg_pMainLoop arg_pPulseContext
+        @BridgeAbi\Pointer: arg_pDeviceName arg_pSourceInfo
         return: @BridgeAbi\NativeValue
     d_17cb77f03d200b3d6f88:
         @BridgeAbi\Pointer: arg_pMP3
         @BridgeAbi\NativeValue: arg_frameIndex
         return: @BridgeAbi\NativeValue
     d_17d2faf8ce16491f826b:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_port_name_pattern
-        @BridgeAbi\Pointer: arg_type_name_pattern
+        @BridgeAbi\Pointer: arg_client arg_port_name_pattern arg_type_name_pattern
         ulong: arg_flags
         return: @BridgeAbi\Pointer
     d_17f63bad2d14e7e3efea:
@@ -490,50 +381,35 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_src
         return: int
     d_1846e1c7cebf320fef05:
-        @BridgeAbi\NativeValue: arg_sizeInFrames
-        @BridgeAbi\NativeValue: arg_format
-        @BridgeAbi\NativeValue: arg_channels
-        @BridgeAbi\NativeValue: arg_layout
+        @BridgeAbi\NativeValue: arg_sizeInFrames arg_format arg_channels arg_layout
         @BridgeAbi\Pointer: arg_pAllocationCallbacks
         return: @BridgeAbi\Pointer
     d_187e1972e333130a1d7b:
         @BridgeAbi\Pointer: arg_pContext
         @BridgeAbi\NativeValue: arg_deviceType
-        @BridgeAbi\Pointer: arg_pInfo
-        @BridgeAbi\Pointer: arg_pUserData
+        @BridgeAbi\Pointer: arg_pInfo arg_pUserData
         return: @BridgeAbi\NativeValue
     d_19022fd15acea3949d42:
-        @BridgeAbi\Pointer: arg_pResourceManager
-        @BridgeAbi\Pointer: arg_pName
-        @BridgeAbi\Pointer: arg_pNameW
-        @BridgeAbi\Pointer: arg_pData
-        @BridgeAbi\NativeValue: arg_frameCount
-        @BridgeAbi\NativeValue: arg_format
-        @BridgeAbi\NativeValue: arg_channels
-        @BridgeAbi\NativeValue: arg_sampleRate
+        @BridgeAbi\Pointer: arg_pResourceManager arg_pName arg_pNameW arg_pData
+        @BridgeAbi\NativeValue: arg_frameCount arg_format arg_channels arg_sampleRate
         return: @BridgeAbi\NativeValue
     d_19098052011c55cf90df:
         @BridgeAbi\Pointer: arg_pParser
         @BridgeAbi\NativeValue: arg_stringSize
-        @BridgeAbi\Pointer: arg_ppString
-        @BridgeAbi\Pointer: arg_pStringLength
+        @BridgeAbi\Pointer: arg_ppString arg_pStringLength
         return: @BridgeAbi\NativeValue
     d_192d2f7358e5caf460cc:
-        @BridgeAbi\Pointer: arg_pResourceManager
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pDataSource
+        @BridgeAbi\Pointer: arg_pResourceManager arg_pConfig arg_pDataSource
         return: @BridgeAbi\NativeValue
     d_194b4fb140ec6d8c3901:
         @BridgeAbi\Pointer: arg_str
         return: @BridgeAbi\NativeValue
     d_1a0926ada01db36e9c6d:
-        @BridgeAbi\NativeValue: arg_periodSizeInFrames
-        @BridgeAbi\NativeValue: arg_periods
+        @BridgeAbi\NativeValue: arg_periodSizeInFrames arg_periods
         @BridgeAbi\Pointer: arg_ss
         return: @BridgeAbi\NativeValue
     d_1ab3cbe78ab16f3f7ea1:
-        @BridgeAbi\Pointer: arg_pResourceManager
-        @BridgeAbi\Pointer: arg_pDataBufferNode
+        @BridgeAbi\Pointer: arg_pResourceManager arg_pDataBufferNode
         return: @BridgeAbi\NativeValue
     d_1aca6be26927a12f5004:
         @BridgeAbi\Pointer: arg_pBuilder
@@ -543,15 +419,13 @@ C99SignatureData_media_miniaudio:
         return: @BridgeAbi\NativeValue
     d_1b21d401b393c0dcf377:
         @BridgeAbi\NativeValue: arg_encodedOffset
-        @BridgeAbi\Pointer: arg_pOffsetInBytes
-        @BridgeAbi\Pointer: arg_pOffsetLoopFlag
+        @BridgeAbi\Pointer: arg_pOffsetInBytes arg_pOffsetLoopFlag
         return: @BridgeAbi\NativeValue
     d_1b2aa279e7898342847f:
         @BridgeAbi\Pointer: arg_left
         int: arg_n
     d_1b950f72af678254c6b8:
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pWav
+        @BridgeAbi\Pointer: arg_pConfig arg_pWav
         return: @BridgeAbi\NativeValue
     d_1bcdbf626fa1d40138b3:
         @BridgeAbi\Pointer: arg_pLCG
@@ -568,13 +442,11 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pReader
         return: @BridgeAbi\NativeValue
     d_1c6c7f572dec0c74634f:
-        @BridgeAbi\Pointer: arg_pWav
-        @BridgeAbi\Pointer: arg_pMetadatas
+        @BridgeAbi\Pointer: arg_pWav arg_pMetadatas
         @BridgeAbi\NativeValue: arg_metadataCount
         return: @BridgeAbi\NativeValue
     d_1d159d8fe76a130f960d:
-        @BridgeAbi\Pointer: arg_pDevice
-        @BridgeAbi\Pointer: arg_pPCMFrames
+        @BridgeAbi\Pointer: arg_pDevice arg_pPCMFrames
         @BridgeAbi\NativeValue: arg_frameCount
         @BridgeAbi\Pointer: arg_pFramesRead
         return: @BridgeAbi\NativeValue
@@ -583,18 +455,13 @@ C99SignatureData_media_miniaudio:
         return: int
     d_1dfb5b78346f929ac8d3:
         @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_isLastBlock
-        @BridgeAbi\Pointer: arg_blockType
-        @BridgeAbi\Pointer: arg_blockSize
+        @BridgeAbi\Pointer: arg_pUserData arg_isLastBlock arg_blockType arg_blockSize
         return: @BridgeAbi\NativeValue
     d_1e668bb2249b0c81a0ee:
         @BridgeAbi\Pointer: arg_o
         return: @BridgeAbi\NativeValue
     d_1f02ebb55dfe08765ab0:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pCurrentPlayCursor
-        @BridgeAbi\Pointer: arg_pCurrentWriteCursor
+        @BridgeAbi\Pointer: arg_pThis arg_pCurrentPlayCursor arg_pCurrentWriteCursor
         return: @BridgeAbi\NativeValue
     d_1f47193c3f4c2fb4759a:
         @BridgeAbi\Pointer: arg_client
@@ -608,32 +475,22 @@ C99SignatureData_media_miniaudio:
     d_200b45f71fa437f69d4b:
         @BridgeAbi\Pointer: arg_left
         int: arg_n
-        float: arg_kl
-        float: arg_kr
+        float: arg_kl arg_kr
     d_20750a74bee9cbddae9e:
         @BridgeAbi\Pointer: arg_pFlac
-        @BridgeAbi\NativeValue: arg_frameCount
-        @BridgeAbi\NativeValue: arg_iFirstPCMFrame
+        @BridgeAbi\NativeValue: arg_frameCount arg_iFirstPCMFrame
         @BridgeAbi\Pointer: arg_pOutputSamples
     d_20c27cd98e62c7c37a77:
         @BridgeAbi\Pointer: arg_bs
         int: arg_n
         return: @BridgeAbi\NativeValue
     d_217056b338986d99385f:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pDSCBCaps
+        @BridgeAbi\Pointer: arg_pThis arg_pDSCBCaps
         return: @BridgeAbi\NativeValue
     d_21814d4af880f6eca525:
-        @BridgeAbi\Pointer: arg_pResourceManager
-        @BridgeAbi\Pointer: arg_pFilePath
-        @BridgeAbi\Pointer: arg_pFilePathW
-        @BridgeAbi\NativeValue: arg_hashedName32
-        @BridgeAbi\NativeValue: arg_flags
-        @BridgeAbi\Pointer: arg_pExistingData
-        @BridgeAbi\Pointer: arg_pInitFence
-        @BridgeAbi\Pointer: arg_pDoneFence
-        @BridgeAbi\Pointer: arg_pInitNotification
-        @BridgeAbi\Pointer: arg_ppDataBufferNode
+        @BridgeAbi\Pointer: arg_pResourceManager arg_pFilePath arg_pFilePathW
+        @BridgeAbi\NativeValue: arg_hashedName32 arg_flags
+        @BridgeAbi\Pointer: arg_pExistingData arg_pInitFence arg_pDoneFence arg_pInitNotification arg_ppDataBufferNode
         return: @BridgeAbi\NativeValue
     d_21c6b2870b11e8b6b595:
         @BridgeAbi\Pointer: arg_pThis
@@ -652,8 +509,7 @@ C99SignatureData_media_miniaudio:
         return: @BridgeAbi\NativeValue
     d_22f7bb97c30edfe071ec:
         @BridgeAbi\NativeValue: arg_ditherMode
-        float: arg_ditherMin
-        float: arg_ditherMax
+        float: arg_ditherMin arg_ditherMax
         return: @BridgeAbi\NativeValue
     d_232657044be9df98eebc:
         @BridgeAbi\Pointer: arg_bs
@@ -668,65 +524,45 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pChannelMapIn
         @BridgeAbi\NativeValue: arg_channelsIn
         @BridgeAbi\Pointer: arg_pChannelMapOut
-        @BridgeAbi\NativeValue: arg_channelsOut
-        @BridgeAbi\NativeValue: arg_mode
+        @BridgeAbi\NativeValue: arg_channelsOut arg_mode
         return: @BridgeAbi\NativeValue
     d_23e8b55f4151abb28190:
-        @BridgeAbi\Pointer: arg_pDecoder
-        @BridgeAbi\Pointer: arg_pCursor
+        @BridgeAbi\Pointer: arg_pDecoder arg_pCursor
         return: @BridgeAbi\NativeValue
     d_24175ed687f701ca9885:
-        @BridgeAbi\NativeValue: arg_order
-        @BridgeAbi\NativeValue: arg_shift
-        @BridgeAbi\Pointer: arg_coefficients
-        @BridgeAbi\Pointer: arg_pDecodedSamples
+        @BridgeAbi\NativeValue: arg_order arg_shift
+        @BridgeAbi\Pointer: arg_coefficients arg_pDecodedSamples
         return: @BridgeAbi\NativeValue
     d_247b1e2f83a533bbfcd3:
         @BridgeAbi\Pointer: arg_data
         return: @BridgeAbi\NativeValue
     d_249b6fbc89f98b92be9e:
-        @BridgeAbi\Pointer: arg_h1
-        @BridgeAbi\Pointer: arg_h2
+        @BridgeAbi\Pointer: arg_h1 arg_h2
         return: int
     d_252f04b691d687300688:
         @BridgeAbi\NativeValue: arg_inUnit
-        @BridgeAbi\Pointer: arg_ioActionFlags
-        @BridgeAbi\Pointer: arg_inTimeStamp
-        @BridgeAbi\NativeValue: arg_inOutputBusNumber
-        @BridgeAbi\NativeValue: arg_inNumberFrames
+        @BridgeAbi\Pointer: arg_ioActionFlags arg_inTimeStamp
+        @BridgeAbi\NativeValue: arg_inOutputBusNumber arg_inNumberFrames
         @BridgeAbi\Pointer: arg_ioData
         return: @BridgeAbi\NativeValue
     d_25857fa1c9b550f17da2:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_ppData
-        @BridgeAbi\Pointer: arg_pNumFramesToRead
-        @BridgeAbi\Pointer: arg_pFlags
-        @BridgeAbi\Pointer: arg_pDevicePosition
-        @BridgeAbi\Pointer: arg_pQPCPosition
+        @BridgeAbi\Pointer: arg_pThis arg_ppData arg_pNumFramesToRead arg_pFlags arg_pDevicePosition arg_pQPCPosition
         return: @BridgeAbi\NativeValue
     d_25971552960ab4ce6fb2:
         @BridgeAbi\NativeValue: arg_inputPreset
         return: i32
     d_25fdb424855709bd548c:
-        @BridgeAbi\Pointer: arg_pResourceManager
-        @BridgeAbi\Pointer: arg_pDataBufferNode
-        @BridgeAbi\Pointer: arg_pName
-        @BridgeAbi\Pointer: arg_pNameW
+        @BridgeAbi\Pointer: arg_pResourceManager arg_pDataBufferNode arg_pName arg_pNameW
         return: @BridgeAbi\NativeValue
     d_26686ae8706b78118792:
         int: arg_result
         return: @BridgeAbi\NativeValue
     d_266d24a352383e8cdcfc:
-        @BridgeAbi\Pointer: arg_pDataSource
-        @BridgeAbi\Pointer: arg_pFormat
-        @BridgeAbi\Pointer: arg_pChannels
-        @BridgeAbi\Pointer: arg_pSampleRate
-        @BridgeAbi\Pointer: arg_pChannelMap
+        @BridgeAbi\Pointer: arg_pDataSource arg_pFormat arg_pChannels arg_pSampleRate arg_pChannelMap
         size_t: arg_channelMapCap
         return: @BridgeAbi\NativeValue
     d_26b6d07d1042f66663be:
-        @BridgeAbi\Pointer: arg_c
-        @BridgeAbi\Pointer: arg_name
+        @BridgeAbi\Pointer: arg_c arg_name
         @BridgeAbi\Callback: arg_cb
         @BridgeAbi\Pointer: arg_userdata
         return: @BridgeAbi\Pointer
@@ -736,13 +572,10 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_numMetadata
         return: @BridgeAbi\NativeValue
     d_2856fcd1c054a2d86198:
-        @BridgeAbi\Pointer: arg_pcm
-        @BridgeAbi\Pointer: arg_params
-        @BridgeAbi\Pointer: arg_format
+        @BridgeAbi\Pointer: arg_pcm arg_params arg_format
         return: int
     d_285ddb3e02d5f318f427:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pDSCaps
+        @BridgeAbi\Pointer: arg_pThis arg_pDSCaps
         return: @BridgeAbi\NativeValue
     d_28866519c4ffb35007bb:
         @BridgeAbi\Pointer: arg_pWav
@@ -752,19 +585,13 @@ C99SignatureData_media_miniaudio:
         unsigned: arg_prevState
         return: @BridgeAbi\NativeValue
     d_28ea5ce8836fdda3c66f:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pApplicationName
-        @BridgeAbi\Pointer: arg_pServerName
+        @BridgeAbi\Pointer: arg_pContext arg_pApplicationName arg_pServerName
         @BridgeAbi\NativeValue: arg_tryAutoSpawn
-        @BridgeAbi\Pointer: arg_ppMainLoop
-        @BridgeAbi\Pointer: arg_ppPulseContext
+        @BridgeAbi\Pointer: arg_ppMainLoop arg_ppPulseContext
         return: @BridgeAbi\NativeValue
     d_292a611ce396952bd716:
-        @BridgeAbi\Pointer: arg_pFramesOut
-        @BridgeAbi\Pointer: arg_pFramesIn
-        @BridgeAbi\Pointer: arg_pChannelMapIn
-        @BridgeAbi\NativeValue: arg_channelsIn
-        @BridgeAbi\NativeValue: arg_frameCount
+        @BridgeAbi\Pointer: arg_pFramesOut arg_pFramesIn arg_pChannelMapIn
+        @BridgeAbi\NativeValue: arg_channelsIn arg_frameCount
         return: @BridgeAbi\NativeValue
     d_29a2005a2e2b1177b1c1:
         @BridgeAbi\Pointer: arg_pUserData
@@ -776,46 +603,30 @@ C99SignatureData_media_miniaudio:
         i32: arg_format
     d_2a837afb3b3eeb818a78:
         @BridgeAbi\Pointer: arg_pResampler
-        @BridgeAbi\NativeValue: arg_oldSampleRateOut
-        @BridgeAbi\NativeValue: arg_newSampleRateOut
+        @BridgeAbi\NativeValue: arg_oldSampleRateOut arg_newSampleRateOut
     d_2a9a52155bb047c300ae:
         @BridgeAbi\Pointer: arg_pMP3
         @BridgeAbi\NativeValue: arg_frameOffset
         return: @BridgeAbi\NativeValue
     d_2accd5f36ca8f6e38f3c:
         @BridgeAbi\Pointer: arg_pEncoder
-        @BridgeAbi\NativeValue: arg_offset
-        @BridgeAbi\NativeValue: arg_origin
+        @BridgeAbi\NativeValue: arg_offset arg_origin
         return: @BridgeAbi\NativeValue
     d_2b1383fa836f58b38906:
-        @BridgeAbi\Pointer: arg_pEngineNode
-        @BridgeAbi\Pointer: arg_ppFramesIn
-        @BridgeAbi\Pointer: arg_pFrameCountIn
-        @BridgeAbi\Pointer: arg_ppFramesOut
-        @BridgeAbi\Pointer: arg_pFrameCountOut
+        @BridgeAbi\Pointer: arg_pEngineNode arg_ppFramesIn arg_pFrameCountIn arg_ppFramesOut arg_pFrameCountOut
     d_2b44f4efa5ec540d549c:
         @BridgeAbi\Pointer: arg_p
-        size_t: arg_szNew
-        size_t: arg_szOld
+        size_t: arg_szNew arg_szOld
         @BridgeAbi\Pointer: arg_pAllocationCallbacks
         return: @BridgeAbi\Pointer
     d_2bf9f3c2933bbdc7b202:
         @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pHeader
-        @BridgeAbi\Pointer: arg_pBytesRead
-        @BridgeAbi\Pointer: arg_pCRC32
+        @BridgeAbi\Pointer: arg_pUserData arg_pHeader arg_pBytesRead arg_pCRC32
         return: @BridgeAbi\NativeValue
     d_2c3f47d63dbb2a3192e3:
         @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\NativeValue: arg_bitsPerSample
-        @BridgeAbi\NativeValue: arg_count
-        @BridgeAbi\NativeValue: arg_unencodedBitsPerSample
-        @BridgeAbi\NativeValue: arg_lpcOrder
-        @BridgeAbi\NativeValue: arg_lpcShift
-        @BridgeAbi\NativeValue: arg_lpcPrecision
-        @BridgeAbi\Pointer: arg_coefficients
-        @BridgeAbi\Pointer: arg_pSamplesOut
+        @BridgeAbi\NativeValue: arg_bitsPerSample arg_count arg_unencodedBitsPerSample arg_lpcOrder arg_lpcShift arg_lpcPrecision
+        @BridgeAbi\Pointer: arg_coefficients arg_pSamplesOut
         return: @BridgeAbi\NativeValue
     d_2c62c1b6dcdf90d0fb9b:
         @BridgeAbi\Pointer: arg_pDevice
@@ -824,11 +635,8 @@ C99SignatureData_media_miniaudio:
         return: @BridgeAbi\NativeValue
     d_2c7e8975cf30a181edab:
         @BridgeAbi\Pointer: arg_pFlac
-        @BridgeAbi\NativeValue: arg_frameCount
-        @BridgeAbi\NativeValue: arg_unusedBitsPerSample
-        @BridgeAbi\Pointer: arg_pInputSamples0
-        @BridgeAbi\Pointer: arg_pInputSamples1
-        @BridgeAbi\Pointer: arg_pOutputSamples
+        @BridgeAbi\NativeValue: arg_frameCount arg_unusedBitsPerSample
+        @BridgeAbi\Pointer: arg_pInputSamples0 arg_pInputSamples1 arg_pOutputSamples
         return: @BridgeAbi\NativeValue
     d_2c8fc83cac0b4bc10b6f:
         @BridgeAbi\Pointer: arg_pConfig
@@ -836,16 +644,12 @@ C99SignatureData_media_miniaudio:
     d_2cda89079fd2cb7cedcc:
         @BridgeAbi\NativeValue: arg_theString
         @BridgeAbi\Pointer: arg_buffer
-        @BridgeAbi\NativeValue: arg_bufferSize
-        @BridgeAbi\NativeValue: arg_encoding
+        @BridgeAbi\NativeValue: arg_bufferSize arg_encoding
         return: @BridgeAbi\NativeValue
     d_2cfdaec0b84297770ff8:
         @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\NativeValue: arg_blockSize
-        @BridgeAbi\NativeValue: arg_bitsPerSample
-        @BridgeAbi\NativeValue: arg_lpcOrder
-        @BridgeAbi\Pointer: arg_pDecodedSamplesS32
-        @BridgeAbi\Pointer: arg_pDecodedSamplesS64
+        @BridgeAbi\NativeValue: arg_blockSize arg_bitsPerSample arg_lpcOrder
+        @BridgeAbi\Pointer: arg_pDecodedSamplesS32 arg_pDecodedSamplesS64
         return: @BridgeAbi\NativeValue
     d_2d0e3d0070e50f037c8e:
         @BridgeAbi\Pointer: arg_c
@@ -860,35 +664,23 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pInputBus
         return: @BridgeAbi\NativeValue
     d_2db5fe45199890f05bc7:
-        @BridgeAbi\Pointer: arg_pDataSource
-        @BridgeAbi\Pointer: arg_ppFramesOut
-        @BridgeAbi\Pointer: arg_pFrameCount
+        @BridgeAbi\Pointer: arg_pDataSource arg_ppFramesOut arg_pFrameCount
         return: @BridgeAbi\NativeValue
     d_2dd9b660730b781d4719:
-        @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Callback: arg_onSeek
-        @BridgeAbi\Callback: arg_onTell
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pDecoder
+        @BridgeAbi\Callback: arg_onRead arg_onSeek arg_onTell
+        @BridgeAbi\Pointer: arg_pUserData arg_pConfig arg_pDecoder
         return: @BridgeAbi\NativeValue
     d_2e583121e958c5b45472:
-        @BridgeAbi\Pointer: arg_pFilePath
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pDecoder
+        @BridgeAbi\Pointer: arg_pFilePath arg_pConfig arg_pDecoder
         return: @BridgeAbi\NativeValue
     d_2e70ab35316842ea418a:
-        @BridgeAbi\Pointer: arg_pStream
-        @BridgeAbi\Pointer: arg_pUserData
+        @BridgeAbi\Pointer: arg_pStream arg_pUserData
     d_2f1d9bf5895b2e081196:
-        @BridgeAbi\Pointer: arg_params
-        @BridgeAbi\Pointer: arg_rate
-        @BridgeAbi\Pointer: arg_dir
+        @BridgeAbi\Pointer: arg_params arg_rate arg_dir
         return: int
     d_2f77498a215950c4558d:
         @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\NativeValue: arg_dataFlow
-        @BridgeAbi\NativeValue: arg_role
+        @BridgeAbi\NativeValue: arg_dataFlow arg_role
         @BridgeAbi\Pointer: arg_pDefaultDeviceID
         return: @BridgeAbi\NativeValue
     d_3082e1ff67ead6a167dd:
@@ -896,78 +688,58 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_isLooping
         return: @BridgeAbi\NativeValue
     d_3098fad1f9119b4dc6e3:
-        @BridgeAbi\NativeValue: arg_audioContext
-        @BridgeAbi\NativeValue: arg_success
+        @BridgeAbi\NativeValue: arg_audioContext arg_success
         @BridgeAbi\Pointer: arg_pUserData
     d_30ef4a0300915214ce81:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pBackend
+        @BridgeAbi\Pointer: arg_pUserData arg_pBackend
         @BridgeAbi\NativeValue: arg_outputFrameCount
         @BridgeAbi\Pointer: arg_pInputFrameCount
         return: @BridgeAbi\NativeValue
     d_3108287b37ef9c50b114:
         @BridgeAbi\Pointer: arg_pContext
         @BridgeAbi\NativeValue: arg_shareMode
-        @BridgeAbi\Pointer: arg_pDeviceID
-        @BridgeAbi\Pointer: arg_ppDirectSoundCapture
+        @BridgeAbi\Pointer: arg_pDeviceID arg_ppDirectSoundCapture
         return: @BridgeAbi\NativeValue
     d_3120616c5cf74ea936f1:
         @BridgeAbi\Pointer: arg_pGainer
     d_3150987dca0cfd17f94a:
         @BridgeAbi\Pointer: arg_pDevice
-        @BridgeAbi\NativeValue: arg_sizeInFrames
-        @BridgeAbi\NativeValue: arg_format
-        @BridgeAbi\NativeValue: arg_channels
-        @BridgeAbi\NativeValue: arg_layout
+        @BridgeAbi\NativeValue: arg_sizeInFrames arg_format arg_channels arg_layout
         return: @BridgeAbi\NativeValue
     d_3157c57741de3903fd37:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pBufferOut
+        @BridgeAbi\Pointer: arg_pUserData arg_pBufferOut
         size_t: arg_bytesToRead
         return: size_t
     d_3166eca6f5486ade3983:
-        @BridgeAbi\Pointer: arg_pDevice
-        @BridgeAbi\Pointer: arg_pConfig
+        @BridgeAbi\Pointer: arg_pDevice arg_pConfig
         @BridgeAbi\NativeValue: arg_deviceType
-        @BridgeAbi\Pointer: arg_pDescriptor
-        @BridgeAbi\Pointer: arg_ppStream
+        @BridgeAbi\Pointer: arg_pDescriptor arg_ppStream
         return: @BridgeAbi\NativeValue
     d_31a7652313b9ca75f566:
         @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\NativeValue: arg_streamFlags
-        @BridgeAbi\NativeValue: arg_periodInFrames
-        @BridgeAbi\Pointer: arg_pFormat
-        @BridgeAbi\Pointer: arg_pAudioSessionGUID
+        @BridgeAbi\NativeValue: arg_streamFlags arg_periodInFrames
+        @BridgeAbi\Pointer: arg_pFormat arg_pAudioSessionGUID
         return: @BridgeAbi\NativeValue
     d_321184d30a901f0ef333:
         @BridgeAbi\Pointer: arg_pContext
         @BridgeAbi\NativeValue: arg_deviceType
-        @BridgeAbi\Pointer: arg_pDeviceID
-        @BridgeAbi\Pointer: arg_pDeviceObjectID
+        @BridgeAbi\Pointer: arg_pDeviceID arg_pDeviceObjectID
         return: @BridgeAbi\NativeValue
     d_32165e6f60fb74b36b2c:
         @BridgeAbi\Pointer: arg_pSound
         @BridgeAbi\NativeValue: arg_atEnd
     d_32dc9b261b02bc06a785:
-        float: arg_x0
-        float: arg_x1
-        float: arg_x2
+        float: arg_x0 arg_x1 arg_x2
         @BridgeAbi\Pointer: arg_dst
     d_32e37b46f70ccb544244:
         @BridgeAbi\Pointer: arg_pcm
-        @BridgeAbi\NativeValue: arg_offset
-        @BridgeAbi\NativeValue: arg_frames
+        @BridgeAbi\NativeValue: arg_offset arg_frames
         return: @BridgeAbi\NativeValue
     d_32ebd1f84724aabcb15d:
-        float: arg_distance
-        float: arg_minDistance
-        float: arg_maxDistance
-        float: arg_rolloff
+        float: arg_distance arg_minDistance arg_maxDistance arg_rolloff
         return: float
     d_331da531b92a6a687591:
-        @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\Pointer: arg_pba
-        @BridgeAbi\Pointer: arg_scfcod
+        @BridgeAbi\Pointer: arg_bs arg_pba arg_scfcod
         int: arg_bands
         @BridgeAbi\Pointer: arg_scf
     d_339d5d117353cb93a909:
@@ -979,19 +751,14 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_deviceType
         return: @BridgeAbi\Pointer
     d_340f83d096c35a54259d:
-        @BridgeAbi\NativeValue: arg_crc
-        @BridgeAbi\NativeValue: arg_data
+        @BridgeAbi\NativeValue: arg_crc arg_data
         return: @BridgeAbi\NativeValue
     d_343e713a9b9eae2edb70:
-        @BridgeAbi\Pointer: arg_qmf_state
-        @BridgeAbi\Pointer: arg_grbuf
-        int: arg_nbands
-        int: arg_nch
-        @BridgeAbi\Pointer: arg_pcm
-        @BridgeAbi\Pointer: arg_lins
+        @BridgeAbi\Pointer: arg_qmf_state arg_grbuf
+        int: arg_nbands arg_nch
+        @BridgeAbi\Pointer: arg_pcm arg_lins
     d_343e83734df1b2ec1392:
-        @BridgeAbi\Pointer: arg_pcm
-        @BridgeAbi\Pointer: arg_name
+        @BridgeAbi\Pointer: arg_pcm arg_name
         @BridgeAbi\NativeValue: arg_stream
         int: arg_mode
         return: int
@@ -999,35 +766,27 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pInputBus
         return: @BridgeAbi\Pointer
     d_34572f9379fc4a1b8d50:
-        @BridgeAbi\NativeValue: arg_toc
-        @BridgeAbi\NativeValue: arg_refcount
+        @BridgeAbi\NativeValue: arg_toc arg_refcount
         return: @BridgeAbi\NativeValue
     d_34bb3c199a3c7a0ea0eb:
         int: arg_card
-        @BridgeAbi\Pointer: arg_iface
-        @BridgeAbi\Pointer: arg_hints
+        @BridgeAbi\Pointer: arg_iface arg_hints
         return: int
     d_34f057bb9d05ddcf4bc0:
         @BridgeAbi\Pointer: arg_grbuf
     d_3586fe585ccd53861ef4:
-        @BridgeAbi\Pointer: arg_pDevice
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pDescriptor
+        @BridgeAbi\Pointer: arg_pDevice arg_pConfig arg_pDescriptor
         @BridgeAbi\NativeValue: arg_deviceType
         return: @BridgeAbi\NativeValue
     d_359d1408a274c735fb34:
         @BridgeAbi\Pointer: arg_pSamples
-        @BridgeAbi\NativeValue: arg_sampleCount
-        @BridgeAbi\NativeValue: arg_bytesPerSample
+        @BridgeAbi\NativeValue: arg_sampleCount arg_bytesPerSample
         return: @BridgeAbi\NativeValue
     d_35ac0922fc0850508463:
-        double: arg_time
-        double: arg_amplitude
+        double: arg_time arg_amplitude
         return: float
     d_35fe5d7a99f5030cbe77:
-        @BridgeAbi\Pointer: arg_params
-        @BridgeAbi\Pointer: arg_val
-        @BridgeAbi\Pointer: arg_dir
+        @BridgeAbi\Pointer: arg_params arg_val arg_dir
         return: int
     d_372c78a0e0afd0d98da6:
         @BridgeAbi\Pointer: arg_c
@@ -1037,54 +796,41 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pPositionNotifies
         return: @BridgeAbi\NativeValue
     d_3780f0f904c52a54205d:
-        @BridgeAbi\Pointer: arg_pDevice
-        @BridgeAbi\Pointer: arg_pAudioClient
-        @BridgeAbi\Pointer: arg_pFrameCount
+        @BridgeAbi\Pointer: arg_pDevice arg_pAudioClient arg_pFrameCount
         return: @BridgeAbi\NativeValue
     d_37812a4899fdb6279764:
         @BridgeAbi\Pointer: arg_pDataStream
         @BridgeAbi\NativeValue: arg_pageIndex
     d_378574f4a9a501c98415:
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pHeap
-        @BridgeAbi\Pointer: arg_pHPF
+        @BridgeAbi\Pointer: arg_pConfig arg_pHeap arg_pHPF
         @BridgeAbi\NativeValue: arg_isNew
         return: @BridgeAbi\NativeValue
     d_379cd0f72bd149494f94:
-        @BridgeAbi\NativeValue: arg_channelMask
-        @BridgeAbi\NativeValue: arg_channels
+        @BridgeAbi\NativeValue: arg_channelMask arg_channels
         @BridgeAbi\Pointer: arg_pChannelMap
     d_37f65f3cf7567fad5ad1:
         @BridgeAbi\Pointer: arg_oggbs
-        @BridgeAbi\NativeValue: arg_offset
-        @BridgeAbi\NativeValue: arg_origin
+        @BridgeAbi\NativeValue: arg_offset arg_origin
         return: @BridgeAbi\NativeValue
     d_381228d5038f489342a0:
-        @BridgeAbi\Pointer: arg_pcm
-        @BridgeAbi\Pointer: arg_pfds
+        @BridgeAbi\Pointer: arg_pcm arg_pfds
         unsigned: arg_space
         return: int
     d_382a622f40254ec4b0e7:
-        @BridgeAbi\NativeValue: arg_inUnit
-        @BridgeAbi\NativeValue: arg_inID
-        @BridgeAbi\NativeValue: arg_inProc
+        @BridgeAbi\NativeValue: arg_inUnit arg_inID arg_inProc
         @BridgeAbi\Pointer: arg_inProcUserData
         return: @BridgeAbi\NativeValue
     d_39797904c0e46d77a5a9:
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_src
+        @BridgeAbi\Pointer: arg_dst arg_src
         @BridgeAbi\NativeValue: arg_sizeInBytes
         return: @BridgeAbi\NativeValue
     d_397f7b69172cf1570df5:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pMMDevice
-        @BridgeAbi\Pointer: arg_pDefaultDeviceID
+        @BridgeAbi\Pointer: arg_pContext arg_pMMDevice arg_pDefaultDeviceID
         @BridgeAbi\NativeValue: arg_onlySimpleInfo
         @BridgeAbi\Pointer: arg_pInfo
         return: @BridgeAbi\NativeValue
     d_39987fcd6fbaf1abd76c:
-        @BridgeAbi\Pointer: arg_a
-        @BridgeAbi\Pointer: arg_b
+        @BridgeAbi\Pointer: arg_a arg_b
         return: @BridgeAbi\NativeValue
     d_39a6980e5ac8b5cd8c0e:
         @BridgeAbi\Pointer: arg_pThis
@@ -1106,8 +852,7 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Callback: arg_function
         @BridgeAbi\Pointer: arg_arg
     d_3b0c9b56f331366f498d:
-        @BridgeAbi\Pointer: arg_pOut
-        @BridgeAbi\Pointer: arg_pIn
+        @BridgeAbi\Pointer: arg_pOut arg_pIn
         size_t: arg_sampleCount
         unsigned: arg_bytesPerSample
         return: @BridgeAbi\NativeValue
@@ -1118,49 +863,34 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_channelsOut
         return: @BridgeAbi\NativeValue
     d_3b8a83277d0025dec4a3:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Pointer: arg_p arg_pAllocationCallbacks
     d_3bf5fc1fad5eb709ebd1:
-        @BridgeAbi\Pointer: arg_pDst
-        @BridgeAbi\Pointer: arg_pSrc
+        @BridgeAbi\Pointer: arg_pDst arg_pSrc
         return: @BridgeAbi\NativeValue
     d_3c3b0847cb58388ac8f5:
         @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\NativeValue: arg_bitsPerSample
-        @BridgeAbi\NativeValue: arg_count
-        @BridgeAbi\NativeValue: arg_unencodedBitsPerSample
-        @BridgeAbi\NativeValue: arg_lpcOrder
-        @BridgeAbi\NativeValue: arg_lpcShift
-        @BridgeAbi\Pointer: arg_coefficients
-        @BridgeAbi\Pointer: arg_pSamplesOut
+        @BridgeAbi\NativeValue: arg_bitsPerSample arg_count arg_unencodedBitsPerSample arg_lpcOrder arg_lpcShift
+        @BridgeAbi\Pointer: arg_coefficients arg_pSamplesOut
         return: @BridgeAbi\NativeValue
     d_3d08fa2085f15b0038d8:
         @BridgeAbi\Pointer: arg_dst
-        float: arg_expected
-        float: arg_replacement
+        float: arg_expected arg_replacement
         return: @BridgeAbi\NativeValue
     d_3d2f8391e4a0b3e2dc61:
         @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\NativeValue: arg_bitsPerSample
-        @BridgeAbi\NativeValue: arg_count
-        @BridgeAbi\NativeValue: arg_riceParam
-        @BridgeAbi\NativeValue: arg_lpcOrder
-        @BridgeAbi\NativeValue: arg_lpcShift
-        @BridgeAbi\Pointer: arg_coefficients
-        @BridgeAbi\Pointer: arg_pSamplesOut
+        @BridgeAbi\NativeValue: arg_bitsPerSample arg_count arg_riceParam arg_lpcOrder arg_lpcShift
+        @BridgeAbi\Pointer: arg_coefficients arg_pSamplesOut
         return: @BridgeAbi\NativeValue
     d_3d54089287037ddad53f:
         @BridgeAbi\Pointer: arg_pFramesOut
         @BridgeAbi\NativeValue: arg_channelsOut
         @BridgeAbi\Pointer: arg_pFramesIn
-        @BridgeAbi\NativeValue: arg_channelsIn
-        @BridgeAbi\NativeValue: arg_frameCount
+        @BridgeAbi\NativeValue: arg_channelsIn arg_frameCount
         @BridgeAbi\Pointer: arg_pShuffleTable
         @BridgeAbi\NativeValue: arg_format
         return: @BridgeAbi\NativeValue
     d_3de4fc92d2c8522f8dab:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pPropCount
+        @BridgeAbi\Pointer: arg_pThis arg_pPropCount
         return: @BridgeAbi\NativeValue
     d_3e607e2ed1acc43c8ba9:
         @BridgeAbi\Pointer: arg_pContext
@@ -1168,41 +898,33 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pOP
         return: @BridgeAbi\NativeValue
     d_3ede43e702334b1b2858:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pFormat
+        @BridgeAbi\Pointer: arg_pThis arg_pFormat
         @BridgeAbi\NativeValue: arg_dwSizeAllocated
         @BridgeAbi\Pointer: arg_pSizeWritten
         return: @BridgeAbi\NativeValue
     d_3f68154d3ec4164b96a0:
         @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\NativeValue: arg_dataFlow
-        @BridgeAbi\NativeValue: arg_role
+        @BridgeAbi\NativeValue: arg_dataFlow arg_role
         @BridgeAbi\Pointer: arg_ppEndpoint
         return: @BridgeAbi\NativeValue
     d_3fc79b50af16c112ac92:
         @BridgeAbi\NativeValue: arg_x
         return: @BridgeAbi\NativeValue
     d_406c11a29613ef4b3ad1:
-        @BridgeAbi\Pointer: arg_pLog
-        @BridgeAbi\Pointer: arg_filename
+        @BridgeAbi\Pointer: arg_pLog arg_filename
         return: @BridgeAbi\NativeValue
     d_4152e7ee1774409d23ed:
-        @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_bs arg_data
         int: arg_bytes
     d_41ef47596dedc3ad2f9e:
         @BridgeAbi\Pointer: arg_pcm
-        int: arg_err
-        int: arg_silent
+        int: arg_err arg_silent
         return: int
     d_42210357df1cd514317d:
         @BridgeAbi\NativeValue: arg_samplesPerSec
         return: @BridgeAbi\NativeValue
     d_4378ddcb9dbb65682813:
-        @BridgeAbi\NativeValue: arg_inUnit
-        @BridgeAbi\NativeValue: arg_inID
-        @BridgeAbi\NativeValue: arg_inScope
-        @BridgeAbi\NativeValue: arg_inElement
+        @BridgeAbi\NativeValue: arg_inUnit arg_inID arg_inScope arg_inElement
         @BridgeAbi\Pointer: arg_inData
         @BridgeAbi\NativeValue: arg_inDataSize
         return: @BridgeAbi\NativeValue
@@ -1214,17 +936,13 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_metadataCount
         return: @BridgeAbi\NativeValue
     d_4490bb16a0c590d4c3b9:
-        @BridgeAbi\Pointer: arg_pResourceManager
-        @BridgeAbi\Pointer: arg_pName
-        @BridgeAbi\Pointer: arg_pNameW
-        @BridgeAbi\Pointer: arg_pExistingData
+        @BridgeAbi\Pointer: arg_pResourceManager arg_pName arg_pNameW arg_pExistingData
         return: @BridgeAbi\NativeValue
     d_44b26bd229ca56a2b3ef:
         @BridgeAbi\Pointer: arg_c
         return: @BridgeAbi\NativeValue
     d_452288ebb2bd39e0c434:
-        @BridgeAbi\Pointer: arg_pParser
-        @BridgeAbi\Pointer: arg_str
+        @BridgeAbi\Pointer: arg_pParser arg_str
         size_t: arg_maxToRead
         return: @BridgeAbi\Pointer
     d_45fd57852f82d46efc99:
@@ -1237,64 +955,44 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_value
     d_46a2f500c6028ab9d495:
         @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\NativeValue: arg_count
-        @BridgeAbi\NativeValue: arg_riceParam
+        @BridgeAbi\NativeValue: arg_count arg_riceParam
         return: @BridgeAbi\NativeValue
     d_471831fc0d7a31b3fe4e:
-        @BridgeAbi\Pointer: arg_pParser
-        @BridgeAbi\Pointer: arg_pChunkHeader
+        @BridgeAbi\Pointer: arg_pParser arg_pChunkHeader
         @BridgeAbi\NativeValue: arg_allowedMetadataTypes
         return: @BridgeAbi\NativeValue
     d_472bb279f36ec2f98163:
         @BridgeAbi\Pointer: arg_pParser
         return: @BridgeAbi\NativeValue
     d_47a7f5c5ede763c4dc2d:
-        @BridgeAbi\Pointer: arg_params
-        @BridgeAbi\Pointer: arg__access
+        @BridgeAbi\Pointer: arg_params arg__access
         return: int
     d_484a9077a4c823dc45fc:
-        @BridgeAbi\Pointer: arg_pOut
-        @BridgeAbi\Pointer: arg_pIn
+        @BridgeAbi\Pointer: arg_pOut arg_pIn
         size_t: arg_totalSampleCount
         unsigned: arg_bytesPerSample
         return: @BridgeAbi\NativeValue
     d_48a05ac6ac3b9ee2ec60:
-        @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Callback: arg_onSeek
-        @BridgeAbi\Callback: arg_onTell
-        @BridgeAbi\Callback: arg_onMeta
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pUserDataMD
-        @BridgeAbi\Pointer: arg_pFirstFramePos
-        @BridgeAbi\Pointer: arg_pSeektablePos
-        @BridgeAbi\Pointer: arg_pSeekpointCount
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Callback: arg_onRead arg_onSeek arg_onTell arg_onMeta
+        @BridgeAbi\Pointer: arg_pUserData arg_pUserDataMD arg_pFirstFramePos arg_pSeektablePos arg_pSeekpointCount arg_pAllocationCallbacks
         return: @BridgeAbi\NativeValue
     d_48a966ca584af45cda5d:
-        @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Callback: arg_onSeek
-        @BridgeAbi\Callback: arg_onTell
-        @BridgeAbi\Callback: arg_onMeta
+        @BridgeAbi\Callback: arg_onRead arg_onSeek arg_onTell arg_onMeta
         @BridgeAbi\NativeValue: arg_container
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pUserDataMD
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Pointer: arg_pUserData arg_pUserDataMD arg_pAllocationCallbacks
         return: @BridgeAbi\Pointer
     d_4975ebc73f0220bca86f:
         float: arg_x
         return: @BridgeAbi\NativeValue
     d_499660d613b96ae8a23c:
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_src
-        @BridgeAbi\NativeValue: arg_frameCount
-        @BridgeAbi\NativeValue: arg_channels
+        @BridgeAbi\Pointer: arg_dst arg_src
+        @BridgeAbi\NativeValue: arg_frameCount arg_channels
         return: @BridgeAbi\NativeValue
     d_4a0af19fb362adec8b13:
         @BridgeAbi\Pointer: arg_pDeviceDescriptor
         return: @BridgeAbi\NativeValue
     d_4a52c2b9c8488cf62e47:
-        float: arg_lo
-        float: arg_hi
+        float: arg_lo arg_hi
         return: @BridgeAbi\NativeValue
     d_4a8ba7d1196aaaa5c835:
         int: arg_inputCount
@@ -1302,67 +1000,48 @@ C99SignatureData_media_miniaudio:
         int: arg_outputCount
         @BridgeAbi\Pointer: arg_pOutputs
         int: arg_paramCount
-        @BridgeAbi\Pointer: arg_pParams
-        @BridgeAbi\Pointer: arg_pUserData
+        @BridgeAbi\Pointer: arg_pParams arg_pUserData
         return: @BridgeAbi\NativeValue
     d_4b384713a092e3c42448:
-        @BridgeAbi\Pointer: arg_pInputBus
-        @BridgeAbi\Pointer: arg_pOutputBus
+        @BridgeAbi\Pointer: arg_pInputBus arg_pOutputBus
     d_4b6f584b9102dac61d21:
         @BridgeAbi\Pointer: arg_pUserData
         return: @BridgeAbi\NativeValue
     d_4c4f661eaaabb0370d47:
         @BridgeAbi\Pointer: arg_pNotification
     d_4d00ead41cec2f8a80d6:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pPCM
-        @BridgeAbi\Pointer: arg_pHWParams
-        @BridgeAbi\NativeValue: arg_format
-        @BridgeAbi\NativeValue: arg_channels
-        @BridgeAbi\NativeValue: arg_sampleRate
-        @BridgeAbi\NativeValue: arg_flags
+        @BridgeAbi\Pointer: arg_pContext arg_pPCM arg_pHWParams
+        @BridgeAbi\NativeValue: arg_format arg_channels arg_sampleRate arg_flags
         @BridgeAbi\Pointer: arg_pDeviceInfo
     d_4d0d308b5e1b6ff0441d:
-        @BridgeAbi\Pointer: arg_pNoise
-        @BridgeAbi\Pointer: arg_pFramesOut
+        @BridgeAbi\Pointer: arg_pNoise arg_pFramesOut
         @BridgeAbi\NativeValue: arg_frameCount
         return: @BridgeAbi\NativeValue
     d_4d4ef8b54885ae2c4038:
-        @BridgeAbi\Pointer: arg_pParser
-        @BridgeAbi\Pointer: arg_pChunkId
-        @BridgeAbi\NativeValue: arg_chunkSize
-        @BridgeAbi\NativeValue: arg_location
+        @BridgeAbi\Pointer: arg_pParser arg_pChunkId
+        @BridgeAbi\NativeValue: arg_chunkSize arg_location
         return: @BridgeAbi\NativeValue
     d_4d6ef18ce6cf376aac5c:
-        @BridgeAbi\NativeValue: arg_objectID
-        @BridgeAbi\NativeValue: arg_addressCount
-        @BridgeAbi\Pointer: arg_pAddresses
-        @BridgeAbi\Pointer: arg_pUserData
+        @BridgeAbi\NativeValue: arg_objectID arg_addressCount
+        @BridgeAbi\Pointer: arg_pAddresses arg_pUserData
         return: @BridgeAbi\NativeValue
     d_4db8fdbaf369fcae334f:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pSpeakerConfig
+        @BridgeAbi\Pointer: arg_pThis arg_pSpeakerConfig
         return: @BridgeAbi\NativeValue
     d_4dd0fabdf74a529197e3:
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_src
+        @BridgeAbi\Pointer: arg_dst arg_src
         @BridgeAbi\NativeValue: arg_sampleCount
     d_4ddb25ad9329f00d80cf:
         @BridgeAbi\Pointer: arg_pAllocationCallbacks
         return: @BridgeAbi\NativeValue
     d_4e17b7f564c47a9b0354:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pMMDevice
-        @BridgeAbi\Pointer: arg_pDeviceID
+        @BridgeAbi\Pointer: arg_pContext arg_pMMDevice arg_pDeviceID
         return: @BridgeAbi\NativeValue
     d_4e4618abf2b7b240ae8e:
-        @BridgeAbi\NativeValue: arg_x
-        @BridgeAbi\NativeValue: arg_volume
+        @BridgeAbi\NativeValue: arg_x arg_volume
         return: @BridgeAbi\NativeValue
     d_4e8fd6fe0083e7df0c2f:
-        @BridgeAbi\Pointer: arg_pFilter
-        @BridgeAbi\Pointer: arg_pFrameOut
-        @BridgeAbi\Pointer: arg_pFrameIn
+        @BridgeAbi\Pointer: arg_pFilter arg_pFrameOut arg_pFrameIn
         return: @BridgeAbi\NativeValue
     d_4ed0351f58e123f33529:
         @BridgeAbi\Callback: arg_onSeek
@@ -1372,94 +1051,71 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pCursor
         return: @BridgeAbi\NativeValue
     d_4ee333b8e3a16ccbf8d2:
-        @BridgeAbi\Pointer: arg_pDevice
-        @BridgeAbi\Pointer: arg_pPCM
-        @BridgeAbi\Pointer: arg_pPollDescriptors
+        @BridgeAbi\Pointer: arg_pDevice arg_pPCM arg_pPollDescriptors
         int: arg_pollDescriptorCount
         short: arg_requiredEvent
         return: @BridgeAbi\NativeValue
     d_4ee50053b960f79727a6:
         @BridgeAbi\Pointer: arg_caps
-        @BridgeAbi\NativeValue: arg_deviceType
-        @BridgeAbi\NativeValue: arg_requiredFormat
-        @BridgeAbi\NativeValue: arg_requiredChannels
+        @BridgeAbi\NativeValue: arg_deviceType arg_requiredFormat arg_requiredChannels
         return: @BridgeAbi\NativeValue
     d_4f4488f0001ad9b3455e:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pFormat
+        @BridgeAbi\Pointer: arg_pThis arg_pFormat
         @BridgeAbi\NativeValue: arg_eventDriven
-        @BridgeAbi\Pointer: arg_pMinBufferDuration
-        @BridgeAbi\Pointer: arg_pMaxBufferDuration
+        @BridgeAbi\Pointer: arg_pMinBufferDuration arg_pMaxBufferDuration
         return: @BridgeAbi\NativeValue
     d_4f72b497c61e1a390efa:
-        @BridgeAbi\Pointer: arg_ppFile
-        @BridgeAbi\Pointer: arg_pFilePath
-        @BridgeAbi\Pointer: arg_pOpenMode
+        @BridgeAbi\Pointer: arg_ppFile arg_pFilePath arg_pOpenMode
         return: @BridgeAbi\NativeValue
     d_4fdbf9b2f1ee06662502:
         @BridgeAbi\Pointer: arg_pDevice
         @BridgeAbi\NativeValue: arg_type
         return: @BridgeAbi\NativeValue
     d_50ddf6b624199f5022e9:
-        @BridgeAbi\Pointer: arg_s
-        @BridgeAbi\Pointer: arg_dev
-        @BridgeAbi\Pointer: arg_attr
+        @BridgeAbi\Pointer: arg_s arg_dev arg_attr
         @BridgeAbi\NativeValue: arg_flags
         return: int
     d_513dae0d19ecdbf36012:
-        @BridgeAbi\Callback: arg_onWrite
-        @BridgeAbi\Callback: arg_onSeek
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pEncoder
+        @BridgeAbi\Callback: arg_onWrite arg_onSeek
+        @BridgeAbi\Pointer: arg_pUserData arg_pEncoder
         return: @BridgeAbi\NativeValue
     d_516a33f94e781df0159c:
         @BridgeAbi\Pointer: arg_pMP3
-        @BridgeAbi\NativeValue: arg_offset
-        @BridgeAbi\NativeValue: arg_origin
+        @BridgeAbi\NativeValue: arg_offset arg_origin
         return: @BridgeAbi\NativeValue
     d_51dc9d8ef933c774e1a5:
         return: int
     d_524948fe252301427248:
         @BridgeAbi\Pointer: arg_pContext
         @BridgeAbi\NativeValue: arg_deviceType
-        @BridgeAbi\Pointer: arg_pDeviceID
-        @BridgeAbi\Pointer: arg_pActivationParams
-        @BridgeAbi\Pointer: arg_ppAudioClient
-        @BridgeAbi\Pointer: arg_ppMMDevice
+        @BridgeAbi\Pointer: arg_pDeviceID arg_pActivationParams arg_ppAudioClient arg_ppMMDevice
         return: @BridgeAbi\NativeValue
     d_52a026a758819619f08b:
         @BridgeAbi\Pointer: arg_caps
         return: @BridgeAbi\NativeValue
     d_52e7c8cdd479a48cbda4:
         @BridgeAbi\Pointer: arg_pParser
-        @BridgeAbi\NativeValue: arg_chunkSize
-        @BridgeAbi\NativeValue: arg_type
+        @BridgeAbi\NativeValue: arg_chunkSize arg_type
         return: @BridgeAbi\NativeValue
     d_5337d2da338c66b35209:
-        @BridgeAbi\Pointer: arg_h
-        @BridgeAbi\Pointer: arg_s
+        @BridgeAbi\Pointer: arg_h arg_s
     d_53bb2fca1ed68a5bbaa1:
-        @BridgeAbi\Pointer: arg_pDevice
-        @BridgeAbi\Pointer: arg_pPCMFrames
+        @BridgeAbi\Pointer: arg_pDevice arg_pPCMFrames
         @BridgeAbi\NativeValue: arg_frameCount
         @BridgeAbi\Pointer: arg_pFramesWritten
         return: @BridgeAbi\NativeValue
     d_54d5656d03a32b29b3cf:
-        @BridgeAbi\Pointer: arg_hdr
-        @BridgeAbi\Pointer: arg_sci
+        @BridgeAbi\Pointer: arg_hdr arg_sci
         return: @BridgeAbi\Pointer
     d_54d6cb42d2b8ccd42115:
         @BridgeAbi\NativeValue: arg_resultMM
         return: @BridgeAbi\NativeValue
     d_5518a1f4aa606c7794f2:
-        @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\Pointer: arg_pOffsetOut
+        @BridgeAbi\Pointer: arg_bs arg_pOffsetOut
         return: @BridgeAbi\NativeValue
     d_553e870974096ce397ba:
         @BridgeAbi\Pointer: arg_pFlac
-        @BridgeAbi\NativeValue: arg_pcmFrameIndex
-        @BridgeAbi\NativeValue: arg_byteRangeLo
-        @BridgeAbi\NativeValue: arg_byteRangeHi
+        @BridgeAbi\NativeValue: arg_pcmFrameIndex arg_byteRangeLo arg_byteRangeHi
         return: @BridgeAbi\NativeValue
     d_55b570ce89ecb2dfbd75:
         @BridgeAbi\Pointer: arg_pFlac
@@ -1467,57 +1123,42 @@ C99SignatureData_media_miniaudio:
     d_5643eebe1aa0d3f40d24:
         @BridgeAbi\Pointer: arg_pContext
         @BridgeAbi\NativeValue: arg_deviceType
-        @BridgeAbi\Pointer: arg_pDeviceInfo
-        @BridgeAbi\Pointer: arg_pUserData
+        @BridgeAbi\Pointer: arg_pDeviceInfo arg_pUserData
         return: @BridgeAbi\NativeValue
     d_566886f22fe8bdb4e1b3:
-        @BridgeAbi\Pointer: arg_grbuf
-        @BridgeAbi\Pointer: arg_overlap
+        @BridgeAbi\Pointer: arg_grbuf arg_overlap
         int: arg_nbands
     d_5674c4765befbba02ecc:
-        @BridgeAbi\Pointer: arg_xl
-        @BridgeAbi\Pointer: arg_dstl
+        @BridgeAbi\Pointer: arg_xl arg_dstl
         int: arg_nch
         @BridgeAbi\Pointer: arg_lins
     d_576c7d024c774b1c2576:
-        @BridgeAbi\Pointer: arg_pWav
-        @BridgeAbi\Pointer: arg_pFormat
+        @BridgeAbi\Pointer: arg_pWav arg_pFormat
         @BridgeAbi\NativeValue: arg_isSequential
-        @BridgeAbi\Callback: arg_onWrite
-        @BridgeAbi\Callback: arg_onSeek
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Callback: arg_onWrite arg_onSeek
+        @BridgeAbi\Pointer: arg_pUserData arg_pAllocationCallbacks
         return: @BridgeAbi\NativeValue
     d_578ae63303eb537dddd1:
         @BridgeAbi\NativeValue: arg_nframes
         @BridgeAbi\Pointer: arg_arg
         return: int
     d_579ba4ce6644799be21f:
-        @BridgeAbi\Pointer: arg_left
-        @BridgeAbi\Pointer: arg_ist_pos
-        @BridgeAbi\Pointer: arg_gr
-        @BridgeAbi\Pointer: arg_hdr
+        @BridgeAbi\Pointer: arg_left arg_ist_pos arg_gr arg_hdr
     d_579c9e2fb4eabc0a2ca4:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pDirectSoundCapture
-        @BridgeAbi\Pointer: arg_pChannels
-        @BridgeAbi\Pointer: arg_pBitsPerSample
-        @BridgeAbi\Pointer: arg_pSampleRate
+        @BridgeAbi\Pointer: arg_pContext arg_pDirectSoundCapture arg_pChannels arg_pBitsPerSample arg_pSampleRate
         return: @BridgeAbi\NativeValue
     d_584af16025c0db407761:
         @BridgeAbi\Pointer: arg_pThis
         @BridgeAbi\NativeValue: arg_dwFrequency
         return: @BridgeAbi\NativeValue
     d_58adadf905ad6f335ce0:
-        @BridgeAbi\Pointer: arg_params
-        @BridgeAbi\Pointer: arg_val
+        @BridgeAbi\Pointer: arg_params arg_val
         return: int
     d_58b22f78238a17e7ba34:
         @BridgeAbi\Pointer: arg_pBuilder
         i32: arg_sharingMode
     d_5915d6056fa822e45563:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pStatus
+        @BridgeAbi\Pointer: arg_pThis arg_pStatus
         return: @BridgeAbi\NativeValue
     d_593c094d90bf89d54f15:
         @BridgeAbi\NativeValue: arg_sampleRate
@@ -1530,8 +1171,7 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pHeader
         return: @BridgeAbi\NativeValue
     d_5a3893ec0099bd27c201:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pLatency
+        @BridgeAbi\Pointer: arg_pThis arg_pLatency
         return: @BridgeAbi\NativeValue
     d_5a803a88be288770596d:
         @BridgeAbi\Pointer: arg_s
@@ -1541,20 +1181,15 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_formatTag
         return: @BridgeAbi\NativeValue
     d_5aacaa57ca4be13053f6:
-        @BridgeAbi\Pointer: arg_s
-        @BridgeAbi\Pointer: arg_userdata
+        @BridgeAbi\Pointer: arg_s arg_userdata
     d_5abb9f90846741a0021b:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pSound
+        @BridgeAbi\Pointer: arg_pUserData arg_pSound
     d_5ac8a550b240bbfd783f:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pCapturePosition
-        @BridgeAbi\Pointer: arg_pReadPosition
+        @BridgeAbi\Pointer: arg_pThis arg_pCapturePosition arg_pReadPosition
         return: @BridgeAbi\NativeValue
     d_5b66b521341dc3f9f34c:
         @BridgeAbi\Pointer: arg_hdr
-        int: arg_mp3_bytes
-        int: arg_frame_bytes
+        int: arg_mp3_bytes arg_frame_bytes
         return: int
     d_5b9d4f6b2f852667412c:
         @BridgeAbi\Pointer: arg_pMP3
@@ -1562,10 +1197,7 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pSeekPointIndex
         return: @BridgeAbi\NativeValue
     d_5ce8f876e275afd36f95:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pDSCBufferDesc
-        @BridgeAbi\Pointer: arg_ppDSCBuffer
-        @BridgeAbi\Pointer: arg_pUnkOuter
+        @BridgeAbi\Pointer: arg_pThis arg_pDSCBufferDesc arg_ppDSCBuffer arg_pUnkOuter
         return: @BridgeAbi\NativeValue
     d_5d22fd9639d7559fbf42:
         @BridgeAbi\Pointer: arg_arg1
@@ -1576,14 +1208,10 @@ C99SignatureData_media_miniaudio:
         int: arg_order
         return: @BridgeAbi\NativeValue
     d_5d4e746a4d7d52c3957e:
-        @BridgeAbi\Pointer: arg_src
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Pointer: arg_src arg_pAllocationCallbacks
         return: @BridgeAbi\Pointer
     d_5d7f57009f3297d11adc:
-        @BridgeAbi\Pointer: arg_pVFS
-        @BridgeAbi\Pointer: arg_pFilePath
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pDecoder
+        @BridgeAbi\Pointer: arg_pVFS arg_pFilePath arg_pConfig arg_pDecoder
         return: @BridgeAbi\NativeValue
     d_5dc24101e37b5c0042fa:
         @BridgeAbi\Pointer: arg_pParser
@@ -1601,12 +1229,10 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_priority
         size_t: arg_stackSize
         @BridgeAbi\Callback: arg_entryProc
-        @BridgeAbi\Pointer: arg_pData
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Pointer: arg_pData arg_pAllocationCallbacks
         return: @BridgeAbi\NativeValue
     d_5ee45dba0104f052dc2c:
-        @BridgeAbi\Pointer: arg_pWav
-        @BridgeAbi\Pointer: arg_pFile
+        @BridgeAbi\Pointer: arg_pWav arg_pFile
         @BridgeAbi\Callback: arg_onChunk
         @BridgeAbi\Pointer: arg_pChunkUserData
         @BridgeAbi\NativeValue: arg_flags
@@ -1620,10 +1246,8 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_file
         return: @BridgeAbi\NativeValue
     d_605b2503ff4e4f5ab46f:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pStream
-        i32: arg_oldState
-        i32: arg_newState
+        @BridgeAbi\Pointer: arg_pContext arg_pStream
+        i32: arg_oldState arg_newState
         return: @BridgeAbi\NativeValue
     d_60961114c3f51d636673:
         @BridgeAbi\Pointer: arg_arg
@@ -1633,13 +1257,11 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_def
         return: @BridgeAbi\Pointer
     d_60fbe8fd1188e12bd606:
-        @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\Pointer: arg_frame
+        @BridgeAbi\Pointer: arg_bs arg_frame
         int: arg_subframeIndex
         return: @BridgeAbi\NativeValue
     d_615307bee6083f24bc3c:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pMetadata
+        @BridgeAbi\Pointer: arg_pUserData arg_pMetadata
     d_61569de41bb0de67dfd8:
         @BridgeAbi\Pointer: arg_dst
         size_t: arg_dstSizeInBytes
@@ -1647,13 +1269,10 @@ C99SignatureData_media_miniaudio:
         size_t: arg_count
         return: @BridgeAbi\NativeValue
     d_618da6be48cdd8c9c443:
-        @BridgeAbi\Pointer: arg_pReader
-        @BridgeAbi\Pointer: arg_pDst
+        @BridgeAbi\Pointer: arg_pReader arg_pDst
         return: @BridgeAbi\NativeValue
     d_62381f26595f4eb7002f:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pBackend
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Pointer: arg_pUserData arg_pBackend arg_pAllocationCallbacks
     d_6268a4bb9af131149cac:
         @BridgeAbi\Pointer: arg_dst
         size_t: arg_dstSizeInBytes
@@ -1667,23 +1286,16 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_sizeInBytes
         return: @BridgeAbi\NativeValue
     d_633b2deb27a90806663b:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_riid
-        @BridgeAbi\Pointer: arg_ppObject
+        @BridgeAbi\Pointer: arg_pThis arg_riid arg_ppObject
         return: @BridgeAbi\NativeValue
     d_634fc2e4746bd88820db:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pDeviceEnumerator
+        @BridgeAbi\Pointer: arg_pContext arg_pDeviceEnumerator
         @BridgeAbi\NativeValue: arg_deviceType
         @BridgeAbi\Callback: arg_callback
         @BridgeAbi\Pointer: arg_pUserData
         return: @BridgeAbi\NativeValue
     d_64174979035de80c9938:
-        @BridgeAbi\Pointer: arg_hdr
-        @BridgeAbi\Pointer: arg_ist_pos
-        @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\Pointer: arg_gr
-        @BridgeAbi\Pointer: arg_scf
+        @BridgeAbi\Pointer: arg_hdr arg_ist_pos arg_bs arg_gr arg_scf
         int: arg_ch
     d_6456b66f7dd29321d325:
         @BridgeAbi\Pointer: arg_s
@@ -1693,8 +1305,7 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_oggbs
         return: @BridgeAbi\NativeValue
     d_6521442df5ca1c3ea1d5:
-        @BridgeAbi\NativeValue: arg_x
-        @BridgeAbi\NativeValue: arg_r
+        @BridgeAbi\NativeValue: arg_x arg_r
         return: @BridgeAbi\NativeValue
     d_6574c966a6a54a2f79f2:
         @BridgeAbi\NativeValue: arg_format
@@ -1702,14 +1313,10 @@ C99SignatureData_media_miniaudio:
     d_659be524d0a6d6436d1c:
         @BridgeAbi\Pointer: arg_pEvent
     d_65aff6aece40cc958d7e:
-        float: arg_x
-        float: arg_volume
+        float: arg_x arg_volume
         return: @BridgeAbi\NativeValue
     d_65dee98481adc14f80dd:
-        @BridgeAbi\Pointer: arg_pWav
-        @BridgeAbi\Pointer: arg_channels
-        @BridgeAbi\Pointer: arg_sampleRate
-        @BridgeAbi\Pointer: arg_totalFrameCount
+        @BridgeAbi\Pointer: arg_pWav arg_channels arg_sampleRate arg_totalFrameCount
         return: @BridgeAbi\Pointer
     d_6694e2b98c65ce29b200:
         @BridgeAbi\Pointer: arg_pMP3
@@ -1720,21 +1327,15 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_chunkSize
         return: @BridgeAbi\NativeValue
     d_66fe91d9f73736b77b63:
-        @BridgeAbi\Pointer: arg_pResourceManager
-        @BridgeAbi\Pointer: arg_pDataBufferNode
-        @BridgeAbi\Pointer: arg_pFilePath
-        @BridgeAbi\Pointer: arg_pFilePathW
+        @BridgeAbi\Pointer: arg_pResourceManager arg_pDataBufferNode arg_pFilePath arg_pFilePathW
         return: @BridgeAbi\NativeValue
     d_6732490778add63cbfa3:
         @BridgeAbi\Pointer: arg_dst
         size_t: arg_dstSize
-        @BridgeAbi\Pointer: arg_srcA
-        @BridgeAbi\Pointer: arg_srcB
+        @BridgeAbi\Pointer: arg_srcA arg_srcB
         return: @BridgeAbi\NativeValue
     d_67a4638a42beccbeb762:
-        @BridgeAbi\Pointer: arg_pBPF
-        @BridgeAbi\Pointer: arg_pFrameOut
-        @BridgeAbi\Pointer: arg_pFrameIn
+        @BridgeAbi\Pointer: arg_pBPF arg_pFrameOut arg_pFrameIn
         return: @BridgeAbi\NativeValue
     d_67c21230951e8d56ded5:
         @BridgeAbi\NativeValue: arg_inObjectID
@@ -1745,10 +1346,8 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_inData
         return: @BridgeAbi\NativeValue
     d_67cf497c82a8e890b080:
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_src
-        @BridgeAbi\NativeValue: arg_count
-        @BridgeAbi\NativeValue: arg_ditherMode
+        @BridgeAbi\Pointer: arg_dst arg_src
+        @BridgeAbi\NativeValue: arg_count arg_ditherMode
         return: @BridgeAbi\NativeValue
     d_67d2b4618d5a944b0b3e:
         size_t: arg_sizeInBytes
@@ -1762,9 +1361,7 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_z
     d_68a99281cd90c93b4b4f:
         @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\NativeValue: arg_deviceObjectID
-        @BridgeAbi\NativeValue: arg_deviceType
-        @BridgeAbi\NativeValue: arg_sampleRateIn
+        @BridgeAbi\NativeValue: arg_deviceObjectID arg_deviceType arg_sampleRateIn
         @BridgeAbi\Pointer: arg_pSampleRateOut
         return: @BridgeAbi\NativeValue
     d_68abd35dd2ccd5cad977:
@@ -1785,9 +1382,7 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pUserData
         return: @BridgeAbi\Pointer
     d_6a07efc770f65ceaaf9c:
-        @BridgeAbi\Pointer: arg_h
-        @BridgeAbi\Pointer: arg_s
-        @BridgeAbi\Pointer: arg_gr_info
+        @BridgeAbi\Pointer: arg_h arg_s arg_gr_info
         int: arg_nch
     d_6b2aafe6f2b1da52a0fd:
         double: arg_x
@@ -1796,12 +1391,10 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pSemaphore
         return: @BridgeAbi\NativeValue
     d_6b6aca3fb586d4b80a8b:
-        double: arg_time
-        double: arg_amplitude
+        double: arg_time arg_amplitude
         return: @BridgeAbi\NativeValue
     d_6ba1eb51dbfc70c47026:
-        @BridgeAbi\Pointer: arg_pcm
-        @BridgeAbi\Pointer: arg_params
+        @BridgeAbi\Pointer: arg_pcm arg_params
         @BridgeAbi\NativeValue: arg_val
         return: int
     d_6be1241f48611063a3f9:
@@ -1809,9 +1402,7 @@ C99SignatureData_media_miniaudio:
         i32: arg_direction
     d_6bf4bb853311b1d04151:
         @BridgeAbi\Pointer: arg_pFlac
-        @BridgeAbi\NativeValue: arg_targetByte
-        @BridgeAbi\NativeValue: arg_rangeLo
-        @BridgeAbi\NativeValue: arg_rangeHi
+        @BridgeAbi\NativeValue: arg_targetByte arg_rangeLo arg_rangeHi
         @BridgeAbi\Pointer: arg_pLastSuccessfulSeekOffset
         return: @BridgeAbi\NativeValue
     d_6c0d27e91dfd1f354ab0:
@@ -1819,13 +1410,8 @@ C99SignatureData_media_miniaudio:
         return: @BridgeAbi\NativeValue
     d_6c4e1ff89a688bde2ab1:
         @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\NativeValue: arg_bitsPerSample
-        @BridgeAbi\NativeValue: arg_count
-        @BridgeAbi\NativeValue: arg_riceParam
-        @BridgeAbi\NativeValue: arg_order
-        @BridgeAbi\NativeValue: arg_shift
-        @BridgeAbi\Pointer: arg_coefficients
-        @BridgeAbi\Pointer: arg_pSamplesOut
+        @BridgeAbi\NativeValue: arg_bitsPerSample arg_count arg_riceParam arg_order arg_shift
+        @BridgeAbi\Pointer: arg_coefficients arg_pSamplesOut
         return: @BridgeAbi\NativeValue
     d_6ca4e67ae42c7932c059:
         @BridgeAbi\Pointer: arg_pDataStream
@@ -1837,13 +1423,10 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_ptr
         return: @BridgeAbi\NativeValue
     d_6db1bda776687505a178:
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pVorbis
+        @BridgeAbi\Pointer: arg_pConfig arg_pVorbis
         return: @BridgeAbi\NativeValue
     d_6dfdedb6b952c35fc7bc:
-        @BridgeAbi\Pointer: arg_pInputNode
-        @BridgeAbi\Pointer: arg_pInputBus
-        @BridgeAbi\Pointer: arg_pFramesOut
+        @BridgeAbi\Pointer: arg_pInputNode arg_pInputBus arg_pFramesOut
         @BridgeAbi\NativeValue: arg_frameCount
         @BridgeAbi\Pointer: arg_pFramesRead
         @BridgeAbi\NativeValue: arg_globalTime
@@ -1853,52 +1436,36 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_preferredFormat
         return: @BridgeAbi\NativeValue
     d_6e9bc25dc4b4b913d65f:
-        @BridgeAbi\Pointer: arg_pStack
-        @BridgeAbi\Pointer: arg_p
+        @BridgeAbi\Pointer: arg_pStack arg_p
     d_6eeade2219834572cdf7:
-        @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Callback: arg_onSeek
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pDecoder
+        @BridgeAbi\Callback: arg_onRead arg_onSeek
+        @BridgeAbi\Pointer: arg_pUserData arg_pConfig arg_pDecoder
         return: @BridgeAbi\NativeValue
     d_6f05a1ee371425afb202:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pDeviceID
+        @BridgeAbi\Pointer: arg_pThis arg_pDeviceID
         @BridgeAbi\NativeValue: arg_key
         return: @BridgeAbi\NativeValue
     d_6f870143db55f54d0000:
         @BridgeAbi\NativeValue: arg_inObjectID
         @BridgeAbi\Pointer: arg_inAddress
         @BridgeAbi\NativeValue: arg_inQualifierDataSize
-        @BridgeAbi\Pointer: arg_inQualifierData
-        @BridgeAbi\Pointer: arg_outDataSize
+        @BridgeAbi\Pointer: arg_inQualifierData arg_outDataSize
         return: @BridgeAbi\NativeValue
     d_6f9daa618ec09d7a11cb:
         @BridgeAbi\Pointer: arg_pContext
         @BridgeAbi\NativeValue: arg_deviceType
-        @BridgeAbi\Pointer: arg_pAudioClient
-        @BridgeAbi\Pointer: arg_ppAudioClientService
+        @BridgeAbi\Pointer: arg_pAudioClient arg_ppAudioClientService
         return: @BridgeAbi\NativeValue
     d_6ffd08f6dd7421026f01:
-        double: arg_time
-        double: arg_dutyCycle
-        double: arg_amplitude
+        double: arg_time arg_dutyCycle arg_amplitude
         return: @BridgeAbi\NativeValue
     d_705ebc93111e4bae5c29:
-        @BridgeAbi\Pointer: arg_pResourceManager
-        @BridgeAbi\Pointer: arg_pFilePath
-        @BridgeAbi\Pointer: arg_pFilePathW
-        @BridgeAbi\NativeValue: arg_hashedName32
-        @BridgeAbi\NativeValue: arg_flags
-        @BridgeAbi\Pointer: arg_pExistingData
-        @BridgeAbi\Pointer: arg_pInitFence
-        @BridgeAbi\Pointer: arg_pDoneFence
-        @BridgeAbi\Pointer: arg_ppDataBufferNode
+        @BridgeAbi\Pointer: arg_pResourceManager arg_pFilePath arg_pFilePathW
+        @BridgeAbi\NativeValue: arg_hashedName32 arg_flags
+        @BridgeAbi\Pointer: arg_pExistingData arg_pInitFence arg_pDoneFence arg_ppDataBufferNode
         return: @BridgeAbi\NativeValue
     d_713b50d9157b684d97d6:
-        @BridgeAbi\Pointer: arg_pStream
-        @BridgeAbi\Pointer: arg_pUserData
+        @BridgeAbi\Pointer: arg_pStream arg_pUserData
         i32: arg_error
     d_713ce4e312c149efd070:
         @BridgeAbi\Pointer: arg_pThread
@@ -1913,27 +1480,19 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_ppInsertPoint
         return: @BridgeAbi\NativeValue
     d_722d8cf1ab2b0d397e50:
-        @BridgeAbi\NativeValue: arg_x3
-        @BridgeAbi\NativeValue: arg_x2
-        @BridgeAbi\NativeValue: arg_x1
-        @BridgeAbi\NativeValue: arg_x0
+        @BridgeAbi\NativeValue: arg_x3 arg_x2 arg_x1 arg_x0
         return: @BridgeAbi\NativeValue
     d_72409f80c5dc32a0cc45:
-        @BridgeAbi\Pointer: arg_pConverter
-        @BridgeAbi\Pointer: arg_pFramesOut
-        @BridgeAbi\Pointer: arg_pFramesIn
+        @BridgeAbi\Pointer: arg_pConverter arg_pFramesOut arg_pFramesIn
         @BridgeAbi\NativeValue: arg_frameCount
         return: @BridgeAbi\NativeValue
     d_724f28417e6688473b09:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pID
+        @BridgeAbi\Pointer: arg_pThis arg_pID
         return: @BridgeAbi\NativeValue
     d_7275de32131a65b0f79b:
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_expected
+        @BridgeAbi\Pointer: arg_dst arg_expected
         @BridgeAbi\NativeValue: arg_replacement
-        int: arg_successOrder
-        int: arg_failureOrder
+        int: arg_successOrder arg_failureOrder
         return: @BridgeAbi\NativeValue
     d_72833cf81195236a741e:
         @BridgeAbi\Pointer: arg_s
@@ -1946,26 +1505,21 @@ C99SignatureData_media_miniaudio:
         int: arg_code
         return: @BridgeAbi\NativeValue
     d_73327402bc4bee339c67:
-        @BridgeAbi\Pointer: arg_oggbs
-        @BridgeAbi\Pointer: arg_bufferOut
+        @BridgeAbi\Pointer: arg_oggbs arg_bufferOut
         size_t: arg_bytesToRead
         return: size_t
     d_73967b847f4e97133fa3:
-        @BridgeAbi\Pointer: arg_pPulseContext
-        @BridgeAbi\Pointer: arg_pSinkInfo
+        @BridgeAbi\Pointer: arg_pPulseContext arg_pSinkInfo
         int: arg_endOfList
         @BridgeAbi\Pointer: arg_pUserData
     d_751815d6730b58092a14:
         @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\NativeValue: arg_hwnd
-        @BridgeAbi\NativeValue: arg_dwLevel
+        @BridgeAbi\NativeValue: arg_hwnd arg_dwLevel
         return: @BridgeAbi\NativeValue
     d_7529421adc3d29916352:
         @BridgeAbi\Pointer: arg_pChunkUserData
-        @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Callback: arg_onSeek
-        @BridgeAbi\Pointer: arg_pReadSeekUserData
-        @BridgeAbi\Pointer: arg_pChunkHeader
+        @BridgeAbi\Callback: arg_onRead arg_onSeek
+        @BridgeAbi\Pointer: arg_pReadSeekUserData arg_pChunkHeader
         @BridgeAbi\NativeValue: arg_container
         @BridgeAbi\Pointer: arg_pFMT
         return: @BridgeAbi\NativeValue
@@ -1973,11 +1527,9 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pSpinlock
         return: @BridgeAbi\NativeValue
     d_758fc762d94d0520f5ef:
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_expected
+        @BridgeAbi\Pointer: arg_dst arg_expected
         double: arg_replacement
-        int: arg_successOrder
-        int: arg_failureOrder
+        int: arg_successOrder arg_failureOrder
         return: @BridgeAbi\NativeValue
     d_75e6246409b44166a199:
         @BridgeAbi\Pointer: arg_pWav
@@ -1993,19 +1545,16 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_outInstance
         return: @BridgeAbi\NativeValue
     d_76fb672bae908e53a3ba:
-        @BridgeAbi\Pointer: arg_pChannelLayout
-        @BridgeAbi\Pointer: arg_pChannelMap
+        @BridgeAbi\Pointer: arg_pChannelLayout arg_pChannelMap
         size_t: arg_channelMapCap
         return: @BridgeAbi\NativeValue
     d_7730593690dc5034022d:
-        @BridgeAbi\Pointer: arg_pcm
-        @BridgeAbi\Pointer: arg_params
+        @BridgeAbi\Pointer: arg_pcm arg_params
         unsigned: arg_val
         int: arg_dir
         return: int
     d_7743e035e498af40c0be:
-        @BridgeAbi\NativeValue: arg_hFile
-        @BridgeAbi\NativeValue: arg_liDistanceToMove
+        @BridgeAbi\NativeValue: arg_hFile arg_liDistanceToMove
         @BridgeAbi\Pointer: arg_lpNewFilePointer
         @BridgeAbi\NativeValue: arg_dwMoveMethod
         return: @BridgeAbi\NativeValue
@@ -2021,26 +1570,20 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_path
         return: @BridgeAbi\Pointer
     d_787d8cca35a750d1e282:
-        @BridgeAbi\Pointer: arg_pDescription
-        @BridgeAbi\Pointer: arg_pFormatOut
+        @BridgeAbi\Pointer: arg_pDescription arg_pFormatOut
         return: @BridgeAbi\NativeValue
     d_78c2e8b810a503f3ea01:
         @BridgeAbi\Pointer: arg_pLog
     d_791214c7c846a8b13b09:
-        @BridgeAbi\Pointer: arg_pResourceManager
-        @BridgeAbi\Pointer: arg_pDataBufferNode
-        @BridgeAbi\Pointer: arg_pInsertPoint
+        @BridgeAbi\Pointer: arg_pResourceManager arg_pDataBufferNode arg_pInsertPoint
         return: @BridgeAbi\NativeValue
     d_7973c01ddef52d5a8960:
         @BridgeAbi\Pointer: arg_pContext
         @BridgeAbi\NativeValue: arg_deviceType
-        @BridgeAbi\Pointer: arg_pDeviceID
-        @BridgeAbi\Pointer: arg_pData
-        @BridgeAbi\Pointer: arg_pDevice_DoNotReference
+        @BridgeAbi\Pointer: arg_pDeviceID arg_pData arg_pDevice_DoNotReference
         return: @BridgeAbi\NativeValue
     d_797fff325d94b6f6c7af:
-        @BridgeAbi\NativeValue: arg_dwFormats
-        @BridgeAbi\NativeValue: arg_channels
+        @BridgeAbi\NativeValue: arg_dwFormats arg_channels
         @BridgeAbi\Pointer: arg_pWF
         return: @BridgeAbi\NativeValue
     d_79a16fafdeff0658bbae:
@@ -2050,8 +1593,7 @@ C99SignatureData_media_miniaudio:
         int: arg_radix
         return: @BridgeAbi\NativeValue
     d_79ccc6b0d36193a43d95:
-        @BridgeAbi\Pointer: arg_pMP3
-        @BridgeAbi\Pointer: arg_pBufferOut
+        @BridgeAbi\Pointer: arg_pMP3 arg_pBufferOut
         size_t: arg_bytesToRead
         return: size_t
     d_79fa1a8fea14b79fed47:
@@ -2060,44 +1602,35 @@ C99SignatureData_media_miniaudio:
     d_7a9ed70c705129adef08:
         @BridgeAbi\Pointer: arg_bs
         @BridgeAbi\NativeValue: arg_riceParam
-        @BridgeAbi\Pointer: arg_pZeroCounterOut
-        @BridgeAbi\Pointer: arg_pRiceParamPartOut
+        @BridgeAbi\Pointer: arg_pZeroCounterOut arg_pRiceParamPartOut
         return: @BridgeAbi\NativeValue
     d_7aac1510bad196a6aa01:
-        @BridgeAbi\NativeValue: arg_x
-        @BridgeAbi\NativeValue: arg_y
-        @BridgeAbi\NativeValue: arg_a
-        @BridgeAbi\NativeValue: arg_shift
+        @BridgeAbi\NativeValue: arg_x arg_y arg_a arg_shift
         return: @BridgeAbi\NativeValue
     d_7ada70a8275a538acb48:
         @BridgeAbi\Pointer: arg_pWav
         float: arg_value
         return: @BridgeAbi\NativeValue
     d_7ae4d2dbf9f8abb318b7:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Pointer: arg_p arg_pAllocationCallbacks
         return: @BridgeAbi\NativeValue
     d_7b1393d8401c3c309bfe:
         @BridgeAbi\Pointer: arg_p
         return: @BridgeAbi\NativeValue
     d_7b4acf086f3887bd7373:
-        @BridgeAbi\Pointer: arg_pPortDesc
-        @BridgeAbi\Pointer: arg_pInfo
+        @BridgeAbi\Pointer: arg_pPortDesc arg_pInfo
     d_7b8067d8d1e60f502a94:
         @BridgeAbi\Pointer: arg_pContext
         @BridgeAbi\NativeValue: arg_objectID
         @BridgeAbi\Pointer: arg_pUID
         return: @BridgeAbi\NativeValue
     d_7bd1eb8aa762036c5694:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pDeviceID
-        @BridgeAbi\NativeValue: arg_deviceType
-        @BridgeAbi\NativeValue: arg_shareMode
+        @BridgeAbi\Pointer: arg_pContext arg_pDeviceID
+        @BridgeAbi\NativeValue: arg_deviceType arg_shareMode
         @BridgeAbi\Pointer: arg_ppStream
         return: @BridgeAbi\NativeValue
     d_7bec117484ba45db0f87:
-        float: arg_x
-        float: arg_y
+        float: arg_x arg_y
         return: @BridgeAbi\NativeValue
     d_7c3177b549412268c3bd:
         @BridgeAbi\Pointer: arg_m
@@ -2106,9 +1639,7 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_milliseconds
         return: @BridgeAbi\NativeValue
     d_7c9e073b31c3c694d0e7:
-        @BridgeAbi\Pointer: arg_pGainer
-        @BridgeAbi\Pointer: arg_pFramesOut
-        @BridgeAbi\Pointer: arg_pFramesIn
+        @BridgeAbi\Pointer: arg_pGainer arg_pFramesOut arg_pFramesIn
         @BridgeAbi\NativeValue: arg_frameCount
         return: @BridgeAbi\NativeValue
     d_7cec0dae0d7e03d94c30:
@@ -2116,36 +1647,26 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_inputBusIndex
         return: @BridgeAbi\Pointer
     d_7d51c0dd376e98f12ec8:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pData
+        @BridgeAbi\Pointer: arg_pUserData arg_pData
         size_t: arg_bytesToWrite
         return: size_t
     d_7e2160a59bf6306d2099:
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\Pointer: arg_gr_info
-        @BridgeAbi\Pointer: arg_scf
+        @BridgeAbi\Pointer: arg_dst arg_bs arg_gr_info arg_scf
         int: arg_layer3gr_limit
     d_7e2d19b1b12270fe0611:
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_expected
+        @BridgeAbi\Pointer: arg_dst arg_expected
         float: arg_replacement
-        int: arg_successOrder
-        int: arg_failureOrder
+        int: arg_successOrder arg_failureOrder
         return: @BridgeAbi\NativeValue
     d_7e4025841ed3068216ed:
-        @BridgeAbi\Pointer: arg_pDataBuffer
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pInitNotification
-        @BridgeAbi\Pointer: arg_pInitFence
+        @BridgeAbi\Pointer: arg_pDataBuffer arg_pConfig arg_pInitNotification arg_pInitFence
         return: @BridgeAbi\NativeValue
     d_7e744593a767566ea151:
         @BridgeAbi\Pointer: arg_pResourceManager
         @BridgeAbi\NativeValue: arg_hashedName32
         return: @BridgeAbi\NativeValue
     d_7e82b64042382fbdd53a:
-        @BridgeAbi\Pointer: arg_pcm
-        @BridgeAbi\Pointer: arg_params
+        @BridgeAbi\Pointer: arg_pcm arg_params
         @BridgeAbi\NativeValue: arg__access
         return: int
     d_7ef3061d7b536491c005:
@@ -2157,95 +1678,64 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pOutputBus
         @BridgeAbi\NativeValue: arg_hasRead
     d_7fba8cac05a16ec225d3:
-        @BridgeAbi\Pointer: arg_pDevice
-        @BridgeAbi\Pointer: arg_pStreamName
-        @BridgeAbi\Pointer: arg_ss
-        @BridgeAbi\Pointer: arg_cmap
+        @BridgeAbi\Pointer: arg_pDevice arg_pStreamName arg_ss arg_cmap
         return: @BridgeAbi\Pointer
     d_801a93d3d2a30dfd3996:
-        @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\Pointer: arg_frame
+        @BridgeAbi\Pointer: arg_bs arg_frame
         int: arg_subframeIndex
-        @BridgeAbi\Pointer: arg_pDecodedSamplesOutS32
-        @BridgeAbi\Pointer: arg_pDecodedSamplesOutS64
+        @BridgeAbi\Pointer: arg_pDecodedSamplesOutS32 arg_pDecodedSamplesOutS64
         return: @BridgeAbi\NativeValue
     d_8042dabe5ad1252c431f:
         @BridgeAbi\Pointer: arg_pDataStream
         @BridgeAbi\NativeValue: arg_frameCount
         return: @BridgeAbi\NativeValue
     d_80803c3f58ea03ac6c52:
-        @BridgeAbi\Pointer: arg_pNode
-        @BridgeAbi\Pointer: arg_ppFramesIn
-        @BridgeAbi\Pointer: arg_pFrameCountIn
-        @BridgeAbi\Pointer: arg_ppFramesOut
-        @BridgeAbi\Pointer: arg_pFrameCountOut
+        @BridgeAbi\Pointer: arg_pNode arg_ppFramesIn arg_pFrameCountIn arg_ppFramesOut arg_pFrameCountOut
     d_80c7a804c3d33d5cb482:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pDeviceID
-        @BridgeAbi\NativeValue: arg_deviceType
-        @BridgeAbi\NativeValue: arg_shareMode
-        @BridgeAbi\Pointer: arg_pDescriptor
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pDevice
-        @BridgeAbi\Pointer: arg_ppBuilder
+        @BridgeAbi\Pointer: arg_pContext arg_pDeviceID
+        @BridgeAbi\NativeValue: arg_deviceType arg_shareMode
+        @BridgeAbi\Pointer: arg_pDescriptor arg_pConfig arg_pDevice arg_ppBuilder
         return: @BridgeAbi\NativeValue
     d_81581cc753ae6b7e3536:
-        @BridgeAbi\Pointer: arg_pFlac
-        @BridgeAbi\Pointer: arg_pFirstPCMFrame
-        @BridgeAbi\Pointer: arg_pLastPCMFrame
+        @BridgeAbi\Pointer: arg_pFlac arg_pFirstPCMFrame arg_pLastPCMFrame
     d_8175f21d3bab4b7fa9bb:
-        @BridgeAbi\Pointer: arg_pDecoder
-        @BridgeAbi\Pointer: arg_pConfig
+        @BridgeAbi\Pointer: arg_pDecoder arg_pConfig
         return: @BridgeAbi\NativeValue
     d_81a3062d2b55069df8c5:
         @BridgeAbi\Pointer: arg_pFlac
-        @BridgeAbi\NativeValue: arg_frameCount
-        @BridgeAbi\NativeValue: arg_iFirstPCMFrame
+        @BridgeAbi\NativeValue: arg_frameCount arg_iFirstPCMFrame
         @BridgeAbi\Pointer: arg_pOutputSamples
         return: @BridgeAbi\NativeValue
     d_824c31c6cf4a553c1091:
-        @BridgeAbi\Pointer: arg_ppFile
-        @BridgeAbi\Pointer: arg_pFilePath
-        @BridgeAbi\Pointer: arg_pOpenMode
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Pointer: arg_ppFile arg_pFilePath arg_pOpenMode arg_pAllocationCallbacks
         return: @BridgeAbi\NativeValue
     d_824d5cc8e15d578bb877:
-        @BridgeAbi\Pointer: arg_pReader
-        @BridgeAbi\Pointer: arg_pDst
+        @BridgeAbi\Pointer: arg_pReader arg_pDst
         size_t: arg_bytesToRead
         @BridgeAbi\Pointer: arg_pBytesRead
         return: @BridgeAbi\NativeValue
     d_827330d2fcd1284472b6:
-        @BridgeAbi\Pointer: arg_pFramesOut
-        @BridgeAbi\Pointer: arg_pFramesIn
-        @BridgeAbi\NativeValue: arg_frameCount
-        @BridgeAbi\NativeValue: arg_format
+        @BridgeAbi\Pointer: arg_pFramesOut arg_pFramesIn
+        @BridgeAbi\NativeValue: arg_frameCount arg_format
         float: arg_pan
     d_82872ba33d96059bac6d:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pHeap
-        @BridgeAbi\Pointer: arg_ppBackend
+        @BridgeAbi\Pointer: arg_pUserData arg_pConfig arg_pHeap arg_ppBackend
         return: @BridgeAbi\NativeValue
     d_82eb5cb2ad17954a10e7:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_ppFormat
-        @BridgeAbi\Pointer: arg_pCurrentPeriodInFrames
+        @BridgeAbi\Pointer: arg_pThis arg_ppFormat arg_pCurrentPeriodInFrames
         return: @BridgeAbi\NativeValue
     d_8315f3e698e6b33ef4f9:
         @BridgeAbi\Pointer: arg_name
         return: @BridgeAbi\NativeValue
     d_83316da3e1c1c4bd8c74:
-        @BridgeAbi\Pointer: arg_path
-        @BridgeAbi\Pointer: arg_extension
+        @BridgeAbi\Pointer: arg_path arg_extension
         return: @BridgeAbi\NativeValue
     d_83332b1b42e8d82c6abb:
         @BridgeAbi\Pointer: arg_par
         return: @BridgeAbi\NativeValue
     d_83449cdea92edf2a99a2:
         @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\NativeValue: arg_deviceObjectID
-        @BridgeAbi\NativeValue: arg_deviceType
+        @BridgeAbi\NativeValue: arg_deviceObjectID arg_deviceType
         @BridgeAbi\Pointer: arg_pChannelMap
         size_t: arg_channelMapCap
         return: @BridgeAbi\NativeValue
@@ -2257,8 +1747,7 @@ C99SignatureData_media_miniaudio:
         return: int
     d_84393031489b2a26741a:
         @BridgeAbi\Pointer: arg_pDecoder
-        @BridgeAbi\NativeValue: arg_byteOffset
-        @BridgeAbi\NativeValue: arg_origin
+        @BridgeAbi\NativeValue: arg_byteOffset arg_origin
         return: @BridgeAbi\NativeValue
     d_8461a0d70ebb210ff9d0:
         @BridgeAbi\Pointer: arg_pProp
@@ -2267,13 +1756,10 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pEncoder
         return: @BridgeAbi\NativeValue
     d_84fd0806bcfbe824d839:
-        @BridgeAbi\Pointer: arg_pLPF
-        @BridgeAbi\Pointer: arg_pY
-        @BridgeAbi\Pointer: arg_pX
+        @BridgeAbi\Pointer: arg_pLPF arg_pY arg_pX
         return: @BridgeAbi\NativeValue
     d_8552b6592d0c99ba399a:
-        @BridgeAbi\Pointer: arg_pResourceManager
-        @BridgeAbi\Pointer: arg_pDataBuffer
+        @BridgeAbi\Pointer: arg_pResourceManager arg_pDataBuffer
         return: @BridgeAbi\NativeValue
     d_8601030e802e2c6ccae8:
         @BridgeAbi\Pointer: arg_pContext
@@ -2281,9 +1767,7 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pIndex
         return: @BridgeAbi\NativeValue
     d_861e141fa5eb7bb416e3:
-        @BridgeAbi\Pointer: arg_pEngine
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pSound
+        @BridgeAbi\Pointer: arg_pEngine arg_pConfig arg_pSound
         return: @BridgeAbi\NativeValue
     d_86887bb5ebb6c9d0b691:
         return: @BridgeAbi\Pointer
@@ -2291,22 +1775,18 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pHandler
         return: @BridgeAbi\NativeValue
     d_86efc99cb8c88684ed8c:
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pNodeGraph
+        @BridgeAbi\Pointer: arg_pConfig arg_pNodeGraph
         return: @BridgeAbi\NativeValue
     d_8750d0e4bb114f8c3489:
         unsigned: arg_prevState
         return: @BridgeAbi\NativeValue
     d_8764d13456a7e5ac4ab5:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pBuilder
-        @BridgeAbi\Pointer: arg_ppStream
+        @BridgeAbi\Pointer: arg_pContext arg_pBuilder arg_ppStream
         return: @BridgeAbi\NativeValue
     d_87f777ee1c25b9436dbe:
         @BridgeAbi\Pointer: arg_pThis
         @BridgeAbi\NativeValue: arg_shareMode
-        @BridgeAbi\Pointer: arg_pFormat
-        @BridgeAbi\Pointer: arg_ppClosestMatch
+        @BridgeAbi\Pointer: arg_pFormat arg_ppClosestMatch
         return: @BridgeAbi\NativeValue
     d_88a000ac831a124d9582:
         @BridgeAbi\NativeValue: arg_a
@@ -2316,17 +1796,12 @@ C99SignatureData_media_miniaudio:
         return: @BridgeAbi\NativeValue
     d_8921e57a1daf8d2da32b:
         @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\NativeValue: arg_deviceObjectID
-        @BridgeAbi\NativeValue: arg_deviceType
-        @BridgeAbi\NativeValue: arg_bufferSizeInFramesIn
+        @BridgeAbi\NativeValue: arg_deviceObjectID arg_deviceType arg_bufferSizeInFramesIn
         @BridgeAbi\Pointer: arg_pBufferSizeInFramesOut
         return: @BridgeAbi\NativeValue
     d_895e27c8ca77ce5fa78e:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pActionFlags
-        @BridgeAbi\Pointer: arg_pTimeStamp
-        @BridgeAbi\NativeValue: arg_busNumber
-        @BridgeAbi\NativeValue: arg_frameCount
+        @BridgeAbi\Pointer: arg_pUserData arg_pActionFlags arg_pTimeStamp
+        @BridgeAbi\NativeValue: arg_busNumber arg_frameCount
         @BridgeAbi\Pointer: arg_pUnusedBufferList
         return: @BridgeAbi\NativeValue
     d_89a9ea9f7e84783cabaa:
@@ -2336,79 +1811,60 @@ C99SignatureData_media_miniaudio:
     d_8a15a5daed41743ce591:
         @BridgeAbi\Pointer: arg_y
     d_8a1ff99f5e82f28a920b:
-        @BridgeAbi\Pointer: arg_pResourceManager
-        @BridgeAbi\Pointer: arg_pFilePath
-        @BridgeAbi\Pointer: arg_pFilePathW
-        @BridgeAbi\Pointer: arg_pDecoder
+        @BridgeAbi\Pointer: arg_pResourceManager arg_pFilePath arg_pFilePathW arg_pDecoder
         return: @BridgeAbi\NativeValue
     d_8a58e86b3523fc2561cb:
         @BridgeAbi\Pointer: arg_p
     d_8a64ee3ef700cf97c1ed:
-        @BridgeAbi\Pointer: arg_id
-        @BridgeAbi\Pointer: arg_base
-        @BridgeAbi\Pointer: arg_pIndexOut
+        @BridgeAbi\Pointer: arg_id arg_base arg_pIndexOut
         return: @BridgeAbi\NativeValue
     d_8a98c58dc9dc2dd75634:
         @BridgeAbi\NativeValue: arg_inComponent
         @BridgeAbi\Pointer: arg_inDesc
         return: @BridgeAbi\NativeValue
     d_8ab1350d908c803950a6:
-        @BridgeAbi\Pointer: arg_pDevice
-        @BridgeAbi\Pointer: arg_pFramesOut
-        @BridgeAbi\Pointer: arg_pFramesIn
+        @BridgeAbi\Pointer: arg_pDevice arg_pFramesOut arg_pFramesIn
         @BridgeAbi\NativeValue: arg_frameCount
     d_8ac4c97cdedc8bde4a18:
         @BridgeAbi\NativeValue: arg_v
         return: float
     d_8ae565d4971e8886a210:
-        @BridgeAbi\NativeValue: arg_ditherMode
-        @BridgeAbi\NativeValue: arg_ditherMin
-        @BridgeAbi\NativeValue: arg_ditherMax
+        @BridgeAbi\NativeValue: arg_ditherMode arg_ditherMin arg_ditherMax
         return: @BridgeAbi\NativeValue
     d_8bbe0ec96e9d388248fd:
         float: arg_n
         return: @BridgeAbi\NativeValue
     d_8bc3560c6280816a9141:
-        @BridgeAbi\Pointer: arg_pVFS
-        @BridgeAbi\Pointer: arg_pFilePath
+        @BridgeAbi\Pointer: arg_pVFS arg_pFilePath
         @BridgeAbi\NativeValue: arg_openMode
         @BridgeAbi\Pointer: arg_pFile
         return: @BridgeAbi\NativeValue
     d_8c41fa40f3289586f4fa:
-        @BridgeAbi\Pointer: arg_pDevice
-        @BridgeAbi\Pointer: arg_pStream
-        @BridgeAbi\Pointer: arg_pFramesProcessed
+        @BridgeAbi\Pointer: arg_pDevice arg_pStream arg_pFramesProcessed
         return: @BridgeAbi\NativeValue
     d_8c844d546d658749a78c:
         @BridgeAbi\NativeValue: arg_frameCount
         @BridgeAbi\Pointer: arg_pUserData
         return: int
     d_8c98f9ac9b535b431643:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_ppDeviceEnumerator
+        @BridgeAbi\Pointer: arg_pContext arg_ppDeviceEnumerator
         return: @BridgeAbi\NativeValue
     d_8cf2bbbec3588cf48a45:
         @BridgeAbi\Pointer: arg_pBuilder
         return: i32
     d_8d41faf9d3536a016633:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pActionFlags
-        @BridgeAbi\Pointer: arg_pTimeStamp
-        @BridgeAbi\NativeValue: arg_busNumber
-        @BridgeAbi\NativeValue: arg_frameCount
+        @BridgeAbi\Pointer: arg_pUserData arg_pActionFlags arg_pTimeStamp
+        @BridgeAbi\NativeValue: arg_busNumber arg_frameCount
         @BridgeAbi\Pointer: arg_pBufferList
         return: @BridgeAbi\NativeValue
     d_8da38ea2798aacb30b80:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pDSBufferOriginal
-        @BridgeAbi\Pointer: arg_ppDSBufferDuplicate
+        @BridgeAbi\Pointer: arg_pThis arg_pDSBufferOriginal arg_ppDSBufferDuplicate
         return: @BridgeAbi\NativeValue
     d_8ec7608cec83d178bdea:
         @BridgeAbi\NativeValue: arg_sampleRate
         return: @BridgeAbi\NativeValue
     d_8fae0149ee702c8d9cc3:
-        @BridgeAbi\NativeValue: arg_sampleRateMin
-        @BridgeAbi\NativeValue: arg_sampleRateMax
+        @BridgeAbi\NativeValue: arg_sampleRateMin arg_sampleRateMax
         return: @BridgeAbi\NativeValue
     d_8fb80a5c2df978531c60:
         @BridgeAbi\Pointer: arg_pInputBus
@@ -2417,24 +1873,16 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_eventHandle
         return: @BridgeAbi\NativeValue
     d_90b857c335053b1854e4:
-        @BridgeAbi\Pointer: arg_pFramesOut
-        @BridgeAbi\Pointer: arg_pChannelMapOut
+        @BridgeAbi\Pointer: arg_pFramesOut arg_pChannelMapOut
         @BridgeAbi\NativeValue: arg_channelsOut
         @BridgeAbi\Pointer: arg_pFramesIn
-        @BridgeAbi\NativeValue: arg_frameCount
-        @BridgeAbi\NativeValue: arg_monoExpansionMode
+        @BridgeAbi\NativeValue: arg_frameCount arg_monoExpansionMode
         return: @BridgeAbi\NativeValue
     d_90bf823d3ad30363c0a8:
-        double: arg_time
-        double: arg_dutyCycle
-        double: arg_amplitude
+        double: arg_time arg_dutyCycle arg_amplitude
         return: float
     d_90c7adac17bfe1558e6f:
-        @BridgeAbi\Pointer: arg_pConverter
-        @BridgeAbi\Pointer: arg_pFramesIn
-        @BridgeAbi\Pointer: arg_pFrameCountIn
-        @BridgeAbi\Pointer: arg_pFramesOut
-        @BridgeAbi\Pointer: arg_pFrameCountOut
+        @BridgeAbi\Pointer: arg_pConverter arg_pFramesIn arg_pFrameCountIn arg_pFramesOut arg_pFrameCountOut
         return: @BridgeAbi\NativeValue
     d_90f02e981de1f32d55cf:
         @BridgeAbi\NativeValue: arg_status
@@ -2450,9 +1898,7 @@ C99SignatureData_media_miniaudio:
         i64: arg_timeoutInNanoseconds
         return: i32
     d_91fe4d8f815193c0af80:
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pInputBusCount
-        @BridgeAbi\Pointer: arg_pOutputBusCount
+        @BridgeAbi\Pointer: arg_pConfig arg_pInputBusCount arg_pOutputBusCount
         return: @BridgeAbi\NativeValue
     d_9204fb2660afc348bcc7:
         @BridgeAbi\NativeValue: arg_id
@@ -2466,19 +1912,15 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pOffloadCapable
         return: @BridgeAbi\NativeValue
     d_92cd3101ac54d3fadeff:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pData
+        @BridgeAbi\Pointer: arg_pUserData arg_pData
         size_t: arg_dataSize
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
-        @BridgeAbi\Pointer: arg_ppBackend
+        @BridgeAbi\Pointer: arg_pConfig arg_pAllocationCallbacks arg_ppBackend
         return: @BridgeAbi\NativeValue
     d_932cccbc922a9b2c0215:
         @BridgeAbi\Pointer: arg_v
         return: @BridgeAbi\NativeValue
     d_9340705cef7b7db810ed:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pNumBufferFrames
+        @BridgeAbi\Pointer: arg_pThis arg_pNumBufferFrames
         return: @BridgeAbi\NativeValue
     d_936052f0eaaac2b98ed2:
         @BridgeAbi\Pointer: arg_dst
@@ -2492,12 +1934,8 @@ C99SignatureData_media_miniaudio:
         return: @BridgeAbi\NativeValue
     d_94174a2ff43230e27455:
         @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\NativeValue: arg_dwOffset
-        @BridgeAbi\NativeValue: arg_dwBytes
-        @BridgeAbi\Pointer: arg_ppAudioPtr1
-        @BridgeAbi\Pointer: arg_pAudioBytes1
-        @BridgeAbi\Pointer: arg_ppAudioPtr2
-        @BridgeAbi\Pointer: arg_pAudioBytes2
+        @BridgeAbi\NativeValue: arg_dwOffset arg_dwBytes
+        @BridgeAbi\Pointer: arg_ppAudioPtr1 arg_pAudioBytes1 arg_ppAudioPtr2 arg_pAudioBytes2
         @BridgeAbi\NativeValue: arg_dwFlags
         return: @BridgeAbi\NativeValue
     d_9433c878c2d58d722fae:
@@ -2505,17 +1943,14 @@ C99SignatureData_media_miniaudio:
         return: int
     d_948de143916ab6462d79:
         @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pStreamInfo
+        @BridgeAbi\Pointer: arg_pUserData arg_pStreamInfo
         return: @BridgeAbi\NativeValue
     d_95ef5f98ac5ed1e439ab:
         @BridgeAbi\Pointer: arg_pFlac
         @BridgeAbi\NativeValue: arg_pcmFramesToSeek
         return: @BridgeAbi\NativeValue
     d_95f825e274b867be7ff5:
-        @BridgeAbi\Pointer: arg_grbuf
-        @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\Pointer: arg_sci
+        @BridgeAbi\Pointer: arg_grbuf arg_bs arg_sci
         int: arg_group_size
         return: int
     d_9641ca8e5b0ac5ccb84a:
@@ -2528,25 +1963,21 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_bufferOut
         return: @BridgeAbi\NativeValue
     d_96d0cfb1c1ed41fe7b93:
-        @BridgeAbi\Pointer: arg_pParser
-        @BridgeAbi\Pointer: arg_pMetadata
+        @BridgeAbi\Pointer: arg_pParser arg_pMetadata
         return: @BridgeAbi\NativeValue
     d_96d89ed0026ae6e283be:
         @BridgeAbi\Pointer: arg_pAudioBuffer
         @BridgeAbi\NativeValue: arg_doFree
     d_96d92591234a27db4c56:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pFormat
+        @BridgeAbi\Pointer: arg_pThis arg_pFormat
         return: @BridgeAbi\NativeValue
     d_96da492b743d4a67365e:
         @BridgeAbi\Pointer: arg_pDevice
         @BridgeAbi\NativeValue: arg_frameCountInDeviceFormat
-        @BridgeAbi\Pointer: arg_pFramesInDeviceFormat
-        @BridgeAbi\Pointer: arg_pRB
+        @BridgeAbi\Pointer: arg_pFramesInDeviceFormat arg_pRB
         return: @BridgeAbi\NativeValue
     d_979179e11172920e28c2:
-        @BridgeAbi\Pointer: arg_pDevice
-        @BridgeAbi\Pointer: arg_pFramesOut
+        @BridgeAbi\Pointer: arg_pDevice arg_pFramesOut
         @BridgeAbi\NativeValue: arg_frameCount
         @BridgeAbi\Pointer: arg_pFramesRead
         return: @BridgeAbi\NativeValue
@@ -2554,29 +1985,23 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pStream
         return: i32
     d_984ca045c85a6705e0b3:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pCmd
+        @BridgeAbi\Pointer: arg_pContext arg_pCmd
         return: @BridgeAbi\NativeValue
     d_98a124197dfebde8f7da:
         @BridgeAbi\Pointer: arg_str
         char: arg_ch
         return: @BridgeAbi\Pointer
     d_98be8fbb39516e76f628:
-        @BridgeAbi\Pointer: arg_pResourceManager
-        @BridgeAbi\Pointer: arg_pNotification
+        @BridgeAbi\Pointer: arg_pResourceManager arg_pNotification
         return: @BridgeAbi\NativeValue
     d_98ca62d226463ebcaef2:
         @BridgeAbi\Pointer: arg_pContext
         @BridgeAbi\NativeValue: arg_shareMode
-        @BridgeAbi\Pointer: arg_pDeviceID
-        @BridgeAbi\Pointer: arg_ppDirectSound
+        @BridgeAbi\Pointer: arg_pDeviceID arg_ppDirectSound
         return: @BridgeAbi\NativeValue
     d_991946769d243c89899f:
-        @BridgeAbi\NativeValue: arg_dirA
-        @BridgeAbi\NativeValue: arg_dirB
-        float: arg_coneInnerAngleInRadians
-        float: arg_coneOuterAngleInRadians
-        float: arg_coneOuterGain
+        @BridgeAbi\NativeValue: arg_dirA arg_dirB
+        float: arg_coneInnerAngleInRadians arg_coneOuterAngleInRadians arg_coneOuterGain
         return: float
     d_99ad16f3a1107c718cee:
         @BridgeAbi\Pointer: arg_pWav
@@ -2585,68 +2010,54 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_flags
         return: @BridgeAbi\NativeValue
     d_99b01ff22ebe1557b454:
-        @BridgeAbi\NativeValue: arg_dwChannelMask
-        @BridgeAbi\NativeValue: arg_channels
+        @BridgeAbi\NativeValue: arg_dwChannelMask arg_channels
         @BridgeAbi\Pointer: arg_pChannelMap
     d_9a32bea25d3d26ac4886:
         @BridgeAbi\Pointer: arg_pParser
-        size_t: arg_size
-        size_t: arg_align
+        size_t: arg_size arg_align
         return: @BridgeAbi\Pointer
     d_9a3bbe3ab21cd169f9d5:
         @BridgeAbi\Pointer: arg_pFramesOut
         @BridgeAbi\NativeValue: arg_channelsOut
         @BridgeAbi\Pointer: arg_pFramesIn
-        @BridgeAbi\NativeValue: arg_channelsIn
-        @BridgeAbi\NativeValue: arg_frameCount
+        @BridgeAbi\NativeValue: arg_channelsIn arg_frameCount
         @BridgeAbi\Pointer: arg_pShuffleTable
     d_9a3fd5179e6249721eaf:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_pUserData
+        @BridgeAbi\Pointer: arg_p arg_pUserData
         return: @BridgeAbi\NativeValue
     d_9b63ff85c437adb8f80a:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pFrequency
+        @BridgeAbi\Pointer: arg_pThis arg_pFrequency
         return: @BridgeAbi\NativeValue
     d_9bce30820b24de0daf6d:
         @BridgeAbi\NativeValue: arg_bit
         return: @BridgeAbi\NativeValue
     d_9bfaa76c3723793900bf:
-        @BridgeAbi\Pointer: arg_pBuilder
-        @BridgeAbi\Pointer: arg_ppStream
+        @BridgeAbi\Pointer: arg_pBuilder arg_ppStream
         return: i32
     d_9c03845745670e865149:
-        @BridgeAbi\Pointer: arg_hdr
-        @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\Pointer: arg_sci
+        @BridgeAbi\Pointer: arg_hdr arg_bs arg_sci
     d_9c05cfb0e6fbb4229e7e:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pDevices
+        @BridgeAbi\Pointer: arg_pThis arg_pDevices
         return: @BridgeAbi\NativeValue
     d_9c5eb85087b62a31d086:
-        @BridgeAbi\Pointer: arg_pWaveform
-        @BridgeAbi\Pointer: arg_pFramesOut
+        @BridgeAbi\Pointer: arg_pWaveform arg_pFramesOut
         @BridgeAbi\NativeValue: arg_frameCount
     d_9c8ec22a3a4db9b4d352:
         @BridgeAbi\NativeArray: arg_CPUInfo
         int: arg_InfoType
     d_9ceb8c6681a53c1558da:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pHeapSizeInBytes
+        @BridgeAbi\Pointer: arg_pUserData arg_pConfig arg_pHeapSizeInBytes
         return: @BridgeAbi\NativeValue
     d_9dcd2f35d5e7b9c0bd6f:
         @BridgeAbi\Pointer: arg_pDevice
         return: @BridgeAbi\NativeValue
     d_9dd33b8c7912437b7f7f:
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_guid
+        @BridgeAbi\Pointer: arg_data arg_guid
         return: @BridgeAbi\NativeValue
     d_9dfa8f166c91914390e3:
         @BridgeAbi\Pointer: arg_pDevice
     d_9e4c328ebe217bcb85e1:
-        @BridgeAbi\Pointer: arg_ppEvent
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Pointer: arg_ppEvent arg_pAllocationCallbacks
         return: @BridgeAbi\NativeValue
     d_9ec23870691f4bc52366:
         @BridgeAbi\Pointer: arg_pcm
@@ -2655,28 +2066,21 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_pBufferQueue
         @BridgeAbi\Pointer: arg_pUserData
     d_9f4498bc2be76c8df98c:
-        @BridgeAbi\NativeValue: arg_a
-        @BridgeAbi\NativeValue: arg_b
+        @BridgeAbi\NativeValue: arg_a arg_b
         return: @BridgeAbi\NativeValue
     d_9fa0ec50703da042b674:
-        @BridgeAbi\Pointer: arg_pHPF
-        @BridgeAbi\Pointer: arg_pY
-        @BridgeAbi\Pointer: arg_pX
+        @BridgeAbi\Pointer: arg_pHPF arg_pY arg_pX
         return: @BridgeAbi\NativeValue
     d_9fc385edb8370f1fc342:
         @BridgeAbi\Pointer: arg_caps
-        @BridgeAbi\NativeValue: arg_deviceType
-        @BridgeAbi\NativeValue: arg_requiredFormat
+        @BridgeAbi\NativeValue: arg_deviceType arg_requiredFormat
         return: @BridgeAbi\NativeValue
     d_9ff5085d07f81e03feac:
         @BridgeAbi\Pointer: arg_pMP3
         @BridgeAbi\NativeValue: arg_pcmFrameCountIn
-        @BridgeAbi\Pointer: arg_pRunningPCMFrameCount
-        @BridgeAbi\Pointer: arg_pRunningPCMFrameCountFractionalPart
+        @BridgeAbi\Pointer: arg_pRunningPCMFrameCount arg_pRunningPCMFrameCountFractionalPart
     d_a0b6bc8cae85752ced46:
-        @BridgeAbi\NativeValue: arg_crc
-        @BridgeAbi\NativeValue: arg_data
-        @BridgeAbi\NativeValue: arg_count
+        @BridgeAbi\NativeValue: arg_crc arg_data arg_count
         return: @BridgeAbi\NativeValue
     d_a0ba9df748c4fdc0f181:
         @BridgeAbi\Pointer: arg_pVorbis
@@ -2704,9 +2108,7 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_yield
         return: @BridgeAbi\NativeValue
     d_a274661bf3d3af5263cb:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pName
-        @BridgeAbi\Pointer: arg_pHandle
+        @BridgeAbi\Pointer: arg_pContext arg_pName arg_pHandle
         return: @BridgeAbi\NativeValue
     d_a2bb661da59adf3ea848:
         @BridgeAbi\Pointer: arg_pThis
@@ -2715,10 +2117,8 @@ C99SignatureData_media_miniaudio:
         return: @BridgeAbi\NativeValue
     d_a2d7e94e80af893d60db:
         @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\NativeValue: arg_pMainLoop
-        @BridgeAbi\NativeValue: arg_pPulseContext
-        @BridgeAbi\Pointer: arg_pDeviceName
-        @BridgeAbi\Pointer: arg_pSinkInfo
+        @BridgeAbi\NativeValue: arg_pMainLoop arg_pPulseContext
+        @BridgeAbi\Pointer: arg_pDeviceName arg_pSinkInfo
         return: @BridgeAbi\NativeValue
     d_a431fa1eafa824897b86:
         @BridgeAbi\Pointer: arg_m
@@ -2727,18 +2127,12 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Callback: arg_onRead
         @BridgeAbi\Pointer: arg_pUserData
         @BridgeAbi\NativeValue: arg_container
-        @BridgeAbi\Pointer: arg_pRunningBytesReadOut
-        @BridgeAbi\Pointer: arg_pHeaderOut
+        @BridgeAbi\Pointer: arg_pRunningBytesReadOut arg_pHeaderOut
         return: @BridgeAbi\NativeValue
     d_a47f5b83bd39742bc1b8:
         @BridgeAbi\Pointer: arg_pMP3
-        @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Callback: arg_onSeek
-        @BridgeAbi\Callback: arg_onTell
-        @BridgeAbi\Callback: arg_onMeta
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pUserDataMeta
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Callback: arg_onRead arg_onSeek arg_onTell arg_onMeta
+        @BridgeAbi\Pointer: arg_pUserData arg_pUserDataMeta arg_pAllocationCallbacks
         return: @BridgeAbi\NativeValue
     d_a4c8ce710e9e82cfc0b7:
         @BridgeAbi\Pointer: arg_pStack
@@ -2769,20 +2163,14 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_hwid
         return: @BridgeAbi\NativeValue
     d_a60ce3c854827fa90fba:
-        @BridgeAbi\Pointer: arg_pResourceManager
-        @BridgeAbi\Pointer: arg_pName
-        @BridgeAbi\Pointer: arg_pNameW
-        @BridgeAbi\Pointer: arg_pData
+        @BridgeAbi\Pointer: arg_pResourceManager arg_pName arg_pNameW arg_pData
         size_t: arg_sizeInBytes
         return: @BridgeAbi\NativeValue
     d_a62407941eadb1b02171:
-        @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\Pointer: arg_pNumberOut
-        @BridgeAbi\Pointer: arg_pCRCOut
+        @BridgeAbi\Pointer: arg_bs arg_pNumberOut arg_pCRCOut
         return: @BridgeAbi\NativeValue
     d_a62906c7991b84db0ead:
-        @BridgeAbi\Pointer: arg_pFlac
-        @BridgeAbi\Pointer: arg_pInit
+        @BridgeAbi\Pointer: arg_pFlac arg_pInit
     d_a63e322da92e2a5e63f2:
         @BridgeAbi\Pointer: arg_pOutputBus
         float: arg_volume
@@ -2792,49 +2180,34 @@ C99SignatureData_media_miniaudio:
         return: @BridgeAbi\NativeValue
     d_a689c866d8367d7ffbd9:
         @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\NativeValue: arg_pMainLoop
-        @BridgeAbi\NativeValue: arg_pStream
+        @BridgeAbi\NativeValue: arg_pMainLoop arg_pStream
         return: @BridgeAbi\NativeValue
     d_a695cbdce3927a8f40e1:
-        @BridgeAbi\Pointer: arg_pEngineNode
-        @BridgeAbi\Pointer: arg_pVolume
+        @BridgeAbi\Pointer: arg_pEngineNode arg_pVolume
         return: @BridgeAbi\NativeValue
     d_a6d1a69bf94a936a3391:
         @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Callback: arg_onSeek
-        @BridgeAbi\Callback: arg_onTell
-        @BridgeAbi\Pointer: arg_pReadSeekTellUserData
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
-        @BridgeAbi\Pointer: arg_ppBackend
+        @BridgeAbi\Callback: arg_onRead arg_onSeek arg_onTell
+        @BridgeAbi\Pointer: arg_pReadSeekTellUserData arg_pConfig arg_pAllocationCallbacks arg_ppBackend
         return: @BridgeAbi\NativeValue
     d_a7c44801b13b5be470c3:
-        @BridgeAbi\Pointer: arg_pInputBus
-        @BridgeAbi\Pointer: arg_pOutputBus
+        @BridgeAbi\Pointer: arg_pInputBus arg_pOutputBus
         return: @BridgeAbi\Pointer
     d_a7e1e43e67162fa50221:
-        @BridgeAbi\Pointer: arg_pDevice
-        @BridgeAbi\Pointer: arg_pFrames
+        @BridgeAbi\Pointer: arg_pDevice arg_pFrames
         @BridgeAbi\NativeValue: arg_frameCount
         @BridgeAbi\Pointer: arg_pFramesWritten
         return: @BridgeAbi\NativeValue
     d_a815e738219414a7a2e0:
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pFlac
+        @BridgeAbi\Pointer: arg_pConfig arg_pFlac
         return: @BridgeAbi\NativeValue
     d_a82706d975a9a9bca6c5:
-        @BridgeAbi\Pointer: arg_pWav
-        @BridgeAbi\Pointer: arg_ppData
-        @BridgeAbi\Pointer: arg_pDataSize
-        @BridgeAbi\Pointer: arg_pFormat
-        @BridgeAbi\NativeValue: arg_totalSampleCount
-        @BridgeAbi\NativeValue: arg_isSequential
+        @BridgeAbi\Pointer: arg_pWav arg_ppData arg_pDataSize arg_pFormat
+        @BridgeAbi\NativeValue: arg_totalSampleCount arg_isSequential
         @BridgeAbi\Pointer: arg_pAllocationCallbacks
         return: @BridgeAbi\NativeValue
     d_a840f1dd931aebd29d14:
-        @BridgeAbi\Pointer: arg_c
-        @BridgeAbi\Pointer: arg_userdata
+        @BridgeAbi\Pointer: arg_c arg_userdata
     d_a85170ae03c4feff8eb8:
         @BridgeAbi\NativeValue: arg_milliseconds
     d_a859aed57a2f1d0bf046:
@@ -2853,20 +2226,16 @@ C99SignatureData_media_miniaudio:
     d_aa4a200b88ef32a058b1:
         @BridgeAbi\Pointer: arg_pContext
         @BridgeAbi\NativeValue: arg_deviceType
-        @BridgeAbi\Pointer: arg_pDeviceID
-        @BridgeAbi\Pointer: arg_pDeviceInfo
+        @BridgeAbi\Pointer: arg_pDeviceID arg_pDeviceInfo
         return: @BridgeAbi\NativeValue
     d_aa72d747441122d92aeb:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pDSBufferCaps
+        @BridgeAbi\Pointer: arg_pThis arg_pDSBufferCaps
         return: @BridgeAbi\NativeValue
     d_ab5de02a96ee3b609273:
-        @BridgeAbi\Pointer: arg_str1
-        @BridgeAbi\Pointer: arg_str2
+        @BridgeAbi\Pointer: arg_str1 arg_str2
         return: @BridgeAbi\NativeValue
     d_ab85bfa59c94d762d963:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pBackend
+        @BridgeAbi\Pointer: arg_pUserData arg_pBackend
         @BridgeAbi\NativeValue: arg_inputFrameCount
         @BridgeAbi\Pointer: arg_pOutputFrameCount
         return: @BridgeAbi\NativeValue
@@ -2875,20 +2244,17 @@ C99SignatureData_media_miniaudio:
         return: @BridgeAbi\Pointer
     d_abc337cc8388b3ff2083:
         @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\NativeValue: arg_blockSize
-        @BridgeAbi\NativeValue: arg_order
+        @BridgeAbi\NativeValue: arg_blockSize arg_order
         return: @BridgeAbi\NativeValue
     d_ac34785b00d3c62b5d58:
         @BridgeAbi\NativeValue: arg_dataChunkSize
         return: @BridgeAbi\NativeValue
     d_ac4de12c567e64bc8800:
-        @BridgeAbi\Pointer: arg_right
-        @BridgeAbi\Pointer: arg_sfb
+        @BridgeAbi\Pointer: arg_right arg_sfb
         int: arg_nbands
         @BridgeAbi\NativeArray: arg_max_band
     d_ac57ab4d12842672f4e8:
-        @BridgeAbi\Pointer: arg_m
-        @BridgeAbi\Pointer: arg_ss
+        @BridgeAbi\Pointer: arg_m arg_ss
         return: int
     d_ac76c63edd4b29677703:
         float: arg_radians
@@ -2900,42 +2266,32 @@ C99SignatureData_media_miniaudio:
         int: arg_x
         return: float
     d_acc3d22a1eb9f5feb19f:
-        float: arg_ditherMin
-        float: arg_ditherMax
+        float: arg_ditherMin arg_ditherMax
         return: @BridgeAbi\NativeValue
     d_acd42be5db5ac99953df:
         @BridgeAbi\Pointer: arg_pGainer
         @BridgeAbi\NativeValue: arg_channel
         return: float
     d_ace93f5723e9b46498c5:
-        @BridgeAbi\Pointer: arg_pResampler
-        @BridgeAbi\Pointer: arg_pHeap
-        @BridgeAbi\Pointer: arg_pHeapLayout
-        @BridgeAbi\NativeValue: arg_sampleRateIn
-        @BridgeAbi\NativeValue: arg_sampleRateOut
-        @BridgeAbi\NativeValue: arg_isResamplerAlreadyInitialized
+        @BridgeAbi\Pointer: arg_pResampler arg_pHeap arg_pHeapLayout
+        @BridgeAbi\NativeValue: arg_sampleRateIn arg_sampleRateOut arg_isResamplerAlreadyInitialized
         return: @BridgeAbi\NativeValue
     d_ad48f97b71e2e9ae1fa4:
-        @BridgeAbi\Pointer: arg_pStream
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pAudioData
+        @BridgeAbi\Pointer: arg_pStream arg_pUserData arg_pAudioData
         i32: arg_frameCount
         return: i32
     d_ad9637a88c6ad900e5e1:
         @BridgeAbi\Pointer: arg_pRB
         return: @BridgeAbi\Pointer
     d_ae20dda221ced6820879:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pAudioInfo
+        @BridgeAbi\Pointer: arg_pContext arg_pAudioInfo
         @BridgeAbi\NativeValue: arg_format
         @BridgeAbi\Pointer: arg_pDeviceInfo
     d_ae8bc4bac78364d87094:
-        @BridgeAbi\Pointer: arg_m
-        @BridgeAbi\Pointer: arg_name
+        @BridgeAbi\Pointer: arg_m arg_name
     d_aecd45e38a016ab41a80:
         @BridgeAbi\NativeValue: arg_order
-        @BridgeAbi\Pointer: arg_pHPF1Count
-        @BridgeAbi\Pointer: arg_pHPF2Count
+        @BridgeAbi\Pointer: arg_pHPF1Count arg_pHPF2Count
     d_afc682eb4146d4b90d7b:
         @BridgeAbi\Pointer: arg_m
         int: arg_wait_for_accept
@@ -2943,34 +2299,29 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pDataStream
         return: @BridgeAbi\NativeValue
     d_b03ebc292b512e33be38:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pFramesOut
+        @BridgeAbi\Pointer: arg_pUserData arg_pFramesOut
         @BridgeAbi\NativeValue: arg_frameCount
     d_b1602564a3954bab46d7:
         @BridgeAbi\Pointer: arg_pInputBus
         return: @BridgeAbi\NativeValue
     d_b163b764ca303983fbaf:
-        @BridgeAbi\Pointer: arg_pWav
-        @BridgeAbi\Pointer: arg_pData
+        @BridgeAbi\Pointer: arg_pWav arg_pData
         size_t: arg_dataSize
         return: @BridgeAbi\NativeValue
     d_b17024d29b514071ea24:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pBufferOut
+        @BridgeAbi\Pointer: arg_pUserData arg_pBufferOut
         size_t: arg_bytesToRead
         @BridgeAbi\Pointer: arg_pBytesRead
         return: @BridgeAbi\NativeValue
     d_b1ce0ba0375bb4ab17cf:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
         size_t: arg_arg3
         return: size_t
     d_b25dc9db06666ac7f986:
         @BridgeAbi\Pointer: arg_s
         return: @BridgeAbi\NativeValue
     d_b2857ec3ca1fb210d469:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pProperties
+        @BridgeAbi\Pointer: arg_pThis arg_pProperties
         return: @BridgeAbi\NativeValue
     d_b2dad11e3f5cb16b1c7c:
         @BridgeAbi\Pointer: arg_pDevice
@@ -2978,71 +2329,52 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pFramesOut
     d_b3477efd50f1b3854394:
         @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\NativeValue: arg_audioUnit
-        @BridgeAbi\NativeValue: arg_propertyID
-        @BridgeAbi\NativeValue: arg_scope
-        @BridgeAbi\NativeValue: arg_element
+        @BridgeAbi\NativeValue: arg_audioUnit arg_propertyID arg_scope arg_element
     d_b3e80d6ac9abfcc9cf2f:
         @BridgeAbi\Pointer: arg_pChannelMap
         size_t: arg_channelMapCap
         @BridgeAbi\NativeValue: arg_channelCount
     d_b3f1f992621af36dad95:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pDirectSound
-        @BridgeAbi\Pointer: arg_pDSBufferDesc
+        @BridgeAbi\Pointer: arg_pThis arg_pDirectSound arg_pDSBufferDesc
         return: @BridgeAbi\NativeValue
     d_b51911ea6a7f0b1557f4:
-        @BridgeAbi\Pointer: arg_left
-        @BridgeAbi\Pointer: arg_ist_pos
-        @BridgeAbi\Pointer: arg_sfb
-        @BridgeAbi\Pointer: arg_hdr
+        @BridgeAbi\Pointer: arg_left arg_ist_pos arg_sfb arg_hdr
         @BridgeAbi\NativeArray: arg_max_band
         int: arg_mpeg2_sh
     d_b62ec4cef7d0cc8a0819:
         @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pBufferOut
+        @BridgeAbi\Pointer: arg_pUserData arg_pBufferOut
         size_t: arg_bytesToRead
         @BridgeAbi\Pointer: arg_pCursor
         return: @BridgeAbi\NativeValue
     d_b637c7cfa7d53e849e0c:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pPan
+        @BridgeAbi\Pointer: arg_pThis arg_pPan
         return: @BridgeAbi\NativeValue
     d_b64f5592a869bba60c2f:
         @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\NativeValue: arg_deviceObjectID
-        @BridgeAbi\NativeValue: arg_deviceType
+        @BridgeAbi\NativeValue: arg_deviceObjectID arg_deviceType
         @BridgeAbi\Pointer: arg_ppChannelLayout
         return: @BridgeAbi\NativeValue
     d_b72acba9808cb685ba8b:
         @BridgeAbi\Pointer: arg_pDecoder
-        @BridgeAbi\NativeValue: arg_offset
-        @BridgeAbi\NativeValue: arg_origin
+        @BridgeAbi\NativeValue: arg_offset arg_origin
         return: @BridgeAbi\NativeValue
     d_b7a57c96c8d7f0dfddbd:
         @BridgeAbi\NativeValue: arg_slotCapacity
         return: @BridgeAbi\NativeValue
     d_b7b58d95363805e3e8d9:
-        @BridgeAbi\Pointer: arg_pcm
-        @BridgeAbi\Pointer: arg_params
+        @BridgeAbi\Pointer: arg_pcm arg_params
         return: int
     d_b7c1e2a9196ef1e43524:
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_src
-        @BridgeAbi\NativeValue: arg_frameCount
-        @BridgeAbi\NativeValue: arg_channels
+        @BridgeAbi\Pointer: arg_dst arg_src
+        @BridgeAbi\NativeValue: arg_frameCount arg_channels
     d_b7dba7ec59b80bdd5479:
-        @BridgeAbi\NativeValue: arg_channelCount
-        @BridgeAbi\NativeValue: arg_channelIndex
+        @BridgeAbi\NativeValue: arg_channelCount arg_channelIndex
         return: @BridgeAbi\NativeValue
     d_b7eb40e1681a37df095b:
         @BridgeAbi\Pointer: arg_pWav
-        @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Callback: arg_onSeek
-        @BridgeAbi\Callback: arg_onTell
-        @BridgeAbi\Pointer: arg_pReadSeekTellUserData
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Callback: arg_onRead arg_onSeek arg_onTell
+        @BridgeAbi\Pointer: arg_pReadSeekTellUserData arg_pAllocationCallbacks
         return: @BridgeAbi\NativeValue
     d_b7eb646df824ebc0f733:
         @BridgeAbi\Pointer: arg_p
@@ -3050,24 +2382,18 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pUserData
         return: @BridgeAbi\Pointer
     d_b80a1c7e62880a391110:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_riid
-        @BridgeAbi\Pointer: arg_pp
+        @BridgeAbi\Pointer: arg_pThis arg_riid arg_pp
         return: @BridgeAbi\NativeValue
     d_b81419d31c6142ab6bb7:
         float: arg_y
         int: arg_exp_q2
         return: float
     d_b84777c500a8c94d2ead:
-        @BridgeAbi\Pointer: arg_grbuf
-        @BridgeAbi\Pointer: arg_overlap
-        unsigned: arg_block_type
-        unsigned: arg_n_long_bands
+        @BridgeAbi\Pointer: arg_grbuf arg_overlap
+        unsigned: arg_block_type arg_n_long_bands
     d_b8641366caa70459d8b1:
-        @BridgeAbi\Pointer: arg_pParser
-        @BridgeAbi\Pointer: arg_pMetadata
-        @BridgeAbi\NativeValue: arg_chunkSize
-        @BridgeAbi\NativeValue: arg_type
+        @BridgeAbi\Pointer: arg_pParser arg_pMetadata
+        @BridgeAbi\NativeValue: arg_chunkSize arg_type
         return: @BridgeAbi\NativeValue
     d_b892cb832b13b0d1ee5a:
         @BridgeAbi\Pointer: arg_pContext
@@ -3076,20 +2402,17 @@ C99SignatureData_media_miniaudio:
         return: @BridgeAbi\NativeValue
     d_b8d6f953505eb7713211:
         @BridgeAbi\Pointer: arg_pChunkHeader
-        @BridgeAbi\NativeValue: arg_loopCount
-        @BridgeAbi\NativeValue: arg_samplerSpecificDataSizeInBytes
+        @BridgeAbi\NativeValue: arg_loopCount arg_samplerSpecificDataSizeInBytes
         @BridgeAbi\Pointer: arg_pTrailingDataSizeInBytes
         return: @BridgeAbi\NativeValue
     d_b8dff60ac9c5f91d4f91:
-        @BridgeAbi\NativeValue: arg_lo
-        @BridgeAbi\NativeValue: arg_hi
+        @BridgeAbi\NativeValue: arg_lo arg_hi
         return: @BridgeAbi\NativeValue
     d_b8ed6a962b25e197aa06:
         @BridgeAbi\NativeValue: arg_seed
         return: @BridgeAbi\NativeValue
     d_b9168292252ad80c287c:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pDeviceID
+        @BridgeAbi\Pointer: arg_pThis arg_pDeviceID
         return: @BridgeAbi\NativeValue
     d_b94240085dafa62e1fdb:
         @BridgeAbi\Pointer: arg_pThis
@@ -3098,23 +2421,17 @@ C99SignatureData_media_miniaudio:
     d_b953e9905a56102caf8f:
         @BridgeAbi\Pointer: arg_pThread
     d_b977dfae15b777b7851d:
-        @BridgeAbi\Pointer: arg_pHPF
-        @BridgeAbi\Pointer: arg_pFrameOut
-        @BridgeAbi\Pointer: arg_pFrameIn
+        @BridgeAbi\Pointer: arg_pHPF arg_pFrameOut arg_pFrameIn
         return: @BridgeAbi\NativeValue
     d_b9a284c4a785ad83e3f2:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_port_name
-        @BridgeAbi\Pointer: arg_port_type
-        ulong: arg_flags
-        ulong: arg_buffer_size
+        @BridgeAbi\Pointer: arg_client arg_port_name arg_port_type
+        ulong: arg_flags arg_buffer_size
         return: @BridgeAbi\Pointer
     d_b9e4a8a833ebde78b502:
         @BridgeAbi\Pointer: arg_name
         return: int
     d_ba761e753bd929c20d22:
-        @BridgeAbi\Pointer: arg_mainloop
-        @BridgeAbi\Pointer: arg_name
+        @BridgeAbi\Pointer: arg_mainloop arg_name
         return: @BridgeAbi\Pointer
     d_baafe809c820eede62ff:
         @BridgeAbi\Pointer: arg_pDevice
@@ -3122,34 +2439,27 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pFrames
         return: @BridgeAbi\NativeValue
     d_bab06004449b938ab4d0:
-        @BridgeAbi\Pointer: arg_pVTable
-        @BridgeAbi\Pointer: arg_pVTableUserData
-        @BridgeAbi\Pointer: arg_pData
+        @BridgeAbi\Pointer: arg_pVTable arg_pVTableUserData arg_pData
         size_t: arg_dataSize
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pDecoder
+        @BridgeAbi\Pointer: arg_pConfig arg_pDecoder
         return: @BridgeAbi\NativeValue
     d_bb18e9d955020087382a:
         @BridgeAbi\Pointer: arg_pThis
         @BridgeAbi\NativeValue: arg_pan
         return: @BridgeAbi\NativeValue
     d_bb3f06b71ad1f4690564:
-        @BridgeAbi\Pointer: arg_pResourceManager
-        @BridgeAbi\Pointer: arg_pDataBufferNode
+        @BridgeAbi\Pointer: arg_pResourceManager arg_pDataBufferNode
     d_bb5bb1b3a77487eecdeb: ()
     d_bb9ac673a0a2e5583847:
-        @BridgeAbi\Pointer: arg_pDataSource
-        @BridgeAbi\Pointer: arg_pCursor
+        @BridgeAbi\Pointer: arg_pDataSource arg_pCursor
         return: @BridgeAbi\NativeValue
     d_bbf2be14428a4948feb0:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pBackend
+        @BridgeAbi\Pointer: arg_pUserData arg_pBackend
         return: @BridgeAbi\NativeValue
     d_bc0b6797e175bc682eb1:
         @BridgeAbi\Pointer: arg_m
     d_bc2d508df702387d004b:
-        @BridgeAbi\Pointer: arg_pEncoder
-        @BridgeAbi\Pointer: arg_pBufferIn
+        @BridgeAbi\Pointer: arg_pEncoder arg_pBufferIn
         size_t: arg_bytesToWrite
         @BridgeAbi\Pointer: arg_pBytesWritten
         return: @BridgeAbi\NativeValue
@@ -3160,19 +2470,14 @@ C99SignatureData_media_miniaudio:
         return: @BridgeAbi\NativeValue
     d_bce9a2086e7c72d169e6:
         @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\NativeValue: arg_dwReserved1
-        @BridgeAbi\NativeValue: arg_dwPriority
-        @BridgeAbi\NativeValue: arg_dwFlags
+        @BridgeAbi\NativeValue: arg_dwReserved1 arg_dwPriority arg_dwFlags
         return: @BridgeAbi\NativeValue
     d_bcefe088aae4489e7398:
-        @BridgeAbi\Pointer: arg_pParser
-        @BridgeAbi\Pointer: arg_pMetadata
+        @BridgeAbi\Pointer: arg_pParser arg_pMetadata
         @BridgeAbi\NativeValue: arg_chunkSize
         return: @BridgeAbi\NativeValue
     d_bd8f6dfac3fcb5fb4db7:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pDeviceCount
-        @BridgeAbi\Pointer: arg_ppDeviceObjectIDs
+        @BridgeAbi\Pointer: arg_pContext arg_pDeviceCount arg_ppDeviceObjectIDs
         return: @BridgeAbi\NativeValue
     d_be697508c382ae264abb:
         @BridgeAbi\Pointer: arg_pWaveform
@@ -3184,28 +2489,17 @@ C99SignatureData_media_miniaudio:
     d_be8c099696fff453b5b9:
         @BridgeAbi\Pointer: arg_mp3
         int: arg_mp3_bytes
-        @BridgeAbi\Pointer: arg_free_format_bytes
-        @BridgeAbi\Pointer: arg_ptr_frame_bytes
+        @BridgeAbi\Pointer: arg_free_format_bytes arg_ptr_frame_bytes
         return: int
     d_bebf802eaa1bf6c46060:
-        @BridgeAbi\Pointer: arg_pVTable
-        @BridgeAbi\Pointer: arg_pVTableUserData
-        @BridgeAbi\Pointer: arg_pFilePath
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pDecoder
+        @BridgeAbi\Pointer: arg_pVTable arg_pVTableUserData arg_pFilePath arg_pConfig arg_pDecoder
         return: @BridgeAbi\NativeValue
     d_bf844cdae6643e877c0a:
-        @BridgeAbi\NativeValue: arg_format
-        @BridgeAbi\NativeValue: arg_channels
-        @BridgeAbi\NativeValue: arg_sampleRate
-        @BridgeAbi\Pointer: arg_pChannelMap
-        @BridgeAbi\Pointer: arg_pWF
+        @BridgeAbi\NativeValue: arg_format arg_channels arg_sampleRate
+        @BridgeAbi\Pointer: arg_pChannelMap arg_pWF
         return: @BridgeAbi\NativeValue
     d_bfaf839a43aac4ad4060:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pDSBufferDesc
-        @BridgeAbi\Pointer: arg_ppDSBuffer
-        @BridgeAbi\Pointer: arg_pUnkOuter
+        @BridgeAbi\Pointer: arg_pThis arg_pDSBufferDesc arg_ppDSBuffer arg_pUnkOuter
         return: @BridgeAbi\NativeValue
     d_bff624c8b19a73da4d4b:
         @BridgeAbi\Pointer: arg_bs
@@ -3213,20 +2507,13 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeArray: arg_pattern
         return: @BridgeAbi\NativeValue
     d_c018feb2a8fef7816ab8:
-        @BridgeAbi\Pointer: arg_pDataFormat
-        @BridgeAbi\Pointer: arg_pFormat
-        @BridgeAbi\Pointer: arg_pChannels
-        @BridgeAbi\Pointer: arg_pSampleRate
-        @BridgeAbi\Pointer: arg_pChannelMap
+        @BridgeAbi\Pointer: arg_pDataFormat arg_pFormat arg_pChannels arg_pSampleRate arg_pChannelMap
         size_t: arg_channelMapCap
         return: @BridgeAbi\NativeValue
     d_c01ecb44303f83ddf06f:
         @BridgeAbi\Pointer: arg_pContext
         @BridgeAbi\NativeValue: arg_deviceType
-        @BridgeAbi\Pointer: arg_pDeviceID
-        @BridgeAbi\Pointer: arg_pActivationParams
-        @BridgeAbi\Pointer: arg_ppAudioClient
-        @BridgeAbi\Pointer: arg_ppActivatedInterface
+        @BridgeAbi\Pointer: arg_pDeviceID arg_pActivationParams arg_ppAudioClient arg_ppActivatedInterface
         return: @BridgeAbi\NativeValue
     d_c117d338198c06bf7efb:
         @BridgeAbi\Pointer: arg_client
@@ -3234,24 +2521,18 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_arg
         return: int
     d_c13c5810c66616eef2d2:
-        @BridgeAbi\Pointer: arg_pMP3
-        @BridgeAbi\Pointer: arg_pPCMFrames
-        @BridgeAbi\Pointer: arg_pMP3FrameInfo
-        @BridgeAbi\Pointer: arg_ppMP3FrameData
+        @BridgeAbi\Pointer: arg_pMP3 arg_pPCMFrames arg_pMP3FrameInfo arg_ppMP3FrameData
         return: @BridgeAbi\NativeValue
     d_c157630c0aefe9f2e9a0:
         @BridgeAbi\Pointer: arg_pVFS
-        @BridgeAbi\NativeValue: arg_file
-        @BridgeAbi\NativeValue: arg_offset
-        @BridgeAbi\NativeValue: arg_origin
+        @BridgeAbi\NativeValue: arg_file arg_offset arg_origin
         return: @BridgeAbi\NativeValue
     d_c1cc6e7c5c648ea24b2f:
         @BridgeAbi\Pointer: arg_pRB
         return: @BridgeAbi\NativeValue
     d_c1e31481be9b37a24394:
         @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\NativeValue: arg_shareMode
-        @BridgeAbi\NativeValue: arg_deviceType
+        @BridgeAbi\NativeValue: arg_shareMode arg_deviceType
         @BridgeAbi\Pointer: arg_pDeviceID
         int: arg_openMode
         @BridgeAbi\Pointer: arg_ppPCM
@@ -3263,27 +2544,21 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_deviceType
         return: @BridgeAbi\NativeValue
     d_c20594406d8b40e7682d:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pClient
+        @BridgeAbi\Pointer: arg_pThis arg_pClient
         return: @BridgeAbi\NativeValue
     d_c2491d72332d7e5722d5:
-        @BridgeAbi\Pointer: arg_pMP3
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Pointer: arg_pMP3 arg_pConfig arg_pAllocationCallbacks
         return: @BridgeAbi\NativeValue
     d_c286de9a23ae96689697:
         @BridgeAbi\Pointer: arg_x
         return: @BridgeAbi\NativeValue
     d_c2a81b4ea9275dfa92cd:
-        @BridgeAbi\Pointer: arg_pResourceManager
-        @BridgeAbi\Pointer: arg_pDataBufferNode
-        @BridgeAbi\Pointer: arg_pDecoder
+        @BridgeAbi\Pointer: arg_pResourceManager arg_pDataBufferNode arg_pDecoder
         return: @BridgeAbi\NativeValue
     d_c2acd999f704f293f714:
         @BridgeAbi\Pointer: arg_pResourceManager
     d_c30709a7389d4cc3de54:
-        unsigned: arg_encoding
-        unsigned: arg_precision
+        unsigned: arg_encoding arg_precision
         return: @BridgeAbi\NativeValue
     d_c33e62fe045e596da03c:
         @BridgeAbi\Pointer: arg_pNodeGraph
@@ -3292,9 +2567,7 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_usage
         return: @BridgeAbi\Pointer
     d_c459e09ad8fa5a9b0a07:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pKey
-        @BridgeAbi\Pointer: arg_pPropVar
+        @BridgeAbi\Pointer: arg_pThis arg_pKey arg_pPropVar
         return: @BridgeAbi\NativeValue
     d_c45eb666699409d7443d:
         @BridgeAbi\Pointer: arg_ppBuilder
@@ -3306,22 +2579,18 @@ C99SignatureData_media_miniaudio:
         return: @BridgeAbi\Pointer
     d_c4abd55960b9fe2abe23:
         @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\NativeValue: arg_deviceObjectID
-        @BridgeAbi\NativeValue: arg_deviceType
+        @BridgeAbi\NativeValue: arg_deviceObjectID arg_deviceType
         @BridgeAbi\Pointer: arg_pPeriodSizeInOut
         return: @BridgeAbi\NativeValue
     d_c4bce7688bd0e6ac7905:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pStream
+        @BridgeAbi\Pointer: arg_pContext arg_pStream
         @BridgeAbi\NativeValue: arg_flags
         @BridgeAbi\Pointer: arg_pDeviceInfo
     d_c4d847c0318674cdaa29:
-        @BridgeAbi\Pointer: arg_params
-        @BridgeAbi\Pointer: arg_format
+        @BridgeAbi\Pointer: arg_params arg_format
         return: int
     d_c4e482bd4fe6b222bba0:
-        @BridgeAbi\Pointer: arg_pEncoder
-        @BridgeAbi\Pointer: arg_pFramesIn
+        @BridgeAbi\Pointer: arg_pEncoder arg_pFramesIn
         @BridgeAbi\NativeValue: arg_frameCount
         @BridgeAbi\Pointer: arg_pFramesWritten
         return: @BridgeAbi\NativeValue
@@ -3329,116 +2598,83 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pcm
         return: @BridgeAbi\NativeValue
     d_c540cc574e3372674798:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pVolume
+        @BridgeAbi\Pointer: arg_pThis arg_pVolume
         return: @BridgeAbi\NativeValue
     d_c58d7c72b5e4e5039269:
-        @BridgeAbi\NativeValue: arg_a
-        @BridgeAbi\NativeValue: arg_b
+        @BridgeAbi\NativeValue: arg_a arg_b
         return: float
     d_c5a85a415c51635d8f41:
-        @BridgeAbi\Pointer: arg_hint
-        @BridgeAbi\Pointer: arg_id
+        @BridgeAbi\Pointer: arg_hint arg_id
         return: @BridgeAbi\Pointer
     d_c5cc55fed948e9796eea:
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pHeap
-        @BridgeAbi\Pointer: arg_pLPF
+        @BridgeAbi\Pointer: arg_pConfig arg_pHeap arg_pLPF
         @BridgeAbi\NativeValue: arg_isNew
         return: @BridgeAbi\NativeValue
     d_c5d515a2bb09c0b11bf2:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pAudioPtr1
+        @BridgeAbi\Pointer: arg_pThis arg_pAudioPtr1
         @BridgeAbi\NativeValue: arg_dwAudioBytes1
         @BridgeAbi\Pointer: arg_pAudioPtr2
         @BridgeAbi\NativeValue: arg_dwAudioBytes2
         return: @BridgeAbi\NativeValue
     d_c5f81c923b4265866df5:
         @BridgeAbi\NativeValue: arg_format
-        @BridgeAbi\Pointer: arg_pEncoding
-        @BridgeAbi\Pointer: arg_pPrecision
+        @BridgeAbi\Pointer: arg_pEncoding arg_pPrecision
     d_c61dbee346e3f2e402ab:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pStream
-        @BridgeAbi\NativeValue: arg_format
-        @BridgeAbi\NativeValue: arg_flags
+        @BridgeAbi\Pointer: arg_pContext arg_pStream
+        @BridgeAbi\NativeValue: arg_format arg_flags
         @BridgeAbi\Pointer: arg_pDeviceInfo
     d_c6380537fa24e923d1a8:
-        @BridgeAbi\Pointer: arg_pDecoder
-        @BridgeAbi\Pointer: arg_pConfigOut
-        @BridgeAbi\Pointer: arg_pFrameCountOut
-        @BridgeAbi\Pointer: arg_ppPCMFramesOut
+        @BridgeAbi\Pointer: arg_pDecoder arg_pConfigOut arg_pFrameCountOut arg_ppPCMFramesOut
         return: @BridgeAbi\NativeValue
     d_c739f72edd46d0791bdc:
-        @BridgeAbi\Pointer: arg_pInputBus
-        @BridgeAbi\Pointer: arg_pOutputBus
-        @BridgeAbi\Pointer: arg_pNewInputNode
+        @BridgeAbi\Pointer: arg_pInputBus arg_pOutputBus arg_pNewInputNode
         @BridgeAbi\NativeValue: arg_inputNodeInputBusIndex
     d_c7488ba5c7320c6dc9cc:
-        @BridgeAbi\Pointer: arg_pcm
-        @BridgeAbi\Pointer: arg_params
-        @BridgeAbi\Pointer: arg_minimum
-        @BridgeAbi\Pointer: arg_maximum
+        @BridgeAbi\Pointer: arg_pcm arg_params arg_minimum arg_maximum
         return: int
     d_c7766f099d50963c01ad:
         @BridgeAbi\Pointer: arg_pContext
         return: @BridgeAbi\NativeValue
     d_c7c7da4cd23738d6bb38:
         @BridgeAbi\Pointer: arg_pLCG
-        float: arg_lo
-        float: arg_hi
+        float: arg_lo arg_hi
         return: @BridgeAbi\NativeValue
     d_c816f5bb13404c8aec45:
-        @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\Pointer: arg_gr
-        @BridgeAbi\Pointer: arg_hdr
+        @BridgeAbi\Pointer: arg_bs arg_gr arg_hdr
         return: int
     d_c88c3c8f2535123ff48c:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pNumFramesInNextPacket
+        @BridgeAbi\Pointer: arg_pThis arg_pNumFramesInNextPacket
         return: @BridgeAbi\NativeValue
     d_c8ce66daa97f1a4bac30:
-        @BridgeAbi\Pointer: arg_pResampler
-        @BridgeAbi\Pointer: arg_pFrameOut
+        @BridgeAbi\Pointer: arg_pResampler arg_pFrameOut
     d_c9499ae96fa7684258c0:
-        @BridgeAbi\Pointer: arg_pcm
-        @BridgeAbi\Pointer: arg_params
+        @BridgeAbi\Pointer: arg_pcm arg_params
         unsigned: arg_val
         return: int
     d_c98463429845cef32c4f:
-        @BridgeAbi\Pointer: arg_pStack
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Pointer: arg_pStack arg_pAllocationCallbacks
     d_c9925580b1f18d9b02ce:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pID
-        @BridgeAbi\Pointer: arg_ppDevice
+        @BridgeAbi\Pointer: arg_pThis arg_pID arg_ppDevice
         return: @BridgeAbi\NativeValue
     d_c9d19f5d9797b83bda57:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pState
+        @BridgeAbi\Pointer: arg_pThis arg_pState
         return: @BridgeAbi\NativeValue
     d_c9f0cf5fa1368b5b1806:
-        @BridgeAbi\Pointer: arg_pcm
-        @BridgeAbi\Pointer: arg_info
+        @BridgeAbi\Pointer: arg_pcm arg_info
         return: int
     d_ca5f181454aaaa05d6c9:
         @BridgeAbi\Pointer: arg_pDataSource
         return: @BridgeAbi\Pointer
     d_ca6e88b8359dcbe39c2a:
-        @BridgeAbi\Pointer: arg_s
-        @BridgeAbi\Pointer: arg_attr
+        @BridgeAbi\Pointer: arg_s arg_attr
         @BridgeAbi\Callback: arg_cb
         @BridgeAbi\Pointer: arg_userdata
         return: @BridgeAbi\Pointer
     d_ca82fdf77de5da9fd209:
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pResampler
-        @BridgeAbi\Pointer: arg_ppVTable
-        @BridgeAbi\Pointer: arg_ppUserData
+        @BridgeAbi\Pointer: arg_pConfig arg_pResampler arg_ppVTable arg_ppUserData
         return: @BridgeAbi\NativeValue
     d_caafa3b680e6d12f067a:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
         return: int
     d_cac71c6d4441d58dd938:
         @BridgeAbi\Pointer: arg_h
@@ -3446,13 +2682,9 @@ C99SignatureData_media_miniaudio:
         return: int
     d_caff33daa6361c7bf0a0:
         @BridgeAbi\Pointer: arg_pFramesOut
-        @BridgeAbi\NativeValue: arg_frameCount
-        @BridgeAbi\NativeValue: arg_format
-        @BridgeAbi\NativeValue: arg_channels
-        @BridgeAbi\NativeValue: arg_sampleRate
+        @BridgeAbi\NativeValue: arg_frameCount arg_format arg_channels arg_sampleRate
     d_cb0048ca6decab5f488f:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_ppClient
+        @BridgeAbi\Pointer: arg_pContext arg_ppClient
         return: @BridgeAbi\NativeValue
     d_cb40763b1905d34bae3e:
         @BridgeAbi\NativeValue: arg_channelAssignment
@@ -3467,10 +2699,8 @@ C99SignatureData_media_miniaudio:
         return: @BridgeAbi\NativeValue
     d_cd53912d9203b7fd616d:
         @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\NativeValue: arg_deviceObjectID
-        @BridgeAbi\NativeValue: arg_deviceType
-        @BridgeAbi\Pointer: arg_pDescriptionCount
-        @BridgeAbi\Pointer: arg_ppDescriptions
+        @BridgeAbi\NativeValue: arg_deviceObjectID arg_deviceType
+        @BridgeAbi\Pointer: arg_pDescriptionCount arg_ppDescriptions
         return: @BridgeAbi\NativeValue
     d_cdce7d0552b466638de1:
         @BridgeAbi\Pointer: arg_pContext
@@ -3497,83 +2727,59 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_level
         @BridgeAbi\Pointer: arg_pMessage
     d_ceceaba870509753c9a1:
-        @BridgeAbi\NativeValue: arg_bitsPerSample
-        @BridgeAbi\NativeValue: arg_order
-        @BridgeAbi\NativeValue: arg_precision
+        @BridgeAbi\NativeValue: arg_bitsPerSample arg_order arg_precision
         return: @BridgeAbi\NativeValue
     d_ceecc63f424ea6691c0a:
         @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\NativeValue: arg_deviceObjectID
-        @BridgeAbi\NativeValue: arg_deviceType
-        @BridgeAbi\NativeValue: arg_format
-        @BridgeAbi\NativeValue: arg_channels
-        @BridgeAbi\NativeValue: arg_sampleRate
-        @BridgeAbi\Pointer: arg_pOrigFormat
-        @BridgeAbi\Pointer: arg_pFormat
+        @BridgeAbi\NativeValue: arg_deviceObjectID arg_deviceType arg_format arg_channels arg_sampleRate
+        @BridgeAbi\Pointer: arg_pOrigFormat arg_pFormat
         return: @BridgeAbi\NativeValue
     d_cfe39ef35bef76c4963d:
-        @BridgeAbi\NativeValue: arg_inUnit
-        @BridgeAbi\NativeValue: arg_inID
-        @BridgeAbi\NativeValue: arg_inScope
-        @BridgeAbi\NativeValue: arg_inElement
-        @BridgeAbi\Pointer: arg_outDataSize
-        @BridgeAbi\Pointer: arg_outWriteable
+        @BridgeAbi\NativeValue: arg_inUnit arg_inID arg_inScope arg_inElement
+        @BridgeAbi\Pointer: arg_outDataSize arg_outWriteable
         return: @BridgeAbi\NativeValue
     d_d02fc092e7c6e23252d7:
-        @BridgeAbi\NativeValue: arg_crc
-        @BridgeAbi\NativeValue: arg_data
-        @BridgeAbi\NativeValue: arg_byteCount
+        @BridgeAbi\NativeValue: arg_crc arg_data arg_byteCount
         return: @BridgeAbi\NativeValue
     d_d069cf853aa5ad5da826:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pNumPaddingFrames
+        @BridgeAbi\Pointer: arg_pThis arg_pNumPaddingFrames
         return: @BridgeAbi\NativeValue
     d_d0728dd689397adba4d2:
         @BridgeAbi\Pointer: arg_str
         size_t: arg_maxToRead
         return: @BridgeAbi\NativeValue
     d_d0b05fe61b793eeaadb1:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pGuidDevice
+        @BridgeAbi\Pointer: arg_pThis arg_pGuidDevice
         return: @BridgeAbi\NativeValue
     d_d0b491e478fc30c8bf51:
         @BridgeAbi\Pointer: arg_p
         @BridgeAbi\NativeValue: arg_x
         return: @BridgeAbi\NativeValue
     d_d0b6b036b8e7026aa894:
-        @BridgeAbi\Pointer: arg_sci
-        @BridgeAbi\Pointer: arg_scf
-        @BridgeAbi\Pointer: arg_dst
+        @BridgeAbi\Pointer: arg_sci arg_scf arg_dst
     d_d0db6c995831fb282e29:
-        @BridgeAbi\Pointer: arg_pEvent
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Pointer: arg_pEvent arg_pAllocationCallbacks
     d_d0dd4cbedf3cafccbfaa:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pDirectSoundCapture
-        @BridgeAbi\Pointer: arg_pDSCBufferDesc
+        @BridgeAbi\Pointer: arg_pThis arg_pDirectSoundCapture arg_pDSCBufferDesc
         return: @BridgeAbi\NativeValue
     d_d0de1e22c52fd853ff38:
         @BridgeAbi\Pointer: arg_pDataBufferNode
         return: @BridgeAbi\Pointer
     d_d129ddc47394f867f2e4:
         @BridgeAbi\NativeValue: arg_openMode
-        @BridgeAbi\Pointer: arg_pDesiredAccess
-        @BridgeAbi\Pointer: arg_pShareMode
-        @BridgeAbi\Pointer: arg_pCreationDisposition
+        @BridgeAbi\Pointer: arg_pDesiredAccess arg_pShareMode arg_pCreationDisposition
     d_d147aee0286b8887584e:
         @BridgeAbi\Pointer: arg_pBaseNodeConfig
         return: @BridgeAbi\NativeValue
     d_d1bcbcde28fd60413761:
-        @BridgeAbi\Pointer: arg_pDataSource
-        @BridgeAbi\Pointer: arg_pFramesOut
+        @BridgeAbi\Pointer: arg_pDataSource arg_pFramesOut
         @BridgeAbi\NativeValue: arg_frameCount
         @BridgeAbi\Pointer: arg_pFramesRead
         return: @BridgeAbi\NativeValue
     d_d1e0f36f76282969df62:
         @BridgeAbi\Pointer: arg_o
     d_d1e9119390a20f72ae65:
-        @BridgeAbi\Pointer: arg_s1
-        @BridgeAbi\Pointer: arg_s2
+        @BridgeAbi\Pointer: arg_s1 arg_s2
         return: int
     d_d26977ba070310e21c94:
         @BridgeAbi\Pointer: arg_s
@@ -3582,14 +2788,11 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_hints
         return: int
     d_d2a05d673061b6b4322d:
-        @BridgeAbi\Pointer: arg_pDevice
-        @BridgeAbi\Pointer: arg_pOutput
-        @BridgeAbi\Pointer: arg_pInput
+        @BridgeAbi\Pointer: arg_pDevice arg_pOutput arg_pInput
         @BridgeAbi\NativeValue: arg_frameCount
     d_d2a1731ecbe8508d4430:
         @BridgeAbi\Pointer: arg_dst
-        double: arg_expected
-        double: arg_replacement
+        double: arg_expected arg_replacement
         return: @BridgeAbi\NativeValue
     d_d2cb572dab9fd20dfceb:
         double: arg_degrees
@@ -3606,22 +2809,14 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pJob
         return: @BridgeAbi\NativeValue
     d_d35571cf4be3dc936db4:
-        @BridgeAbi\Pointer: arg_pParser
-        @BridgeAbi\Pointer: arg_pChunkHeader
-        @BridgeAbi\Pointer: arg_pMetadata
-        @BridgeAbi\Pointer: arg_pResult
+        @BridgeAbi\Pointer: arg_pParser arg_pChunkHeader arg_pMetadata arg_pResult
         return: @BridgeAbi\NativeValue
     d_d38dc0507cd7bbb0b2c0:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pPCM
-        @BridgeAbi\Pointer: arg_pHWParams
-        @BridgeAbi\NativeValue: arg_format
-        @BridgeAbi\NativeValue: arg_channels
-        @BridgeAbi\NativeValue: arg_flags
+        @BridgeAbi\Pointer: arg_pContext arg_pPCM arg_pHWParams
+        @BridgeAbi\NativeValue: arg_format arg_channels arg_flags
         @BridgeAbi\Pointer: arg_pDeviceInfo
     d_d3b42b39f7a74a4a300b:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pDSCCaps
+        @BridgeAbi\Pointer: arg_pThis arg_pDSCCaps
         return: @BridgeAbi\NativeValue
     d_d40d9d501820a2e5fe3a:
         @BridgeAbi\Pointer: arg_pVFS
@@ -3634,14 +2829,12 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_arg1
         return: @BridgeAbi\NativeValue
     d_d45aff990e8468f5e511:
-        @BridgeAbi\Pointer: arg_pResourceManager
-        @BridgeAbi\Pointer: arg_pConfig
+        @BridgeAbi\Pointer: arg_pResourceManager arg_pConfig
         @BridgeAbi\NativeValue: arg_hashedName32
         @BridgeAbi\Pointer: arg_pDataBuffer
         return: @BridgeAbi\NativeValue
     d_d4bff3a58a3db89f8618:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_ppDeviceFormat
+        @BridgeAbi\Pointer: arg_pThis arg_ppDeviceFormat
         return: @BridgeAbi\NativeValue
     d_d4d0c09afcf337aed821:
         @BridgeAbi\Pointer: arg_pWF
@@ -3660,36 +2853,23 @@ C99SignatureData_media_miniaudio:
         return: @BridgeAbi\NativeValue
     d_d6c7f88e3d35ff851e93:
         @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\NativeValue: arg_deviceObjectID
-        @BridgeAbi\NativeValue: arg_scope
+        @BridgeAbi\NativeValue: arg_deviceObjectID arg_scope
         return: @BridgeAbi\NativeValue
     d_d6d9c7c5a00e988053fa:
         @BridgeAbi\Pointer: arg_pPipelineNotifications
     d_d6dc13509e61c12f54cc:
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pEncoder
+        @BridgeAbi\Pointer: arg_pConfig arg_pEncoder
         return: @BridgeAbi\NativeValue
     d_d710b00d40e39f7dc65f:
-        @BridgeAbi\Pointer: arg_pVFS
-        @BridgeAbi\Pointer: arg_pFilePath
-        @BridgeAbi\Pointer: arg_pFilePathW
-        @BridgeAbi\Pointer: arg_ppData
-        @BridgeAbi\Pointer: arg_pSize
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Pointer: arg_pVFS arg_pFilePath arg_pFilePathW arg_ppData arg_pSize arg_pAllocationCallbacks
         return: @BridgeAbi\NativeValue
     d_d7156bb26cac8d97542d:
-        float: arg_x
-        float: arg_lo
-        float: arg_hi
+        float: arg_x arg_lo arg_hi
         return: @BridgeAbi\NativeValue
     d_d748894e6315ada6319e:
-        @BridgeAbi\Pointer: arg_x
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_overlap
+        @BridgeAbi\Pointer: arg_x arg_dst arg_overlap
     d_d7a22cec6e2ee8ec6673:
-        @BridgeAbi\Pointer: arg_pMP3
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pTotalFrameCount
+        @BridgeAbi\Pointer: arg_pMP3 arg_pConfig arg_pTotalFrameCount
         return: @BridgeAbi\Pointer
     d_d7e275a96cf93ece4e74:
         @BridgeAbi\NativeValue: arg_formatALSA
@@ -3699,31 +2879,23 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_iChannel
         return: @BridgeAbi\NativeValue
     d_d7f199d91223d0d4c8fc:
-        @BridgeAbi\NativeValue: arg_frameCount
-        @BridgeAbi\NativeValue: arg_shift
-        @BridgeAbi\Pointer: arg_pInputSamples
-        @BridgeAbi\Pointer: arg_pOutputSamples
+        @BridgeAbi\NativeValue: arg_frameCount arg_shift
+        @BridgeAbi\Pointer: arg_pInputSamples arg_pOutputSamples
         return: @BridgeAbi\NativeValue
     d_d80ab7fd6d4c67e85aff:
         @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\NativeValue: arg_audioUnit
-        @BridgeAbi\NativeValue: arg_deviceType
+        @BridgeAbi\NativeValue: arg_audioUnit arg_deviceType
         @BridgeAbi\Pointer: arg_pChannelMap
         size_t: arg_channelMapCap
         return: @BridgeAbi\NativeValue
     d_d8cf4516c1dd53a89534:
-        @BridgeAbi\NativeValue: arg_crc32
-        @BridgeAbi\NativeValue: arg_data
+        @BridgeAbi\NativeValue: arg_crc32 arg_data
         return: @BridgeAbi\NativeValue
     d_d929445cf0b72f8f5234:
         @BridgeAbi\Pointer: arg_pResourceManager
         return: @BridgeAbi\NativeValue
     d_d9b0e2c1603f6b549235:
-        @BridgeAbi\Pointer: arg_pVFS
-        @BridgeAbi\Pointer: arg_pFilePath
-        @BridgeAbi\Pointer: arg_ppData
-        @BridgeAbi\Pointer: arg_pSize
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Pointer: arg_pVFS arg_pFilePath arg_ppData arg_pSize arg_pAllocationCallbacks
         return: @BridgeAbi\NativeValue
     d_d9efcbe65be60bbf77c0:
         @BridgeAbi\Pointer: arg_pMutex
@@ -3737,14 +2909,12 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pInfo
         return: @BridgeAbi\NativeValue
     d_dba0aeb173845ceddf0b:
-        @BridgeAbi\Pointer: arg_c
-        @BridgeAbi\Pointer: arg_server
+        @BridgeAbi\Pointer: arg_c arg_server
         @BridgeAbi\NativeValue: arg_flags
         @BridgeAbi\Pointer: arg_api
         return: int
     d_dc5f2997e694f7e7df17:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_bufferOut
+        @BridgeAbi\Pointer: arg_pUserData arg_bufferOut
         size_t: arg_bytesToRead
         return: size_t
     d_dd68848c3c97856f4709:
@@ -3758,60 +2928,40 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pBufferOut
         return: @BridgeAbi\NativeValue
     d_dda9f3f6b4d3002e6c05:
-        @BridgeAbi\NativeValue: arg_periodSizeInFrames
-        @BridgeAbi\NativeValue: arg_format
-        @BridgeAbi\NativeValue: arg_channels
+        @BridgeAbi\NativeValue: arg_periodSizeInFrames arg_format arg_channels
         return: @BridgeAbi\NativeValue
     d_ddb61cd983d594133a3b:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_source_port
-        @BridgeAbi\Pointer: arg_destination_port
+        @BridgeAbi\Pointer: arg_client arg_source_port arg_destination_port
         return: int
     d_de274c568519208b44be:
         @BridgeAbi\Pointer: arg_pDeviceInfo
-        @BridgeAbi\NativeValue: arg_format
-        @BridgeAbi\NativeValue: arg_channels
-        @BridgeAbi\NativeValue: arg_sampleRate
-        @BridgeAbi\NativeValue: arg_flags
+        @BridgeAbi\NativeValue: arg_format arg_channels arg_sampleRate arg_flags
     d_de453aa8a41b7fc6439b:
         @BridgeAbi\Pointer: arg_pSound
         return: @BridgeAbi\NativeValue
     d_deb8d93b7dc5fa63a169:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pFormat
-        @BridgeAbi\Pointer: arg_pDefaultPeriodInFrames
-        @BridgeAbi\Pointer: arg_pFundamentalPeriodInFrames
-        @BridgeAbi\Pointer: arg_pMinPeriodInFrames
-        @BridgeAbi\Pointer: arg_pMaxPeriodInFrames
+        @BridgeAbi\Pointer: arg_pThis arg_pFormat arg_pDefaultPeriodInFrames arg_pFundamentalPeriodInFrames arg_pMinPeriodInFrames arg_pMaxPeriodInFrames
         return: @BridgeAbi\NativeValue
     d_df3bb856224c9f391a8c:
-        @BridgeAbi\NativeValue: arg_relativePosition
-        @BridgeAbi\NativeValue: arg_sourceVelocity
-        @BridgeAbi\NativeValue: arg_listenVelocity
-        float: arg_speedOfSound
-        float: arg_dopplerFactor
+        @BridgeAbi\NativeValue: arg_relativePosition arg_sourceVelocity arg_listenVelocity
+        float: arg_speedOfSound arg_dopplerFactor
         return: float
     d_e034912af5f967b05b7a:
         float: arg_degrees
         return: @BridgeAbi\NativeValue
     d_e0a763b192f897531ec8:
-        @BridgeAbi\Pointer: arg_pEngine
-        @BridgeAbi\Pointer: arg_pSound
+        @BridgeAbi\Pointer: arg_pEngine arg_pSound
         return: @BridgeAbi\NativeValue
     d_e0edde76106e6537e8ff:
-        @BridgeAbi\Pointer: arg_pWav
-        @BridgeAbi\Pointer: arg_str
+        @BridgeAbi\Pointer: arg_pWav arg_str
         size_t: arg_bufFixedSize
         return: @BridgeAbi\NativeValue
     d_e11bcb4ab2ac51a8d550:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pCaps
-        @BridgeAbi\Pointer: arg_pDeviceInfo
+        @BridgeAbi\Pointer: arg_pContext arg_pCaps arg_pDeviceInfo
         return: @BridgeAbi\NativeValue
     d_e1362600671e14ffa2cf:
         @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\NativeValue: arg_expected
-        @BridgeAbi\NativeValue: arg_desired
+        @BridgeAbi\NativeValue: arg_expected arg_desired
         return: @BridgeAbi\NativeValue
     d_e151986ef2e509d4f9d4:
         @BridgeAbi\Pointer: arg_info
@@ -3824,60 +2974,45 @@ C99SignatureData_media_miniaudio:
         int: arg_ossFormat
         return: @BridgeAbi\NativeValue
     d_e3074a4b4ac8240ee7ca:
-        @BridgeAbi\Pointer: arg_pDataSource
-        @BridgeAbi\Pointer: arg_ppCurrentDataSource
+        @BridgeAbi\Pointer: arg_pDataSource arg_ppCurrentDataSource
         return: @BridgeAbi\NativeValue
     d_e35891e3d7ffc6ee418d:
-        @BridgeAbi\Pointer: arg_pLPF
-        @BridgeAbi\Pointer: arg_pFrameOut
-        @BridgeAbi\Pointer: arg_pFrameIn
+        @BridgeAbi\Pointer: arg_pLPF arg_pFrameOut arg_pFrameIn
         return: @BridgeAbi\NativeValue
     d_e36cf30ed4f4df052b0a:
-        @BridgeAbi\Pointer: arg_grbuf
-        @BridgeAbi\Pointer: arg_overlap
-        @BridgeAbi\Pointer: arg_window
+        @BridgeAbi\Pointer: arg_grbuf arg_overlap arg_window
         int: arg_nbands
     d_e3a8e57565a9b555c3ae:
-        @BridgeAbi\NativeValue: arg_hFile
-        @BridgeAbi\NativeValue: arg_lDistanceToMove
+        @BridgeAbi\NativeValue: arg_hFile arg_lDistanceToMove
         @BridgeAbi\Pointer: arg_lpDistanceToMoveHigh
         @BridgeAbi\NativeValue: arg_dwMoveMethod
         return: @BridgeAbi\NativeValue
     d_e3e281cdfc2880c81b0d:
-        @BridgeAbi\Pointer: arg_pBQ
-        @BridgeAbi\Pointer: arg_pY
-        @BridgeAbi\Pointer: arg_pX
+        @BridgeAbi\Pointer: arg_pBQ arg_pY arg_pX
         return: @BridgeAbi\NativeValue
     d_e3f201d0d757ab6934c1:
         @BridgeAbi\NativeValue: arg_order
-        @BridgeAbi\Pointer: arg_pLPF1Count
-        @BridgeAbi\Pointer: arg_pLPF2Count
+        @BridgeAbi\Pointer: arg_pLPF1Count arg_pLPF2Count
     d_e402fad4f11fb416b4e1:
         @BridgeAbi\NativeValue: arg_inInstance
         return: @BridgeAbi\NativeValue
     d_e4137657072a717ad83d:
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pDecoder
+        @BridgeAbi\Pointer: arg_pConfig arg_pDecoder
         return: @BridgeAbi\NativeValue
     d_e41fb499e9382744c0f4:
-        @BridgeAbi\Pointer: arg_c
-        @BridgeAbi\Pointer: arg_i
+        @BridgeAbi\Pointer: arg_c arg_i
         int: arg_eol
         @BridgeAbi\Pointer: arg_userdata
     d_e4b51017da405bd40851:
-        @BridgeAbi\NativeValue: arg_offsetInBytes
-        @BridgeAbi\NativeValue: arg_offsetLoopFlag
+        @BridgeAbi\NativeValue: arg_offsetInBytes arg_offsetLoopFlag
         return: @BridgeAbi\NativeValue
     d_e51df9ecffe48f7bf504:
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pHeapLayout
+        @BridgeAbi\Pointer: arg_pConfig arg_pHeapLayout
         return: @BridgeAbi\NativeValue
     d_e56153e9826bd1f226c8:
         @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\NativeValue: arg_blockSize
-        @BridgeAbi\NativeValue: arg_subframeBitsPerSample
-        @BridgeAbi\Pointer: arg_pDecodedSamplesS32
-        @BridgeAbi\Pointer: arg_pDecodedSamplesS64
+        @BridgeAbi\NativeValue: arg_blockSize arg_subframeBitsPerSample
+        @BridgeAbi\Pointer: arg_pDecodedSamplesS32 arg_pDecodedSamplesS64
         return: @BridgeAbi\NativeValue
     d_e578164607bcd18d29d3:
         @BridgeAbi\NativeValue: arg_allowedMetadataTypes
@@ -3889,37 +3024,28 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_grbuf
         int: arg_n
     d_e60a01e0ea027f923db4:
-        @BridgeAbi\Pointer: arg_h
-        @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\Pointer: arg_s
+        @BridgeAbi\Pointer: arg_h arg_bs arg_s
         int: arg_main_data_begin
         return: int
     d_e6528ddd6914154a4409:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_iid
+        @BridgeAbi\Pointer: arg_pThis arg_iid
         @BridgeAbi\NativeValue: arg_dwClsCtx
-        @BridgeAbi\Pointer: arg_pActivationParams
-        @BridgeAbi\Pointer: arg_ppInterface
+        @BridgeAbi\Pointer: arg_pActivationParams arg_ppInterface
         return: @BridgeAbi\NativeValue
     d_e6b04779b6639841fd16:
-        @BridgeAbi\Pointer: arg_s
-        @BridgeAbi\Pointer: arg_dev
-        @BridgeAbi\Pointer: arg_attr
+        @BridgeAbi\Pointer: arg_s arg_dev arg_attr
         @BridgeAbi\NativeValue: arg_flags
-        @BridgeAbi\Pointer: arg_volume
-        @BridgeAbi\Pointer: arg_sync_stream
+        @BridgeAbi\Pointer: arg_volume arg_sync_stream
         return: int
     d_e73aa40e3a70f6096806:
         @BridgeAbi\Pointer: arg_pFrame
         @BridgeAbi\NativeValue: arg_iPCMFrame
-        @BridgeAbi\Pointer: arg_pLeft
-        @BridgeAbi\Pointer: arg_pRight
+        @BridgeAbi\Pointer: arg_pLeft arg_pRight
         return: @BridgeAbi\NativeValue
     d_e797f34b0a02e63faebf:
         @BridgeAbi\Pointer: arg_pContext
         @BridgeAbi\NativeValue: arg_deviceType
-        @BridgeAbi\Pointer: arg_pDeviceID
-        @BridgeAbi\Pointer: arg_pData
+        @BridgeAbi\Pointer: arg_pDeviceID arg_pData
         return: @BridgeAbi\NativeValue
     d_e82c4ffbf53762466185:
         @BridgeAbi\NativeValue: arg_container
@@ -3928,12 +3054,10 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pAllocator
         return: @BridgeAbi\NativeValue
     d_e8b35fb48adc9d76ba96:
-        double: arg_x
-        double: arg_y
+        double: arg_x arg_y
         return: @BridgeAbi\NativeValue
     d_e8b6f675fedd06d8fc44:
-        @BridgeAbi\NativeValue: arg_channelPositionA
-        @BridgeAbi\NativeValue: arg_channelPositionB
+        @BridgeAbi\NativeValue: arg_channelPositionA arg_channelPositionB
         return: float
     d_e8f875b4d2fbc2ba186d:
         @BridgeAbi\NativeValue: arg_position
@@ -3946,8 +3070,7 @@ C99SignatureData_media_miniaudio:
     d_e96030d93128a6f081d4:
         @BridgeAbi\Pointer: arg_pData
         size_t: arg_dataSize
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pDecoder
+        @BridgeAbi\Pointer: arg_pConfig arg_pDecoder
         return: @BridgeAbi\NativeValue
     d_e96b64740b147b845d50:
         @BridgeAbi\Pointer: arg_id
@@ -3955,22 +3078,15 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_base
         int: arg_deviceIndex
     d_e980d18fb3582b735c41:
-        @BridgeAbi\NativeValue: arg_inUnit
-        @BridgeAbi\NativeValue: arg_inID
-        @BridgeAbi\NativeValue: arg_inScope
-        @BridgeAbi\NativeValue: arg_inElement
-        @BridgeAbi\Pointer: arg_outData
-        @BridgeAbi\Pointer: arg_ioDataSize
+        @BridgeAbi\NativeValue: arg_inUnit arg_inID arg_inScope arg_inElement
+        @BridgeAbi\Pointer: arg_outData arg_ioDataSize
         return: @BridgeAbi\NativeValue
     d_e9813ecc314a0e6589c9:
         @BridgeAbi\Pointer: arg_pDescriptor
-        @BridgeAbi\NativeValue: arg_nativeSampleRate
-        @BridgeAbi\NativeValue: arg_performanceProfile
+        @BridgeAbi\NativeValue: arg_nativeSampleRate arg_performanceProfile
         return: @BridgeAbi\NativeValue
     d_e9b485a1ff67800dde1a:
-        @BridgeAbi\Pointer: arg_pDataStream
-        @BridgeAbi\Pointer: arg_ppFramesOut
-        @BridgeAbi\Pointer: arg_pFrameCount
+        @BridgeAbi\Pointer: arg_pDataStream arg_ppFramesOut arg_pFrameCount
         return: @BridgeAbi\NativeValue
     d_ea1035e85619757b9749:
         @BridgeAbi\NativeValue: arg_toc
@@ -3981,21 +3097,17 @@ C99SignatureData_media_miniaudio:
         return: int
     d_ea9fdf7ba1a3a11cd9a7:
         @BridgeAbi\Pointer: arg_pNode
-        @BridgeAbi\NativeValue: arg_outputBusIndex
-        @BridgeAbi\NativeValue: arg_channels
+        @BridgeAbi\NativeValue: arg_outputBusIndex arg_channels
         @BridgeAbi\Pointer: arg_pOutputBus
         return: @BridgeAbi\NativeValue
     d_eaac09368a28169038b8:
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_src
-        @BridgeAbi\NativeValue: arg_count
-        @BridgeAbi\NativeValue: arg_ditherMode
+        @BridgeAbi\Pointer: arg_dst arg_src
+        @BridgeAbi\NativeValue: arg_count arg_ditherMode
     d_eacd67cd3f79346ac076:
         @BridgeAbi\Pointer: arg_pLog
         @BridgeAbi\NativeValue: arg_handle
     d_eb0e5c627b30eaba72ac:
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pMP3
+        @BridgeAbi\Pointer: arg_pConfig arg_pMP3
         return: @BridgeAbi\NativeValue
     d_ebae904a48a73aeeca44:
         @BridgeAbi\Pointer: arg_pBuilder
@@ -4004,22 +3116,18 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_n
         return: @BridgeAbi\NativeValue
     d_ed52f4f29de3f8442c8a:
-        double: arg_x
-        double: arg_y
-        double: arg_a
+        double: arg_x arg_y arg_a
         return: @BridgeAbi\NativeValue
     d_ed6545e8a0a7119202f5:
         @BridgeAbi\Pointer: arg_pDataStream
-        @BridgeAbi\NativeValue: arg_pageIndex
-        @BridgeAbi\NativeValue: arg_relativeCursor
+        @BridgeAbi\NativeValue: arg_pageIndex arg_relativeCursor
         return: @BridgeAbi\Pointer
     d_edda7fd8902ce8982916:
         @BridgeAbi\Pointer: arg_pContext
         @BridgeAbi\NativeValue: arg_deviceType
         return: @BridgeAbi\NativeValue
     d_ee31998615f9daf24043:
-        @BridgeAbi\Pointer: arg_pDevice
-        @BridgeAbi\Pointer: arg_pStream
+        @BridgeAbi\Pointer: arg_pDevice arg_pStream
         return: @BridgeAbi\NativeValue
     d_ee607e33ba1e93b95830:
         @BridgeAbi\Pointer: arg_s
@@ -4035,13 +3143,10 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pBytesWritten
         return: @BridgeAbi\NativeValue
     d_f06347cbce144c0bde6a:
-        @BridgeAbi\NativeValue: arg_x
-        @BridgeAbi\NativeValue: arg_y
-        @BridgeAbi\NativeValue: arg_a
+        @BridgeAbi\NativeValue: arg_x arg_y arg_a
         return: @BridgeAbi\NativeValue
     d_f086ff77381edd1f8bd1:
-        @BridgeAbi\Pointer: arg_pFramesOut
-        @BridgeAbi\Pointer: arg_pFramesIn
+        @BridgeAbi\Pointer: arg_pFramesOut arg_pFramesIn
         @BridgeAbi\NativeValue: arg_frameCount
         float: arg_pan
     d_f0b0d908a06ebfcb21a3:
@@ -4054,20 +3159,16 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_arg
         return: int
     d_f1621dd6668f08d3c6c0:
-        @BridgeAbi\Pointer: arg_pResourceManager
-        @BridgeAbi\Pointer: arg_pDataBufferNode
-        @BridgeAbi\Pointer: arg_pNewRefCount
+        @BridgeAbi\Pointer: arg_pResourceManager arg_pDataBufferNode arg_pNewRefCount
         return: @BridgeAbi\NativeValue
     d_f1cf024d8b980672aff3:
         @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\NativeValue: arg_deviceObjectID
-        @BridgeAbi\NativeValue: arg_deviceType
+        @BridgeAbi\NativeValue: arg_deviceObjectID arg_deviceType
         @BridgeAbi\Pointer: arg_pChannelCount
         return: @BridgeAbi\NativeValue
     d_f1fc247cea70e7dd0d2a:
         @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\NativeValue: arg_offset
-        @BridgeAbi\NativeValue: arg_origin
+        @BridgeAbi\NativeValue: arg_offset arg_origin
         return: @BridgeAbi\NativeValue
     d_f28d70488aaad5b61bdb:
         unsigned: arg_alsaChannelPos
@@ -4082,50 +3183,34 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_h
         return: unsigned
     d_f347e6dbcf5eca9caecd:
-        float: arg_x
-        float: arg_y
-        float: arg_z
+        float: arg_x arg_y arg_z
         return: @BridgeAbi\NativeValue
     d_f3cd35faa7d459e3e40e:
         @BridgeAbi\Pointer: arg_pThis
         @BridgeAbi\NativeValue: arg_dwSpeakerConfig
         return: @BridgeAbi\NativeValue
     d_f3d4cb2483c13ebbd991:
-        @BridgeAbi\Pointer: arg_lpGuid
-        @BridgeAbi\Pointer: arg_lpcstrDescription
-        @BridgeAbi\Pointer: arg_lpcstrModule
-        @BridgeAbi\Pointer: arg_lpContext
+        @BridgeAbi\Pointer: arg_lpGuid arg_lpcstrDescription arg_lpcstrModule arg_lpContext
         return: @BridgeAbi\NativeValue
     d_f46cbfe97f08916daabc:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pDefaultDevicePeriod
-        @BridgeAbi\Pointer: arg_pMinimumDevicePeriod
+        @BridgeAbi\Pointer: arg_pThis arg_pDefaultDevicePeriod arg_pMinimumDevicePeriod
         return: @BridgeAbi\NativeValue
     d_f489cf27407fde2f840a:
         @BridgeAbi\Pointer: arg_pGainer
         float: arg_newGain
         @BridgeAbi\NativeValue: arg_iChannel
     d_f6adfe277490bd53e84a:
-        @BridgeAbi\Pointer: arg_pDevice
-        @BridgeAbi\Pointer: arg_pConfig
-        @BridgeAbi\Pointer: arg_pDescriptorPlayback
-        @BridgeAbi\Pointer: arg_pDescriptorCapture
+        @BridgeAbi\Pointer: arg_pDevice arg_pConfig arg_pDescriptorPlayback arg_pDescriptorCapture
         return: @BridgeAbi\NativeValue
     d_f6dcd575956208774a1d:
-        @BridgeAbi\NativeValue: arg_prevSample0
-        @BridgeAbi\NativeValue: arg_prevSample1
-        @BridgeAbi\NativeValue: arg_coeff1
-        @BridgeAbi\NativeValue: arg_coeff2
-        @BridgeAbi\NativeValue: arg_nibble
-        @BridgeAbi\NativeValue: arg_delta
+        @BridgeAbi\NativeValue: arg_prevSample0 arg_prevSample1 arg_coeff1 arg_coeff2 arg_nibble arg_delta
         return: @BridgeAbi\NativeValue
     d_f74a05e347a33d59ea5b:
         @BridgeAbi\Pointer: arg_pDevice
         @BridgeAbi\NativeValue: arg_newState
         return: @BridgeAbi\NativeValue
     d_f7a58e2ea58566f77711:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_pUserData
+        @BridgeAbi\Pointer: arg_p arg_pUserData
     d_f7b0d6c3210838c3f26b:
         @BridgeAbi\Pointer: arg_blocks
         int: arg_i
@@ -4137,15 +3222,12 @@ C99SignatureData_media_miniaudio:
     d_f8352cf0327eb5ebb752:
         @BridgeAbi\Pointer: arg_pEngineNode
     d_f843e0d4869cc601470d:
-        @BridgeAbi\Pointer: arg_pcm
-        @BridgeAbi\Pointer: arg_params
-        @BridgeAbi\Pointer: arg_val
+        @BridgeAbi\Pointer: arg_pcm arg_params arg_val
         return: int
     d_f89c70731cb71cc5dfea:
         @BridgeAbi\Pointer: arg_pContext
         @BridgeAbi\NativeValue: arg_deviceType
-        @BridgeAbi\Pointer: arg_pDeviceID
-        @BridgeAbi\Pointer: arg_ppMMDevice
+        @BridgeAbi\Pointer: arg_pDeviceID arg_ppMMDevice
         return: @BridgeAbi\NativeValue
     d_f8e6764f70d3bf843756:
         @BridgeAbi\Pointer: arg_grbuf
@@ -4154,10 +3236,7 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pBuilder
         i32: arg_contentType
     d_f94dc4060f3902945b3f:
-        @BridgeAbi\Pointer: arg_pResourceManager
-        @BridgeAbi\Pointer: arg_pDataBufferNode
-        @BridgeAbi\Pointer: arg_pFilePath
-        @BridgeAbi\Pointer: arg_pFilePathW
+        @BridgeAbi\Pointer: arg_pResourceManager arg_pDataBufferNode arg_pFilePath arg_pFilePathW
         @BridgeAbi\NativeValue: arg_flags
         @BridgeAbi\Pointer: arg_ppDecoder
         return: @BridgeAbi\NativeValue
@@ -4165,15 +3244,10 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pBuilder
         i32: arg_deviceId
     d_f9a7258ac359aebe7bc7:
-        @BridgeAbi\Pointer: arg_scf
-        @BridgeAbi\Pointer: arg_ist_pos
-        @BridgeAbi\Pointer: arg_scf_size
-        @BridgeAbi\Pointer: arg_scf_count
-        @BridgeAbi\Pointer: arg_bitbuf
+        @BridgeAbi\Pointer: arg_scf arg_ist_pos arg_scf_size arg_scf_count arg_bitbuf
         int: arg_scfsi
     d_f9edbe644823e8cce82b:
-        @BridgeAbi\Pointer: arg_pDataSource
-        @BridgeAbi\Pointer: arg_pLength
+        @BridgeAbi\Pointer: arg_pDataSource arg_pLength
         return: @BridgeAbi\NativeValue
     d_fa9f8654c70a70415de8:
         @BridgeAbi\Pointer: arg_port
@@ -4186,14 +3260,12 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_pDataStream
         @BridgeAbi\NativeValue: arg_absoluteCursor
     d_fb8d05ddde1599974501:
-        @BridgeAbi\Pointer: arg_pDecoder
-        @BridgeAbi\Pointer: arg_pBufferOut
+        @BridgeAbi\Pointer: arg_pDecoder arg_pBufferOut
         size_t: arg_bytesToRead
         @BridgeAbi\Pointer: arg_pBytesRead
         return: @BridgeAbi\NativeValue
     d_fb972b1cf045e4af89ba:
-        @BridgeAbi\Pointer: arg_pThis
-        @BridgeAbi\Pointer: arg_pActivateOperation
+        @BridgeAbi\Pointer: arg_pThis arg_pActivateOperation
         return: @BridgeAbi\NativeValue
     d_fbd7043f31ebb4386a2b:
         @BridgeAbi\Pointer: arg_pOutputBus
@@ -4202,21 +3274,14 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\Pointer: arg_arg1
     d_fc9424f7a43ef09bfbf2:
         @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\NativeValue: arg_bitsPerSample
-        @BridgeAbi\NativeValue: arg_blockSize
-        @BridgeAbi\NativeValue: arg_lpcOrder
-        @BridgeAbi\NativeValue: arg_lpcShift
-        @BridgeAbi\NativeValue: arg_lpcPrecision
-        @BridgeAbi\Pointer: arg_coefficients
-        @BridgeAbi\Pointer: arg_pDecodedSamplesS32
-        @BridgeAbi\Pointer: arg_pDecodedSamplesS64
+        @BridgeAbi\NativeValue: arg_bitsPerSample arg_blockSize arg_lpcOrder arg_lpcShift arg_lpcPrecision
+        @BridgeAbi\Pointer: arg_coefficients arg_pDecodedSamplesS32 arg_pDecodedSamplesS64
         return: @BridgeAbi\NativeValue
     d_fcc1a3b8cb34f3fb0261:
         @BridgeAbi\NativeValue: arg_h
         return: @BridgeAbi\NativeValue
     d_fce6d3ef4a8bec506940:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pDeviceEnumerator
+        @BridgeAbi\Pointer: arg_pContext arg_pDeviceEnumerator
         @BridgeAbi\NativeValue: arg_deviceType
         return: @BridgeAbi\Pointer
     d_fd2e12ff167308ef2942:
@@ -4225,66 +3290,45 @@ C99SignatureData_media_miniaudio:
         return: @BridgeAbi\Pointer
     d_fd408e249684b6c36949:
         @BridgeAbi\Pointer: arg_pInit
-        @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Callback: arg_onSeek
-        @BridgeAbi\Callback: arg_onTell
-        @BridgeAbi\Callback: arg_onMeta
+        @BridgeAbi\Callback: arg_onRead arg_onSeek arg_onTell arg_onMeta
         @BridgeAbi\NativeValue: arg_container
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pUserDataMD
+        @BridgeAbi\Pointer: arg_pUserData arg_pUserDataMD
         return: @BridgeAbi\NativeValue
     d_fd41e65afcffdb3c2447:
         @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\NativeValue: arg_format
-        @BridgeAbi\NativeValue: arg_channels
-        @BridgeAbi\NativeValue: arg_sampleRate
+        @BridgeAbi\NativeValue: arg_format arg_channels arg_sampleRate
         @BridgeAbi\Pointer: arg_pDeviceInfo
     d_fda9dc294d54a10aefee:
-        @BridgeAbi\Pointer: arg_pWav
-        @BridgeAbi\Pointer: arg_filename
-        @BridgeAbi\Pointer: arg_pFormat
-        @BridgeAbi\NativeValue: arg_totalSampleCount
-        @BridgeAbi\NativeValue: arg_isSequential
+        @BridgeAbi\Pointer: arg_pWav arg_filename arg_pFormat
+        @BridgeAbi\NativeValue: arg_totalSampleCount arg_isSequential
         @BridgeAbi\Pointer: arg_pAllocationCallbacks
         return: @BridgeAbi\NativeValue
     d_fdef4e2357eb41a23a43:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pBackend
-        @BridgeAbi\Pointer: arg_pFramesIn
-        @BridgeAbi\Pointer: arg_pFrameCountIn
-        @BridgeAbi\Pointer: arg_pFramesOut
-        @BridgeAbi\Pointer: arg_pFrameCountOut
+        @BridgeAbi\Pointer: arg_pUserData arg_pBackend arg_pFramesIn arg_pFrameCountIn arg_pFramesOut arg_pFrameCountOut
         return: @BridgeAbi\NativeValue
     d_fdfc28cc5493a0ea67c1:
         @BridgeAbi\Pointer: arg_pData
         return: @BridgeAbi\NativeValue
     d_fe4da493ed248e5b1edb:
-        @BridgeAbi\NativeValue: arg_dwFormats
-        @BridgeAbi\NativeValue: arg_channels
-        @BridgeAbi\Pointer: arg_pBitsPerSample
-        @BridgeAbi\Pointer: arg_pSampleRate
+        @BridgeAbi\NativeValue: arg_dwFormats arg_channels
+        @BridgeAbi\Pointer: arg_pBitsPerSample arg_pSampleRate
         return: @BridgeAbi\NativeValue
     d_fe5a40e560348ef831b8:
         @BridgeAbi\NativeValue: arg_error
         return: @BridgeAbi\NativeValue
     d_fe78236ddd0cd8f57d21:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pStream
+        @BridgeAbi\Pointer: arg_pContext arg_pStream
         return: @BridgeAbi\NativeValue
     d_fec09240dd3475023647:
-        @BridgeAbi\Pointer: arg_pInit
-        @BridgeAbi\Pointer: arg_pInitialData
+        @BridgeAbi\Pointer: arg_pInit arg_pInitialData
         @BridgeAbi\NativeValue: arg_firstFrameSearchPos
         return: @BridgeAbi\NativeValue
     d_ff04a8580edd0fdca09f:
         @BridgeAbi\NativeValue: arg_blockHeader
-        @BridgeAbi\Pointer: arg_isLastBlock
-        @BridgeAbi\Pointer: arg_blockType
-        @BridgeAbi\Pointer: arg_blockSize
+        @BridgeAbi\Pointer: arg_isLastBlock arg_blockType arg_blockSize
         return: @BridgeAbi\NativeValue
     d_ff0948ba71ab63f6c168:
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
-        @BridgeAbi\Pointer: arg_format
+        @BridgeAbi\Pointer: arg_pAllocationCallbacks arg_format
         @BridgeAbi\VaList: arg_args
         return: int
     d_ff22397c610d2ecfd0fb:
@@ -4292,8 +3336,7 @@ C99SignatureData_media_miniaudio:
         @BridgeAbi\NativeValue: arg_shareMode
         @BridgeAbi\Pointer: arg_pInfo
     d_ff3a726651aadc187368:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pBufferOut
+        @BridgeAbi\Pointer: arg_pUserData arg_pBufferOut
         size_t: arg_bytesToRead
         return: @BridgeAbi\NativeValue
 

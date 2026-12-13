@@ -3,16 +3,11 @@
 
 C99SignatureData_text_hash_extra_libccd:
     d_70cc709c5984726d9fff:
-        @BridgeAbi\Pointer: arg_obj1
-        @BridgeAbi\Pointer: arg_center
+        @BridgeAbi\Pointer: arg_obj1 arg_center
     d_aa877d13bc68069ad5b6:
-        @BridgeAbi\Pointer: arg_obj
-        @BridgeAbi\Pointer: arg_dir
-        @BridgeAbi\Pointer: arg_vec
+        @BridgeAbi\Pointer: arg_obj arg_dir arg_vec
     d_c7398c4d7ab21aa8411b:
-        @BridgeAbi\Pointer: arg_obj1
-        @BridgeAbi\Pointer: arg_obj2
-        @BridgeAbi\Pointer: arg_dir
+        @BridgeAbi\Pointer: arg_obj1 arg_obj2 arg_dir
 
 C99Signatures_text_hash_extra_libccd:
     Facades:

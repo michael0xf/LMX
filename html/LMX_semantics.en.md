@@ -161,12 +161,13 @@ Text, images, decimal notation and machine words become graph values when the ap
 `double` is the primitive profile-precision floating-point type. Its representation and machine arithmetic are those of C99 `double` on the target platform. Ordinary declarations and type forms apply:
 
 ```lmx
-double: x := 1.5
-double: pending
+double:
+    x := 1.5
+    pending
 [3]double: margin := [1.5 2.5 3.5]
 ```
 
-These are three separate declarations. The variable `x` receives the value `1.5`, while `pending` has only its declared type, `double`. This state is called typed absence.
+The variable `x` receives the value `1.5`, while `pending` has only its declared type, `double`. This state is called typed absence.
 
 The [C99 rules](LMX_grammar.en.md#numbers) govern the spelling of numbers. In LMX a number written in the source is an untyped constant. Such constants have special TYPE descriptions. For example, `5` denotes a value. The declaration specifies the type of the place that will hold it.
 
@@ -373,7 +374,7 @@ Arithmetic:
         return: a * b + c
 ```
 
-Binding `T` first gives the three inputs and the result one computed type for one algorithm. Independent inputs `lmx: T` and `lmx: T2` are also possible. Both `type(sample): arg` and `return: type(sample)` compute a whole type. In `[](n)int` and `@(n)int` only a constructor parameter is computed. A generic algorithm needs no dynamic binding. See [`13.1](#references) for choosing among algorithms.
+Binding `T` first gives the three inputs and the result one computed type for one algorithm. Independent inputs `lmx: T` and `lmx: T2` are also possible. Both `type(sample): arg` and `return: type(sample)` compute a whole type. In `[](n)int` and `@(n)int` only a constructor parameter is computed. A generic algorithm needs no dynamic binding. See [§ 13.1](#references) for choosing among algorithms.
 
 | Form | Declaration |
 | --- | --- |
@@ -598,8 +599,7 @@ Statically known expressions can be analyzed before execution. If an argument's 
 `linear` evaluates the expression left to right at its own level, without priority comparisons. Each nested group's contents are processed within their own region; single-element wrappers simplify under the common rule. Side count, argument roles and short-circuit behavior still belong to the selected operations.
 
 ```lmx
-int: normal := 2 + 3 * 4
-int: sequential := linear(2 + 3 * 4)
+int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
 ```
 
 The values are 14 and 20 respectively. This is a change in grouping order, not a source-graph rewrite.
@@ -733,8 +733,7 @@ FlatDepth:
     return: @
     run:
         throws: copy(@`[*]`\throws) copy(@`*`\throws)
-        [2][2]int: a := [1 2 3 4]
-        [2][2]int: b := [5 6 7 8]
+        [2][2]int: a := [1 2 3 4], b := [5 6 7 8]
         return: (a [*] b, a .(1)[*] b, a * b)
 ```
 
@@ -928,8 +927,8 @@ In the following three examples, the description is written directly to the righ
 
 <a id="signature-description-consumption"></a>
 ```lmx
-SumSignature :: (int: a; int: b; return: int)
-SameSignature :: (int: first := 7; int: second := computeDefault(); return: int)
+SumSignature :: (int: a b; return: int)
+SameSignature :: (int: first := 7, second := computeDefault(); return: int)
 WithHelper :: (int: x := computeDefault(); Helper(int: internal := 3), return: int)
 ```
 
@@ -941,8 +940,7 @@ Reading a description extracts requirements from its declarations. For example, 
 
 ```lmx
 SumData:
-    int: a
-    int: b
+    int: a b
     return: int
 
 SumSignature :: @SumData
@@ -966,8 +964,7 @@ A signature can constrain a callable pointer:
 
 ```lmx
 SumContext:
-    int: a
-    int: b
+    int: a b
     return: int
     sum:
         return: a + b
@@ -1044,7 +1041,7 @@ The canonical type-token constructor is `->`. Its operand form takes one left TY
 
 The ordinary method projection takes one token sequence: `` `->`(tokens := (A0 A1 R)) ``. A nullary form is `` `->`(tokens := (R)) `` or `Nullary :: (return: R)`. The helper `` FxToTypes\`->`(inputs := inputTypes, result := resultType) `` accepts its separate input sequence and result under the same builder contract.
 
-`Name :: DATA` declares a named signature. `signature(@C)` obtains a description of callable Structure C, passed whole by reference. `type(x)` or `x type` returns x's canonical TypeRef with all constraints of its Array type. Equal TypeRefs identify one canonical type; `satisfies` also accepts different compatible types.
+`Name :: DATA` declares a named signature. `signature(@C)` obtains a description of callable Structure C, passed whole by reference. `type(x)` returns the `lmx` value in the `type` field of variable `x`. For an Array it preserves all constraints of the declared type. The `satisfies` check can also admit distinct compatible types.
 
 <a id="signature-grouping"></a>
 ```lmx
@@ -1151,8 +1148,7 @@ The following example uses a retained declaration to obtain one item and a separ
 
 ```lmx
 cycles:
-    @: iteration
-    @: body
+    @: iteration body
     iterate:
         while: 1
             iteration()
@@ -1364,7 +1360,7 @@ The full source example and its verification conditions are given in [T01](../do
 
 ##### Which requirements are checked
 
-If Consumer reads only `view\int\x`, the used field `x` is checked against the model's requirement. For a model with a nested field `position\x`, an access to `p\position\x` requires corresponding fields `position` and `x` in the candidate. The check thus covers the used fields at every nesting level explicitly accessed by Consumer. Primitive compatibility follows the actor's conversion table. For a callable field, the check covers the arguments, names, defaults, result and declared failures of that particular call.
+If Consumer reads only `view\int\x`, the used field `x` is checked against the model's requirement. For a model with a nested field `position\int\x`, an access to `p\position\int\x` requires the corresponding steps `position`, `int` and `x` in the candidate. The check thus covers the used fields at every nesting level explicitly accessed by Consumer. Primitive compatibility follows the actor's conversion table. For a callable field, the check covers the arguments, names, defaults, result and declared failures of that particular call.
 
 Matching retains the actual candidate field addresses. Reads, writes and `@` then use those addresses without another name lookup. Matching reads field descriptions; a converter runs when a value is converted, and a specified `test` checks behavior under [§9.1.5](#graph-tests). The [execution mode](#argument-compatibility-stage) determines when `satisfies` runs.
 
@@ -1659,7 +1655,7 @@ A catch container is ordinary DATA for its named CODE children. Declare shared i
 
 Payload delivery and an explicit call use the same argument, default, omission, admission, dynamic-binding, and retained-DATA mechanisms. A shared declaration is not automatically required by every handler: `required` and actual use determine the obligation. Grouping handlers does not itself fill missing inputs.
 
-If `C` contains the intended catch, `C\catch\Name(args)` explicitly calls its named CODE. It gets ordinary CODE locals and the actual parent's DATA, then returns to its call site. A handler can call another handler this way. Repeated container names use ordinary indexed occurrence selection. Placing a catch inside outer CODE does not capture that CODE's local frame as a lexical environment.
+If `C` contains the intended catch, `C\catch\Name(args)` explicitly calls its named CODE. Each such call has [its own inputs and locals](#retained-data-frame). An omitted argument may take its value from the active frame with that header. Assigning to the input leaves the caller’s input unchanged. A handler can call another handler this way. Repeated container names use ordinary indexed occurrence selection. Placing a catch inside outer CODE does not capture that CODE's local frame as a lexical environment.
 
 Failure delivery is different at the control boundary: it enters the selected handler point without adding an ordinary call activation, preserving the surrounding `return`, `break`, and `continue` targets. Its continuation is after the whole catch. Both forms use common binding and execution while retaining their proper control boundary.
 
@@ -1681,8 +1677,7 @@ Greeting:
 
 Hello:
     run:
-        int: first := 0
-        int: second := 0
+        int: first := 0, second := 0
         ---
             catch:
                 RetryGreeting:
@@ -1966,8 +1961,7 @@ Negative relative pointer offsets, such as `\(p - 1)`, follow the pointer's allo
 A raw storage-address write uses the `[]@` view:
 
 ```lmx
-@[]@: destination := @myStruct
-@[]@: source := @templates
+@[]@: destination := @myStruct, source := @templates
 destination[0] := source[0]
 ```
 
@@ -1996,10 +1990,8 @@ For Structures, `satisfies` applies the common structural admission algorithm. P
 Constructors such as `[]T`, `[N]T`, `@T` and `->` form complete type descriptions. `types` returns a sequence of references to selected field types.
 
 ```lmx
-[]int: short := [1 2]
-[]int: longer := [1 2 3]
-lmx: shortType := type(short)
-lmx: longerType := type(longer)
+[]int: short := [1 2], longer := [1 2 3]
+lmx: shortType := type(short), longerType := type(longer)
 ```
 
 Both queried descriptions are the same `[]int` type. Resizing or reserve does not change it. A saved TypeRef continues to refer to that immutable description even if some place is rebound later.
@@ -2018,10 +2010,11 @@ Resemblance in names or fields does not turn a user Structure into a system prim
 ```lmx
 []int: obj := [1 2 3]
 lmx: savedType := type(obj)
-@: valueFields := sys\descriptor(obj)
-@: typeInfo := sys\descriptor(savedType)
-@: currentTypeInfo := sys\descriptor(type(obj))
-@: primitiveTypeInfo := sys\descriptor(int)
+@:
+    valueFields := sys\descriptor(obj)
+    typeInfo := sys\descriptor(savedType)
+    currentTypeInfo := sys\descriptor(type(obj))
+    primitiveTypeInfo := sys\descriptor(int)
 ```
 
 Here obj is a typed Array, and `valueFields` contains the addresses of its header fields. `savedType`, `typeInfo`, and `currentTypeInfo` refer to the same immutable type description. That description contains the primitive or element storage contract, rank, written axis constraints, and compatibility relations. Unspecified axes stay unspecified; observing initializer rows does not create per-object type metadata.
@@ -2082,7 +2075,7 @@ int: selected := S\[i]int\field
 
 During execution, `node` denotes the lexical space above the current method. Its value stays fixed throughout the activation, including nested control bodies; declaration, assignment, shadowing and dynamic binding cannot replace it. In the pure graph, `node` is stored like any other name: its contextual meaning arises when it is resolved in executable code. The exact token `` `node` `` has a different name and resolves as an ordinary user name.
 
-`node\field` is an explicit graph path. Bare `field` uses the place selected by the activation's binding rules. The latter may be an own working place, a retained outer DATA place, or an admitted caller place; writing it does not automatically publish into the source graph. Taking an address uses that same selected place.
+For `int: field`, the path `node\int\field` selects the graph field. Bare `field` uses the place selected by the activation's binding rules. The latter may be an own working place, a retained outer DATA place, or an admitted caller place; writing it does not automatically publish into the source graph. Taking an address uses that same selected place.
 
 | Name or role | Meaning |
 | --- | --- |
@@ -2218,9 +2211,10 @@ Numeric typing applies to all numeric types. In interpreted integer operations a
 For `(a b c) := (c d a)`, the grouper passes one left group and one right group to assignment. The assignment consumer resolves left PLACE occurrences and right values. It obtains and retains every demanded RHS value, then checks count, shape and admission before the first store. Earlier evaluation effects are not rolled back. Matching is positional, independent of field names, and each destination occurrence is resolved once.
 
 ```lmx
-int: a := 1
-int: b := 2
-int: c := 3
+int:
+    a := 1
+    b := 2
+    c := 3
 (c b a) := (a b c)
 ```
 
@@ -2360,7 +2354,7 @@ A dense Array is passed to a universal method through `@`, preserving the type a
 
 In `(x record)`, `record` captures a stable reference to the prepared record of x. Capturing a primitive preserves its value and ordinary typed representation beyond the producing activation; capturing a reference preserves target identity and its existing lifetime constraints. Type information is represented by TypeRef. The value can have any admissible type; int is used, among other things, for indices, lengths, flags and predicates.
 
-A **callable factory** is a method that constructs and returns another callable Structure. curry, partial, flip, compose, identity and uncurry work this way: the constructed object retains exact input and result requirements. The factory's `@` result means a pointer to that object; it does not change the result type of a future call to it. Capturing all inputs produces a **thunk**: a delayed callable with no arguments, including for a procedure. A final result that is itself a function is returned as a value.
+A **callable factory** is a method that constructs and returns another callable Structure. curry, partial, flip, compose and uncurry work this way: the constructed object retains exact input and result requirements. The factory's `@` result means a pointer to that object; it does not change the result type of a future call to it. Capturing all inputs produces a **thunk**: a delayed callable with no arguments, including for a procedure. A final result that is itself a function is returned as a value.
 
 Universal `apply` and container operations return a pointer to a typed result record. Ordinary consumption extracts a primitive when needed. A procedure yields an explicit void outcome, distinct from null, empty sequence, and uninitialized primitive. Type inspection uses the type description without reading absent value bytes.
 
@@ -2401,7 +2395,7 @@ The tables collect the contracts defined here. [The full core inventory](../docs
 | `permute` | Reorder any finite interface and its actual positions together. |
 | `compose` | Construct a callable whose inner accepts arbitrary arity and whose outer consumes its one result; preserve final R. |
 | `pipe` | Pass one whole typed value through the selected stages and return the exact final result. |
-| `identity` | Construct T→T for any valid value type. |
+| `identity(T arg)` | Return `arg` with declared type `T`. The first input supplies the type, as in `identity(type(x) x)`. |
 | `fix` | Turn F(self, T0..Tn)→R into T0..Tn→R. |
 | `adapter` | Relate arbitrary external/internal arities under an explicitly supplied new exact contract. |
 | `overload` | Use explicit pure predicates to select exactly one branch under the full external signature. |
@@ -3425,7 +3419,7 @@ Here `work` receives 5 in its own input place, then changes that place to 9. The
 
 The same mechanism can supply a value without an explicit actual. An active lexical DATA value needs no `dynamic` modifier. A value from another caller namespace needs receiving-side dynamic permission. For example, the graph may still contain an uninitialized `int: value`, while the active frame already holds 7 after `value := 7`. An allowed binding reads that frame value. It does not publish 7 into the graph or make a previously uninitialized graph record writable.
 
-Input `required` demands a fresh explicit actual on every call before CODE, regardless of available defaults or bindings. Ordinary inputs need no repeated explicit supply where the same admitted lexical DATA place is already available.
+Input `required` demands a fresh explicit actual on every call before CODE, regardless of available defaults or bindings. An ordinary input may obtain a value from the active frame for the same declaration. Each call owns its input place.
 
 <a id="binding-caller-place"></a>
 #### 17.3.3. Referring to the caller's actual place
@@ -3529,8 +3523,7 @@ Worker:
     work:
         int: x := 5
         if: x = 5
-            int: missing
-            int: seen := missing
+            int: missing seen := missing
 ```
 
 The name missing has no available lexical or permitted dynamic source in this example. Its new place retains the distinct `uninit:int` type; ordinary int admission rejects consumption when initializing seen. `int: missing := 9` permits the use and leaves outer x at 5. When an initialized active DATA place exists, binding uses its value even if the graph declaration is empty. The [frame-value example](../docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3) shows this read without an explicit argument.
@@ -3549,7 +3542,7 @@ The following cases summarize which value and address an expression observes.
 | `@x` in these cases | Addresses the own place or the selected caller place respectively. |
 | Caller source is unmarked but the method is dynamic | Reading and own filling are allowed; direct dynamic writing is refused. |
 | Near source is unmarked and a farther source is dynamic | The nearer source remains selected. |
-| Own input has a default or an explicit actual | That source wins before contextual filling. |
+| Sources for an ordinary input | Explicit actual, then active lexical frame value, then default, then permitted dynamic lookup. |
 | Inner declaration shadows a dynamic outer declaration | The inner declaration determines its own policy. |
 | Unused computed default, or default replaced by an actual | It is not executed by an entry-wide pass. |
 | Reference reassignment through a transparent binding | Changes the selected reference cell, subject to its write contract. |

@@ -12,8 +12,8 @@ Frame:
     advance:
         throws: copy(@foldl\throws) copy(@range\throws)
         @: next := (merge(state, ()))
-        next\lag += elapsed
-        foldl(range(0, next\lag / next\int\step), next, @TickFold\advance)
+        next\int\lag += elapsed
+        foldl(range(0, next\int\lag / next\int\step), next, @TickFold\advance)
         return: FxStdPair\make(next next)
 
 Frames:
@@ -22,6 +22,7 @@ Frames:
     return: @
     run:
         throws: copy(@SimulationMake\make\throws) copy(@mapAccumL\throws)
-        @: initial := SimulationMake\make(step deltas)
-        @: result := mapAccumL(deltas, initial, @Frame\advance)
+        @:
+            initial := SimulationMake\make(step deltas)
+            result := mapAccumL(deltas, initial, @Frame\advance)
         return: result\second

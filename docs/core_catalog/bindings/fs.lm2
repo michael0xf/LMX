@@ -8,159 +8,188 @@ include: "lmx_native/storage_extra_spiffs.h"
 fs:
     apr:
         apr_array_header_t:
-            []char: lmxType "apr_array_header_t"
-            []char: cType "apr_array_header_t"
-            []char: cRole "any"
-            []char: header "apr_file_info.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_array_header_t"
+                cType := "apr_array_header_t"
+                cRole := "any"
+                header := "apr_file_info.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_dir_t:
-            []char: lmxType "apr_dir_t"
-            []char: cType "apr_dir_t"
-            []char: cRole "any"
-            []char: header "apr_file_info.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_dir_t"
+                cType := "apr_dir_t"
+                cRole := "any"
+                header := "apr_file_info.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_file_data_set_cleanup_callback:
-            []char: lmxType "apr_file_data_set_cleanup_callback"
-            []char: cType "apr_status_t ( * ) ( void * )"
-            []char: cRole "parameter"
-            []char: header "apr_file_io.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_file_data_set_cleanup_callback"
+                cType := "apr_status_t ( * ) ( void * )"
+                cRole := "parameter"
+                header := "apr_file_io.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_file_t:
-            []char: lmxType "apr_file_t"
-            []char: cType "apr_file_t"
-            []char: cRole "any"
-            []char: header "apr_file_io.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_file_t"
+                cType := "apr_file_t"
+                cRole := "any"
+                header := "apr_file_io.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_fileattrs_t:
-            []char: lmxType "apr_fileattrs_t"
-            []char: cType "apr_fileattrs_t"
-            []char: cRole "any"
-            []char: header "apr_file_io.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_fileattrs_t"
+                cType := "apr_fileattrs_t"
+                cRole := "any"
+                header := "apr_file_io.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_fileperms_t:
-            []char: lmxType "apr_fileperms_t"
-            []char: cType "apr_fileperms_t"
-            []char: cRole "any"
-            []char: header "apr_file_io.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_fileperms_t"
+                cType := "apr_fileperms_t"
+                cRole := "any"
+                header := "apr_file_io.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_finfo_t:
-            []char: lmxType "apr_finfo_t"
-            []char: cType "apr_finfo_t"
-            []char: cRole "any"
-            []char: header "apr_file_info.h|apr_file_io.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h|third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_finfo_t"
+                cType := "apr_finfo_t"
+                cRole := "any"
+                header := "apr_file_info.h|apr_file_io.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h|third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_int32_t:
-            []char: lmxType "apr_int32_t"
-            []char: cType "apr_int32_t"
-            []char: cRole "any"
-            []char: header "apr_file_info.h|apr_file_io.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h|third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_int32_t"
+                cType := "apr_int32_t"
+                cRole := "any"
+                header := "apr_file_info.h|apr_file_io.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h|third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_interval_time_t:
-            []char: lmxType "apr_interval_time_t"
-            []char: cType "apr_interval_time_t"
-            []char: cRole "any"
-            []char: header "apr_file_io.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_interval_time_t"
+                cType := "apr_interval_time_t"
+                cRole := "any"
+                header := "apr_file_io.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_off_t:
-            []char: lmxType "apr_off_t"
-            []char: cType "apr_off_t"
-            []char: cRole "any"
-            []char: header "apr_file_io.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_off_t"
+                cType := "apr_off_t"
+                cRole := "any"
+                header := "apr_file_io.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_pool_t:
-            []char: lmxType "apr_pool_t"
-            []char: cType "apr_pool_t"
-            []char: cRole "any"
-            []char: header "apr_file_info.h|apr_file_io.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h|third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_pool_t"
+                cType := "apr_pool_t"
+                cRole := "any"
+                header := "apr_file_info.h|apr_file_io.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h|third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_seek_where_t:
-            []char: lmxType "apr_seek_where_t"
-            []char: cType "apr_seek_where_t"
-            []char: cRole "any"
-            []char: header "apr_file_io.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_seek_where_t"
+                cType := "apr_seek_where_t"
+                cRole := "any"
+                header := "apr_file_io.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_size_t:
-            []char: lmxType "apr_size_t"
-            []char: cType "apr_size_t"
-            []char: cRole "any"
-            []char: header "apr_file_io.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_size_t"
+                cType := "apr_size_t"
+                cRole := "any"
+                header := "apr_file_io.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_status_t:
-            []char: lmxType "apr_status_t"
-            []char: cType "apr_status_t"
-            []char: cRole "any"
-            []char: header "apr_file_info.h|apr_file_io.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h|third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_status_t"
+                cType := "apr_status_t"
+                cRole := "any"
+                header := "apr_file_info.h|apr_file_io.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h|third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_time_t:
-            []char: lmxType "apr_time_t"
-            []char: cType "apr_time_t"
-            []char: cRole "any"
-            []char: header "apr_file_io.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_time_t"
+                cType := "apr_time_t"
+                cRole := "any"
+                header := "apr_file_io.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         const_char_ptr:
             from_path_to_path_to_apr_status_t:
-                const: @char: from_path
-                const: @char: to_path
+                const: @char: from_path to_path
                 return: apr_status_t
                 # Arguments:
                 #   from_path (const char *): The full path to the original file (using / on all systems)
@@ -193,8 +222,7 @@ fs:
         mixed_const_char_ptr_apr_fileattrs_t_apr_fileattrs_t_ref_apr_pool_t:
             fname_attributes_attr_mask_pool_to_apr_status_t:
                 const: @char: fname
-                apr_fileattrs_t: attributes
-                apr_fileattrs_t: attr_mask
+                apr_fileattrs_t: attributes attr_mask
                 @apr_pool_t: pool
                 return: apr_status_t
                 # Arguments:
@@ -278,8 +306,7 @@ fs:
         ---
         mixed_const_char_ptr_const_char_ptr_apr_fileperms_t_ref_apr_pool_t:
             from_path_to_path_perms_pool_to_apr_status_t:
-                const: @char: from_path
-                const: @char: to_path
+                const: @char: from_path to_path
                 apr_fileperms_t: perms
                 @apr_pool_t: pool
                 return: apr_status_t
@@ -310,8 +337,7 @@ fs:
         ---
         mixed_const_char_ptr_const_char_ptr_ref_apr_pool_t:
             from_path_to_path_pool_to_apr_status_t:
-                const: @char: from_path
-                const: @char: to_path
+                const: @char: from_path to_path
                 @apr_pool_t: pool
                 return: apr_status_t
                 # Arguments:
@@ -325,8 +351,7 @@ fs:
         ---
         mixed_const_char_ptr_ptr_const_char_ptr_ptr_apr_int32_t_ref_apr_pool_t:
             rootpath_filepath_flags_p_to_apr_status_t:
-                const: @@char: rootpath
-                const: @@char: filepath
+                const: @@char: rootpath filepath
                 apr_int32_t: flags
                 @apr_pool_t: p
                 return: apr_status_t
@@ -569,8 +594,7 @@ fs:
         ---
         mixed_ref_apr_file_t_ref_apr_file_t_ref_apr_pool_t:
             new_file_old_file_p_to_apr_status_t:
-                @apr_file_t: new_file
-                @apr_file_t: old_file
+                @apr_file_t: new_file old_file
                 @apr_pool_t: p
                 return: apr_status_t
                 # Arguments:
@@ -910,8 +934,7 @@ fs:
         ---
         mixed_ref_ref_apr_file_t_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t:
             in_out_blocking_pool_to_apr_status_t:
-                @@apr_file_t: in
-                @@apr_file_t: out
+                @@apr_file_t: in out
                 apr_int32_t: blocking
                 @apr_pool_t: pool
                 return: apr_status_t
@@ -930,11 +953,9 @@ fs:
         ---
         mixed_ref_ref_apr_file_t_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t_ref_apr_pool_t:
             in_out_blocking_pool_in_pool_out_to_apr_status_t:
-                @@apr_file_t: in
-                @@apr_file_t: out
+                @@apr_file_t: in out
                 apr_int32_t: blocking
-                @apr_pool_t: pool_in
-                @apr_pool_t: pool_out
+                @apr_pool_t: pool_in pool_out
                 return: apr_status_t
                 # Arguments:
                 #   in (apr_file_t * *): The newly created pipe's file for reading.
@@ -952,8 +973,7 @@ fs:
         ---
         mixed_ref_ref_apr_file_t_ref_ref_apr_file_t_ref_apr_pool_t:
             in_out_pool_to_apr_status_t:
-                @@apr_file_t: in
-                @@apr_file_t: out
+                @@apr_file_t: in out
                 @apr_pool_t: pool
                 return: apr_status_t
                 # Arguments:
@@ -986,8 +1006,7 @@ fs:
         mixed_ref_ref_char_const_char_ptr_const_char_ptr_apr_int32_t_ref_apr_pool_t:
             newpath_rootpath_addpath_flags_p_to_apr_status_t:
                 @@char: newpath
-                const: @char: rootpath
-                const: @char: addpath
+                const: @char: rootpath addpath
                 apr_int32_t: flags
                 @apr_pool_t: p
                 return: apr_status_t
@@ -1110,15 +1129,17 @@ fs:
                     return: c.apr_file_unlock(thefile)
         ---
         struct_iovec:
-            []char: lmxType "struct_iovec"
-            []char: cType "struct iovec"
-            []char: cRole "any"
-            []char: header "apr_file_io.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_iovec"
+                cType := "struct iovec"
+                cRole := "any"
+                header := "apr_file_io.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_const_char_ptr_from_path_to_path_to_apr_status_t :: fs\apr\const_char_ptr\from_path_to_path_to_apr_status_t
         apr_mixed_char_ref_apr_file_t_ch_thefile_to_apr_status_t :: fs\apr\mixed_char_ref_apr_file_t\ch_thefile_to_apr_status_t
         apr_mixed_const_char_ptr_apr_fileattrs_t_apr_fileattrs_t_ref_apr_poo_f01011cff1c2 :: fs\apr\mixed_const_char_ptr_apr_fileattrs_t_apr_fileattrs_t_ref_apr_pool_t\fname_attributes_attr_mask_pool_to_apr_status_t
@@ -1174,8 +1195,9 @@ fs:
         apr_ref_apr_file_t_thefile_to_apr_size_t :: fs\apr\ref_apr_file_t\thefile_to_apr_size_t
         apr_ref_apr_file_t_thefile_to_apr_status_t :: fs\apr\ref_apr_file_t\thefile_to_apr_status_t
         @apr_ref_apr_dir_t_thedir_to_apr_status_t: dir_close := fs\apr\ref_apr_dir_t\thedir_to_apr_status_t\dir_close
-        @apr_mixed_const_char_ptr_apr_fileperms_t_ref_apr_pool_t_path_perm_pool_to_apr_status_t: dir_make := fs\apr\mixed_const_char_ptr_apr_fileperms_t_ref_apr_pool_t\path_perm_pool_to_apr_status_t\dir_make
-        @apr_mixed_const_char_ptr_apr_fileperms_t_ref_apr_pool_t_path_perm_pool_to_apr_status_t: dir_make_recursive := fs\apr\mixed_const_char_ptr_apr_fileperms_t_ref_apr_pool_t\path_perm_pool_to_apr_status_t\dir_make_recursive
+        @apr_mixed_const_char_ptr_apr_fileperms_t_ref_apr_pool_t_path_perm_pool_to_apr_status_t:
+            dir_make := fs\apr\mixed_const_char_ptr_apr_fileperms_t_ref_apr_pool_t\path_perm_pool_to_apr_status_t\dir_make
+            dir_make_recursive := fs\apr\mixed_const_char_ptr_apr_fileperms_t_ref_apr_pool_t\path_perm_pool_to_apr_status_t\dir_make_recursive
         @apr_mixed_ref_ref_apr_dir_t_const_char_ptr_ref_apr_pool_t_new_dir_di_5bd191aa2b8e: dir_open := fs\apr\mixed_ref_ref_apr_dir_t_const_char_ptr_ref_apr_pool_t\new_dir_dirname_pool_to_apr_status_t\dir_open
         @apr_mixed_ref_apr_finfo_t_apr_int32_t_ref_apr_dir_t_finfo_wanted_thedir_to_apr_status_t: dir_read := fs\apr\mixed_ref_apr_finfo_t_apr_int32_t_ref_apr_dir_t\finfo_wanted_thedir_to_apr_status_t\dir_read
         @apr_mixed_const_char_ptr_ref_apr_pool_t_path_pool_to_apr_status_t: dir_remove := fs\apr\mixed_const_char_ptr_ref_apr_pool_t\path_pool_to_apr_status_t\dir_remove
@@ -1204,12 +1226,14 @@ fs:
         @apr_mixed_const_char_ptr_ptr_ref_apr_file_t_new_path_thefile_to_apr_status_t: file_name_get := fs\apr\mixed_const_char_ptr_ptr_ref_apr_file_t\new_path_thefile_to_apr_status_t\file_name_get
         @apr_mixed_const_char_ptr_apr_fileperms_t_ref_apr_pool_t_filename_per_0344490ae44b: file_namedpipe_create := fs\apr\mixed_const_char_ptr_apr_fileperms_t_ref_apr_pool_t\filename_perm_pool_to_apr_status_t\file_namedpipe_create
         @apr_mixed_ref_ref_apr_file_t_const_char_ptr_apr_int32_t_apr_fileperm_217cb755fff8: file_open := fs\apr\mixed_ref_ref_apr_file_t_const_char_ptr_apr_int32_t_apr_fileperms_t_ref_apr_pool_t\newf_fname_flag_perm_pool_to_apr_status_t\file_open
-        @apr_mixed_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t_thefile_flag_3e9825b3c3c9: file_open_flags_stderr := fs\apr\mixed_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t\thefile_flags_pool_to_apr_status_t\file_open_flags_stderr
-        @apr_mixed_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t_thefile_flag_3e9825b3c3c9: file_open_flags_stdin := fs\apr\mixed_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t\thefile_flags_pool_to_apr_status_t\file_open_flags_stdin
-        @apr_mixed_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t_thefile_flag_3e9825b3c3c9: file_open_flags_stdout := fs\apr\mixed_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t\thefile_flags_pool_to_apr_status_t\file_open_flags_stdout
-        @apr_mixed_ref_ref_apr_file_t_ref_apr_pool_t_thefile_pool_to_apr_status_t: file_open_stderr := fs\apr\mixed_ref_ref_apr_file_t_ref_apr_pool_t\thefile_pool_to_apr_status_t\file_open_stderr
-        @apr_mixed_ref_ref_apr_file_t_ref_apr_pool_t_thefile_pool_to_apr_status_t: file_open_stdin := fs\apr\mixed_ref_ref_apr_file_t_ref_apr_pool_t\thefile_pool_to_apr_status_t\file_open_stdin
-        @apr_mixed_ref_ref_apr_file_t_ref_apr_pool_t_thefile_pool_to_apr_status_t: file_open_stdout := fs\apr\mixed_ref_ref_apr_file_t_ref_apr_pool_t\thefile_pool_to_apr_status_t\file_open_stdout
+        @apr_mixed_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t_thefile_flag_3e9825b3c3c9:
+            file_open_flags_stderr := fs\apr\mixed_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t\thefile_flags_pool_to_apr_status_t\file_open_flags_stderr
+            file_open_flags_stdin := fs\apr\mixed_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t\thefile_flags_pool_to_apr_status_t\file_open_flags_stdin
+            file_open_flags_stdout := fs\apr\mixed_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t\thefile_flags_pool_to_apr_status_t\file_open_flags_stdout
+        @apr_mixed_ref_ref_apr_file_t_ref_apr_pool_t_thefile_pool_to_apr_status_t:
+            file_open_stderr := fs\apr\mixed_ref_ref_apr_file_t_ref_apr_pool_t\thefile_pool_to_apr_status_t\file_open_stderr
+            file_open_stdin := fs\apr\mixed_ref_ref_apr_file_t_ref_apr_pool_t\thefile_pool_to_apr_status_t\file_open_stdin
+            file_open_stdout := fs\apr\mixed_ref_ref_apr_file_t_ref_apr_pool_t\thefile_pool_to_apr_status_t\file_open_stdout
         @apr_mixed_const_char_ptr_apr_fileperms_t_fname_perms_to_apr_status_t: file_perms_set := fs\apr\mixed_const_char_ptr_apr_fileperms_t\fname_perms_to_apr_status_t\file_perms_set
         @apr_mixed_ref_ref_apr_file_t_ref_ref_apr_file_t_ref_apr_pool_t_in_ou_6b6655362668: file_pipe_create := fs\apr\mixed_ref_ref_apr_file_t_ref_ref_apr_file_t_ref_apr_pool_t\in_out_pool_to_apr_status_t\file_pipe_create
         @apr_mixed_ref_ref_apr_file_t_ref_ref_apr_file_t_apr_int32_t_ref_apr_98addb5639dc: file_pipe_create_ex := fs\apr\mixed_ref_ref_apr_file_t_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t\in_out_blocking_pool_to_apr_status_t\file_pipe_create_ex
@@ -1230,8 +1254,9 @@ fs:
         @apr_ref_apr_file_t_thefile_to_apr_status_t: file_unlock := fs\apr\ref_apr_file_t\thefile_to_apr_status_t\file_unlock
         @apr_mixed_ref_apr_file_t_const_void_ptr_ref_apr_size_t_thefile_buf_n_9ee4a4058132: file_write := fs\apr\mixed_ref_apr_file_t_const_void_ptr_ref_apr_size_t\thefile_buf_nbytes_to_apr_status_t\file_write
         @apr_mixed_ref_apr_file_t_const_void_ptr_apr_size_t_ref_apr_size_t_th_800d14565ee2: file_write_full := fs\apr\mixed_ref_apr_file_t_const_void_ptr_apr_size_t_ref_apr_size_t\thefile_buf_nbytes_bytes_written_to_apr_status_t\file_write_full
-        @apr_mixed_ref_apr_file_t_ref_const_struct_iovec_apr_size_t_ref_apr_s_fa7e2d37111d: file_writev := fs\apr\mixed_ref_apr_file_t_ref_const_struct_iovec_apr_size_t_ref_apr_size_t\thefile_vec_nvec_nbytes_to_apr_status_t\file_writev
-        @apr_mixed_ref_apr_file_t_ref_const_struct_iovec_apr_size_t_ref_apr_s_fa7e2d37111d: file_writev_full := fs\apr\mixed_ref_apr_file_t_ref_const_struct_iovec_apr_size_t_ref_apr_size_t\thefile_vec_nvec_nbytes_to_apr_status_t\file_writev_full
+        @apr_mixed_ref_apr_file_t_ref_const_struct_iovec_apr_size_t_ref_apr_s_fa7e2d37111d:
+            file_writev := fs\apr\mixed_ref_apr_file_t_ref_const_struct_iovec_apr_size_t_ref_apr_size_t\thefile_vec_nvec_nbytes_to_apr_status_t\file_writev
+            file_writev_full := fs\apr\mixed_ref_apr_file_t_ref_const_struct_iovec_apr_size_t_ref_apr_size_t\thefile_vec_nvec_nbytes_to_apr_status_t\file_writev_full
         @apr_mixed_ref_int_ref_apr_pool_t_style_p_to_apr_status_t: filepath_encoding := fs\apr\mixed_ref_int_ref_apr_pool_t\style_p_to_apr_status_t\filepath_encoding
         @apr_mixed_ref_ref_char_apr_int32_t_ref_apr_pool_t_path_flags_p_to_apr_status_t: filepath_get := fs\apr\mixed_ref_ref_char_apr_int32_t_ref_apr_pool_t\path_flags_p_to_apr_status_t\filepath_get
         @apr_mixed_ref_ref_char_ref_apr_array_header_t_ref_apr_pool_t_liststr_539251931fb1: filepath_list_merge := fs\apr\mixed_ref_ref_char_ref_apr_array_header_t_ref_apr_pool_t\liststr_pathelts_p_to_apr_status_t\filepath_list_merge
@@ -1243,55 +1268,65 @@ fs:
         @apr_mixed_const_char_ptr_ptr_ref_apr_pool_t_temp_dir_p_to_apr_status_t: temp_dir_get := fs\apr\mixed_const_char_ptr_ptr_ref_apr_pool_t\temp_dir_p_to_apr_status_t\temp_dir_get
     fatfs:
         BYTE:
-            []char: lmxType "BYTE"
-            []char: cType "BYTE"
-            []char: cRole "any"
-            []char: header "diskio.h|ff.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:fatfs"
-            []char: target "LMX::fatfs"
-            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h|third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "BYTE"
+                cType := "BYTE"
+                cRole := "any"
+                header := "diskio.h|ff.h"
+                binding := "native_alias"
+                component := "storage_extra:fatfs"
+                target := "LMX::fatfs"
+                source := "third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h|third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         DIR:
-            []char: lmxType "DIR"
-            []char: cType "DIR"
-            []char: cRole "any"
-            []char: header "ff.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:fatfs"
-            []char: target "LMX::fatfs"
-            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "DIR"
+                cType := "DIR"
+                cRole := "any"
+                header := "ff.h"
+                binding := "native_alias"
+                component := "storage_extra:fatfs"
+                target := "LMX::fatfs"
+                source := "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         DRESULT:
-            []char: lmxType "DRESULT"
-            []char: cType "DRESULT"
-            []char: cRole "any"
-            []char: header "diskio.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:fatfs"
-            []char: target "LMX::fatfs"
-            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "DRESULT"
+                cType := "DRESULT"
+                cRole := "any"
+                header := "diskio.h"
+                binding := "native_alias"
+                component := "storage_extra:fatfs"
+                target := "LMX::fatfs"
+                source := "third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         DSTATUS:
-            []char: lmxType "DSTATUS"
-            []char: cType "DSTATUS"
-            []char: cRole "any"
-            []char: header "diskio.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:fatfs"
-            []char: target "LMX::fatfs"
-            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "DSTATUS"
+                cType := "DSTATUS"
+                cRole := "any"
+                header := "diskio.h"
+                binding := "native_alias"
+                component := "storage_extra:fatfs"
+                target := "LMX::fatfs"
+                source := "third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         DWORD:
-            []char: lmxType "DWORD"
-            []char: cType "DWORD"
-            []char: cRole "any"
-            []char: header "ff.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:fatfs"
-            []char: target "LMX::fatfs"
-            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "DWORD"
+                cType := "DWORD"
+                cRole := "any"
+                header := "ff.h"
+                binding := "native_alias"
+                component := "storage_extra:fatfs"
+                target := "LMX::fatfs"
+                source := "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         DWORD_arguments:
             uni:
                 DWORD: uni
@@ -1304,95 +1339,113 @@ fs:
                     return: c.ff_wtoupper(uni)
         ---
         FATFS:
-            []char: lmxType "FATFS"
-            []char: cType "FATFS"
-            []char: cRole "any"
-            []char: header "ff.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:fatfs"
-            []char: target "LMX::fatfs"
-            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "FATFS"
+                cType := "FATFS"
+                cRole := "any"
+                header := "ff.h"
+                binding := "native_alias"
+                component := "storage_extra:fatfs"
+                target := "LMX::fatfs"
+                source := "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         FIL:
-            []char: lmxType "FIL"
-            []char: cType "FIL"
-            []char: cRole "any"
-            []char: header "ff.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:fatfs"
-            []char: target "LMX::fatfs"
-            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "FIL"
+                cType := "FIL"
+                cRole := "any"
+                header := "ff.h"
+                binding := "native_alias"
+                component := "storage_extra:fatfs"
+                target := "LMX::fatfs"
+                source := "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         FILINFO:
-            []char: lmxType "FILINFO"
-            []char: cType "FILINFO"
-            []char: cRole "any"
-            []char: header "ff.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:fatfs"
-            []char: target "LMX::fatfs"
-            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "FILINFO"
+                cType := "FILINFO"
+                cRole := "any"
+                header := "ff.h"
+                binding := "native_alias"
+                component := "storage_extra:fatfs"
+                target := "LMX::fatfs"
+                source := "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         FRESULT:
-            []char: lmxType "FRESULT"
-            []char: cType "FRESULT"
-            []char: cRole "any"
-            []char: header "ff.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:fatfs"
-            []char: target "LMX::fatfs"
-            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "FRESULT"
+                cType := "FRESULT"
+                cRole := "any"
+                header := "ff.h"
+                binding := "native_alias"
+                component := "storage_extra:fatfs"
+                target := "LMX::fatfs"
+                source := "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         FSIZE_t:
-            []char: lmxType "FSIZE_t"
-            []char: cType "FSIZE_t"
-            []char: cRole "any"
-            []char: header "ff.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:fatfs"
-            []char: target "LMX::fatfs"
-            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "FSIZE_t"
+                cType := "FSIZE_t"
+                cRole := "any"
+                header := "ff.h"
+                binding := "native_alias"
+                component := "storage_extra:fatfs"
+                target := "LMX::fatfs"
+                source := "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         LBA_t:
-            []char: lmxType "LBA_t"
-            []char: cType "LBA_t"
-            []char: cRole "any"
-            []char: header "diskio.h|ff.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:fatfs"
-            []char: target "LMX::fatfs"
-            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h|third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "LBA_t"
+                cType := "LBA_t"
+                cRole := "any"
+                header := "diskio.h|ff.h"
+                binding := "native_alias"
+                component := "storage_extra:fatfs"
+                target := "LMX::fatfs"
+                source := "third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h|third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         MKFS_PARM:
-            []char: lmxType "MKFS_PARM"
-            []char: cType "MKFS_PARM"
-            []char: cRole "any"
-            []char: header "ff.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:fatfs"
-            []char: target "LMX::fatfs"
-            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "MKFS_PARM"
+                cType := "MKFS_PARM"
+                cRole := "any"
+                header := "ff.h"
+                binding := "native_alias"
+                component := "storage_extra:fatfs"
+                target := "LMX::fatfs"
+                source := "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         TCHAR:
-            []char: lmxType "TCHAR"
-            []char: cType "TCHAR"
-            []char: cRole "any"
-            []char: header "ff.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:fatfs"
-            []char: target "LMX::fatfs"
-            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "TCHAR"
+                cType := "TCHAR"
+                cRole := "any"
+                header := "ff.h"
+                binding := "native_alias"
+                component := "storage_extra:fatfs"
+                target := "LMX::fatfs"
+                source := "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         UINT:
-            []char: lmxType "UINT"
-            []char: cType "UINT"
-            []char: cRole "any"
-            []char: header "diskio.h|ff.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:fatfs"
-            []char: target "LMX::fatfs"
-            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h|third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "UINT"
+                cType := "UINT"
+                cRole := "any"
+                header := "diskio.h|ff.h"
+                binding := "native_alias"
+                component := "storage_extra:fatfs"
+                target := "LMX::fatfs"
+                source := "third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h|third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         UINT_arguments:
             msize_to_ref_:
                 UINT: msize
@@ -1405,25 +1458,29 @@ fs:
                     return: c.ff_memalloc(msize)
         ---
         WCHAR:
-            []char: lmxType "WCHAR"
-            []char: cType "WCHAR"
-            []char: cRole "any"
-            []char: header "ff.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:fatfs"
-            []char: target "LMX::fatfs"
-            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "WCHAR"
+                cType := "WCHAR"
+                cRole := "any"
+                header := "ff.h"
+                binding := "native_alias"
+                component := "storage_extra:fatfs"
+                target := "LMX::fatfs"
+                source := "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         WORD:
-            []char: lmxType "WORD"
-            []char: cType "WORD"
-            []char: cRole "any"
-            []char: header "ff.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:fatfs"
-            []char: target "LMX::fatfs"
-            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "WORD"
+                cType := "WORD"
+                cRole := "any"
+                header := "ff.h"
+                binding := "native_alias"
+                component := "storage_extra:fatfs"
+                target := "LMX::fatfs"
+                source := "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         WORD_arguments:
             cp_to_FRESULT:
                 WORD: cp
@@ -1436,15 +1493,17 @@ fs:
                     return: c.f_setcp(cp)
         ---
         f_forward_func_callback:
-            []char: lmxType "f_forward_func_callback"
-            []char: cType "UINT ( * ) ( const BYTE * , UINT )"
-            []char: cRole "parameter"
-            []char: header "ff.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:fatfs"
-            []char: target "LMX::fatfs"
-            []char: source "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "f_forward_func_callback"
+                cType := "UINT ( * ) ( const BYTE * , UINT )"
+                cRole := "parameter"
+                header := "ff.h"
+                binding := "native_alias"
+                component := "storage_extra:fatfs"
+                target := "LMX::fatfs"
+                source := "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         int:
             vol:
                 int: vol
@@ -1555,8 +1614,7 @@ fs:
             dp_fno_path_pattern_to_FRESULT:
                 @DIR: dp
                 @FILINFO: fno
-                const: @TCHAR: path
-                const: @TCHAR: pattern
+                const: @TCHAR: path pattern
                 return: FRESULT
                 # Arguments:
                 #   dp (DIR *): Pointer to the blank directory object
@@ -1721,8 +1779,7 @@ fs:
         mixed_ref_const_TCHAR_BYTE_BYTE:
             path_attr_mask_to_FRESULT:
                 const: @TCHAR: path
-                BYTE: attr
-                BYTE: mask
+                BYTE: attr mask
                 return: FRESULT
                 # Arguments:
                 #   path (const TCHAR *): Pointer to the file path
@@ -1885,8 +1942,7 @@ fs:
                     return: c.f_setlabel(label)
             ---
             path_old_path_new_to_FRESULT:
-                const: @TCHAR: path_old
-                const: @TCHAR: path_new
+                const: @TCHAR: path_old path_new
                 return: FRESULT
                 # Arguments:
                 #   path_old (const TCHAR *): Pointer to the object name to be renamed
@@ -1959,8 +2015,9 @@ fs:
         fatfs_ref_const_TCHAR_label_to_FRESULT :: fs\fatfs\ref_const_TCHAR\label_to_FRESULT
         fatfs_ref_const_TCHAR_path_old_path_new_to_FRESULT :: fs\fatfs\ref_const_TCHAR\path_old_path_new_to_FRESULT
         fatfs_ref_const_TCHAR_path_to_FRESULT :: fs\fatfs\ref_const_TCHAR\path_to_FRESULT
-        @fatfs_ref_const_TCHAR_path_to_FRESULT: f_chdir := fs\fatfs\ref_const_TCHAR\path_to_FRESULT\f_chdir
-        @fatfs_ref_const_TCHAR_path_to_FRESULT: f_chdrive := fs\fatfs\ref_const_TCHAR\path_to_FRESULT\f_chdrive
+        @fatfs_ref_const_TCHAR_path_to_FRESULT:
+            f_chdir := fs\fatfs\ref_const_TCHAR\path_to_FRESULT\f_chdir
+            f_chdrive := fs\fatfs\ref_const_TCHAR\path_to_FRESULT\f_chdrive
         @fatfs_mixed_ref_const_TCHAR_BYTE_BYTE_path_attr_mask_to_FRESULT: f_chmod := fs\fatfs\mixed_ref_const_TCHAR_BYTE_BYTE\path_attr_mask_to_FRESULT\f_chmod
         @fatfs_ref_FIL_fp_to_FRESULT: f_close := fs\fatfs\ref_FIL\fp_to_FRESULT\f_close
         @fatfs_ref_DIR_dp_to_FRESULT: f_closedir := fs\fatfs\ref_DIR\dp_to_FRESULT\f_closedir
@@ -1987,16 +2044,18 @@ fs:
         @fatfs_WORD_arguments_cp_to_FRESULT: f_setcp := fs\fatfs\WORD_arguments\cp_to_FRESULT\f_setcp
         @fatfs_ref_const_TCHAR_label_to_FRESULT: f_setlabel := fs\fatfs\ref_const_TCHAR\label_to_FRESULT\f_setlabel
         @fatfs_mixed_ref_const_TCHAR_ref_FILINFO_path_fno_to_FRESULT: f_stat := fs\fatfs\mixed_ref_const_TCHAR_ref_FILINFO\path_fno_to_FRESULT\f_stat
-        @fatfs_ref_FIL_fp_to_FRESULT: f_sync := fs\fatfs\ref_FIL\fp_to_FRESULT\f_sync
-        @fatfs_ref_FIL_fp_to_FRESULT: f_truncate := fs\fatfs\ref_FIL\fp_to_FRESULT\f_truncate
+        @fatfs_ref_FIL_fp_to_FRESULT:
+            f_sync := fs\fatfs\ref_FIL\fp_to_FRESULT\f_sync
+            f_truncate := fs\fatfs\ref_FIL\fp_to_FRESULT\f_truncate
         @fatfs_ref_const_TCHAR_path_to_FRESULT: f_unlink := fs\fatfs\ref_const_TCHAR\path_to_FRESULT\f_unlink
         @fatfs_mixed_ref_const_TCHAR_ref_const_FILINFO_path_fno_to_FRESULT: f_utime := fs\fatfs\mixed_ref_const_TCHAR_ref_const_FILINFO\path_fno_to_FRESULT\f_utime
         @fatfs_mixed_ref_FIL_const_void_ptr_UINT_ref_UINT_fp_buff_btw_bw_to_FRESULT: f_write := fs\fatfs\mixed_ref_FIL_const_void_ptr_UINT_ref_UINT\fp_buff_btw_bw_to_FRESULT\f_write
         @fatfs_UINT_arguments_msize_to_ref_: ff_memalloc := fs\fatfs\UINT_arguments\msize_to_ref_\ff_memalloc
         @fatfs_ref__mblock_to_void: ff_memfree := fs\fatfs\ref_\mblock_to_void\ff_memfree
         @fatfs_int_vol: ff_mutex_create := fs\fatfs\int\vol\ff_mutex_create
-        @fatfs_int_vol_to_void: ff_mutex_delete := fs\fatfs\int\vol_to_void\ff_mutex_delete
-        @fatfs_int_vol_to_void: ff_mutex_give := fs\fatfs\int\vol_to_void\ff_mutex_give
+        @fatfs_int_vol_to_void:
+            ff_mutex_delete := fs\fatfs\int\vol_to_void\ff_mutex_delete
+            ff_mutex_give := fs\fatfs\int\vol_to_void\ff_mutex_give
         @fatfs_int_vol: ff_mutex_take := fs\fatfs\int\vol\ff_mutex_take
         @fatfs_mixed_WCHAR_WORD_oem_cp: ff_oem2uni := fs\fatfs\mixed_WCHAR_WORD\oem_cp\ff_oem2uni
         @fatfs_mixed_DWORD_WORD_uni_cp_to_WCHAR: ff_uni2oem := fs\fatfs\mixed_DWORD_WORD\uni_cp_to_WCHAR\ff_uni2oem
@@ -2004,19 +2063,20 @@ fs:
         @fatfs_none_empty_to_DWORD: get_fattime := fs\fatfs\none\empty_to_DWORD\get_fattime
     gb:
         b32:
-            []char: lmxType "b32"
-            []char: cType "b32"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "b32"
+                cType := "b32"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         const_char_ptr:
             existing_filename_new_filename_to_b32:
-                const: @char: existing_filename
-                const: @char: new_filename
+                const: @char: existing_filename new_filename
                 return: b32
                 # Arguments:
                 #   existing_filename (char const *): Path of the existing source file.
@@ -2054,85 +2114,101 @@ fs:
                     return: c.gb_file_last_write_time(filepath)
         ---
         gbAllocator:
-            []char: lmxType "gbAllocator"
-            []char: cType "gbAllocator"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "gbAllocator"
+                cType := "gbAllocator"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         gbFile:
-            []char: lmxType "gbFile"
-            []char: cType "gbFile"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "gbFile"
+                cType := "gbFile"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         gbFileContents:
-            []char: lmxType "gbFileContents"
-            []char: cType "gbFileContents"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "gbFileContents"
+                cType := "gbFileContents"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         gbFileDescriptor:
-            []char: lmxType "gbFileDescriptor"
-            []char: cType "gbFileDescriptor"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "gbFileDescriptor"
+                cType := "gbFileDescriptor"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         gbFileError:
-            []char: lmxType "gbFileError"
-            []char: cType "gbFileError"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "gbFileError"
+                cType := "gbFileError"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         gbFileMode:
-            []char: lmxType "gbFileMode"
-            []char: cType "gbFileMode"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "gbFileMode"
+                cType := "gbFileMode"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         gbFileOperations:
-            []char: lmxType "gbFileOperations"
-            []char: cType "gbFileOperations"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "gbFileOperations"
+                cType := "gbFileOperations"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         gbFileStandardType:
-            []char: lmxType "gbFileStandardType"
-            []char: cType "gbFileStandardType"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "gbFileStandardType"
+                cType := "gbFileStandardType"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         gbFileStandardType_arguments:
             std_to_gbFile_ptr_const:
                 gbFileStandardType: std
@@ -2144,39 +2220,44 @@ fs:
                     return: c.gb_file_get_standard(std)
         ---
         gbFileTime:
-            []char: lmxType "gbFileTime"
-            []char: cType "gbFileTime"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "gbFileTime"
+                cType := "gbFileTime"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         i64:
-            []char: lmxType "i64"
-            []char: cType "i64"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "i64"
+                cType := "i64"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         isize:
-            []char: lmxType "isize"
-            []char: cType "isize"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "isize"
+                cType := "isize"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mixed_const_char_ptr_const_char_ptr_b32:
             existing_filename_new_filename_fail_if_exists_to_b32:
-                const: @char: existing_filename
-                const: @char: new_filename
+                const: @char: existing_filename new_filename
                 b32: fail_if_exists
                 return: b32
                 # Arguments:
@@ -2478,8 +2559,9 @@ fs:
         @gb_mixed_gbAllocator_b32_const_char_ptr_a_zero_terminate_filepath_to_gbFileContents: file_read_contents := fs\gb\mixed_gbAllocator_b32_const_char_ptr\a_zero_terminate_filepath_to_gbFileContents\file_read_contents
         @gb_const_char_ptr_filename_to_b32: file_remove := fs\gb\const_char_ptr\filename_to_b32\file_remove
         @gb_mixed_ref_gbFile_i64_file_offset_to_i64: file_seek := fs\gb\mixed_ref_gbFile_i64\file_offset_to_i64\file_seek
-        @gb_ref_gbFile_file_to_i64: file_seek_to_end := fs\gb\ref_gbFile\file_to_i64\file_seek_to_end
-        @gb_ref_gbFile_file_to_i64: file_size := fs\gb\ref_gbFile\file_to_i64\file_size
+        @gb_ref_gbFile_file_to_i64:
+            file_seek_to_end := fs\gb\ref_gbFile\file_to_i64\file_seek_to_end
+            file_size := fs\gb\ref_gbFile\file_to_i64\file_size
         @gb_mixed_ref_gbFile_i64_file_bytes_to_i64: file_skip := fs\gb\mixed_ref_gbFile_i64\file_bytes_to_i64\file_skip
         @gb_ref_gbFile_file_to_i64: file_tell := fs\gb\ref_gbFile\file_to_i64\file_tell
         @gb_mixed_ref_gbFile_i64_file_size_to_gbFileError: file_truncate := fs\gb\mixed_ref_gbFile_i64\file_size_to_gbFileError\file_truncate
@@ -2488,85 +2570,101 @@ fs:
         @gb_mixed_ref_gbFile_const_void_ptr_isize_i64_ref_isize_file_buffer_s_17e01bd71c56: file_write_at_check := fs\gb\mixed_ref_gbFile_const_void_ptr_isize_i64_ref_isize\file_buffer_size_offset_bytes_written_to_b32\file_write_at_check
     littlefs:
         lfs_dir_t:
-            []char: lmxType "lfs_dir_t"
-            []char: cType "lfs_dir_t"
-            []char: cRole "any"
-            []char: header "lfs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:littlefs"
-            []char: target "LMX::littlefs"
-            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "lfs_dir_t"
+                cType := "lfs_dir_t"
+                cRole := "any"
+                header := "lfs.h"
+                binding := "native_alias"
+                component := "storage_extra:littlefs"
+                target := "LMX::littlefs"
+                source := "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         lfs_file_t:
-            []char: lmxType "lfs_file_t"
-            []char: cType "lfs_file_t"
-            []char: cRole "any"
-            []char: header "lfs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:littlefs"
-            []char: target "LMX::littlefs"
-            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "lfs_file_t"
+                cType := "lfs_file_t"
+                cRole := "any"
+                header := "lfs.h"
+                binding := "native_alias"
+                component := "storage_extra:littlefs"
+                target := "LMX::littlefs"
+                source := "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         lfs_fs_traverse_cb_callback:
-            []char: lmxType "lfs_fs_traverse_cb_callback"
-            []char: cType "int ( * ) ( void * , lfs_block_t )"
-            []char: cRole "parameter"
-            []char: header "lfs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:littlefs"
-            []char: target "LMX::littlefs"
-            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "lfs_fs_traverse_cb_callback"
+                cType := "int ( * ) ( void * , lfs_block_t )"
+                cRole := "parameter"
+                header := "lfs.h"
+                binding := "native_alias"
+                component := "storage_extra:littlefs"
+                target := "LMX::littlefs"
+                source := "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         lfs_off_t:
-            []char: lmxType "lfs_off_t"
-            []char: cType "lfs_off_t"
-            []char: cRole "any"
-            []char: header "lfs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:littlefs"
-            []char: target "LMX::littlefs"
-            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "lfs_off_t"
+                cType := "lfs_off_t"
+                cRole := "any"
+                header := "lfs.h"
+                binding := "native_alias"
+                component := "storage_extra:littlefs"
+                target := "LMX::littlefs"
+                source := "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         lfs_size_t:
-            []char: lmxType "lfs_size_t"
-            []char: cType "lfs_size_t"
-            []char: cRole "any"
-            []char: header "lfs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:littlefs"
-            []char: target "LMX::littlefs"
-            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "lfs_size_t"
+                cType := "lfs_size_t"
+                cRole := "any"
+                header := "lfs.h"
+                binding := "native_alias"
+                component := "storage_extra:littlefs"
+                target := "LMX::littlefs"
+                source := "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         lfs_soff_t:
-            []char: lmxType "lfs_soff_t"
-            []char: cType "lfs_soff_t"
-            []char: cRole "any"
-            []char: header "lfs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:littlefs"
-            []char: target "LMX::littlefs"
-            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "lfs_soff_t"
+                cType := "lfs_soff_t"
+                cRole := "any"
+                header := "lfs.h"
+                binding := "native_alias"
+                component := "storage_extra:littlefs"
+                target := "LMX::littlefs"
+                source := "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         lfs_ssize_t:
-            []char: lmxType "lfs_ssize_t"
-            []char: cType "lfs_ssize_t"
-            []char: cRole "any"
-            []char: header "lfs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:littlefs"
-            []char: target "LMX::littlefs"
-            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "lfs_ssize_t"
+                cType := "lfs_ssize_t"
+                cRole := "any"
+                header := "lfs.h"
+                binding := "native_alias"
+                component := "storage_extra:littlefs"
+                target := "LMX::littlefs"
+                source := "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         lfs_t:
-            []char: lmxType "lfs_t"
-            []char: cType "lfs_t"
-            []char: cRole "any"
-            []char: header "lfs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:littlefs"
-            []char: target "LMX::littlefs"
-            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "lfs_t"
+                cType := "lfs_t"
+                cRole := "any"
+                header := "lfs.h"
+                binding := "native_alias"
+                component := "storage_extra:littlefs"
+                target := "LMX::littlefs"
+                source := "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mixed_ref_lfs_t_const_char_ptr:
             lfs_path_to_int:
                 @lfs_t: lfs
@@ -2590,8 +2688,7 @@ fs:
         mixed_ref_lfs_t_const_char_ptr_const_char_ptr:
             lfs_oldpath_newpath_to_int:
                 @lfs_t: lfs
-                const: @char: oldpath
-                const: @char: newpath
+                const: @char: oldpath newpath
                 return: int
                 # Arguments:
                 #   lfs (lfs_t *): LittleFS filesystem instance and its mounted filesystem state.
@@ -3042,45 +3139,53 @@ fs:
                     return: c.lfs_malloc(size)
         ---
         struct_lfs_config:
-            []char: lmxType "struct_lfs_config"
-            []char: cType "struct lfs_config"
-            []char: cRole "any"
-            []char: header "lfs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:littlefs"
-            []char: target "LMX::littlefs"
-            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_lfs_config"
+                cType := "struct lfs_config"
+                cRole := "any"
+                header := "lfs.h"
+                binding := "native_alias"
+                component := "storage_extra:littlefs"
+                target := "LMX::littlefs"
+                source := "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_lfs_file_config:
-            []char: lmxType "struct_lfs_file_config"
-            []char: cType "struct lfs_file_config"
-            []char: cRole "any"
-            []char: header "lfs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:littlefs"
-            []char: target "LMX::littlefs"
-            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_lfs_file_config"
+                cType := "struct lfs_file_config"
+                cRole := "any"
+                header := "lfs.h"
+                binding := "native_alias"
+                component := "storage_extra:littlefs"
+                target := "LMX::littlefs"
+                source := "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_lfs_fsinfo:
-            []char: lmxType "struct_lfs_fsinfo"
-            []char: cType "struct lfs_fsinfo"
-            []char: cRole "any"
-            []char: header "lfs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:littlefs"
-            []char: target "LMX::littlefs"
-            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_lfs_fsinfo"
+                cType := "struct lfs_fsinfo"
+                cRole := "any"
+                header := "lfs.h"
+                binding := "native_alias"
+                component := "storage_extra:littlefs"
+                target := "LMX::littlefs"
+                source := "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_lfs_info:
-            []char: lmxType "struct_lfs_info"
-            []char: cType "struct lfs_info"
-            []char: cRole "any"
-            []char: header "lfs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:littlefs"
-            []char: target "LMX::littlefs"
-            []char: source "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_lfs_info"
+                cType := "struct lfs_info"
+                cRole := "any"
+                header := "lfs.h"
+                binding := "native_alias"
+                component := "storage_extra:littlefs"
+                target := "LMX::littlefs"
+                source := "third_party/lmx_c99_compact/vendor/littlefs/lfs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         uint32_t:
             a:
                 uint32_t: a
@@ -3127,8 +3232,7 @@ fs:
                     return: c.lfs_tole32(a)
             ---
             a_alignment:
-                uint32_t: a
-                uint32_t: alignment
+                uint32_t: a alignment
                 return: uint32_t
                 # Arguments:
                 #   a (uint32_t): Integer whose alignment, power-of-two bound or bit properties are computed by this operation.
@@ -3145,8 +3249,7 @@ fs:
                     return: c.lfs_alignup(a alignment)
             ---
             ab:
-                uint32_t: a
-                uint32_t: b
+                uint32_t: a b
                 return: uint32_t
                 # Arguments:
                 #   a (uint32_t): One of the two integer values being compared.
@@ -3164,8 +3267,7 @@ fs:
                     return: c.lfs_min(a b)
             ---
             ab_to_int:
-                uint32_t: a
-                uint32_t: b
+                uint32_t: a b
                 return: int
                 # Arguments:
                 #   a (uint32_t): One of the two integer values being compared.
@@ -3208,8 +3310,9 @@ fs:
         littlefs_uint32_t_a_alignment :: fs\littlefs\uint32_t\a_alignment
         littlefs_uint32_t_ab :: fs\littlefs\uint32_t\ab
         littlefs_uint32_t_ab_to_int :: fs\littlefs\uint32_t\ab_to_int
-        @littlefs_uint32_t_a_alignment: lfs_aligndown := fs\littlefs\uint32_t\a_alignment\lfs_aligndown
-        @littlefs_uint32_t_a_alignment: lfs_alignup := fs\littlefs\uint32_t\a_alignment\lfs_alignup
+        @littlefs_uint32_t_a_alignment:
+            lfs_aligndown := fs\littlefs\uint32_t\a_alignment\lfs_aligndown
+            lfs_alignup := fs\littlefs\uint32_t\a_alignment\lfs_alignup
         @littlefs_mixed_uint32_t_const_void_ptr_size_t_crc_buffer_size: lfs_crc := fs\littlefs\mixed_uint32_t_const_void_ptr_size_t\crc_buffer_size\lfs_crc
         @littlefs_uint32_t_a: lfs_ctz := fs\littlefs\uint32_t\a\lfs_ctz
         @littlefs_mixed_ref_lfs_t_ref_lfs_dir_t_lfs_dir_to_int: lfs_dir_close := fs\littlefs\mixed_ref_lfs_t_ref_lfs_dir_t\lfs_dir_to_int\lfs_dir_close
@@ -3231,8 +3334,9 @@ fs:
         @littlefs_mixed_ref_lfs_t_ref_lfs_file_t_const_void_ptr_lfs_size_t_lf_da3b4d69060c: lfs_file_write := fs\littlefs\mixed_ref_lfs_t_ref_lfs_file_t_const_void_ptr_lfs_size_t\lfs_file_buffer_size_to_lfs_ssize_t\lfs_file_write
         @littlefs_mixed_ref_lfs_t_ref_const_struct_lfs_config_lfs_config_to_int: lfs_format := fs\littlefs\mixed_ref_lfs_t_ref_const_struct_lfs_config\lfs_config_to_int\lfs_format
         @littlefs_ref__p_to_void: lfs_free := fs\littlefs\ref_\p_to_void\lfs_free
-        @littlefs_uint32_t_a: lfs_frombe32 := fs\littlefs\uint32_t\a\lfs_frombe32
-        @littlefs_uint32_t_a: lfs_fromle32 := fs\littlefs\uint32_t\a\lfs_fromle32
+        @littlefs_uint32_t_a:
+            lfs_frombe32 := fs\littlefs\uint32_t\a\lfs_frombe32
+            lfs_fromle32 := fs\littlefs\uint32_t\a\lfs_fromle32
         @littlefs_ref_lfs_t_lfs_to_int: lfs_fs_gc := fs\littlefs\ref_lfs_t\lfs_to_int\lfs_fs_gc
         @littlefs_mixed_ref_lfs_t_lfs_size_t_lfs_block_count_to_int: lfs_fs_grow := fs\littlefs\mixed_ref_lfs_t_lfs_size_t\lfs_block_count_to_int\lfs_fs_grow
         @littlefs_ref_lfs_t_lfs_to_int: lfs_fs_mkconsistent := fs\littlefs\ref_lfs_t\lfs_to_int\lfs_fs_mkconsistent
@@ -3246,38 +3350,44 @@ fs:
         @littlefs_uint32_t_ab: lfs_min := fs\littlefs\uint32_t\ab\lfs_min
         @littlefs_mixed_ref_lfs_t_const_char_ptr_lfs_path_to_int: lfs_mkdir := fs\littlefs\mixed_ref_lfs_t_const_char_ptr\lfs_path_to_int\lfs_mkdir
         @littlefs_mixed_ref_lfs_t_ref_const_struct_lfs_config_lfs_config_to_int: lfs_mount := fs\littlefs\mixed_ref_lfs_t_ref_const_struct_lfs_config\lfs_config_to_int\lfs_mount
-        @littlefs_uint32_t_a: lfs_npw2 := fs\littlefs\uint32_t\a\lfs_npw2
-        @littlefs_uint32_t_a: lfs_popc := fs\littlefs\uint32_t\a\lfs_popc
+        @littlefs_uint32_t_a:
+            lfs_npw2 := fs\littlefs\uint32_t\a\lfs_npw2
+            lfs_popc := fs\littlefs\uint32_t\a\lfs_popc
         @littlefs_mixed_ref_lfs_t_const_char_ptr_lfs_path_to_int: lfs_remove := fs\littlefs\mixed_ref_lfs_t_const_char_ptr\lfs_path_to_int\lfs_remove
         @littlefs_mixed_ref_lfs_t_const_char_ptr_uint8_t_lfs_path_type_to_int: lfs_removeattr := fs\littlefs\mixed_ref_lfs_t_const_char_ptr_uint8_t\lfs_path_type_to_int\lfs_removeattr
         @littlefs_mixed_ref_lfs_t_const_char_ptr_const_char_ptr_lfs_oldpath_newpath_to_int: lfs_rename := fs\littlefs\mixed_ref_lfs_t_const_char_ptr_const_char_ptr\lfs_oldpath_newpath_to_int\lfs_rename
         @littlefs_uint32_t_ab_to_int: lfs_scmp := fs\littlefs\uint32_t\ab_to_int\lfs_scmp
         @littlefs_mixed_ref_lfs_t_const_char_ptr_uint8_t_const_void_ptr_lfs_s_f577bbe13369: lfs_setattr := fs\littlefs\mixed_ref_lfs_t_const_char_ptr_uint8_t_const_void_ptr_lfs_size_t\lfs_path_type_buffer_size_to_int\lfs_setattr
         @littlefs_mixed_ref_lfs_t_const_char_ptr_ref_struct_lfs_info_lfs_path_info_to_int: lfs_stat := fs\littlefs\mixed_ref_lfs_t_const_char_ptr_ref_struct_lfs_info\lfs_path_info_to_int\lfs_stat
-        @littlefs_uint32_t_a: lfs_tobe32 := fs\littlefs\uint32_t\a\lfs_tobe32
-        @littlefs_uint32_t_a: lfs_tole32 := fs\littlefs\uint32_t\a\lfs_tole32
+        @littlefs_uint32_t_a:
+            lfs_tobe32 := fs\littlefs\uint32_t\a\lfs_tobe32
+            lfs_tole32 := fs\littlefs\uint32_t\a\lfs_tole32
         @littlefs_ref_lfs_t_lfs_to_int: lfs_unmount := fs\littlefs\ref_lfs_t\lfs_to_int\lfs_unmount
     sdl:
         SDL_EnumerateDirectoryCallback:
-            []char: lmxType "SDL_EnumerateDirectoryCallback"
-            []char: cType "SDL_EnumerateDirectoryCallback"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_filesystem.h|SDL3/SDL_storage.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SDL_EnumerateDirectoryCallback"
+                cType := "SDL_EnumerateDirectoryCallback"
+                cRole := "any"
+                header := "SDL3/SDL_filesystem.h|SDL3/SDL_storage.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SDL_Folder:
-            []char: lmxType "SDL_Folder"
-            []char: cType "SDL_Folder"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_filesystem.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SDL_Folder"
+                cType := "SDL_Folder"
+                cRole := "any"
+                header := "SDL3/SDL_filesystem.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SDL_Folder_arguments:
             folder_to_const_char_ptr:
                 SDL_Folder: folder
@@ -3291,69 +3401,80 @@ fs:
                     return: c.SDL_GetUserFolder(folder)
         ---
         SDL_GlobFlags:
-            []char: lmxType "SDL_GlobFlags"
-            []char: cType "SDL_GlobFlags"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_filesystem.h|SDL3/SDL_storage.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SDL_GlobFlags"
+                cType := "SDL_GlobFlags"
+                cRole := "any"
+                header := "SDL3/SDL_filesystem.h|SDL3/SDL_storage.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SDL_PathInfo:
-            []char: lmxType "SDL_PathInfo"
-            []char: cType "SDL_PathInfo"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_filesystem.h|SDL3/SDL_storage.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SDL_PathInfo"
+                cType := "SDL_PathInfo"
+                cRole := "any"
+                header := "SDL3/SDL_filesystem.h|SDL3/SDL_storage.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SDL_PropertiesID:
-            []char: lmxType "SDL_PropertiesID"
-            []char: cType "SDL_PropertiesID"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_storage.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SDL_PropertiesID"
+                cType := "SDL_PropertiesID"
+                cRole := "any"
+                header := "SDL3/SDL_storage.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SDL_Storage:
-            []char: lmxType "SDL_Storage"
-            []char: cType "SDL_Storage"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_storage.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SDL_Storage"
+                cType := "SDL_Storage"
+                cRole := "any"
+                header := "SDL3/SDL_storage.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SDL_StorageInterface:
-            []char: lmxType "SDL_StorageInterface"
-            []char: cType "SDL_StorageInterface"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_storage.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SDL_StorageInterface"
+                cType := "SDL_StorageInterface"
+                cRole := "any"
+                header := "SDL3/SDL_storage.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         Uint64:
-            []char: lmxType "Uint64"
-            []char: cType "Uint64"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_storage.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "Uint64"
+                cType := "Uint64"
+                cRole := "any"
+                header := "SDL3/SDL_storage.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         const_char_ptr:
             oldpath_newpath_to_native_bool:
-                const: @char: oldpath
-                const: @char: newpath
+                const: @char: oldpath newpath
                 return: native_bool
                 # Arguments:
                 #   oldpath (const char *): the old path.
@@ -3373,8 +3494,7 @@ fs:
                     return: c.SDL_RenamePath(oldpath newpath)
             ---
             org_app_to_ref_char:
-                const: @char: org
-                const: @char: app
+                const: @char: org app
                 return: @char
                 # Arguments:
                 #   org (const char *): the name of your organization.
@@ -3447,8 +3567,7 @@ fs:
         ---
         mixed_const_char_ptr_const_char_ptr_SDL_GlobFlags_ref_int:
             path_pattern_flags_count_to_ref_ref_char:
-                const: @char: path
-                const: @char: pattern
+                const: @char: path pattern
                 SDL_GlobFlags: flags
                 @int: count
                 return: @@char
@@ -3466,8 +3585,7 @@ fs:
         ---
         mixed_const_char_ptr_const_char_ptr_SDL_PropertiesID:
             org_app_props_to_ref_SDL_Storage:
-                const: @char: org
-                const: @char: app
+                const: @char: org app
                 SDL_PropertiesID: props
                 return: @SDL_Storage
                 # Arguments:
@@ -3539,8 +3657,7 @@ fs:
         mixed_ref_SDL_Storage_const_char_ptr_const_char_ptr:
             storage_oldpath_newpath_to_native_bool:
                 @SDL_Storage: storage
-                const: @char: oldpath
-                const: @char: newpath
+                const: @char: oldpath newpath
                 return: native_bool
                 # Arguments:
                 #   storage (SDL_Storage *): a storage container.
@@ -3564,8 +3681,7 @@ fs:
         mixed_ref_SDL_Storage_const_char_ptr_const_char_ptr_SDL_GlobFlags_ref_int:
             storage_path_pattern_flags_count_to_ref_ref_char:
                 @SDL_Storage: storage
-                const: @char: path
-                const: @char: pattern
+                const: @char: path pattern
                 SDL_GlobFlags: flags
                 @int: count
                 return: @@char
@@ -3805,8 +3921,7 @@ fs:
         mixed_ref_spiffs_const_char_ptr_const_char_ptr:
             fs_old_newPath_to_s32_t:
                 @spiffs: fs
-                const: @char: old
-                const: @char: newPath
+                const: @char: old newPath
                 return: s32_t
                 # Arguments:
                 #   fs (spiffs *): the file system struct
@@ -3901,8 +4016,7 @@ fs:
             fs_config_work_fd_space_fd_space_size_cache_cache_size_check_cb_f_to_s32_t:
                 @spiffs: fs
                 @spiffs_config: config
-                @u8_t: work
-                @u8_t: fd_space
+                @u8_t: work fd_space
                 u32_t: fd_space_size
                 @: cache
                 u32_t: cache_size
@@ -3949,8 +4063,7 @@ fs:
         mixed_ref_spiffs_ref_u32_t_ref_u32_t:
             fs_total_used_to_s32_t:
                 @spiffs: fs
-                @u32_t: total
-                @u32_t: used
+                @u32_t: total used
                 return: s32_t
                 # Arguments:
                 #   fs (spiffs *): the file system struct
@@ -4079,8 +4192,7 @@ fs:
                 @spiffs: fs
                 spiffs_file: fh
                 @spiffs_ix_map: map
-                u32_t: offset
-                u32_t: len
+                u32_t: offset len
                 @spiffs_page_ix: map_buf
                 return: s32_t
                 # Arguments:
@@ -4347,165 +4459,197 @@ fs:
                     return: c.SPIFFS_probe_fs(config)
         ---
         s32_t:
-            []char: lmxType "s32_t"
-            []char: cType "s32_t"
-            []char: cRole "any"
-            []char: header "spiffs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:spiffs"
-            []char: target "LMX::spiffs"
-            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "s32_t"
+                cType := "s32_t"
+                cRole := "any"
+                header := "spiffs.h"
+                binding := "native_alias"
+                component := "storage_extra:spiffs"
+                target := "LMX::spiffs"
+                source := "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         spiffs:
-            []char: lmxType "spiffs"
-            []char: cType "spiffs"
-            []char: cRole "any"
-            []char: header "spiffs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:spiffs"
-            []char: target "LMX::spiffs"
-            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "spiffs"
+                cType := "spiffs"
+                cRole := "any"
+                header := "spiffs.h"
+                binding := "native_alias"
+                component := "storage_extra:spiffs"
+                target := "LMX::spiffs"
+                source := "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         spiffs_DIR:
-            []char: lmxType "spiffs_DIR"
-            []char: cType "spiffs_DIR"
-            []char: cRole "any"
-            []char: header "spiffs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:spiffs"
-            []char: target "LMX::spiffs"
-            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "spiffs_DIR"
+                cType := "spiffs_DIR"
+                cRole := "any"
+                header := "spiffs.h"
+                binding := "native_alias"
+                component := "storage_extra:spiffs"
+                target := "LMX::spiffs"
+                source := "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         spiffs_check_callback:
-            []char: lmxType "spiffs_check_callback"
-            []char: cType "spiffs_check_callback"
-            []char: cRole "any"
-            []char: header "spiffs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:spiffs"
-            []char: target "LMX::spiffs"
-            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "spiffs_check_callback"
+                cType := "spiffs_check_callback"
+                cRole := "any"
+                header := "spiffs.h"
+                binding := "native_alias"
+                component := "storage_extra:spiffs"
+                target := "LMX::spiffs"
+                source := "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         spiffs_config:
-            []char: lmxType "spiffs_config"
-            []char: cType "spiffs_config"
-            []char: cRole "any"
-            []char: header "spiffs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:spiffs"
-            []char: target "LMX::spiffs"
-            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "spiffs_config"
+                cType := "spiffs_config"
+                cRole := "any"
+                header := "spiffs.h"
+                binding := "native_alias"
+                component := "storage_extra:spiffs"
+                target := "LMX::spiffs"
+                source := "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         spiffs_file:
-            []char: lmxType "spiffs_file"
-            []char: cType "spiffs_file"
-            []char: cRole "any"
-            []char: header "spiffs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:spiffs"
-            []char: target "LMX::spiffs"
-            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "spiffs_file"
+                cType := "spiffs_file"
+                cRole := "any"
+                header := "spiffs.h"
+                binding := "native_alias"
+                component := "storage_extra:spiffs"
+                target := "LMX::spiffs"
+                source := "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         spiffs_file_callback:
-            []char: lmxType "spiffs_file_callback"
-            []char: cType "spiffs_file_callback"
-            []char: cRole "any"
-            []char: header "spiffs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:spiffs"
-            []char: target "LMX::spiffs"
-            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "spiffs_file_callback"
+                cType := "spiffs_file_callback"
+                cRole := "any"
+                header := "spiffs.h"
+                binding := "native_alias"
+                component := "storage_extra:spiffs"
+                target := "LMX::spiffs"
+                source := "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         spiffs_flags:
-            []char: lmxType "spiffs_flags"
-            []char: cType "spiffs_flags"
-            []char: cRole "any"
-            []char: header "spiffs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:spiffs"
-            []char: target "LMX::spiffs"
-            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "spiffs_flags"
+                cType := "spiffs_flags"
+                cRole := "any"
+                header := "spiffs.h"
+                binding := "native_alias"
+                component := "storage_extra:spiffs"
+                target := "LMX::spiffs"
+                source := "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         spiffs_ix_map:
-            []char: lmxType "spiffs_ix_map"
-            []char: cType "spiffs_ix_map"
-            []char: cRole "any"
-            []char: header "spiffs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:spiffs"
-            []char: target "LMX::spiffs"
-            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "spiffs_ix_map"
+                cType := "spiffs_ix_map"
+                cRole := "any"
+                header := "spiffs.h"
+                binding := "native_alias"
+                component := "storage_extra:spiffs"
+                target := "LMX::spiffs"
+                source := "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         spiffs_mode:
-            []char: lmxType "spiffs_mode"
-            []char: cType "spiffs_mode"
-            []char: cRole "any"
-            []char: header "spiffs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:spiffs"
-            []char: target "LMX::spiffs"
-            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "spiffs_mode"
+                cType := "spiffs_mode"
+                cRole := "any"
+                header := "spiffs.h"
+                binding := "native_alias"
+                component := "storage_extra:spiffs"
+                target := "LMX::spiffs"
+                source := "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         spiffs_page_ix:
-            []char: lmxType "spiffs_page_ix"
-            []char: cType "spiffs_page_ix"
-            []char: cRole "any"
-            []char: header "spiffs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:spiffs"
-            []char: target "LMX::spiffs"
-            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "spiffs_page_ix"
+                cType := "spiffs_page_ix"
+                cRole := "any"
+                header := "spiffs.h"
+                binding := "native_alias"
+                component := "storage_extra:spiffs"
+                target := "LMX::spiffs"
+                source := "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         spiffs_stat:
-            []char: lmxType "spiffs_stat"
-            []char: cType "spiffs_stat"
-            []char: cRole "any"
-            []char: header "spiffs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:spiffs"
-            []char: target "LMX::spiffs"
-            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "spiffs_stat"
+                cType := "spiffs_stat"
+                cRole := "any"
+                header := "spiffs.h"
+                binding := "native_alias"
+                component := "storage_extra:spiffs"
+                target := "LMX::spiffs"
+                source := "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_spiffs_dirent:
-            []char: lmxType "struct_spiffs_dirent"
-            []char: cType "struct spiffs_dirent"
-            []char: cRole "any"
-            []char: header "spiffs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:spiffs"
-            []char: target "LMX::spiffs"
-            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_spiffs_dirent"
+                cType := "struct spiffs_dirent"
+                cRole := "any"
+                header := "spiffs.h"
+                binding := "native_alias"
+                component := "storage_extra:spiffs"
+                target := "LMX::spiffs"
+                source := "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         u16_t:
-            []char: lmxType "u16_t"
-            []char: cType "u16_t"
-            []char: cRole "any"
-            []char: header "spiffs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:spiffs"
-            []char: target "LMX::spiffs"
-            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "u16_t"
+                cType := "u16_t"
+                cRole := "any"
+                header := "spiffs.h"
+                binding := "native_alias"
+                component := "storage_extra:spiffs"
+                target := "LMX::spiffs"
+                source := "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         u32_t:
-            []char: lmxType "u32_t"
-            []char: cType "u32_t"
-            []char: cRole "any"
-            []char: header "spiffs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:spiffs"
-            []char: target "LMX::spiffs"
-            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "u32_t"
+                cType := "u32_t"
+                cRole := "any"
+                header := "spiffs.h"
+                binding := "native_alias"
+                component := "storage_extra:spiffs"
+                target := "LMX::spiffs"
+                source := "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         u8_t:
-            []char: lmxType "u8_t"
-            []char: cType "u8_t"
-            []char: cRole "any"
-            []char: header "spiffs.h"
-            []char: binding "native_alias"
-            []char: component "storage_extra:spiffs"
-            []char: target "LMX::spiffs"
-            []char: source "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "u8_t"
+                cType := "u8_t"
+                cRole := "any"
+                header := "spiffs.h"
+                binding := "native_alias"
+                component := "storage_extra:spiffs"
+                target := "LMX::spiffs"
+                source := "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         spiffs_mixed_ref_spiffs_DIR_ref_struct_spiffs_dirent_de_to_ref_struct_spiffs_dirent :: fs\spiffs\mixed_ref_spiffs_DIR_ref_struct_spiffs_dirent\de_to_ref_struct_spiffs_dirent
         spiffs_mixed_ref_spiffs_const_char_ptr_const_char_ptr_fs_old_newPath_to_s32_t :: fs\spiffs\mixed_ref_spiffs_const_char_ptr_const_char_ptr\fs_old_newPath_to_s32_t
         spiffs_mixed_ref_spiffs_const_char_ptr_const_void_ptr_fs_name_meta_to_s32_t :: fs\spiffs\mixed_ref_spiffs_const_char_ptr_const_void_ptr\fs_name_meta_to_s32_t
@@ -4658,14 +4802,16 @@ fs:
     @fs\apr\apr_mixed_ref_apr_file_t_apr_seek_where_t_ref_apr_off_t_thefile_wher_c9d4d307807b: apr_file_seek := fs\apr\mixed_ref_apr_file_t_apr_seek_where_t_ref_apr_off_t\thefile_where_offset_to_apr_status_t\file_seek
     @fs\apr\apr_mixed_ref_apr_file_t_const_void_ptr_ref_apr_size_t_thefile_buf_n_9ee4a4058132: apr_file_write := fs\apr\mixed_ref_apr_file_t_const_void_ptr_ref_apr_size_t\thefile_buf_nbytes_to_apr_status_t\file_write
     @fs\apr\apr_ref_apr_dir_t_thedir_to_apr_status_t: dir_close := fs\apr\ref_apr_dir_t\thedir_to_apr_status_t\dir_close
-    @fs\apr\apr_mixed_const_char_ptr_apr_fileperms_t_ref_apr_pool_t_path_perm_pool_to_apr_status_t: dir_make := fs\apr\mixed_const_char_ptr_apr_fileperms_t_ref_apr_pool_t\path_perm_pool_to_apr_status_t\dir_make
-    @fs\apr\apr_mixed_const_char_ptr_apr_fileperms_t_ref_apr_pool_t_path_perm_pool_to_apr_status_t: dir_make_recursive := fs\apr\mixed_const_char_ptr_apr_fileperms_t_ref_apr_pool_t\path_perm_pool_to_apr_status_t\dir_make_recursive
+    @fs\apr\apr_mixed_const_char_ptr_apr_fileperms_t_ref_apr_pool_t_path_perm_pool_to_apr_status_t:
+        dir_make := fs\apr\mixed_const_char_ptr_apr_fileperms_t_ref_apr_pool_t\path_perm_pool_to_apr_status_t\dir_make
+        dir_make_recursive := fs\apr\mixed_const_char_ptr_apr_fileperms_t_ref_apr_pool_t\path_perm_pool_to_apr_status_t\dir_make_recursive
     @fs\apr\apr_mixed_ref_ref_apr_dir_t_const_char_ptr_ref_apr_pool_t_new_dir_di_5bd191aa2b8e: dir_open := fs\apr\mixed_ref_ref_apr_dir_t_const_char_ptr_ref_apr_pool_t\new_dir_dirname_pool_to_apr_status_t\dir_open
     @fs\apr\apr_mixed_ref_apr_finfo_t_apr_int32_t_ref_apr_dir_t_finfo_wanted_thedir_to_apr_status_t: dir_read := fs\apr\mixed_ref_apr_finfo_t_apr_int32_t_ref_apr_dir_t\finfo_wanted_thedir_to_apr_status_t\dir_read
     @fs\apr\apr_mixed_const_char_ptr_ref_apr_pool_t_path_pool_to_apr_status_t: dir_remove := fs\apr\mixed_const_char_ptr_ref_apr_pool_t\path_pool_to_apr_status_t\dir_remove
     @fs\apr\apr_ref_apr_dir_t_thedir_to_apr_status_t: dir_rewind := fs\apr\ref_apr_dir_t\thedir_to_apr_status_t\dir_rewind
-    @fs\fatfs\fatfs_ref_const_TCHAR_path_to_FRESULT: f_chdir := fs\fatfs\ref_const_TCHAR\path_to_FRESULT\f_chdir
-    @fs\fatfs\fatfs_ref_const_TCHAR_path_to_FRESULT: f_chdrive := fs\fatfs\ref_const_TCHAR\path_to_FRESULT\f_chdrive
+    @fs\fatfs\fatfs_ref_const_TCHAR_path_to_FRESULT:
+        f_chdir := fs\fatfs\ref_const_TCHAR\path_to_FRESULT\f_chdir
+        f_chdrive := fs\fatfs\ref_const_TCHAR\path_to_FRESULT\f_chdrive
     @fs\fatfs\fatfs_mixed_ref_const_TCHAR_BYTE_BYTE_path_attr_mask_to_FRESULT: f_chmod := fs\fatfs\mixed_ref_const_TCHAR_BYTE_BYTE\path_attr_mask_to_FRESULT\f_chmod
     @fs\fatfs\fatfs_ref_FIL_fp_to_FRESULT: f_close := fs\fatfs\ref_FIL\fp_to_FRESULT\f_close
     @fs\fatfs\fatfs_ref_DIR_dp_to_FRESULT: f_closedir := fs\fatfs\ref_DIR\dp_to_FRESULT\f_closedir
@@ -4692,16 +4838,18 @@ fs:
     @fs\fatfs\fatfs_WORD_arguments_cp_to_FRESULT: f_setcp := fs\fatfs\WORD_arguments\cp_to_FRESULT\f_setcp
     @fs\fatfs\fatfs_ref_const_TCHAR_label_to_FRESULT: f_setlabel := fs\fatfs\ref_const_TCHAR\label_to_FRESULT\f_setlabel
     @fs\fatfs\fatfs_mixed_ref_const_TCHAR_ref_FILINFO_path_fno_to_FRESULT: f_stat := fs\fatfs\mixed_ref_const_TCHAR_ref_FILINFO\path_fno_to_FRESULT\f_stat
-    @fs\fatfs\fatfs_ref_FIL_fp_to_FRESULT: f_sync := fs\fatfs\ref_FIL\fp_to_FRESULT\f_sync
-    @fs\fatfs\fatfs_ref_FIL_fp_to_FRESULT: f_truncate := fs\fatfs\ref_FIL\fp_to_FRESULT\f_truncate
+    @fs\fatfs\fatfs_ref_FIL_fp_to_FRESULT:
+        f_sync := fs\fatfs\ref_FIL\fp_to_FRESULT\f_sync
+        f_truncate := fs\fatfs\ref_FIL\fp_to_FRESULT\f_truncate
     @fs\fatfs\fatfs_ref_const_TCHAR_path_to_FRESULT: f_unlink := fs\fatfs\ref_const_TCHAR\path_to_FRESULT\f_unlink
     @fs\fatfs\fatfs_mixed_ref_const_TCHAR_ref_const_FILINFO_path_fno_to_FRESULT: f_utime := fs\fatfs\mixed_ref_const_TCHAR_ref_const_FILINFO\path_fno_to_FRESULT\f_utime
     @fs\fatfs\fatfs_mixed_ref_FIL_const_void_ptr_UINT_ref_UINT_fp_buff_btw_bw_to_FRESULT: f_write := fs\fatfs\mixed_ref_FIL_const_void_ptr_UINT_ref_UINT\fp_buff_btw_bw_to_FRESULT\f_write
     @fs\fatfs\fatfs_UINT_arguments_msize_to_ref_: ff_memalloc := fs\fatfs\UINT_arguments\msize_to_ref_\ff_memalloc
     @fs\fatfs\fatfs_ref__mblock_to_void: ff_memfree := fs\fatfs\ref_\mblock_to_void\ff_memfree
     @fs\fatfs\fatfs_int_vol: ff_mutex_create := fs\fatfs\int\vol\ff_mutex_create
-    @fs\fatfs\fatfs_int_vol_to_void: ff_mutex_delete := fs\fatfs\int\vol_to_void\ff_mutex_delete
-    @fs\fatfs\fatfs_int_vol_to_void: ff_mutex_give := fs\fatfs\int\vol_to_void\ff_mutex_give
+    @fs\fatfs\fatfs_int_vol_to_void:
+        ff_mutex_delete := fs\fatfs\int\vol_to_void\ff_mutex_delete
+        ff_mutex_give := fs\fatfs\int\vol_to_void\ff_mutex_give
     @fs\fatfs\fatfs_int_vol: ff_mutex_take := fs\fatfs\int\vol\ff_mutex_take
     @fs\fatfs\fatfs_mixed_WCHAR_WORD_oem_cp: ff_oem2uni := fs\fatfs\mixed_WCHAR_WORD\oem_cp\ff_oem2uni
     @fs\fatfs\fatfs_mixed_DWORD_WORD_uni_cp_to_WCHAR: ff_uni2oem := fs\fatfs\mixed_DWORD_WORD\uni_cp_to_WCHAR\ff_uni2oem
@@ -4739,13 +4887,15 @@ fs:
     @fs\apr\apr_mixed_const_char_ptr_apr_fileperms_t_ref_apr_pool_t_filename_per_0344490ae44b: file_namedpipe_create := fs\apr\mixed_const_char_ptr_apr_fileperms_t_ref_apr_pool_t\filename_perm_pool_to_apr_status_t\file_namedpipe_create
     @fs\gb\gb_mixed_ref_gbFile_gbFileDescriptor_gbFileOperations_const_char_ptr_5027dc145978: file_new := fs\gb\mixed_ref_gbFile_gbFileDescriptor_gbFileOperations_const_char_ptr\file_fd_ops_filename_to_gbFileError\file_new
     @fs\apr\apr_mixed_ref_ref_apr_file_t_const_char_ptr_apr_int32_t_apr_fileperm_217cb755fff8: file_open := fs\apr_file_open
-    @fs\apr\apr_mixed_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t_thefile_flag_3e9825b3c3c9: file_open_flags_stderr := fs\apr\mixed_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t\thefile_flags_pool_to_apr_status_t\file_open_flags_stderr
-    @fs\apr\apr_mixed_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t_thefile_flag_3e9825b3c3c9: file_open_flags_stdin := fs\apr\mixed_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t\thefile_flags_pool_to_apr_status_t\file_open_flags_stdin
-    @fs\apr\apr_mixed_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t_thefile_flag_3e9825b3c3c9: file_open_flags_stdout := fs\apr\mixed_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t\thefile_flags_pool_to_apr_status_t\file_open_flags_stdout
+    @fs\apr\apr_mixed_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t_thefile_flag_3e9825b3c3c9:
+        file_open_flags_stderr := fs\apr\mixed_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t\thefile_flags_pool_to_apr_status_t\file_open_flags_stderr
+        file_open_flags_stdin := fs\apr\mixed_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t\thefile_flags_pool_to_apr_status_t\file_open_flags_stdin
+        file_open_flags_stdout := fs\apr\mixed_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t\thefile_flags_pool_to_apr_status_t\file_open_flags_stdout
     @fs\gb\gb_mixed_ref_gbFile_gbFileMode_const_char_ptr_file_mode_filename_to_gbFileError: file_open_mode := fs\gb\mixed_ref_gbFile_gbFileMode_const_char_ptr\file_mode_filename_to_gbFileError\file_open_mode
-    @fs\apr\apr_mixed_ref_ref_apr_file_t_ref_apr_pool_t_thefile_pool_to_apr_status_t: file_open_stderr := fs\apr\mixed_ref_ref_apr_file_t_ref_apr_pool_t\thefile_pool_to_apr_status_t\file_open_stderr
-    @fs\apr\apr_mixed_ref_ref_apr_file_t_ref_apr_pool_t_thefile_pool_to_apr_status_t: file_open_stdin := fs\apr\mixed_ref_ref_apr_file_t_ref_apr_pool_t\thefile_pool_to_apr_status_t\file_open_stdin
-    @fs\apr\apr_mixed_ref_ref_apr_file_t_ref_apr_pool_t_thefile_pool_to_apr_status_t: file_open_stdout := fs\apr\mixed_ref_ref_apr_file_t_ref_apr_pool_t\thefile_pool_to_apr_status_t\file_open_stdout
+    @fs\apr\apr_mixed_ref_ref_apr_file_t_ref_apr_pool_t_thefile_pool_to_apr_status_t:
+        file_open_stderr := fs\apr\mixed_ref_ref_apr_file_t_ref_apr_pool_t\thefile_pool_to_apr_status_t\file_open_stderr
+        file_open_stdin := fs\apr\mixed_ref_ref_apr_file_t_ref_apr_pool_t\thefile_pool_to_apr_status_t\file_open_stdin
+        file_open_stdout := fs\apr\mixed_ref_ref_apr_file_t_ref_apr_pool_t\thefile_pool_to_apr_status_t\file_open_stdout
     @fs\apr\apr_mixed_const_char_ptr_apr_fileperms_t_fname_perms_to_apr_status_t: file_perms_set := fs\apr\mixed_const_char_ptr_apr_fileperms_t\fname_perms_to_apr_status_t\file_perms_set
     @fs\apr\apr_mixed_ref_ref_apr_file_t_ref_ref_apr_file_t_ref_apr_pool_t_in_ou_6b6655362668: file_pipe_create := fs\apr\mixed_ref_ref_apr_file_t_ref_ref_apr_file_t_ref_apr_pool_t\in_out_pool_to_apr_status_t\file_pipe_create
     @fs\apr\apr_mixed_ref_ref_apr_file_t_ref_ref_apr_file_t_apr_int32_t_ref_apr_98addb5639dc: file_pipe_create_ex := fs\apr\mixed_ref_ref_apr_file_t_ref_ref_apr_file_t_apr_int32_t_ref_apr_pool_t\in_out_blocking_pool_to_apr_status_t\file_pipe_create_ex
@@ -4776,8 +4926,9 @@ fs:
     @fs\gb\gb_mixed_ref_gbFile_const_void_ptr_isize_i64_file_buffer_size_offset_to_b32: file_write_at := fs\gb\mixed_ref_gbFile_const_void_ptr_isize_i64\file_buffer_size_offset_to_b32\file_write_at
     @fs\gb\gb_mixed_ref_gbFile_const_void_ptr_isize_i64_ref_isize_file_buffer_s_17e01bd71c56: file_write_at_check := fs\gb\mixed_ref_gbFile_const_void_ptr_isize_i64_ref_isize\file_buffer_size_offset_bytes_written_to_b32\file_write_at_check
     @fs\apr\apr_mixed_ref_apr_file_t_const_void_ptr_apr_size_t_ref_apr_size_t_th_800d14565ee2: file_write_full := fs\apr\mixed_ref_apr_file_t_const_void_ptr_apr_size_t_ref_apr_size_t\thefile_buf_nbytes_bytes_written_to_apr_status_t\file_write_full
-    @fs\apr\apr_mixed_ref_apr_file_t_ref_const_struct_iovec_apr_size_t_ref_apr_s_fa7e2d37111d: file_writev := fs\apr\mixed_ref_apr_file_t_ref_const_struct_iovec_apr_size_t_ref_apr_size_t\thefile_vec_nvec_nbytes_to_apr_status_t\file_writev
-    @fs\apr\apr_mixed_ref_apr_file_t_ref_const_struct_iovec_apr_size_t_ref_apr_s_fa7e2d37111d: file_writev_full := fs\apr\mixed_ref_apr_file_t_ref_const_struct_iovec_apr_size_t_ref_apr_size_t\thefile_vec_nvec_nbytes_to_apr_status_t\file_writev_full
+    @fs\apr\apr_mixed_ref_apr_file_t_ref_const_struct_iovec_apr_size_t_ref_apr_s_fa7e2d37111d:
+        file_writev := fs\apr\mixed_ref_apr_file_t_ref_const_struct_iovec_apr_size_t_ref_apr_size_t\thefile_vec_nvec_nbytes_to_apr_status_t\file_writev
+        file_writev_full := fs\apr\mixed_ref_apr_file_t_ref_const_struct_iovec_apr_size_t_ref_apr_size_t\thefile_vec_nvec_nbytes_to_apr_status_t\file_writev_full
     @fs\apr\apr_mixed_ref_int_ref_apr_pool_t_style_p_to_apr_status_t: filepath_encoding := fs\apr\mixed_ref_int_ref_apr_pool_t\style_p_to_apr_status_t\filepath_encoding
     @fs\apr\apr_mixed_ref_ref_char_apr_int32_t_ref_apr_pool_t_path_flags_p_to_apr_status_t: filepath_get := fs\apr\mixed_ref_ref_char_apr_int32_t_ref_apr_pool_t\path_flags_p_to_apr_status_t\filepath_get
     @fs\apr\apr_mixed_ref_ref_char_ref_apr_array_header_t_ref_apr_pool_t_liststr_539251931fb1: filepath_list_merge := fs\apr\mixed_ref_ref_char_ref_apr_array_header_t_ref_apr_pool_t\liststr_pathelts_p_to_apr_status_t\filepath_list_merge
@@ -4793,8 +4944,9 @@ fs:
     @fs\gb\gb_mixed_ref_gbFile_i64_file_offset_to_i64: gb_file_seek := fs\gb\mixed_ref_gbFile_i64\file_offset_to_i64\file_seek
     @fs\gb\gb_mixed_ref_gbFile_const_void_ptr_isize_file_buffer_size_to_b32: gb_file_write := fs\gb\mixed_ref_gbFile_const_void_ptr_isize\file_buffer_size_to_b32\file_write
     @fs\fatfs\fatfs_none_empty_to_DWORD: get_fattime := fs\fatfs\none\empty_to_DWORD\get_fattime
-    @fs\littlefs\littlefs_uint32_t_a_alignment: lfs_aligndown := fs\littlefs\uint32_t\a_alignment\lfs_aligndown
-    @fs\littlefs\littlefs_uint32_t_a_alignment: lfs_alignup := fs\littlefs\uint32_t\a_alignment\lfs_alignup
+    @fs\littlefs\littlefs_uint32_t_a_alignment:
+        lfs_aligndown := fs\littlefs\uint32_t\a_alignment\lfs_aligndown
+        lfs_alignup := fs\littlefs\uint32_t\a_alignment\lfs_alignup
     @fs\littlefs\littlefs_mixed_uint32_t_const_void_ptr_size_t_crc_buffer_size: lfs_crc := fs\littlefs\mixed_uint32_t_const_void_ptr_size_t\crc_buffer_size\lfs_crc
     @fs\littlefs\littlefs_uint32_t_a: lfs_ctz := fs\littlefs\uint32_t\a\lfs_ctz
     @fs\littlefs\littlefs_mixed_ref_lfs_t_ref_lfs_dir_t_lfs_dir_to_int: lfs_dir_close := fs\littlefs\mixed_ref_lfs_t_ref_lfs_dir_t\lfs_dir_to_int\lfs_dir_close
@@ -4816,8 +4968,9 @@ fs:
     @fs\littlefs\littlefs_mixed_ref_lfs_t_ref_lfs_file_t_const_void_ptr_lfs_size_t_lf_da3b4d69060c: lfs_file_write := fs\littlefs\mixed_ref_lfs_t_ref_lfs_file_t_const_void_ptr_lfs_size_t\lfs_file_buffer_size_to_lfs_ssize_t\lfs_file_write
     @fs\littlefs\littlefs_mixed_ref_lfs_t_ref_const_struct_lfs_config_lfs_config_to_int: lfs_format := fs\littlefs\mixed_ref_lfs_t_ref_const_struct_lfs_config\lfs_config_to_int\lfs_format
     @fs\littlefs\littlefs_ref__p_to_void: lfs_free := fs\littlefs\ref_\p_to_void\lfs_free
-    @fs\littlefs\littlefs_uint32_t_a: lfs_frombe32 := fs\littlefs\uint32_t\a\lfs_frombe32
-    @fs\littlefs\littlefs_uint32_t_a: lfs_fromle32 := fs\littlefs\uint32_t\a\lfs_fromle32
+    @fs\littlefs\littlefs_uint32_t_a:
+        lfs_frombe32 := fs\littlefs\uint32_t\a\lfs_frombe32
+        lfs_fromle32 := fs\littlefs\uint32_t\a\lfs_fromle32
     @fs\littlefs\littlefs_ref_lfs_t_lfs_to_int: lfs_fs_gc := fs\littlefs\ref_lfs_t\lfs_to_int\lfs_fs_gc
     @fs\littlefs\littlefs_mixed_ref_lfs_t_lfs_size_t_lfs_block_count_to_int: lfs_fs_grow := fs\littlefs\mixed_ref_lfs_t_lfs_size_t\lfs_block_count_to_int\lfs_fs_grow
     @fs\littlefs\littlefs_ref_lfs_t_lfs_to_int: lfs_fs_mkconsistent := fs\littlefs\ref_lfs_t\lfs_to_int\lfs_fs_mkconsistent
@@ -4831,16 +4984,18 @@ fs:
     @fs\littlefs\littlefs_uint32_t_ab: lfs_min := fs\littlefs\uint32_t\ab\lfs_min
     @fs\littlefs\littlefs_mixed_ref_lfs_t_const_char_ptr_lfs_path_to_int: lfs_mkdir := fs\littlefs\mixed_ref_lfs_t_const_char_ptr\lfs_path_to_int\lfs_mkdir
     @fs\littlefs\littlefs_mixed_ref_lfs_t_ref_const_struct_lfs_config_lfs_config_to_int: lfs_mount := fs\littlefs\mixed_ref_lfs_t_ref_const_struct_lfs_config\lfs_config_to_int\lfs_mount
-    @fs\littlefs\littlefs_uint32_t_a: lfs_npw2 := fs\littlefs\uint32_t\a\lfs_npw2
-    @fs\littlefs\littlefs_uint32_t_a: lfs_popc := fs\littlefs\uint32_t\a\lfs_popc
+    @fs\littlefs\littlefs_uint32_t_a:
+        lfs_npw2 := fs\littlefs\uint32_t\a\lfs_npw2
+        lfs_popc := fs\littlefs\uint32_t\a\lfs_popc
     @fs\littlefs\littlefs_mixed_ref_lfs_t_const_char_ptr_lfs_path_to_int: lfs_remove := fs\littlefs\mixed_ref_lfs_t_const_char_ptr\lfs_path_to_int\lfs_remove
     @fs\littlefs\littlefs_mixed_ref_lfs_t_const_char_ptr_uint8_t_lfs_path_type_to_int: lfs_removeattr := fs\littlefs\mixed_ref_lfs_t_const_char_ptr_uint8_t\lfs_path_type_to_int\lfs_removeattr
     @fs\littlefs\littlefs_mixed_ref_lfs_t_const_char_ptr_const_char_ptr_lfs_oldpath_newpath_to_int: lfs_rename := fs\littlefs\mixed_ref_lfs_t_const_char_ptr_const_char_ptr\lfs_oldpath_newpath_to_int\lfs_rename
     @fs\littlefs\littlefs_uint32_t_ab_to_int: lfs_scmp := fs\littlefs\uint32_t\ab_to_int\lfs_scmp
     @fs\littlefs\littlefs_mixed_ref_lfs_t_const_char_ptr_uint8_t_const_void_ptr_lfs_s_f577bbe13369: lfs_setattr := fs\littlefs\mixed_ref_lfs_t_const_char_ptr_uint8_t_const_void_ptr_lfs_size_t\lfs_path_type_buffer_size_to_int\lfs_setattr
     @fs\littlefs\littlefs_mixed_ref_lfs_t_const_char_ptr_ref_struct_lfs_info_lfs_path_info_to_int: lfs_stat := fs\littlefs\mixed_ref_lfs_t_const_char_ptr_ref_struct_lfs_info\lfs_path_info_to_int\lfs_stat
-    @fs\littlefs\littlefs_uint32_t_a: lfs_tobe32 := fs\littlefs\uint32_t\a\lfs_tobe32
-    @fs\littlefs\littlefs_uint32_t_a: lfs_tole32 := fs\littlefs\uint32_t\a\lfs_tole32
+    @fs\littlefs\littlefs_uint32_t_a:
+        lfs_tobe32 := fs\littlefs\uint32_t\a\lfs_tobe32
+        lfs_tole32 := fs\littlefs\uint32_t\a\lfs_tole32
     @fs\littlefs\littlefs_ref_lfs_t_lfs_to_int: lfs_unmount := fs\littlefs\ref_lfs_t\lfs_to_int\lfs_unmount
     @fs\apr\apr_mixed_ref_apr_finfo_t_const_char_ptr_apr_int32_t_ref_apr_pool_t_25a6f9c98273: stat := fs\apr\mixed_ref_apr_finfo_t_const_char_ptr_apr_int32_t_ref_apr_pool_t\finfo_fname_wanted_pool_to_apr_status_t\stat
     @fs\apr\apr_mixed_const_char_ptr_ptr_ref_apr_pool_t_temp_dir_p_to_apr_status_t: temp_dir_get := fs\apr\mixed_const_char_ptr_ptr_ref_apr_pool_t\temp_dir_p_to_apr_status_t\temp_dir_get

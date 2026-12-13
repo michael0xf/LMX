@@ -39,18 +39,20 @@ same language and cannot appear twice.
 
 ```lmx
 Help:
-    []char: language "en"
+    []char: language := "en"
     Brief:
-        []char: title "JSON values"
-        []char: summary "Parse, build and serialize JSON."
-        []char: operation "Compare the library version."
-        []char: nativeSymbol "jansson_version_cmp"
+        []char:
+            title := "JSON values"
+            summary := "Parse, build and serialize JSON."
+            operation := "Compare the library version."
+            nativeSymbol := "jansson_version_cmp"
     ---
     BriefTranslations:
         ru:
-            []char: title "Значения JSON"
-            []char: summary "Разбор, создание и сериализация JSON."
-            []char: operation "Сравнение версии библиотеки."
+            []char:
+                title := "Значения JSON"
+                summary := "Разбор, создание и сериализация JSON."
+                operation := "Сравнение версии библиотеки."
 ```
 
 A translation contains `title`, `summary`, `operation` and every `upstreamNoteNN`

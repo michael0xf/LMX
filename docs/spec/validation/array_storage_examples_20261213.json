@@ -135,7 +135,7 @@
       "lmx_runtime": "NOT_RUN",
       "source_revision": "2026-12-13",
       "category": "positive",
-      "sha256": "49c52e4ccd1f2c0862826528ce75dc35db4b3e73a795128c1ce06376e4fd5549",
+      "sha256": "c4bf6d61f2a33e997f6168088f33d501f2a45e47d9fa51c04769a9b382a25d03",
       "markdown": "spec/examples/array_storage/README.md",
       "block": 8,
       "line": 170,
@@ -162,10 +162,10 @@
       "lmx_runtime": "NOT_RUN",
       "source_revision": "2026-12-13",
       "category": "positive",
-      "sha256": "c1705da76ee238206f64f4bd2527b1685d91c0809ffa70572a849eae60833d87",
+      "sha256": "9284b585a18862b001f9fa98cd7d8b11c324effb2de902c9ccab882095ac22e7",
       "markdown": "spec/examples/array_storage/README.md",
       "block": 9,
-      "line": 185,
+      "line": 184,
       "source_markdown_sync": "PASS"
     },
     {
@@ -282,7 +282,7 @@
       "lmx_runtime": "NOT_RUN",
       "source_revision": "2026-12-13",
       "category": "positive",
-      "sha256": "c903f822fa6c5ec037449605c097033e7c1b858462137160926985c72e1fa0e1",
+      "sha256": "0bc9211458a433deb1eced32f163aa82e9eead4a68d8d5ddb40439dc20ddd418",
       "markdown": "spec/examples/array_storage/README.md",
       "block": 11,
       "line": 224,
@@ -308,17 +308,17 @@
         ],
         "square_round_fields_equal": true
       },
-      "note_ru": "В DATA квадратные и круглые формы дают те же три обычные безымянные Structure с независимыми длинами 3/3/4.",
+      "note_ru": "В DATA обе формы дают три безымянные группы длины 3, 3 и 4. В `Square\\Struct[2]\\[3]` индекс 2 выбирает третью группу, а следующий шаг — её четвёртое значение. В `Round` оно также равно 4.",
       "entry_point": "Example\\run",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
       "lmx_runtime": "NOT_RUN",
       "source_revision": "2026-12-13",
       "category": "positive",
-      "sha256": "def5c00883f8db0e7f541199d5b01b94a866c80b7dfbd1c21cdcc880fae97966",
+      "sha256": "4bf87e9e3c1c54f62a3c3c24136eed602f50a02943d3d32e24b4646824911369",
       "markdown": "spec/examples/array_storage/README.md",
       "block": 12,
-      "line": 243,
+      "line": 245,
       "source_markdown_sync": "PASS"
     },
     {
@@ -351,7 +351,7 @@
       "sha256": "fdbb54a9783fbd35a7bd7f605de0b04d58bca36bb24e0a3c10a38ef7b792704f",
       "markdown": "spec/examples/array_storage/README.md",
       "block": 13,
-      "line": 262,
+      "line": 265,
       "source_markdown_sync": "PASS"
     },
     {
@@ -389,7 +389,7 @@
       "sha256": "3a087445f10c8c407c30f55b18484f6089964f0474ec9d20898cf1989337430e",
       "markdown": "spec/examples/array_storage/README.md",
       "block": 14,
-      "line": 270,
+      "line": 273,
       "source_markdown_sync": "PASS"
     },
     {
@@ -432,7 +432,7 @@
       "sha256": "3183601282b8611fa1e27bede18b1285e8b6b5f4bc59f10f62f8d935e7a96876",
       "markdown": "spec/examples/array_storage/README.md",
       "block": 15,
-      "line": 281,
+      "line": 284,
       "source_markdown_sync": "PASS"
     },
     {
@@ -467,7 +467,7 @@
       "sha256": "0c0db87e445778967caf00b8fcf3859d056f5d39f664fa92609d150848bd5324",
       "markdown": "spec/examples/array_storage/README.md",
       "block": 16,
-      "line": 292,
+      "line": 295,
       "source_markdown_sync": "PASS"
     },
     {
@@ -502,7 +502,7 @@
       "sha256": "c27941befd89cb10eb94a889a5462b7bb8d55caae4885918706cc8ed1f716dbd",
       "markdown": "spec/examples/array_storage/README.md",
       "block": 17,
-      "line": 300,
+      "line": 303,
       "source_markdown_sync": "PASS"
     },
     {
@@ -527,10 +527,10 @@
       "lmx_runtime": "NOT_RUN",
       "entry_point": "Example\\run",
       "category": "positive",
-      "sha256": "626faa317f26d0d3975f8651b9e5f1d3c669d7654f1b2becd17df106b235817b",
+      "sha256": "3b285b260132bca86c393d08bf850d1e446c7548608017df0336f24e6aec6b2b",
       "markdown": "spec/examples/array_storage/README.md",
       "block": 18,
-      "line": 308,
+      "line": 311,
       "source_markdown_sync": "PASS"
     },
     {
@@ -555,10 +555,10 @@
       "lmx_runtime": "NOT_RUN",
       "entry_point": "Example\\run",
       "category": "positive",
-      "sha256": "9ecf7f3ca428126712353a0cf1426be399dea2b1d872d38213d3f33a1dc4cdf1",
+      "sha256": "ea68ab3d1d86ff9698cc0b8c3682ee84548b55f132048c767d427b8db1e5bb8a",
       "markdown": "spec/examples/array_storage/README.md",
       "block": 19,
-      "line": 325,
+      "line": 327,
       "source_markdown_sync": "PASS"
     },
     {
@@ -582,7 +582,7 @@
       "sha256": "86b5926c3bc0b181cc7f3fc7d06c5c50f85bf71588ddc7212bdde14d1ca36032",
       "markdown": "spec/examples/array_storage/README.md",
       "block": 20,
-      "line": 349,
+      "line": 350,
       "source_markdown_sync": "PASS"
     },
     {
@@ -600,10 +600,10 @@
       "lmx_runtime": "NOT_RUN",
       "source_revision": "2026-12-13",
       "category": "negative",
-      "sha256": "d8fc4456520b084d14b2467d50a0573a85388e0b395992d5ec4d74a76f3a24b6",
+      "sha256": "c7ec895a8cfcca3d21cde0b612fbe89ba16373f7271e0438a17e113aeded0055",
       "markdown": "spec/examples/array_storage/README.md",
       "block": 21,
-      "line": 359,
+      "line": 360,
       "source_markdown_sync": "PASS"
     },
     {
@@ -621,10 +621,10 @@
       "lmx_runtime": "NOT_RUN",
       "source_revision": "2026-12-13",
       "category": "negative",
-      "sha256": "ab4c013d48e0d11dee94ebfa95c312c1deed1c240b1e74195328f4a755e2b987",
+      "sha256": "47cdbaecf72e641682ead4584c79b7f1cba90c10a36c2040d851dc758e95f9ca",
       "markdown": "spec/examples/array_storage/README.md",
       "block": 22,
-      "line": 375,
+      "line": 377,
       "source_markdown_sync": "PASS"
     },
     {
@@ -642,10 +642,10 @@
       "lmx_runtime": "NOT_RUN",
       "source_revision": "2026-12-13",
       "category": "negative",
-      "sha256": "cea52a237582617d265335ffa4ac56c72d13a41397b4fc392816c448833cf08d",
+      "sha256": "5f3c6eab4b45be51c08629a068db7bfa6117c71d4178fd41e8dc311987545bd0",
       "markdown": "spec/examples/array_storage/README.md",
       "block": 23,
-      "line": 391,
+      "line": 394,
       "source_markdown_sync": "PASS"
     },
     {
@@ -664,7 +664,7 @@
       "sha256": "fc111c9515230602044916df0dbb6c29efbec51233620585616e4c7f855e8be2",
       "markdown": "spec/examples/array_storage/README.md",
       "block": 24,
-      "line": 406,
+      "line": 410,
       "source_markdown_sync": "PASS"
     },
     {
@@ -683,7 +683,7 @@
       "sha256": "08765aee582d5343e02b5f2eb2502df8232d346389ba6a1388e29791b15d71ce",
       "markdown": "spec/examples/array_storage/README.md",
       "block": 25,
-      "line": 414,
+      "line": 418,
       "source_markdown_sync": "PASS"
     },
     {
@@ -702,7 +702,7 @@
       "sha256": "bdb0db9b3421f3c4d4ccba56e35686156ccd4b3e768f42a02cfc6abfa0648502",
       "markdown": "spec/examples/array_storage/README.md",
       "block": 26,
-      "line": 422,
+      "line": 426,
       "source_markdown_sync": "PASS"
     },
     {
@@ -721,7 +721,7 @@
       "sha256": "283008df254e560bfc9dced5919221a534de44dc4fe4eed0113ceff0b38ef6ab",
       "markdown": "spec/examples/array_storage/README.md",
       "block": 27,
-      "line": 433,
+      "line": 437,
       "source_markdown_sync": "PASS"
     },
     {
@@ -740,7 +740,7 @@
       "sha256": "cba5145f635b21e1312caac1c377aacaede24b3a44cb696f811b8a88d6219843",
       "markdown": "spec/examples/array_storage/README.md",
       "block": 28,
-      "line": 441,
+      "line": 445,
       "source_markdown_sync": "PASS"
     }
   ],

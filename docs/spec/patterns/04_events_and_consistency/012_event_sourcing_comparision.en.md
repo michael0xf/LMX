@@ -15,13 +15,11 @@ The listing uses a single event stream without snapshots or schema evolution. Th
 ```lmx
 EventMessage:
     @: store
-    int: expected
-    int: delta
+    int: expected delta
     return: int
     balance:
         @: events := node\@\store\read()
-        int: result := 0
-        int: i := 0
+        int: result := 0, i := 0
         while: i < length(events)
             result += events[i]
             i += 1
@@ -89,7 +87,7 @@ In every language, state is the result of a single fold over the log. Message se
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 247 | 18 |
+| LMX | 250 | 16 |
 | Java | 372 | 17 |
 | Go | 366 | 13 |
 

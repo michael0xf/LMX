@@ -22,22 +22,19 @@ Repository:
     int: id
     return: @
     Match:
-        int: id
         @: row
         return: int
         accepts:
             return: row\int\id = id
-    ---
     find:
-        throws: copy(@FxThrows\predicate) copy(@partial\throws)
-        @: found := findFirst(rows, partial(@Match\accepts, (id)))
-        if: found\present != 0
-            return: \found\value
-        @: missing := 0
-        return: missing
+        throws: copy(@FxThrows\predicate)
+        @: found := findFirst(rows @Match\accepts)
+        if: found\int\present
+            return: \found\@\value
+        return: 0
 ```
 
-findFirst performs the single shared search; the local Match defines only domain-specific id equality. id is the explicit first input of Match; partial binds it before passing the unary predicate to findFirst. The shared search is not restricted by the key type. Maybe is explicitly converted to the client's previous contract: the original reference on success and a null reference on absence. The traversal body is not repeated in the client.
+`Match\accepts` receives a row and reads `id` from the active `find` call. `findFirst` invokes the predicate synchronously. The first match yields the original reference. A missing record yields a null address.
 
 [Standalone listing](examples/lmx/016_repository.lm3)
 
@@ -84,7 +81,7 @@ The client supplies an account number. The repository chooses how to look it up 
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 258 | 18 |
+| LMX | 206 | 15 |
 | Python | 189 | 8 |
 | C# | 227 | 7 |
 

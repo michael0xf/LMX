@@ -3,19 +3,15 @@
 
 C99SignatureData_postgresql_postgresql_libpq:
     d_455795ddc8a3843e88d4:
-        @BridgeAbi\Pointer: arg_conn
-        @BridgeAbi\Pointer: arg_request
-        @BridgeAbi\Pointer: arg_altsock
+        @BridgeAbi\Pointer: arg_conn arg_request arg_altsock
         return: @BridgeAbi\NativeValue
     d_4a74167b615b5136f37e:
         @BridgeAbi\NativeValue: arg_evtId
-        @BridgeAbi\Pointer: arg_evtInfo
-        @BridgeAbi\Pointer: arg_passThrough
+        @BridgeAbi\Pointer: arg_evtInfo arg_passThrough
         return: int
     d_65bc98235e43e76a2f76:
         @BridgeAbi\NativeValue: arg_type
-        @BridgeAbi\Pointer: arg_conn
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_conn arg_data
         return: int
     d_6742ed574105c34c21ee:
         int: arg_acquire
@@ -25,14 +21,11 @@ C99SignatureData_postgresql_postgresql_libpq:
         @BridgeAbi\Pointer: arg_conn
         return: int
     d_acfd55e3d6c1d75a6454:
-        @BridgeAbi\Pointer: arg_arg
-        @BridgeAbi\Pointer: arg_res
+        @BridgeAbi\Pointer: arg_arg arg_res
     d_bea6d6ad6ed88028f175:
-        @BridgeAbi\Pointer: arg_conn
-        @BridgeAbi\Pointer: arg_request
+        @BridgeAbi\Pointer: arg_conn arg_request
     d_d789677d6ce774972966:
-        @BridgeAbi\Pointer: arg_arg
-        @BridgeAbi\Pointer: arg_message
+        @BridgeAbi\Pointer: arg_arg arg_message
 
 C99Signatures_postgresql_postgresql_libpq:
     Facades:

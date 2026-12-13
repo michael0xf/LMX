@@ -68,7 +68,7 @@ Each language computes the same routing function and calls a port. In LMX, shard
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 171 | 11 |
+| LMX | 173 | 11 |
 | Java | 291 | 9 |
 | Go | 240 | 7 |
 

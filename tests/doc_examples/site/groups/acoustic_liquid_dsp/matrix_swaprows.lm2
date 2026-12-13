@@ -1,3 +1,2 @@
-uint: rows 2
-uint: columns 3
-int: status audio\dsp\liquid_dsp\matrix_swaprows(readings rows columns 0 1)
+uint: rows := 2, columns := 3
+int: status := audio\dsp\liquid_dsp\matrix_swaprows(readings rows columns 0 1)

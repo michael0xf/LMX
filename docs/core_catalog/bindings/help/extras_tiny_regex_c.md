@@ -53,7 +53,7 @@ re_t re_compile ( const char * pattern )
 
 **Native result:** `re_t`.
 
-**Call shape [`re_compile`](../text.lm2#L9500):**
+**Call shape [`re_compile`](../text.lm2#L9584):**
 
 ```lm2
 text\tiny_regex_c\re_compile(input_pattern)
@@ -61,9 +61,9 @@ text\tiny_regex_c\re_compile(input_pattern)
 
 **C implementation:** [re.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-109)
 
-Source: [re.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-49) · [LMX adapter: text.lm2:9494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9494) · [re.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-50) · [LMX adapter: text.lm2:9494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9494)
+Source: [re.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-49) · [LMX adapter: text.lm2:9578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9578) · [re.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-50) · [LMX adapter: text.lm2:9578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9578)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Regular expression](https://en.wikipedia.org/wiki/Regular_expression) · [C source: re.h:50 (tiny_regex_c: re_compile)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-50) · [LMX adapter: text.lm2:9494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9494)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Regular expression](https://en.wikipedia.org/wiki/Regular_expression) · [C source: re.h:50 (tiny_regex_c: re_compile)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-50) · [LMX adapter: text.lm2:9578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9578)
 
 
 <a id="method-capi_25f09bf8f4ed9160"></a>
@@ -87,7 +87,7 @@ int re_match ( const char * pattern , const char * text , int * matchlength )
 
 **Native result:** `int`.
 
-**Call shape [`re_match`](../text.lm2#L9515):**
+**Call shape [`re_match`](../text.lm2#L9598):**
 
 ```lm2
 text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
@@ -102,9 +102,9 @@ Public functions:
 
 **C implementation:** [re.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-73)
 
-Source: [re.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-72) · [re.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-57) · [LMX adapter: text.lm2:9505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9505) · [re.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-58) · [LMX adapter: text.lm2:9505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9505)
+Source: [re.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-72) · [re.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-57) · [LMX adapter: text.lm2:9589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9589) · [re.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-58) · [LMX adapter: text.lm2:9589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9589)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Regular expression](https://en.wikipedia.org/wiki/Regular_expression) · [C source: re.h:58 (tiny_regex_c: re_match)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-58) · [LMX adapter: text.lm2:9505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9505)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Regular expression](https://en.wikipedia.org/wiki/Regular_expression) · [C source: re.h:58 (tiny_regex_c: re_match)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-58) · [LMX adapter: text.lm2:9589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9589)
 
 <a id="scenario-data_regex_extract_price"></a>
 **Extract a price from text**
@@ -118,11 +118,13 @@ include: "../bindings/text.lm2"
 RegexExtractPrice:
     return: int
     run:
-        []char: pricePattern := "[0-9]+\\.[0-9][0-9]\0"
-        []char: inputBytes := "price: 12.50 EUR\0"
+        []char:
+            pricePattern := "[0-9]+\\.[0-9][0-9]\0"
+            inputBytes := "price: 12.50 EUR\0"
         const: @char: input := @inputBytes[0]
-        int: length := 0
-        int: offset := text\re_match(@pricePattern[0], input, @length)
+        int:
+            length := 0
+            offset := text\re_match(@pricePattern[0], input, @length)
         Standard\assert(offset = 7 && length = 5)
         Standard\assert(Standard\memcmp(@inputBytes[offset], "12.50", length) = 0)
         Standard\assert(Standard\memcmp(@inputBytes[offset] "12.50" length) = 0)
@@ -156,7 +158,7 @@ int re_matchp ( re_t pattern , const char * text , int * matchlength )
 
 **Native result:** `int`.
 
-**Call shape [`re_matchp`](../text.lm2#L9530):**
+**Call shape [`re_matchp`](../text.lm2#L9613):**
 
 ```lm2
 text\tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
@@ -164,9 +166,9 @@ text\tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
 
 **C implementation:** [re.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-78)
 
-Source: [re.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-53) · [LMX adapter: text.lm2:9520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9520) · [re.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-54) · [LMX adapter: text.lm2:9520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9520)
+Source: [re.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-53) · [LMX adapter: text.lm2:9603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9603) · [re.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-54) · [LMX adapter: text.lm2:9603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9603)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Regular expression](https://en.wikipedia.org/wiki/Regular_expression) · [C source: re.h:54 (tiny_regex_c: re_matchp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-54) · [LMX adapter: text.lm2:9520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9520)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Regular expression](https://en.wikipedia.org/wiki/Regular_expression) · [C source: re.h:54 (tiny_regex_c: re_matchp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-54) · [LMX adapter: text.lm2:9603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9603)
 
 <a id="scenario-data_regex_reuse_pattern"></a>
 **Validate several codes with one pattern**
@@ -180,11 +182,12 @@ include: "../bindings/text.lm2"
 RegexReusePattern:
     return: int
     run:
-        []char: codePattern := "^[A-Z][A-Z]-[0-9][0-9][0-9]$\0"
-        []char: firstCode := "AB-123\0"
-        []char: secondCode := "ZX-009\0"
-        []char: lowercaseCode := "ab-123\0"
-        []char: extendedCode := "AB-123x\0"
+        []char:
+            codePattern := "^[A-Z][A-Z]-[0-9][0-9][0-9]$\0"
+            firstCode := "AB-123\0"
+            secondCode := "ZX-009\0"
+            lowercaseCode := "ab-123\0"
+            extendedCode := "AB-123x\0"
         text\tiny_regex_c\re_t: pattern := text\re_compile(@codePattern[0])
         int: length := 0
         Standard\assert(pattern != 0)

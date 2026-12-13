@@ -45,10 +45,11 @@ DepthProbe:
     apply:
         return: depth
 
-int: x := 10
-int: both := x .(1 + 1)DepthProbe\apply 20
-int: prefix := .(2)DepthProbe\apply 20
-int: direct := DepthProbe\apply(type(x), x, 20, depth := 2)
+int:
+    x := 10
+    both := x .(1 + 1)DepthProbe\apply 20
+    prefix := .(2)DepthProbe\apply 20
+    direct := DepthProbe\apply(type(x), x, 20, depth := 2)
 ```
 
 The service actual is 2. Original scalars have no missing Array axes to diagnose. This custom method reads the actual under its declared role; not every custom operand is forced into eager VALUE mapping.
@@ -57,8 +58,9 @@ The service actual is 2. Original scalars have no missing Array axes to diagnose
 ## 3. Receiver form and exact names
 
 ```lmx
-@: values := `*`(A, B, depth := 0)
-@: rowProducts := `[*]`(A, B, depth := 1)
+@:
+    values := `*`(A, B, depth := 0)
+    rowProducts := `[*]`(A, B, depth := 1)
 ```
 
 The built-in receiver uses its exact name and ordinary logical inputs. The second example supplies corresponding rows of rank-two A and B. A direct call of the custom `DepthProbe\apply` method passes its type first and its named depth last.
@@ -81,8 +83,7 @@ For an iterated Array of rank K, positive d requires d≤K. The first d axes for
 After selecting a cell, the common mechanism calls the selected **base handler without re-entering the same automatic Map wrapper**. Otherwise depth would be erased by recursive remapping. Unsupported remaining Array inputs cause an ordinary admission diagnostic; they are not silently descended into. Explicit operations written inside a user's body retain their normal contracts.
 
 ```lmx
-[2][2]int: A := [1 2; 3 4]
-[2][2]int: B := [5 6; 7 8]
+[2][2]int: A := [1 2; 3 4], B := [5 6; 7 8]
 @: cells := A * B
 # [5 12; 21 32]
 @: sameCells := A .(0)* B
@@ -111,9 +112,10 @@ Ordinary `:=` is pointwise with exact Array shapes and admitted scalar fill. `.:
 The destination is resolved once. All required pre-write RHS values and target admissions are established before stores, including overlapping permutations:
 
 ```lmx
-int: a := 1
-int: b := 2
-int: c := 3
+int:
+    a := 1
+    b := 2
+    c := 3
 (a b c) := (b c a)
 ```
 

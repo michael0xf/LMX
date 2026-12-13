@@ -1,7 +1,8 @@
 ThrottleMessage:
-    int: now
-    int: window := -1
-    int: count := 0
+    int:
+        now
+        window := -1
+        count := 0
     return: int
     allow:
         int: current := now / 10

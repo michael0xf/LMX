@@ -1,6 +1,7 @@
 Buffers:
-    @: current := 0
-    @: next := 0
+    @:
+        current := 0
+        next := 0
 
 BufferMake:
     []int: cells
@@ -15,12 +16,11 @@ BufferMake:
             if: cells[i] != 0 && cells[i] != 1
                 throw: InvalidCell()
             i += 1
-        []int: current := [copy(cells)]
-        []int: next := []
+        []int: current := [copy(cells)], next := []
         sys\resize(next, length(cells))
-        @: state := (@: current := 0; @: next := 0)
-        state\current := @current
-        state\next := @next
+        @: state := (merge(@Buffers, ()))
+        state\@\current := @current
+        state\@\next := @next
         return: state
 
 Ring:
@@ -28,9 +28,8 @@ Ring:
     int: index
     return: int
     value:
-        @: source := state\current
-        int: left := index - 1
-        int: right := index + 1
+        @: source := state\@\current
+        int: left := index - 1, right := index + 1
         if: left < 0
             left := length(source) - 1
         if: right = length(source)
@@ -41,5 +40,5 @@ Publish:
     @Buffers: state
     return: @
     swap:
-        (state\current state\next) := (state\next state\current)
+        (state\@\current state\@\next) := (state\@\next state\@\current)
         return: state

@@ -37,24 +37,21 @@ The complete [canonical core source](../LMX_Fn_Receivers/src/lowerBound.lmx) is 
 
 ```lmx
 FxLowerBound:
-    @: items
-    @: needle
-    @: less
+    @: items needle less
     return: int
     lowerBound:
         throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqRead\read\throws) copy(@FxApply\apply\throws) copy(@FxSeqPredicate\truth\throws)
         @: sourceItems := items
         FxSeqInfo\get(sourceItems)
-        int: low := 0
-        int: high := length(sourceItems)
+        int: low := 0, high := length(sourceItems)
         if: high = 0
             return: 0
-        @: sought := needle
-        @: compare := less
+        @: sought := needle, compare := less
         while: low < high
             int: middle := low + (high - low) / 2
-            @: item := FxSeqRead\read(sourceItems middle)
-            @: flag := FxApply\apply(compare, FxTwo\make(item sought))
+            @:
+                item := FxSeqRead\read(sourceItems middle)
+                flag := FxApply\apply(compare, FxTwo\make(item sought))
             if: FxSeqPredicate\truth(flag) != 0
                 low := middle + 1
             else:
@@ -69,32 +66,28 @@ FxLowerBound:
 
 ```lmx
 LowerBoundStep:
-    @: items
-    @: needle
-    @: less
-    int: low
-    int: high
+    @: items needle less
+    int: low high
     return: int
     search:
         throws: copy(@FxSeqRead\read\throws) copy(@FxApply\apply\throws) copy(@FxSeqPredicate\truth\throws)
-        int: begin := low
-        int: finish := high
+        int: begin := low, finish := high
         if: begin >= finish
             return: begin
-        @: sourceItems := items
-        @: searchKey := needle
-        @: comparator := less
+        @:
+            sourceItems := items
+            searchKey := needle
+            comparator := less
         int: middle := begin + (finish - begin) / 2
-        @: item := FxSeqRead\read(sourceItems middle)
-        @: flag := FxApply\apply(comparator, FxTwo\make(item searchKey))
+        @:
+            item := FxSeqRead\read(sourceItems middle)
+            flag := FxApply\apply(comparator, FxTwo\make(item searchKey))
         if: FxSeqPredicate\truth(flag) != 0
             return: search(sourceItems, searchKey, comparator, middle + 1, finish)
         return: search(sourceItems searchKey comparator begin middle)
 
 LowerBound:
-    @: items
-    @: needle
-    @: less
+    @: items needle less
     return: int
     run:
         throws: copy(@FxSeqInfo\get\throws) copy(@LowerBoundStep\search\throws)
@@ -162,8 +155,8 @@ All fixed cases for this task from [cases.json](tests/cases.json) are shown belo
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 506 | 25 |
-| LMX — functional | 810 | 35 |
+| LMX — procedural | 512 | 22 |
+| LMX — functional | 809 | 31 |
 | Python | <span style="color:#176233"><u>182</u></span> | 10 |
 | C++ | 328 | 13 |
 

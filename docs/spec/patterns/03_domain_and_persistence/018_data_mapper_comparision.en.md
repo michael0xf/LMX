@@ -13,10 +13,6 @@ An example with one table and two integer columns. Nullability, schema migration
 ## LMX
 
 ```lmx
-independent: AccountData:
-    int: id := 0
-    int: cents := 0
-
 Mapper:
     @: rowStore
     int: id
@@ -24,16 +20,13 @@ Mapper:
     return: @
     load:
         @: row := rowStore\read(id)
-        @: result := (int: id := 0; int: cents := 0)
-        result\int\id := row[0]
-        result\int\cents := row[1]
-        return: result
+        return: (int: id := row[0], cents := row[1])
     save:
         rowStore\write(account\int\id account\int\cents)
         return: account
 ```
 
-rowStore.read(id) returns an array of two int values; write(id,cents) stores such a row. AccountData is an independent template of ready-made primitive fields. load copies it and explicitly writes id/cents into the result slots; the domain object does not contain rowStore.
+`load` builds a fresh record with named fields from a row. `save` converts the record back to two column values.
 
 [Standalone listing](examples/lmx/018_data_mapper.lm3)
 
@@ -87,7 +80,7 @@ Mapping resides in a separate component in every language. Creating a record/dat
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 244 | 17 |
+| LMX | 172 | 11 |
 | Python | 260 | 13 |
 | C# | 302 | 15 |
 

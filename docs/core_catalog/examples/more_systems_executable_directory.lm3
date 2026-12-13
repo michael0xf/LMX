@@ -4,8 +4,9 @@ include: "../bindings/standard.lm2"
 MoreSystemsExecutableDirectory:
     return: int
     run:
-        int: length := os\path\whereami\wai_getExecutablePath(0 0 0)
-        int: directoryEnd := 0
+        int:
+            length := os\path\whereami\wai_getExecutablePath(0 0 0)
+            directoryEnd := 0
         Standard\assert(length > 0)
         @char: path := Standard\malloc(length + 1)
         Standard\assert(path != 0)

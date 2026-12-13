@@ -3,8 +3,7 @@
 # record/call/Array access contracts; a Structure is already an []@ sequence.
 
 FxFindFirst:
-    @: items
-    @: accepts
+    @: items accepts
     return: @
     findFirst:
         throws: copy(@FxThrows\predicate)
@@ -16,8 +15,9 @@ FxFindFirst:
         @: heldAccepts := accepts
         int: i := 0
         while: i < count
-            @: value := FxSeqRead\read(heldItems i)
-            @: accepted := FxApply\apply(heldAccepts, FxOne\make(value))
+            @:
+                value := FxSeqRead\read(heldItems i)
+                accepted := FxApply\apply(heldAccepts, FxOne\make(value))
             if: FxSeqPredicate\truth(accepted) != 0
                 return: FxSome\some(value := value)
             i += 1
@@ -28,9 +28,7 @@ FxFindFirst:
 # Dense arrays and Structures both use real typed element access. No recursion,
 # serializer, hidden conversion, or claim of deep graph equality is introduced.
 FxEqualFields:
-    @: first
-    @: second
-    @: same := 0
+    @: first second same := 0
     return: int
     equalFields:
         throws: copy(@FxThrows\predicate)
@@ -53,17 +51,16 @@ FxAllOfState:
     @: predicates := 0
 
 FxAllOfEngine:
-    @: state
-    @: frame
+    @: state frame
     return: @
     run:
         throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex
-        @: activeState := state
-        @: activeFrame := frame
+        @: activeState := state, activeFrame := frame
         int: i := 0
-        while: i < length(activeState\predicates)
-            @: predicate := \activeState\predicates[i]
-            @: flag := FxApplyPlaces\apply(predicate activeFrame)
+        while: i < length(activeState\@\predicates)
+            @:
+                predicate := \activeState\@\predicates[i]
+                flag := FxApplyPlaces\apply(predicate activeFrame)
             if: FxSeqPredicate\truth(flag) = 0
                 return: (0 FxRecordOperands\record)
             i += 1
@@ -76,20 +73,21 @@ FxAllOfEngine:
 # the same ordered type signature and return int truth. Forwarded places stay
 # lazy; a skipped predicate receives no call and demands no default.
 FxAllOf:
-    @: predicates
-    @: contract := 0
+    @:
+        predicates
+        contract := 0
     return: @
     allOf:
         throws: copy(@FxThrows\adapter)
-        @: values := FxSeqRecords\make(source := predicates)
-        @: selected := contract
-        @: integerType := FxKernel\normalizeType(FxAllOfTypeToken\integer[0])
-        @: policy := 0
+        @:
+            values := FxSeqRecords\make(source := predicates)
+            selected := contract
+            integerType := FxKernel\normalizeType(FxAllOfTypeToken\integer[0])
+            policy := 0
         if: selected = 0
             if: length(values) = 0
                 throw: FxArity()
-            @: first := \values[0]
-            @: info := FxKernel\signature(first)
+            @: first := \values[0], info := FxKernel\signature(first)
             selected := FxSignatures\make(info\inputTypes integerType)
             policy := FxFullPolicy\make(first)
         else:
@@ -102,8 +100,7 @@ FxAllOf:
         @: failures := (copy(()))
         int: i := 0
         while: i < length(values)
-            @: operation := \values[i]
-            @: info := FxKernel\signature(operation)
+            @: operation := \values[i], info := FxKernel\signature(operation)
             if: info\hasResult = 0 || length(info\inputTypes) != length(shape\inputTypes)
                 throw: FxTypeToken()
             if: \info\resultType != \integerType
@@ -115,7 +112,7 @@ FxAllOf:
                 position += 1
             failures := FxFailures\union(failures info\throws)
             i += 1
-        @: state := (@: predicates := 0)
+        @: state := (merge(@FxAllOfState, ()))
         state\@\predicates := values
         return: FxWrap\make(selected, @FxAllOfEngine\run, state, failures, policy)
 
@@ -138,7 +135,7 @@ FxRetryEmptyFailure:
     []char: name
     return: @
     make:
-        @: outcome := (int: ok := 0; @: value := 0; []char: failure := ""; @: payload := 0)
+        @: outcome := (merge(@FxOutcome, ()))
         sys\resize(outcome\[]char\failure, length(name))
         outcome\[]char\failure := name
         @: emptyPayload := ()
@@ -151,17 +148,19 @@ FxRetryPostResult:
     @: outcome := 0
 
 FxRetryPostJob:
-    @: request := 0
-    @: retryOn := 0
-    @: delay := 0
-    @: complete := 0
-    int: limit := 0
-    int: pause := 0
-    int: maxPause := 0
-    int: timeoutMs := 0
-    int: attempts := 0
-    int: completed := 0
-    int: pending := 0
+    @:
+        request := 0
+        retryOn := 0
+        delay := 0
+        complete := 0
+    int:
+        limit := 0
+        pause := 0
+        maxPause := 0
+        timeoutMs := 0
+        attempts := 0
+        completed := 0
+        pending := 0
     @: finalResult := 0
     int: notificationUndelivered := 0
     dispatch:
@@ -231,7 +230,7 @@ FxRetryPostJob:
             @: job := parent(node)
             if: job\completed != 0
                 return
-            @: result := ([]char: kind := ""; int: attempts := 0; @: outcome := 0)
+            @: result := (merge(@FxRetryPostResult, ()))
             sys\resize(result\[]char\kind, length(kind))
             result\[]char\kind := kind
             result\int\attempts := job\attempts
@@ -259,8 +258,7 @@ FxRetryPostJob:
             if: FxSeqPredicate\truth(accepted) = 0
                 job\Completion\finish("completed" outcome)
                 return
-            int: duration := job\pause
-            int: maximum := job\maxPause
+            int: duration := job\pause, maximum := job\maxPause
             if: duration > maximum - duration
                 job\pause := maximum
             else:
@@ -327,13 +325,10 @@ FxRetryPostJob:
 # Clock waiting belongs to the existing host delay port (MESSAGE_HTTP_PROFILE).
 # The complete LMX worker below adapts that port into ordinary Message replies.
 FxRetryPost:
-    @: request
-    @: retryOn
+    @: request retryOn
     int: attempts
     @: delay
-    int: firstDelay
-    int: maxDelay
-    int: timeoutMs
+    int: firstDelay maxDelay timeoutMs
     @: complete
     return: @
     retryPost:
@@ -359,8 +354,7 @@ FxRetryPost:
 # The worker and its operation are owned by the SAME receiving Message. Passing
 # a remote raw operation pointer here never makes a legal cross-owner call.
 FxRetryOperationMessage:
-    @: operation
-    @: arguments := ()
+    @: operation arguments := ()
     return: @
     run:
         throws: copy(@FxThrows\kernel)
@@ -392,8 +386,7 @@ FindLibrary:
     findById:
         throws: OperandArity
         @: rows := \left
-        int: id := \right
-        int: i := 0
+        int: id := \right, i := 0
         while: i < length(rows)
             @: row := rows[i]
             if: row\id = id
@@ -404,8 +397,7 @@ FindLibrary:
 
 SpecificationLibrary:
     independent: AndData:
-        @: first := 0
-        @: second := 0
+        @: first := 0, second := 0
         inputs:
             int: value
             return: int
@@ -417,20 +409,18 @@ SpecificationLibrary:
         return: @
         allOf:
             throws: OperandArity
-            @: instance := (merge(AndData, (@: first := \left; @: second := \right)))
+            @: instance := (merge(AndData, (@: first := \left, second := \right)))
             return: instance\inputs\accepts
 
 MoneyLibrary:
     immutable: Money:
-        int: cents := 100
-        int: currency := 840
+        int: cents := 100, currency := 840
     Equality:
         copy: FxPreparedOperands
         return: int
         equals:
             throws: OperandArity
-            @: a := \left
-            @: b := \right
+            @: a := \left, b := \right
             return: a\cents = b\cents && a\currency = b\currency
 
 RetryLibrary:
@@ -445,8 +435,7 @@ RetryLibrary:
         if: limit < 1 || limit > 31
             throw: Attempts()
         @: request := \left
-        int: attempt := 0
-        int: pause := 1
+        int: attempt := 0, pause := 1
         while: attempt < limit
             int: status := request()
             if: status != 503

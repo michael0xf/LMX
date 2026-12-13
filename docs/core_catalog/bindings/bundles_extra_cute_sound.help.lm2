@@ -1,44 +1,50 @@
 C99Help_bundles_extra_cute_sound:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "bundles_extra:cute_sound"
-    []char: revision "2026-12-06"
-    []char: adapterFile "audio.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/bundles_extra_cute_sound.lmx"
-    []char: methodGuide "help/bundles_extra_cute_sound.md#method-capi_148441c4effa8003"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "bundles_extra:cute_sound"
+        revision := "2026-12-06"
+        adapterFile := "audio.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/bundles_extra_cute_sound.lmx"
+        methodGuide := "help/bundles_extra_cute_sound.md#method-capi_148441c4effa8003"
     Brief:
-        []char: title "cute_sound audio"
-        []char: summary "Load audio sources and schedule playback/mixing through owned engine objects. Source metadata can be queried without starting an audio output device."
-        []char: operation "Inspect the channel count of a prepared mono PCM source."
-        []char: nativeSymbol "cs_get_channel_count"
-        []char: cDeclaration "int cs_get_channel_count ( const cs_audio_source_t * audio )"
-        []char: nativeResult "int"
-        []char: resultModel "int"
-        []char: adapterResult "int"
-        []char: version "3.00"
-        []char: license "zlib (selected alternative; public-domain alternative also retained)"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "cute_sound audio"
+            summary := "Load audio sources and schedule playback/mixing through owned engine objects. Source metadata can be queried without starting an audio output device."
+            operation := "Inspect the channel count of a prepared mono PCM source."
+            nativeSymbol := "cs_get_channel_count"
+            cDeclaration := "int cs_get_channel_count ( const cs_audio_source_t * audio )"
+            nativeResult := "int"
+            resultModel := "int"
+            adapterResult := "int"
+            version := "3.00"
+            license := "zlib (selected alternative; public-domain alternative also retained)"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "cute_sound — звук"
-            []char: summary "Загрузка звуковых источников, воспроизведение и микширование через объекты движка. Метаданные источника доступны без запуска устройства вывода."
-            []char: operation "Чтение числа каналов подготовленного монофонического PCM-источника."
+            []char:
+                title := "cute_sound — звук"
+                summary := "Загрузка звуковых источников, воспроизведение и микширование через объекты движка. Метаданные источника доступны без запуска устройства вывода."
+                operation := "Чтение числа каналов подготовленного монофонического PCM-источника."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-        []char: condition00 "Prepare the mono source through the supported loader, retain it for the query and release it with the matching source-free function; no device playback is required."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+            condition00 := "Prepare the mono source through the supported loader, retain it for the query and release it with the matching source-free function; no device playback is required."
     ---
     Fixture:
-        []char: entry "capi_148441c4effa8003"
-        []char: adapter "audio\\cs_get_channel_count"
-        []char: call "audio\\cs_get_channel_count"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_148441c4effa8003"
+            adapter := "audio\\cs_get_channel_count"
+            call := "audio\\cs_get_channel_count"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "audio"
-            []char: meaning "A live cs_audio_source_t loaded from a valid mono PCM WAV fixture; it has one channel."
+            []char:
+                name := "audio"
+                meaning := "A live cs_audio_source_t loaded from a valid mono PCM WAV fixture; it has one channel."
     ---
     Examples:
         usage:
@@ -48,41 +54,46 @@ C99Help_bundles_extra_cute_sound:
                 return: audio\cs_get_channel_count(audio)
     ---
     Tests:
-        []char: file "bundles_extra_cute_sound.help.lm2"
-        []char: entry "C99Help_bundles_extra_cute_sound\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_bundles_extra_cute_sound\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "Inspect the channel count of a prepared mono PCM source."
+        []char:
+            file := "bundles_extra_cute_sound.help.lm2"
+            entry := "C99Help_bundles_extra_cute_sound\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_bundles_extra_cute_sound\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "Inspect the channel count of a prepared mono PCM source."
         behavior:
             const: @audio\cute_sound\cs_audio_source_t: audio
             return: int
             check:
-                const: @audio\cute_sound\cs_audio_source_t: input00_00 audio
-                int: actual00 C99Help_bundles_extra_cute_sound\Examples\usage\run(input00_00)
+                const: @audio\cute_sound\cs_audio_source_t: input00_00 := audio
+                int: actual00 := C99Help_bundles_extra_cute_sound\Examples\usage\run(input00_00)
                 if: actual00 != (1)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h"
-            int: line 1748
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Returns audio->channel_count."
-            []char: sha256 "43d173bbe8c0190366e8854963c5d72a058957dcc53f6b53aafaf50e12fbcda1"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h"
+            int: line := 1748
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Returns audio->channel_count."
+                sha256 := "43d173bbe8c0190366e8854963c5d72a058957dcc53f6b53aafaf50e12fbcda1"
         upstream000:
-            []char: url "https://github.com/RandyGaul/cute_headers/tree/476d688d8cdcaf1c3890a106a6421849a29ed988"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/RandyGaul/cute_headers/tree/476d688d8cdcaf1c3890a106a6421849a29ed988"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char: url "https://codeload.github.com/RandyGaul/cute_headers/tar.gz/476d688d8cdcaf1c3890a106a6421849a29ed988"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://codeload.github.com/RandyGaul/cute_headers/tar.gz/476d688d8cdcaf1c3890a106a6421849a29ed988"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h"
-            int: line 1748
-            []char: kind "header_implementation"
-            []char: symbol "cs_get_channel_count"
-            []char: sha256 "43d173bbe8c0190366e8854963c5d72a058957dcc53f6b53aafaf50e12fbcda1"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1748"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1748"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h"
+            int: line := 1748
+            []char:
+                kind := "header_implementation"
+                symbol := "cs_get_channel_count"
+                sha256 := "43d173bbe8c0190366e8854963c5d72a058957dcc53f6b53aafaf50e12fbcda1"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1748"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1748"

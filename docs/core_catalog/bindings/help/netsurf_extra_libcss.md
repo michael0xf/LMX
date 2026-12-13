@@ -55,15 +55,15 @@ static inline css_fixed css_add_fixed ( const css_fixed x , const css_fixed y )
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_add_fixed`](../document.lm2#L24455):**
+**Call shape [`css_add_fixed`](../document.lm2#L24853):**
 
 ```lm2
 document\css\libcss\css_add_fixed(input_x input_y)
 ```
 
-**Implementation in header:** [fpmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-29) · [LMX adapter: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24448)
+**Implementation in header:** [fpmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-29) · [LMX adapter: document.lm2:24847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24847)
 
-Source: [fpmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-29) · [LMX adapter: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24448)
+Source: [fpmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-29) · [LMX adapter: document.lm2:24847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24847)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -85,7 +85,7 @@ uint8_t css_computed_align_content ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_align_content`](../document.lm2#L25831):**
+**Call shape [`css_computed_align_content`](../document.lm2#L26273):**
 
 ```lm2
 document\css\libcss\css_computed_align_content(input_style)
@@ -93,9 +93,9 @@ document\css\libcss\css_computed_align_content(input_style)
 
 **C implementation:** [computed.c:1200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1200)
 
-Source: [computed.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-496) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-496) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:496 (libcss: css_computed_align_content)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-496) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:496 (libcss: css_computed_align_content)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-496) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_a8fde3542ff7b2c5"></a>
@@ -115,7 +115,7 @@ uint8_t css_computed_align_items ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_align_items`](../document.lm2#L25836):**
+**Call shape [`css_computed_align_items`](../document.lm2#L26278):**
 
 ```lm2
 document\css\libcss\css_computed_align_items(input_style)
@@ -123,9 +123,9 @@ document\css\libcss\css_computed_align_items(input_style)
 
 **C implementation:** [computed.c:1205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1205)
 
-Source: [computed.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-499) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-499) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:499 (libcss: css_computed_align_items)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-499) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:499 (libcss: css_computed_align_items)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-499) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_c6be7d348fd6cbec"></a>
@@ -145,7 +145,7 @@ uint8_t css_computed_align_self ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_align_self`](../document.lm2#L25841):**
+**Call shape [`css_computed_align_self`](../document.lm2#L26283):**
 
 ```lm2
 document\css\libcss\css_computed_align_self(input_style)
@@ -153,9 +153,9 @@ document\css\libcss\css_computed_align_self(input_style)
 
 **C implementation:** [computed.c:1210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1210)
 
-Source: [computed.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-502) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-502) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:502 (libcss: css_computed_align_self)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-502) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:502 (libcss: css_computed_align_self)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-502) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_ff8701bf1d5f9499"></a>
@@ -175,7 +175,7 @@ uint8_t css_computed_background_attachment ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_background_attachment`](../document.lm2#L25846):**
+**Call shape [`css_computed_background_attachment`](../document.lm2#L26288):**
 
 ```lm2
 document\css\libcss\css_computed_background_attachment(input_style)
@@ -183,9 +183,9 @@ document\css\libcss\css_computed_background_attachment(input_style)
 
 **C implementation:** [computed.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-724)
 
-Source: [computed.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-262) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-262) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:262 (libcss: css_computed_background_attachment)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-262) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:262 (libcss: css_computed_background_attachment)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-262) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_5f8197c9547d4fe0"></a>
@@ -206,7 +206,7 @@ uint8_t css_computed_background_color ( const css_computed_style * style , css_c
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_background_color`](../document.lm2#L24877):**
+**Call shape [`css_computed_background_color`](../document.lm2#L25322):**
 
 ```lm2
 document\css\libcss\css_computed_background_color(input_style input_color)
@@ -214,9 +214,9 @@ document\css\libcss\css_computed_background_color(input_style input_color)
 
 **C implementation:** [computed.c:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-688)
 
-Source: [computed.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-238) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
+Source: [computed.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-238) · [LMX adapter: document.lm2:25315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25315)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:238 (libcss: css_computed_background_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-238) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:238 (libcss: css_computed_background_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-238) · [LMX adapter: document.lm2:25315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25315)
 
 
 <a id="method-capi_1d46a1f8f2615577"></a>
@@ -237,7 +237,7 @@ uint8_t css_computed_background_image ( const css_computed_style * style , lwc_s
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_background_image`](../document.lm2#L25388):**
+**Call shape [`css_computed_background_image`](../document.lm2#L25833):**
 
 ```lm2
 document\css\libcss\css_computed_background_image(input_style input_url)
@@ -245,9 +245,9 @@ document\css\libcss\css_computed_background_image(input_style input_url)
 
 **C implementation:** [computed.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-448)
 
-Source: [computed.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-179) · [LMX adapter: document.lm2:25381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25381)
+Source: [computed.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-179) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:179 (libcss: css_computed_background_image)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-179) · [LMX adapter: document.lm2:25381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25381)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:179 (libcss: css_computed_background_image)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-179) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_0c042d9d479727f9"></a>
@@ -271,7 +271,7 @@ uint8_t css_computed_background_position ( const css_computed_style * style , cs
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_background_position`](../document.lm2#L25276):**
+**Call shape [`css_computed_background_position`](../document.lm2#L25721):**
 
 ```lm2
 document\css\libcss\css_computed_background_position(input_style input_hlength input_hunit input_vlength input_vunit)
@@ -279,9 +279,9 @@ document\css\libcss\css_computed_background_position(input_style input_hlength i
 
 **C implementation:** [computed.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-965)
 
-Source: [computed.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-380) · [LMX adapter: document.lm2:25261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25261)
+Source: [computed.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-380) · [LMX adapter: document.lm2:25706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25706)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:380 (libcss: css_computed_background_position)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-380) · [LMX adapter: document.lm2:25261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25261)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:380 (libcss: css_computed_background_position)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-380) · [LMX adapter: document.lm2:25706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25706)
 
 
 <a id="method-capi_6f14260b77dd80e3"></a>
@@ -301,7 +301,7 @@ uint8_t css_computed_background_repeat ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_background_repeat`](../document.lm2#L25851):**
+**Call shape [`css_computed_background_repeat`](../document.lm2#L26293):**
 
 ```lm2
 document\css\libcss\css_computed_background_repeat(input_style)
@@ -309,9 +309,9 @@ document\css\libcss\css_computed_background_repeat(input_style)
 
 **C implementation:** [computed.c:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-882)
 
-Source: [computed.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-327) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-327) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:327 (libcss: css_computed_background_repeat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-327) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:327 (libcss: css_computed_background_repeat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-327) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_b268fa4c85a36298"></a>
@@ -332,7 +332,7 @@ uint8_t css_computed_border_bottom_color ( const css_computed_style * style , cs
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_bottom_color`](../document.lm2#L24883):**
+**Call shape [`css_computed_border_bottom_color`](../document.lm2#L25328):**
 
 ```lm2
 document\css\libcss\css_computed_border_bottom_color(input_style input_color)
@@ -340,9 +340,9 @@ document\css\libcss\css_computed_border_bottom_color(input_style input_color)
 
 **C implementation:** [computed.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-659)
 
-Source: [computed.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-219) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
+Source: [computed.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-219) · [LMX adapter: document.lm2:25315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25315)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:219 (libcss: css_computed_border_bottom_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-219) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:219 (libcss: css_computed_border_bottom_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-219) · [LMX adapter: document.lm2:25315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25315)
 
 
 <a id="method-capi_ff7c95481ed2e994"></a>
@@ -362,7 +362,7 @@ uint8_t css_computed_border_bottom_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_bottom_style`](../document.lm2#L25856):**
+**Call shape [`css_computed_border_bottom_style`](../document.lm2#L26298):**
 
 ```lm2
 document\css\libcss\css_computed_border_bottom_style(input_style)
@@ -370,9 +370,9 @@ document\css\libcss\css_computed_border_bottom_style(input_style)
 
 **C implementation:** [computed.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1123)
 
-Source: [computed.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-449) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-449) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:449 (libcss: css_computed_border_bottom_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-449) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:449 (libcss: css_computed_border_bottom_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-449) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_3d86e28379dbba51"></a>
@@ -394,7 +394,7 @@ uint8_t css_computed_border_bottom_width ( const css_computed_style * style , cs
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_bottom_width`](../document.lm2#L24997):**
+**Call shape [`css_computed_border_bottom_width`](../document.lm2#L25442):**
 
 ```lm2
 document\css\libcss\css_computed_border_bottom_width(input_style input_length input_unit)
@@ -402,9 +402,9 @@ document\css\libcss\css_computed_border_bottom_width(input_style input_length in
 
 **C implementation:** [computed.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-436)
 
-Source: [computed.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-171) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-171) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:171 (libcss: css_computed_border_bottom_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-171) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:171 (libcss: css_computed_border_bottom_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-171) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_f1ab169b2c491612"></a>
@@ -424,7 +424,7 @@ uint8_t css_computed_border_collapse ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_collapse`](../document.lm2#L25861):**
+**Call shape [`css_computed_border_collapse`](../document.lm2#L26303):**
 
 ```lm2
 document\css\libcss\css_computed_border_collapse(input_style)
@@ -432,9 +432,9 @@ document\css\libcss\css_computed_border_collapse(input_style)
 
 **C implementation:** [computed.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-729)
 
-Source: [computed.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-265) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-265) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:265 (libcss: css_computed_border_collapse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-265) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:265 (libcss: css_computed_border_collapse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-265) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_bd9814eeea6c655a"></a>
@@ -455,7 +455,7 @@ uint8_t css_computed_border_left_color ( const css_computed_style * style , css_
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_left_color`](../document.lm2#L24889):**
+**Call shape [`css_computed_border_left_color`](../document.lm2#L25334):**
 
 ```lm2
 document\css\libcss\css_computed_border_left_color(input_style input_color)
@@ -463,9 +463,9 @@ document\css\libcss\css_computed_border_left_color(input_style input_color)
 
 **C implementation:** [computed.c:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-665)
 
-Source: [computed.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-223) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
+Source: [computed.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-223) · [LMX adapter: document.lm2:25315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25315)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:223 (libcss: css_computed_border_left_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-223) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:223 (libcss: css_computed_border_left_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-223) · [LMX adapter: document.lm2:25315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25315)
 
 
 <a id="method-capi_7c4b48a30bf906b8"></a>
@@ -485,7 +485,7 @@ uint8_t css_computed_border_left_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_left_style`](../document.lm2#L25866):**
+**Call shape [`css_computed_border_left_style`](../document.lm2#L26308):**
 
 ```lm2
 document\css\libcss\css_computed_border_left_style(input_style)
@@ -493,9 +493,9 @@ document\css\libcss\css_computed_border_left_style(input_style)
 
 **C implementation:** [computed.c:1128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1128)
 
-Source: [computed.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-452) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-452) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:452 (libcss: css_computed_border_left_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-452) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:452 (libcss: css_computed_border_left_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-452) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_7686248e1008f84b"></a>
@@ -517,7 +517,7 @@ uint8_t css_computed_border_left_width ( const css_computed_style * style , css_
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_left_width`](../document.lm2#L25005):**
+**Call shape [`css_computed_border_left_width`](../document.lm2#L25450):**
 
 ```lm2
 document\css\libcss\css_computed_border_left_width(input_style input_length input_unit)
@@ -525,9 +525,9 @@ document\css\libcss\css_computed_border_left_width(input_style input_length inpu
 
 **C implementation:** [computed.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-442)
 
-Source: [computed.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-175) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-175) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:175 (libcss: css_computed_border_left_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-175) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:175 (libcss: css_computed_border_left_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-175) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_3de720b500d46295"></a>
@@ -548,7 +548,7 @@ uint8_t css_computed_border_right_color ( const css_computed_style * style , css
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_right_color`](../document.lm2#L24895):**
+**Call shape [`css_computed_border_right_color`](../document.lm2#L25340):**
 
 ```lm2
 document\css\libcss\css_computed_border_right_color(input_style input_color)
@@ -556,9 +556,9 @@ document\css\libcss\css_computed_border_right_color(input_style input_color)
 
 **C implementation:** [computed.c:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-653)
 
-Source: [computed.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-215) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
+Source: [computed.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-215) · [LMX adapter: document.lm2:25315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25315)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:215 (libcss: css_computed_border_right_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-215) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:215 (libcss: css_computed_border_right_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-215) · [LMX adapter: document.lm2:25315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25315)
 
 
 <a id="method-capi_e5a624529e0d35da"></a>
@@ -578,7 +578,7 @@ uint8_t css_computed_border_right_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_right_style`](../document.lm2#L25871):**
+**Call shape [`css_computed_border_right_style`](../document.lm2#L26313):**
 
 ```lm2
 document\css\libcss\css_computed_border_right_style(input_style)
@@ -586,9 +586,9 @@ document\css\libcss\css_computed_border_right_style(input_style)
 
 **C implementation:** [computed.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1118)
 
-Source: [computed.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-446) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-446) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:446 (libcss: css_computed_border_right_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-446) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:446 (libcss: css_computed_border_right_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-446) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_87179eb7351cd6b1"></a>
@@ -610,7 +610,7 @@ uint8_t css_computed_border_right_width ( const css_computed_style * style , css
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_right_width`](../document.lm2#L25013):**
+**Call shape [`css_computed_border_right_width`](../document.lm2#L25458):**
 
 ```lm2
 document\css\libcss\css_computed_border_right_width(input_style input_length input_unit)
@@ -618,9 +618,9 @@ document\css\libcss\css_computed_border_right_width(input_style input_length inp
 
 **C implementation:** [computed.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-430)
 
-Source: [computed.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-167) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-167) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:167 (libcss: css_computed_border_right_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-167) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:167 (libcss: css_computed_border_right_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-167) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_8614575738748f5b"></a>
@@ -644,7 +644,7 @@ uint8_t css_computed_border_spacing ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_spacing`](../document.lm2#L25287):**
+**Call shape [`css_computed_border_spacing`](../document.lm2#L25732):**
 
 ```lm2
 document\css\libcss\css_computed_border_spacing(input_style input_hlength input_hunit input_vlength input_vunit)
@@ -652,9 +652,9 @@ document\css\libcss\css_computed_border_spacing(input_style input_hlength input_
 
 **C implementation:** [computed.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-364)
 
-Source: [computed.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-126) · [LMX adapter: document.lm2:25261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25261)
+Source: [computed.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-126) · [LMX adapter: document.lm2:25706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25706)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:126 (libcss: css_computed_border_spacing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-126) · [LMX adapter: document.lm2:25261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25261)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:126 (libcss: css_computed_border_spacing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-126) · [LMX adapter: document.lm2:25706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25706)
 
 
 <a id="method-capi_907c27bafcd5e22a"></a>
@@ -675,7 +675,7 @@ uint8_t css_computed_border_top_color ( const css_computed_style * style , css_c
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_top_color`](../document.lm2#L24901):**
+**Call shape [`css_computed_border_top_color`](../document.lm2#L25346):**
 
 ```lm2
 document\css\libcss\css_computed_border_top_color(input_style input_color)
@@ -683,9 +683,9 @@ document\css\libcss\css_computed_border_top_color(input_style input_color)
 
 **C implementation:** [computed.c:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-647)
 
-Source: [computed.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-211) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
+Source: [computed.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-211) · [LMX adapter: document.lm2:25315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25315)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:211 (libcss: css_computed_border_top_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-211) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:211 (libcss: css_computed_border_top_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-211) · [LMX adapter: document.lm2:25315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25315)
 
 
 <a id="method-capi_fb978c63ada390a3"></a>
@@ -705,7 +705,7 @@ uint8_t css_computed_border_top_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_top_style`](../document.lm2#L25876):**
+**Call shape [`css_computed_border_top_style`](../document.lm2#L26318):**
 
 ```lm2
 document\css\libcss\css_computed_border_top_style(input_style)
@@ -713,9 +713,9 @@ document\css\libcss\css_computed_border_top_style(input_style)
 
 **C implementation:** [computed.c:1113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1113)
 
-Source: [computed.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-443) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-443) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:443 (libcss: css_computed_border_top_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-443) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:443 (libcss: css_computed_border_top_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-443) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_d9c0a2fd9a8f56e2"></a>
@@ -737,7 +737,7 @@ uint8_t css_computed_border_top_width ( const css_computed_style * style , css_f
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_top_width`](../document.lm2#L25021):**
+**Call shape [`css_computed_border_top_width`](../document.lm2#L25466):**
 
 ```lm2
 document\css\libcss\css_computed_border_top_width(input_style input_length input_unit)
@@ -745,9 +745,9 @@ document\css\libcss\css_computed_border_top_width(input_style input_length input
 
 **C implementation:** [computed.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-424)
 
-Source: [computed.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-163) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-163) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:163 (libcss: css_computed_border_top_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-163) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:163 (libcss: css_computed_border_top_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-163) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_4b8122c60dbd7531"></a>
@@ -769,7 +769,7 @@ uint8_t css_computed_bottom ( const css_computed_style * style , css_fixed * len
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_bottom`](../document.lm2#L25028):**
+**Call shape [`css_computed_bottom`](../document.lm2#L25473):**
 
 ```lm2
 document\css\libcss\css_computed_bottom(input_style input_length input_unit)
@@ -777,9 +777,9 @@ document\css\libcss\css_computed_bottom(input_style input_length input_unit)
 
 **C implementation:** [computed.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-560)
 
-Source: [computed.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-203) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-203) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:203 (libcss: css_computed_bottom)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-203) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:203 (libcss: css_computed_bottom)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-203) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_3ba6ba5a12f344b9"></a>
@@ -799,7 +799,7 @@ uint8_t css_computed_box_sizing ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_box_sizing`](../document.lm2#L25881):**
+**Call shape [`css_computed_box_sizing`](../document.lm2#L26323):**
 
 ```lm2
 document\css\libcss\css_computed_box_sizing(input_style)
@@ -807,9 +807,9 @@ document\css\libcss\css_computed_box_sizing(input_style)
 
 **C implementation:** [computed.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-671)
 
-Source: [computed.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-227) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-227) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:227 (libcss: css_computed_box_sizing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-227) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:227 (libcss: css_computed_box_sizing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-227) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_939a37f458ac393b"></a>
@@ -829,7 +829,7 @@ uint8_t css_computed_break_after ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_break_after`](../document.lm2#L25886):**
+**Call shape [`css_computed_break_after`](../document.lm2#L26328):**
 
 ```lm2
 document\css\libcss\css_computed_break_after(input_style)
@@ -837,9 +837,9 @@ document\css\libcss\css_computed_break_after(input_style)
 
 **C implementation:** [computed.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-972)
 
-Source: [computed.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-385) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-385) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:385 (libcss: css_computed_break_after)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-385) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:385 (libcss: css_computed_break_after)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-385) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_e3a8cdddc8394cea"></a>
@@ -859,7 +859,7 @@ uint8_t css_computed_break_before ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_break_before`](../document.lm2#L25891):**
+**Call shape [`css_computed_break_before`](../document.lm2#L26333):**
 
 ```lm2
 document\css\libcss\css_computed_break_before(input_style)
@@ -867,9 +867,9 @@ document\css\libcss\css_computed_break_before(input_style)
 
 **C implementation:** [computed.c:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-977)
 
-Source: [computed.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-388) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-388) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:388 (libcss: css_computed_break_before)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-388) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:388 (libcss: css_computed_break_before)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-388) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_b7198fe807ac25b6"></a>
@@ -889,7 +889,7 @@ uint8_t css_computed_break_inside ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_break_inside`](../document.lm2#L25896):**
+**Call shape [`css_computed_break_inside`](../document.lm2#L26338):**
 
 ```lm2
 document\css\libcss\css_computed_break_inside(input_style)
@@ -897,9 +897,9 @@ document\css\libcss\css_computed_break_inside(input_style)
 
 **C implementation:** [computed.c:982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-982)
 
-Source: [computed.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-391) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-391) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:391 (libcss: css_computed_break_inside)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-391) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:391 (libcss: css_computed_break_inside)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-391) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_2626f68cec4561a0"></a>
@@ -919,7 +919,7 @@ uint8_t css_computed_caption_side ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_caption_side`](../document.lm2#L25901):**
+**Call shape [`css_computed_caption_side`](../document.lm2#L26343):**
 
 ```lm2
 document\css\libcss\css_computed_caption_side(input_style)
@@ -927,9 +927,9 @@ document\css\libcss\css_computed_caption_side(input_style)
 
 **C implementation:** [computed.c:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-734)
 
-Source: [computed.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-268) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-268) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:268 (libcss: css_computed_caption_side)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-268) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:268 (libcss: css_computed_caption_side)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-268) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_bcdcad5b71b006f5"></a>
@@ -949,7 +949,7 @@ uint8_t css_computed_clear ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_clear`](../document.lm2#L25906):**
+**Call shape [`css_computed_clear`](../document.lm2#L26348):**
 
 ```lm2
 document\css\libcss\css_computed_clear(input_style)
@@ -957,9 +957,9 @@ document\css\libcss\css_computed_clear(input_style)
 
 **C implementation:** [computed.c:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-887)
 
-Source: [computed.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-330) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-330) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:330 (libcss: css_computed_clear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-330) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:330 (libcss: css_computed_clear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-330) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_45910c35c48ad55a"></a>
@@ -980,7 +980,7 @@ uint8_t css_computed_clip ( const css_computed_style * style , css_computed_clip
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_clip`](../document.lm2#L24931):**
+**Call shape [`css_computed_clip`](../document.lm2#L25376):**
 
 ```lm2
 document\css\libcss\css_computed_clip(input_style input_rect)
@@ -988,9 +988,9 @@ document\css\libcss\css_computed_clip(input_style input_rect)
 
 **C implementation:** [computed.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-400)
 
-Source: [computed.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-147) · [LMX adapter: document.lm2:24924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24924)
+Source: [computed.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-147) · [LMX adapter: document.lm2:25369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25369)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:147 (libcss: css_computed_clip)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-147) · [LMX adapter: document.lm2:24924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24924)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:147 (libcss: css_computed_clip)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-147) · [LMX adapter: document.lm2:25369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25369)
 
 
 <a id="method-capi_077db7f2875e6d82"></a>
@@ -1011,7 +1011,7 @@ uint8_t css_computed_color ( const css_computed_style * style , css_color * colo
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_color`](../document.lm2#L24907):**
+**Call shape [`css_computed_color`](../document.lm2#L25352):**
 
 ```lm2
 document\css\libcss\css_computed_color(input_style input_color)
@@ -1019,9 +1019,9 @@ document\css\libcss\css_computed_color(input_style input_color)
 
 **C implementation:** [computed.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-454)
 
-Source: [computed.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-183) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
+Source: [computed.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-183) · [LMX adapter: document.lm2:25315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25315)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:183 (libcss: css_computed_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-183) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:183 (libcss: css_computed_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-183) · [LMX adapter: document.lm2:25315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25315)
 
 
 <a id="method-capi_555951df40efa7cf"></a>
@@ -1042,7 +1042,7 @@ uint8_t css_computed_column_count ( const css_computed_style * style , int32_t *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_count`](../document.lm2#L25299):**
+**Call shape [`css_computed_column_count`](../document.lm2#L25744):**
 
 ```lm2
 document\css\libcss\css_computed_column_count(input_style input_column_count)
@@ -1050,9 +1050,9 @@ document\css\libcss\css_computed_column_count(input_style input_column_count)
 
 **C implementation:** [computed.c:987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-987)
 
-Source: [computed.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-394) · [LMX adapter: document.lm2:25292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25292)
+Source: [computed.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-394) · [LMX adapter: document.lm2:25737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25737)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:394 (libcss: css_computed_column_count)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-394) · [LMX adapter: document.lm2:25292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25292)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:394 (libcss: css_computed_column_count)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-394) · [LMX adapter: document.lm2:25737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25737)
 
 
 <a id="method-capi_7925b92ceb40ab97"></a>
@@ -1072,7 +1072,7 @@ uint8_t css_computed_column_fill ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_fill`](../document.lm2#L25911):**
+**Call shape [`css_computed_column_fill`](../document.lm2#L26353):**
 
 ```lm2
 document\css\libcss\css_computed_column_fill(input_style)
@@ -1080,9 +1080,9 @@ document\css\libcss\css_computed_column_fill(input_style)
 
 **C implementation:** [computed.c:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-993)
 
-Source: [computed.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-398) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-398) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:398 (libcss: css_computed_column_fill)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-398) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:398 (libcss: css_computed_column_fill)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-398) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_39044cf8c064c97d"></a>
@@ -1104,7 +1104,7 @@ uint8_t css_computed_column_gap ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_gap`](../document.lm2#L25036):**
+**Call shape [`css_computed_column_gap`](../document.lm2#L25481):**
 
 ```lm2
 document\css\libcss\css_computed_column_gap(input_style input_length input_unit)
@@ -1112,9 +1112,9 @@ document\css\libcss\css_computed_column_gap(input_style input_length input_unit)
 
 **C implementation:** [computed.c:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-998)
 
-Source: [computed.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-401) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-401) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:401 (libcss: css_computed_column_gap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-401) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:401 (libcss: css_computed_column_gap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-401) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_37b6a1339cb0672d"></a>
@@ -1135,7 +1135,7 @@ uint8_t css_computed_column_rule_color ( const css_computed_style * style , css_
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_rule_color`](../document.lm2#L24913):**
+**Call shape [`css_computed_column_rule_color`](../document.lm2#L25358):**
 
 ```lm2
 document\css\libcss\css_computed_column_rule_color(input_style input_color)
@@ -1143,9 +1143,9 @@ document\css\libcss\css_computed_column_rule_color(input_style input_color)
 
 **C implementation:** [computed.c:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1010)
 
-Source: [computed.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-405) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
+Source: [computed.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-405) · [LMX adapter: document.lm2:25315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25315)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:405 (libcss: css_computed_column_rule_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-405) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:405 (libcss: css_computed_column_rule_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-405) · [LMX adapter: document.lm2:25315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25315)
 
 
 <a id="method-capi_cf069582bf9726bf"></a>
@@ -1165,7 +1165,7 @@ uint8_t css_computed_column_rule_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_rule_style`](../document.lm2#L25916):**
+**Call shape [`css_computed_column_rule_style`](../document.lm2#L26358):**
 
 ```lm2
 document\css\libcss\css_computed_column_rule_style(input_style)
@@ -1173,9 +1173,9 @@ document\css\libcss\css_computed_column_rule_style(input_style)
 
 **C implementation:** [computed.c:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1022)
 
-Source: [computed.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-409) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-409) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:409 (libcss: css_computed_column_rule_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-409) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:409 (libcss: css_computed_column_rule_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-409) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_51bbe120cad17832"></a>
@@ -1197,7 +1197,7 @@ uint8_t css_computed_column_rule_width ( const css_computed_style * style , css_
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_rule_width`](../document.lm2#L25044):**
+**Call shape [`css_computed_column_rule_width`](../document.lm2#L25489):**
 
 ```lm2
 document\css\libcss\css_computed_column_rule_width(input_style input_length input_unit)
@@ -1205,9 +1205,9 @@ document\css\libcss\css_computed_column_rule_width(input_style input_length inpu
 
 **C implementation:** [computed.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1027)
 
-Source: [computed.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-412) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-412) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:412 (libcss: css_computed_column_rule_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-412) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:412 (libcss: css_computed_column_rule_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-412) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_929e9fa2233bf63e"></a>
@@ -1227,7 +1227,7 @@ uint8_t css_computed_column_span ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_span`](../document.lm2#L25921):**
+**Call shape [`css_computed_column_span`](../document.lm2#L26363):**
 
 ```lm2
 document\css\libcss\css_computed_column_span(input_style)
@@ -1235,9 +1235,9 @@ document\css\libcss\css_computed_column_span(input_style)
 
 **C implementation:** [computed.c:1041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1041)
 
-Source: [computed.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-416) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-416) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:416 (libcss: css_computed_column_span)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-416) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:416 (libcss: css_computed_column_span)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-416) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_bd4f832aa4197d4c"></a>
@@ -1259,7 +1259,7 @@ uint8_t css_computed_column_width ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_width`](../document.lm2#L25052):**
+**Call shape [`css_computed_column_width`](../document.lm2#L25497):**
 
 ```lm2
 document\css\libcss\css_computed_column_width(input_style input_length input_unit)
@@ -1267,9 +1267,9 @@ document\css\libcss\css_computed_column_width(input_style input_length input_uni
 
 **C implementation:** [computed.c:1046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1046)
 
-Source: [computed.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-419) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-419) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:419 (libcss: css_computed_column_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-419) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:419 (libcss: css_computed_column_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-419) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_a11fe91bde69df2b"></a>
@@ -1290,7 +1290,7 @@ uint8_t css_computed_content ( const css_computed_style * style , const css_comp
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_content`](../document.lm2#L25356):**
+**Call shape [`css_computed_content`](../document.lm2#L25801):**
 
 ```lm2
 document\css\libcss\css_computed_content(input_style input_content)
@@ -1298,9 +1298,9 @@ document\css\libcss\css_computed_content(input_style input_content)
 
 **C implementation:** [computed.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-406)
 
-Source: [computed.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-151) · [LMX adapter: document.lm2:25348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25348)
+Source: [computed.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-151) · [LMX adapter: document.lm2:25793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25793)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:151 (libcss: css_computed_content)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-151) · [LMX adapter: document.lm2:25348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25348)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:151 (libcss: css_computed_content)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-151) · [LMX adapter: document.lm2:25793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25793)
 
 
 <a id="method-capi_3949bd2169abdc6a"></a>
@@ -1321,7 +1321,7 @@ uint8_t css_computed_counter_increment ( const css_computed_style * style , cons
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_counter_increment`](../document.lm2#L25369):**
+**Call shape [`css_computed_counter_increment`](../document.lm2#L25814):**
 
 ```lm2
 document\css\libcss\css_computed_counter_increment(input_style input_counters)
@@ -1329,9 +1329,9 @@ document\css\libcss\css_computed_counter_increment(input_style input_counters)
 
 **C implementation:** [computed.c:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-382)
 
-Source: [computed.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-135) · [LMX adapter: document.lm2:25361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25361)
+Source: [computed.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-135) · [LMX adapter: document.lm2:25806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25806)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:135 (libcss: css_computed_counter_increment)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-135) · [LMX adapter: document.lm2:25361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25361)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:135 (libcss: css_computed_counter_increment)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-135) · [LMX adapter: document.lm2:25806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25806)
 
 
 <a id="method-capi_e473c445e6b32615"></a>
@@ -1352,7 +1352,7 @@ uint8_t css_computed_counter_reset ( const css_computed_style * style , const cs
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_counter_reset`](../document.lm2#L25376):**
+**Call shape [`css_computed_counter_reset`](../document.lm2#L25821):**
 
 ```lm2
 document\css\libcss\css_computed_counter_reset(input_style input_counters)
@@ -1360,9 +1360,9 @@ document\css\libcss\css_computed_counter_reset(input_style input_counters)
 
 **C implementation:** [computed.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-388)
 
-Source: [computed.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-139) · [LMX adapter: document.lm2:25361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25361)
+Source: [computed.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-139) · [LMX adapter: document.lm2:25806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25806)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:139 (libcss: css_computed_counter_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-139) · [LMX adapter: document.lm2:25361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25361)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:139 (libcss: css_computed_counter_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-139) · [LMX adapter: document.lm2:25806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25806)
 
 
 <a id="method-capi_1555b9cfa5e0d0bc"></a>
@@ -1383,7 +1383,7 @@ uint8_t css_computed_cursor ( const css_computed_style * style , lwc_string * * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_cursor`](../document.lm2#L25429):**
+**Call shape [`css_computed_cursor`](../document.lm2#L25874):**
 
 ```lm2
 document\css\libcss\css_computed_cursor(input_style input_urls)
@@ -1391,9 +1391,9 @@ document\css\libcss\css_computed_cursor(input_style input_urls)
 
 **C implementation:** [computed.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-394)
 
-Source: [computed.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-143) · [LMX adapter: document.lm2:25422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25422)
+Source: [computed.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-143) · [LMX adapter: document.lm2:25867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25867)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:143 (libcss: css_computed_cursor)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-143) · [LMX adapter: document.lm2:25422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25422)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:143 (libcss: css_computed_cursor)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-143) · [LMX adapter: document.lm2:25867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25867)
 
 
 <a id="method-capi_f0c2dc39f3745dc3"></a>
@@ -1413,7 +1413,7 @@ uint8_t css_computed_direction ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_direction`](../document.lm2#L25926):**
+**Call shape [`css_computed_direction`](../document.lm2#L26368):**
 
 ```lm2
 document\css\libcss\css_computed_direction(input_style)
@@ -1421,9 +1421,9 @@ document\css\libcss\css_computed_direction(input_style)
 
 **C implementation:** [computed.c:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-739)
 
-Source: [computed.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-271) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-271) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:271 (libcss: css_computed_direction)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-271) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:271 (libcss: css_computed_direction)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-271) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_f2e12e301a92e3fd"></a>
@@ -1444,7 +1444,7 @@ uint8_t css_computed_display ( const css_computed_style * style , bool root )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_display`](../document.lm2#L24809):**
+**Call shape [`css_computed_display`](../document.lm2#L25254):**
 
 ```lm2
 document\css\libcss\css_computed_display(input_style input_root)
@@ -1452,9 +1452,9 @@ document\css\libcss\css_computed_display(input_style input_root)
 
 **C implementation:** [computed.c:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1052)
 
-Source: [computed.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-427) · [LMX adapter: document.lm2:24802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24802)
+Source: [computed.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-427) · [LMX adapter: document.lm2:25247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25247)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:427 (libcss: css_computed_display)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-427) · [LMX adapter: document.lm2:24802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24802)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:427 (libcss: css_computed_display)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-427) · [LMX adapter: document.lm2:25247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25247)
 
 
 <a id="method-capi_2d28df76be62e36d"></a>
@@ -1474,7 +1474,7 @@ uint8_t css_computed_display_static ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_display_static`](../document.lm2#L25931):**
+**Call shape [`css_computed_display_static`](../document.lm2#L26373):**
 
 ```lm2
 document\css\libcss\css_computed_display_static(input_style)
@@ -1482,9 +1482,9 @@ document\css\libcss\css_computed_display_static(input_style)
 
 **C implementation:** [computed.c:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1092)
 
-Source: [computed.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-430) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-430) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:430 (libcss: css_computed_display_static)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-430) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:430 (libcss: css_computed_display_static)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-430) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_b4efa8165fab9328"></a>
@@ -1504,7 +1504,7 @@ uint8_t css_computed_empty_cells ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_empty_cells`](../document.lm2#L25936):**
+**Call shape [`css_computed_empty_cells`](../document.lm2#L26378):**
 
 ```lm2
 document\css\libcss\css_computed_empty_cells(input_style)
@@ -1512,9 +1512,9 @@ document\css\libcss\css_computed_empty_cells(input_style)
 
 **C implementation:** [computed.c:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-821)
 
-Source: [computed.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-307) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-307) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:307 (libcss: css_computed_empty_cells)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-307) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:307 (libcss: css_computed_empty_cells)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-307) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_706627dc2811a6e4"></a>
@@ -1535,7 +1535,7 @@ uint8_t css_computed_fill_opacity ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_fill_opacity`](../document.lm2#L24943):**
+**Call shape [`css_computed_fill_opacity`](../document.lm2#L25388):**
 
 ```lm2
 document\css\libcss\css_computed_fill_opacity(input_style input_fill_opacity)
@@ -1543,9 +1543,9 @@ document\css\libcss\css_computed_fill_opacity(input_style input_fill_opacity)
 
 **C implementation:** [computed.c:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-937)
 
-Source: [computed.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-362) · [LMX adapter: document.lm2:24936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24936)
+Source: [computed.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-362) · [LMX adapter: document.lm2:25381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25381)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:362 (libcss: css_computed_fill_opacity)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-362) · [LMX adapter: document.lm2:24936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24936)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:362 (libcss: css_computed_fill_opacity)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-362) · [LMX adapter: document.lm2:25381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25381)
 
 
 <a id="method-capi_0a51c432d9732be4"></a>
@@ -1567,7 +1567,7 @@ uint8_t css_computed_flex_basis ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_flex_basis`](../document.lm2#L25060):**
+**Call shape [`css_computed_flex_basis`](../document.lm2#L25505):**
 
 ```lm2
 document\css\libcss\css_computed_flex_basis(input_style input_length input_unit)
@@ -1575,9 +1575,9 @@ document\css\libcss\css_computed_flex_basis(input_style input_length input_unit)
 
 **C implementation:** [computed.c:1215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1215)
 
-Source: [computed.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-505) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-505) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:505 (libcss: css_computed_flex_basis)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-505) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:505 (libcss: css_computed_flex_basis)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-505) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_ec9c11a060b2f9f7"></a>
@@ -1597,7 +1597,7 @@ uint8_t css_computed_flex_direction ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_flex_direction`](../document.lm2#L25941):**
+**Call shape [`css_computed_flex_direction`](../document.lm2#L26383):**
 
 ```lm2
 document\css\libcss\css_computed_flex_direction(input_style)
@@ -1605,9 +1605,9 @@ document\css\libcss\css_computed_flex_direction(input_style)
 
 **C implementation:** [computed.c:1221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1221)
 
-Source: [computed.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-510) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-510) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:510 (libcss: css_computed_flex_direction)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-510) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:510 (libcss: css_computed_flex_direction)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-510) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_6b451636e7a028d7"></a>
@@ -1628,7 +1628,7 @@ uint8_t css_computed_flex_grow ( const css_computed_style * style , css_fixed * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_flex_grow`](../document.lm2#L24954):**
+**Call shape [`css_computed_flex_grow`](../document.lm2#L25399):**
 
 ```lm2
 document\css\libcss\css_computed_flex_grow(input_style input_number)
@@ -1636,9 +1636,9 @@ document\css\libcss\css_computed_flex_grow(input_style input_number)
 
 **C implementation:** [computed.c:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1226)
 
-Source: [computed.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-513) · [LMX adapter: document.lm2:24947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24947)
+Source: [computed.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-513) · [LMX adapter: document.lm2:25392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25392)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:513 (libcss: css_computed_flex_grow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-513) · [LMX adapter: document.lm2:24947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24947)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:513 (libcss: css_computed_flex_grow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-513) · [LMX adapter: document.lm2:25392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25392)
 
 
 <a id="method-capi_d88d157253acfde2"></a>
@@ -1659,7 +1659,7 @@ uint8_t css_computed_flex_shrink ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_flex_shrink`](../document.lm2#L24960):**
+**Call shape [`css_computed_flex_shrink`](../document.lm2#L25405):**
 
 ```lm2
 document\css\libcss\css_computed_flex_shrink(input_style input_number)
@@ -1667,9 +1667,9 @@ document\css\libcss\css_computed_flex_shrink(input_style input_number)
 
 **C implementation:** [computed.c:1232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1232)
 
-Source: [computed.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-517) · [LMX adapter: document.lm2:24947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24947)
+Source: [computed.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-517) · [LMX adapter: document.lm2:25392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25392)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:517 (libcss: css_computed_flex_shrink)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-517) · [LMX adapter: document.lm2:24947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24947)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:517 (libcss: css_computed_flex_shrink)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-517) · [LMX adapter: document.lm2:25392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25392)
 
 
 <a id="method-capi_180e044cf9db5661"></a>
@@ -1689,7 +1689,7 @@ uint8_t css_computed_flex_wrap ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_flex_wrap`](../document.lm2#L25946):**
+**Call shape [`css_computed_flex_wrap`](../document.lm2#L26388):**
 
 ```lm2
 document\css\libcss\css_computed_flex_wrap(input_style)
@@ -1697,9 +1697,9 @@ document\css\libcss\css_computed_flex_wrap(input_style)
 
 **C implementation:** [computed.c:1238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1238)
 
-Source: [computed.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-521) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-521) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:521 (libcss: css_computed_flex_wrap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-521) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:521 (libcss: css_computed_flex_wrap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-521) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_2f2045241c1ad7c0"></a>
@@ -1719,7 +1719,7 @@ uint8_t css_computed_float ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_float`](../document.lm2#L25951):**
+**Call shape [`css_computed_float`](../document.lm2#L26393):**
 
 ```lm2
 document\css\libcss\css_computed_float(input_style)
@@ -1727,9 +1727,9 @@ document\css\libcss\css_computed_float(input_style)
 
 **C implementation:** [computed.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-826)
 
-Source: [computed.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-310) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-310) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:310 (libcss: css_computed_float)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-310) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:310 (libcss: css_computed_float)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-310) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_8fbe70a866e2a503"></a>
@@ -1750,7 +1750,7 @@ uint8_t css_computed_font_family ( const css_computed_style * style , lwc_string
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_font_family`](../document.lm2#L25406):**
+**Call shape [`css_computed_font_family`](../document.lm2#L25851):**
 
 ```lm2
 document\css\libcss\css_computed_font_family(input_style input_names)
@@ -1758,9 +1758,9 @@ document\css\libcss\css_computed_font_family(input_style input_names)
 
 **C implementation:** [computed.c:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1107)
 
-Source: [computed.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-439) · [LMX adapter: document.lm2:25399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25399)
+Source: [computed.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-439) · [LMX adapter: document.lm2:25844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25844)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:439 (libcss: css_computed_font_family)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-439) · [LMX adapter: document.lm2:25399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25399)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:439 (libcss: css_computed_font_family)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-439) · [LMX adapter: document.lm2:25844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25844)
 
 
 <a id="method-capi_e0ecc82770deb999"></a>
@@ -1782,7 +1782,7 @@ uint8_t css_computed_font_size ( const css_computed_style * style , css_fixed * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_font_size`](../document.lm2#L25068):**
+**Call shape [`css_computed_font_size`](../document.lm2#L25513):**
 
 ```lm2
 document\css\libcss\css_computed_font_size(input_style input_length input_unit)
@@ -1790,9 +1790,9 @@ document\css\libcss\css_computed_font_size(input_style input_length input_unit)
 
 **C implementation:** [computed.c:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-418)
 
-Source: [computed.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-159) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-159) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:159 (libcss: css_computed_font_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-159) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:159 (libcss: css_computed_font_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-159) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_d5f03bac5f2ed943"></a>
@@ -1812,7 +1812,7 @@ uint8_t css_computed_font_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_font_style`](../document.lm2#L25956):**
+**Call shape [`css_computed_font_style`](../document.lm2#L26398):**
 
 ```lm2
 document\css\libcss\css_computed_font_style(input_style)
@@ -1820,9 +1820,9 @@ document\css\libcss\css_computed_font_style(input_style)
 
 **C implementation:** [computed.c:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-839)
 
-Source: [computed.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-316) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-316) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:316 (libcss: css_computed_font_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-316) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:316 (libcss: css_computed_font_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-316) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_ed42d0741c6d2334"></a>
@@ -1842,7 +1842,7 @@ uint8_t css_computed_font_variant ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_font_variant`](../document.lm2#L25961):**
+**Call shape [`css_computed_font_variant`](../document.lm2#L26403):**
 
 ```lm2
 document\css\libcss\css_computed_font_variant(input_style)
@@ -1850,9 +1850,9 @@ document\css\libcss\css_computed_font_variant(input_style)
 
 **C implementation:** [computed.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1097)
 
-Source: [computed.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-433) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-433) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:433 (libcss: css_computed_font_variant)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-433) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:433 (libcss: css_computed_font_variant)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-433) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_cfd99f8008d17782"></a>
@@ -1872,7 +1872,7 @@ uint8_t css_computed_font_weight ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_font_weight`](../document.lm2#L25966):**
+**Call shape [`css_computed_font_weight`](../document.lm2#L26408):**
 
 ```lm2
 document\css\libcss\css_computed_font_weight(input_style)
@@ -1880,9 +1880,9 @@ document\css\libcss\css_computed_font_weight(input_style)
 
 **C implementation:** [computed.c:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1133)
 
-Source: [computed.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-455) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-455) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:455 (libcss: css_computed_font_weight)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-455) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:455 (libcss: css_computed_font_weight)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-455) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_e25444f6455746ef"></a>
@@ -1908,7 +1908,7 @@ css_error css_computed_format_list_style ( const css_computed_style * style , in
 
 **Result:** CSS_OK on success and the buffer and format_length updated
 
-**Call shape [`css_computed_format_list_style`](../document.lm2#L24797):**
+**Call shape [`css_computed_format_list_style`](../document.lm2#L25242):**
 
 ```lm2
 document\css\libcss\css_computed_format_list_style(input_style input_value input_buffer input_buffer_length input_format_length)
@@ -1923,9 +1923,9 @@ exported interface defined in select.h
 
 **C implementation:** [format_list_style.c:1192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fformat_list_style.c&lang=en#line-1192)
 
-Source: [format_list_style.c:1191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fformat_list_style.c&lang=en#line-1191) · [computed.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-92) · [LMX adapter: document.lm2:24781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24781) · [computed.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-104) · [LMX adapter: document.lm2:24781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24781)
+Source: [format_list_style.c:1191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fformat_list_style.c&lang=en#line-1191) · [computed.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-92) · [LMX adapter: document.lm2:25226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25226) · [computed.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-104) · [LMX adapter: document.lm2:25226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25226)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:104 (libcss: css_computed_format_list_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-104) · [LMX adapter: document.lm2:24781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24781)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:104 (libcss: css_computed_format_list_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-104) · [LMX adapter: document.lm2:25226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25226)
 
 
 <a id="method-capi_2d601333ca5cdb21"></a>
@@ -1947,7 +1947,7 @@ uint8_t css_computed_height ( const css_computed_style * style , css_fixed * len
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_height`](../document.lm2#L25075):**
+**Call shape [`css_computed_height`](../document.lm2#L25520):**
 
 ```lm2
 document\css\libcss\css_computed_height(input_style input_length input_unit)
@@ -1955,9 +1955,9 @@ document\css\libcss\css_computed_height(input_style input_length input_unit)
 
 **C implementation:** [computed.c:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-676)
 
-Source: [computed.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-230) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-230) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:230 (libcss: css_computed_height)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-230) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:230 (libcss: css_computed_height)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-230) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_b34dc0eb3875bba6"></a>
@@ -1977,7 +1977,7 @@ uint8_t css_computed_justify_content ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_justify_content`](../document.lm2#L25971):**
+**Call shape [`css_computed_justify_content`](../document.lm2#L26413):**
 
 ```lm2
 document\css\libcss\css_computed_justify_content(input_style)
@@ -1985,9 +1985,9 @@ document\css\libcss\css_computed_justify_content(input_style)
 
 **C implementation:** [computed.c:1243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1243)
 
-Source: [computed.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-524) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-524) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:524 (libcss: css_computed_justify_content)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-524) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:524 (libcss: css_computed_justify_content)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-524) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_0e15381201183947"></a>
@@ -2009,7 +2009,7 @@ uint8_t css_computed_left ( const css_computed_style * style , css_fixed * lengt
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_left`](../document.lm2#L25082):**
+**Call shape [`css_computed_left`](../document.lm2#L25527):**
 
 ```lm2
 document\css\libcss\css_computed_left(input_style input_length input_unit)
@@ -2017,9 +2017,9 @@ document\css\libcss\css_computed_left(input_style input_length input_unit)
 
 **C implementation:** [computed.c:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-598)
 
-Source: [computed.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-207) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-207) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:207 (libcss: css_computed_left)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-207) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:207 (libcss: css_computed_left)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-207) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_978188605ba42988"></a>
@@ -2043,7 +2043,7 @@ uint8_t css_computed_letter_spacing ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_letter_spacing`](../document.lm2#L25092):**
+**Call shape [`css_computed_letter_spacing`](../document.lm2#L25537):**
 
 ```lm2
 document\css\libcss\css_computed_letter_spacing(input_style input_length input_unit)
@@ -2051,9 +2051,9 @@ document\css\libcss\css_computed_letter_spacing(input_style input_length input_u
 
 **C implementation:** [computed.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-339)
 
-Source: [computed.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-334) · [computed.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-111) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987) · [computed.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-115) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987) · [computed.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-334) · [computed.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-111) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-334) · [computed.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-111) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432) · [computed.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-115) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432) · [computed.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-334) · [computed.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-111) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:115 (libcss: css_computed_letter_spacing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-115) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:115 (libcss: css_computed_letter_spacing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-115) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_d4c1d50bbda43084"></a>
@@ -2075,7 +2075,7 @@ uint8_t css_computed_line_height ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_line_height`](../document.lm2#L25100):**
+**Call shape [`css_computed_line_height`](../document.lm2#L25545):**
 
 ```lm2
 document\css\libcss\css_computed_line_height(input_style input_length input_unit)
@@ -2083,9 +2083,9 @@ document\css\libcss\css_computed_line_height(input_style input_length input_unit
 
 **C implementation:** [computed.c:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-682)
 
-Source: [computed.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-234) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-234) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:234 (libcss: css_computed_line_height)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-234) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:234 (libcss: css_computed_line_height)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-234) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_7b19aecef074f4ec"></a>
@@ -2106,7 +2106,7 @@ uint8_t css_computed_list_style_image ( const css_computed_style * style , lwc_s
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_list_style_image`](../document.lm2#L25394):**
+**Call shape [`css_computed_list_style_image`](../document.lm2#L25839):**
 
 ```lm2
 document\css\libcss\css_computed_list_style_image(input_style input_url)
@@ -2114,9 +2114,9 @@ document\css\libcss\css_computed_list_style_image(input_style input_url)
 
 **C implementation:** [computed.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-460)
 
-Source: [computed.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-187) · [LMX adapter: document.lm2:25381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25381)
+Source: [computed.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-187) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:187 (libcss: css_computed_list_style_image)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-187) · [LMX adapter: document.lm2:25381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25381)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:187 (libcss: css_computed_list_style_image)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-187) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_3feeb693ea11d685"></a>
@@ -2136,7 +2136,7 @@ uint8_t css_computed_list_style_position ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_list_style_position`](../document.lm2#L25976):**
+**Call shape [`css_computed_list_style_position`](../document.lm2#L26418):**
 
 ```lm2
 document\css\libcss\css_computed_list_style_position(input_style)
@@ -2144,9 +2144,9 @@ document\css\libcss\css_computed_list_style_position(input_style)
 
 **C implementation:** [computed.c:1163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1163)
 
-Source: [computed.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-473) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-473) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:473 (libcss: css_computed_list_style_position)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-473) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:473 (libcss: css_computed_list_style_position)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-473) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_5acda1e1e09c6338"></a>
@@ -2166,7 +2166,7 @@ uint8_t css_computed_list_style_type ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_list_style_type`](../document.lm2#L25981):**
+**Call shape [`css_computed_list_style_type`](../document.lm2#L26423):**
 
 ```lm2
 document\css\libcss\css_computed_list_style_type(input_style)
@@ -2174,9 +2174,9 @@ document\css\libcss\css_computed_list_style_type(input_style)
 
 **C implementation:** [computed.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1138)
 
-Source: [computed.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-458) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-458) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:458 (libcss: css_computed_list_style_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-458) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:458 (libcss: css_computed_list_style_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-458) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_d850f76876251c6f"></a>
@@ -2198,7 +2198,7 @@ uint8_t css_computed_margin_bottom ( const css_computed_style * style , css_fixe
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_margin_bottom`](../document.lm2#L25108):**
+**Call shape [`css_computed_margin_bottom`](../document.lm2#L25553):**
 
 ```lm2
 document\css\libcss\css_computed_margin_bottom(input_style input_length input_unit)
@@ -2206,9 +2206,9 @@ document\css\libcss\css_computed_margin_bottom(input_style input_length input_un
 
 **C implementation:** [computed.c:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-712)
 
-Source: [computed.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-254) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-254) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:254 (libcss: css_computed_margin_bottom)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-254) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:254 (libcss: css_computed_margin_bottom)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-254) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_11bf1fa480f71350"></a>
@@ -2230,7 +2230,7 @@ uint8_t css_computed_margin_left ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_margin_left`](../document.lm2#L25116):**
+**Call shape [`css_computed_margin_left`](../document.lm2#L25561):**
 
 ```lm2
 document\css\libcss\css_computed_margin_left(input_style input_length input_unit)
@@ -2238,9 +2238,9 @@ document\css\libcss\css_computed_margin_left(input_style input_length input_unit
 
 **C implementation:** [computed.c:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-718)
 
-Source: [computed.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-258) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-258) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:258 (libcss: css_computed_margin_left)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-258) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:258 (libcss: css_computed_margin_left)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-258) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_427ee470c36d7a2b"></a>
@@ -2262,7 +2262,7 @@ uint8_t css_computed_margin_right ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_margin_right`](../document.lm2#L25124):**
+**Call shape [`css_computed_margin_right`](../document.lm2#L25569):**
 
 ```lm2
 document\css\libcss\css_computed_margin_right(input_style input_length input_unit)
@@ -2270,9 +2270,9 @@ document\css\libcss\css_computed_margin_right(input_style input_length input_uni
 
 **C implementation:** [computed.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-706)
 
-Source: [computed.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-250) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-250) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:250 (libcss: css_computed_margin_right)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-250) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:250 (libcss: css_computed_margin_right)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-250) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_d80a55932e4195f6"></a>
@@ -2294,7 +2294,7 @@ uint8_t css_computed_margin_top ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_margin_top`](../document.lm2#L25132):**
+**Call shape [`css_computed_margin_top`](../document.lm2#L25577):**
 
 ```lm2
 document\css\libcss\css_computed_margin_top(input_style input_length input_unit)
@@ -2302,9 +2302,9 @@ document\css\libcss\css_computed_margin_top(input_style input_length input_unit)
 
 **C implementation:** [computed.c:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-700)
 
-Source: [computed.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-246) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-246) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:246 (libcss: css_computed_margin_top)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-246) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:246 (libcss: css_computed_margin_top)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-246) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_251e5b2d31c3aa2d"></a>
@@ -2326,7 +2326,7 @@ uint8_t css_computed_max_height ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_max_height`](../document.lm2#L25140):**
+**Call shape [`css_computed_max_height`](../document.lm2#L25585):**
 
 ```lm2
 document\css\libcss\css_computed_max_height(input_style input_length input_unit)
@@ -2334,9 +2334,9 @@ document\css\libcss\css_computed_max_height(input_style input_length input_unit)
 
 **C implementation:** [computed.c:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-744)
 
-Source: [computed.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-274) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-274) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:274 (libcss: css_computed_max_height)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-274) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:274 (libcss: css_computed_max_height)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-274) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_21467ef9da445572"></a>
@@ -2358,7 +2358,7 @@ uint8_t css_computed_max_width ( const css_computed_style * style , css_fixed * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_max_width`](../document.lm2#L25148):**
+**Call shape [`css_computed_max_width`](../document.lm2#L25593):**
 
 ```lm2
 document\css\libcss\css_computed_max_width(input_style input_length input_unit)
@@ -2366,9 +2366,9 @@ document\css\libcss\css_computed_max_width(input_style input_length input_unit)
 
 **C implementation:** [computed.c:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-750)
 
-Source: [computed.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-278) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-278) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:278 (libcss: css_computed_max_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-278) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:278 (libcss: css_computed_max_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-278) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_86b67ba2c7176de2"></a>
@@ -2390,7 +2390,7 @@ uint8_t css_computed_min_height ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_min_height`](../document.lm2#L25156):**
+**Call shape [`css_computed_min_height`](../document.lm2#L25601):**
 
 ```lm2
 document\css\libcss\css_computed_min_height(input_style input_length input_unit)
@@ -2398,9 +2398,9 @@ document\css\libcss\css_computed_min_height(input_style input_length input_unit)
 
 **C implementation:** [computed.c:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-844)
 
-Source: [computed.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-319) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-319) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:319 (libcss: css_computed_min_height)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-319) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:319 (libcss: css_computed_min_height)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-319) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_56d680a3572bfb45"></a>
@@ -2422,7 +2422,7 @@ uint8_t css_computed_min_width ( const css_computed_style * style , css_fixed * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_min_width`](../document.lm2#L25164):**
+**Call shape [`css_computed_min_width`](../document.lm2#L25609):**
 
 ```lm2
 document\css\libcss\css_computed_min_width(input_style input_length input_unit)
@@ -2430,9 +2430,9 @@ document\css\libcss\css_computed_min_width(input_style input_length input_unit)
 
 **C implementation:** [computed.c:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-863)
 
-Source: [computed.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-323) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-323) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:323 (libcss: css_computed_min_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-323) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:323 (libcss: css_computed_min_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-323) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_73b45efb3af53c48"></a>
@@ -2453,7 +2453,7 @@ uint8_t css_computed_opacity ( const css_computed_style * style , css_fixed * op
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_opacity`](../document.lm2#L24971):**
+**Call shape [`css_computed_opacity`](../document.lm2#L25416):**
 
 ```lm2
 document\css\libcss\css_computed_opacity(input_style input_opacity)
@@ -2461,9 +2461,9 @@ document\css\libcss\css_computed_opacity(input_style input_opacity)
 
 **C implementation:** [computed.c:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-931)
 
-Source: [computed.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-358) · [LMX adapter: document.lm2:24964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24964)
+Source: [computed.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-358) · [LMX adapter: document.lm2:25409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25409)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:358 (libcss: css_computed_opacity)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-358) · [LMX adapter: document.lm2:24964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24964)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:358 (libcss: css_computed_opacity)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-358) · [LMX adapter: document.lm2:25409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25409)
 
 
 <a id="method-capi_2149a281cbf7803f"></a>
@@ -2484,7 +2484,7 @@ uint8_t css_computed_order ( const css_computed_style * style , int32_t * order 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_order`](../document.lm2#L25310):**
+**Call shape [`css_computed_order`](../document.lm2#L25755):**
 
 ```lm2
 document\css\libcss\css_computed_order(input_style input_order)
@@ -2492,9 +2492,9 @@ document\css\libcss\css_computed_order(input_style input_order)
 
 **C implementation:** [computed.c:1248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1248)
 
-Source: [computed.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-527) · [LMX adapter: document.lm2:25303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25303)
+Source: [computed.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-527) · [LMX adapter: document.lm2:25748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25748)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:527 (libcss: css_computed_order)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-527) · [LMX adapter: document.lm2:25303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25303)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:527 (libcss: css_computed_order)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-527) · [LMX adapter: document.lm2:25748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25748)
 
 
 <a id="method-capi_d524ffb05f9a8af6"></a>
@@ -2515,7 +2515,7 @@ uint8_t css_computed_orphans ( const css_computed_style * style , int32_t * orph
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_orphans`](../document.lm2#L25321):**
+**Call shape [`css_computed_orphans`](../document.lm2#L25766):**
 
 ```lm2
 document\css\libcss\css_computed_orphans(input_style input_orphans)
@@ -2523,9 +2523,9 @@ document\css\libcss\css_computed_orphans(input_style input_orphans)
 
 **C implementation:** [computed.c:1188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1188)
 
-Source: [computed.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-488) · [LMX adapter: document.lm2:25314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25314)
+Source: [computed.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-488) · [LMX adapter: document.lm2:25759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25759)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:488 (libcss: css_computed_orphans)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-488) · [LMX adapter: document.lm2:25314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25314)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:488 (libcss: css_computed_orphans)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-488) · [LMX adapter: document.lm2:25759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25759)
 
 
 <a id="method-capi_03bd466568cbad08"></a>
@@ -2546,7 +2546,7 @@ uint8_t css_computed_outline_color ( const css_computed_style * style , css_colo
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_outline_color`](../document.lm2#L24919):**
+**Call shape [`css_computed_outline_color`](../document.lm2#L25364):**
 
 ```lm2
 document\css\libcss\css_computed_outline_color(input_style input_color)
@@ -2554,9 +2554,9 @@ document\css\libcss\css_computed_outline_color(input_style input_color)
 
 **C implementation:** [computed.c:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-345)
 
-Source: [computed.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-119) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
+Source: [computed.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-119) · [LMX adapter: document.lm2:25315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25315)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:119 (libcss: css_computed_outline_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-119) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:119 (libcss: css_computed_outline_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-119) · [LMX adapter: document.lm2:25315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25315)
 
 
 <a id="method-capi_f4337afff33c482a"></a>
@@ -2576,7 +2576,7 @@ uint8_t css_computed_outline_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_outline_style`](../document.lm2#L25986):**
+**Call shape [`css_computed_outline_style`](../document.lm2#L26428):**
 
 ```lm2
 document\css\libcss\css_computed_outline_style(input_style)
@@ -2584,9 +2584,9 @@ document\css\libcss\css_computed_outline_style(input_style)
 
 **C implementation:** [computed.c:1143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1143)
 
-Source: [computed.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-461) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-461) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:461 (libcss: css_computed_outline_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-461) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:461 (libcss: css_computed_outline_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-461) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_51fa364151477df3"></a>
@@ -2608,7 +2608,7 @@ uint8_t css_computed_outline_width ( const css_computed_style * style , css_fixe
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_outline_width`](../document.lm2#L25172):**
+**Call shape [`css_computed_outline_width`](../document.lm2#L25617):**
 
 ```lm2
 document\css\libcss\css_computed_outline_width(input_style input_length input_unit)
@@ -2616,9 +2616,9 @@ document\css\libcss\css_computed_outline_width(input_style input_length input_un
 
 **C implementation:** [computed.c:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-351)
 
-Source: [computed.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-122) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-122) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:122 (libcss: css_computed_outline_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-122) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:122 (libcss: css_computed_outline_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-122) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_14a1395eb7095fc1"></a>
@@ -2638,7 +2638,7 @@ uint8_t css_computed_overflow_x ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_overflow_x`](../document.lm2#L25991):**
+**Call shape [`css_computed_overflow_x`](../document.lm2#L26433):**
 
 ```lm2
 document\css\libcss\css_computed_overflow_x(input_style)
@@ -2646,9 +2646,9 @@ document\css\libcss\css_computed_overflow_x(input_style)
 
 **C implementation:** [computed.c:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-916)
 
-Source: [computed.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-349) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-349) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:349 (libcss: css_computed_overflow_x)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-349) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:349 (libcss: css_computed_overflow_x)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-349) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_4d00ac3da1001fdf"></a>
@@ -2668,7 +2668,7 @@ uint8_t css_computed_overflow_y ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_overflow_y`](../document.lm2#L25996):**
+**Call shape [`css_computed_overflow_y`](../document.lm2#L26438):**
 
 ```lm2
 document\css\libcss\css_computed_overflow_y(input_style)
@@ -2676,9 +2676,9 @@ document\css\libcss\css_computed_overflow_y(input_style)
 
 **C implementation:** [computed.c:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-921)
 
-Source: [computed.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-352) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-352) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:352 (libcss: css_computed_overflow_y)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-352) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:352 (libcss: css_computed_overflow_y)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-352) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_ea28883186608fb6"></a>
@@ -2700,7 +2700,7 @@ uint8_t css_computed_padding_bottom ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_padding_bottom`](../document.lm2#L25180):**
+**Call shape [`css_computed_padding_bottom`](../document.lm2#L25625):**
 
 ```lm2
 document\css\libcss\css_computed_padding_bottom(input_style input_length input_unit)
@@ -2708,9 +2708,9 @@ document\css\libcss\css_computed_padding_bottom(input_style input_length input_u
 
 **C implementation:** [computed.c:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-904)
 
-Source: [computed.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-341) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-341) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:341 (libcss: css_computed_padding_bottom)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-341) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:341 (libcss: css_computed_padding_bottom)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-341) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_157eff0bf3c8a666"></a>
@@ -2732,7 +2732,7 @@ uint8_t css_computed_padding_left ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_padding_left`](../document.lm2#L25188):**
+**Call shape [`css_computed_padding_left`](../document.lm2#L25633):**
 
 ```lm2
 document\css\libcss\css_computed_padding_left(input_style input_length input_unit)
@@ -2740,9 +2740,9 @@ document\css\libcss\css_computed_padding_left(input_style input_length input_uni
 
 **C implementation:** [computed.c:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-910)
 
-Source: [computed.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-345) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-345) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:345 (libcss: css_computed_padding_left)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-345) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:345 (libcss: css_computed_padding_left)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-345) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_a47d359787ba5b78"></a>
@@ -2764,7 +2764,7 @@ uint8_t css_computed_padding_right ( const css_computed_style * style , css_fixe
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_padding_right`](../document.lm2#L25196):**
+**Call shape [`css_computed_padding_right`](../document.lm2#L25641):**
 
 ```lm2
 document\css\libcss\css_computed_padding_right(input_style input_length input_unit)
@@ -2772,9 +2772,9 @@ document\css\libcss\css_computed_padding_right(input_style input_length input_un
 
 **C implementation:** [computed.c:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-898)
 
-Source: [computed.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-337) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-337) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:337 (libcss: css_computed_padding_right)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-337) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:337 (libcss: css_computed_padding_right)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-337) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_5b0c98a5cfe15718"></a>
@@ -2796,7 +2796,7 @@ uint8_t css_computed_padding_top ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_padding_top`](../document.lm2#L25204):**
+**Call shape [`css_computed_padding_top`](../document.lm2#L25649):**
 
 ```lm2
 document\css\libcss\css_computed_padding_top(input_style input_length input_unit)
@@ -2804,9 +2804,9 @@ document\css\libcss\css_computed_padding_top(input_style input_length input_unit
 
 **C implementation:** [computed.c:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-892)
 
-Source: [computed.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-333) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-333) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:333 (libcss: css_computed_padding_top)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-333) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:333 (libcss: css_computed_padding_top)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-333) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_e373f21ebf9cd16c"></a>
@@ -2826,7 +2826,7 @@ uint8_t css_computed_page_break_after ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_page_break_after`](../document.lm2#L26001):**
+**Call shape [`css_computed_page_break_after`](../document.lm2#L26443):**
 
 ```lm2
 document\css\libcss\css_computed_page_break_after(input_style)
@@ -2834,9 +2834,9 @@ document\css\libcss\css_computed_page_break_after(input_style)
 
 **C implementation:** [computed.c:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1173)
 
-Source: [computed.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-479) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-479) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:479 (libcss: css_computed_page_break_after)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-479) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:479 (libcss: css_computed_page_break_after)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-479) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_daecb92acb9cc04b"></a>
@@ -2856,7 +2856,7 @@ uint8_t css_computed_page_break_before ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_page_break_before`](../document.lm2#L26006):**
+**Call shape [`css_computed_page_break_before`](../document.lm2#L26448):**
 
 ```lm2
 document\css\libcss\css_computed_page_break_before(input_style)
@@ -2864,9 +2864,9 @@ document\css\libcss\css_computed_page_break_before(input_style)
 
 **C implementation:** [computed.c:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1178)
 
-Source: [computed.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-482) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-482) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:482 (libcss: css_computed_page_break_before)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-482) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:482 (libcss: css_computed_page_break_before)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-482) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_85d1ac9ba3169d73"></a>
@@ -2886,7 +2886,7 @@ uint8_t css_computed_page_break_inside ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_page_break_inside`](../document.lm2#L26011):**
+**Call shape [`css_computed_page_break_inside`](../document.lm2#L26453):**
 
 ```lm2
 document\css\libcss\css_computed_page_break_inside(input_style)
@@ -2894,9 +2894,9 @@ document\css\libcss\css_computed_page_break_inside(input_style)
 
 **C implementation:** [computed.c:1183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1183)
 
-Source: [computed.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-485) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-485) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:485 (libcss: css_computed_page_break_inside)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-485) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:485 (libcss: css_computed_page_break_inside)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-485) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_3608aea2c7af298e"></a>
@@ -2916,7 +2916,7 @@ uint8_t css_computed_position ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_position`](../document.lm2#L26016):**
+**Call shape [`css_computed_position`](../document.lm2#L26458):**
 
 ```lm2
 document\css\libcss\css_computed_position(input_style)
@@ -2924,9 +2924,9 @@ document\css\libcss\css_computed_position(input_style)
 
 **C implementation:** [computed.c:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-926)
 
-Source: [computed.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-355) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-355) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:355 (libcss: css_computed_position)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-355) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:355 (libcss: css_computed_position)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-355) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_168e069844c55cc9"></a>
@@ -2947,7 +2947,7 @@ uint8_t css_computed_quotes ( const css_computed_style * style , lwc_string * * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_quotes`](../document.lm2#L25418):**
+**Call shape [`css_computed_quotes`](../document.lm2#L25863):**
 
 ```lm2
 document\css\libcss\css_computed_quotes(input_style input_quotes)
@@ -2955,9 +2955,9 @@ document\css\libcss\css_computed_quotes(input_style input_quotes)
 
 **C implementation:** [computed.c:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-466)
 
-Source: [computed.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-191) · [LMX adapter: document.lm2:25410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25410)
+Source: [computed.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-191) · [LMX adapter: document.lm2:25855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25855)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:191 (libcss: css_computed_quotes)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-191) · [LMX adapter: document.lm2:25410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25410)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:191 (libcss: css_computed_quotes)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-191) · [LMX adapter: document.lm2:25855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25855)
 
 
 <a id="method-capi_0d0092a1c6adbca3"></a>
@@ -2979,7 +2979,7 @@ uint8_t css_computed_right ( const css_computed_style * style , css_fixed * leng
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_right`](../document.lm2#L25211):**
+**Call shape [`css_computed_right`](../document.lm2#L25656):**
 
 ```lm2
 document\css\libcss\css_computed_right(input_style input_length input_unit)
@@ -2987,9 +2987,9 @@ document\css\libcss\css_computed_right(input_style input_length input_unit)
 
 **C implementation:** [computed.c:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-511)
 
-Source: [computed.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-199) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-199) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:199 (libcss: css_computed_right)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-199) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:199 (libcss: css_computed_right)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-199) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_77daa26727cc4206"></a>
@@ -3011,7 +3011,7 @@ uint8_t css_computed_row_gap ( const css_computed_style * style , css_fixed * le
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_row_gap`](../document.lm2#L25218):**
+**Call shape [`css_computed_row_gap`](../document.lm2#L25663):**
 
 ```lm2
 document\css\libcss\css_computed_row_gap(input_style input_length input_unit)
@@ -3019,9 +3019,9 @@ document\css\libcss\css_computed_row_gap(input_style input_length input_unit)
 
 **C implementation:** [computed.c:1004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1004)
 
-Source: [computed.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-423) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-423) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:423 (libcss: css_computed_row_gap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-423) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:423 (libcss: css_computed_row_gap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-423) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_132ec53bd8cd6762"></a>
@@ -3042,7 +3042,7 @@ uint8_t css_computed_stroke_opacity ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_stroke_opacity`](../document.lm2#L24982):**
+**Call shape [`css_computed_stroke_opacity`](../document.lm2#L25427):**
 
 ```lm2
 document\css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity)
@@ -3050,9 +3050,9 @@ document\css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity
 
 **C implementation:** [computed.c:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-943)
 
-Source: [computed.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-366) · [LMX adapter: document.lm2:24975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24975)
+Source: [computed.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-366) · [LMX adapter: document.lm2:25420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25420)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:366 (libcss: css_computed_stroke_opacity)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-366) · [LMX adapter: document.lm2:24975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24975)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:366 (libcss: css_computed_stroke_opacity)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-366) · [LMX adapter: document.lm2:25420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25420)
 
 
 <a id="method-capi_3ea89517dc21e917"></a>
@@ -3077,7 +3077,7 @@ css_error css_computed_style_compose ( const css_computed_style * restrict paren
 
 **Result:** CSS_OK on success, appropriate error otherwise.
 
-**Call shape [`css_computed_style_compose`](../document.lm2#L24776):**
+**Call shape [`css_computed_style_compose`](../document.lm2#L25221):**
 
 ```lm2
 document\css\libcss\css_computed_style_compose(input_parent input_child input_unit_ctx input_result)
@@ -3092,9 +3092,9 @@ pre: `parent` is a fully composed style (thus has no inherited properties)
 
 **C implementation:** [computed.c:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-296)
 
-Source: [computed.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-283) · [computed.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-82) · [LMX adapter: document.lm2:24762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24762) · [computed.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-283)
+Source: [computed.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-283) · [computed.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-82) · [LMX adapter: document.lm2:25208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25208) · [computed.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-283)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:82 (libcss: css_computed_style_compose)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-82) · [LMX adapter: document.lm2:24762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24762)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:82 (libcss: css_computed_style_compose)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-82) · [LMX adapter: document.lm2:25208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25208)
 
 
 <a id="method-capi_e1188fc0ff751cdc"></a>
@@ -3116,7 +3116,7 @@ css_error css_computed_style_destroy ( css_computed_style * style )
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_computed_style_destroy`](../document.lm2#L26112):**
+**Call shape [`css_computed_style_destroy`](../document.lm2#L26554):**
 
 ```lm2
 document\css\libcss\css_computed_style_destroy(input_style)
@@ -3124,9 +3124,9 @@ document\css\libcss\css_computed_style_destroy(input_style)
 
 **C implementation:** [computed.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-107)
 
-Source: [computed.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-101) · [computed.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-80) · [LMX adapter: document.lm2:26105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26105)
+Source: [computed.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-101) · [computed.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-80) · [LMX adapter: document.lm2:26547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26547)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:80 (libcss: css_computed_style_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-80) · [LMX adapter: document.lm2:26105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26105)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:80 (libcss: css_computed_style_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-80) · [LMX adapter: document.lm2:26547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26547)
 
 
 <a id="method-capi_441e9ecffe40cfe9"></a>
@@ -3146,7 +3146,7 @@ uint8_t css_computed_table_layout ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_table_layout`](../document.lm2#L26021):**
+**Call shape [`css_computed_table_layout`](../document.lm2#L26463):**
 
 ```lm2
 document\css\libcss\css_computed_table_layout(input_style)
@@ -3154,9 +3154,9 @@ document\css\libcss\css_computed_table_layout(input_style)
 
 **C implementation:** [computed.c:1148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1148)
 
-Source: [computed.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-464) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-464) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:464 (libcss: css_computed_table_layout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-464) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:464 (libcss: css_computed_table_layout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-464) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_89fa87ae5ebce5b1"></a>
@@ -3176,7 +3176,7 @@ uint8_t css_computed_text_align ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_text_align`](../document.lm2#L26026):**
+**Call shape [`css_computed_text_align`](../document.lm2#L26468):**
 
 ```lm2
 document\css\libcss\css_computed_text_align(input_style)
@@ -3184,9 +3184,9 @@ document\css\libcss\css_computed_text_align(input_style)
 
 **C implementation:** [computed.c:1168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1168)
 
-Source: [computed.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-476) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-476) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:476 (libcss: css_computed_text_align)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-476) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:476 (libcss: css_computed_text_align)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-476) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_8b6397b6cfb44710"></a>
@@ -3206,7 +3206,7 @@ uint8_t css_computed_text_decoration ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_text_decoration`](../document.lm2#L26031):**
+**Call shape [`css_computed_text_decoration`](../document.lm2#L26473):**
 
 ```lm2
 document\css\libcss\css_computed_text_decoration(input_style)
@@ -3214,9 +3214,9 @@ document\css\libcss\css_computed_text_decoration(input_style)
 
 **C implementation:** [computed.c:1102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1102)
 
-Source: [computed.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-436) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-436) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:436 (libcss: css_computed_text_decoration)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-436) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:436 (libcss: css_computed_text_decoration)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-436) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_16ed1c995a3faf6f"></a>
@@ -3238,7 +3238,7 @@ uint8_t css_computed_text_indent ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_text_indent`](../document.lm2#L25226):**
+**Call shape [`css_computed_text_indent`](../document.lm2#L25671):**
 
 ```lm2
 document\css\libcss\css_computed_text_indent(input_style input_length input_unit)
@@ -3246,9 +3246,9 @@ document\css\libcss\css_computed_text_indent(input_style input_length input_unit
 
 **C implementation:** [computed.c:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-954)
 
-Source: [computed.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-373) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-373) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:373 (libcss: css_computed_text_indent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-373) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:373 (libcss: css_computed_text_indent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-373) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_5b10913bf6b5f5a0"></a>
@@ -3268,7 +3268,7 @@ uint8_t css_computed_text_transform ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_text_transform`](../document.lm2#L26036):**
+**Call shape [`css_computed_text_transform`](../document.lm2#L26478):**
 
 ```lm2
 document\css\libcss\css_computed_text_transform(input_style)
@@ -3276,9 +3276,9 @@ document\css\libcss\css_computed_text_transform(input_style)
 
 **C implementation:** [computed.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-949)
 
-Source: [computed.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-370) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-370) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:370 (libcss: css_computed_text_transform)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-370) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:370 (libcss: css_computed_text_transform)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-370) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_853c7b6b9ea19a1f"></a>
@@ -3300,7 +3300,7 @@ uint8_t css_computed_top ( const css_computed_style * style , css_fixed * length
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_top`](../document.lm2#L25233):**
+**Call shape [`css_computed_top`](../document.lm2#L25678):**
 
 ```lm2
 document\css\libcss\css_computed_top(input_style input_length input_unit)
@@ -3308,9 +3308,9 @@ document\css\libcss\css_computed_top(input_style input_length input_unit)
 
 **C implementation:** [computed.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-472)
 
-Source: [computed.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-195) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-195) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:195 (libcss: css_computed_top)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-195) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:195 (libcss: css_computed_top)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-195) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_cccaefa3af2bbf9c"></a>
@@ -3330,7 +3330,7 @@ uint8_t css_computed_unicode_bidi ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_unicode_bidi`](../document.lm2#L26041):**
+**Call shape [`css_computed_unicode_bidi`](../document.lm2#L26483):**
 
 ```lm2
 document\css\libcss\css_computed_unicode_bidi(input_style)
@@ -3338,9 +3338,9 @@ document\css\libcss\css_computed_unicode_bidi(input_style)
 
 **C implementation:** [computed.c:1153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1153)
 
-Source: [computed.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-467) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-467) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:467 (libcss: css_computed_unicode_bidi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-467) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:467 (libcss: css_computed_unicode_bidi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-467) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_cc009cefda557394"></a>
@@ -3362,7 +3362,7 @@ uint8_t css_computed_vertical_align ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_vertical_align`](../document.lm2#L25241):**
+**Call shape [`css_computed_vertical_align`](../document.lm2#L25686):**
 
 ```lm2
 document\css\libcss\css_computed_vertical_align(input_style input_length input_unit)
@@ -3370,9 +3370,9 @@ document\css\libcss\css_computed_vertical_align(input_style input_length input_u
 
 **C implementation:** [computed.c:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-412)
 
-Source: [computed.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-155) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-155) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:155 (libcss: css_computed_vertical_align)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-155) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:155 (libcss: css_computed_vertical_align)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-155) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_98aec801991de0e3"></a>
@@ -3392,7 +3392,7 @@ uint8_t css_computed_visibility ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_visibility`](../document.lm2#L26046):**
+**Call shape [`css_computed_visibility`](../document.lm2#L26488):**
 
 ```lm2
 document\css\libcss\css_computed_visibility(input_style)
@@ -3412,9 +3412,9 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [computed.c:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1158)
 
-Source: [computed.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-470) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-470) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:470 (libcss: css_computed_visibility)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-470) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:470 (libcss: css_computed_visibility)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-470) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_bc15e74a25dbe04c"></a>
@@ -3434,7 +3434,7 @@ uint8_t css_computed_white_space ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_white_space`](../document.lm2#L26051):**
+**Call shape [`css_computed_white_space`](../document.lm2#L26493):**
 
 ```lm2
 document\css\libcss\css_computed_white_space(input_style)
@@ -3442,9 +3442,9 @@ document\css\libcss\css_computed_white_space(input_style)
 
 **C implementation:** [computed.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-960)
 
-Source: [computed.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-377) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-377) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:377 (libcss: css_computed_white_space)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-377) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:377 (libcss: css_computed_white_space)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-377) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_637bcd8095608069"></a>
@@ -3465,7 +3465,7 @@ uint8_t css_computed_widows ( const css_computed_style * style , int32_t * widow
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_widows`](../document.lm2#L25332):**
+**Call shape [`css_computed_widows`](../document.lm2#L25777):**
 
 ```lm2
 document\css\libcss\css_computed_widows(input_style input_widows)
@@ -3473,9 +3473,9 @@ document\css\libcss\css_computed_widows(input_style input_widows)
 
 **C implementation:** [computed.c:1194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1194)
 
-Source: [computed.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-492) · [LMX adapter: document.lm2:25325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25325)
+Source: [computed.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-492) · [LMX adapter: document.lm2:25770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25770)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:492 (libcss: css_computed_widows)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-492) · [LMX adapter: document.lm2:25325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25325)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:492 (libcss: css_computed_widows)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-492) · [LMX adapter: document.lm2:25770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25770)
 
 
 <a id="method-capi_596a5dc5062839e0"></a>
@@ -3497,7 +3497,7 @@ uint8_t css_computed_width ( const css_computed_style * style , css_fixed * leng
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_width`](../document.lm2#L25248):**
+**Call shape [`css_computed_width`](../document.lm2#L25693):**
 
 ```lm2
 document\css\libcss\css_computed_width(input_style input_length input_unit)
@@ -3505,9 +3505,9 @@ document\css\libcss\css_computed_width(input_style input_length input_unit)
 
 **C implementation:** [computed.c:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-807)
 
-Source: [computed.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-304) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-304) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:304 (libcss: css_computed_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-304) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:304 (libcss: css_computed_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-304) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_e0caeb8b00940f70"></a>
@@ -3532,7 +3532,7 @@ uint8_t css_computed_width_px ( const css_computed_style * style , const css_uni
 
 **Result:** CSS_WIDTH_SET or CSS_WIDTH_AUTO.
 
-**Call shape [`css_computed_width_px`](../document.lm2#L24865):**
+**Call shape [`css_computed_width_px`](../document.lm2#L25310):**
 
 ```lm2
 document\css\libcss\css_computed_width_px(input_style input_unit_ctx input_available_px input_px_out)
@@ -3563,9 +3563,9 @@ This will resolve `calc()` expressions to used values.
 
 **C implementation:** [computed.c:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-756)
 
-Source: [computed.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-282) · [LMX adapter: document.lm2:24852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24852) · [computed.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-298) · [LMX adapter: document.lm2:24852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24852)
+Source: [computed.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-282) · [LMX adapter: document.lm2:25297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25297) · [computed.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-298) · [LMX adapter: document.lm2:25297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25297)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:298 (libcss: css_computed_width_px)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-298) · [LMX adapter: document.lm2:24852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24852)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:298 (libcss: css_computed_width_px)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-298) · [LMX adapter: document.lm2:25297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25297)
 
 
 <a id="method-capi_45aac5a3de0e3522"></a>
@@ -3587,7 +3587,7 @@ uint8_t css_computed_word_spacing ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_word_spacing`](../document.lm2#L25256):**
+**Call shape [`css_computed_word_spacing`](../document.lm2#L25701):**
 
 ```lm2
 document\css\libcss\css_computed_word_spacing(input_style input_length input_unit)
@@ -3595,9 +3595,9 @@ document\css\libcss\css_computed_word_spacing(input_style input_length input_uni
 
 **C implementation:** [computed.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-371)
 
-Source: [computed.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-131) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+Source: [computed.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-131) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:131 (libcss: css_computed_word_spacing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-131) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:131 (libcss: css_computed_word_spacing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-131) · [LMX adapter: document.lm2:25432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25432)
 
 
 <a id="method-capi_2075d58ced58983f"></a>
@@ -3617,7 +3617,7 @@ uint8_t css_computed_writing_mode ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_writing_mode`](../document.lm2#L26056):**
+**Call shape [`css_computed_writing_mode`](../document.lm2#L26498):**
 
 ```lm2
 document\css\libcss\css_computed_writing_mode(input_style)
@@ -3625,9 +3625,9 @@ document\css\libcss\css_computed_writing_mode(input_style)
 
 **C implementation:** [computed.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-377)
 
-Source: [computed.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-313) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+Source: [computed.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-313) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:313 (libcss: css_computed_writing_mode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-313) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:313 (libcss: css_computed_writing_mode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-313) · [LMX adapter: document.lm2:26268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26268)
 
 
 <a id="method-capi_baf343d3301bd45c"></a>
@@ -3648,7 +3648,7 @@ uint8_t css_computed_z_index ( const css_computed_style * style , int32_t * z_in
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_z_index`](../document.lm2#L25343):**
+**Call shape [`css_computed_z_index`](../document.lm2#L25788):**
 
 ```lm2
 document\css\libcss\css_computed_z_index(input_style input_z_index)
@@ -3656,9 +3656,9 @@ document\css\libcss\css_computed_z_index(input_style input_z_index)
 
 **C implementation:** [computed.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-694)
 
-Source: [computed.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-242) · [LMX adapter: document.lm2:25336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25336)
+Source: [computed.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-242) · [LMX adapter: document.lm2:25781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25781)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:242 (libcss: css_computed_z_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-242) · [LMX adapter: document.lm2:25336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25336)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:242 (libcss: css_computed_z_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-242) · [LMX adapter: document.lm2:25781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25781)
 
 
 <a id="method-capi_baa366239306685c"></a>
@@ -3679,15 +3679,15 @@ static inline css_fixed css_divide_fixed ( const css_fixed x , const css_fixed y
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_divide_fixed`](../document.lm2#L24461):**
+**Call shape [`css_divide_fixed`](../document.lm2#L24859):**
 
 ```lm2
 document\css\libcss\css_divide_fixed(input_x input_y)
 ```
 
-**Implementation in header:** [fpmath.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-55) · [LMX adapter: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24448)
+**Implementation in header:** [fpmath.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-55) · [LMX adapter: document.lm2:24847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24847)
 
-Source: [fpmath.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-55) · [LMX adapter: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24448)
+Source: [fpmath.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-55) · [LMX adapter: document.lm2:24847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24847)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3711,7 +3711,7 @@ const char * css_error_to_string ( css_error error )
 
 **Result:** Pointer to string representation of error, or NULL if unknown.
 
-**Call shape [`css_error_to_string`](../document.lm2#L24565):**
+**Call shape [`css_error_to_string`](../document.lm2#L24975):**
 
 ```lm2
 document\css\libcss\css_error_to_string(input_error)
@@ -3726,7 +3726,7 @@ Convert a LibCSS error code to a string
 
 **C implementation:** [errors.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Futils%2Ferrors.c&lang=en#line-18)
 
-Source: [errors.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Futils%2Ferrors.c&lang=en#line-12) · [errors.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ferrors.h&lang=en#line-32) · [LMX adapter: document.lm2:24558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24558) · [errors.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ferrors.h&lang=en#line-33) · [LMX adapter: document.lm2:24558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24558)
+Source: [errors.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Futils%2Ferrors.c&lang=en#line-12) · [errors.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ferrors.h&lang=en#line-32) · [LMX adapter: document.lm2:24968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24968) · [errors.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ferrors.h&lang=en#line-33) · [LMX adapter: document.lm2:24968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24968)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3748,15 +3748,15 @@ static inline css_fixed css_float_to_fixed ( const float a )
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_float_to_fixed`](../document.lm2#L24483):**
+**Call shape [`css_float_to_fixed`](../document.lm2#L24881):**
 
 ```lm2
 document\css\libcss\css_float_to_fixed(input_a)
 ```
 
-**Implementation in header:** [fpmath.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-94) · [LMX adapter: document.lm2:24478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24478)
+**Implementation in header:** [fpmath.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-94) · [LMX adapter: document.lm2:24876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24876)
 
-Source: [fpmath.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-94) · [LMX adapter: document.lm2:24478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24478)
+Source: [fpmath.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-94) · [LMX adapter: document.lm2:24876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24876)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3782,7 +3782,7 @@ css_error css_font_face_count_srcs ( const css_font_face * font_face , uint32_t 
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters.
 
-**Call shape [`css_font_face_count_srcs`](../document.lm2#L25457):**
+**Call shape [`css_font_face_count_srcs`](../document.lm2#L25902):**
 
 ```lm2
 document\css\libcss\css_font_face_count_srcs(input_font_face input_count)
@@ -3802,7 +3802,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 **C implementation:** [font_face.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-152)
 
-Source: [font_face.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-144) · [font_face.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-60) · [LMX adapter: document.lm2:25448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25448)
+Source: [font_face.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-144) · [font_face.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-60) · [LMX adapter: document.lm2:25893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25893)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3826,7 +3826,7 @@ uint8_t css_font_face_font_style ( const css_font_face * font_face )
 
 **Result:** The style, as a css_font_style_e
 
-**Call shape [`css_font_face_font_style`](../document.lm2#L26069):**
+**Call shape [`css_font_face_font_style`](../document.lm2#L26511):**
 
 ```lm2
 document\css\libcss\css_font_face_font_style(input_font_face)
@@ -3834,7 +3834,7 @@ document\css\libcss\css_font_face_font_style(input_font_face)
 
 **C implementation:** [font_face.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-128)
 
-Source: [font_face.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-122) · [font_face.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-72) · [LMX adapter: document.lm2:26061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26061) · [font_face.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-122)
+Source: [font_face.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-122) · [font_face.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-72) · [LMX adapter: document.lm2:26503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26503) · [font_face.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-122)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3858,7 +3858,7 @@ uint8_t css_font_face_font_weight ( const css_font_face * font_face )
 
 **Result:** The style, as a css_font_weight_e
 
-**Call shape [`css_font_face_font_weight`](../document.lm2#L26077):**
+**Call shape [`css_font_face_font_weight`](../document.lm2#L26519):**
 
 ```lm2
 document\css\libcss\css_font_face_font_weight(input_font_face)
@@ -3866,7 +3866,7 @@ document\css\libcss\css_font_face_font_weight(input_font_face)
 
 **C implementation:** [font_face.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-139)
 
-Source: [font_face.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-133) · [font_face.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-73) · [LMX adapter: document.lm2:26061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26061) · [font_face.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-133)
+Source: [font_face.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-133) · [font_face.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-73) · [LMX adapter: document.lm2:26503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26503) · [font_face.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-133)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3892,7 +3892,7 @@ css_error css_font_face_get_font_family ( const css_font_face * font_face , lwc_
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters.
 
-**Call shape [`css_font_face_get_font_family`](../document.lm2#L25443):**
+**Call shape [`css_font_face_get_font_family`](../document.lm2#L25888):**
 
 ```lm2
 document\css\libcss\css_font_face_get_font_family(input_font_face input_font_family)
@@ -3900,7 +3900,7 @@ document\css\libcss\css_font_face_get_font_family(input_font_face input_font_fam
 
 **C implementation:** [font_face.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-111)
 
-Source: [font_face.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-103) · [font_face.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-56) · [LMX adapter: document.lm2:25434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25434) · [font_face.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-103)
+Source: [font_face.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-103) · [font_face.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-56) · [LMX adapter: document.lm2:25879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25879) · [font_face.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-103)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3927,7 +3927,7 @@ css_error css_font_face_get_src ( const css_font_face * font_face , uint32_t ind
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters.
 
-**Call shape [`css_font_face_get_src`](../document.lm2#L25489):**
+**Call shape [`css_font_face_get_src`](../document.lm2#L25934):**
 
 ```lm2
 document\css\libcss\css_font_face_get_src(input_font_face input_index input_src)
@@ -3935,7 +3935,7 @@ document\css\libcss\css_font_face_get_src(input_font_face input_index input_src)
 
 **C implementation:** [font_face.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-171)
 
-Source: [font_face.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-162) · [font_face.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-62) · [LMX adapter: document.lm2:25478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25478) · [font_face.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-177)
+Source: [font_face.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-162) · [font_face.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-62) · [LMX adapter: document.lm2:25923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25923) · [font_face.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-177)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3959,7 +3959,7 @@ css_font_face_format css_font_face_src_format ( const css_font_face_src * src )
 
 **Result:** The format, if specified
 
-**Call shape [`css_font_face_src_format`](../document.lm2#L26089):**
+**Call shape [`css_font_face_src_format`](../document.lm2#L26531):**
 
 ```lm2
 document\css\libcss\css_font_face_src_format(input_src)
@@ -3967,7 +3967,7 @@ document\css\libcss\css_font_face_src_format(input_src)
 
 **C implementation:** [font_face.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-223)
 
-Source: [font_face.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-217) · [font_face.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-70) · [LMX adapter: document.lm2:26082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26082)
+Source: [font_face.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-217) · [font_face.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-70) · [LMX adapter: document.lm2:26524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26524)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3993,7 +3993,7 @@ css_error css_font_face_src_get_location ( const css_font_face_src * src , lwc_s
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters.
 
-**Call shape [`css_font_face_src_get_location`](../document.lm2#L25473):**
+**Call shape [`css_font_face_src_get_location`](../document.lm2#L25918):**
 
 ```lm2
 document\css\libcss\css_font_face_src_get_location(input_src input_location)
@@ -4010,7 +4010,7 @@ from css_font_face_src_format.
 
 **C implementation:** [font_face.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-194)
 
-Source: [font_face.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-182) · [font_face.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-65) · [LMX adapter: document.lm2:25462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25462) · [font_face.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-182)
+Source: [font_face.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-182) · [font_face.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-65) · [LMX adapter: document.lm2:25907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25907) · [font_face.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-182)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -4034,7 +4034,7 @@ css_font_face_location_type css_font_face_src_location_type ( const css_font_fac
 
 **Result:** The location type
 
-**Call shape [`css_font_face_src_location_type`](../document.lm2#L26100):**
+**Call shape [`css_font_face_src_location_type`](../document.lm2#L26542):**
 
 ```lm2
 document\css\libcss\css_font_face_src_location_type(input_src)
@@ -4042,7 +4042,7 @@ document\css\libcss\css_font_face_src_location_type(input_src)
 
 **C implementation:** [font_face.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-211)
 
-Source: [font_face.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-205) · [font_face.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-68) · [LMX adapter: document.lm2:26093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26093)
+Source: [font_face.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-205) · [font_face.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-68) · [LMX adapter: document.lm2:26535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26535)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -4064,15 +4064,15 @@ static inline css_fixed css_int_to_fixed ( const int a )
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_int_to_fixed`](../document.lm2#L24493):**
+**Call shape [`css_int_to_fixed`](../document.lm2#L24891):**
 
 ```lm2
 document\css\libcss\css_int_to_fixed(input_a)
 ```
 
-**Implementation in header:** [fpmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-81) · [LMX adapter: document.lm2:24488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24488)
+**Implementation in header:** [fpmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-81) · [LMX adapter: document.lm2:24886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24886)
 
-Source: [fpmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-81) · [LMX adapter: document.lm2:24488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24488)
+Source: [fpmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-81) · [LMX adapter: document.lm2:24886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24886)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -4101,7 +4101,7 @@ css_error css_libcss_node_data_handler ( css_select_handler * handler , css_node
 
 **Result:** CSS_OK on success, or appropriate error otherwise
 
-**Call shape [`css_libcss_node_data_handler`](../document.lm2#L25675):**
+**Call shape [`css_libcss_node_data_handler`](../document.lm2#L26117):**
 
 ```lm2
 document\css\libcss\css_libcss_node_data_handler(input_handler input_action input_pw input_node input_clone_node input_libcss_node_data)
@@ -4132,9 +4132,9 @@ Exported function documented in public select.h header.
 
 **C implementation:** [select.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-184)
 
-Source: [select.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-183) · [select.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-171) · [LMX adapter: document.lm2:25658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25658) · [select.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-198) · [LMX adapter: document.lm2:25658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25658)
+Source: [select.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-183) · [select.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-171) · [LMX adapter: document.lm2:26103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26103) · [select.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-198) · [LMX adapter: document.lm2:26103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26103)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:198 (libcss: css_libcss_node_data_handler)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-198) · [LMX adapter: document.lm2:25658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25658)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:198 (libcss: css_libcss_node_data_handler)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-198) · [LMX adapter: document.lm2:26103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26103)
 
 
 <a id="method-capi_e27868817aafe0c4"></a>
@@ -4155,15 +4155,15 @@ static inline css_fixed css_multiply_fixed ( const css_fixed x , const css_fixed
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_multiply_fixed`](../document.lm2#L24467):**
+**Call shape [`css_multiply_fixed`](../document.lm2#L24865):**
 
 ```lm2
 document\css\libcss\css_multiply_fixed(input_x input_y)
 ```
 
-**Implementation in header:** [fpmath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-68) · [LMX adapter: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24448)
+**Implementation in header:** [fpmath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-68) · [LMX adapter: document.lm2:24847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24847)
 
-Source: [fpmath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-68) · [LMX adapter: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24448)
+Source: [fpmath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-68) · [LMX adapter: document.lm2:24847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24847)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -4187,7 +4187,7 @@ static inline css_fixed css_round_fixed ( css_fixed value )
 
 **Result:** The value rounded to a whole number.
 
-**Call shape [`css_round_fixed`](../document.lm2#L24587):**
+**Call shape [`css_round_fixed`](../document.lm2#L24999):**
 
 ```lm2
 document\css\libcss\css_round_fixed(input_value)
@@ -4215,9 +4215,9 @@ Values within 0.5 of F_MAX are rounded down to avoid overflow.
 
 </details>
 
-**Implementation in header:** [fpmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-165) · [LMX adapter: document.lm2:24580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24580)
+**Implementation in header:** [fpmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-165) · [LMX adapter: document.lm2:24992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24992)
 
-Source: [fpmath.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-157) · [LMX adapter: document.lm2:24580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24580) · [fpmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-165) · [LMX adapter: document.lm2:24580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24580)
+Source: [fpmath.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-157) · [LMX adapter: document.lm2:24992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24992) · [fpmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-165) · [LMX adapter: document.lm2:24992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24992)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -4244,7 +4244,7 @@ css_error css_select_ctx_append_sheet ( css_select_ctx * ctx , const css_stylesh
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_append_sheet`](../document.lm2#L25585):**
+**Call shape [`css_select_ctx_append_sheet`](../document.lm2#L26030):**
 
 ```lm2
 document\css\libcss\css_select_ctx_append_sheet(input_ctx input_sheet input_origin input_media)
@@ -4252,9 +4252,9 @@ document\css\libcss\css_select_ctx_append_sheet(input_ctx input_sheet input_orig
 
 **C implementation:** [select.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-309)
 
-Source: [select.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-300) · [select.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-205) · [LMX adapter: document.lm2:25572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25572)
+Source: [select.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-300) · [select.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-205) · [LMX adapter: document.lm2:26017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26017)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:205 (libcss: css_select_ctx_append_sheet)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-205) · [LMX adapter: document.lm2:25572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25572)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:205 (libcss: css_select_ctx_append_sheet)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-205) · [LMX adapter: document.lm2:26017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26017)
 
 
 <a id="method-capi_e44b4587256a2cb8"></a>
@@ -4277,7 +4277,7 @@ css_error css_select_ctx_count_sheets ( css_select_ctx * ctx , uint32_t * count 
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_count_sheets`](../document.lm2#L25637):**
+**Call shape [`css_select_ctx_count_sheets`](../document.lm2#L26082):**
 
 ```lm2
 document\css\libcss\css_select_ctx_count_sheets(input_ctx input_count)
@@ -4285,9 +4285,9 @@ document\css\libcss\css_select_ctx_count_sheets(input_ctx input_count)
 
 **C implementation:** [select.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-428)
 
-Source: [select.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-421) · [select.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-214) · [LMX adapter: document.lm2:25628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25628)
+Source: [select.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-421) · [select.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-214) · [LMX adapter: document.lm2:26073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26073)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:214 (libcss: css_select_ctx_count_sheets)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-214) · [LMX adapter: document.lm2:25628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25628)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:214 (libcss: css_select_ctx_count_sheets)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-214) · [LMX adapter: document.lm2:26073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26073)
 
 
 <a id="method-capi_515eca50da17d0ac"></a>
@@ -4309,7 +4309,7 @@ css_error css_select_ctx_create ( css_select_ctx * * result )
 
 **Result:** CSS_OK on success, appropriate error otherwise.
 
-**Call shape [`css_select_ctx_create`](../document.lm2#L26193):**
+**Call shape [`css_select_ctx_create`](../document.lm2#L26634):**
 
 ```lm2
 document\css\libcss\css_select_ctx_create(input_result)
@@ -4329,9 +4329,9 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 **C implementation:** [select.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-240)
 
-Source: [select.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-234) · [select.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-202) · [LMX adapter: document.lm2:26186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26186)
+Source: [select.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-234) · [select.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-202) · [LMX adapter: document.lm2:26627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26627)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:202 (libcss: css_select_ctx_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-202) · [LMX adapter: document.lm2:26186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26186)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:202 (libcss: css_select_ctx_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-202) · [LMX adapter: document.lm2:26627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26627)
 
 
 <a id="method-capi_162b0915aa5af4bf"></a>
@@ -4353,7 +4353,7 @@ css_error css_select_ctx_destroy ( css_select_ctx * ctx )
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_destroy`](../document.lm2#L26124):**
+**Call shape [`css_select_ctx_destroy`](../document.lm2#L26566):**
 
 ```lm2
 document\css\libcss\css_select_ctx_destroy(input_ctx)
@@ -4361,9 +4361,9 @@ document\css\libcss\css_select_ctx_destroy(input_ctx)
 
 **C implementation:** [select.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-276)
 
-Source: [select.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-270) · [select.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-203) · [LMX adapter: document.lm2:26117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26117)
+Source: [select.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-270) · [select.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-203) · [LMX adapter: document.lm2:26559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26559)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:203 (libcss: css_select_ctx_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-203) · [LMX adapter: document.lm2:26117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26117)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:203 (libcss: css_select_ctx_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-203) · [LMX adapter: document.lm2:26559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26559)
 
 
 <a id="method-capi_68e8cb54a596970c"></a>
@@ -4387,7 +4387,7 @@ css_error css_select_ctx_get_sheet ( css_select_ctx * ctx , uint32_t index , con
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_get_sheet`](../document.lm2#L25653):**
+**Call shape [`css_select_ctx_get_sheet`](../document.lm2#L26098):**
 
 ```lm2
 document\css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
@@ -4395,9 +4395,9 @@ document\css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
 
 **C implementation:** [select.c:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-446)
 
-Source: [select.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-438) · [select.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-215) · [LMX adapter: document.lm2:25642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25642)
+Source: [select.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-438) · [select.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-215) · [LMX adapter: document.lm2:26087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26087)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:215 (libcss: css_select_ctx_get_sheet)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-215) · [LMX adapter: document.lm2:25642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25642)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:215 (libcss: css_select_ctx_get_sheet)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-215) · [LMX adapter: document.lm2:26087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26087)
 
 
 <a id="method-capi_af5f0b8f85d20410"></a>
@@ -4423,7 +4423,7 @@ css_error css_select_ctx_insert_sheet ( css_select_ctx * ctx , const css_stylesh
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_insert_sheet`](../document.lm2#L25605):**
+**Call shape [`css_select_ctx_insert_sheet`](../document.lm2#L26050):**
 
 ```lm2
 document\css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_index input_origin input_media)
@@ -4431,9 +4431,9 @@ document\css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_inde
 
 **C implementation:** [select.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-330)
 
-Source: [select.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-320) · [select.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-208) · [LMX adapter: document.lm2:25590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25590)
+Source: [select.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-320) · [select.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-208) · [LMX adapter: document.lm2:26035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26035)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:208 (libcss: css_select_ctx_insert_sheet)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-208) · [LMX adapter: document.lm2:25590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25590)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:208 (libcss: css_select_ctx_insert_sheet)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-208) · [LMX adapter: document.lm2:26035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26035)
 
 
 <a id="method-capi_273e3251e86975fa"></a>
@@ -4456,7 +4456,7 @@ css_error css_select_ctx_remove_sheet ( css_select_ctx * ctx , const css_stylesh
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_remove_sheet`](../document.lm2#L25567):**
+**Call shape [`css_select_ctx_remove_sheet`](../document.lm2#L26012):**
 
 ```lm2
 document\css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
@@ -4464,9 +4464,9 @@ document\css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
 
 **C implementation:** [select.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-394)
 
-Source: [select.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-387) · [select.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-211) · [LMX adapter: document.lm2:25558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25558)
+Source: [select.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-387) · [select.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-211) · [LMX adapter: document.lm2:26003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26003)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:211 (libcss: css_select_ctx_remove_sheet)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-211) · [LMX adapter: document.lm2:25558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25558)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:211 (libcss: css_select_ctx_remove_sheet)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-211) · [LMX adapter: document.lm2:26003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26003)
 
 
 <a id="method-capi_df18c02f84a02de1"></a>
@@ -4491,7 +4491,7 @@ css_error css_select_default_style ( css_select_ctx * ctx , css_select_handler *
 
 **Result:** CSS_OK on success, appropriate error otherwise.
 
-**Call shape [`css_select_default_style`](../document.lm2#L25623):**
+**Call shape [`css_select_default_style`](../document.lm2#L26068):**
 
 ```lm2
 document\css\libcss\css_select_default_style(input_ctx input_handler input_pw input_style)
@@ -4499,9 +4499,9 @@ document\css\libcss\css_select_default_style(input_ctx input_handler input_pw in
 
 **C implementation:** [select.c:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-507)
 
-Source: [select.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-498) · [select.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-218) · [LMX adapter: document.lm2:25610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25610)
+Source: [select.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-498) · [select.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-218) · [LMX adapter: document.lm2:26055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26055)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:218 (libcss: css_select_default_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-218) · [LMX adapter: document.lm2:25610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25610)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:218 (libcss: css_select_default_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-218) · [LMX adapter: document.lm2:26055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26055)
 
 
 <a id="method-capi_4d55caf1b0213847"></a>
@@ -4527,7 +4527,7 @@ css_error css_select_font_faces ( css_select_ctx * ctx , const css_media * media
 
 **Result:** CSS_OK on success, appropriate error otherwise.
 
-**Call shape [`css_select_font_faces`](../document.lm2#L25553):**
+**Call shape [`css_select_font_faces`](../document.lm2#L25998):**
 
 ```lm2
 document\css\libcss\css_select_font_faces(input_ctx input_media input_unit_ctx input_font_family input_result)
@@ -4535,9 +4535,9 @@ document\css\libcss\css_select_font_faces(input_ctx input_media input_unit_ctx i
 
 **C implementation:** [select.c:1567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1567)
 
-Source: [select.c:1557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1557) · [select.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-228) · [LMX adapter: document.lm2:25538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25538)
+Source: [select.c:1557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1557) · [select.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-228) · [LMX adapter: document.lm2:25983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25983)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:228 (libcss: css_select_font_faces)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-228) · [LMX adapter: document.lm2:25538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25538)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:228 (libcss: css_select_font_faces)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-228) · [LMX adapter: document.lm2:25983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25983)
 
 
 <a id="method-capi_a40eaf1db7860b35"></a>
@@ -4559,7 +4559,7 @@ css_error css_select_font_faces_results_destroy ( css_select_font_faces_results 
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_font_faces_results_destroy`](../document.lm2#L26136):**
+**Call shape [`css_select_font_faces_results_destroy`](../document.lm2#L26578):**
 
 ```lm2
 document\css\libcss\css_select_font_faces_results_destroy(input_results)
@@ -4579,9 +4579,9 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 **C implementation:** [select.c:1676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1676)
 
-Source: [select.c:1670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1670) · [select.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-233) · [LMX adapter: document.lm2:26129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26129)
+Source: [select.c:1670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1670) · [select.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-233) · [LMX adapter: document.lm2:26571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26571)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:233 (libcss: css_select_font_faces_results_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-233) · [LMX adapter: document.lm2:26129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26129)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:233 (libcss: css_select_font_faces_results_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-233) · [LMX adapter: document.lm2:26571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26571)
 
 
 <a id="method-capi_8d24c22db59b6570"></a>
@@ -4603,7 +4603,7 @@ css_error css_select_results_destroy ( css_select_results * results )
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_results_destroy`](../document.lm2#L26148):**
+**Call shape [`css_select_results_destroy`](../document.lm2#L26590):**
 
 ```lm2
 document\css\libcss\css_select_results_destroy(input_results)
@@ -4611,9 +4611,9 @@ document\css\libcss\css_select_results_destroy(input_results)
 
 **C implementation:** [select.c:1540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1540)
 
-Source: [select.c:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1534) · [select.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-226) · [LMX adapter: document.lm2:26141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26141)
+Source: [select.c:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1534) · [select.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-226) · [LMX adapter: document.lm2:26583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26583)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:226 (libcss: css_select_results_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-226) · [LMX adapter: document.lm2:26141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26141)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:226 (libcss: css_select_results_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-226) · [LMX adapter: document.lm2:26583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26583)
 
 
 <a id="method-capi_0675c075dbb701ff"></a>
@@ -4651,7 +4651,7 @@ This two-step approach to style computation is designed to allow
 the client to store the partially computed style and efficiently
 update the fully computed style for a node when layout changes.
 
-**Call shape [`css_select_style`](../document.lm2#L25533):**
+**Call shape [`css_select_style`](../document.lm2#L25978):**
 
 ```lm2
 document\css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_media input_inline_style input_handler input_pw input_result)
@@ -4659,9 +4659,9 @@ document\css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_m
 
 **C implementation:** [select.c:1255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1255)
 
-Source: [select.c:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1233) · [select.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-221) · [LMX adapter: document.lm2:25508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25508)
+Source: [select.c:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1233) · [select.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-221) · [LMX adapter: document.lm2:25953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25953)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:221 (libcss: css_select_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-221) · [LMX adapter: document.lm2:25508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25508)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:221 (libcss: css_select_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-221) · [LMX adapter: document.lm2:25953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25953)
 
 
 <a id="method-capi_c524fac499dafeeb"></a>
@@ -4685,7 +4685,7 @@ css_error css_stylesheet_append_data ( css_stylesheet * sheet , const uint8_t * 
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_append_data`](../document.lm2#L25718):**
+**Call shape [`css_stylesheet_append_data`](../document.lm2#L26160):**
 
 ```lm2
 document\css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
@@ -4693,9 +4693,9 @@ document\css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
 
 **C implementation:** [stylesheet.c:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-314)
 
-Source: [stylesheet.c:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-306) · [stylesheet.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-142) · [LMX adapter: document.lm2:25707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25707)
+Source: [stylesheet.c:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-306) · [stylesheet.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-142) · [LMX adapter: document.lm2:26149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26149)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:142 (libcss: css_stylesheet_append_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-142) · [LMX adapter: document.lm2:25707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25707)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:142 (libcss: css_stylesheet_append_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-142) · [LMX adapter: document.lm2:26149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26149)
 
 <a id="scenario-more_data_css_stylesheet"></a>
 **Load a stylesheet and add it to the cascade**
@@ -4715,8 +4715,7 @@ CssStylesheet:
         Standard\memset(@options, 0, sizeof(options))
         @document\css\libcss\css_stylesheet: sheet
         @document\css\libcss\css_select_ctx: context
-        size_t: before
-        size_t: after
+        size_t: before after
         uint32_t: count
         options\params_version := CssNative\CSS_STYLESHEET_PARAMS_VERSION_1()
         options\level := CssNative\CSS_LEVEL_21()
@@ -4767,7 +4766,7 @@ css_error css_stylesheet_create ( const css_stylesheet_params * params , css_sty
 CSS_BADPARM on bad parameters,
 CSS_NOMEM on memory exhaustion
 
-**Call shape [`css_stylesheet_create`](../document.lm2#L25503):**
+**Call shape [`css_stylesheet_create`](../document.lm2#L25948):**
 
 ```lm2
 document\css\libcss\css_stylesheet_create(input_params input_stylesheet)
@@ -4775,9 +4774,9 @@ document\css\libcss\css_stylesheet_create(input_params input_stylesheet)
 
 **C implementation:** [stylesheet.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-128)
 
-Source: [stylesheet.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-119) · [stylesheet.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-138) · [LMX adapter: document.lm2:25494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25494)
+Source: [stylesheet.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-119) · [stylesheet.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-138) · [LMX adapter: document.lm2:25939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25939)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:138 (libcss: css_stylesheet_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-138) · [LMX adapter: document.lm2:25494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25494)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:138 (libcss: css_stylesheet_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-138) · [LMX adapter: document.lm2:25939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25939)
 
 
 <a id="method-capi_2b5b28013e80c753"></a>
@@ -4801,7 +4800,7 @@ css_error css_stylesheet_data_done ( css_stylesheet * sheet )
 CSS_IMPORTS_PENDING if there are imports pending,
 appropriate error otherwise
 
-**Call shape [`css_stylesheet_data_done`](../document.lm2#L26174):**
+**Call shape [`css_stylesheet_data_done`](../document.lm2#L26615):**
 
 ```lm2
 document\css\libcss\css_stylesheet_data_done(input_sheet)
@@ -4809,9 +4808,9 @@ document\css\libcss\css_stylesheet_data_done(input_sheet)
 
 **C implementation:** [stylesheet.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-334)
 
-Source: [stylesheet.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-326) · [stylesheet.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-144) · [LMX adapter: document.lm2:26167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26167)
+Source: [stylesheet.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-326) · [stylesheet.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-144) · [LMX adapter: document.lm2:26608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26608)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:144 (libcss: css_stylesheet_data_done)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-144) · [LMX adapter: document.lm2:26167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26167)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:144 (libcss: css_stylesheet_data_done)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-144) · [LMX adapter: document.lm2:26608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26608)
 
 
 <a id="method-capi_ea5c46202801267a"></a>
@@ -4833,7 +4832,7 @@ css_error css_stylesheet_destroy ( css_stylesheet * sheet )
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_destroy`](../document.lm2#L26181):**
+**Call shape [`css_stylesheet_destroy`](../document.lm2#L26622):**
 
 ```lm2
 document\css\libcss\css_stylesheet_destroy(input_sheet)
@@ -4841,9 +4840,9 @@ document\css\libcss\css_stylesheet_destroy(input_sheet)
 
 **C implementation:** [stylesheet.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-255)
 
-Source: [stylesheet.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-249) · [stylesheet.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-140) · [LMX adapter: document.lm2:26167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26167)
+Source: [stylesheet.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-249) · [stylesheet.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-140) · [LMX adapter: document.lm2:26608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26608)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:140 (libcss: css_stylesheet_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-140) · [LMX adapter: document.lm2:26167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26167)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:140 (libcss: css_stylesheet_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-140) · [LMX adapter: document.lm2:26608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26608)
 
 
 <a id="method-capi_5dd3193ae10b4656"></a>
@@ -4866,7 +4865,7 @@ css_error css_stylesheet_get_disabled ( css_stylesheet * sheet , bool * disabled
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_get_disabled`](../document.lm2#L25773):**
+**Call shape [`css_stylesheet_get_disabled`](../document.lm2#L26215):**
 
 ```lm2
 document\css\libcss\css_stylesheet_get_disabled(input_sheet input_disabled)
@@ -4874,9 +4873,9 @@ document\css\libcss\css_stylesheet_get_disabled(input_sheet input_disabled)
 
 **C implementation:** [stylesheet.c:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-557)
 
-Source: [stylesheet.c:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-550) · [stylesheet.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-158) · [LMX adapter: document.lm2:25764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25764)
+Source: [stylesheet.c:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-550) · [stylesheet.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-158) · [LMX adapter: document.lm2:26206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26206)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:158 (libcss: css_stylesheet_get_disabled)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-158) · [LMX adapter: document.lm2:25764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25764)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:158 (libcss: css_stylesheet_get_disabled)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-158) · [LMX adapter: document.lm2:26206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26206)
 
 
 <a id="method-capi_9715894bede9ee21"></a>
@@ -4899,7 +4898,7 @@ css_error css_stylesheet_get_language_level ( css_stylesheet * sheet , css_langu
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_get_language_level`](../document.lm2#L25746):**
+**Call shape [`css_stylesheet_get_language_level`](../document.lm2#L26188):**
 
 ```lm2
 document\css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
@@ -4907,9 +4906,9 @@ document\css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
 
 **C implementation:** [stylesheet.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-470)
 
-Source: [stylesheet.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-463) · [stylesheet.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-151) · [LMX adapter: document.lm2:25737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25737)
+Source: [stylesheet.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-463) · [stylesheet.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-151) · [LMX adapter: document.lm2:26179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26179)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:151 (libcss: css_stylesheet_get_language_level)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-151) · [LMX adapter: document.lm2:25737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25737)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:151 (libcss: css_stylesheet_get_language_level)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-151) · [LMX adapter: document.lm2:26179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26179)
 
 
 <a id="method-capi_48c7077751189a02"></a>
@@ -4932,7 +4931,7 @@ css_error css_stylesheet_get_title ( css_stylesheet * sheet , const char * * tit
 
 **Result:** CSS_Ok on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_get_title`](../document.lm2#L25689):**
+**Call shape [`css_stylesheet_get_title`](../document.lm2#L26131):**
 
 ```lm2
 document\css\libcss\css_stylesheet_get_title(input_sheet input_title)
@@ -4940,9 +4939,9 @@ document\css\libcss\css_stylesheet_get_title(input_sheet input_title)
 
 **C implementation:** [stylesheet.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-505)
 
-Source: [stylesheet.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-498) · [stylesheet.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-154) · [LMX adapter: document.lm2:25680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25680)
+Source: [stylesheet.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-498) · [stylesheet.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-154) · [LMX adapter: document.lm2:26122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26122)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:154 (libcss: css_stylesheet_get_title)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-154) · [LMX adapter: document.lm2:25680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25680)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:154 (libcss: css_stylesheet_get_title)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-154) · [LMX adapter: document.lm2:26122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26122)
 
 
 <a id="method-capi_dcd5aaa34bbe30e6"></a>
@@ -4965,7 +4964,7 @@ css_error css_stylesheet_get_url ( css_stylesheet * sheet , const char * * url )
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_get_url`](../document.lm2#L25702):**
+**Call shape [`css_stylesheet_get_url`](../document.lm2#L26144):**
 
 ```lm2
 document\css\libcss\css_stylesheet_get_url(input_sheet input_url)
@@ -4973,9 +4972,9 @@ document\css\libcss\css_stylesheet_get_url(input_sheet input_url)
 
 **C implementation:** [stylesheet.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-488)
 
-Source: [stylesheet.c:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-481) · [stylesheet.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-153) · [LMX adapter: document.lm2:25693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25693)
+Source: [stylesheet.c:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-481) · [stylesheet.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-153) · [LMX adapter: document.lm2:26135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26135)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:153 (libcss: css_stylesheet_get_url)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-153) · [LMX adapter: document.lm2:25693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25693)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:153 (libcss: css_stylesheet_get_url)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-153) · [LMX adapter: document.lm2:26135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26135)
 
 
 <a id="method-capi_bfa6e43f326a21d8"></a>
@@ -5012,7 +5011,7 @@ process them as described above.
 If the client is unable to fetch an imported stylesheet, it must
 register an empty stylesheet with the parent in its place.
 
-**Call shape [`css_stylesheet_next_pending_import`](../document.lm2#L25807):**
+**Call shape [`css_stylesheet_next_pending_import`](../document.lm2#L26249):**
 
 ```lm2
 document\css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
@@ -5020,9 +5019,9 @@ document\css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
 
 **C implementation:** [stylesheet.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-400)
 
-Source: [stylesheet.c:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-378) · [stylesheet.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-146) · [LMX adapter: document.lm2:25791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25791)
+Source: [stylesheet.c:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-378) · [stylesheet.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-146) · [LMX adapter: document.lm2:26233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26233)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:146 (libcss: css_stylesheet_next_pending_import)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-146) · [LMX adapter: document.lm2:25791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25791)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:146 (libcss: css_stylesheet_next_pending_import)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-146) · [LMX adapter: document.lm2:26233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26233)
 
 
 <a id="method-capi_e9f2366b60474298"></a>
@@ -5045,7 +5044,7 @@ css_error css_stylesheet_quirks_allowed ( css_stylesheet * sheet , bool * allowe
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_quirks_allowed`](../document.lm2#L25760):**
+**Call shape [`css_stylesheet_quirks_allowed`](../document.lm2#L26202):**
 
 ```lm2
 document\css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
@@ -5053,9 +5052,9 @@ document\css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
 
 **C implementation:** [stylesheet.c:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-522)
 
-Source: [stylesheet.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-515) · [stylesheet.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-155) · [LMX adapter: document.lm2:25751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25751) · [stylesheet.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-515)
+Source: [stylesheet.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-515) · [stylesheet.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-155) · [LMX adapter: document.lm2:26193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26193) · [stylesheet.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-515)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:155 (libcss: css_stylesheet_quirks_allowed)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-155) · [LMX adapter: document.lm2:25751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25751)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:155 (libcss: css_stylesheet_quirks_allowed)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-155) · [LMX adapter: document.lm2:26193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26193)
 
 
 <a id="method-capi_2b5c74fa3e4286fb"></a>
@@ -5082,7 +5081,7 @@ appropriate error otherwise.
 
 Ownership of the imported stylesheet is retained by the client.
 
-**Call shape [`css_stylesheet_register_import`](../document.lm2#L26163):**
+**Call shape [`css_stylesheet_register_import`](../document.lm2#L26604):**
 
 ```lm2
 document\css\libcss\css_stylesheet_register_import(input_parent input_child)
@@ -5090,9 +5089,9 @@ document\css\libcss\css_stylesheet_register_import(input_parent input_child)
 
 **C implementation:** [stylesheet.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-437)
 
-Source: [stylesheet.c:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-426) · [stylesheet.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-148) · [LMX adapter: document.lm2:26153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26153)
+Source: [stylesheet.c:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-426) · [stylesheet.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-148) · [LMX adapter: document.lm2:26595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26595)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:148 (libcss: css_stylesheet_register_import)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-148) · [LMX adapter: document.lm2:26153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26153)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:148 (libcss: css_stylesheet_register_import)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-148) · [LMX adapter: document.lm2:26595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26595)
 
 
 <a id="method-capi_9c46cefc8d04c715"></a>
@@ -5115,7 +5114,7 @@ css_error css_stylesheet_set_disabled ( css_stylesheet * sheet , bool disabled )
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_set_disabled`](../document.lm2#L25732):**
+**Call shape [`css_stylesheet_set_disabled`](../document.lm2#L26174):**
 
 ```lm2
 document\css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
@@ -5123,9 +5122,9 @@ document\css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
 
 **C implementation:** [stylesheet.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-574)
 
-Source: [stylesheet.c:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-567) · [stylesheet.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-159) · [LMX adapter: document.lm2:25723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25723)
+Source: [stylesheet.c:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-567) · [stylesheet.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-159) · [LMX adapter: document.lm2:26165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26165)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:159 (libcss: css_stylesheet_set_disabled)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-159) · [LMX adapter: document.lm2:25723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25723)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:159 (libcss: css_stylesheet_set_disabled)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-159) · [LMX adapter: document.lm2:26165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26165)
 
 
 <a id="method-capi_722bc72dad943bde"></a>
@@ -5148,7 +5147,7 @@ css_error css_stylesheet_size ( css_stylesheet * sheet , size_t * size )
 
 **Result:** CSS_OK on success.
 
-**Call shape [`css_stylesheet_size`](../document.lm2#L25821):**
+**Call shape [`css_stylesheet_size`](../document.lm2#L26263):**
 
 ```lm2
 document\css\libcss\css_stylesheet_size(input_sheet input_size)
@@ -5176,9 +5175,9 @@ or imported stylesheets.
 
 **C implementation:** [stylesheet.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-596)
 
-Source: [stylesheet.c:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-586) · [stylesheet.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-161) · [LMX adapter: document.lm2:25812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25812)
+Source: [stylesheet.c:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-586) · [stylesheet.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-161) · [LMX adapter: document.lm2:26254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26254)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:161 (libcss: css_stylesheet_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-161) · [LMX adapter: document.lm2:25812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25812)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:161 (libcss: css_stylesheet_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-161) · [LMX adapter: document.lm2:26254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26254)
 
 
 <a id="method-capi_8643f22bc690e4db"></a>
@@ -5201,7 +5200,7 @@ css_error css_stylesheet_used_quirks ( css_stylesheet * sheet , bool * quirks )
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_used_quirks`](../document.lm2#L25786):**
+**Call shape [`css_stylesheet_used_quirks`](../document.lm2#L26228):**
 
 ```lm2
 document\css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
@@ -5209,9 +5208,9 @@ document\css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
 
 **C implementation:** [stylesheet.c:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-540)
 
-Source: [stylesheet.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-533) · [stylesheet.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-156) · [LMX adapter: document.lm2:25777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25777)
+Source: [stylesheet.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-533) · [stylesheet.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-156) · [LMX adapter: document.lm2:26219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26219)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:156 (libcss: css_stylesheet_used_quirks)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-156) · [LMX adapter: document.lm2:25777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25777)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:156 (libcss: css_stylesheet_used_quirks)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-156) · [LMX adapter: document.lm2:26219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26219)
 
 
 <a id="method-capi_85192469cad7a517"></a>
@@ -5232,15 +5231,15 @@ static inline css_fixed css_subtract_fixed ( const css_fixed x , const css_fixed
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_subtract_fixed`](../document.lm2#L24473):**
+**Call shape [`css_subtract_fixed`](../document.lm2#L24871):**
 
 ```lm2
 document\css\libcss\css_subtract_fixed(input_x input_y)
 ```
 
-**Implementation in header:** [fpmath.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-42) · [LMX adapter: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24448)
+**Implementation in header:** [fpmath.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-42) · [LMX adapter: document.lm2:24847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24847)
 
-Source: [fpmath.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-42) · [LMX adapter: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24448)
+Source: [fpmath.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-42) · [LMX adapter: document.lm2:24847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24847)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -5265,15 +5264,15 @@ static inline css_fixed css_unit_css2device_px ( const css_fixed css_pixels , co
 
 **Result:** Length in device pixels.
 
-**Call shape [`css_unit_css2device_px`](../document.lm2#L24431):**
+**Call shape [`css_unit_css2device_px`](../document.lm2#L24831):**
 
 ```lm2
 document\css\libcss\css_unit_css2device_px(input_css_pixels input_device_dpi)
 ```
 
-**Implementation in header:** [unit.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-85) · [LMX adapter: document.lm2:24422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24422)
+**Implementation in header:** [unit.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-85) · [LMX adapter: document.lm2:24823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24823)
 
-Source: [unit.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-78) · [LMX adapter: document.lm2:24422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24422) · [unit.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-85) · [LMX adapter: document.lm2:24422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24422)
+Source: [unit.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-78) · [LMX adapter: document.lm2:24823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24823) · [unit.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-85) · [LMX adapter: document.lm2:24823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24823)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -5298,15 +5297,15 @@ static inline css_fixed css_unit_device2css_px ( const css_fixed device_pixels ,
 
 **Result:** Length in css pixels.
 
-**Call shape [`css_unit_device2css_px`](../document.lm2#L24444):**
+**Call shape [`css_unit_device2css_px`](../document.lm2#L24843):**
 
 ```lm2
 document\css\libcss\css_unit_device2css_px(input_device_pixels input_device_dpi)
 ```
 
-**Implementation in header:** [unit.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-99) · [LMX adapter: document.lm2:24435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24435)
+**Implementation in header:** [unit.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-99) · [LMX adapter: document.lm2:24835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24835)
 
-Source: [unit.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-92) · [LMX adapter: document.lm2:24435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24435) · [unit.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-99) · [LMX adapter: document.lm2:24435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24435)
+Source: [unit.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-92) · [LMX adapter: document.lm2:24835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24835) · [unit.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-99) · [LMX adapter: document.lm2:24835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24835)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -5333,7 +5332,7 @@ css_fixed css_unit_font_size_len2pt ( const css_computed_style * style , const c
 
 **Result:** A length in points.
 
-**Call shape [`css_unit_font_size_len2pt`](../document.lm2#L24827):**
+**Call shape [`css_unit_font_size_len2pt`](../document.lm2#L25272):**
 
 ```lm2
 document\css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length input_unit)
@@ -5348,7 +5347,7 @@ Exported function, documented in libcss/unit.h.
 
 **C implementation:** [unit.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-119)
 
-Source: [unit.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-118) · [unit.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-106) · [LMX adapter: document.lm2:24814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24814) · [unit.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-115) · [LMX adapter: document.lm2:24814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24814)
+Source: [unit.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-118) · [unit.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-106) · [LMX adapter: document.lm2:25259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25259) · [unit.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-115) · [LMX adapter: document.lm2:25259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25259)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -5375,7 +5374,7 @@ css_fixed css_unit_len2css_px ( const css_computed_style * style , const css_uni
 
 **Result:** A length in CSS pixels.
 
-**Call shape [`css_unit_len2css_px`](../document.lm2#L24837):**
+**Call shape [`css_unit_len2css_px`](../document.lm2#L25282):**
 
 ```lm2
 document\css\libcss\css_unit_len2css_px(input_style input_ctx input_length input_unit)
@@ -5390,7 +5389,7 @@ Exported function, documented in libcss/unit.h.
 
 **C implementation:** [unit.c:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-338)
 
-Source: [unit.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-337) · [unit.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-121) · [LMX adapter: document.lm2:24814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24814) · [unit.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-130) · [LMX adapter: document.lm2:24814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24814)
+Source: [unit.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-337) · [unit.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-121) · [LMX adapter: document.lm2:25259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25259) · [unit.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-130) · [LMX adapter: document.lm2:25259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25259)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -5417,7 +5416,7 @@ css_fixed css_unit_len2device_px ( const css_computed_style * style , const css_
 
 **Result:** A length in device pixels.
 
-**Call shape [`css_unit_len2device_px`](../document.lm2#L24847):**
+**Call shape [`css_unit_len2device_px`](../document.lm2#L25292):**
 
 ```lm2
 document\css\libcss\css_unit_len2device_px(input_style input_ctx input_length input_unit)
@@ -5432,6 +5431,6 @@ Exported function, documented in libcss/unit.h.
 
 **C implementation:** [unit.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-358)
 
-Source: [unit.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-357) · [unit.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-136) · [LMX adapter: document.lm2:24814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24814) · [unit.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-145) · [LMX adapter: document.lm2:24814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24814)
+Source: [unit.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-357) · [unit.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-136) · [LMX adapter: document.lm2:25259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25259) · [unit.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-145) · [LMX adapter: document.lm2:25259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25259)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)

@@ -1,2 +1,1 @@
-double: observed seq\stc\crand32_real()
-double: difference observed - reference
+double: observed := seq\stc\crand32_real(), difference := observed - reference

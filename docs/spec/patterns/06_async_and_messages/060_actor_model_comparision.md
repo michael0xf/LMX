@@ -14,8 +14,7 @@
 
 ```lmx
 CounterMessage:
-    int: delta
-    int: total := 0
+    int: delta total := 0
     return: int
     add:
         node\int\total += delta
@@ -67,7 +66,7 @@ Message непосредственно соответствует выбранн
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 100 | 9 |
+| LMX | 106 | 8 |
 | Go | 141 | 8 |
 | Erlang | 144 | 7 |
 

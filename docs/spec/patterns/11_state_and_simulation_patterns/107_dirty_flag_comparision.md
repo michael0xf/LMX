@@ -27,33 +27,33 @@ C++ характерен для кэшей производных данных �
 ```lmx
 CachedMaximum:
     @: values := 0
-    int: dirty := 1
-    int: cached := 0
-    int: rebuilds := 0
+    int:
+        dirty := 1
+        cached := 0
+        rebuilds := 0
 
 CacheMake:
     []int: values
     return: @
     make:
-        @: state := (@: values := 0; int: dirty := 1; int: cached := 0; int: rebuilds := 0)
+        @: state := (merge(@CachedMaximum, ()))
         return: CacheWrite\reset(state values)
 
 CacheWrite:
     @CachedMaximum: state
     []int: values
-    int: index
-    int: value
+    int: index value
     return: @
     reset:
         []int: owned := [copy(values)]
-        state\values := @owned
+        state\@\values := @owned
         state\int\dirty := 1
         return: state
     set:
         throws: InvalidIndex
-        if: index < 0 || index >= length(state\values)
+        if: index < 0 || index >= length(state\@\values)
             throw: InvalidIndex()
-        state\values[index] := value
+        state\@\values[index] := value
         state\int\dirty := 1
         return: state
 
@@ -63,7 +63,7 @@ CacheRead:
     get:
         throws: copy(@Maximum\calculate\throws)
         if: state\int\dirty != 0
-            state\int\cached := Maximum\calculate(state\values)
+            state\int\cached := Maximum\calculate(state\@\values)
             state\int\dirty := 0
             state\int\rebuilds += 1
         return: state\int\cached
@@ -81,8 +81,7 @@ Maximum:
         throws:
         if: length(values) = 0
             return: 0
-        int: result := values[0]
-        int: i := 1
+        int: result := values[0], i := 1
         while: i < length(values)
             if: values[i] > result
                 result := values[i]
@@ -206,8 +205,8 @@ export class CachedMaximum {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 831 | 53 |
-| LMX — функциональный | 775 | 47 |
+| LMX — процедурный | 846 | 52 |
+| LMX — функциональный | 789 | 47 |
 | C++ | 555 | 28 |
 | JavaScript | <span style="color:#176233"><u>438</u></span> | 26 |
 

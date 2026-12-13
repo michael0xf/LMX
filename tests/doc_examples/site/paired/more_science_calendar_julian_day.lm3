@@ -4,12 +4,8 @@ include: "../bindings/astro.lm2"
 CalendarJulianDay:
     return: int
     run:
-        double: base
-        double: day
-        double: fraction
-        int: year
-        int: month
-        int: date
+        double: base day fraction
+        int: year month date
         Standard\assert(astro\eraCal2jd(2000 1 1 @base @day) = 0)
         Standard\assert(base + day = 2451544.5)
         Standard\assert(astro\eraJd2cal(base day @year @month @date @fraction) = 0)

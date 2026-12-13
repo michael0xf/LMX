@@ -1,8 +1,9 @@
 HasRequiredJansson:
     return: int
     run:
-        int: major 2
-        int: minor 15
-        int: patch 1
-        int: order document\json\jansson\jansson_version_cmp(major minor patch)
+        int:
+            major := 2
+            minor := 15
+            patch := 1
+            order := document\json\jansson\jansson_version_cmp(major minor patch)
         return: order >= 0

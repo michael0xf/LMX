@@ -5,7 +5,7 @@ include: "fixtures/more_systems_media.lm3"
 MoreSystemsAsepritePixel:
     return: int
     run:
-        @image\sprite\cute_aseprite\ase_t: sprite image\sprite\cute_aseprite\cute_aseprite_load_from_memory(@SystemsFixtures\aseprite[0] length(SystemsFixtures\aseprite) 0)
+        @image\sprite\cute_aseprite\ase_t: sprite := image\sprite\cute_aseprite\cute_aseprite_load_from_memory(@SystemsFixtures\aseprite[0] length(SystemsFixtures\aseprite) 0)
         Standard\assert(sprite != 0 && sprite\w = 1 && sprite\h = 1)
         Standard\assert(sprite\frame_count = 1 && sprite\layer_count = 1)
         Standard\assert(sprite\frames[0]\duration_milliseconds = 100)

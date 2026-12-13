@@ -1,2 +1,3 @@
-int: status crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(chain path)
-int: succeeded status = 0
+int:
+    status := crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(chain path)
+    succeeded := status = 0

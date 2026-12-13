@@ -5,6 +5,5 @@
 @: view := utf8Text(source := source)
 int: before := matches(view "ab")
 source[0] := 'z'
-@: after := wholeMatch(view "zb")
-@: span := matchedSpan(after\value)
+@: after := wholeMatch(view "zb"), span := matchedSpan(after\value)
 (before; after\present; after\value\source = view; span\[]char\source = view)

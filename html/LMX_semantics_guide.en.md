@@ -266,8 +266,7 @@ For `copy`, `merge` and `import` the source of the fields is explicit. If a meth
 Grouping determines which occurrences form each operator's operands, using its form and priority. The operation's method then obtains what it needs—for example, a number for addition or a place for assignment. Selecting an operand does not by itself require executing it. Compare ordinary operator priority with left-to-right processing:
 
 ```lmx
-int: normal := 2 + 3 * 4
-int: sequential := linear(2 + 3 * 4)
+int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
 ```
 
 `normal` receives 14: multiplication first produces 12, and addition then adds 2. `sequential` receives 20: linear processes this level from left to right, so it first adds 2 and 3. Linear still preserves the grouping of nested expressions, operand roles and count, and short-circuit rules.
@@ -412,8 +411,7 @@ A call selects an ordinary Structure as its executable body, **CODE**. Its actua
 
 ```lmx
 SumContext:
-    int: lhs
-    int: rhs
+    int: lhs rhs
     return: int
     sum:
         return: lhs + rhs
@@ -444,15 +442,20 @@ call(args := @A, code := @C)
 After target selection, calls by name or pointer, `test` and converters share the same execution rules. In the DATA role a form retains its name and contents without a call.
 
 <a id="method-pointer"></a>
-A reference to a method is also a value. The method runs when it is called:
+Call a known method by name, for example `closed()`. When the choice changes, one pointer is enough. Suppose both `closed` and `opened` take no arguments.
 
 ```lmx
-@: ptr := @myFunc
-ptr()
-ptr := @otherFunc
+@: state := @closed
+state()
+state := @opened
+state()
 ```
 
-The first line stores myFunc's address in ptr. The second calls its target. The assignment selects another admitted target. `@ptr` would address the pointer variable's place; it is not a way to read the stored method address. Taking or grouping an address extends no lifetime.
+The first `state()` calls `closed` and the second calls `opened`. Target selection precedes argument binding. Writing `state(state)` would pass one argument. A call through a pointer keeps the method’s original parent.
+
+Here `state` is a CODE local. Assignment changes it in the current frame. If the parent structure instead declares a field `@: state := @closed`, its explicit graph path is `node\@\state`. For a field `lmx: state := @closed`, the path is `node\lmx\state`. Both paths include the type. A graph write leaves the value already received by a frame variable of the same name unchanged.
+
+For an ordinary pointer, `@state` addresses the pointer’s own place. For an `lmx` link, `@` addresses the target structure. Taking an address does not extend its lifetime.
 
 <a id="argument-sequences"></a>
 <a id="whole-arguments"></a>
@@ -538,8 +541,7 @@ A return description belongs to DATA. It may name a scalar requirement or descri
 PairData:
     int: count
     return:
-        int: x
-        int: y
+        int: x y
 ```
 
 The return branch specifies requirements for fields x and y. Each execution of a call obtains its own result when CODE executes `return: value`. Bare `return` exits without a value; reaching the end of the body likewise leaves the call without a return value. A signature without a result description specifies a **procedure**.
@@ -650,7 +652,7 @@ If Consumer reads only x, a compatible x field suffices. An access to `x\y` chec
 
 The complete `satisfies(candidate, requirement, Consumer)` example, with three separately defined Structures, is explained in [Semantics §9.1.2](LMX_semantics.en.md#satisfies-structural-model-example).
 
-Compare two separate implementations of f: one has inputs `(int: x; int: y := 5)`, and the other only `(int: x)`. Both match the inputs supplied by `f(1)`; the first uses its own default y = 5. The call `f(x := 1, y := 25)` needs a y input. The particular method is selected first, then its interface is checked.
+Compare two separate implementations of f: one has inputs `(int: x y := 5)`, and the other only `(int: x)`. Both match the inputs supplied by `f(1)`; the first uses its own default y = 5. The call `f(x := 1, y := 25)` needs a y input. The particular method is selected first, then its interface is checked.
 
 The Array type `[2][3]int` is compatible with the flat requirement `[]int`; that input's `length(a)` is 6. The check preserves the value's actual type. Array assignment copies elements under the destination's shape and storage rules, while pointer transport retains a shared target—an **alias**.
 
@@ -662,11 +664,10 @@ A **TypeRef** refers to a shared immutable type description. Equivalent notation
 `Name :: DATA` gives a signature a constant name. Here Name is the name being declared, and DATA is one complete description of inputs and result. Its requirements are read without executing initializers. This creates a call-interface description; the executable body is defined separately:
 
 ```lmx
-SumSignature :: (int: a; int: b; return: int)
+SumSignature :: (int: a b; return: int)
 
 SumContext:
-    int: lhs
-    int: rhs
+    int: lhs rhs
     return: int
     sum:
         return: lhs + rhs
@@ -845,8 +846,7 @@ This iterator takes a step and a body. The step obtains the next number; the bod
 
 ```lmx
 cycles:
-    @: iteration
-    @: body
+    @: iteration body
     iterate:
         while: 1
             iteration()
@@ -1153,10 +1153,11 @@ For an Array or Structure, `sys\descriptor` gives header field addresses. For a 
 ```lmx
 []int: obj := [1 2 3]
 lmx: savedType := type(obj)
-@: valueFields := sys\descriptor(obj)
-@: typeInfo := sys\descriptor(savedType)
-@: currentTypeInfo := sys\descriptor(type(obj))
-@: primitiveTypeInfo := sys\descriptor(int)
+@:
+    valueFields := sys\descriptor(obj)
+    typeInfo := sys\descriptor(savedType)
+    currentTypeInfo := sys\descriptor(type(obj))
+    primitiveTypeInfo := sys\descriptor(int)
 ```
 
 Here `valueFields` contains the addresses of obj’s header fields. `savedType` points to the Array’s canonical type description; `typeInfo` and `currentTypeInfo` give that same immutable description. It contains element storage information, rank, axis constraints and type-compatibility information. The last line obtains the description of the primitive type int.
@@ -1329,11 +1330,12 @@ Source:
 
 @: destination := (copy(@Source\int))
 
-[]@: sourceSlots := @Source\int
-[]@: destinationSlots := destination
+@[]@:
+    sourceSlots := @Source\int
+    destinationSlots := destination
 ```
 
-Initially the corresponding slots hold the same addresses. `destinationSlots[0] := sourceSlots[1]` changes destination slot 0 to address Source's y record. Its slot name remains x, while Source slot 0 is unchanged. A later named write `destination\x := 9` therefore changes the shared record also read as Source's y.
+Both `@[]@` variables point to existing slots. Corresponding slots initially hold the same addresses. Writing `destinationSlots[0] := sourceSlots[1]` replaces the address in destination slot `x` and preserves its name. Now `destination\x := 9` changes the record `Source\int\y`. The value at `Source\int\x` stays 5.
 
 The names belong to the owning slots, rather than their shared primitive record. In the example, `@: destination := (copy(@Source\int))` obtains a new group of slots with shared target values. Storing `Destination: copy(@Source\int)` as data would retain copy as a written Structure: reading the graph directly does not compute its result.
 
@@ -1372,8 +1374,9 @@ Factory:
 Demo:
     return: int
     run:
-        @Product: first := Factory\small()
-        @Product: second := Factory\large()
+        @Product:
+            first := Factory\small()
+            second := Factory\large()
         Product\int\payload := 99
         return: first\read() + second\read()
 ```
@@ -1437,9 +1440,10 @@ Select Array elements by a mask, concatenate two sequences and find a position b
 
 ```lmx
 []int: values := [1 2 3]
-@: selected := compress(source := values, mask := values > 1)
-@: joined := concat(parts := (values, values))
-@: found := index(items := values, accepts := @Positive\run)
+@:
+    selected := compress(source := values, mask := values > 1)
+    joined := concat(parts := (values, values))
+    found := index(items := values, accepts := @Positive\run)
 ```
 
 The mask `values > 1` selects 2 and 3. `concat` places the two values sequences end to end, producing `[1 2 3 1 2 3]`. `index` finds the first position whose value Positive\run accepts: on success, Maybe holds the index; with no match, it represents absence. Element selection preserves the original dense int storage.

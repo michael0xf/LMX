@@ -3,12 +3,12 @@ DijkstraStep:
     return: int
     next:
         throws: copy(@range\throws) copy(@foldl\throws) copy(@partial\throws) ReceiverIndex Stop
-        state\best := \foldl(range(0 state\n), (-1 record), partial(@DijkstraPick\run, (state)))
-        if: state\best = -1
+        state\int\best := \foldl(range(0 state\int\n), (-1 record), partial(@DijkstraPick\run, (state)))
+        if: state\int\best = -1
             throw: Stop()
-        state\settled[state\best] := 1
-        foldl(state\graph[state\best], (0 record), partial(@DijkstraRelax\run, (state)))
-        return: state\best
+        state\@\settled[state\int\best] := 1
+        foldl(state\@\graph[state\int\best], (0 record), partial(@DijkstraRelax\run, (state)))
+        return: state\int\best
 
 DijkstraFunctional:
     @: state

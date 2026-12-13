@@ -58,7 +58,7 @@ def main():
             'PD01 integration contract; this check does not implement the provider')
     engine = body('FxOperandValueEngine')
     require('type first, then declared sides, then depth',
-            all(part in engine for part in ['int: depthIndex := 2', 'int: rightIndex := 1',
+            all(part in engine for part in ['int: depthIndex := 2, rightIndex := 1',
                                             'depthIndex := 3', 'rightIndex := 2',
                                             'FxFrameRead\\read(heldFrame 1)']),
             'Right/depth indexes 1/2 or left/right/depth indexes 1/2/3')

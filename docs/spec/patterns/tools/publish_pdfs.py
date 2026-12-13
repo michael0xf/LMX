@@ -56,9 +56,20 @@ def build_table(tab,sty,document_name,sheet_name):
     if widths[0] < 42:
         old_first=widths[0]
         widths=[42]+[width*(WIDTH-42)/(WIDTH-old_first) for width in widths[1:]]
-    rendered=[[para(v,sty['header'] if r==0 else sty['cell']) for v in row] for r,row in enumerate(values)]
+    # Allow a break between header words, keeping each word intact.
+    def header(text, width):
+        style = sty['header']
+        longest = max((pdfmetrics.stringWidth(w, style.fontName, style.fontSize)
+                       for w in str(text).split()), default=0)
+        if longest > width - 7:
+            size = max(6, style.fontSize * (width - 7) / longest)
+            style = ParagraphStyle('compact', parent=style, fontSize=size)
+        return para(text, style)
+    rendered = [[header(v, w) for v, w in zip(values[0], widths)]]
+    rendered.extend([para(v, sty['cell']) for v in row] for row in values[1:])
     rules=[('BACKGROUND',(0,0),(-1,0),INK),('VALIGN',(0,0),(-1,-1),'MIDDLE'),
            ('LEFTPADDING',(0,0),(-1,-1),6),('RIGHTPADDING',(0,0),(-1,-1),6),
+           ('LEFTPADDING',(0,0),(-1,0),3),('RIGHTPADDING',(0,0),(-1,0),3),
            ('TOPPADDING',(0,0),(-1,0),4),('BOTTOMPADDING',(0,0),(-1,0),4),
            ('TOPPADDING',(0,1),(-1,-1),1.5),('BOTTOMPADDING',(0,1),(-1,-1),1.5)]
     for r in range(1,len(values)):

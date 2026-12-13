@@ -3,80 +3,49 @@
 
 C99SignatureData_xlsxio_expat:
     d_00c014b38cab065c746e:
-        @BridgeAbi\Pointer: arg_userData
-        @BridgeAbi\Pointer: arg_notationName
-        @BridgeAbi\Pointer: arg_base
-        @BridgeAbi\Pointer: arg_systemId
-        @BridgeAbi\Pointer: arg_publicId
+        @BridgeAbi\Pointer: arg_userData arg_notationName arg_base arg_systemId arg_publicId
     d_08a43629b2ad3cc30670:
-        @BridgeAbi\Pointer: arg_userData
-        @BridgeAbi\Pointer: arg_version
-        @BridgeAbi\Pointer: arg_encoding
+        @BridgeAbi\Pointer: arg_userData arg_version arg_encoding
         int: arg_standalone
     d_21081cb8b268f74375a2:
-        @BridgeAbi\Pointer: arg_userData
-        @BridgeAbi\Pointer: arg_entityName
+        @BridgeAbi\Pointer: arg_userData arg_entityName
         int: arg_is_parameter_entity
         @BridgeAbi\Pointer: arg_value
         int: arg_value_length
-        @BridgeAbi\Pointer: arg_base
-        @BridgeAbi\Pointer: arg_systemId
-        @BridgeAbi\Pointer: arg_publicId
-        @BridgeAbi\Pointer: arg_notationName
+        @BridgeAbi\Pointer: arg_base arg_systemId arg_publicId arg_notationName
     d_28cb2502ae49f000e72b:
-        @BridgeAbi\Pointer: arg_userData
-        @BridgeAbi\Pointer: arg_doctypeName
-        @BridgeAbi\Pointer: arg_sysid
-        @BridgeAbi\Pointer: arg_pubid
+        @BridgeAbi\Pointer: arg_userData arg_doctypeName arg_sysid arg_pubid
         int: arg_has_internal_subset
     d_39402db76d83ec4477c3:
         @BridgeAbi\Pointer: arg_userData
     d_47881d24bbd337315038:
-        @BridgeAbi\Pointer: arg_userData
-        @BridgeAbi\Pointer: arg_name
+        @BridgeAbi\Pointer: arg_userData arg_name
     d_5f651164fccc1dca1d20:
-        @BridgeAbi\Pointer: arg_userData
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_model
+        @BridgeAbi\Pointer: arg_userData arg_name arg_model
     d_607f079b6291527ab654:
-        @BridgeAbi\Pointer: arg_userData
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_userData arg_data
     d_60cbd3692d055a2bb78a:
-        @BridgeAbi\Pointer: arg_userData
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_atts
+        @BridgeAbi\Pointer: arg_userData arg_name arg_atts
     d_771586b74e8a51e023e6:
-        @BridgeAbi\Pointer: arg_encodingHandlerData
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_info
+        @BridgeAbi\Pointer: arg_encodingHandlerData arg_name arg_info
         return: int
     d_801d127e218bc41167ef:
-        @BridgeAbi\Pointer: arg_userData
-        @BridgeAbi\Pointer: arg_s
+        @BridgeAbi\Pointer: arg_userData arg_s
         int: arg_len
     d_aa5919080a9a05263370:
-        @BridgeAbi\Pointer: arg_userData
-        @BridgeAbi\Pointer: arg_elname
-        @BridgeAbi\Pointer: arg_attname
-        @BridgeAbi\Pointer: arg_att_type
-        @BridgeAbi\Pointer: arg_dflt
+        @BridgeAbi\Pointer: arg_userData arg_elname arg_attname arg_att_type arg_dflt
         int: arg_isrequired
     d_b119f38c0bccb25a444c:
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_s
+        @BridgeAbi\Pointer: arg_data arg_s
         return: int
     d_b6d6144ff3f5fe4fad6c:
         @BridgeAbi\Pointer: arg_userData
         return: int
     d_bc0850afd688dbec8aff:
-        @BridgeAbi\Pointer: arg_userData
-        @BridgeAbi\Pointer: arg_prefix
+        @BridgeAbi\Pointer: arg_userData arg_prefix
     d_bcb8a1205fbcd2d4aa2c:
         @BridgeAbi\NativeValue: arg_parser
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_base
-        @BridgeAbi\Pointer: arg_systemId
-        @BridgeAbi\Pointer: arg_publicId
+        @BridgeAbi\Pointer: arg_context arg_base arg_systemId arg_publicId
         return: int
     d_c1a83881906c5fb12598:
         @BridgeAbi\Pointer: arg_ptr
@@ -90,24 +59,14 @@ C99SignatureData_xlsxio_expat:
         size_t: arg_size
         return: @BridgeAbi\Pointer
     d_ed6b1777dad58f9d1ff8:
-        @BridgeAbi\Pointer: arg_userData
-        @BridgeAbi\Pointer: arg_entityName
-        @BridgeAbi\Pointer: arg_base
-        @BridgeAbi\Pointer: arg_systemId
-        @BridgeAbi\Pointer: arg_publicId
-        @BridgeAbi\Pointer: arg_notationName
+        @BridgeAbi\Pointer: arg_userData arg_entityName arg_base arg_systemId arg_publicId arg_notationName
     d_ef0f21ad6543f2976528:
-        @BridgeAbi\Pointer: arg_userData
-        @BridgeAbi\Pointer: arg_entityName
+        @BridgeAbi\Pointer: arg_userData arg_entityName
         int: arg_is_parameter_entity
     d_fdc595f3ff5c35a42880:
-        @BridgeAbi\Pointer: arg_userData
-        @BridgeAbi\Pointer: arg_target
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_userData arg_target arg_data
     d_fe1ddefe2bef06d65f25:
-        @BridgeAbi\Pointer: arg_userData
-        @BridgeAbi\Pointer: arg_prefix
-        @BridgeAbi\Pointer: arg_uri
+        @BridgeAbi\Pointer: arg_userData arg_prefix arg_uri
 
 C99Signatures_xlsxio_expat:
     Facades:

@@ -20,11 +20,44 @@ from library_help_types import companion_header, observation_type
 from native_type_table import load_table
 from native_bindings import native_call_arguments
 
-STRINGS = re.compile(r'^\s*\[\]char: (\w+) ("(?:[^"\\]|\\.)*")\s*$', re.M)
+STRINGS = re.compile(r'^\s*\[\]char: (\w+) := ("(?:[^"\\]|\\.)*")\s*$', re.M)
 
 
 def normalized(value):
     return value.replace('\\\\', '\\')
+
+
+def single_fields(line):
+    """Read one generated DATA row, with a possible default on the final field."""
+    match = re.fullmatch(r'( *)((?:const: )?[^ :]+): ([A-Za-z_]\w*(?: [A-Za-z_]\w*)+)( := .+)?', line)
+    if not match or match[2] in {'return', 'throws', 'required', 'if'}:
+        return [line]
+    indent, typ, names, default = match.groups()
+    fields = [indent + typ + ': ' + name for name in names.split()]
+    fields[-1] += default or ''
+    return fields
+
+
+def expanded_lines(text):
+    """Inspect the generated subset as ordered fields, keeping scope boundaries."""
+    lines = text.splitlines()
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        i += 1
+        head = re.fullmatch(r'( +)(?:const: )?[^ :]+:', line)
+        if head:
+            prefix = head[1] + '    '
+            end = i
+            while end < len(lines) and lines[end].startswith(prefix):
+                end += 1
+            children = [row[len(prefix):] for row in lines[i:end]]
+            if children and all(re.fullmatch(r'[A-Za-z_]\w*(?: := .+)?', child) for child in children):
+                for child in children:
+                    yield line + ' ' + child
+                i = end
+                continue
+        yield from single_fields(line)
 
 
 def block(text, path):
@@ -52,7 +85,7 @@ def direct_strings(text, path, strict=False):
     """Read fields owned by this block, never fields in a nested translation."""
     prefix = '    ' * len(path.split('\\'))
     result = {}
-    for line in block(text, path).splitlines():
+    for line in expanded_lines(block(text, path)):
         if not line.strip() or line.lstrip().startswith('#'):
             continue
         if not line.startswith(prefix) or line.startswith(prefix + ' '):
@@ -169,7 +202,7 @@ def header(text, root):
     parent = block(text, root)
     prefix = '    ' * len(root.split('\\'))
     formals, required, result = [], [], 'void'
-    for line in parent.splitlines():
+    for line in expanded_lines(parent):
         if not line.startswith(prefix) or line.startswith(prefix + ' '):
             continue
         owned = line[len(prefix):]
@@ -198,7 +231,7 @@ def data_lines(text, root):
     """Keep exact declared values as well as TYPEs before the first child."""
     prefix = '    ' * len(root.split('\\'))
     result = []
-    for line in block(text, root).splitlines():
+    for line in expanded_lines(block(text, root)):
         if not line.startswith(prefix) or line.startswith(prefix + ' '):
             continue
         owned = line[len(prefix):]
@@ -321,7 +354,7 @@ def run(project):
                 help_path = core / 'bindings' / (key + '.help.lm2')
                 text = read(help_path)
                 help_paths.append(help_path)
-                fields = [(k, json.loads(v)) for k, v in STRINGS.findall(text)]
+                fields = [(k, json.loads(v)) for k, v in STRINGS.findall('\n'.join(expanded_lines(text)))]
                 root_fields = direct_strings(text, root)
                 native_requirements = binding.get('native_build_requirements', [])
                 require(selected.get('native_build_requirements', []) == native_requirements,
@@ -361,7 +394,8 @@ def run(project):
                     counts['topics'] += 1
                     continue
                 example_path, test_path = root + '\\Examples\\usage\\run', root + '\\Tests\\behavior\\check'
-                example, check = block(text, example_path), block(text, test_path)
+                example = block(text, example_path)
+                check = '\n'.join(expanded_lines(block(text, test_path)))
                 require(('entry', test_path) in fields and ('exampleEntry', example_path) in fields, cid, 'missing example/check links')
                 forwarded = format_actuals(f['name'] for f in formals)
                 require(selected['public_path'] + '(' + forwarded + ')' in example, cid, 'example does not forward its own native DATA to the adapter')
@@ -373,7 +407,7 @@ def run(project):
                 require(check.count(example_path + '(') == len(cases), cid, 'scenario call count differs')
                 direct = topic.get('direct_cases', [])
                 defaults = topic.get('example_args_lmx', direct[0]['args_lmx']) if direct else []
-                expected_header = [field['type'] + ': ' + field['name'] + (' ' + defaults[i] if direct else '')
+                expected_header = [field['type'] + ': ' + field['name'] + (' := ' + defaults[i] if direct else '')
                                    for i, field in enumerate(formals)]
                 if native_result != 'void':
                     expected_header.append('return: ' + native_result)
@@ -399,17 +433,20 @@ def run(project):
                     input_fields = [f['type'] + ': input' + str(i) for i, f in enumerate(formals)]
                     if native_result != 'void':
                         input_fields.append(native_result + ': nativeResult')
-                    signature = '; '.join(input_fields + ['return: ' + typ])
-                    require(f'Observe{token} :: (' + signature + ')' in text, cid, 'observer does not take exact native inputs/result')
+                    signatures = re.findall(r'^        Observe' + token + r' :: \((.*)\)$', text, re.M)
+                    expected = input_fields + ['return: ' + typ]
+                    require(len(signatures) == 1 and
+                            [field for row in signatures[0].split('; ') for field in single_fields(row)] == expected,
+                            cid, 'observer does not take exact native inputs/result')
                     require(f'copy(@{formal}\\throws)' in check, cid, 'observer exception contract missing')
-                    require(0 <= check.find(local + ' ' + formal) < check.find(example_path + '('), cid, 'observer reference not preserved before call')
+                    require(0 <= check.find(local + ' := ' + formal) < check.find(example_path + '('), cid, 'observer reference not preserved before call')
                     observers.append((token, local, typ, observation))
                 require(native_result != 'void' or bool(observers), cid, 'void operation has no output assertion')
                 for i, case in enumerate(cases):
                     snapshots = []
                     for pos, (formal, value) in enumerate(zip(formals, case['args_lmx'])):
                         name = f'input{i:02}_{pos:02}'
-                        saved = formal['type'] + ': ' + name + ' ' + value
+                        saved = formal['type'] + ': ' + name + ' := ' + value
                         require(saved in check, cid, 'native input snapshot differs from scenario')
                         snapshots.append(name)
                     call = example_path + '(' + format_actuals(snapshots) + ')'
@@ -417,7 +454,7 @@ def run(project):
                     require(all(check.find(f['type'] + ': ' + saved + ' ') < check.find(call) for f, saved in zip(formals, snapshots)), cid, 'input snapshot occurs after native call')
                     actual = f'actual{i:02}'
                     if native_result != 'void':
-                        require(native_result + ': ' + actual + ' ' + call in check, cid, 'native result is wrapped or cast')
+                        require(native_result + ': ' + actual + ' := ' + call in check, cid, 'native result is wrapped or cast')
                         if not topic.get('needs_typed_oracle'):
                             spec = dict(topic, **case)
                             if fixture_expected:
@@ -428,7 +465,7 @@ def run(project):
                         passed = list(snapshots)
                         if native_result != 'void':
                             passed.append(actual)
-                        observation_call = typ + ': ' + actual_observed + ' ' + local + '(' + format_actuals(passed) + ')'
+                        observation_call = typ + ': ' + actual_observed + ' := ' + local + '(' + format_actuals(passed) + ')'
                         require(observation_call in check and check.find(observation_call) > check.find(call), cid, 'observer does not inspect actual completed native call')
                         spec = dict(spec)
                         if fixture_expected and spec.get('expected_lmx') == fixture_expected['name']:

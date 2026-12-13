@@ -3,14 +3,11 @@
 
 C99SignatureData_base_mbedtls:
     d_01d75704d65fa79442e6:
-        @BridgeAbi\Pointer: arg_ssl
-        @BridgeAbi\Pointer: arg_cert
-        @BridgeAbi\Pointer: arg_input
+        @BridgeAbi\Pointer: arg_ssl arg_cert arg_input
         size_t: arg_input_len
         return: int
     d_034ef499f39953e51326:
-        @BridgeAbi\Pointer: arg_drv_context
-        @BridgeAbi\Pointer: arg_op_context
+        @BridgeAbi\Pointer: arg_drv_context arg_op_context
         u64: arg_key_slot
         u32: arg_algorithm
         @BridgeAbi\NativeValue: arg_direction
@@ -27,48 +24,37 @@ C99SignatureData_base_mbedtls:
     d_158eaf90d5ef75d0710c:
         int: arg_status
     d_1681ddf92610862319ea:
-        @BridgeAbi\Pointer: arg_op_context
-        @BridgeAbi\Pointer: arg_p_input
+        @BridgeAbi\Pointer: arg_op_context arg_p_input
         size_t: arg_input_size
         @BridgeAbi\Pointer: arg_p_output
         size_t: arg_output_size
         @BridgeAbi\Pointer: arg_p_output_length
         return: i32
     d_1ceaebad3689a7d95224:
-        @BridgeAbi\Pointer: arg_ssl
-        @BridgeAbi\Pointer: arg_output
-        @BridgeAbi\Pointer: arg_output_len
+        @BridgeAbi\Pointer: arg_ssl arg_output arg_output_len
         size_t: arg_output_size
         return: int
     d_1e299872ddd69dd0b366:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
         size_t: arg_arg3
         return: int
     d_33eed5e5fc336852f0c3:
         @BridgeAbi\Pointer: arg_ctx
-        u32: arg_int_ms
-        u32: arg_fin_ms
+        u32: arg_int_ms arg_fin_ms
     d_386dfafd72b2f2f062d7:
-        size_t: arg_arg1
-        size_t: arg_arg2
+        size_t: arg_arg1 arg_arg2
         return: @BridgeAbi\Pointer
     d_39dbd092566a48d5d259:
-        @BridgeAbi\Pointer: arg_drv_context
-        @BridgeAbi\Pointer: arg_persistent_data
-        @BridgeAbi\Pointer: arg_attributes
+        @BridgeAbi\Pointer: arg_drv_context arg_persistent_data arg_attributes
         @BridgeAbi\NativeValue: arg_method
         @BridgeAbi\Pointer: arg_key_slot
         return: i32
     d_40a98feb3a8b685130da:
-        @BridgeAbi\Pointer: arg_op_context
-        @BridgeAbi\Pointer: arg_p_input
+        @BridgeAbi\Pointer: arg_op_context arg_p_input
         size_t: arg_input_length
         return: i32
     d_44e3dc02f61ab9ab2ebc:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2 arg_arg3
         size_t: arg_arg4
         return: int
     d_479c126ba0fed90c4879:
@@ -82,19 +68,16 @@ C99SignatureData_base_mbedtls:
         @BridgeAbi\Pointer: arg_p_signature_length
         return: i32
     d_5c361d689ae258f677d4:
-        @BridgeAbi\Pointer: arg_op_context
-        @BridgeAbi\Pointer: arg_p_mac
+        @BridgeAbi\Pointer: arg_op_context arg_p_mac
         size_t: arg_mac_size
         @BridgeAbi\Pointer: arg_p_mac_length
         return: i32
     d_5c7671223b410ac8a462:
-        @BridgeAbi\Pointer: arg_p_rng
-        @BridgeAbi\Pointer: arg_output
+        @BridgeAbi\Pointer: arg_p_rng arg_output
         size_t: arg_output_size
         return: int
     d_5c832cb95a6aa1bd3c70:
-        @BridgeAbi\Pointer: arg_drv_context
-        @BridgeAbi\Pointer: arg_persistent_data
+        @BridgeAbi\Pointer: arg_drv_context arg_persistent_data
         u32: arg_location
         return: i32
     d_5ceae3d1c6c9134fcb7a:
@@ -122,11 +105,9 @@ C99SignatureData_base_mbedtls:
         @BridgeAbi\Pointer: arg_p_plaintext_length
         return: i32
     d_6d987bb6fd4df78b56df:
-        @BridgeAbi\Pointer: arg_stream
-        @BridgeAbi\Pointer: arg_buf
+        @BridgeAbi\Pointer: arg_stream arg_buf
     d_7079b8656c33b89bfdbe:
-        @BridgeAbi\Pointer: arg_drv_context
-        @BridgeAbi\Pointer: arg_p_input
+        @BridgeAbi\Pointer: arg_drv_context arg_p_input
         size_t: arg_input_length
         u64: arg_key_slot
         u32: arg_alg
@@ -138,15 +119,12 @@ C99SignatureData_base_mbedtls:
     d_76e4be6727eac1676ee3:
         @BridgeAbi\Pointer: arg_drv_context
         u64: arg_key_slot
-        @BridgeAbi\Pointer: arg_attributes
-        @BridgeAbi\Pointer: arg_pubkey
+        @BridgeAbi\Pointer: arg_attributes arg_pubkey
         size_t: arg_pubkey_size
         @BridgeAbi\Pointer: arg_pubkey_length
         return: i32
     d_78e46fa34431a0a7482b:
-        @BridgeAbi\Pointer: arg_p_ticket
-        @BridgeAbi\Pointer: arg_session
-        @BridgeAbi\Pointer: arg_buf
+        @BridgeAbi\Pointer: arg_p_ticket arg_session arg_buf
         size_t: arg_len
         return: int
     d_7cc627514b66476b385c:
@@ -154,27 +132,19 @@ C99SignatureData_base_mbedtls:
         u64: arg_dest_key
         return: i32
     d_7e5bc4a07851198eb7bb:
-        @BridgeAbi\Pointer: arg_op_context
-        @BridgeAbi\Pointer: arg_p_iv
+        @BridgeAbi\Pointer: arg_op_context arg_p_iv
         size_t: arg_iv_length
         return: i32
     d_80f9093c0741f9a1c237:
-        @BridgeAbi\Pointer: arg_p_ctx
-        @BridgeAbi\Pointer: arg_csr
-        @BridgeAbi\Pointer: arg_oid
+        @BridgeAbi\Pointer: arg_p_ctx arg_csr arg_oid
         int: arg_critical
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_end
+        @BridgeAbi\Pointer: arg_p arg_end
         return: int
     d_8153f3163b296d0d6190:
-        @BridgeAbi\Pointer: arg_p_ctx
-        @BridgeAbi\Pointer: arg_child
-        @BridgeAbi\Pointer: arg_candidate_cas
+        @BridgeAbi\Pointer: arg_p_ctx arg_child arg_candidate_cas
         return: int
     d_81b8bf22df65b1fd1cd0:
-        @BridgeAbi\Pointer: arg_drv_context
-        @BridgeAbi\Pointer: arg_persistent_data
-        @BridgeAbi\Pointer: arg_attributes
+        @BridgeAbi\Pointer: arg_drv_context arg_persistent_data arg_attributes
         @BridgeAbi\NativeValue: arg_method
         u64: arg_key_slot
         return: i32
@@ -189,24 +159,15 @@ C99SignatureData_base_mbedtls:
         size_t: arg_output_size
         return: i32
     d_8c1b37b3b3420e7686f4:
-        @BridgeAbi\Pointer: arg_p_ticket
-        @BridgeAbi\Pointer: arg_session
-        @BridgeAbi\Pointer: arg_start
-        @BridgeAbi\Pointer: arg_end
-        @BridgeAbi\Pointer: arg_tlen
-        @BridgeAbi\Pointer: arg_lifetime
+        @BridgeAbi\Pointer: arg_p_ticket arg_session arg_start arg_end arg_tlen arg_lifetime
         return: int
     d_90b2d66d282232e2451c:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_buf
+        @BridgeAbi\Pointer: arg_ctx arg_buf
         size_t: arg_len
         u32: arg_timeout
         return: int
     d_95205b99e9ac5ffe7a6c:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_end
-        @BridgeAbi\Pointer: arg_info
+        @BridgeAbi\Pointer: arg_ctx arg_p arg_end arg_info
         size_t: arg_ilen
         return: int
     d_97ba225deda0db613fcb:
@@ -225,8 +186,7 @@ C99SignatureData_base_mbedtls:
         @BridgeAbi\VaList: arg_arg
         return: int
     d_a290537b761672e7f4ca:
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_session_id
+        @BridgeAbi\Pointer: arg_data arg_session_id
         size_t: arg_session_id_len
         @BridgeAbi\Pointer: arg_session
         return: int
@@ -235,17 +195,14 @@ C99SignatureData_base_mbedtls:
         @BridgeAbi\NativeValue: arg_type
         @BridgeAbi\Pointer: arg_secret
         size_t: arg_secret_len
-        @BridgeAbi\NativeArray: arg_client_random
-        @BridgeAbi\NativeArray: arg_server_random
+        @BridgeAbi\NativeArray: arg_client_random arg_server_random
         @BridgeAbi\NativeValue: arg_tls_prf_type
     d_b005009ea273c5de35ca:
-        @BridgeAbi\Pointer: arg_drv_context
-        @BridgeAbi\Pointer: arg_persistent_data
+        @BridgeAbi\Pointer: arg_drv_context arg_persistent_data
         u64: arg_key_slot
         return: i32
     d_b22f57117ebcf4b71aff:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_cookie
+        @BridgeAbi\Pointer: arg_ctx arg_cookie
         size_t: arg_clen
         @BridgeAbi\Pointer: arg_info
         size_t: arg_ilen
@@ -253,8 +210,7 @@ C99SignatureData_base_mbedtls:
     d_b42b841de18fdbbefb23:
         @BridgeAbi\Pointer: arg_drv_context
         u64: arg_key_slot
-        @BridgeAbi\Pointer: arg_attributes
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_attributes arg_data
         size_t: arg_data_length
         @BridgeAbi\Pointer: arg_bits
         return: i32
@@ -273,8 +229,7 @@ C99SignatureData_base_mbedtls:
         @BridgeAbi\Pointer: arg_p_output_length
         return: i32
     d_bb4b6ea2b32f48aba85b:
-        @BridgeAbi\Pointer: arg_drv_context
-        @BridgeAbi\Pointer: arg_p_input
+        @BridgeAbi\Pointer: arg_drv_context arg_p_input
         size_t: arg_input_length
         u64: arg_key_slot
         u32: arg_alg
@@ -283,8 +238,7 @@ C99SignatureData_base_mbedtls:
         @BridgeAbi\Pointer: arg_p_mac_length
         return: i32
     d_bc82bdb954c88b65586f:
-        @BridgeAbi\Pointer: arg_op_context
-        @BridgeAbi\Pointer: arg_p_mac
+        @BridgeAbi\Pointer: arg_op_context arg_p_mac
         size_t: arg_mac_length
         return: i32
     d_c3e045763d346bb49ba2:
@@ -308,16 +262,12 @@ C99SignatureData_base_mbedtls:
         @BridgeAbi\Pointer: arg_p_ciphertext_length
         return: i32
     d_c833b6238893a8cb558d:
-        @BridgeAbi\Pointer: arg_p_ctx
-        @BridgeAbi\Pointer: arg_crt
-        @BridgeAbi\Pointer: arg_oid
+        @BridgeAbi\Pointer: arg_p_ctx arg_crt arg_oid
         int: arg_critical
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_end
+        @BridgeAbi\Pointer: arg_p arg_end
         return: int
     d_cc3c146d9be6c0d8c265:
-        @BridgeAbi\Pointer: arg_ssl
-        @BridgeAbi\Pointer: arg_cert
+        @BridgeAbi\Pointer: arg_ssl arg_cert
         @BridgeAbi\NativeValue: arg_md_alg
         @BridgeAbi\Pointer: arg_hash
         size_t: arg_hash_len
@@ -326,20 +276,15 @@ C99SignatureData_base_mbedtls:
         @BridgeAbi\Pointer: arg_ssl
         return: int
     d_d258626a98e1ed8a0a34:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_olen
-        @BridgeAbi\Pointer: arg_input
-        @BridgeAbi\Pointer: arg_output
+        @BridgeAbi\Pointer: arg_ctx arg_olen arg_input arg_output
         size_t: arg_output_max_len
         return: int
     d_d9701aba28022d2f0447:
-        int: arg_arg1
-        int: arg_arg2
+        int: arg_arg1 arg_arg2
         @BridgeAbi\Pointer: arg_arg3
         int: arg_arg4
     d_da3f0b54a3224c79d817:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
         int: arg_arg3
         @BridgeAbi\Pointer: arg_arg4
         return: int
@@ -351,13 +296,11 @@ C99SignatureData_base_mbedtls:
         @BridgeAbi\Pointer: arg_p_data_length
         return: i32
     d_df4eb2424be22d575057:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_buf
+        @BridgeAbi\Pointer: arg_ctx arg_buf
         size_t: arg_len
         return: int
     d_e20e5a5b74dec7fa12d8:
-        @BridgeAbi\Pointer: arg_drv_context
-        @BridgeAbi\Pointer: arg_op_context
+        @BridgeAbi\Pointer: arg_drv_context arg_op_context
         u64: arg_key_slot
         u32: arg_algorithm
         return: i32
@@ -367,8 +310,7 @@ C99SignatureData_base_mbedtls:
         @BridgeAbi\Pointer: arg_p_rng
         @BridgeAbi\NativeValue: arg_md_alg
         unsigned: arg_hashlen
-        @BridgeAbi\Pointer: arg_hash
-        @BridgeAbi\Pointer: arg_sig
+        @BridgeAbi\Pointer: arg_hash arg_sig
         return: int
     d_e737bf63d8a078344ee0:
         @BridgeAbi\Pointer: arg_ctx
@@ -377,8 +319,7 @@ C99SignatureData_base_mbedtls:
         size_t: arg_len
         return: int
     d_ea0c1ed9827610c24bee:
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_output
+        @BridgeAbi\Pointer: arg_data arg_output
         size_t: arg_len
         @BridgeAbi\Pointer: arg_olen
         return: int
@@ -395,16 +336,14 @@ C99SignatureData_base_mbedtls:
         @BridgeAbi\Pointer: arg_mutex
         return: int
     d_f50f1d902368444a495f:
-        @BridgeAbi\Pointer: arg_drv_context
-        @BridgeAbi\Pointer: arg_op_context
+        @BridgeAbi\Pointer: arg_drv_context arg_op_context
         u32: arg_kdf_alg
         u64: arg_source_key
         return: i32
     d_fbf8a8ad40905a24570e:
         @BridgeAbi\Pointer: arg_arg1
     d_fc58c2afaa6103bb81db:
-        @BridgeAbi\Pointer: arg_op_context
-        @BridgeAbi\Pointer: arg_p_output
+        @BridgeAbi\Pointer: arg_op_context arg_p_output
         size_t: arg_output_size
         @BridgeAbi\Pointer: arg_p_output_length
         return: i32

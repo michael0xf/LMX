@@ -1,0 +1,18 @@
+ProjectionMessage:
+    int:
+        total := 0
+        last := 0
+        seq
+        delta
+    return: int
+    apply:
+        throws: Gap
+        if: seq <= node\int\last
+            return: query()
+        if: seq != node\int\last + 1
+            throw: Gap()
+        node\int\total += delta
+        node\int\last := seq
+        return: query()
+    query:
+        return: node\int\total

@@ -4,16 +4,16 @@
 
 | Пример | Общие определения | Размер первичного листинга, символы | Зависимости |
 | --- | --- | ---: | --- |
-| 093 | [FxPipe](LMX_Fn_Receivers/src/coreGenericOperations.lmx) | 369 | 44 определений |
-| 094 | [FxFindFirst](LMX_Fn_Receivers/src/coreComparisonGroups.lmx) | 392 | 43 определений |
-| 095 | [FxAllOfTypeToken](LMX_Fn_Receivers/src/coreComparisonGroups.lmx), [FxAllOfState](LMX_Fn_Receivers/src/coreComparisonGroups.lmx), [FxAllOfEngine](LMX_Fn_Receivers/src/coreComparisonGroups.lmx), [FxAllOf](LMX_Fn_Receivers/src/coreComparisonGroups.lmx) | 1558 | 46 определений |
-| 096 | [FxEquals](LMX_Fn_Receivers/src/coreGenericOperations.lmx) | 295 | 41 определений |
-| 097 | [FxRetryValue](LMX_Fn_Receivers/src/coreGenericOperations.lmx) | 715 | 43 определений |
+| 093 | [FxPipe](LMX_Fn_Receivers/src/coreGenericOperations.lmx) | 376 | 47 определений |
+| 094 | [FxFindFirst](LMX_Fn_Receivers/src/coreComparisonGroups.lmx) | 400 | 46 определений |
+| 095 | [FxAllOfTypeToken](LMX_Fn_Receivers/src/coreComparisonGroups.lmx), [FxAllOfState](LMX_Fn_Receivers/src/coreComparisonGroups.lmx), [FxAllOfEngine](LMX_Fn_Receivers/src/coreComparisonGroups.lmx), [FxAllOf](LMX_Fn_Receivers/src/coreComparisonGroups.lmx) | 1599 | 50 определений |
+| 096 | [FxEquals](LMX_Fn_Receivers/src/coreGenericOperations.lmx) | 295 | 44 определений |
+| 097 | [FxRetryValue](LMX_Fn_Receivers/src/coreGenericOperations.lmx) | 722 | 46 определений |
 
 Полные исходники и контрольные суммы зависимостей находятся в [машинном реестре](validation/common_operation_dependencies.json). Каждое определение считается один раз внутри выбранного компонента. Между компонентами зависимости пересекаются.
 
 Полный конечный throws сохраняется и учитывается целиком: заголовки, все аргументы и ссылки на общий банк. Никакая часть объявления ошибок не исключается из подсчёта.
 
-Контрольные языки сохраняют опубликованные исходники и свой прикладной профиль. Это не сравнение полного охвата всех стандартных библиотек. Source accounting не заменяет исполнение:
+Контрольные языки сохраняют опубликованные исходники и свой прикладной профиль. Это не сравнение полного охвата всех стандартных библиотек. Source accounting не заменяет исполнение: LMX runtime — NOT_RUN.
 
 Воспроизведение: python3 tools/sync_common_operation_examples.py, затем обычная регенерация публикаций и метрик.

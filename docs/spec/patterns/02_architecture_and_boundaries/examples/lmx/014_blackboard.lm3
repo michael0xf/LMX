@@ -1,7 +1,8 @@
 Board:
-    int: raw := 4
-    int: normalized := 0
-    int: result := 0
+    int:
+        raw := 4
+        normalized := 0
+        result := 0
 
 Experts:
     @: board := @Board

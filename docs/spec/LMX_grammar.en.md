@@ -421,6 +421,8 @@ A line break alone does not close the Frame. The level of the next item determin
 
 ### The head and argument boundaries
 
+In `int: a b c := 1` all three names have type `int`. Only `c` gets the initial value `1`. A comma separates short initializers, as in `int: x := 4, y := 5`. In a vertical block each assignment goes on its own line under the common `int:` head.
+
 In `int: i := 5` the head is `int` and the body is `i := 5`. In `@Model: ptr := @Other` the full head is `@Model`. Short and nested bodies yield the same Structure. During traversal an unknown atom takes the type of the current Structure, while a resolved name keeps its existing binding. `int: x` has no initializer.
 
 `[]int: values := [1 2 3]` gives a named Array and `[]int: [1 2 3]` gives an anonymous one. `[]int: values` also constructs an instance. See [declaration forms](TYPE_DECLARATION_FORMS.md).

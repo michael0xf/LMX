@@ -1,4 +1,0 @@
-ExpressionActuals:
-    @: left
-    int: depth
-    @: right

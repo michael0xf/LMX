@@ -8,8 +8,9 @@ MoreSystemsMbedtlsBase64:
         []uchar: binary := [0 255 65]
         [5]uchar: encoded
         [3]uchar: restored
-        size_t: required := 0
-        size_t: written := 0
+        size_t:
+            required := 0
+            written := 0
         Standard\assert(crypto\mbedtls\mbedtls_base64_encode(0 0 @required @binary[0] 3) = MbedtlsNative\MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL())
         Standard\assert(required = 5)
         Standard\assert(crypto\mbedtls\mbedtls_base64_encode(@encoded[0] 5 @written @binary[0] 3) = 0)

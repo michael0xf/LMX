@@ -1,0 +1,54 @@
+{
+  "revision_name": "comparision-generic-methods-2026-12-13",
+  "revision": "2026-12-13",
+  "authoritative_input": "git archive --format=tar f6a215b88a3d7ea7606551e6cea2a8191f7cc8a0 docs/spec",
+  "authoritative_input_sha256": "79d882766604fd76930e3c9fa197fd8f3ecc4c31c86f441a354ae54661dd9d68",
+  "source_commit": "f6a215b88a3d7ea7606551e6cea2a8191f7cc8a0",
+  "scope": "Documentation sources, published listings, examples, statistics and local navigation. No production LMX execution.",
+  "source_evidence": "docs/spec/patterns/validation/validation_overview_20261213.json",
+  "comparisons": {
+    "gof_patterns": 23,
+    "languages": 8,
+    "lmx_nonspace": 6049,
+    "python_nonspace": 6870,
+    "groups": 11,
+    "scenarios": 112,
+    "listings": 349,
+    "language_sets": 4,
+    "language_scenarios": 99,
+    "full_pairs": 83
+  },
+  "local_links": {
+    "documents": 576,
+    "resolved": 6642,
+    "anchors": 967,
+    "unresolved": 0
+  },
+  "examples": {
+    "active_texts": 489,
+    "active_places": 1082,
+    "file_places": 358,
+    "block_places": 724,
+    "places": 10897,
+    "distinct": 3332,
+    "call_forms": 131134,
+    "reference_pages": 860
+  },
+  "lmx_parser": "NOT_RUN",
+  "lmx_runtime": "NOT_RUN",
+  "native_abi": "NOT_RUN",
+  "adapters": {
+    "plans": 54970,
+    "direct_native_wrappers": 32707,
+    "callback_evidence_paths": 6567,
+    "matrix_entry_paths": 26,
+    "typed_c99_interfaces": 69
+  },
+  "grouped_declarations": {
+    "example": "int: a b c := 1",
+    "initialized": [
+      "c"
+    ],
+    "scope": "Adjacent equal type heads in example code. Separate literal field occurrences, syntax comparisons, negative controls and positional serialized entries keep their own structure."
+  }
+}

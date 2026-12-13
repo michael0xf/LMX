@@ -1,50 +1,57 @@
 C99Help_archives_nanopb:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "archives:nanopb"
-    []char: revision "2026-12-06"
-    []char: adapterFile "document.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/archives_nanopb.lmx"
-    []char: methodGuide "help/archives_nanopb.md#method-capi_c147d1fb808842eb"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "archives:nanopb"
+        revision := "2026-12-06"
+        adapterFile := "document.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/archives_nanopb.lmx"
+        methodGuide := "help/archives_nanopb.md#method-capi_c147d1fb808842eb"
     Brief:
-        []char: title "Nanopb Protocol Buffers"
-        []char: summary "Small Protocol Buffers encoder/decoder using generated message descriptors and bounded streams. Message fields and callback lifetimes must match the generated schema."
-        []char: operation "Encode the unsigned integer 150 as a two-byte Protocol Buffers varint."
-        []char: nativeSymbol "pb_encode_varint"
-        []char: cDeclaration "bool pb_encode_varint ( pb_ostream_t * stream , uint64_t value )"
-        []char: nativeResult "bool"
-        []char: resultModel "native_bool"
-        []char: adapterResult "native_bool"
-        []char: version "nanopb-0.4.9.3"
-        []char: license "Zlib"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "Nanopb Protocol Buffers"
+            summary := "Small Protocol Buffers encoder/decoder using generated message descriptors and bounded streams. Message fields and callback lifetimes must match the generated schema."
+            operation := "Encode the unsigned integer 150 as a two-byte Protocol Buffers varint."
+            nativeSymbol := "pb_encode_varint"
+            cDeclaration := "bool pb_encode_varint ( pb_ostream_t * stream , uint64_t value )"
+            nativeResult := "bool"
+            resultModel := "native_bool"
+            adapterResult := "native_bool"
+            version := "nanopb-0.4.9.3"
+            license := "Zlib"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "Nanopb — Protocol Buffers"
-            []char: summary "Компактный кодер и декодер Protocol Buffers с генерируемыми описаниями сообщений и ограниченными потоками. Поля сообщения и время жизни callbacks должны соответствовать схеме."
-            []char: operation "Кодирование беззнакового числа 150 в двухбайтовый varint Protocol Buffers."
+            []char:
+                title := "Nanopb — Protocol Buffers"
+                summary := "Компактный кодер и декодер Protocol Buffers с генерируемыми описаниями сообщений и ограниченными потоками. Поля сообщения и время жизни callbacks должны соответствовать схеме."
+                operation := "Кодирование беззнакового числа 150 в двухбайтовый varint Protocol Buffers."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-        []char: condition00 "Keep stream and buffer alive through the call and verify bytes_written = 2 and output bytes [150, 1] after successful encoding."
-        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
-        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+            condition00 := "Keep stream and buffer alive through the call and verify bytes_written = 2 and output bytes [150, 1] after successful encoding."
+            observations := "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+            observationScope := "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
     ---
     Fixture:
-        []char: entry "capi_c147d1fb808842eb"
-        []char: adapter "document\\binary\\pb_encode_varint"
-        []char: call "document\\binary\\pb_encode_varint"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_c147d1fb808842eb"
+            adapter := "document\\binary\\pb_encode_varint"
+            call := "document\\binary\\pb_encode_varint"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "stream"
-            []char: meaning "A writable pb_ostream_t created with pb_ostream_from_buffer over a live two-byte output buffer, reset before each test."
+            []char:
+                name := "stream"
+                meaning := "A writable pb_ostream_t created with pb_ostream_from_buffer over a live two-byte output buffer, reset before each test."
         argument01:
-            []char: name "value"
-            []char: meaning "Unsigned integer to encode."
-            []char: valueNotation "150"
+            []char:
+                name := "value"
+                meaning := "Unsigned integer to encode."
+                valueNotation := "150"
     ---
     Contracts:
         ObserveOutputBytes :: (@document\binary\nanopb\pb_ostream_t: input0; uint64_t: input1; native_bool: nativeResult; return: []uint8_t)
@@ -59,22 +66,25 @@ C99Help_archives_nanopb:
                 return: document\binary\pb_encode_varint(stream value)
     ---
     Tests:
-        []char: file "archives_nanopb.help.lm2"
-        []char: entry "C99Help_archives_nanopb\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_archives_nanopb\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "Encode the unsigned integer 150 as a two-byte Protocol Buffers varint."
+        []char:
+            file := "archives_nanopb.help.lm2"
+            entry := "C99Help_archives_nanopb\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_archives_nanopb\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "Encode the unsigned integer 150 as a two-byte Protocol Buffers varint."
         observationOutputBytes:
-            []char: argument "observeOutputBytes"
-            []char: meaning "Read the bytes produced in stream. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
-            []char: resultType "[]uint8_t"
-            []char: expected "[150, 1]"
+            []char:
+                argument := "observeOutputBytes"
+                meaning := "Read the bytes produced in stream. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
+                resultType := "[]uint8_t"
+                expected := "[150, 1]"
         observationBytesWritten:
-            []char: argument "observeBytesWritten"
-            []char: meaning "Read the actual stream bytes_written field after encoding."
-            []char: resultType "size_t"
-            []char: expected "2"
+            []char:
+                argument := "observeBytesWritten"
+                meaning := "Read the actual stream bytes_written field after encoding."
+                resultType := "size_t"
+                expected := "2"
         behavior:
             @document\binary\nanopb\pb_ostream_t: stream
             uint64_t: value
@@ -83,50 +93,55 @@ C99Help_archives_nanopb:
             return: int
             check:
                 throws: copy(@observeOutputBytes\throws) copy(@observeBytesWritten\throws)
-                @C99Help_archives_nanopb\Contracts\ObserveOutputBytes: savedOutputBytes observeOutputBytes
-                @C99Help_archives_nanopb\Contracts\ObserveBytesWritten: savedBytesWritten observeBytesWritten
-                @document\binary\nanopb\pb_ostream_t: input00_00 stream
-                uint64_t: input00_01 value
-                native_bool: actual00 C99Help_archives_nanopb\Examples\usage\run(input00_00 input00_01)
+                @C99Help_archives_nanopb\Contracts\ObserveOutputBytes: savedOutputBytes := observeOutputBytes
+                @C99Help_archives_nanopb\Contracts\ObserveBytesWritten: savedBytesWritten := observeBytesWritten
+                @document\binary\nanopb\pb_ostream_t: input00_00 := stream
+                uint64_t: input00_01 := value
+                native_bool: actual00 := C99Help_archives_nanopb\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0
-                []uint8_t: observed0OutputBytes savedOutputBytes(input00_00 input00_01 actual00)
+                []uint8_t: observed0OutputBytes := savedOutputBytes(input00_00 input00_01 actual00)
                 if: length(observed0OutputBytes) != 2
                     return: 0
                 if: observed0OutputBytes[0] != 150
                     return: 0
                 if: observed0OutputBytes[1] != 1
                     return: 0
-                size_t: observed0BytesWritten savedBytesWritten(input00_00 input00_01 actual00)
+                size_t: observed0BytesWritten := savedBytesWritten(input00_00 input00_01 actual00)
                 if: observed0BytesWritten != (2)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/nanopb/pb_encode.c"
-            int: line 616
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "pb_encode_varint dispatches multi-byte values to the bounded base-128 encoder."
-            []char: sha256 "debb0714dff8d1515b9724eae45531cad912f12028a0311fc3e2c694689e1fed"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/nanopb/pb_encode.c"
+            int: line := 616
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "pb_encode_varint dispatches multi-byte values to the bounded base-128 encoder."
+                sha256 := "debb0714dff8d1515b9724eae45531cad912f12028a0311fc3e2c694689e1fed"
         local001:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/nanopb/pb_encode.c"
-            int: line 612
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "The encoded bytes are written through pb_write, which returns success or failure."
-            []char: sha256 "debb0714dff8d1515b9724eae45531cad912f12028a0311fc3e2c694689e1fed"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/nanopb/pb_encode.c"
+            int: line := 612
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "The encoded bytes are written through pb_write, which returns success or failure."
+                sha256 := "debb0714dff8d1515b9724eae45531cad912f12028a0311fc3e2c694689e1fed"
         upstream000:
-            []char: url "https://codeload.github.com/nanopb/nanopb/tar.gz/nanopb-0.4.9.3"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://codeload.github.com/nanopb/nanopb/tar.gz/nanopb-0.4.9.3"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char: url "https://github.com/nanopb/nanopb/releases/tag/nanopb-0.4.9.3"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/nanopb/nanopb/releases/tag/nanopb-0.4.9.3"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/nanopb/pb_encode.c"
-            int: line 616
-            []char: kind "c_source"
-            []char: symbol "pb_encode_varint"
-            []char: sha256 "debb0714dff8d1515b9724eae45531cad912f12028a0311fc3e2c694689e1fed"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-616"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-616"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/nanopb/pb_encode.c"
+            int: line := 616
+            []char:
+                kind := "c_source"
+                symbol := "pb_encode_varint"
+                sha256 := "debb0714dff8d1515b9724eae45531cad912f12028a0311fc3e2c694689e1fed"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-616"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-616"

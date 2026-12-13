@@ -1,0 +1,21 @@
+CoordinateModel:
+    int:
+        x
+        y
+
+Scrambled:
+    int:
+        y := 7
+        extra := 91
+        x := 4
+
+CoordinateProbe:
+    return: int
+    run:
+        # view ссылается на Scrambled с требованием CoordinateModel.
+        @CoordinateModel: view := @Scrambled
+        # x = 4, y = 7, поэтому before = 47.
+        int: before := view\int\x * 10 + view\int\y
+        # Меняем x в Scrambled.
+        view\int\x := 9
+        return: before * 100 + view\int\x * 10 + view\int\y

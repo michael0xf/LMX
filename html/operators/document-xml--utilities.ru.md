@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L107329) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L107358) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 <a id="purpose-utilities"></a>
 ## Память, ошибки и параметры
@@ -23,11 +23,11 @@
 | --- | --- |
 | `dict`, `name`, `len`, `sub`, `prefix`, `str`, `limit` | Словарь интернированных строк, имя с длиной и необязательным префиксом. Sub задаёт родительский словарь для нового дочернего, limit ограничивает занимаемую память. |
 
-- [`document\xml\xmlDictCleanup`](../../docs/core_catalog/bindings/document.lm2#L116915)
+- [`document\xml\xmlDictCleanup`](../../docs/core_catalog/bindings/document.lm2#L116832)
 
   function очистки
 
-  **Форма вызова [`xmlDictCleanup`](../../docs/core_catalog/bindings/document.lm2#L116915):**
+  **Форма вызова [`xmlDictCleanup`](../../docs/core_catalog/bindings/document.lm2#L116832):**
 
   ```lm2
   document\xml\libxml2\xmlDictCleanup()
@@ -42,19 +42,19 @@
 
   **Реализация C:** [dict.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-109)
 
-  Источник: [dict.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-102) · [dict.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-75) · [Адаптер LMX: document.lm2:116874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116874)
+  Источник: [dict.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-102) · [dict.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-75) · [Адаптер LMX: document.lm2:116791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116791)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_77bac484c83577c8).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDictCreate`](../../docs/core_catalog/bindings/document.lm2#L117081)
+- [`document\xml\xmlDictCreate`](../../docs/core_catalog/bindings/document.lm2#L116998)
 
   Конструктор и деструктор.
 
   **Результат:** вновь созданный словарь или NULL, если произошла ошибка.
 
-  **Форма вызова [`xmlDictCreate`](../../docs/core_catalog/bindings/document.lm2#L117081):**
+  **Форма вызова [`xmlDictCreate`](../../docs/core_catalog/bindings/document.lm2#L116998):**
 
   ```lm2
   document\xml\libxml2\xmlDictCreate()
@@ -69,19 +69,19 @@
 
   **Реализация C:** [dict.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-264)
 
-  Источник: [dict.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-258) · [dict.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-37) · [Адаптер LMX: document.lm2:117074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117074)
+  Источник: [dict.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-258) · [dict.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-37) · [Адаптер LMX: document.lm2:116991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116991)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4c74524d1eb921fd).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDictCreateSub`](../../docs/core_catalog/bindings/document.lm2#L118395)
+- [`document\xml\xmlDictCreateSub`](../../docs/core_catalog/bindings/document.lm2#L118296)
 
   Создайте новый словарь, наследующий string из словаря read-only `sub`. При поиске string сначала ищутся в новом словаре, затем в `sub`, а если не найдены, то создаются в новом словаре.
 
   **Результат:** вновь созданный словарь или NULL, если произошла ошибка.
 
-  **Форма вызова [`xmlDictCreateSub`](../../docs/core_catalog/bindings/document.lm2#L118395):**
+  **Форма вызова [`xmlDictCreateSub`](../../docs/core_catalog/bindings/document.lm2#L118296):**
 
   ```lm2
   document\xml\libxml2\xmlDictCreateSub(input_sub)
@@ -89,19 +89,19 @@
 
   **Реализация C:** [dict.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-297)
 
-  Источник: [dict.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-287) · [dict.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-48) · [Адаптер LMX: document.lm2:118387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-118387)
+  Источник: [dict.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-287) · [dict.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-48) · [Адаптер LMX: document.lm2:118288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-118288)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0ada64be3e683c12).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDictExists`](../../docs/core_catalog/bindings/document.lm2#L111416)
+- [`document\xml\xmlDictExists`](../../docs/core_catalog/bindings/document.lm2#L111456)
 
   Проверьте, существует ли string в словаре.
 
   **Результат:** внутренняя копия имени или NULL, если не найдена.
 
-  **Форма вызова [`xmlDictExists`](../../docs/core_catalog/bindings/document.lm2#L111416):**
+  **Форма вызова [`xmlDictExists`](../../docs/core_catalog/bindings/document.lm2#L111456):**
 
   ```lm2
   document\xml\libxml2\xmlDictExists(input_dict input_name input_len)
@@ -109,17 +109,17 @@
 
   **Реализация C:** [dict.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-869)
 
-  Источник: [dict.c:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-860) · [dict.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-62) · [Адаптер LMX: document.lm2:111405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111405)
+  Источник: [dict.c:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-860) · [dict.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-62) · [Адаптер LMX: document.lm2:111445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111445)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4344b38b29bf944a).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDictFree`](../../docs/core_catalog/bindings/document.lm2#L118383)
+- [`document\xml\xmlDictFree`](../../docs/core_catalog/bindings/document.lm2#L118284)
 
   Освободите хэш `dict` и его содержимое. Пользовательские данные освобождаются с помощью `f`, если они предусмотрены.
 
-  **Форма вызова [`xmlDictFree`](../../docs/core_catalog/bindings/document.lm2#L118383):**
+  **Форма вызова [`xmlDictFree`](../../docs/core_catalog/bindings/document.lm2#L118284):**
 
   ```lm2
   document\xml\libxml2\xmlDictFree(input_dict)
@@ -127,19 +127,19 @@
 
   **Реализация C:** [dict.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-330)
 
-  Источник: [dict.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-323) · [dict.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-52) · [Адаптер LMX: document.lm2:118378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-118378)
+  Источник: [dict.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-323) · [dict.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-52) · [Адаптер LMX: document.lm2:118279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-118279)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8eacc44a6dd3ce9d).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDictGetUsage`](../../docs/core_catalog/bindings/document.lm2#L118374)
+- [`document\xml\xmlDictGetUsage`](../../docs/core_catalog/bindings/document.lm2#L118275)
 
   Узнайте, сколько memory использует словарь для string. Добавлено в 2.9.0.
 
   **Результат:** количество выделенных string
 
-  **Форма вызова [`xmlDictGetUsage`](../../docs/core_catalog/bindings/document.lm2#L118374):**
+  **Форма вызова [`xmlDictGetUsage`](../../docs/core_catalog/bindings/document.lm2#L118275):**
 
   ```lm2
   document\xml\libxml2\xmlDictGetUsage(input_dict)
@@ -147,19 +147,19 @@
 
   **Реализация C:** [dict.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-430)
 
-  Источник: [dict.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-422) · [dict.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-46) · [Адаптер LMX: document.lm2:118367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-118367)
+  Источник: [dict.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-422) · [dict.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-46) · [Адаптер LMX: document.lm2:118268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-118268)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7808f043e1e507e9).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDictLookup`](../../docs/core_catalog/bindings/document.lm2#L111425)
+- [`document\xml\xmlDictLookup`](../../docs/core_catalog/bindings/document.lm2#L111465)
 
   Поиск записи в словаре.
 
   **Результат:** внутренняя копия string или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlDictLookup`](../../docs/core_catalog/bindings/document.lm2#L111425):**
+  **Форма вызова [`xmlDictLookup`](../../docs/core_catalog/bindings/document.lm2#L111465):**
 
   ```lm2
   document\xml\libxml2\xmlDictLookup(input_dict input_name input_len)
@@ -174,19 +174,19 @@
 
   **Реализация C:** [dict.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-825)
 
-  Источник: [dict.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-815) · [dict.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-54) · [Адаптер LMX: document.lm2:111405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111405)
+  Источник: [dict.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-815) · [dict.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-54) · [Адаптер LMX: document.lm2:111445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111445)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_51bea1f72a3034e7).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDictOwns`](../../docs/core_catalog/bindings/document.lm2#L111400)
+- [`document\xml\xmlDictOwns`](../../docs/core_catalog/bindings/document.lm2#L111440)
 
   проверить, принадлежит ли string словарю
 
   **Результат:** 1, если истинно, 0, если ложно, и -1 в случае ошибки, -1 в случае ошибки.
 
-  **Форма вызова [`xmlDictOwns`](../../docs/core_catalog/bindings/document.lm2#L111400):**
+  **Форма вызова [`xmlDictOwns`](../../docs/core_catalog/bindings/document.lm2#L111440):**
 
   ```lm2
   document\xml\libxml2\xmlDictOwns(input_dict input_str)
@@ -194,19 +194,19 @@
 
   **Реализация C:** [dict.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-371)
 
-  Источник: [dict.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-362) · [dict.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-70) · [Адаптер LMX: document.lm2:111391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111391)
+  Источник: [dict.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-362) · [dict.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-70) · [Адаптер LMX: document.lm2:111431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111431)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d9876cd827ac023c).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDictQLookup`](../../docs/core_catalog/bindings/document.lm2#L111441)
+- [`document\xml\xmlDictQLookup`](../../docs/core_catalog/bindings/document.lm2#L111480)
 
   Найдите QName `prefix:name` и добавьте его в словарь, если оно не найдено.
 
   **Результат:** внутренняя копия string или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlDictQLookup`](../../docs/core_catalog/bindings/document.lm2#L111441):**
+  **Форма вызова [`xmlDictQLookup`](../../docs/core_catalog/bindings/document.lm2#L111480):**
 
   ```lm2
   document\xml\libxml2\xmlDictQLookup(input_dict input_prefix input_name)
@@ -214,19 +214,19 @@
 
   **Реализация C:** [dict.c:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-889)
 
-  Источник: [dict.c:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-878) · [dict.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-66) · [Адаптер LMX: document.lm2:111430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111430)
+  Источник: [dict.c:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-878) · [dict.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-66) · [Адаптер LMX: document.lm2:111470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111470)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_21f12af44723fda1).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDictReference`](../../docs/core_catalog/bindings/document.lm2#L118356)
+- [`document\xml\xmlDictReference`](../../docs/core_catalog/bindings/document.lm2#L118257)
 
   Увеличить счетчик ссылок словаря.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlDictReference`](../../docs/core_catalog/bindings/document.lm2#L118356):**
+  **Форма вызова [`xmlDictReference`](../../docs/core_catalog/bindings/document.lm2#L118257):**
 
   ```lm2
   document\xml\libxml2\xmlDictReference(input_dict)
@@ -234,19 +234,19 @@
 
   **Реализация C:** [dict.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-315)
 
-  Источник: [dict.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-308) · [dict.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-50) · [Адаптер LMX: document.lm2:118349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-118349)
+  Источник: [dict.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-308) · [dict.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-50) · [Адаптер LMX: document.lm2:118250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-118250)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ca831124f85d1bcd).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDictSetLimit`](../../docs/core_catalog/bindings/document.lm2#L111455)
+- [`document\xml\xmlDictSetLimit`](../../docs/core_catalog/bindings/document.lm2#L111494)
 
   Установить ограничение размера словаря. Добавлено в 2.9.0.
 
   **Результат:** предыдущий предел словаря или 0
 
-  **Форма вызова [`xmlDictSetLimit`](../../docs/core_catalog/bindings/document.lm2#L111455):**
+  **Форма вызова [`xmlDictSetLimit`](../../docs/core_catalog/bindings/document.lm2#L111494):**
 
   ```lm2
   document\xml\libxml2\xmlDictSetLimit(input_dict input_limit)
@@ -254,19 +254,19 @@
 
   **Реализация C:** [dict.c:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-412)
 
-  Источник: [dict.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-403) · [dict.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-43) · [Адаптер LMX: document.lm2:111446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111446)
+  Источник: [dict.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-403) · [dict.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-43) · [Адаптер LMX: document.lm2:111485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111485)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e5d8f7577d5b56b9).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDictSize`](../../docs/core_catalog/bindings/document.lm2#L118363)
+- [`document\xml\xmlDictSize`](../../docs/core_catalog/bindings/document.lm2#L118264)
 
   Запросите количество элементов, установленных в хеше `dict`.
 
   **Результат:** количество элементов в словаре или -1 в случае ошибки
 
-  **Форма вызова [`xmlDictSize`](../../docs/core_catalog/bindings/document.lm2#L118363):**
+  **Форма вызова [`xmlDictSize`](../../docs/core_catalog/bindings/document.lm2#L118264):**
 
   ```lm2
   document\xml\libxml2\xmlDictSize(input_dict)
@@ -278,15 +278,14 @@
   Сравним результат `xmlDictSize` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := document\xml\libxml2\xmlDictSize(dict)
-  int: atLeast16 := measured >= 16
+  int: measured := document\xml\libxml2\xmlDictSize(dict), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
   **Реализация C:** [dict.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-395)
 
-  Источник: [dict.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-387) · [dict.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-73) · [Адаптер LMX: document.lm2:118349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-118349)
+  Источник: [dict.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-387) · [dict.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-73) · [Адаптер LMX: document.lm2:118250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-118250)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_dcda9fdfbccfeb9c).
 
@@ -298,13 +297,13 @@
 | --- | --- |
 | `hash`, `name`, `name2`, `userdata`, `name3`, `dealloc`, `data`, `scan` | Хеш-таблица с составным ключом из одного–трёх имён и значением. Scan/dealloc/copy задают обход, освобождение и копирование значений. |
 
-- [`document\xml\xmlHashAdd`](../../docs/core_catalog/bindings/document.lm2#L112471)
+- [`document\xml\xmlHashAdd`](../../docs/core_catalog/bindings/document.lm2#L112493)
 
   Добавьте новую запись в hash table.
 
   **Результат:** 1 в случае успеха, 0, если запись существует, и -1 в случае ошибки.
 
-  **Форма вызова [`xmlHashAdd`](../../docs/core_catalog/bindings/document.lm2#L112471):**
+  **Форма вызова [`xmlHashAdd`](../../docs/core_catalog/bindings/document.lm2#L112493):**
 
   ```lm2
   document\xml\libxml2\xmlHashAdd(input_hash input_name input_userdata)
@@ -321,19 +320,19 @@
 
   **Реализация C:** [hash.c:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-610)
 
-  Источник: [hash.c:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-596) · [hash.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-106) · [Адаптер LMX: document.lm2:112460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112460)
+  Источник: [hash.c:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-596) · [hash.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-106) · [Адаптер LMX: document.lm2:112482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112482)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e98aeac219b9fa05).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashAdd2`](../../docs/core_catalog/bindings/document.lm2#L112550)
+- [`document\xml\xmlHashAdd2`](../../docs/core_catalog/bindings/document.lm2#L112569)
 
   Добавьте запись hash table с двумя string в качестве ключа.
 
   **Результат:** 1 в случае успеха, 0, если запись существует, и -1 в случае ошибки.
 
-  **Форма вызова [`xmlHashAdd2`](../../docs/core_catalog/bindings/document.lm2#L112550):**
+  **Форма вызова [`xmlHashAdd2`](../../docs/core_catalog/bindings/document.lm2#L112569):**
 
   ```lm2
   document\xml\libxml2\xmlHashAdd2(input_hash input_name input_name2 input_userdata)
@@ -350,19 +349,19 @@
 
   **Реализация C:** [hash.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-628)
 
-  Источник: [hash.c:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-614) · [hash.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-123) · [Адаптер LMX: document.lm2:112537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112537)
+  Источник: [hash.c:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-614) · [hash.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-123) · [Адаптер LMX: document.lm2:112557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112557)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e4a686026d4b57ed).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashAdd3`](../../docs/core_catalog/bindings/document.lm2#L112746)
+- [`document\xml\xmlHashAdd3`](../../docs/core_catalog/bindings/document.lm2#L112744)
 
   Добавьте запись hash table с тремя string в качестве ключа.
 
   **Результат:** 1 в случае успеха, 0, если запись существует, и -1 в случае ошибки.
 
-  **Форма вызова [`xmlHashAdd3`](../../docs/core_catalog/bindings/document.lm2#L112746):**
+  **Форма вызова [`xmlHashAdd3`](../../docs/core_catalog/bindings/document.lm2#L112744):**
 
   ```lm2
   document\xml\libxml2\xmlHashAdd3(input_hash input_name input_name2 input_name3 input_userdata)
@@ -385,13 +384,13 @@
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashAddEntry`](../../docs/core_catalog/bindings/document.lm2#L112482)
+- [`document\xml\xmlHashAddEntry`](../../docs/core_catalog/bindings/document.lm2#L112504)
 
   Добавьте запись hash table. Если запись с этим ключом уже существует, payload не будут обновлены и будет возвращен -1. Это return value нельзя отличить от ошибок нехватки memory, поэтому эту function следует использовать с осторожностью.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlHashAddEntry`](../../docs/core_catalog/bindings/document.lm2#L112482):**
+  **Форма вызова [`xmlHashAddEntry`](../../docs/core_catalog/bindings/document.lm2#L112504):**
 
   ```lm2
   document\xml\libxml2\xmlHashAddEntry(input_hash input_name input_userdata)
@@ -406,19 +405,19 @@
 
   **Реализация C:** [hash.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-669)
 
-  Источник: [hash.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-654) · [hash.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-114) · [Адаптер LMX: document.lm2:112460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112460)
+  Источник: [hash.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-654) · [hash.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-114) · [Адаптер LMX: document.lm2:112482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112482)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_574834059f679550).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashAddEntry2`](../../docs/core_catalog/bindings/document.lm2#L112560)
+- [`document\xml\xmlHashAddEntry2`](../../docs/core_catalog/bindings/document.lm2#L112579)
 
   Добавьте запись hash table с двумя string в качестве ключа.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlHashAddEntry2`](../../docs/core_catalog/bindings/document.lm2#L112560):**
+  **Форма вызова [`xmlHashAddEntry2`](../../docs/core_catalog/bindings/document.lm2#L112579):**
 
   ```lm2
   document\xml\libxml2\xmlHashAddEntry2(input_hash input_name input_name2 input_userdata)
@@ -433,19 +432,19 @@
 
   **Реализация C:** [hash.c:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-692)
 
-  Источник: [hash.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-680) · [hash.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-128) · [Адаптер LMX: document.lm2:112537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112537)
+  Источник: [hash.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-680) · [hash.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-128) · [Адаптер LMX: document.lm2:112557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112557)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5df800638bc2afc4).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashAddEntry3`](../../docs/core_catalog/bindings/document.lm2#L112757)
+- [`document\xml\xmlHashAddEntry3`](../../docs/core_catalog/bindings/document.lm2#L112755)
 
   Добавьте запись hash table с тремя string в качестве ключа.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlHashAddEntry3`](../../docs/core_catalog/bindings/document.lm2#L112757):**
+  **Форма вызова [`xmlHashAddEntry3`](../../docs/core_catalog/bindings/document.lm2#L112755):**
 
   ```lm2
   document\xml\libxml2\xmlHashAddEntry3(input_hash input_name input_name2 input_name3 input_userdata)
@@ -466,11 +465,11 @@
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashCopy`](../../docs/core_catalog/bindings/document.lm2#L112804)
+- [`document\xml\xmlHashCopy`](../../docs/core_catalog/bindings/document.lm2#L112801)
 
   **Результат:** новую таблицу или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlHashCopy`](../../docs/core_catalog/bindings/document.lm2#L112804):**
+  **Форма вызова [`xmlHashCopy`](../../docs/core_catalog/bindings/document.lm2#L112801):**
 
   ```lm2
   document\xml\libxml2\xmlHashCopy(input_hash input_copy)
@@ -487,19 +486,19 @@
 
   **Реализация C:** [hash.c:1161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1161)
 
-  Источник: [hash.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1150) · [hash.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-219) · [Адаптер LMX: document.lm2:112796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112796)
+  Источник: [hash.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1150) · [hash.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-219) · [Адаптер LMX: document.lm2:112793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112793)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f1e05033c9bfb69f).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashCopySafe`](../../docs/core_catalog/bindings/document.lm2#L112821)
+- [`document\xml\xmlHashCopySafe`](../../docs/core_catalog/bindings/document.lm2#L112818)
 
   Помощники.
 
   **Результат:** новую таблицу или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlHashCopySafe`](../../docs/core_catalog/bindings/document.lm2#L112821):**
+  **Форма вызова [`xmlHashCopySafe`](../../docs/core_catalog/bindings/document.lm2#L112818):**
 
   ```lm2
   document\xml\libxml2\xmlHashCopySafe(input_hash input_copy input_dealloc)
@@ -514,19 +513,19 @@
 
   **Реализация C:** [hash.c:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1110)
 
-  Источник: [hash.c:1098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1098) · [hash.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-211) · [Адаптер LMX: document.lm2:112809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112809)
+  Источник: [hash.c:1098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1098) · [hash.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-211) · [Адаптер LMX: document.lm2:112806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112806)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_771a8c8a7c48a0f2).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashCreate`](../../docs/core_catalog/bindings/document.lm2#L108066)
+- [`document\xml\xmlHashCreate`](../../docs/core_catalog/bindings/document.lm2#L108174)
 
   Конструктор и деструктор.
 
   **Результат:** вновь созданный object или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlHashCreate`](../../docs/core_catalog/bindings/document.lm2#L108066):**
+  **Форма вызова [`xmlHashCreate`](../../docs/core_catalog/bindings/document.lm2#L108174):**
 
   ```lm2
   document\xml\libxml2\xmlHashCreate(input_size)
@@ -541,19 +540,19 @@
 
   **Реализация C:** [hash.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-158)
 
-  Источник: [hash.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-150) · [hash.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-91) · [Адаптер LMX: document.lm2:108059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108059)
+  Источник: [hash.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-150) · [hash.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-91) · [Адаптер LMX: document.lm2:108167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108167)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_71fbdccae17b3fd1).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashCreateDict`](../../docs/core_catalog/bindings/document.lm2#L108977)
+- [`document\xml\xmlHashCreateDict`](../../docs/core_catalog/bindings/document.lm2#L109065)
 
   Создайте новую hash table, поддерживаемую словарем. Это может значительно сократить использование ресурсов, если большинство ключей, передаваемых function API, происходят из этого словаря.
 
   **Результат:** вновь созданный object или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`xmlHashCreateDict`](../../docs/core_catalog/bindings/document.lm2#L108977):**
+  **Форма вызова [`xmlHashCreateDict`](../../docs/core_catalog/bindings/document.lm2#L109065):**
 
   ```lm2
   document\xml\libxml2\xmlHashCreateDict(input_size input_dict)
@@ -561,15 +560,15 @@
 
   **Реализация C:** [hash.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-205)
 
-  Источник: [hash.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-195) · [hash.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-97) · [Адаптер LMX: document.lm2:108967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108967)
+  Источник: [hash.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-195) · [hash.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-97) · [Адаптер LMX: document.lm2:109055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109055)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_92d7f3499865ad62).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L109385)
+- [`document\xml\xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L109472)
 
-  **Форма вызова [`xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L109385):**
+  **Форма вызова [`xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L109472):**
 
   ```lm2
   document\xml\libxml2\xmlHashDefaultDeallocator(input_entry input_name)
@@ -577,17 +576,17 @@
 
   **Реализация C:** [hash.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-592)
 
-  Источник: [hash.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-103) · [Адаптер LMX: document.lm2:109379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109379)
+  Источник: [hash.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-103) · [Адаптер LMX: document.lm2:109466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109466)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6c2a50b0c1ac33f0).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashFree`](../../docs/core_catalog/bindings/document.lm2#L112833)
+- [`document\xml\xmlHashFree`](../../docs/core_catalog/bindings/document.lm2#L112830)
 
   Освободите хеш и его содержимое. payload освобождается с помощью `dealloc`, если она предусмотрена.
 
-  **Форма вызова [`xmlHashFree`](../../docs/core_catalog/bindings/document.lm2#L112833):**
+  **Форма вызова [`xmlHashFree`](../../docs/core_catalog/bindings/document.lm2#L112830):**
 
   ```lm2
   document\xml\libxml2\xmlHashFree(input_hash input_dealloc)
@@ -595,19 +594,19 @@
 
   **Реализация C:** [hash.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-224)
 
-  Источник: [hash.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-216) · [hash.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-100) · [Адаптер LMX: document.lm2:112826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112826)
+  Источник: [hash.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-216) · [hash.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-100) · [Адаптер LMX: document.lm2:112823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112823)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a5a40e0fe0ef99eb).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashLookup`](../../docs/core_catalog/bindings/document.lm2#L112455)
+- [`document\xml\xmlHashLookup`](../../docs/core_catalog/bindings/document.lm2#L112477)
 
   Получите payload.
 
   **Результат:** pointer на payload или NULL, если запись не найдена.
 
-  **Форма вызова [`xmlHashLookup`](../../docs/core_catalog/bindings/document.lm2#L112455):**
+  **Форма вызова [`xmlHashLookup`](../../docs/core_catalog/bindings/document.lm2#L112477):**
 
   ```lm2
   document\xml\libxml2\xmlHashLookup(input_hash input_name)
@@ -622,19 +621,19 @@
 
   **Реализация C:** [hash.c:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-811)
 
-  Источник: [hash.c:803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-803) · [hash.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-177) · [Адаптер LMX: document.lm2:112446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112446)
+  Источник: [hash.c:803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-803) · [hash.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-177) · [Адаптер LMX: document.lm2:112468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112468)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_95bfb46660a7642e).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashLookup2`](../../docs/core_catalog/bindings/document.lm2#L112517)
+- [`document\xml\xmlHashLookup2`](../../docs/core_catalog/bindings/document.lm2#L112538)
 
   Найдите payload, указанную в файле (`key`, `key2`) tuple.
 
   **Результат:** pointer на payload или NULL, если запись не найдена.
 
-  **Форма вызова [`xmlHashLookup2`](../../docs/core_catalog/bindings/document.lm2#L112517):**
+  **Форма вызова [`xmlHashLookup2`](../../docs/core_catalog/bindings/document.lm2#L112538):**
 
   ```lm2
   document\xml\libxml2\xmlHashLookup2(input_hash input_name input_name2)
@@ -642,7 +641,7 @@
 
   **Реализация C:** [hash.c:824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-824)
 
-  Источник: [hash.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-815) · [hash.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-184) · [Адаптер LMX: document.lm2:112506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112506)
+  Источник: [hash.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-815) · [hash.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-184) · [Адаптер LMX: document.lm2:112528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112528)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_080778255b48bea0).
 
@@ -662,19 +661,19 @@
 
   **Реализация C:** [hash.c:870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-870)
 
-  Источник: [hash.c:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-860) · [hash.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-188) · [Адаптер LMX: document.lm2:112713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112713)
+  Источник: [hash.c:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-860) · [hash.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-188) · [Адаптер LMX: document.lm2:112715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112715)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_84cafdb671adc108).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashQLookup`](../../docs/core_catalog/bindings/document.lm2#L112532)
+- [`document\xml\xmlHashQLookup`](../../docs/core_catalog/bindings/document.lm2#L112552)
 
   Найдите payload, указанную QName `prefix:name` или `name`.
 
   **Результат:** pointer на payload или NULL, если запись не найдена.
 
-  **Форма вызова [`xmlHashQLookup`](../../docs/core_catalog/bindings/document.lm2#L112532):**
+  **Форма вызова [`xmlHashQLookup`](../../docs/core_catalog/bindings/document.lm2#L112552):**
 
   ```lm2
   document\xml\libxml2\xmlHashQLookup(input_hash input_prefix input_name)
@@ -682,19 +681,19 @@
 
   **Реализация C:** [hash.c:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-838)
 
-  Источник: [hash.c:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-829) · [hash.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-193) · [Адаптер LMX: document.lm2:112521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112521)
+  Источник: [hash.c:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-829) · [hash.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-193) · [Адаптер LMX: document.lm2:112542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112542)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2e2ce14033ca1f69).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashQLookup2`](../../docs/core_catalog/bindings/document.lm2#L112600)
+- [`document\xml\xmlHashQLookup2`](../../docs/core_catalog/bindings/document.lm2#L112615)
 
   Найдите payload, указанную кортежем QNames.
 
   **Результат:** pointer на payload или NULL, если запись не найдена.
 
-  **Форма вызова [`xmlHashQLookup2`](../../docs/core_catalog/bindings/document.lm2#L112600):**
+  **Форма вызова [`xmlHashQLookup2`](../../docs/core_catalog/bindings/document.lm2#L112615):**
 
   ```lm2
   document\xml\libxml2\xmlHashQLookup2(input_hash input_prefix input_name input_prefix2 input_name2)
@@ -702,19 +701,19 @@
 
   **Реализация C:** [hash.c:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-854)
 
-  Источник: [hash.c:843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-843) · [hash.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-197) · [Адаптер LMX: document.lm2:112585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112585)
+  Источник: [hash.c:843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-843) · [hash.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-197) · [Адаптер LMX: document.lm2:112603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112603)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_46be4481bd4c4bff).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashQLookup3`](../../docs/core_catalog/bindings/document.lm2#L112665)
+- [`document\xml\xmlHashQLookup3`](../../docs/core_catalog/bindings/document.lm2#L112671)
 
   Найдите payload, указанную кортежем QNames.
 
   **Результат:** pointer на payload или NULL, если запись не найдена.
 
-  **Форма вызова [`xmlHashQLookup3`](../../docs/core_catalog/bindings/document.lm2#L112665):**
+  **Форма вызова [`xmlHashQLookup3`](../../docs/core_catalog/bindings/document.lm2#L112671):**
 
   ```lm2
   document\xml\libxml2\xmlHashQLookup3(input_hash input_prefix input_name input_prefix2 input_name2 input_prefix3 input_name3)
@@ -722,19 +721,19 @@
 
   **Реализация C:** [hash.c:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-899)
 
-  Источник: [hash.c:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-885) · [hash.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-203) · [Адаптер LMX: document.lm2:112646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112646)
+  Источник: [hash.c:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-885) · [hash.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-203) · [Адаптер LMX: document.lm2:112657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112657)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ebfc0c6d2a15d6c7).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashRemoveEntry`](../../docs/core_catalog/bindings/document.lm2#L112791)
+- [`document\xml\xmlHashRemoveEntry`](../../docs/core_catalog/bindings/document.lm2#L112788)
 
   Удалить запись из hash table.
 
   **Результат:** 0 в случае успеха и -1, если запись не найдена.
 
-  **Форма вызова [`xmlHashRemoveEntry`](../../docs/core_catalog/bindings/document.lm2#L112791):**
+  **Форма вызова [`xmlHashRemoveEntry`](../../docs/core_catalog/bindings/document.lm2#L112788):**
 
   ```lm2
   document\xml\libxml2\xmlHashRemoveEntry(input_hash input_name input_dealloc)
@@ -750,19 +749,19 @@
 
   **Реализация C:** [hash.c:1188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1188)
 
-  Источник: [hash.c:1179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1179) · [hash.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-158) · [Адаптер LMX: document.lm2:112780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112780)
+  Источник: [hash.c:1179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1179) · [hash.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-158) · [Адаптер LMX: document.lm2:112777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112777)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_aa5991c1f2fc9169).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashRemoveEntry2`](../../docs/core_catalog/bindings/document.lm2#L112775)
+- [`document\xml\xmlHashRemoveEntry2`](../../docs/core_catalog/bindings/document.lm2#L112772)
 
   Удалите запись с двумя string в качестве ключа.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlHashRemoveEntry2`](../../docs/core_catalog/bindings/document.lm2#L112775):**
+  **Форма вызова [`xmlHashRemoveEntry2`](../../docs/core_catalog/bindings/document.lm2#L112772):**
 
   ```lm2
   document\xml\libxml2\xmlHashRemoveEntry2(input_hash input_name input_name2 input_dealloc)
@@ -777,19 +776,19 @@
 
   **Реализация C:** [hash.c:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1205)
 
-  Источник: [hash.c:1193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1193) · [hash.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-166) · [Адаптер LMX: document.lm2:112762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112762)
+  Источник: [hash.c:1193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1193) · [hash.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-166) · [Адаптер LMX: document.lm2:112760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112760)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_717f924e298fc815).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashRemoveEntry3`](../../docs/core_catalog/bindings/document.lm2#L112641)
+- [`document\xml\xmlHashRemoveEntry3`](../../docs/core_catalog/bindings/document.lm2#L112652)
 
   Удалите запись с тремя string в качестве ключа.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlHashRemoveEntry3`](../../docs/core_catalog/bindings/document.lm2#L112641):**
+  **Форма вызова [`xmlHashRemoveEntry3`](../../docs/core_catalog/bindings/document.lm2#L112652):**
 
   ```lm2
   document\xml\libxml2\xmlHashRemoveEntry3(input_hash input_name input_name2 input_name3 input_dealloc)
@@ -804,17 +803,17 @@
 
   **Реализация C:** [hash.c:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1224)
 
-  Источник: [hash.c:1210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1210) · [hash.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-171) · [Адаптер LMX: document.lm2:112626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112626)
+  Источник: [hash.c:1210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1210) · [hash.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-171) · [Адаптер LMX: document.lm2:112639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112639)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fe3fe45814e7141d).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashScan`](../../docs/core_catalog/bindings/document.lm2#L112861)
+- [`document\xml\xmlHashScan`](../../docs/core_catalog/bindings/document.lm2#L112858)
 
   Сканируйте хэш `table` и примените `scan` к каждому значению.
 
-  **Форма вызова [`xmlHashScan`](../../docs/core_catalog/bindings/document.lm2#L112861):**
+  **Форма вызова [`xmlHashScan`](../../docs/core_catalog/bindings/document.lm2#L112858):**
 
   ```lm2
   document\xml\libxml2\xmlHashScan(input_hash input_scan input_data)
@@ -822,17 +821,17 @@
 
   **Реализация C:** [hash.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-959)
 
-  Источник: [hash.c:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-951) · [hash.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-224) · [Адаптер LMX: document.lm2:112852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112852)
+  Источник: [hash.c:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-951) · [hash.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-224) · [Адаптер LMX: document.lm2:112849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112849)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e0083b1af1cf559f).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashScan3`](../../docs/core_catalog/bindings/document.lm2#L112686)
+- [`document\xml\xmlHashScan3`](../../docs/core_catalog/bindings/document.lm2#L112690)
 
   Отсканируйте хэш `table` и примените `scan` к каждому совпадению значений (`key`, `key2`, `key3`) tuple). Если один из ключей имеет значение null, сравнение считается совпадающим.
 
-  **Форма вызова [`xmlHashScan3`](../../docs/core_catalog/bindings/document.lm2#L112686):**
+  **Форма вызова [`xmlHashScan3`](../../docs/core_catalog/bindings/document.lm2#L112690):**
 
   ```lm2
   document\xml\libxml2\xmlHashScan3(input_hash input_name input_name2 input_name3 input_scan input_data)
@@ -840,17 +839,17 @@
 
   **Реализация C:** [hash.c:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1028)
 
-  Источник: [hash.c:1015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1015) · [hash.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-228) · [Адаптер LMX: document.lm2:112670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112670)
+  Источник: [hash.c:1015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1015) · [hash.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-228) · [Адаптер LMX: document.lm2:112676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112676)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e51f3242a0b0f433).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashScanFull`](../../docs/core_catalog/bindings/document.lm2#L112847)
+- [`document\xml\xmlHashScanFull`](../../docs/core_catalog/bindings/document.lm2#L112844)
 
   Сканируйте хэш `table` и примените `scan` к каждому значению.
 
-  **Форма вызова [`xmlHashScanFull`](../../docs/core_catalog/bindings/document.lm2#L112847):**
+  **Форма вызова [`xmlHashScanFull`](../../docs/core_catalog/bindings/document.lm2#L112844):**
 
   ```lm2
   document\xml\libxml2\xmlHashScanFull(input_hash input_scan input_data)
@@ -858,17 +857,17 @@
 
   **Реализация C:** [hash.c:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-974)
 
-  Источник: [hash.c:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-966) · [hash.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-235) · [Адаптер LMX: document.lm2:112838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112838)
+  Источник: [hash.c:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-966) · [hash.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-235) · [Адаптер LMX: document.lm2:112835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112835)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_065a7c0b414d554e).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashScanFull3`](../../docs/core_catalog/bindings/document.lm2#L112621)
+- [`document\xml\xmlHashScanFull3`](../../docs/core_catalog/bindings/document.lm2#L112634)
 
   Отсканируйте хэш `table` и примените `scan` к каждому совпадению значений (`key`, `key2`, `key3`) tuple). Если один из ключей имеет значение null, сравнение считается совпадающим.
 
-  **Форма вызова [`xmlHashScanFull3`](../../docs/core_catalog/bindings/document.lm2#L112621):**
+  **Форма вызова [`xmlHashScanFull3`](../../docs/core_catalog/bindings/document.lm2#L112634):**
 
   ```lm2
   document\xml\libxml2\xmlHashScanFull3(input_hash input_name input_name2 input_name3 input_scan input_data)
@@ -876,19 +875,19 @@
 
   **Реализация C:** [hash.c:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1050)
 
-  Источник: [hash.c:1037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1037) · [hash.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-239) · [Адаптер LMX: document.lm2:112605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112605)
+  Источник: [hash.c:1037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1037) · [hash.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-239) · [Адаптер LMX: document.lm2:112620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112620)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e148024f064e89dc).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashSize`](../../docs/core_catalog/bindings/document.lm2#L118590)
+- [`document\xml\xmlHashSize`](../../docs/core_catalog/bindings/document.lm2#L118491)
 
   Запросите количество элементов в hash table.
 
   **Результат:** количество элементов в hash table или -1 в случае ошибки.
 
-  **Форма вызова [`xmlHashSize`](../../docs/core_catalog/bindings/document.lm2#L118590):**
+  **Форма вызова [`xmlHashSize`](../../docs/core_catalog/bindings/document.lm2#L118491):**
 
   ```lm2
   document\xml\libxml2\xmlHashSize(input_hash)
@@ -900,27 +899,26 @@
   Сравним результат `xmlHashSize` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := document\xml\libxml2\xmlHashSize(hash)
-  int: atLeast16 := measured >= 16
+  int: measured := document\xml\libxml2\xmlHashSize(hash), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
   **Реализация C:** [hash.c:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1173)
 
-  Источник: [hash.c:1165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1165) · [hash.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-222) · [Адаптер LMX: document.lm2:118583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-118583)
+  Источник: [hash.c:1165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1165) · [hash.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-222) · [Адаптер LMX: document.lm2:118484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-118484)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b9bfdc7ea780998a).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashUpdateEntry`](../../docs/core_catalog/bindings/document.lm2#L112501)
+- [`document\xml\xmlHashUpdateEntry`](../../docs/core_catalog/bindings/document.lm2#L112523)
 
   Добавьте запись hash table. Если запись с этим ключом уже существует, старая payload будет освобождена и обновлена ​​новым значением.
 
   **Результат:** 0 в случае успеха, -1, если memory allocation не удалось.
 
-  **Форма вызова [`xmlHashUpdateEntry`](../../docs/core_catalog/bindings/document.lm2#L112501):**
+  **Форма вызова [`xmlHashUpdateEntry`](../../docs/core_catalog/bindings/document.lm2#L112523):**
 
   ```lm2
   document\xml\libxml2\xmlHashUpdateEntry(input_hash input_name input_userdata input_dealloc)
@@ -928,19 +926,19 @@
 
   **Реализация C:** [hash.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-741)
 
-  Источник: [hash.c:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-730) · [hash.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-118) · [Адаптер LMX: document.lm2:112487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112487)
+  Источник: [hash.c:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-730) · [hash.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-118) · [Адаптер LMX: document.lm2:112509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112509)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ff190d810b3faf79).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashUpdateEntry2`](../../docs/core_catalog/bindings/document.lm2#L112580)
+- [`document\xml\xmlHashUpdateEntry2`](../../docs/core_catalog/bindings/document.lm2#L112598)
 
   Добавьте запись hash table с двумя string в качестве ключа.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlHashUpdateEntry2`](../../docs/core_catalog/bindings/document.lm2#L112580):**
+  **Форма вызова [`xmlHashUpdateEntry2`](../../docs/core_catalog/bindings/document.lm2#L112598):**
 
   ```lm2
   document\xml\libxml2\xmlHashUpdateEntry2(input_hash input_name input_name2 input_userdata input_dealloc)
@@ -955,19 +953,19 @@
 
   **Реализация C:** [hash.c:765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-765)
 
-  Источник: [hash.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-752) · [hash.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-133) · [Адаптер LMX: document.lm2:112565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112565)
+  Источник: [hash.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-752) · [hash.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-133) · [Адаптер LMX: document.lm2:112584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112584)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7ac8310bc4afbc4b).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlHashUpdateEntry3`](../../docs/core_catalog/bindings/document.lm2#L112708)
+- [`document\xml\xmlHashUpdateEntry3`](../../docs/core_catalog/bindings/document.lm2#L112710)
 
   Добавьте запись hash table с тремя string в качестве ключа.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlHashUpdateEntry3`](../../docs/core_catalog/bindings/document.lm2#L112708):**
+  **Форма вызова [`xmlHashUpdateEntry3`](../../docs/core_catalog/bindings/document.lm2#L112710):**
 
   ```lm2
   document\xml\libxml2\xmlHashUpdateEntry3(input_hash input_name input_name2 input_name3 input_userdata input_dealloc)
@@ -982,7 +980,7 @@
 
   **Реализация C:** [hash.c:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-791)
 
-  Источник: [hash.c:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-777) · [hash.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-151) · [Адаптер LMX: document.lm2:112691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112691)
+  Источник: [hash.c:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-777) · [hash.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fhash.h&lang=ru#line-151) · [Адаптер LMX: document.lm2:112695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112695)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d2dd3ccb95d21b34).
 
@@ -994,11 +992,11 @@
 | --- | --- |
 | `size`, `ptr`, `freeFunc`, `mallocFunc`, `reallocFunc`, `strdupFunc`, `file`, `line` | Размер/адрес выделения и согласованный набор аллокаторов. File/line задают место выделения для учёта памяти. |
 
-- [`document\xml\xmlCleanupMemory`](../../docs/core_catalog/bindings/document.lm2#L116898)
+- [`document\xml\xmlCleanupMemory`](../../docs/core_catalog/bindings/document.lm2#L116815)
 
   Очистка слоя memory.
 
-  **Форма вызова [`xmlCleanupMemory`](../../docs/core_catalog/bindings/document.lm2#L116898):**
+  **Форма вызова [`xmlCleanupMemory`](../../docs/core_catalog/bindings/document.lm2#L116815):**
 
   ```lm2
   document\xml\libxml2\xmlCleanupMemory()
@@ -1013,19 +1011,19 @@
 
   **Реализация C:** [xmlmemory.c:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-417)
 
-  Источник: [xmlmemory.c:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-410) · [xmlmemory.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-150) · [Адаптер LMX: document.lm2:116874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116874)
+  Источник: [xmlmemory.c:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-410) · [xmlmemory.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-150) · [Адаптер LMX: document.lm2:116791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116791)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_01424376bd35b49c).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlGcMemGet`](../../docs/core_catalog/bindings/document.lm2#L112423)
+- [`document\xml\xmlGcMemGet`](../../docs/core_catalog/bindings/document.lm2#L112445)
 
   Предоставляет набор function доступа к memory, которые используются в настоящее время. mallocAtomicFunc специализируется на распределении atomic блоков (т. е. областей, полезных для memory allocator со сборкой мусора).
 
   **Результат:** 0 об успехе
 
-  **Форма вызова [`xmlGcMemGet`](../../docs/core_catalog/bindings/document.lm2#L112423):**
+  **Форма вызова [`xmlGcMemGet`](../../docs/core_catalog/bindings/document.lm2#L112445):**
 
   ```lm2
   document\xml\libxml2\xmlGcMemGet(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
@@ -1040,19 +1038,19 @@
 
   **Реализация C:** [xmlmemory.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-544)
 
-  Источник: [xmlmemory.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-529) · [xmlmemory.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-137) · [Адаптер LMX: document.lm2:112407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112407)
+  Источник: [xmlmemory.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-529) · [xmlmemory.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-137) · [Адаптер LMX: document.lm2:112430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112430)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e243184961eda2a2).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlGcMemSetup`](../../docs/core_catalog/bindings/document.lm2#L116670)
+- [`document\xml\xmlGcMemSetup`](../../docs/core_catalog/bindings/document.lm2#L116589)
 
   Переопределить function доступа к memory по умолчанию, добавив новый набор. Эту function необходимо вызывать перед любыми другими процедурами libxml! mallocAtomicFunc специализируется на распределении atomic блоков (т. е. областей, полезных для memory allocator со сборкой мусора).
 
   **Результат:** 0 об успехе
 
-  **Форма вызова [`xmlGcMemSetup`](../../docs/core_catalog/bindings/document.lm2#L116670):**
+  **Форма вызова [`xmlGcMemSetup`](../../docs/core_catalog/bindings/document.lm2#L116589):**
 
   ```lm2
   document\xml\libxml2\xmlGcMemSetup(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
@@ -1069,19 +1067,19 @@
 
   **Реализация C:** [xmlmemory.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-508)
 
-  Источник: [xmlmemory.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-489) · [xmlmemory.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-130) · [Адаптер LMX: document.lm2:116653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116653)
+  Источник: [xmlmemory.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-489) · [xmlmemory.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-130) · [Адаптер LMX: document.lm2:116573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116573)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_38cc8fbce8220f1f).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlInitMemory`](../../docs/core_catalog/bindings/document.lm2#L116864)
+- [`document\xml\xmlInitMemory`](../../docs/core_catalog/bindings/document.lm2#L116781)
 
   Инициализация слоя memory.
 
   **Результат:** 0.
 
-  **Форма вызова [`xmlInitMemory`](../../docs/core_catalog/bindings/document.lm2#L116864):**
+  **Форма вызова [`xmlInitMemory`](../../docs/core_catalog/bindings/document.lm2#L116781):**
 
   ```lm2
   document\xml\libxml2\xmlInitMemory()
@@ -1096,15 +1094,15 @@
 
   **Реализация C:** [xmlmemory.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-397)
 
-  Источник: [xmlmemory.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-391) · [xmlmemory.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-143) · [Адаптер LMX: document.lm2:116843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116843)
+  Источник: [xmlmemory.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-391) · [xmlmemory.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-143) · [Адаптер LMX: document.lm2:116760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116760)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2813001eb4d3ea17).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L116599)
+- [`document\xml\xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L116519)
 
-  **Форма вызова [`xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L116599):**
+  **Форма вызова [`xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L116519):**
 
   ```lm2
   document\xml\libxml2\xmlMallocAtomicLoc(input_size input_file input_line)
@@ -1112,15 +1110,15 @@
 
   **Реализация C:** [xmlmemory.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-82)
 
-  Источник: [xmlmemory.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-193) · [Адаптер LMX: document.lm2:116590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116590)
+  Источник: [xmlmemory.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-193) · [Адаптер LMX: document.lm2:116510](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116510)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7f0c7a33cf0352c7).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L116606)
+- [`document\xml\xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L116526)
 
-  **Форма вызова [`xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L116606):**
+  **Форма вызова [`xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L116526):**
 
   ```lm2
   document\xml\libxml2\xmlMallocLoc(input_size input_file input_line)
@@ -1128,19 +1126,19 @@
 
   **Реализация C:** [xmlmemory.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-67)
 
-  Источник: [xmlmemory.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-187) · [Адаптер LMX: document.lm2:116590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116590)
+  Источник: [xmlmemory.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-187) · [Адаптер LMX: document.lm2:116510](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116510)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0d5822a6d3ccbc5b).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlMemBlocks`](../../docs/core_catalog/bindings/document.lm2#L116990)
+- [`document\xml\xmlMemBlocks`](../../docs/core_catalog/bindings/document.lm2#L116907)
 
   Предоставляет количество областей memory, выделенных в данный момент.
 
   **Результат:** int, представляющий количество блоков
 
-  **Форма вызова [`xmlMemBlocks`](../../docs/core_catalog/bindings/document.lm2#L116990):**
+  **Форма вызова [`xmlMemBlocks`](../../docs/core_catalog/bindings/document.lm2#L116907):**
 
   ```lm2
   document\xml\libxml2\xmlMemBlocks()
@@ -1148,15 +1146,15 @@
 
   **Реализация C:** [xmlmemory.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-300)
 
-  Источник: [xmlmemory.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-293) · [xmlmemory.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-164) · [Адаптер LMX: document.lm2:116975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116975)
+  Источник: [xmlmemory.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-293) · [xmlmemory.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-164) · [Адаптер LMX: document.lm2:116892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116892)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7a6f2fef2d2e026c).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L117427)
+- [`document\xml\xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L117344)
 
-  **Форма вызова [`xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L117427):**
+  **Форма вызова [`xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L117344):**
 
   ```lm2
   document\xml\libxml2\xmlMemDisplay(input_fp)
@@ -1164,15 +1162,15 @@
 
   **Реализация C:** [xmlmemory.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-324)
 
-  Источник: [xmlmemory.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-167) · [Адаптер LMX: document.lm2:117422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117422)
+  Источник: [xmlmemory.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-167) · [Адаптер LMX: document.lm2:117339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117339)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bb161ff40b106261).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L109015)
+- [`document\xml\xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L109103)
 
-  **Форма вызова [`xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L109015):**
+  **Форма вызова [`xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L109103):**
 
   ```lm2
   document\xml\libxml2\xmlMemDisplayLast(input_fp input_nbBytes)
@@ -1180,17 +1178,17 @@
 
   **Реализация C:** [xmlmemory.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-315)
 
-  Источник: [xmlmemory.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-170) · [Адаптер LMX: document.lm2:109008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109008)
+  Источник: [xmlmemory.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-170) · [Адаптер LMX: document.lm2:109096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109096)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6c7fdb579a54caa7).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlMemFree`](../../docs/core_catalog/bindings/document.lm2#L117417)
+- [`document\xml\xmlMemFree`](../../docs/core_catalog/bindings/document.lm2#L117334)
 
   эквивалент free() с проверкой ошибок.
 
-  **Форма вызова [`xmlMemFree`](../../docs/core_catalog/bindings/document.lm2#L117417):**
+  **Форма вызова [`xmlMemFree`](../../docs/core_catalog/bindings/document.lm2#L117334):**
 
   ```lm2
   document\xml\libxml2\xmlMemFree(input_ptr)
@@ -1198,19 +1196,19 @@
 
   **Реализация C:** [xmlmemory.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-185)
 
-  Источник: [xmlmemory.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-179) · [xmlmemory.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-182) · [Адаптер LMX: document.lm2:117412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117412)
+  Источник: [xmlmemory.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-179) · [xmlmemory.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-182) · [Адаптер LMX: document.lm2:117329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117329)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_813ea9d5d61cb980).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlMemGet`](../../docs/core_catalog/bindings/document.lm2#L112441)
+- [`document\xml\xmlMemGet`](../../docs/core_catalog/bindings/document.lm2#L112463)
 
   Предоставляет function доступа к memory, которые используются в данный момент.
 
   **Результат:** 0 об успехе
 
-  **Форма вызова [`xmlMemGet`](../../docs/core_catalog/bindings/document.lm2#L112441):**
+  **Форма вызова [`xmlMemGet`](../../docs/core_catalog/bindings/document.lm2#L112463):**
 
   ```lm2
   document\xml\libxml2\xmlMemGet(input_freeFunc input_mallocFunc input_reallocFunc input_strdupFunc)
@@ -1218,19 +1216,19 @@
 
   **Реализация C:** [xmlmemory.c:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-480)
 
-  Источник: [xmlmemory.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-470) · [xmlmemory.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-124) · [Адаптер LMX: document.lm2:112428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112428)
+  Источник: [xmlmemory.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-470) · [xmlmemory.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-124) · [Адаптер LMX: document.lm2:112450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112450)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b4f15af6e4d1b62b).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlMemMalloc`](../../docs/core_catalog/bindings/document.lm2#L120367)
+- [`document\xml\xmlMemMalloc`](../../docs/core_catalog/bindings/document.lm2#L120262)
 
   эквивалент malloc() с регистрацией информации о распределении.
 
   **Результат:** pointer на выделенную область или NULL в случае нехватки memory.
 
-  **Форма вызова [`xmlMemMalloc`](../../docs/core_catalog/bindings/document.lm2#L120367):**
+  **Форма вызова [`xmlMemMalloc`](../../docs/core_catalog/bindings/document.lm2#L120262):**
 
   ```lm2
   document\xml\libxml2\xmlMemMalloc(input_size)
@@ -1238,19 +1236,19 @@
 
   **Реализация C:** [xmlmemory.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-95)
 
-  Источник: [xmlmemory.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-88) · [xmlmemory.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-178) · [Адаптер LMX: document.lm2:120360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-120360)
+  Источник: [xmlmemory.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-88) · [xmlmemory.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-178) · [Адаптер LMX: document.lm2:120255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-120255)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5134e70d49ea3c32).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlMemRealloc`](../../docs/core_catalog/bindings/document.lm2#L109667)
+- [`document\xml\xmlMemRealloc`](../../docs/core_catalog/bindings/document.lm2#L109738)
 
   эквивалент realloc() с регистрацией информации о распределении.
 
   **Результат:** pointer на выделенную область или NULL в случае нехватки memory.
 
-  **Форма вызова [`xmlMemRealloc`](../../docs/core_catalog/bindings/document.lm2#L109667):**
+  **Форма вызова [`xmlMemRealloc`](../../docs/core_catalog/bindings/document.lm2#L109738):**
 
   ```lm2
   document\xml\libxml2\xmlMemRealloc(input_ptr input_size)
@@ -1258,19 +1256,19 @@
 
   **Реализация C:** [xmlmemory.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-142)
 
-  Источник: [xmlmemory.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-134) · [xmlmemory.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-180) · [Адаптер LMX: document.lm2:109658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109658)
+  Источник: [xmlmemory.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-134) · [xmlmemory.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-180) · [Адаптер LMX: document.lm2:109729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109729)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_45796312e8a24ef2).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlMemSetup`](../../docs/core_catalog/bindings/document.lm2#L116689)
+- [`document\xml\xmlMemSetup`](../../docs/core_catalog/bindings/document.lm2#L116608)
 
   Способ перегрузки существующих function. function xmlGc имеет дополнительную запись для распределения atomic блоков, полезную для memory allocator со сборкой мусора.
 
   **Результат:** 0 об успехе
 
-  **Форма вызова [`xmlMemSetup`](../../docs/core_catalog/bindings/document.lm2#L116689):**
+  **Форма вызова [`xmlMemSetup`](../../docs/core_catalog/bindings/document.lm2#L116608):**
 
   ```lm2
   document\xml\libxml2\xmlMemSetup(input_freeFunc input_mallocFunc input_reallocFunc input_strdupFunc)
@@ -1287,15 +1285,15 @@
 
   **Реализация C:** [xmlmemory.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-452)
 
-  Источник: [xmlmemory.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-438) · [xmlmemory.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-113) · [Адаптер LMX: document.lm2:116675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116675)
+  Источник: [xmlmemory.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-438) · [xmlmemory.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-113) · [Адаптер LMX: document.lm2:116594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116594)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_16575edb95920a18).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L109003)
+- [`document\xml\xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L109091)
 
-  **Форма вызова [`xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L109003):**
+  **Форма вызова [`xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L109091):**
 
   ```lm2
   document\xml\libxml2\xmlMemShow(input_fp input_nr)
@@ -1303,19 +1301,19 @@
 
   **Реализация C:** [xmlmemory.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-334)
 
-  Источник: [xmlmemory.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-173) · [Адаптер LMX: document.lm2:108996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108996)
+  Источник: [xmlmemory.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-173) · [Адаптер LMX: document.lm2:109084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109084)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_efa75a0fe7dba515).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlMemSize`](../../docs/core_catalog/bindings/document.lm2#L117408)
+- [`document\xml\xmlMemSize`](../../docs/core_catalog/bindings/document.lm2#L117325)
 
   Они специфичны для оболочки отладочной memory XML.
 
   **Результат:** размер memory allocation.
 
-  **Форма вызова [`xmlMemSize`](../../docs/core_catalog/bindings/document.lm2#L117408):**
+  **Форма вызова [`xmlMemSize`](../../docs/core_catalog/bindings/document.lm2#L117325):**
 
   ```lm2
   document\xml\libxml2\xmlMemSize(input_ptr)
@@ -1335,15 +1333,15 @@
 
   **Реализация C:** [xmlmemory.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-269)
 
-  Источник: [xmlmemory.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-263) · [xmlmemory.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-156) · [Адаптер LMX: document.lm2:117401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117401)
+  Источник: [xmlmemory.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-263) · [xmlmemory.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-156) · [Адаптер LMX: document.lm2:117318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117318)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_537591d3550a8c0a).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L108300)
+- [`document\xml\xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L108399)
 
-  **Форма вызова [`xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L108300):**
+  **Форма вызова [`xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L108399):**
 
   ```lm2
   document\xml\libxml2\xmlMemStrdupLoc(input_str input_file input_line)
@@ -1351,19 +1349,19 @@
 
   **Реализация C:** [xmlmemory.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-222)
 
-  Источник: [xmlmemory.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-196) · [Адаптер LMX: document.lm2:108291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108291)
+  Источник: [xmlmemory.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-196) · [Адаптер LMX: document.lm2:108391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108391)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4e0200ba4edd65ff).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlMemUsed`](../../docs/core_catalog/bindings/document.lm2#L116997)
+- [`document\xml\xmlMemUsed`](../../docs/core_catalog/bindings/document.lm2#L116914)
 
   Предоставляет объем memory, выделенный в данный момент
 
   **Результат:** int, представляющий объем выделенной memory.
 
-  **Форма вызова [`xmlMemUsed`](../../docs/core_catalog/bindings/document.lm2#L116997):**
+  **Форма вызова [`xmlMemUsed`](../../docs/core_catalog/bindings/document.lm2#L116914):**
 
   ```lm2
   document\xml\libxml2\xmlMemUsed()
@@ -1371,19 +1369,19 @@
 
   **Реализация C:** [xmlmemory.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-289)
 
-  Источник: [xmlmemory.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-282) · [xmlmemory.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-162) · [Адаптер LMX: document.lm2:116975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116975)
+  Источник: [xmlmemory.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-282) · [xmlmemory.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-162) · [Адаптер LMX: document.lm2:116892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116892)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2fdfd7eefc2fc7d0).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlMemoryStrdup`](../../docs/core_catalog/bindings/document.lm2#L107974)
+- [`document\xml\xmlMemoryStrdup`](../../docs/core_catalog/bindings/document.lm2#L108082)
 
   эквивалент strdup() с протоколированием информации о выделении.
 
   **Результат:** pointer на новую string или NULL, если произошла ошибка выделения.
 
-  **Форма вызова [`xmlMemoryStrdup`](../../docs/core_catalog/bindings/document.lm2#L107974):**
+  **Форма вызова [`xmlMemoryStrdup`](../../docs/core_catalog/bindings/document.lm2#L108082):**
 
   ```lm2
   document\xml\libxml2\xmlMemoryStrdup(input_str)
@@ -1391,19 +1389,19 @@
 
   **Реализация C:** [xmlmemory.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-235)
 
-  Источник: [xmlmemory.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-228) · [xmlmemory.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-184) · [Адаптер LMX: document.lm2:107967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107967)
+  Источник: [xmlmemory.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-228) · [xmlmemory.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-184) · [Адаптер LMX: document.lm2:108075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108075)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_11a6d2d8e5a43151).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlModuleFree`](../../docs/core_catalog/bindings/document.lm2#L118743)
+- [`document\xml\xmlModuleFree`](../../docs/core_catalog/bindings/document.lm2#L118642)
 
   Операции освобождения освобождают данные, связанные с модулем, но не выгружают связанную общую библиотеку, которая, возможно, все еще используется.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки argument.
 
-  **Форма вызова [`xmlModuleFree`](../../docs/core_catalog/bindings/document.lm2#L118743):**
+  **Форма вызова [`xmlModuleFree`](../../docs/core_catalog/bindings/document.lm2#L118642):**
 
   ```lm2
   document\xml\libxml2\xmlModuleFree(input_module)
@@ -1418,15 +1416,15 @@
 
   **Реализация C:** [xmlmodule.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmodule.c&lang=ru#line-150)
 
-  Источник: [xmlmodule.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmodule.c&lang=ru#line-139) · [xmlmodule.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmodule.h&lang=ru#line-52) · [Адаптер LMX: document.lm2:118728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-118728)
+  Источник: [xmlmodule.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmodule.c&lang=ru#line-139) · [xmlmodule.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmodule.h&lang=ru#line-52) · [Адаптер LMX: document.lm2:118627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-118627)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7e04a226cc0bb608).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L109683)
+- [`document\xml\xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L109754)
 
-  **Форма вызова [`xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L109683):**
+  **Форма вызова [`xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L109754):**
 
   ```lm2
   document\xml\libxml2\xmlReallocLoc(input_ptr input_size input_file input_line)
@@ -1434,7 +1432,7 @@
 
   **Реализация C:** [xmlmemory.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-128)
 
-  Источник: [xmlmemory.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-190) · [Адаптер LMX: document.lm2:109672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109672)
+  Источник: [xmlmemory.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=ru#line-190) · [Адаптер LMX: document.lm2:109743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109743)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f6ab69758c57772c).
 
@@ -1447,13 +1445,13 @@
 | `ctx` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `handler`, `ctx`, `err`, `module`, `data`, `channel`, `from`, `to` | Ошибка, место копирования/результата и обработчик диагностики с пользовательским состоянием. Module выбирает загруженный модуль для служебных операций. |
 
-- [`document\xml\xmlCopyError`](../../docs/core_catalog/bindings/document.lm2#L110319)
+- [`document\xml\xmlCopyError`](../../docs/core_catalog/bindings/document.lm2#L110382)
 
   Скопируйте ошибку.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlCopyError`](../../docs/core_catalog/bindings/document.lm2#L110319):**
+  **Форма вызова [`xmlCopyError`](../../docs/core_catalog/bindings/document.lm2#L110382):**
 
   ```lm2
   document\xml\libxml2\xmlCopyError(input_from input_to)
@@ -1461,17 +1459,17 @@
 
   **Реализация C:** [error.c:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-990)
 
-  Источник: [error.c:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-982) · [xmlerror.h:1059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlerror.h&lang=ru#line-1059) · [Адаптер LMX: document.lm2:110310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-110310)
+  Источник: [error.c:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-982) · [xmlerror.h:1059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlerror.h&lang=ru#line-1059) · [Адаптер LMX: document.lm2:110373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-110373)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cafdd1f0e693c195).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlFormatError`](../../docs/core_catalog/bindings/document.lm2#L110333)
+- [`document\xml\xmlFormatError`](../../docs/core_catalog/bindings/document.lm2#L110396)
 
   Сообщите об ошибке форматирования в callback, подобный printf.
 
-  **Форма вызова [`xmlFormatError`](../../docs/core_catalog/bindings/document.lm2#L110333):**
+  **Форма вызова [`xmlFormatError`](../../docs/core_catalog/bindings/document.lm2#L110396):**
 
   ```lm2
   document\xml\libxml2\xmlFormatError(input_err input_channel input_data)
@@ -1488,19 +1486,19 @@
 
   **Реализация C:** [error.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-413)
 
-  Источник: [error.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-401) · [xmlerror.h:1041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlerror.h&lang=ru#line-1041) · [Адаптер LMX: document.lm2:110324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-110324)
+  Источник: [error.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-401) · [xmlerror.h:1041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlerror.h&lang=ru#line-1041) · [Адаптер LMX: document.lm2:110387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-110387)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_76af3a167cd41727).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlGetLastError`](../../docs/core_catalog/bindings/document.lm2#L117051)
+- [`document\xml\xmlGetLastError`](../../docs/core_catalog/bindings/document.lm2#L116968)
 
   Расширенные процедуры получения информации об ошибках
 
   **Результат:** pointer на ошибку
 
-  **Форма вызова [`xmlGetLastError`](../../docs/core_catalog/bindings/document.lm2#L117051):**
+  **Форма вызова [`xmlGetLastError`](../../docs/core_catalog/bindings/document.lm2#L116968):**
 
   ```lm2
   document\xml\libxml2\xmlGetLastError()
@@ -1527,19 +1525,19 @@
 
   **Реализация C:** [error.c:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-935)
 
-  Источник: [error.c:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-929) · [xmlerror.h:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlerror.h&lang=ru#line-1045) · [Адаптер LMX: document.lm2:117044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117044)
+  Источник: [error.c:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-929) · [xmlerror.h:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlerror.h&lang=ru#line-1045) · [Адаптер LMX: document.lm2:116961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116961)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d784b11b457f2f3d).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlInitializeDict`](../../docs/core_catalog/bindings/document.lm2#L116871)
+- [`document\xml\xmlInitializeDict`](../../docs/core_catalog/bindings/document.lm2#L116788)
 
   Инициализатор
 
   **Результат:** 0.
 
-  **Форма вызова [`xmlInitializeDict`](../../docs/core_catalog/bindings/document.lm2#L116871):**
+  **Форма вызова [`xmlInitializeDict`](../../docs/core_catalog/bindings/document.lm2#L116788):**
 
   ```lm2
   document\xml\libxml2\xmlInitializeDict()
@@ -1554,19 +1552,19 @@
 
   **Реализация C:** [dict.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-89)
 
-  Источник: [dict.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-83) · [dict.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-31) · [Адаптер LMX: document.lm2:116843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116843)
+  Источник: [dict.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-83) · [dict.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fdict.h&lang=ru#line-31) · [Адаптер LMX: document.lm2:116760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116760)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f9c56c86cb417668).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlModuleClose`](../../docs/core_catalog/bindings/document.lm2#L118735)
+- [`document\xml\xmlModuleClose`](../../docs/core_catalog/bindings/document.lm2#L118634)
 
   Операции закрытия выгружают связанный модуль и освобождают данные, связанные с модулем.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки argument и -2, если модуль не удалось закрыть/выгрузить.
 
-  **Форма вызова [`xmlModuleClose`](../../docs/core_catalog/bindings/document.lm2#L118735):**
+  **Форма вызова [`xmlModuleClose`](../../docs/core_catalog/bindings/document.lm2#L118634):**
 
   ```lm2
   document\xml\libxml2\xmlModuleClose(input_module)
@@ -1581,15 +1579,15 @@
 
   **Реализация C:** [xmlmodule.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmodule.c&lang=ru#line-123)
 
-  Источник: [xmlmodule.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmodule.c&lang=ru#line-112) · [xmlmodule.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmodule.h&lang=ru#line-49) · [Адаптер LMX: document.lm2:118728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-118728)
+  Источник: [xmlmodule.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmodule.c&lang=ru#line-112) · [xmlmodule.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmodule.h&lang=ru#line-49) · [Адаптер LMX: document.lm2:118627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-118627)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_64b11b8f440a9881).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L108449)
+- [`document\xml\xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L108544)
 
-  **Форма вызова [`xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L108449):**
+  **Форма вызова [`xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L108544):**
 
   ```lm2
   document\xml\libxml2\xmlModuleOpen(input_filename input_options)
@@ -1597,19 +1595,19 @@
 
   **Реализация C:** [xmlmodule.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmodule.c&lang=ru#line-60)
 
-  Источник: [xmlmodule.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmodule.h&lang=ru#line-40) · [Адаптер LMX: document.lm2:108442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108442)
+  Источник: [xmlmodule.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmodule.h&lang=ru#line-40) · [Адаптер LMX: document.lm2:108537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108537)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_72f5c0b40cd9a106).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlModuleSymbol`](../../docs/core_catalog/bindings/document.lm2#L112982)
+- [`document\xml\xmlModuleSymbol`](../../docs/core_catalog/bindings/document.lm2#L112979)
 
   Поиск адреса символа в данном модуле
 
   **Результат:** 0, если символ был найден, или -1, в случае ошибки.
 
-  **Форма вызова [`xmlModuleSymbol`](../../docs/core_catalog/bindings/document.lm2#L112982):**
+  **Форма вызова [`xmlModuleSymbol`](../../docs/core_catalog/bindings/document.lm2#L112979):**
 
   ```lm2
   document\xml\libxml2\xmlModuleSymbol(input_module input_name input_result)
@@ -1626,17 +1624,17 @@
 
   **Реализация C:** [xmlmodule.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmodule.c&lang=ru#line-97)
 
-  Источник: [xmlmodule.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmodule.c&lang=ru#line-81) · [xmlmodule.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmodule.h&lang=ru#line-44) · [Адаптер LMX: document.lm2:112971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112971)
+  Источник: [xmlmodule.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmodule.c&lang=ru#line-81) · [xmlmodule.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmodule.h&lang=ru#line-44) · [Адаптер LMX: document.lm2:112968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112968)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3e27f93c04bd8282).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlResetError`](../../docs/core_catalog/bindings/document.lm2#L118578)
+- [`document\xml\xmlResetError`](../../docs/core_catalog/bindings/document.lm2#L118479)
 
   Сбросьте ошибку до успеха.
 
-  **Форма вызова [`xmlResetError`](../../docs/core_catalog/bindings/document.lm2#L118578):**
+  **Форма вызова [`xmlResetError`](../../docs/core_catalog/bindings/document.lm2#L118479):**
 
   ```lm2
   document\xml\libxml2\xmlResetError(input_err)
@@ -1644,17 +1642,17 @@
 
   **Реализация C:** [error.c:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-950)
 
-  Источник: [error.c:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-944) · [xmlerror.h:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlerror.h&lang=ru#line-1057) · [Адаптер LMX: document.lm2:118573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-118573)
+  Источник: [error.c:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-944) · [xmlerror.h:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlerror.h&lang=ru#line-1057) · [Адаптер LMX: document.lm2:118474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-118474)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_64209555d8cd6819).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlResetLastError`](../../docs/core_catalog/bindings/document.lm2#L117194)
+- [`document\xml\xmlResetLastError`](../../docs/core_catalog/bindings/document.lm2#L117111)
 
   Сбросить последнюю ошибку до успеха.
 
-  **Форма вызова [`xmlResetLastError`](../../docs/core_catalog/bindings/document.lm2#L117194):**
+  **Форма вызова [`xmlResetLastError`](../../docs/core_catalog/bindings/document.lm2#L117111):**
 
   ```lm2
   document\xml\libxml2\xmlResetLastError()
@@ -1662,17 +1660,17 @@
 
   **Реализация C:** [error.c:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-974)
 
-  Источник: [error.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-970) · [xmlerror.h:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlerror.h&lang=ru#line-1051) · [Адаптер LMX: document.lm2:117135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117135)
+  Источник: [error.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-970) · [xmlerror.h:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlerror.h&lang=ru#line-1051) · [Адаптер LMX: document.lm2:117052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117052)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8aa0495ad4205140).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109721)
+- [`document\xml\xmlSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109792)
 
   Локальная переменная thread, содержащая пользовательские данные для структурированного обработчика ошибок.
 
-  **Форма вызова [`xmlSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109721):**
+  **Форма вызова [`xmlSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109792):**
 
   ```lm2
   document\xml\libxml2\xmlSetGenericErrorFunc(input_ctx input_handler)
@@ -1701,17 +1699,17 @@
 
   **Реализация C:** [error.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-272)
 
-  Источник: [error.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-243) · [xmlerror.h:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlerror.h&lang=ru#line-991) · [Адаптер LMX: document.lm2:109714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109714)
+  Источник: [error.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-243) · [xmlerror.h:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlerror.h&lang=ru#line-991) · [Адаптер LMX: document.lm2:109785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109785)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cbfddf91f0b145ae).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109745)
+- [`document\xml\xmlSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109816)
 
   Установите локальный для thread обработчик "structured" и context для сообщений об ошибках.
 
-  **Форма вызова [`xmlSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109745):**
+  **Форма вызова [`xmlSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109816):**
 
   ```lm2
   document\xml\libxml2\xmlSetStructuredErrorFunc(input_ctx input_handler)
@@ -1747,17 +1745,17 @@
 
   **Реализация C:** [error.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-318)
 
-  Источник: [error.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-280) · [xmlerror.h:1004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlerror.h&lang=ru#line-1004) · [Адаптер LMX: document.lm2:109738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109738)
+  Источник: [error.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-280) · [xmlerror.h:1004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlerror.h&lang=ru#line-1004) · [Адаптер LMX: document.lm2:109809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109809)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5327ae164aefb627).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109710)
+- [`document\xml\xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109781)
 
   Установите значение по умолчанию для каждого thread.
 
-  **Форма вызова [`xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109710):**
+  **Форма вызова [`xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109781):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefSetGenericErrorFunc(input_ctx input_handler)
@@ -1772,17 +1770,17 @@
 
   **Реализация C:** [globals.c:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-866)
 
-  Источник: [globals.c:857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-857) · [xmlerror.h:1009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlerror.h&lang=ru#line-1009) · [Адаптер LMX: document.lm2:109702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109702)
+  Источник: [globals.c:857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-857) · [xmlerror.h:1009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlerror.h&lang=ru#line-1009) · [Адаптер LMX: document.lm2:109773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109773)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_688e371aa47cbe99).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109734)
+- [`document\xml\xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109805)
 
   Установите значение по умолчанию для каждого thread.
 
-  **Форма вызова [`xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109734):**
+  **Форма вызова [`xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109805):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefSetStructuredErrorFunc(input_ctx input_handler)
@@ -1797,7 +1795,7 @@
 
   **Реализация C:** [globals.c:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-885)
 
-  Источник: [globals.c:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-876) · [xmlerror.h:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlerror.h&lang=ru#line-1013) · [Адаптер LMX: document.lm2:109726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109726)
+  Источник: [globals.c:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-876) · [xmlerror.h:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlerror.h&lang=ru#line-1013) · [Адаптер LMX: document.lm2:109797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109797)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_eff0f3893fe11c0b).
 

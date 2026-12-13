@@ -195,6 +195,8 @@
 
 - [catch_shared_handlers.lmx](../docs/spec/examples/catch_shared_handlers.lmx) — Общая шапка обработчиков `catch`, вызовы вложенных методов и доставка разных отказов.
 
+`CatchExamples\ordinary()` возвращает 18. Вызов `Double(4)` меняет собственный вход и возвращает 12. Затем `Read()` получает 3 из активного кадра `Chain(3)`. Локальная переменная `saved` в `Chain` по-прежнему равна 3.
+
 <a id="external-operators"></a>
 ## Операторы с внешними библиотеками
 

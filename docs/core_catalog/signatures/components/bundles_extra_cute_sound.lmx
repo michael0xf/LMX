@@ -3,14 +3,10 @@
 
 C99SignatureData_bundles_extra_cute_sound:
     d_0ae0cb354740555f81d1:
-        float: arg_e3
-        float: arg_e2
-        float: arg_e1
-        float: arg_e0
+        float: arg_e3 arg_e2 arg_e1 arg_e0
         return: @BridgeAbi\NativeValue
     d_1bf164e92ac041d191cf:
-        int: arg_idx
-        int: arg_count
+        int: arg_idx arg_count
         return: int
     d_1ea3f9b76306c8fdf5db:
         double: arg_s
@@ -24,8 +20,7 @@ C99SignatureData_bundles_extra_cute_sound:
         @BridgeAbi\Pointer: arg_p
         return: float
     d_3dafb6a408cc63752b60:
-        @BridgeAbi\Pointer: arg_rw
-        @BridgeAbi\Pointer: arg_size
+        @BridgeAbi\Pointer: arg_rw arg_size
         return: @BridgeAbi\Pointer
     d_4412c91299eb3f48d1a9:
         float: arg_x
@@ -37,9 +32,7 @@ C99SignatureData_bundles_extra_cute_sound:
         u64: arg_key
         return: u32
     d_4f96f9f8a7c401d02671:
-        @BridgeAbi\Pointer: arg_playing
-        @BridgeAbi\Pointer: arg_out_vA
-        @BridgeAbi\Pointer: arg_out_vB
+        @BridgeAbi\Pointer: arg_playing arg_out_vA arg_out_vB
     d_6117633d8d0f57c059b1:
         @BridgeAbi\Pointer: arg_map
         u64: arg_key
@@ -52,8 +45,7 @@ C99SignatureData_bundles_extra_cute_sound:
         float: arg_s
         return: float
     d_6a91354778245414ca72:
-        @BridgeAbi\Pointer: arg_CC
-        @BridgeAbi\Pointer: arg_memory
+        @BridgeAbi\Pointer: arg_CC arg_memory
         return: int
     d_6b8960b7e7612acbc729:
         @BridgeAbi\Pointer: arg_map
@@ -65,23 +57,16 @@ C99SignatureData_bundles_extra_cute_sound:
         return: i32
     d_6f612249fa0a2f2cb5b2:
         @BridgeAbi\Pointer: arg_audio
-        @BridgeAbi\NativeValue: arg_vA
-        @BridgeAbi\NativeValue: arg_vB
-        int: arg_write_offset_wide
-        int: arg_write_wide
-        int: arg_sample_index_wide
+        @BridgeAbi\NativeValue: arg_vA arg_vB
+        int: arg_write_offset_wide arg_write_wide arg_sample_index_wide
     d_777e45bd30188a2a9a67:
         @BridgeAbi\Pointer: arg_a
         int: arg_i
-        float: arg_s0
-        float: arg_s1
-        float: arg_s2
-        float: arg_s3
+        float: arg_s0 arg_s1 arg_s2 arg_s3
         int: arg_offset
     d_7961d92acbcc31f4c8ce:
         @BridgeAbi\Pointer: arg_data
-        int: arg_idx
-        int: arg_stride
+        int: arg_idx arg_stride
         return: float
     d_84d9b2288ddd9c2dcb22:
         @BridgeAbi\NativeValue: arg_sound
@@ -99,10 +84,8 @@ C99SignatureData_bundles_extra_cute_sound:
         return: @BridgeAbi\NativeValue
     d_9972c14b120ae52f9296:
         @BridgeAbi\Pointer: arg_audio
-        @BridgeAbi\NativeValue: arg_vA
-        @BridgeAbi\NativeValue: arg_vB
-        int: arg_write_offset_wide
-        int: arg_write_wide
+        @BridgeAbi\NativeValue: arg_vA arg_vB
+        int: arg_write_offset_wide arg_write_wide
         float: arg_pitch
         double: arg_sample_index
         _Bool: arg_looped
@@ -110,14 +93,12 @@ C99SignatureData_bundles_extra_cute_sound:
         @BridgeAbi\Pointer: arg_map
         u64: arg_key
     d_9c134330efa22cfbe92d:
-        @BridgeAbi\Pointer: arg_path
-        @BridgeAbi\Pointer: arg_size
+        @BridgeAbi\Pointer: arg_path arg_size
         return: @BridgeAbi\Pointer
     d_9e777b2432b1ec33adf5:
         @BridgeAbi\Pointer: arg_map
     d_9f4498bc2be76c8df98c:
-        @BridgeAbi\NativeValue: arg_a
-        @BridgeAbi\NativeValue: arg_b
+        @BridgeAbi\NativeValue: arg_a arg_b
         return: @BridgeAbi\NativeValue
     d_ad2b44086606f0493200:
         i32: arg_s
@@ -126,10 +107,8 @@ C99SignatureData_bundles_extra_cute_sound:
         i32: arg_e
         return: @BridgeAbi\NativeValue
     d_bda70d11355c35c1db5a:
-        @BridgeAbi\Pointer: arg_udata
-        @BridgeAbi\Pointer: arg_stream
-        int: arg_additional_amount
-        int: arg_total_amount
+        @BridgeAbi\Pointer: arg_udata arg_stream
+        int: arg_additional_amount arg_total_amount
     d_ce7ed63ef0681682d45f:
         @BridgeAbi\Pointer: arg_src
         @BridgeAbi\NativeValue: arg_params

@@ -149,7 +149,7 @@
     {
       "id": "expression_slices__006_group_rotation",
       "source": "spec/examples/expression_slices/006_group_rotation.lm3",
-      "sha256": "d548f853bbc647c505c31e0a984f2033c22243fb9e42679d7033d6b11379c83b",
+      "sha256": "16e2b4011cab15c78b1375263e8502d9aff7e1c750b787e6692f8836efd6444a",
       "markdown": "spec/examples/expression_slices/README.md",
       "block": 6,
       "line": 106,
@@ -171,7 +171,7 @@
       "sha256": "4db8e30a3e095956684e39403e7b6bece6bb342f30624218dd97df1e09c624b1",
       "markdown": "spec/examples/expression_slices/README.md",
       "block": 7,
-      "line": 120,
+      "line": 121,
       "source_markdown_sync": "PASS",
       "expected": {
         "value": 10
@@ -183,10 +183,10 @@
     {
       "id": "expression_slices__008_nested_conditional",
       "source": "spec/examples/expression_slices/008_nested_conditional.lm3",
-      "sha256": "bb1e6550657405b2e58ce7bf9c12fc594f67a7a52fa12946a9779623b3169643",
+      "sha256": "dc0953f3549f929f227a47e0b8020ca5ece191a80375a886a748c718159337ee",
       "markdown": "spec/examples/expression_slices/README.md",
       "block": 8,
-      "line": 132,
+      "line": 133,
       "source_markdown_sync": "PASS",
       "expected": {
         "inputs": [

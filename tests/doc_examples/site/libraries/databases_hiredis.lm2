@@ -4,5 +4,5 @@ PingLength:
     const: @size_t: lengths
     return: longlong
     run:
-        int: count 1
+        int: count := 1
         return: db\redis\hiredis\redisFormatSdsCommandArgv(command count words lengths)

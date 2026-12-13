@@ -24,9 +24,9 @@ A PID controller retains state between measurements. Set its gains, sample perio
 | `pid` | PID state. Before updating, set `Kp`, `Ki`, `Kd`, sample period `T` in seconds and output/integrator limits. |
 | `setpoint`, `measurement` | Target and measured values; error is `setpoint − measurement`, and the result is the new control output. |
 
-- [`control\PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L37)
+- [`control\PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L38)
 
-  **Call shape [`PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L37):**
+  **Call shape [`PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L38):**
 
   ```lm2
   control\pid\PIDController_Init(input_pid)
@@ -47,15 +47,15 @@ A PID controller retains state between measurements. Set its gains, sample perio
 
   **C implementation:** [PID.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=en#line-3)
 
-  Source: [PID.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-36) · [LMX adapter: control.lm2:32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-32)
+  Source: [PID.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-36) · [LMX adapter: control.lm2:33](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_pid.md#method-capi_3b81ddd5a532c191).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: PID controller](https://en.wikipedia.org/wiki/PID_controller) · [C source: PID.h:36 (pid: PIDController_Init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-36) · [LMX adapter: control.lm2:32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-32)
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: PID controller](https://en.wikipedia.org/wiki/PID_controller) · [C source: PID.h:36 (pid: PIDController_Init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-36) · [LMX adapter: control.lm2:33](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-33)
 
-- [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L27)
+- [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L28)
 
-  **Call shape [`PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L27):**
+  **Call shape [`PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L28):**
 
   ```lm2
   control\pid\PIDController_Update(input_pid input_setpoint input_measurement)
@@ -63,11 +63,11 @@ A PID controller retains state between measurements. Set its gains, sample perio
 
   **C implementation:** [PID.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=en#line-16)
 
-  Source: [PID.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-37) · [LMX adapter: control.lm2:17](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-17)
+  Source: [PID.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-37) · [LMX adapter: control.lm2:19](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-19)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_pid.md#method-capi_939f3e869425716a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: PID controller](https://en.wikipedia.org/wiki/PID_controller) · [C source: PID.h:37 (pid: PIDController_Update)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-37) · [LMX adapter: control.lm2:17](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-17)
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: PID controller](https://en.wikipedia.org/wiki/PID_controller) · [C source: PID.h:37 (pid: PIDController_Update)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-37) · [LMX adapter: control.lm2:19](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-19)
 
   <a id="scenario-more_science_bounded_heater_control"></a>
   **A bounded heater control signal**
@@ -111,14 +111,13 @@ ProportionalResponse:
     @control\pid\PIDController: controller
     return: float
     run:
-        float: desired := 3.0
-        float: actual := 1.0
+        float: desired := 3.0, actual := 1.0
         return: control\pid\PIDController_Update(controller desired actual)
 ```
 
 The target is 3 and the measurement is 1. The error of 2 multiplied by the gain gives an output of 4.
 
-[`PIDController_Update`](../../docs/core_catalog/bindings/help/control_extra_pid.md#method-capi_939f3e869425716a) · [Reference inputs](../../docs/core_catalog/bindings/control_extra_pid.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/control_extra_pid.help.lm2#L72)
+[`PIDController_Update`](../../docs/core_catalog/bindings/help/control_extra_pid.md#method-capi_939f3e869425716a) · [Reference inputs](../../docs/core_catalog/bindings/control_extra_pid.help.lm2#L64) · [Call check](../../docs/core_catalog/bindings/control_extra_pid.help.lm2#L79)
 
 **Practical examples**
 

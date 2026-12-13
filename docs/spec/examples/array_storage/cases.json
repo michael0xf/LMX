@@ -266,7 +266,7 @@
         ],
         "square_round_fields_equal": true
       },
-      "note_ru": "В DATA квадратные и круглые формы дают те же три обычные безымянные Structure с независимыми длинами 3/3/4.",
+      "note_ru": "В DATA обе формы дают три безымянные группы длины 3, 3 и 4. В `Square\\Struct[2]\\[3]` индекс 2 выбирает третью группу, а следующий шаг — её четвёртое значение. В `Round` оно также равно 4.",
       "entry_point": "Example\\run",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",

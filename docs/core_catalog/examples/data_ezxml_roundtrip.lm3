@@ -4,12 +4,13 @@ include: "../bindings/document.lm2"
 EzxmlRoundtrip:
     return: int
     run:
-        []char: rootName := "note\0"
-        []char: idKey := "id\0"
-        []char: idValue := "7\0"
-        []char: titleName := "title\0"
-        []char: titleText := "A & B\0"
-        []char: expectedBytes := "<note id=\"7\"><title>A &amp; B</title></note>\0"
+        []char:
+            rootName := "note\0"
+            idKey := "id\0"
+            idValue := "7\0"
+            titleName := "title\0"
+            titleText := "A & B\0"
+            expectedBytes := "<note id=\"7\"><title>A &amp; B</title></note>\0"
         const: @char: expected := @expectedBytes[0]
         document\markup\ezxml\ezxml_t: root := document\markup\ezxml_new(@rootName[0])
         Standard\assert(root != 0)

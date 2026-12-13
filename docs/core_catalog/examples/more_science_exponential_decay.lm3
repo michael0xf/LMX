@@ -8,9 +8,10 @@ ExponentialDecay:
         math\ode\liblsoda\struct_lsoda_opt_t: options
         Standard\memset(@context 0 sizeof(context))
         Standard\memset(@options 0 sizeof(options))
-        [1]double: rtol := [1e-9]
-        [1]double: atol := [1e-11]
-        [1]double: state := [1]
+        [1]double:
+            rtol := [1e-9]
+            atol := [1e-11]
+            state := [1]
         double: time := 0
         context\function := LsodaNative\decayDerivative()
         context\neq := 1

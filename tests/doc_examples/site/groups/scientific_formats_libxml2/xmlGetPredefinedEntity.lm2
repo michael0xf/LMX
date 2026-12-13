@@ -1,2 +1,2 @@
-@document\xml\libxml2\xmlEntity: address document\xml\libxml2\xmlGetPredefinedEntity(name)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlEntity: address := document\xml\libxml2\xmlGetPredefinedEntity(name)
+int: hasAddress := address != 0

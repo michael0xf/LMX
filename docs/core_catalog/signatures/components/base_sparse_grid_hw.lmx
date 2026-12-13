@@ -9,74 +9,54 @@ C99SignatureData_base_sparse_grid_hw:
         int: arg_d
         return: double
     d_14d092002faef47724c0:
-        int: arg_m
-        int: arg_n
+        int: arg_m arg_n
         @BridgeAbi\Pointer: arg_seed
         return: @BridgeAbi\Pointer
     d_1ad77b4ae7d3b1292650:
         int: arg_n
-        @BridgeAbi\NativeArray: arg_x
-        @BridgeAbi\NativeArray: arg_w
+        @BridgeAbi\NativeArray: arg_x arg_w
     d_1c2ffc053d487d22da1b:
-        int: arg_m
-        int: arg_n
+        int: arg_m arg_n
         @BridgeAbi\NativeArray: arg_a
         @BridgeAbi\Pointer: arg_title
     d_20d1bb1171ccbf9e911f:
-        int: arg_nr
-        int: arg_dim
+        int: arg_nr arg_dim
         @BridgeAbi\NativeArray: arg_nodes
         double: arg_x0
         return: int
     d_21b967af9f7b80ba142e:
-        int: arg_d
-        int: arg_norm
-        int: arg_seq_num
+        int: arg_d arg_norm arg_seq_num
         return: @BridgeAbi\Pointer
     d_23ee6e8aaa9d581ed0e2:
-        int: arg_d
-        int: arg_n
+        int: arg_d arg_n
         @BridgeAbi\NativeArray: arg_x
         return: @BridgeAbi\Pointer
     d_326d50e1310b9a15159f:
-        int: arg_n
-        int: arg_k
+        int: arg_n arg_k
         return: int
     d_5042b1b160ad116fb74c:
         int: arg_n
         @BridgeAbi\NativeArray: arg_a
         return: double
     d_59c030f9ea70747bf13b:
-        int: arg_m
-        int: arg_n
-        @BridgeAbi\NativeArray: arg_x
-        @BridgeAbi\NativeArray: arg_w
+        int: arg_m arg_n
+        @BridgeAbi\NativeArray: arg_x arg_w
         @BridgeAbi\Pointer: arg_title
     d_63137d867a1da13ac415:
-        int: arg_i1
-        int: arg_i2
+        int: arg_i1 arg_i2
         return: int
     d_64bb99e2ab3f3ffa6424:
-        @BridgeAbi\Callback: arg_rule
-        @BridgeAbi\Callback: arg_rule_order
-        int: arg_dim
-        int: arg_k
-        int: arg_r_size
+        @BridgeAbi\Callback: arg_rule arg_rule_order
+        int: arg_dim arg_k arg_r_size
         @BridgeAbi\Pointer: arg_s_size
-        @BridgeAbi\NativeArray: arg_nodes
-        @BridgeAbi\NativeArray: arg_weights
+        @BridgeAbi\NativeArray: arg_nodes arg_weights
     d_657c6b7506494f3f1a43:
-        int: arg_m
-        int: arg_n
+        int: arg_m arg_n
         @BridgeAbi\NativeArray: arg_a
-        int: arg_ilo
-        int: arg_jlo
-        int: arg_ihi
-        int: arg_jhi
+        int: arg_ilo arg_jlo arg_ihi arg_jhi
         @BridgeAbi\Pointer: arg_title
     d_6a7ebeac9d4232f813eb:
-        int: arg_i
-        int: arg_j
+        int: arg_i arg_j
         return: int
     d_7155ca2cedc9cad82db5:
         int: arg_mn
@@ -89,32 +69,24 @@ C99SignatureData_base_sparse_grid_hw:
         int: arg_d
         @BridgeAbi\NativeArray: arg_order1d
         int: arg_n1d
-        @BridgeAbi\NativeArray: arg_x1d
-        @BridgeAbi\NativeArray: arg_w1d
+        @BridgeAbi\NativeArray: arg_x1d arg_w1d
         int: arg_n
-        @BridgeAbi\NativeArray: arg_xnd
-        @BridgeAbi\NativeArray: arg_wnd
+        @BridgeAbi\NativeArray: arg_xnd arg_wnd
     d_732ad2efdfdd0f7b886b:
-        int: arg_factor_index
-        int: arg_factor_order
+        int: arg_factor_index arg_factor_order
         @BridgeAbi\NativeArray: arg_factor_value
-        int: arg_factor_num
-        int: arg_point_num
+        int: arg_factor_num arg_point_num
         @BridgeAbi\NativeArray: arg_x
     d_78e4412d3b977baddf93:
         int: arg_nc
-        @BridgeAbi\NativeArray: arg_xc
-        @BridgeAbi\NativeArray: arg_wc
+        @BridgeAbi\NativeArray: arg_xc arg_wc
         int: arg_dim
-        @BridgeAbi\NativeArray: arg_nr
-        @BridgeAbi\NativeArray: arg_roff
+        @BridgeAbi\NativeArray: arg_nr arg_roff
         int: arg_np
-        @BridgeAbi\NativeArray: arg_xp
-        @BridgeAbi\NativeArray: arg_wp
+        @BridgeAbi\NativeArray: arg_xp arg_wp
     d_7cbaee55a4457fa9a09f:
         int: arg_n
-        @BridgeAbi\NativeArray: arg_a1
-        @BridgeAbi\NativeArray: arg_a2
+        @BridgeAbi\NativeArray: arg_a1 arg_a2
         return: double
     d_87c99a30171bf2b0f6be:
         int: arg_n
@@ -122,27 +94,20 @@ C99SignatureData_base_sparse_grid_hw:
         return: @BridgeAbi\Pointer
     d_8e0bc83457b88b433539:
         @BridgeAbi\Callback: arg_rule_order
-        int: arg_dim
-        int: arg_k
+        int: arg_dim arg_k
         return: int
     d_9400b23ef8c029cdf776:
-        double: arg_a
-        double: arg_b
-        double: arg_c
-        double: arg_d
+        double: arg_a arg_b arg_c arg_d
         int: arg_n
-        @BridgeAbi\NativeArray: arg_x
-        @BridgeAbi\NativeArray: arg_w
+        @BridgeAbi\NativeArray: arg_x arg_w
     d_94704c8d32dd7cc3a502:
         int: arg_n
         @BridgeAbi\NativeArray: arg_a
         return: int
     d_9b30a29d4b8a123c8903:
-        int: arg_factor_index
-        int: arg_factor_order
+        int: arg_factor_index arg_factor_order
         @BridgeAbi\NativeArray: arg_factor_value
-        int: arg_factor_num
-        int: arg_point_num
+        int: arg_factor_num arg_point_num
         @BridgeAbi\NativeArray: arg_w
     d_9d89570bb59fb7d41aa1:
         int: arg_n
@@ -163,8 +128,7 @@ C99SignatureData_base_sparse_grid_hw:
         @BridgeAbi\Pointer: arg_title
     d_da19ef19a8817c6bcf3e:
         int: arg_n
-        @BridgeAbi\NativeArray: arg_a1
-        @BridgeAbi\NativeArray: arg_a2
+        @BridgeAbi\NativeArray: arg_a1 arg_a2
     d_e53adcd5429342eba9f7:
         int: arg_mn
         @BridgeAbi\NativeArray: arg_a
@@ -177,18 +141,14 @@ C99SignatureData_base_sparse_grid_hw:
         return: @BridgeAbi\Pointer
     d_f9653ac5a6cadc440a47:
         int: arg_n
-        @BridgeAbi\Pointer: arg_indx
-        @BridgeAbi\Pointer: arg_i
-        @BridgeAbi\Pointer: arg_j
+        @BridgeAbi\Pointer: arg_indx arg_i arg_j
         int: arg_isgn
     d_fb80b00c048a153918c9:
         @BridgeAbi\Pointer: arg_seed
         return: double
     d_fc93f9d7d72b90d2496b:
-        int: arg_m
-        int: arg_n
-        @BridgeAbi\NativeArray: arg_x
-        @BridgeAbi\NativeArray: arg_w
+        int: arg_m arg_n
+        @BridgeAbi\NativeArray: arg_x arg_w
     d_fe862812964874b8ae81:
         int: arg_n
         @BridgeAbi\NativeArray: arg_a

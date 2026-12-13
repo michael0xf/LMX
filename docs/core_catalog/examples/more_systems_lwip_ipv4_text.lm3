@@ -4,8 +4,7 @@ include: "../bindings/standard.lm2"
 MoreSystemsLwipIpv4Text:
     return: int
     run:
-        net\lwip\ip4_addr_t: address
-        net\lwip\ip4_addr_t: mask
+        net\lwip\ip4_addr_t: address mask
         [16]char: text
         Standard\assert(net\lwip\ip4addr_aton("192.0.2.25" @address))
         Standard\assert(net\lwip\ip4addr_ntoa_r(@address @text[0] 16) = @text[0])

@@ -4,20 +4,16 @@
 C99SignatureData_base_zlib:
     d_09ced9b00b2a4c0d10ef:
         @BridgeAbi\NativeValue: arg_opaque
-        unsigned: arg_items
-        unsigned: arg_size
+        unsigned: arg_items arg_size
         return: @BridgeAbi\NativeValue
     d_48fb462c626307cdba12:
-        @BridgeAbi\Pointer: arg_FAR
-        @BridgeAbi\Pointer: arg_FAR_1
+        @BridgeAbi\Pointer: arg_FAR arg_FAR_1
         unsigned: arg_arg3
         return: int
     d_a3cd97326fd58091be6c:
-        @BridgeAbi\NativeValue: arg_opaque
-        @BridgeAbi\NativeValue: arg_address
+        @BridgeAbi\NativeValue: arg_opaque arg_address
     d_e20442dc02e94c48b09f:
-        @BridgeAbi\Pointer: arg_FAR
-        @BridgeAbi\Pointer: arg_FAR_1
+        @BridgeAbi\Pointer: arg_FAR arg_FAR_1
         return: unsigned
 
 C99Signatures_base_zlib:

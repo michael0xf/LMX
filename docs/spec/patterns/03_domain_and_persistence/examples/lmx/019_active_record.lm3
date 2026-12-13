@@ -1,6 +1,7 @@
 Account:
-    int: id := 7
-    int: cents := 100
+    int:
+        id := 7
+        cents := 100
     @: db
     int: amount
     debit:

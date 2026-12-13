@@ -3,18 +3,14 @@
 
 C99SignatureData_archives_nanopb:
     d_1de71c1096b6ba826110:
-        @BridgeAbi\Pointer: arg_stream
-        @BridgeAbi\Pointer: arg_buf
+        @BridgeAbi\Pointer: arg_stream arg_buf
         size_t: arg_count
         return: _Bool
     d_69f85f172c97dd2f9ac8:
-        @BridgeAbi\Pointer: arg_stream
-        @BridgeAbi\Pointer: arg_extension
+        @BridgeAbi\Pointer: arg_stream arg_extension
         return: _Bool
     d_6d03d76c532a1bda6f72:
-        @BridgeAbi\Pointer: arg_istream
-        @BridgeAbi\Pointer: arg_ostream
-        @BridgeAbi\Pointer: arg_field
+        @BridgeAbi\Pointer: arg_istream arg_ostream arg_field
         return: _Bool
 
 C99Signatures_archives_nanopb:

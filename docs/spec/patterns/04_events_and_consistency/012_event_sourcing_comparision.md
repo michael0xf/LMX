@@ -15,13 +15,11 @@
 ```lmx
 EventMessage:
     @: store
-    int: expected
-    int: delta
+    int: expected delta
     return: int
     balance:
         @: events := node\@\store\read()
-        int: result := 0
-        int: i := 0
+        int: result := 0, i := 0
         while: i < length(events)
             result += events[i]
             i += 1
@@ -89,7 +87,7 @@ func (a *EventAccount) Append(expected,delta int) (int,error) {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 247 | 18 |
+| LMX | 250 | 16 |
 | Java | 372 | 17 |
 | Go | 366 | 13 |
 

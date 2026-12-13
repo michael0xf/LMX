@@ -4,51 +4,54 @@ include: "cute_sync_prototypes.h"
 os:
     apr_util:
         LDAP:
-            []char: lmxType "LDAP"
-            []char: cType "LDAP"
-            []char: cRole "any"
-            []char: header "apr_ldap_init.h|apr_ldap_option.h|apr_ldap_rebind.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "LDAP"
+                cType := "LDAP"
+                cRole := "any"
+                header := "apr_ldap_init.h|apr_ldap_option.h|apr_ldap_rebind.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         apr_ldap_err_t:
-            []char: lmxType "apr_ldap_err_t"
-            []char: cType "apr_ldap_err_t"
-            []char: cRole "any"
-            []char: header "apr_ldap_init.h|apr_ldap_option.h|apr_ldap_url.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_url.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_ldap_err_t"
+                cType := "apr_ldap_err_t"
+                cRole := "any"
+                header := "apr_ldap_init.h|apr_ldap_option.h|apr_ldap_url.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_url.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         apr_pool_t:
-            []char: lmxType "apr_pool_t"
-            []char: cType "apr_pool_t"
-            []char: cRole "any"
-            []char: header "apr_ldap_init.h|apr_ldap_option.h|apr_ldap_rebind.h|apr_ldap_url.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_url.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_pool_t"
+                cType := "apr_pool_t"
+                cRole := "any"
+                header := "apr_ldap_init.h|apr_ldap_option.h|apr_ldap_rebind.h|apr_ldap_url.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_url.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         apr_status_t:
-            []char: lmxType "apr_status_t"
-            []char: cType "apr_status_t"
-            []char: cRole "any"
-            []char: header "apr_ldap_rebind.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_status_t"
+                cType := "apr_status_t"
+                cRole := "any"
+                header := "apr_ldap_rebind.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         ldap_connection_args:
             @apr_pool_t: pool
             @@LDAP: ldap
             const: @char: hostname
-            int: portno
-            int: secure
+            int: portno secure
             @@apr_ldap_err_t: result_err
             return: int
             # Initializes an LDAP connection handle for the given host, port and security mode.
@@ -122,13 +125,13 @@ os:
         apr_util_ldap_tls_init_args :: os\apr_util\ldap_tls_init_args
         apr_util_ldap_toolkit_args :: os\apr_util\ldap_toolkit_args
         apr_util_ldap_write_option_args :: os\apr_util\ldap_write_option_args
-        @apr_util_ldap_connection_args: ldap_init os\apr_util\ldap_connection_args\ldap_init
-        @apr_util_ldap_read_option_args: ldap_get_option os\apr_util\ldap_read_option_args\ldap_get_option
-        @apr_util_ldap_rebind_args: ldap_rebind_init os\apr_util\ldap_rebind_args\ldap_rebind_init
-        @apr_util_ldap_tls_close_args: ldap_ssl_deinit os\apr_util\ldap_tls_close_args\ldap_ssl_deinit
-        @apr_util_ldap_tls_init_args: ldap_ssl_init os\apr_util\ldap_tls_init_args\ldap_ssl_init
-        @apr_util_ldap_toolkit_args: ldap_info os\apr_util\ldap_toolkit_args\ldap_info
-        @apr_util_ldap_write_option_args: ldap_set_option os\apr_util\ldap_write_option_args\ldap_set_option
+        @apr_util_ldap_connection_args: ldap_init := os\apr_util\ldap_connection_args\ldap_init
+        @apr_util_ldap_read_option_args: ldap_get_option := os\apr_util\ldap_read_option_args\ldap_get_option
+        @apr_util_ldap_rebind_args: ldap_rebind_init := os\apr_util\ldap_rebind_args\ldap_rebind_init
+        @apr_util_ldap_tls_close_args: ldap_ssl_deinit := os\apr_util\ldap_tls_close_args\ldap_ssl_deinit
+        @apr_util_ldap_tls_init_args: ldap_ssl_init := os\apr_util\ldap_tls_init_args\ldap_ssl_init
+        @apr_util_ldap_toolkit_args: ldap_info := os\apr_util\ldap_toolkit_args\ldap_info
+        @apr_util_ldap_write_option_args: ldap_set_option := os\apr_util\ldap_write_option_args\ldap_set_option
     thread:
         cute_sync:
             cpu_info_args:
@@ -147,6 +150,7 @@ os:
                     return: c.cute_ram_size()
             ---
             cute_sync_cpu_info_args :: os\thread\cute_sync\cpu_info_args
-            @cute_sync_cpu_info_args: cute_cacheline_size os\thread\cute_sync\cpu_info_args\cute_cacheline_size
-            @cute_sync_cpu_info_args: cute_core_count os\thread\cute_sync\cpu_info_args\cute_core_count
-            @cute_sync_cpu_info_args: cute_ram_size os\thread\cute_sync\cpu_info_args\cute_ram_size
+            @cute_sync_cpu_info_args:
+                cute_cacheline_size := os\thread\cute_sync\cpu_info_args\cute_cacheline_size
+                cute_core_count := os\thread\cute_sync\cpu_info_args\cute_core_count
+                cute_ram_size := os\thread\cute_sync\cpu_info_args\cute_ram_size

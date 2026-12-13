@@ -83,7 +83,7 @@ The roles are separated using independent Message instances and mail. A Go chann
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 174 | 15 |
+| LMX | 176 | 15 |
 | Go | 205 | 10 |
 | Erlang | 259 | 10 |
 

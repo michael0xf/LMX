@@ -16,19 +16,21 @@ LMX показывает общий алгоритм с фактическими
 
 ```lmx
 FxEquals:
-    @: first
-    @: second
-    @: projection := 0
-    @: same := 0
+    @:
+        first
+        second
+        projection := 0
+        same := 0
     return: int
     equals:
         throws: copy(@FxThrows\predicate)
-        @: heldFirst := first
-        @: heldSecond := second
-        @: heldProjection := projection
-        @: heldSame := same
-        @: a := FxProjectValue\get(heldFirst heldProjection)
-        @: b := FxProjectValue\get(heldSecond heldProjection)
+        @:
+            heldFirst := first
+            heldSecond := second
+            heldProjection := projection
+            heldSame := same
+            a := FxProjectValue\get(heldFirst heldProjection)
+            b := FxProjectValue\get(heldSecond heldProjection)
         return: FxValueSame\test(a b heldSame)
 ```
 
@@ -87,7 +89,7 @@ Python использует базовый immutable tuple, запрещает i
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 295 | 15 |
+| LMX | 295 | 17 |
 | Python | 268 | 10 |
 | C# | 335 | 10 |
 

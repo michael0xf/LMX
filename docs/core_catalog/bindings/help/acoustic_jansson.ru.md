@@ -11,10 +11,11 @@
 HasRequiredJansson:
     return: int
     run:
-        int: major := 2
-        int: minor := 15
-        int: patch := 1
-        int: order := document\json\jansson\jansson_version_cmp(major minor patch)
+        int:
+            major := 2
+            minor := 15
+            patch := 1
+            order := document\json\jansson\jansson_version_cmp(major minor patch)
         return: order >= 0
 ```
 
@@ -66,7 +67,7 @@ document\json\jansson\jansson_version_cmp(2 15 1)
 
 Ожидаемый результат — `0`.
 
-**Форма вызова [`jansson_version_cmp`](../document.lm2#L64853):**
+**Форма вызова [`jansson_version_cmp`](../document.lm2#L65496):**
 
 ```lm2
 document\json\jansson\jansson_version_cmp(input_major input_minor input_micro)
@@ -74,9 +75,9 @@ document\json\jansson\jansson_version_cmp(input_major input_minor input_micro)
 
 **Реализация C:** [version.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fversion.c&lang=ru#line-16)
 
-Источник: [jansson.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-419) · [Адаптер LMX: document.lm2:64844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64844)
+Источник: [jansson.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-419) · [Адаптер LMX: document.lm2:65489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65489)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:419 (jansson: jansson_version_cmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-419) · [Адаптер LMX: document.lm2:64844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64844)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:419 (jansson: jansson_version_cmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-419) · [Адаптер LMX: document.lm2:65489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65489)
 
 
 <a id="method-capi_6219d15ac036be8f"></a>
@@ -96,7 +97,7 @@ const char * jansson_version_str ( void )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`jansson_version_str`](../document.lm2#L65544):**
+**Форма вызова [`jansson_version_str`](../document.lm2#L66201):**
 
 ```lm2
 document\json\jansson\jansson_version_str()
@@ -104,9 +105,9 @@ document\json\jansson\jansson_version_str()
 
 **Реализация C:** [version.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fversion.c&lang=ru#line-14)
 
-Источник: [jansson.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-416) · [Адаптер LMX: document.lm2:65538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65538) · [jansson.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-418) · [Адаптер LMX: document.lm2:65538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65538)
+Источник: [jansson.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-416) · [Адаптер LMX: document.lm2:66195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66195) · [jansson.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-418) · [Адаптер LMX: document.lm2:66195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66195)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:418 (jansson: jansson_version_str)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-418) · [Адаптер LMX: document.lm2:65538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65538)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:418 (jansson: jansson_version_str)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-418) · [Адаптер LMX: document.lm2:66195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66195)
 
 
 <a id="method-capi_93fa6a62ecd0e15c"></a>
@@ -126,7 +127,7 @@ json_t * json_array ( void )
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_array`](../document.lm2#L65553):**
+**Форма вызова [`json_array`](../document.lm2#L66210):**
 
 ```lm2
 document\json\jansson\array()
@@ -134,9 +135,9 @@ document\json\jansson\array()
 
 **Реализация C:** [value.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-433)
 
-Источник: [value.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-431) · [jansson.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-96) · [Адаптер LMX: document.lm2:65547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65547)
+Источник: [value.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-431) · [jansson.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-96) · [Адаптер LMX: document.lm2:66204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66204)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:96 (jansson: json_array)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-96) · [Адаптер LMX: document.lm2:65547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65547)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:96 (jansson: json_array)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-96) · [Адаптер LMX: document.lm2:66204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66204)
 
 
 <a id="method-capi_869cd83e6124370b"></a>
@@ -157,17 +158,17 @@ static JSON_INLINE int json_array_append ( json_t * array , json_t * value )
 
 **Нативный результат:** `JSON_INLINE int`.
 
-**Форма вызова [`json_array_append`](../document.lm2#L65731):**
+**Форма вызова [`json_array_append`](../document.lm2#L66385):**
 
 ```lm2
 document\json\jansson\array_append(input_array input_value)
 ```
 
-**Реализация в заголовке:** [jansson.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-303) · [Адаптер LMX: document.lm2:65724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65724)
+**Реализация в заголовке:** [jansson.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-303) · [Адаптер LMX: document.lm2:66379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66379)
 
-Источник: [jansson.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-303) · [Адаптер LMX: document.lm2:65724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65724)
+Источник: [jansson.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-303) · [Адаптер LMX: document.lm2:66379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66379)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:303 (jansson: json_array_append)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-303) · [Адаптер LMX: document.lm2:65724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65724)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:303 (jansson: json_array_append)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-303) · [Адаптер LMX: document.lm2:66379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66379)
 
 
 <a id="method-capi_dcde2798940ca59e"></a>
@@ -188,7 +189,7 @@ int json_array_append_new ( json_t * array , json_t * value )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_array_append_new`](../document.lm2#L65737):**
+**Форма вызова [`json_array_append_new`](../document.lm2#L66391):**
 
 ```lm2
 document\json\jansson\array_append_new(input_array input_value)
@@ -196,9 +197,9 @@ document\json\jansson\array_append_new(input_array input_value)
 
 **Реализация C:** [value.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-533)
 
-Источник: [jansson.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-293) · [Адаптер LMX: document.lm2:65724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65724)
+Источник: [jansson.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-293) · [Адаптер LMX: document.lm2:66379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66379)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:293 (jansson: json_array_append_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-293) · [Адаптер LMX: document.lm2:65724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65724)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:293 (jansson: json_array_append_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-293) · [Адаптер LMX: document.lm2:66379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66379)
 
 
 <a id="method-capi_aaee72289201d4b0"></a>
@@ -218,7 +219,7 @@ int json_array_clear ( json_t * array )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_array_clear`](../document.lm2#L65720):**
+**Форма вызова [`json_array_clear`](../document.lm2#L66375):**
 
 ```lm2
 document\json\jansson\array_clear(input_array)
@@ -226,9 +227,9 @@ document\json\jansson\array_clear(input_array)
 
 **Реализация C:** [value.c:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-607)
 
-Источник: [jansson.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-296) · [Адаптер LMX: document.lm2:65715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65715)
+Источник: [jansson.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-296) · [Адаптер LMX: document.lm2:66370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66370)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:296 (jansson: json_array_clear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-296) · [Адаптер LMX: document.lm2:65715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65715)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:296 (jansson: json_array_clear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-296) · [Адаптер LMX: document.lm2:66370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66370)
 
 
 <a id="method-capi_3929a38ea37369b5"></a>
@@ -249,7 +250,7 @@ int json_array_extend ( json_t * array , json_t * other )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_array_extend`](../document.lm2#L65711):**
+**Форма вызова [`json_array_extend`](../document.lm2#L66366):**
 
 ```lm2
 document\json\jansson\array_extend(input_array input_other)
@@ -257,9 +258,9 @@ document\json\jansson\array_extend(input_array input_other)
 
 **Реализация C:** [value.c:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-622)
 
-Источник: [jansson.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-297) · [Адаптер LMX: document.lm2:65704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65704)
+Источник: [jansson.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-297) · [Адаптер LMX: document.lm2:66360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66360)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:297 (jansson: json_array_extend)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-297) · [Адаптер LMX: document.lm2:65704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65704)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:297 (jansson: json_array_extend)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-297) · [Адаптер LMX: document.lm2:66360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66360)
 
 
 <a id="method-capi_0fdd7fd9f7c002e2"></a>
@@ -280,7 +281,7 @@ json_t * json_array_get ( const json_t * array , size_t index ) JANSSON_ATTRS ( 
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_array_get`](../document.lm2#L65204):**
+**Форма вызова [`json_array_get`](../document.lm2#L65861):**
 
 ```lm2
 document\json\jansson\array_get(input_array input_index)
@@ -288,9 +289,9 @@ document\json\jansson\array_get(input_array input_index)
 
 **Реализация C:** [value.c:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-468)
 
-Источник: [jansson.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-290) · [Адаптер LMX: document.lm2:65197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65197)
+Источник: [jansson.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-290) · [Адаптер LMX: document.lm2:65854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65854)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:290 (jansson: json_array_get)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-290) · [Адаптер LMX: document.lm2:65197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65197)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:290 (jansson: json_array_get)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-290) · [Адаптер LMX: document.lm2:65854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65854)
 
 
 <a id="method-capi_e746b9dd76031947"></a>
@@ -312,17 +313,17 @@ static JSON_INLINE int json_array_insert ( json_t * array , size_t ind , json_t 
 
 **Нативный результат:** `JSON_INLINE int`.
 
-**Форма вызова [`json_array_insert`](../document.lm2#L65507):**
+**Форма вызова [`json_array_insert`](../document.lm2#L66164):**
 
 ```lm2
 document\json\jansson\array_insert(input_array input_ind input_value)
 ```
 
-**Реализация в заголовке:** [jansson.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-307) · [Адаптер LMX: document.lm2:65498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65498)
+**Реализация в заголовке:** [jansson.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-307) · [Адаптер LMX: document.lm2:66155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66155)
 
-Источник: [jansson.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-307) · [Адаптер LMX: document.lm2:65498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65498)
+Источник: [jansson.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-307) · [Адаптер LMX: document.lm2:66155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66155)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:307 (jansson: json_array_insert)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-307) · [Адаптер LMX: document.lm2:65498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65498)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:307 (jansson: json_array_insert)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-307) · [Адаптер LMX: document.lm2:66155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66155)
 
 
 <a id="method-capi_91fadc09aa8bb619"></a>
@@ -344,7 +345,7 @@ int json_array_insert_new ( json_t * array , size_t index , json_t * value )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_array_insert_new`](../document.lm2#L65527):**
+**Форма вызова [`json_array_insert_new`](../document.lm2#L66184):**
 
 ```lm2
 document\json\jansson\array_insert_new(input_array input_index input_value)
@@ -352,9 +353,9 @@ document\json\jansson\array_insert_new(input_array input_index input_value)
 
 **Реализация C:** [value.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-556)
 
-Источник: [jansson.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-294) · [Адаптер LMX: document.lm2:65518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65518)
+Источник: [jansson.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-294) · [Адаптер LMX: document.lm2:66175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66175)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:294 (jansson: json_array_insert_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-294) · [Адаптер LMX: document.lm2:65518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65518)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:294 (jansson: json_array_insert_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-294) · [Адаптер LMX: document.lm2:66175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66175)
 
 
 <a id="method-capi_d40ab37dd578ba11"></a>
@@ -375,7 +376,7 @@ int json_array_remove ( json_t * array , size_t index )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_array_remove`](../document.lm2#L65493):**
+**Форма вызова [`json_array_remove`](../document.lm2#L66150):**
 
 ```lm2
 document\json\jansson\array_remove(input_array input_index)
@@ -383,9 +384,9 @@ document\json\jansson\array_remove(input_array input_index)
 
 **Реализация C:** [value.c:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-586)
 
-Источник: [jansson.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-295) · [Адаптер LMX: document.lm2:65486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65486)
+Источник: [jansson.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-295) · [Адаптер LMX: document.lm2:66143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66143)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:295 (jansson: json_array_remove)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-295) · [Адаптер LMX: document.lm2:65486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65486)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:295 (jansson: json_array_remove)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-295) · [Адаптер LMX: document.lm2:66143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66143)
 
 
 <a id="method-capi_eb6cf46792a72f6e"></a>
@@ -407,17 +408,17 @@ static JSON_INLINE int json_array_set ( json_t * array , size_t ind , json_t * v
 
 **Нативный результат:** `JSON_INLINE int`.
 
-**Форма вызова [`json_array_set`](../document.lm2#L65514):**
+**Форма вызова [`json_array_set`](../document.lm2#L66171):**
 
 ```lm2
 document\json\jansson\array_set(input_array input_ind input_value)
 ```
 
-**Реализация в заголовке:** [jansson.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-299) · [Адаптер LMX: document.lm2:65498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65498)
+**Реализация в заголовке:** [jansson.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-299) · [Адаптер LMX: document.lm2:66155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66155)
 
-Источник: [jansson.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-299) · [Адаптер LMX: document.lm2:65498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65498)
+Источник: [jansson.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-299) · [Адаптер LMX: document.lm2:66155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66155)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:299 (jansson: json_array_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-299) · [Адаптер LMX: document.lm2:65498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65498)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:299 (jansson: json_array_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-299) · [Адаптер LMX: document.lm2:66155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66155)
 
 
 <a id="method-capi_013046d98d4bfcf6"></a>
@@ -439,7 +440,7 @@ int json_array_set_new ( json_t * array , size_t index , json_t * value )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_array_set_new`](../document.lm2#L65534):**
+**Форма вызова [`json_array_set_new`](../document.lm2#L66191):**
 
 ```lm2
 document\json\jansson\array_set_new(input_array input_index input_value)
@@ -447,9 +448,9 @@ document\json\jansson\array_set_new(input_array input_index input_value)
 
 **Реализация C:** [value.c:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-480)
 
-Источник: [jansson.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-292) · [Адаптер LMX: document.lm2:65518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65518)
+Источник: [jansson.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-292) · [Адаптер LMX: document.lm2:66175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66175)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:292 (jansson: json_array_set_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-292) · [Адаптер LMX: document.lm2:65518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65518)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:292 (jansson: json_array_set_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-292) · [Адаптер LMX: document.lm2:66175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66175)
 
 
 <a id="method-capi_304891d655ed20f0"></a>
@@ -469,7 +470,7 @@ size_t json_array_size ( const json_t * array )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`json_array_size`](../document.lm2#L65623):**
+**Форма вызова [`json_array_size`](../document.lm2#L66280):**
 
 ```lm2
 document\json\jansson\array_size(input_array)
@@ -489,9 +490,9 @@ int: atLeast16 := measured >= 16
 
 **Реализация C:** [value.c:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-461)
 
-Источник: [jansson.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-289) · [Адаптер LMX: document.lm2:65618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65618)
+Источник: [jansson.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-289) · [Адаптер LMX: document.lm2:66275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66275)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:289 (jansson: json_array_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-289) · [Адаптер LMX: document.lm2:65618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65618)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:289 (jansson: json_array_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-289) · [Адаптер LMX: document.lm2:66275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66275)
 
 
 <a id="method-capi_7f90e103d223f411"></a>
@@ -513,7 +514,7 @@ json_t * json_copy ( json_t * value ) JANSSON_ATTRS ( ( warn_unused_result ) )
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_copy`](../document.lm2#L65835):**
+**Форма вызова [`json_copy`](../document.lm2#L66488):**
 
 ```lm2
 document\json\jansson\copy(input_value)
@@ -528,9 +529,9 @@ document\json\jansson\copy(input_value)
 
 **Реализация C:** [value.c:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-1058)
 
-Источник: [value.c:1056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-1056) · [jansson.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-351) · [Адаптер LMX: document.lm2:65829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65829) · [jansson.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-353) · [Адаптер LMX: document.lm2:65829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65829)
+Источник: [value.c:1056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-1056) · [jansson.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-351) · [Адаптер LMX: document.lm2:66482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66482) · [jansson.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-353) · [Адаптер LMX: document.lm2:66482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66482)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:353 (jansson: json_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-353) · [Адаптер LMX: document.lm2:65829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65829)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:353 (jansson: json_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-353) · [Адаптер LMX: document.lm2:66482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66482)
 
 
 <a id="method-capi_708542bb97f5a051"></a>
@@ -548,17 +549,17 @@ static JSON_INLINE void json_decref ( json_t * json )
 
 **Нативный результат:** `JSON_INLINE void`.
 
-**Форма вызова [`json_decref`](../document.lm2#L65754):**
+**Форма вызова [`json_decref`](../document.lm2#L66408):**
 
 ```lm2
 document\json\jansson\decref(input_json)
 ```
 
-**Реализация в заголовке:** [jansson.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-131) · [Адаптер LMX: document.lm2:65750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65750)
+**Реализация в заголовке:** [jansson.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-131) · [Адаптер LMX: document.lm2:66404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66404)
 
-Источник: [jansson.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-131) · [Адаптер LMX: document.lm2:65750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65750)
+Источник: [jansson.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-131) · [Адаптер LMX: document.lm2:66404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66404)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:131 (jansson: json_decref)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-131) · [Адаптер LMX: document.lm2:65750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65750)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:131 (jansson: json_decref)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-131) · [Адаптер LMX: document.lm2:66404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66404)
 
 
 <a id="method-capi_3d295399b7bf484e"></a>
@@ -576,17 +577,17 @@ static JSON_INLINE void json_decrefp ( json_t * * json )
 
 **Нативный результат:** `JSON_INLINE void`.
 
-**Форма вызова [`json_decrefp`](../document.lm2#L65844):**
+**Форма вызова [`json_decrefp`](../document.lm2#L66497):**
 
 ```lm2
 document\json\jansson\decrefp(input_json)
 ```
 
-**Реализация в заголовке:** [jansson.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-137) · [Адаптер LMX: document.lm2:65840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65840)
+**Реализация в заголовке:** [jansson.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-137) · [Адаптер LMX: document.lm2:66493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66493)
 
-Источник: [jansson.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-137) · [Адаптер LMX: document.lm2:65840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65840)
+Источник: [jansson.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-137) · [Адаптер LMX: document.lm2:66493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66493)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:137 (jansson: json_decrefp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-137) · [Адаптер LMX: document.lm2:65840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65840)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:137 (jansson: json_decrefp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-137) · [Адаптер LMX: document.lm2:66493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66493)
 
 
 <a id="method-capi_8bffdc5ee66d3cd2"></a>
@@ -606,7 +607,7 @@ json_t * json_deep_copy ( const json_t * value ) JANSSON_ATTRS ( ( warn_unused_r
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_deep_copy`](../document.lm2#L65699):**
+**Форма вызова [`json_deep_copy`](../document.lm2#L66355):**
 
 ```lm2
 document\json\jansson\deep_copy(input_value)
@@ -614,9 +615,9 @@ document\json\jansson\deep_copy(input_value)
 
 **Реализация C:** [value.c:1082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-1082)
 
-Источник: [jansson.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-354) · [Адаптер LMX: document.lm2:65694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65694)
+Источник: [jansson.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-354) · [Адаптер LMX: document.lm2:66350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66350)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:354 (jansson: json_deep_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-354) · [Адаптер LMX: document.lm2:65694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65694)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:354 (jansson: json_deep_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-354) · [Адаптер LMX: document.lm2:66350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66350)
 
 <a id="scenario-data_jansson_deep_copy"></a>
 **Изменить независимую копию JSON**
@@ -630,9 +631,10 @@ include: "../bindings/document.lm2"
 JanssonDeepCopy:
     return: int
     run:
-        []char: settingsJson := "{\"settings\":{\"retries\":3}}\0"
-        []char: settingsKey := "settings\0"
-        []char: retriesKey := "retries\0"
+        []char:
+            settingsJson := "{\"settings\":{\"retries\":3}}\0"
+            settingsKey := "settings\0"
+            retriesKey := "retries\0"
         @document\json\jansson\json_t: original := document\json\loads(@settingsJson[0], 0, 0)
         Standard\assert(original != 0)
         @document\json\jansson\json_t: copy := document\json\deep_copy(original)
@@ -672,7 +674,7 @@ void json_delete ( json_t * json )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`json_delete`](../document.lm2#L65760):**
+**Форма вызова [`json_delete`](../document.lm2#L66414):**
 
 ```lm2
 document\json\jansson\delete(input_json)
@@ -687,9 +689,9 @@ document\json\jansson\delete(input_json)
 
 **Реализация C:** [value.c:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-993)
 
-Источник: [value.c:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-991) · [jansson.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-128) · [Адаптер LMX: document.lm2:65750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65750) · [jansson.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-129) · [Адаптер LMX: document.lm2:65750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65750)
+Источник: [value.c:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-991) · [jansson.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-128) · [Адаптер LMX: document.lm2:66404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66404) · [jansson.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-129) · [Адаптер LMX: document.lm2:66404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66404)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:129 (jansson: json_delete)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-129) · [Адаптер LMX: document.lm2:65750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65750)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:129 (jansson: json_delete)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-129) · [Адаптер LMX: document.lm2:66404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66404)
 
 
 <a id="method-capi_af4b923613ae09d9"></a>
@@ -712,7 +714,7 @@ int json_dump_callback ( const json_t * json , json_dump_callback_t callback , v
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_dump_callback`](../document.lm2#L65162):**
+**Форма вызова [`json_dump_callback`](../document.lm2#L65820):**
 
 ```lm2
 document\json\jansson\dump_callback(input_json input_callback input_data input_flags)
@@ -720,9 +722,9 @@ document\json\jansson\dump_callback(input_json input_callback input_data input_f
 
 **Реализация C:** [dump.c:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=ru#line-483)
 
-Источник: [jansson.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-399) · [Адаптер LMX: document.lm2:65150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65150)
+Источник: [jansson.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-399) · [Адаптер LMX: document.lm2:65808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65808)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:399 (jansson: json_dump_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-399) · [Адаптер LMX: document.lm2:65150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65150)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:399 (jansson: json_dump_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-399) · [Адаптер LMX: document.lm2:65808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65808)
 
 
 <a id="method-capi_ef98f85adcfbd30b"></a>
@@ -744,7 +746,7 @@ int json_dump_file ( const json_t * json , const char * path , size_t flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_dump_file`](../document.lm2#L65118):**
+**Форма вызова [`json_dump_file`](../document.lm2#L65776):**
 
 ```lm2
 document\json\jansson\dump_file(input_json input_path input_flags)
@@ -752,9 +754,9 @@ document\json\jansson\dump_file(input_json input_path input_flags)
 
 **Реализация C:** [dump.c:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=ru#line-468)
 
-Источник: [jansson.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-398) · [Адаптер LMX: document.lm2:65109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65109)
+Источник: [jansson.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-398) · [Адаптер LMX: document.lm2:65767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65767)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:398 (jansson: json_dump_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-398) · [Адаптер LMX: document.lm2:65109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65109)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:398 (jansson: json_dump_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-398) · [Адаптер LMX: document.lm2:65767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65767)
 
 
 <a id="method-capi_1a40d491e65c96a6"></a>
@@ -777,7 +779,7 @@ size_t json_dumpb ( const json_t * json , char * buffer , size_t size , size_t f
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`json_dumpb`](../document.lm2#L65192):**
+**Форма вызова [`json_dumpb`](../document.lm2#L65849):**
 
 ```lm2
 document\json\jansson\dumpb(input_json input_buffer input_size input_flags)
@@ -785,9 +787,9 @@ document\json\jansson\dumpb(input_json input_buffer input_size input_flags)
 
 **Реализация C:** [dump.c:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=ru#line-451)
 
-Источник: [jansson.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-395) · [Адаптер LMX: document.lm2:65181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65181)
+Источник: [jansson.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-395) · [Адаптер LMX: document.lm2:65839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65839)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:395 (jansson: json_dumpb)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-395) · [Адаптер LMX: document.lm2:65181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65181)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:395 (jansson: json_dumpb)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-395) · [Адаптер LMX: document.lm2:65839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65839)
 
 
 <a id="method-capi_1fde950fe44ebfe5"></a>
@@ -809,7 +811,7 @@ int json_dumpf ( const json_t * json , FILE * output , size_t flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_dumpf`](../document.lm2#L65176):**
+**Форма вызова [`json_dumpf`](../document.lm2#L65834):**
 
 ```lm2
 document\json\jansson\dumpf(input_json input_output input_flags)
@@ -817,9 +819,9 @@ document\json\jansson\dumpf(input_json input_output input_flags)
 
 **Реализация C:** [dump.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=ru#line-460)
 
-Источник: [jansson.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-396) · [Адаптер LMX: document.lm2:65167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65167)
+Источник: [jansson.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-396) · [Адаптер LMX: document.lm2:65825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65825)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:396 (jansson: json_dumpf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-396) · [Адаптер LMX: document.lm2:65167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65167)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:396 (jansson: json_dumpf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-396) · [Адаптер LMX: document.lm2:65825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65825)
 
 
 <a id="method-capi_6edc1ef179b468ac"></a>
@@ -841,7 +843,7 @@ int json_dumpfd ( const json_t * json , int output , size_t flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_dumpfd`](../document.lm2#L65145):**
+**Форма вызова [`json_dumpfd`](../document.lm2#L65803):**
 
 ```lm2
 document\json\jansson\dumpfd(input_json input_output input_flags)
@@ -849,9 +851,9 @@ document\json\jansson\dumpfd(input_json input_output input_flags)
 
 **Реализация C:** [dump.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=ru#line-464)
 
-Источник: [jansson.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-397) · [Адаптер LMX: document.lm2:65136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65136)
+Источник: [jansson.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-397) · [Адаптер LMX: document.lm2:65794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65794)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:397 (jansson: json_dumpfd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-397) · [Адаптер LMX: document.lm2:65136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65136)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:397 (jansson: json_dumpfd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-397) · [Адаптер LMX: document.lm2:65794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65794)
 
 
 <a id="method-capi_b9156ccd2ddf1730"></a>
@@ -872,7 +874,7 @@ char * json_dumps ( const json_t * json , size_t flags ) JANSSON_ATTRS ( ( warn_
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`json_dumps`](../document.lm2#L65215):**
+**Форма вызова [`json_dumps`](../document.lm2#L65872):**
 
 ```lm2
 document\json\jansson\dumps(input_json input_flags)
@@ -880,9 +882,9 @@ document\json\jansson\dumps(input_json input_flags)
 
 **Реализация C:** [dump.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=ru#line-428)
 
-Источник: [jansson.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-394) · [Адаптер LMX: document.lm2:65208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65208)
+Источник: [jansson.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-394) · [Адаптер LMX: document.lm2:65865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65865)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:394 (jansson: json_dumps)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-394) · [Адаптер LMX: document.lm2:65208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65208)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:394 (jansson: json_dumps)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-394) · [Адаптер LMX: document.lm2:65865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65865)
 
 
 <a id="method-capi_c0c2021a34cf995c"></a>
@@ -905,7 +907,7 @@ int json_equal ( const json_t * value1 , const json_t * value2 )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_equal`](../document.lm2#L65690):**
+**Форма вызова [`json_equal`](../document.lm2#L66346):**
 
 ```lm2
 document\json\jansson\equal(input_value1 input_value2)
@@ -920,9 +922,9 @@ document\json\jansson\equal(input_value1 input_value2)
 
 **Реализация C:** [value.c:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-1022)
 
-Источник: [value.c:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-1020) · [jansson.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-347) · [Адаптер LMX: document.lm2:65682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65682) · [jansson.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-349) · [Адаптер LMX: document.lm2:65682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65682)
+Источник: [value.c:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-1020) · [jansson.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-347) · [Адаптер LMX: document.lm2:66339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66339) · [jansson.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-349) · [Адаптер LMX: document.lm2:66339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66339)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:349 (jansson: json_equal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-349) · [Адаптер LMX: document.lm2:65682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65682)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:349 (jansson: json_equal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-349) · [Адаптер LMX: document.lm2:66339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66339)
 
 
 <a id="method-capi_3e7862ae784863ec"></a>
@@ -942,17 +944,17 @@ static JSON_INLINE enum json_error_code json_error_code ( const json_error_t * e
 
 **Нативный результат:** `JSON_INLINE enum json_error_code`.
 
-**Форма вызова [`json_error_code`](../document.lm2#L65613):**
+**Форма вызова [`json_error_code`](../document.lm2#L66270):**
 
 ```lm2
 document\json\jansson\error_code(input_e)
 ```
 
-**Реализация в заголовке:** [jansson.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-181) · [Адаптер LMX: document.lm2:65608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65608)
+**Реализация в заголовке:** [jansson.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-181) · [Адаптер LMX: document.lm2:66265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66265)
 
-Источник: [jansson.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-181) · [Адаптер LMX: document.lm2:65608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65608)
+Источник: [jansson.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-181) · [Адаптер LMX: document.lm2:66265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66265)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:181 (jansson: json_error_code)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-181) · [Адаптер LMX: document.lm2:65608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65608)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:181 (jansson: json_error_code)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-181) · [Адаптер LMX: document.lm2:66265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66265)
 
 
 <a id="method-capi_e8a81c1c0eb2c33b"></a>
@@ -970,7 +972,7 @@ json_t * json_false ( void )
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_false`](../document.lm2#L65558):**
+**Форма вызова [`json_false`](../document.lm2#L66215):**
 
 ```lm2
 document\json\jansson\false()
@@ -978,9 +980,9 @@ document\json\jansson\false()
 
 **Реализация C:** [value.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-981)
 
-Источник: [jansson.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-104) · [Адаптер LMX: document.lm2:65547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65547)
+Источник: [jansson.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-104) · [Адаптер LMX: document.lm2:66204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66204)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:104 (jansson: json_false)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-104) · [Адаптер LMX: document.lm2:65547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65547)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:104 (jansson: json_false)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-104) · [Адаптер LMX: document.lm2:66204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66204)
 
 
 <a id="method-capi_50943e125e697b05"></a>
@@ -999,7 +1001,7 @@ void json_get_alloc_funcs ( json_malloc_t * malloc_fn , json_free_t * free_fn )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`json_get_alloc_funcs`](../document.lm2#L65244):**
+**Форма вызова [`json_get_alloc_funcs`](../document.lm2#L65901):**
 
 ```lm2
 document\json\jansson\get_alloc_funcs(input_malloc_fn input_free_fn)
@@ -1007,9 +1009,9 @@ document\json\jansson\get_alloc_funcs(input_malloc_fn input_free_fn)
 
 **Реализация C:** [memory.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=ru#line-89)
 
-Источник: [jansson.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-409) · [Адаптер LMX: document.lm2:65238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65238)
+Источник: [jansson.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-409) · [Адаптер LMX: document.lm2:65895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65895)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:409 (jansson: json_get_alloc_funcs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-409) · [Адаптер LMX: document.lm2:65238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65238)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:409 (jansson: json_get_alloc_funcs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-409) · [Адаптер LMX: document.lm2:65895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65895)
 
 
 <a id="method-capi_26df8d67bd5428e0"></a>
@@ -1029,7 +1031,7 @@ void json_get_alloc_funcs2 ( json_malloc_t * malloc_fn , json_realloc_t * reallo
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`json_get_alloc_funcs2`](../document.lm2#L65257):**
+**Форма вызова [`json_get_alloc_funcs2`](../document.lm2#L65914):**
 
 ```lm2
 document\json\jansson\get_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
@@ -1037,9 +1039,9 @@ document\json\jansson\get_alloc_funcs2(input_malloc_fn input_realloc_fn input_fr
 
 **Реализация C:** [memory.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=ru#line-95)
 
-Источник: [jansson.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-413) · [Адаптер LMX: document.lm2:65249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65249)
+Источник: [jansson.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-413) · [Адаптер LMX: document.lm2:65906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65906)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:413 (jansson: json_get_alloc_funcs2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-413) · [Адаптер LMX: document.lm2:65249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65249)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:413 (jansson: json_get_alloc_funcs2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-413) · [Адаптер LMX: document.lm2:65906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65906)
 
 
 <a id="method-capi_f7915f7939ceff4e"></a>
@@ -1059,17 +1061,17 @@ static JSON_INLINE json_t * json_incref ( json_t * json )
 
 **Нативный результат:** `JSON_INLINE json_t *`.
 
-**Форма вызова [`json_incref`](../document.lm2#L65746):**
+**Форма вызова [`json_incref`](../document.lm2#L66400):**
 
 ```lm2
 document\json\jansson\incref(input_json)
 ```
 
-**Реализация в заголовке:** [jansson.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-122) · [Адаптер LMX: document.lm2:65741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65741)
+**Реализация в заголовке:** [jansson.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-122) · [Адаптер LMX: document.lm2:66395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66395)
 
-Источник: [jansson.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-122) · [Адаптер LMX: document.lm2:65741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65741)
+Источник: [jansson.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-122) · [Адаптер LMX: document.lm2:66395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66395)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:122 (jansson: json_incref)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-122) · [Адаптер LMX: document.lm2:65741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65741)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:122 (jansson: json_incref)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-122) · [Адаптер LMX: document.lm2:66395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66395)
 
 
 <a id="method-capi_a7cffc64e44397ab"></a>
@@ -1091,7 +1093,7 @@ json_t * json_integer ( json_int_t value )
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_integer`](../document.lm2#L64904):**
+**Форма вызова [`json_integer`](../document.lm2#L65555):**
 
 ```lm2
 document\json\jansson\integer(input_value)
@@ -1099,9 +1101,9 @@ document\json\jansson\integer(input_value)
 
 **Реализация C:** [value.c:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-884)
 
-Источник: [value.c:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-882) · [jansson.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-101) · [Адаптер LMX: document.lm2:64898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64898)
+Источник: [value.c:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-882) · [jansson.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-101) · [Адаптер LMX: document.lm2:65549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65549)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:101 (jansson: json_integer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-101) · [Адаптер LMX: document.lm2:64898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64898)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:101 (jansson: json_integer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-101) · [Адаптер LMX: document.lm2:65549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65549)
 
 
 <a id="method-capi_3f0516e89a24bbe6"></a>
@@ -1122,7 +1124,7 @@ int json_integer_set ( json_t * integer , json_int_t value )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_integer_set`](../document.lm2#L65430):**
+**Форма вызова [`json_integer_set`](../document.lm2#L66087):**
 
 ```lm2
 document\json\jansson\integer_set(input_integer input_value)
@@ -1130,9 +1132,9 @@ document\json\jansson\integer_set(input_integer input_value)
 
 **Реализация C:** [value.c:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-901)
 
-Источник: [jansson.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-321) · [Адаптер LMX: document.lm2:65423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65423)
+Источник: [jansson.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-321) · [Адаптер LMX: document.lm2:66080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66080)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:321 (jansson: json_integer_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-321) · [Адаптер LMX: document.lm2:65423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65423)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:321 (jansson: json_integer_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-321) · [Адаптер LMX: document.lm2:66080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66080)
 
 
 <a id="method-capi_a25c15bc972eb10a"></a>
@@ -1152,7 +1154,7 @@ json_int_t json_integer_value ( const json_t * integer )
 
 **Нативный результат:** `json_int_t`.
 
-**Форма вызова [`json_integer_value`](../document.lm2#L65632):**
+**Форма вызова [`json_integer_value`](../document.lm2#L66289):**
 
 ```lm2
 document\json\jansson\integer_value(input_integer)
@@ -1160,9 +1162,9 @@ document\json\jansson\integer_value(input_integer)
 
 **Реализация C:** [value.c:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-894)
 
-Источник: [jansson.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-313) · [Адаптер LMX: document.lm2:65627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65627)
+Источник: [jansson.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-313) · [Адаптер LMX: document.lm2:66284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66284)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:313 (jansson: json_integer_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-313) · [Адаптер LMX: document.lm2:65627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65627)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:313 (jansson: json_integer_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-313) · [Адаптер LMX: document.lm2:66284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66284)
 
 
 <a id="method-capi_acbecc7c12490e3c"></a>
@@ -1185,7 +1187,7 @@ json_t * json_load_callback ( json_load_callback_t callback , void * data , size
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_load_callback`](../document.lm2#L65053):**
+**Форма вызова [`json_load_callback`](../document.lm2#L65711):**
 
 ```lm2
 document\json\jansson\load_callback(input_callback input_data input_flags input_error)
@@ -1193,9 +1195,9 @@ document\json\jansson\load_callback(input_callback input_data input_flags input_
 
 **Реализация C:** [load.c:1081](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=ru#line-1081)
 
-Источник: [jansson.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-376) · [Адаптер LMX: document.lm2:65040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65040)
+Источник: [jansson.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-376) · [Адаптер LMX: document.lm2:65698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65698)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:376 (jansson: json_load_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-376) · [Адаптер LMX: document.lm2:65040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65040)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:376 (jansson: json_load_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-376) · [Адаптер LMX: document.lm2:65698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65698)
 
 
 <a id="method-capi_36896f715ddbdb93"></a>
@@ -1217,7 +1219,7 @@ json_t * json_load_file ( const char * path , size_t flags , json_error_t * erro
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_load_file`](../document.lm2#L64991):**
+**Форма вызова [`json_load_file`](../document.lm2#L65650):**
 
 ```lm2
 document\json\jansson\load_file(input_path input_flags input_error)
@@ -1225,9 +1227,9 @@ document\json\jansson\load_file(input_path input_flags input_error)
 
 **Реализация C:** [load.c:1031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=ru#line-1031)
 
-Источник: [jansson.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-374) · [Адаптер LMX: document.lm2:64981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64981)
+Источник: [jansson.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-374) · [Адаптер LMX: document.lm2:65640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65640)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:374 (jansson: json_load_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-374) · [Адаптер LMX: document.lm2:64981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64981)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:374 (jansson: json_load_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-374) · [Адаптер LMX: document.lm2:65640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65640)
 
 
 <a id="method-capi_5bf3eaac1de535e5"></a>
@@ -1250,7 +1252,7 @@ json_t * json_loadb ( const char * buffer , size_t buflen , size_t flags , json_
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_loadb`](../document.lm2#L65008):**
+**Форма вызова [`json_loadb`](../document.lm2#L65666):**
 
 ```lm2
 document\json\jansson\loadb(input_buffer input_buflen input_flags input_error)
@@ -1258,9 +1260,9 @@ document\json\jansson\loadb(input_buffer input_buflen input_flags input_error)
 
 **Реализация C:** [load.c:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=ru#line-943)
 
-Источник: [jansson.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-368) · [Адаптер LMX: document.lm2:64996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64996)
+Источник: [jansson.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-368) · [Адаптер LMX: document.lm2:65655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65655)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:368 (jansson: json_loadb)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-368) · [Адаптер LMX: document.lm2:64996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64996)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:368 (jansson: json_loadb)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-368) · [Адаптер LMX: document.lm2:65655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65655)
 
 
 <a id="method-capi_e3b35f6ca70aec5d"></a>
@@ -1282,7 +1284,7 @@ json_t * json_loadf ( FILE * input , size_t flags , json_error_t * error ) JANSS
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_loadf`](../document.lm2#L65092):**
+**Форма вызова [`json_loadf`](../document.lm2#L65750):**
 
 ```lm2
 document\json\jansson\loadf(input_input input_flags input_error)
@@ -1290,9 +1292,9 @@ document\json\jansson\loadf(input_input input_flags input_error)
 
 **Реализация C:** [load.c:968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=ru#line-968)
 
-Источник: [jansson.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-370) · [Адаптер LMX: document.lm2:65082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65082)
+Источник: [jansson.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-370) · [Адаптер LMX: document.lm2:65740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65740)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:370 (jansson: json_loadf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-370) · [Адаптер LMX: document.lm2:65082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65082)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:370 (jansson: json_loadf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-370) · [Адаптер LMX: document.lm2:65740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65740)
 
 
 <a id="method-capi_28c0cf96ce9ee470"></a>
@@ -1314,7 +1316,7 @@ json_t * json_loadfd ( int input , size_t flags , json_error_t * error ) JANSSON
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_loadfd`](../document.lm2#L65035):**
+**Форма вызова [`json_loadfd`](../document.lm2#L65693):**
 
 ```lm2
 document\json\jansson\loadfd(input_input input_flags input_error)
@@ -1322,9 +1324,9 @@ document\json\jansson\loadfd(input_input input_flags input_error)
 
 **Реализация C:** [load.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=ru#line-1003)
 
-Источник: [jansson.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-372) · [Адаптер LMX: document.lm2:65025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65025)
+Источник: [jansson.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-372) · [Адаптер LMX: document.lm2:65683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65683)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:372 (jansson: json_loadfd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-372) · [Адаптер LMX: document.lm2:65025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65025)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:372 (jansson: json_loadfd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-372) · [Адаптер LMX: document.lm2:65683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65683)
 
 
 <a id="method-capi_3e2b03b8970c9712"></a>
@@ -1346,7 +1348,7 @@ json_t * json_loads ( const char * input , size_t flags , json_error_t * error )
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_loads`](../document.lm2#L64977):**
+**Форма вызова [`json_loads`](../document.lm2#L65636):**
 
 ```lm2
 document\json\jansson\loads(input_input input_flags input_error)
@@ -1354,9 +1356,9 @@ document\json\jansson\loads(input_input input_flags input_error)
 
 **Реализация C:** [load.c:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=ru#line-902)
 
-Источник: [jansson.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-366) · [Адаптер LMX: document.lm2:64967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64967)
+Источник: [jansson.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-366) · [Адаптер LMX: document.lm2:65626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65626)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:366 (jansson: json_loads)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-366) · [Адаптер LMX: document.lm2:64967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64967)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:366 (jansson: json_loads)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-366) · [Адаптер LMX: document.lm2:65626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65626)
 
 <a id="scenario-data_jansson_strict_decode"></a>
 **Отвергнуть повторный ключ и декодировать Unicode**
@@ -1371,10 +1373,11 @@ include: "../bindings/extensions/jansson.lm2"
 JanssonStrictDecode:
     return: int
     run:
-        []char: duplicateKeysJson := "{\"mode\":\"safe\",\"mode\":\"fast\"}\0"
-        []char: validJson := "{\"name\":\"\\u03b1\",\"count\":42}\0"
-        []char: nameKey := "name\0"
-        []char: countKey := "count\0"
+        []char:
+            duplicateKeysJson := "{\"mode\":\"safe\",\"mode\":\"fast\"}\0"
+            validJson := "{\"name\":\"\\u03b1\",\"count\":42}\0"
+            nameKey := "name\0"
+            countKey := "count\0"
         @document\json\jansson\json_t: invalid := document\json\loads(@duplicateKeysJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
         Standard\assert(invalid = 0)
         @document\json\jansson\json_t: root := document\json\loads(@validJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
@@ -1408,7 +1411,7 @@ json_t * json_null ( void )
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_null`](../document.lm2#L65563):**
+**Форма вызова [`json_null`](../document.lm2#L66220):**
 
 ```lm2
 document\json\jansson\null()
@@ -1416,9 +1419,9 @@ document\json\jansson\null()
 
 **Реализация C:** [value.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-986)
 
-Источник: [jansson.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-106) · [Адаптер LMX: document.lm2:65547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65547)
+Источник: [jansson.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-106) · [Адаптер LMX: document.lm2:66204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66204)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:106 (jansson: json_null)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-106) · [Адаптер LMX: document.lm2:65547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65547)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:106 (jansson: json_null)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-106) · [Адаптер LMX: document.lm2:66204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66204)
 
 
 <a id="method-capi_d3554a9c0c990f82"></a>
@@ -1440,7 +1443,7 @@ double json_number_value ( const json_t * json )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`json_number_value`](../document.lm2#L65642):**
+**Форма вызова [`json_number_value`](../document.lm2#L66299):**
 
 ```lm2
 document\json\jansson\number_value(input_json)
@@ -1448,9 +1451,9 @@ document\json\jansson\number_value(input_json)
 
 **Реализация C:** [value.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-965)
 
-Источник: [value.c:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-963) · [jansson.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-315) · [Адаптер LMX: document.lm2:65636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65636)
+Источник: [value.c:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-963) · [jansson.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-315) · [Адаптер LMX: document.lm2:66293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66293)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:315 (jansson: json_number_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-315) · [Адаптер LMX: document.lm2:65636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65636)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:315 (jansson: json_number_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-315) · [Адаптер LMX: document.lm2:66293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66293)
 
 
 <a id="method-capi_df3b87cba35b0d34"></a>
@@ -1470,7 +1473,7 @@ json_t * json_object ( void )
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_object`](../document.lm2#L65569):**
+**Форма вызова [`json_object`](../document.lm2#L66226):**
 
 ```lm2
 document\json\jansson\object()
@@ -1478,9 +1481,9 @@ document\json\jansson\object()
 
 **Реализация C:** [value.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-65)
 
-Источник: [jansson.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-93) · [Адаптер LMX: document.lm2:65547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65547) · [jansson.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-95) · [Адаптер LMX: document.lm2:65547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65547)
+Источник: [jansson.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-93) · [Адаптер LMX: document.lm2:66204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66204) · [jansson.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-95) · [Адаптер LMX: document.lm2:66204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66204)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:95 (jansson: json_object)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-95) · [Адаптер LMX: document.lm2:65547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65547)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:95 (jansson: json_object)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-95) · [Адаптер LMX: document.lm2:66204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66204)
 
 
 <a id="method-capi_200ba5602528a847"></a>
@@ -1500,7 +1503,7 @@ int json_object_clear ( json_t * object )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_object_clear`](../document.lm2#L65816):**
+**Форма вызова [`json_object_clear`](../document.lm2#L66469):**
 
 ```lm2
 document\json\jansson\object_clear(input_object)
@@ -1508,9 +1511,9 @@ document\json\jansson\object_clear(input_object)
 
 **Реализация C:** [value.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-181)
 
-Источник: [jansson.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-200) · [Адаптер LMX: document.lm2:65811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65811)
+Источник: [jansson.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-200) · [Адаптер LMX: document.lm2:66464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66464)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:200 (jansson: json_object_clear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-200) · [Адаптер LMX: document.lm2:65811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65811)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:200 (jansson: json_object_clear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-200) · [Адаптер LMX: document.lm2:66464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66464)
 
 
 <a id="method-capi_4da1123788a4be94"></a>
@@ -1531,7 +1534,7 @@ int json_object_del ( json_t * object , const char * key )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_object_del`](../document.lm2#L65269):**
+**Форма вызова [`json_object_del`](../document.lm2#L65926):**
 
 ```lm2
 document\json\jansson\object_del(input_object input_key)
@@ -1539,9 +1542,9 @@ document\json\jansson\object_del(input_object input_key)
 
 **Реализация C:** [value.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-164)
 
-Источник: [jansson.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-198) · [Адаптер LMX: document.lm2:65262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65262)
+Источник: [jansson.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-198) · [Адаптер LMX: document.lm2:65919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65919)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:198 (jansson: json_object_del)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-198) · [Адаптер LMX: document.lm2:65262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65262)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:198 (jansson: json_object_del)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-198) · [Адаптер LMX: document.lm2:65919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65919)
 
 
 <a id="method-capi_d9b3ba101d370768"></a>
@@ -1563,7 +1566,7 @@ int json_object_deln ( json_t * object , const char * key , size_t key_len )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_object_deln`](../document.lm2#L65346):**
+**Форма вызова [`json_object_deln`](../document.lm2#L66003):**
 
 ```lm2
 document\json\jansson\object_deln(input_object input_key input_key_len)
@@ -1571,9 +1574,9 @@ document\json\jansson\object_deln(input_object input_key input_key_len)
 
 **Реализация C:** [value.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-171)
 
-Источник: [jansson.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-199) · [Адаптер LMX: document.lm2:65337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65337)
+Источник: [jansson.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-199) · [Адаптер LMX: document.lm2:65994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65994)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:199 (jansson: json_object_deln)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-199) · [Адаптер LMX: document.lm2:65337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65337)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:199 (jansson: json_object_deln)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-199) · [Адаптер LMX: document.lm2:65994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65994)
 
 
 <a id="method-capi_afffdcd3a11c9e43"></a>
@@ -1594,7 +1597,7 @@ json_t * json_object_get ( const json_t * object , const char * key ) JANSSON_AT
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_object_get`](../document.lm2#L65104):**
+**Форма вызова [`json_object_get`](../document.lm2#L65762):**
 
 ```lm2
 document\json\jansson\object_get(input_object input_key)
@@ -1602,9 +1605,9 @@ document\json\jansson\object_get(input_object input_key)
 
 **Реализация C:** [value.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-100)
 
-Источник: [jansson.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-189) · [Адаптер LMX: document.lm2:65097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65097)
+Источник: [jansson.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-189) · [Адаптер LMX: document.lm2:65755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65755)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:189 (jansson: json_object_get)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-189) · [Адаптер LMX: document.lm2:65097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65097)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:189 (jansson: json_object_get)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-189) · [Адаптер LMX: document.lm2:65755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65755)
 
 
 <a id="method-capi_1642e37251124437"></a>
@@ -1626,7 +1629,7 @@ json_t * json_object_getn ( const json_t * object , const char * key , size_t ke
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_object_getn`](../document.lm2#L65131):**
+**Форма вызова [`json_object_getn`](../document.lm2#L65789):**
 
 ```lm2
 document\json\jansson\object_getn(input_object input_key input_key_len)
@@ -1634,9 +1637,9 @@ document\json\jansson\object_getn(input_object input_key input_key_len)
 
 **Реализация C:** [value.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-107)
 
-Источник: [jansson.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-191) · [Адаптер LMX: document.lm2:65122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65122)
+Источник: [jansson.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-191) · [Адаптер LMX: document.lm2:65780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65780)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:191 (jansson: json_object_getn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-191) · [Адаптер LMX: document.lm2:65122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65122)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:191 (jansson: json_object_getn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-191) · [Адаптер LMX: document.lm2:65780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65780)
 
 
 <a id="method-capi_e72b38bd02231c31"></a>
@@ -1656,7 +1659,7 @@ void * json_object_iter ( json_t * object )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`json_object_iter`](../document.lm2#L65825):**
+**Форма вызова [`json_object_iter`](../document.lm2#L66478):**
 
 ```lm2
 document\json\jansson\object_iter(input_object)
@@ -1664,9 +1667,9 @@ document\json\jansson\object_iter(input_object)
 
 **Реализация C:** [value.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-288)
 
-Источник: [jansson.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-205) · [Адаптер LMX: document.lm2:65820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65820)
+Источник: [jansson.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-205) · [Адаптер LMX: document.lm2:66473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66473)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:205 (jansson: json_object_iter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-205) · [Адаптер LMX: document.lm2:65820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65820)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:205 (jansson: json_object_iter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-205) · [Адаптер LMX: document.lm2:66473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66473)
 
 
 <a id="method-capi_a9f9ed56186d5497"></a>
@@ -1687,7 +1690,7 @@ void * json_object_iter_at ( json_t * object , const char * key )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`json_object_iter_at`](../document.lm2#L65280):**
+**Форма вызова [`json_object_iter_at`](../document.lm2#L65937):**
 
 ```lm2
 document\json\jansson\object_iter_at(input_object input_key)
@@ -1695,9 +1698,9 @@ document\json\jansson\object_iter_at(input_object input_key)
 
 **Реализация C:** [value.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-298)
 
-Источник: [jansson.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-206) · [Адаптер LMX: document.lm2:65273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65273)
+Источник: [jansson.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-206) · [Адаптер LMX: document.lm2:65930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65930)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:206 (jansson: json_object_iter_at)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-206) · [Адаптер LMX: document.lm2:65273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65273)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:206 (jansson: json_object_iter_at)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-206) · [Адаптер LMX: document.lm2:65930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65930)
 
 
 <a id="method-capi_16bd40e6dde5530b"></a>
@@ -1717,7 +1720,7 @@ const char * json_object_iter_key ( void * iter )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`json_object_iter_key`](../document.lm2#L65585):**
+**Форма вызова [`json_object_iter_key`](../document.lm2#L66242):**
 
 ```lm2
 document\json\jansson\object_iter_key(input_iter)
@@ -1725,9 +1728,9 @@ document\json\jansson\object_iter_key(input_iter)
 
 **Реализация C:** [value.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-318)
 
-Источник: [jansson.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-209) · [Адаптер LMX: document.lm2:65580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65580)
+Источник: [jansson.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-209) · [Адаптер LMX: document.lm2:66237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66237)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:209 (jansson: json_object_iter_key)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-209) · [Адаптер LMX: document.lm2:65580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65580)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:209 (jansson: json_object_iter_key)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-209) · [Адаптер LMX: document.lm2:66237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66237)
 
 
 <a id="method-capi_194636187f291866"></a>
@@ -1747,7 +1750,7 @@ size_t json_object_iter_key_len ( void * iter )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`json_object_iter_key_len`](../document.lm2#L65603):**
+**Форма вызова [`json_object_iter_key_len`](../document.lm2#L66260):**
 
 ```lm2
 document\json\jansson\object_iter_key_len(input_iter)
@@ -1755,9 +1758,9 @@ document\json\jansson\object_iter_key_len(input_iter)
 
 **Реализация C:** [value.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-325)
 
-Источник: [jansson.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-210) · [Адаптер LMX: document.lm2:65598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65598)
+Источник: [jansson.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-210) · [Адаптер LMX: document.lm2:66255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66255)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:210 (jansson: json_object_iter_key_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-210) · [Адаптер LMX: document.lm2:65598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65598)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:210 (jansson: json_object_iter_key_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-210) · [Адаптер LMX: document.lm2:66255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66255)
 
 
 <a id="method-capi_b18e5190b4f150a7"></a>
@@ -1778,7 +1781,7 @@ void * json_object_iter_next ( json_t * object , void * iter )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`json_object_iter_next`](../document.lm2#L65442):**
+**Форма вызова [`json_object_iter_next`](../document.lm2#L66099):**
 
 ```lm2
 document\json\jansson\object_iter_next(input_object input_iter)
@@ -1786,9 +1789,9 @@ document\json\jansson\object_iter_next(input_object input_iter)
 
 **Реализация C:** [value.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-308)
 
-Источник: [jansson.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-208) · [Адаптер LMX: document.lm2:65435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65435)
+Источник: [jansson.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-208) · [Адаптер LMX: document.lm2:66092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66092)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:208 (jansson: json_object_iter_next)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-208) · [Адаптер LMX: document.lm2:65435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65435)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:208 (jansson: json_object_iter_next)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-208) · [Адаптер LMX: document.lm2:66092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66092)
 
 
 <a id="method-capi_bc4ba060d23de549"></a>
@@ -1810,17 +1813,17 @@ static JSON_INLINE int json_object_iter_set ( json_t * object , void * iter , js
 
 **Нативный результат:** `JSON_INLINE int`.
 
-**Форма вызова [`json_object_iter_set`](../document.lm2#L65456):**
+**Форма вызова [`json_object_iter_set`](../document.lm2#L66113):**
 
 ```lm2
 document\json\jansson\object_iter_set(input_object input_iter input_value)
 ```
 
-**Реализация в заголовке:** [jansson.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-267) · [Адаптер LMX: document.lm2:65447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65447)
+**Реализация в заголовке:** [jansson.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-267) · [Адаптер LMX: document.lm2:66104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66104)
 
-Источник: [jansson.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-267) · [Адаптер LMX: document.lm2:65447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65447)
+Источник: [jansson.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-267) · [Адаптер LMX: document.lm2:66104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66104)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:267 (jansson: json_object_iter_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-267) · [Адаптер LMX: document.lm2:65447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65447)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:267 (jansson: json_object_iter_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-267) · [Адаптер LMX: document.lm2:66104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66104)
 
 
 <a id="method-capi_1ad545e32d6ba13e"></a>
@@ -1842,7 +1845,7 @@ int json_object_iter_set_new ( json_t * object , void * iter , json_t * value )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_object_iter_set_new`](../document.lm2#L65463):**
+**Форма вызова [`json_object_iter_set_new`](../document.lm2#L66120):**
 
 ```lm2
 document\json\jansson\object_iter_set_new(input_object input_iter input_value)
@@ -1850,9 +1853,9 @@ document\json\jansson\object_iter_set_new(input_object input_iter input_value)
 
 **Реализация C:** [value.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-339)
 
-Источник: [jansson.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-212) · [Адаптер LMX: document.lm2:65447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65447)
+Источник: [jansson.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-212) · [Адаптер LMX: document.lm2:66104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66104)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:212 (jansson: json_object_iter_set_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-212) · [Адаптер LMX: document.lm2:65447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65447)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:212 (jansson: json_object_iter_set_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-212) · [Адаптер LMX: document.lm2:66104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66104)
 
 
 <a id="method-capi_a0e6b0b13694788d"></a>
@@ -1872,7 +1875,7 @@ json_t * json_object_iter_value ( void * iter )
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_object_iter_value`](../document.lm2#L65594):**
+**Форма вызова [`json_object_iter_value`](../document.lm2#L66251):**
 
 ```lm2
 document\json\jansson\object_iter_value(input_iter)
@@ -1880,9 +1883,9 @@ document\json\jansson\object_iter_value(input_iter)
 
 **Реализация C:** [value.c:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-332)
 
-Источник: [jansson.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-211) · [Адаптер LMX: document.lm2:65589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65589)
+Источник: [jansson.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-211) · [Адаптер LMX: document.lm2:66246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66246)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:211 (jansson: json_object_iter_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-211) · [Адаптер LMX: document.lm2:65589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65589)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:211 (jansson: json_object_iter_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-211) · [Адаптер LMX: document.lm2:66246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66246)
 
 
 <a id="method-capi_df16e3d0369d958f"></a>
@@ -1902,7 +1905,7 @@ void * json_object_key_to_iter ( const char * key )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`json_object_key_to_iter`](../document.lm2#L64804):**
+**Форма вызова [`json_object_key_to_iter`](../document.lm2#L65447):**
 
 ```lm2
 document\json\jansson\object_key_to_iter(input_key)
@@ -1910,9 +1913,9 @@ document\json\jansson\object_key_to_iter(input_key)
 
 **Реализация C:** [value.c:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-349)
 
-Источник: [jansson.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-207) · [Адаптер LMX: document.lm2:64799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64799)
+Источник: [jansson.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-207) · [Адаптер LMX: document.lm2:65442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65442)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:207 (jansson: json_object_key_to_iter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-207) · [Адаптер LMX: document.lm2:64799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64799)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:207 (jansson: json_object_key_to_iter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-207) · [Адаптер LMX: document.lm2:65442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65442)
 
 
 <a id="method-capi_907532dff4e6022c"></a>
@@ -1932,7 +1935,7 @@ void json_object_seed ( size_t seed )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`json_object_seed`](../document.lm2#L65854):**
+**Форма вызова [`json_object_seed`](../document.lm2#L66507):**
 
 ```lm2
 document\json\jansson\object_seed(input_seed)
@@ -1960,9 +1963,9 @@ if: hasItem
 
 **Реализация C — варианты исходников:** [hashtable_seed.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=ru#line-199) · [hashtable_seed.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=ru#line-220) · [hashtable_seed.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=ru#line-247) · [hashtable_seed.c:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=ru#line-267)
 
-Источник: [hashtable_seed.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=ru#line-266) · [jansson.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-185) · [Адаптер LMX: document.lm2:65849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65849) · [jansson.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-187) · [Адаптер LMX: document.lm2:65849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65849)
+Источник: [hashtable_seed.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=ru#line-266) · [jansson.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-185) · [Адаптер LMX: document.lm2:66502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66502) · [jansson.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-187) · [Адаптер LMX: document.lm2:66502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66502)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:187 (jansson: json_object_seed)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-187) · [Адаптер LMX: document.lm2:65849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65849)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:187 (jansson: json_object_seed)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-187) · [Адаптер LMX: document.lm2:66502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66502)
 
 
 <a id="method-capi_6926838d71aa1297"></a>
@@ -1984,17 +1987,17 @@ static JSON_INLINE int json_object_set ( json_t * object , const char * key , js
 
 **Нативный результат:** `JSON_INLINE int`.
 
-**Форма вызова [`json_object_set`](../document.lm2#L65311):**
+**Форма вызова [`json_object_set`](../document.lm2#L65968):**
 
 ```lm2
 document\json\jansson\object_set(input_object input_key input_value)
 ```
 
-**Реализация в заголовке:** [jansson.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-248) · [Адаптер LMX: document.lm2:65302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65302)
+**Реализация в заголовке:** [jansson.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-248) · [Адаптер LMX: document.lm2:65959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65959)
 
-Источник: [jansson.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-248) · [Адаптер LMX: document.lm2:65302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65302)
+Источник: [jansson.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-248) · [Адаптер LMX: document.lm2:65959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65959)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:248 (jansson: json_object_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-248) · [Адаптер LMX: document.lm2:65302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65302)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:248 (jansson: json_object_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-248) · [Адаптер LMX: document.lm2:65959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65959)
 
 
 <a id="method-capi_a1600c98a4ec8a45"></a>
@@ -2016,7 +2019,7 @@ int json_object_set_new ( json_t * object , const char * key , json_t * value )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_object_set_new`](../document.lm2#L65318):**
+**Форма вызова [`json_object_set_new`](../document.lm2#L65975):**
 
 ```lm2
 document\json\jansson\object_set_new(input_object input_key input_value)
@@ -2024,9 +2027,9 @@ document\json\jansson\object_set_new(input_object input_key input_value)
 
 **Реализация C:** [value.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-146)
 
-Источник: [jansson.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-193) · [Адаптер LMX: document.lm2:65302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65302)
+Источник: [jansson.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-193) · [Адаптер LMX: document.lm2:65959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65959)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:193 (jansson: json_object_set_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-193) · [Адаптер LMX: document.lm2:65302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65302)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:193 (jansson: json_object_set_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-193) · [Адаптер LMX: document.lm2:65959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65959)
 
 
 <a id="method-capi_9fa00a26348d6396"></a>
@@ -2048,7 +2051,7 @@ int json_object_set_new_nocheck ( json_t * object , const char * key , json_t * 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_object_set_new_nocheck`](../document.lm2#L65325):**
+**Форма вызова [`json_object_set_new_nocheck`](../document.lm2#L65982):**
 
 ```lm2
 document\json\jansson\object_set_new_nocheck(input_object input_key input_value)
@@ -2056,9 +2059,9 @@ document\json\jansson\object_set_new_nocheck(input_object input_key input_value)
 
 **Реализация C:** [value.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-117)
 
-Источник: [jansson.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-195) · [Адаптер LMX: document.lm2:65302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65302)
+Источник: [jansson.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-195) · [Адаптер LMX: document.lm2:65959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65959)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:195 (jansson: json_object_set_new_nocheck)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-195) · [Адаптер LMX: document.lm2:65302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65302)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:195 (jansson: json_object_set_new_nocheck)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-195) · [Адаптер LMX: document.lm2:65959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65959)
 
 
 <a id="method-capi_db2cdf4417e59ae4"></a>
@@ -2080,17 +2083,17 @@ static JSON_INLINE int json_object_set_nocheck ( json_t * object , const char * 
 
 **Нативный результат:** `JSON_INLINE int`.
 
-**Форма вызова [`json_object_set_nocheck`](../document.lm2#L65332):**
+**Форма вызова [`json_object_set_nocheck`](../document.lm2#L65989):**
 
 ```lm2
 document\json\jansson\object_set_nocheck(input_object input_key input_value)
 ```
 
-**Реализация в заголовке:** [jansson.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-257) · [Адаптер LMX: document.lm2:65302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65302)
+**Реализация в заголовке:** [jansson.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-257) · [Адаптер LMX: document.lm2:65959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65959)
 
-Источник: [jansson.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-257) · [Адаптер LMX: document.lm2:65302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65302)
+Источник: [jansson.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-257) · [Адаптер LMX: document.lm2:65959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65959)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:257 (jansson: json_object_set_nocheck)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-257) · [Адаптер LMX: document.lm2:65302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65302)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:257 (jansson: json_object_set_nocheck)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-257) · [Адаптер LMX: document.lm2:65959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65959)
 
 
 <a id="method-capi_604d5b2e90993f06"></a>
@@ -2113,17 +2116,17 @@ static JSON_INLINE int json_object_setn ( json_t * object , const char * key , s
 
 **Нативный результат:** `JSON_INLINE int`.
 
-**Форма вызова [`json_object_setn`](../document.lm2#L65382):**
+**Форма вызова [`json_object_setn`](../document.lm2#L66039):**
 
 ```lm2
 document\json\jansson\object_setn(input_object input_key input_key_len input_value)
 ```
 
-**Реализация в заголовке:** [jansson.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-252) · [Адаптер LMX: document.lm2:65371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65371)
+**Реализация в заголовке:** [jansson.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-252) · [Адаптер LMX: document.lm2:66028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66028)
 
-Источник: [jansson.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-252) · [Адаптер LMX: document.lm2:65371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65371)
+Источник: [jansson.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-252) · [Адаптер LMX: document.lm2:66028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66028)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:252 (jansson: json_object_setn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-252) · [Адаптер LMX: document.lm2:65371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65371)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:252 (jansson: json_object_setn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-252) · [Адаптер LMX: document.lm2:66028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66028)
 
 
 <a id="method-capi_0832371603b01bc9"></a>
@@ -2146,7 +2149,7 @@ int json_object_setn_new ( json_t * object , const char * key , size_t key_len ,
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_object_setn_new`](../document.lm2#L65390):**
+**Форма вызова [`json_object_setn_new`](../document.lm2#L66047):**
 
 ```lm2
 document\json\jansson\object_setn_new(input_object input_key input_key_len input_value)
@@ -2154,9 +2157,9 @@ document\json\jansson\object_setn_new(input_object input_key input_key_len input
 
 **Реализация C:** [value.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-155)
 
-Источник: [jansson.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-194) · [Адаптер LMX: document.lm2:65371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65371)
+Источник: [jansson.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-194) · [Адаптер LMX: document.lm2:66028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66028)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:194 (jansson: json_object_setn_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-194) · [Адаптер LMX: document.lm2:65371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65371)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:194 (jansson: json_object_setn_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-194) · [Адаптер LMX: document.lm2:66028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66028)
 
 
 <a id="method-capi_7a445da625e4a061"></a>
@@ -2179,7 +2182,7 @@ int json_object_setn_new_nocheck ( json_t * object , const char * key , size_t k
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_object_setn_new_nocheck`](../document.lm2#L65398):**
+**Форма вызова [`json_object_setn_new_nocheck`](../document.lm2#L66055):**
 
 ```lm2
 document\json\jansson\object_setn_new_nocheck(input_object input_key input_key_len input_value)
@@ -2187,9 +2190,9 @@ document\json\jansson\object_setn_new_nocheck(input_object input_key input_key_l
 
 **Реализация C:** [value.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-125)
 
-Источник: [jansson.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-196) · [Адаптер LMX: document.lm2:65371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65371)
+Источник: [jansson.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-196) · [Адаптер LMX: document.lm2:66028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66028)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:196 (jansson: json_object_setn_new_nocheck)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-196) · [Адаптер LMX: document.lm2:65371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65371)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:196 (jansson: json_object_setn_new_nocheck)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-196) · [Адаптер LMX: document.lm2:66028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66028)
 
 
 <a id="method-capi_ed03800cc7758b22"></a>
@@ -2212,17 +2215,17 @@ static JSON_INLINE int json_object_setn_nocheck ( json_t * object , const char *
 
 **Нативный результат:** `JSON_INLINE int`.
 
-**Форма вызова [`json_object_setn_nocheck`](../document.lm2#L65406):**
+**Форма вызова [`json_object_setn_nocheck`](../document.lm2#L66063):**
 
 ```lm2
 document\json\jansson\object_setn_nocheck(input_object input_key input_key_len input_value)
 ```
 
-**Реализация в заголовке:** [jansson.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-262) · [Адаптер LMX: document.lm2:65371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65371)
+**Реализация в заголовке:** [jansson.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-262) · [Адаптер LMX: document.lm2:66028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66028)
 
-Источник: [jansson.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-262) · [Адаптер LMX: document.lm2:65371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65371)
+Источник: [jansson.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-262) · [Адаптер LMX: document.lm2:66028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66028)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:262 (jansson: json_object_setn_nocheck)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-262) · [Адаптер LMX: document.lm2:65371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65371)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:262 (jansson: json_object_setn_nocheck)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-262) · [Адаптер LMX: document.lm2:66028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66028)
 
 
 <a id="method-capi_7a1ab211076e92c9"></a>
@@ -2242,7 +2245,7 @@ size_t json_object_size ( const json_t * object )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`json_object_size`](../document.lm2#L65651):**
+**Форма вызова [`json_object_size`](../document.lm2#L66308):**
 
 ```lm2
 document\json\jansson\object_size(input_object)
@@ -2262,9 +2265,9 @@ int: atLeast16 := measured >= 16
 
 **Реализация C:** [value.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-90)
 
-Источник: [jansson.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-188) · [Адаптер LMX: document.lm2:65646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65646)
+Источник: [jansson.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-188) · [Адаптер LMX: document.lm2:66303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66303)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:188 (jansson: json_object_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-188) · [Адаптер LMX: document.lm2:65646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65646)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:188 (jansson: json_object_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-188) · [Адаптер LMX: document.lm2:66303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66303)
 
 
 <a id="method-capi_8cf319e82df3b81f"></a>
@@ -2285,7 +2288,7 @@ int json_object_update ( json_t * object , json_t * other )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_object_update`](../document.lm2#L65771):**
+**Форма вызова [`json_object_update`](../document.lm2#L66424):**
 
 ```lm2
 document\json\jansson\object_update(input_object input_other)
@@ -2293,9 +2296,9 @@ document\json\jansson\object_update(input_object input_other)
 
 **Реализация C:** [value.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-193)
 
-Источник: [jansson.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-201) · [Адаптер LMX: document.lm2:65764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65764)
+Источник: [jansson.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-201) · [Адаптер LMX: document.lm2:66418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66418)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:201 (jansson: json_object_update)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-201) · [Адаптер LMX: document.lm2:65764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65764)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:201 (jansson: json_object_update)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-201) · [Адаптер LMX: document.lm2:66418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66418)
 
 
 <a id="method-capi_96450ad155847e8d"></a>
@@ -2316,7 +2319,7 @@ int json_object_update_existing ( json_t * object , json_t * other )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_object_update_existing`](../document.lm2#L65777):**
+**Форма вызова [`json_object_update_existing`](../document.lm2#L66430):**
 
 ```lm2
 document\json\jansson\object_update_existing(input_object input_other)
@@ -2324,9 +2327,9 @@ document\json\jansson\object_update_existing(input_object input_other)
 
 **Реализация C:** [value.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-209)
 
-Источник: [jansson.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-202) · [Адаптер LMX: document.lm2:65764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65764)
+Источник: [jansson.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-202) · [Адаптер LMX: document.lm2:66418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66418)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:202 (jansson: json_object_update_existing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-202) · [Адаптер LMX: document.lm2:65764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65764)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:202 (jansson: json_object_update_existing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-202) · [Адаптер LMX: document.lm2:66418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66418)
 
 
 <a id="method-capi_d53ae2f80899f516"></a>
@@ -2347,17 +2350,17 @@ static JSON_INLINE int json_object_update_existing_new ( json_t * object , json_
 
 **Нативный результат:** `JSON_INLINE int`.
 
-**Форма вызова [`json_object_update_existing_new`](../document.lm2#L65783):**
+**Форма вызова [`json_object_update_existing_new`](../document.lm2#L66436):**
 
 ```lm2
 document\json\jansson\object_update_existing_new(input_object input_other)
 ```
 
-**Реализация в заголовке:** [jansson.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-277) · [Адаптер LMX: document.lm2:65764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65764)
+**Реализация в заголовке:** [jansson.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-277) · [Адаптер LMX: document.lm2:66418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66418)
 
-Источник: [jansson.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-277) · [Адаптер LMX: document.lm2:65764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65764)
+Источник: [jansson.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-277) · [Адаптер LMX: document.lm2:66418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66418)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:277 (jansson: json_object_update_existing_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-277) · [Адаптер LMX: document.lm2:65764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65764)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:277 (jansson: json_object_update_existing_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-277) · [Адаптер LMX: document.lm2:66418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66418)
 
 
 <a id="method-capi_12b42e93aae5309c"></a>
@@ -2378,7 +2381,7 @@ int json_object_update_missing ( json_t * object , json_t * other )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_object_update_missing`](../document.lm2#L65789):**
+**Форма вызова [`json_object_update_missing`](../document.lm2#L66442):**
 
 ```lm2
 document\json\jansson\object_update_missing(input_object input_other)
@@ -2386,9 +2389,9 @@ document\json\jansson\object_update_missing(input_object input_other)
 
 **Реализация C:** [value.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-225)
 
-Источник: [jansson.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-203) · [Адаптер LMX: document.lm2:65764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65764)
+Источник: [jansson.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-203) · [Адаптер LMX: document.lm2:66418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66418)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:203 (jansson: json_object_update_missing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-203) · [Адаптер LMX: document.lm2:65764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65764)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:203 (jansson: json_object_update_missing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-203) · [Адаптер LMX: document.lm2:66418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66418)
 
 
 <a id="method-capi_f9b786af0ae451a1"></a>
@@ -2409,17 +2412,17 @@ static JSON_INLINE int json_object_update_missing_new ( json_t * object , json_t
 
 **Нативный результат:** `JSON_INLINE int`.
 
-**Форма вызова [`json_object_update_missing_new`](../document.lm2#L65795):**
+**Форма вызова [`json_object_update_missing_new`](../document.lm2#L66448):**
 
 ```lm2
 document\json\jansson\object_update_missing_new(input_object input_other)
 ```
 
-**Реализация в заголовке:** [jansson.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-283) · [Адаптер LMX: document.lm2:65764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65764)
+**Реализация в заголовке:** [jansson.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-283) · [Адаптер LMX: document.lm2:66418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66418)
 
-Источник: [jansson.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-283) · [Адаптер LMX: document.lm2:65764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65764)
+Источник: [jansson.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-283) · [Адаптер LMX: document.lm2:66418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66418)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:283 (jansson: json_object_update_missing_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-283) · [Адаптер LMX: document.lm2:65764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65764)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:283 (jansson: json_object_update_missing_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-283) · [Адаптер LMX: document.lm2:66418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66418)
 
 
 <a id="method-capi_246acb6a7ed3e814"></a>
@@ -2440,17 +2443,17 @@ static JSON_INLINE int json_object_update_new ( json_t * object , json_t * other
 
 **Нативный результат:** `JSON_INLINE int`.
 
-**Форма вызова [`json_object_update_new`](../document.lm2#L65801):**
+**Форма вызова [`json_object_update_new`](../document.lm2#L66454):**
 
 ```lm2
 document\json\jansson\object_update_new(input_object input_other)
 ```
 
-**Реализация в заголовке:** [jansson.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-271) · [Адаптер LMX: document.lm2:65764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65764)
+**Реализация в заголовке:** [jansson.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-271) · [Адаптер LMX: document.lm2:66418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66418)
 
-Источник: [jansson.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-271) · [Адаптер LMX: document.lm2:65764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65764)
+Источник: [jansson.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-271) · [Адаптер LMX: document.lm2:66418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66418)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:271 (jansson: json_object_update_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-271) · [Адаптер LMX: document.lm2:65764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65764)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:271 (jansson: json_object_update_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-271) · [Адаптер LMX: document.lm2:66418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66418)
 
 
 <a id="method-capi_8668468f258e04fe"></a>
@@ -2471,7 +2474,7 @@ int json_object_update_recursive ( json_t * object , json_t * other )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_object_update_recursive`](../document.lm2#L65807):**
+**Форма вызова [`json_object_update_recursive`](../document.lm2#L66460):**
 
 ```lm2
 document\json\jansson\object_update_recursive(input_object input_other)
@@ -2479,9 +2482,9 @@ document\json\jansson\object_update_recursive(input_object input_other)
 
 **Реализация C:** [value.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-276)
 
-Источник: [jansson.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-204) · [Адаптер LMX: document.lm2:65764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65764)
+Источник: [jansson.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-204) · [Адаптер LMX: document.lm2:66418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66418)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:204 (jansson: json_object_update_recursive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-204) · [Адаптер LMX: document.lm2:65764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65764)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:204 (jansson: json_object_update_recursive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-204) · [Адаптер LMX: document.lm2:66418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66418)
 
 
 <a id="method-capi_e79c0d07a7e298e0"></a>
@@ -2565,7 +2568,7 @@ json_t * json_real ( double value )
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_real`](../document.lm2#L64829):**
+**Форма вызова [`json_real`](../document.lm2#L65472):**
 
 ```lm2
 document\json\jansson\real(input_value)
@@ -2573,9 +2576,9 @@ document\json\jansson\real(input_value)
 
 **Реализация C:** [value.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-922)
 
-Источник: [value.c:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-920) · [jansson.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-102) · [Адаптер LMX: document.lm2:64823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64823)
+Источник: [value.c:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-920) · [jansson.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-102) · [Адаптер LMX: document.lm2:65466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65466)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:102 (jansson: json_real)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-102) · [Адаптер LMX: document.lm2:64823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64823)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:102 (jansson: json_real)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-102) · [Адаптер LMX: document.lm2:65466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65466)
 
 
 <a id="method-capi_9c55e11a69a4709e"></a>
@@ -2596,7 +2599,7 @@ int json_real_set ( json_t * real , double value )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_real_set`](../document.lm2#L65418):**
+**Форма вызова [`json_real_set`](../document.lm2#L66075):**
 
 ```lm2
 document\json\jansson\real_set(input_real input_value)
@@ -2604,9 +2607,9 @@ document\json\jansson\real_set(input_real input_value)
 
 **Реализация C:** [value.c:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-944)
 
-Источник: [jansson.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-322) · [Адаптер LMX: document.lm2:65411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65411)
+Источник: [jansson.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-322) · [Адаптер LMX: document.lm2:66068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66068)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:322 (jansson: json_real_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-322) · [Адаптер LMX: document.lm2:65411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65411)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:322 (jansson: json_real_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-322) · [Адаптер LMX: document.lm2:66068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66068)
 
 
 <a id="method-capi_ddeb70d6e46238df"></a>
@@ -2626,7 +2629,7 @@ double json_real_value ( const json_t * real )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`json_real_value`](../document.lm2#L65660):**
+**Форма вызова [`json_real_value`](../document.lm2#L66317):**
 
 ```lm2
 document\json\jansson\real_value(input_real)
@@ -2634,9 +2637,9 @@ document\json\jansson\real_value(input_real)
 
 **Реализация C:** [value.c:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-937)
 
-Источник: [jansson.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-314) · [Адаптер LMX: document.lm2:65655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65655)
+Источник: [jansson.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-314) · [Адаптер LMX: document.lm2:66312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66312)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:314 (jansson: json_real_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-314) · [Адаптер LMX: document.lm2:65655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65655)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:314 (jansson: json_real_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-314) · [Адаптер LMX: document.lm2:66312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66312)
 
 
 <a id="method-capi_e4c39e7be7f1d60f"></a>
@@ -2655,7 +2658,7 @@ void json_set_alloc_funcs ( json_malloc_t malloc_fn , json_free_t free_fn )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`json_set_alloc_funcs`](../document.lm2#L65064):**
+**Форма вызова [`json_set_alloc_funcs`](../document.lm2#L65722):**
 
 ```lm2
 document\json\jansson\set_alloc_funcs(input_malloc_fn input_free_fn)
@@ -2663,9 +2666,9 @@ document\json\jansson\set_alloc_funcs(input_malloc_fn input_free_fn)
 
 **Реализация C:** [memory.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=ru#line-76)
 
-Источник: [jansson.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-408) · [Адаптер LMX: document.lm2:65058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65058)
+Источник: [jansson.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-408) · [Адаптер LMX: document.lm2:65716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65716)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:408 (jansson: json_set_alloc_funcs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-408) · [Адаптер LMX: document.lm2:65058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65058)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:408 (jansson: json_set_alloc_funcs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-408) · [Адаптер LMX: document.lm2:65716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65716)
 
 
 <a id="method-capi_b8d9340d0ff3b406"></a>
@@ -2685,7 +2688,7 @@ void json_set_alloc_funcs2 ( json_malloc_t malloc_fn , json_realloc_t realloc_fn
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`json_set_alloc_funcs2`](../document.lm2#L65077):**
+**Форма вызова [`json_set_alloc_funcs2`](../document.lm2#L65735):**
 
 ```lm2
 document\json\jansson\set_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
@@ -2693,9 +2696,9 @@ document\json\jansson\set_alloc_funcs2(input_malloc_fn input_realloc_fn input_fr
 
 **Реализация C:** [memory.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=ru#line-82)
 
-Источник: [jansson.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-411) · [Адаптер LMX: document.lm2:65069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65069)
+Источник: [jansson.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-411) · [Адаптер LMX: document.lm2:65727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65727)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:411 (jansson: json_set_alloc_funcs2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-411) · [Адаптер LMX: document.lm2:65069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65069)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:411 (jansson: json_set_alloc_funcs2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-411) · [Адаптер LMX: document.lm2:65727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65727)
 
 
 <a id="method-capi_f40f7612785b2f6b"></a>
@@ -2746,7 +2749,7 @@ json_t * json_string ( const char * value )
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_string`](../document.lm2#L64813):**
+**Форма вызова [`json_string`](../document.lm2#L65456):**
 
 ```lm2
 document\json\jansson\string(input_value)
@@ -2754,9 +2757,9 @@ document\json\jansson\string(input_value)
 
 **Реализация C:** [value.c:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-751)
 
-Источник: [jansson.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-97) · [Адаптер LMX: document.lm2:64808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64808)
+Источник: [jansson.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-97) · [Адаптер LMX: document.lm2:65451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65451)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:97 (jansson: json_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-97) · [Адаптер LMX: document.lm2:64808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64808)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:97 (jansson: json_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-97) · [Адаптер LMX: document.lm2:65451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65451)
 
 
 <a id="method-capi_096d9072c0f40e04"></a>
@@ -2776,7 +2779,7 @@ size_t json_string_length ( const json_t * string )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`json_string_length`](../document.lm2#L65678):**
+**Форма вызова [`json_string_length`](../document.lm2#L66335):**
 
 ```lm2
 document\json\jansson\string_length(input_string)
@@ -2784,9 +2787,9 @@ document\json\jansson\string_length(input_string)
 
 **Реализация C:** [value.c:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-772)
 
-Источник: [jansson.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-312) · [Адаптер LMX: document.lm2:65673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65673)
+Источник: [jansson.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-312) · [Адаптер LMX: document.lm2:66330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66330)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:312 (jansson: json_string_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-312) · [Адаптер LMX: document.lm2:65673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65673)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:312 (jansson: json_string_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-312) · [Адаптер LMX: document.lm2:66330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66330)
 
 
 <a id="method-capi_8731e3f85109456f"></a>
@@ -2806,7 +2809,7 @@ json_t * json_string_nocheck ( const char * value )
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_string_nocheck`](../document.lm2#L64818):**
+**Форма вызова [`json_string_nocheck`](../document.lm2#L65461):**
 
 ```lm2
 document\json\jansson\string_nocheck(input_value)
@@ -2814,9 +2817,9 @@ document\json\jansson\string_nocheck(input_value)
 
 **Реализация C:** [value.c:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-735)
 
-Источник: [jansson.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:64808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64808)
+Источник: [jansson.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:65451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65451)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:99 (jansson: json_string_nocheck)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:64808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64808)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:99 (jansson: json_string_nocheck)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:65451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65451)
 
 
 <a id="method-capi_674aba17385188a5"></a>
@@ -2837,7 +2840,7 @@ int json_string_set ( json_t * string , const char * value )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_string_set`](../document.lm2#L65291):**
+**Форма вызова [`json_string_set`](../document.lm2#L65948):**
 
 ```lm2
 document\json\jansson\string_set(input_string input_value)
@@ -2845,9 +2848,9 @@ document\json\jansson\string_set(input_string input_value)
 
 **Реализация C:** [value.c:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-805)
 
-Источник: [jansson.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-317) · [Адаптер LMX: document.lm2:65284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65284)
+Источник: [jansson.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-317) · [Адаптер LMX: document.lm2:65941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65941)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:317 (jansson: json_string_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-317) · [Адаптер LMX: document.lm2:65284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65284)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:317 (jansson: json_string_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-317) · [Адаптер LMX: document.lm2:65941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65941)
 
 
 <a id="method-capi_e93ebcd9c60f22c9"></a>
@@ -2868,7 +2871,7 @@ int json_string_set_nocheck ( json_t * string , const char * value )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_string_set_nocheck`](../document.lm2#L65297):**
+**Форма вызова [`json_string_set_nocheck`](../document.lm2#L65954):**
 
 ```lm2
 document\json\jansson\string_set_nocheck(input_string input_value)
@@ -2876,9 +2879,9 @@ document\json\jansson\string_set_nocheck(input_string input_value)
 
 **Реализация C:** [value.c:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-779)
 
-Источник: [jansson.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-319) · [Адаптер LMX: document.lm2:65284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65284)
+Источник: [jansson.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-319) · [Адаптер LMX: document.lm2:65941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65941)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:319 (jansson: json_string_set_nocheck)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-319) · [Адаптер LMX: document.lm2:65284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65284)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:319 (jansson: json_string_set_nocheck)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-319) · [Адаптер LMX: document.lm2:65941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65941)
 
 
 <a id="method-capi_dfce0d50b6d9b57d"></a>
@@ -2900,7 +2903,7 @@ int json_string_setn ( json_t * string , const char * value , size_t len )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_string_setn`](../document.lm2#L65359):**
+**Форма вызова [`json_string_setn`](../document.lm2#L66016):**
 
 ```lm2
 document\json\jansson\string_setn(input_string input_value input_len)
@@ -2908,9 +2911,9 @@ document\json\jansson\string_setn(input_string input_value input_len)
 
 **Реализация C:** [value.c:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-812)
 
-Источник: [jansson.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-318) · [Адаптер LMX: document.lm2:65350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65350)
+Источник: [jansson.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-318) · [Адаптер LMX: document.lm2:66007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66007)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:318 (jansson: json_string_setn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-318) · [Адаптер LMX: document.lm2:65350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65350)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:318 (jansson: json_string_setn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-318) · [Адаптер LMX: document.lm2:66007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66007)
 
 
 <a id="method-capi_8d5ae43ddf530b53"></a>
@@ -2932,7 +2935,7 @@ int json_string_setn_nocheck ( json_t * string , const char * value , size_t len
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_string_setn_nocheck`](../document.lm2#L65366):**
+**Форма вызова [`json_string_setn_nocheck`](../document.lm2#L66023):**
 
 ```lm2
 document\json\jansson\string_setn_nocheck(input_string input_value input_len)
@@ -2940,9 +2943,9 @@ document\json\jansson\string_setn_nocheck(input_string input_value input_len)
 
 **Реализация C:** [value.c:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-786)
 
-Источник: [jansson.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-320) · [Адаптер LMX: document.lm2:65350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65350)
+Источник: [jansson.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-320) · [Адаптер LMX: document.lm2:66007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66007)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:320 (jansson: json_string_setn_nocheck)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-320) · [Адаптер LMX: document.lm2:65350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65350)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:320 (jansson: json_string_setn_nocheck)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-320) · [Адаптер LMX: document.lm2:66007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66007)
 
 
 <a id="method-capi_109b988686584608"></a>
@@ -2962,7 +2965,7 @@ const char * json_string_value ( const json_t * string )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`json_string_value`](../document.lm2#L65669):**
+**Форма вызова [`json_string_value`](../document.lm2#L66326):**
 
 ```lm2
 document\json\jansson\string_value(input_string)
@@ -2970,9 +2973,9 @@ document\json\jansson\string_value(input_string)
 
 **Реализация C:** [value.c:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-765)
 
-Источник: [jansson.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-311) · [Адаптер LMX: document.lm2:65664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65664)
+Источник: [jansson.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-311) · [Адаптер LMX: document.lm2:66321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66321)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:311 (jansson: json_string_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-311) · [Адаптер LMX: document.lm2:65664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65664)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:311 (jansson: json_string_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-311) · [Адаптер LMX: document.lm2:66321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66321)
 
 
 <a id="method-capi_a64763c3bd53caa7"></a>
@@ -2993,7 +2996,7 @@ json_t * json_stringn ( const char * value , size_t len )
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_stringn`](../document.lm2#L64956):**
+**Форма вызова [`json_stringn`](../document.lm2#L65615):**
 
 ```lm2
 document\json\jansson\stringn(input_value input_len)
@@ -3001,9 +3004,9 @@ document\json\jansson\stringn(input_value input_len)
 
 **Реализация C:** [value.c:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-758)
 
-Источник: [jansson.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-98) · [Адаптер LMX: document.lm2:64949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64949)
+Источник: [jansson.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-98) · [Адаптер LMX: document.lm2:65608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65608)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:98 (jansson: json_stringn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-98) · [Адаптер LMX: document.lm2:64949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64949)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:98 (jansson: json_stringn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-98) · [Адаптер LMX: document.lm2:65608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65608)
 
 
 <a id="method-capi_0a007480efc1010f"></a>
@@ -3024,7 +3027,7 @@ json_t * json_stringn_nocheck ( const char * value , size_t len )
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_stringn_nocheck`](../document.lm2#L64962):**
+**Форма вызова [`json_stringn_nocheck`](../document.lm2#L65621):**
 
 ```lm2
 document\json\jansson\stringn_nocheck(input_value input_len)
@@ -3032,9 +3035,9 @@ document\json\jansson\stringn_nocheck(input_value input_len)
 
 **Реализация C:** [value.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-742)
 
-Источник: [jansson.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-100) · [Адаптер LMX: document.lm2:64949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64949)
+Источник: [jansson.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-100) · [Адаптер LMX: document.lm2:65608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65608)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:100 (jansson: json_stringn_nocheck)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-100) · [Адаптер LMX: document.lm2:64949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64949)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:100 (jansson: json_stringn_nocheck)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-100) · [Адаптер LMX: document.lm2:65608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65608)
 
 
 <a id="method-capi_6226aa7f87b4e3c0"></a>
@@ -3054,7 +3057,7 @@ json_t * json_true ( void )
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_true`](../document.lm2#L65575):**
+**Форма вызова [`json_true`](../document.lm2#L66232):**
 
 ```lm2
 document\json\jansson\true()
@@ -3062,9 +3065,9 @@ document\json\jansson\true()
 
 **Реализация C:** [value.c:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-976)
 
-Источник: [value.c:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-974) · [jansson.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-103) · [Адаптер LMX: document.lm2:65547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65547)
+Источник: [value.c:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-974) · [jansson.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-103) · [Адаптер LMX: document.lm2:66204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66204)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:103 (jansson: json_true)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-103) · [Адаптер LMX: document.lm2:65547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65547)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:103 (jansson: json_true)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-103) · [Адаптер LMX: document.lm2:66204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66204)
 
 
 <a id="method-capi_17c5e2a3a6a0f997"></a>
@@ -3149,7 +3152,7 @@ json_t * json_vpack_ex ( json_error_t * error , size_t flags , const char * fmt 
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_vpack_ex`](../document.lm2#L65233):**
+**Форма вызова [`json_vpack_ex`](../document.lm2#L65890):**
 
 ```lm2
 document\json\jansson\vpack_ex(input_error input_flags input_fmt input_ap)
@@ -3157,9 +3160,9 @@ document\json\jansson\vpack_ex(input_error input_flags input_fmt input_ap)
 
 **Реализация C:** [pack_unpack.c:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fpack_unpack.c&lang=ru#line-839)
 
-Источник: [jansson.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-329) · [Адаптер LMX: document.lm2:65220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65220)
+Источник: [jansson.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-329) · [Адаптер LMX: document.lm2:65877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65877)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:329 (jansson: json_vpack_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-329) · [Адаптер LMX: document.lm2:65220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65220)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:329 (jansson: json_vpack_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-329) · [Адаптер LMX: document.lm2:65877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65877)
 
 
 <a id="method-capi_7f75ac2d2c3ad6b4"></a>
@@ -3180,7 +3183,7 @@ json_t * json_vsprintf ( const char * fmt , va_list ap ) JANSSON_ATTRS ( ( warn_
 
 **Нативный результат:** `json_t *`.
 
-**Форма вызова [`json_vsprintf`](../document.lm2#L65020):**
+**Форма вызова [`json_vsprintf`](../document.lm2#L65678):**
 
 ```lm2
 document\json\jansson\vsprintf(input_fmt input_ap)
@@ -3188,9 +3191,9 @@ document\json\jansson\vsprintf(input_fmt input_ap)
 
 **Реализация C:** [value.c:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-839)
 
-Источник: [jansson.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-344) · [Адаптер LMX: document.lm2:65013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65013)
+Источник: [jansson.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-344) · [Адаптер LMX: document.lm2:65671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65671)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:344 (jansson: json_vsprintf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-344) · [Адаптер LMX: document.lm2:65013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65013)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:344 (jansson: json_vsprintf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-344) · [Адаптер LMX: document.lm2:65671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65671)
 
 
 <a id="method-capi_2f16ad575d7351f6"></a>
@@ -3214,7 +3217,7 @@ int json_vunpack_ex ( json_t * root , json_error_t * error , size_t flags , cons
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`json_vunpack_ex`](../document.lm2#L65481):**
+**Форма вызова [`json_vunpack_ex`](../document.lm2#L66138):**
 
 ```lm2
 document\json\jansson\vunpack_ex(input_root input_error input_flags input_fmt input_ap)
@@ -3222,6 +3225,6 @@ document\json\jansson\vunpack_ex(input_root input_error input_flags input_fmt in
 
 **Реализация C:** [pack_unpack.c:896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fpack_unpack.c&lang=ru#line-896)
 
-Источник: [jansson.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-337) · [Адаптер LMX: document.lm2:65468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65468)
+Источник: [jansson.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-337) · [Адаптер LMX: document.lm2:66125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66125)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:337 (jansson: json_vunpack_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-337) · [Адаптер LMX: document.lm2:65468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65468)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jansson.h:337 (jansson: json_vunpack_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-337) · [Адаптер LMX: document.lm2:66125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66125)

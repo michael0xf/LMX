@@ -1,93 +1,104 @@
 C99Help_bundles_extra_cute_net:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "bundles_extra:cute_net"
-    []char: revision "2026-12-06"
-    []char: adapterFile "net.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/bundles_extra_cute_net.lmx"
-    []char: methodGuide "help/bundles_extra_cute_net.md#method-capi_250538f5fde876c0"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "bundles_extra:cute_net"
+        revision := "2026-12-06"
+        adapterFile := "net.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/bundles_extra_cute_net.lmx"
+        methodGuide := "help/bundles_extra_cute_net.md#method-capi_250538f5fde876c0"
     Brief:
-        []char: title "cute_net networking"
-        []char: summary "Client/server packet transport, endpoint values and connection tokens. Networking resources need explicit lifecycle management; endpoint comparisons are local pure operations."
-        []char: operation "Compare two identical IPv4 loopback endpoints without opening a socket."
-        []char: nativeSymbol "cn_endpoint_equals"
-        []char: cDeclaration "int cn_endpoint_equals ( cn_endpoint_t a , cn_endpoint_t b )"
-        []char: nativeResult "int"
-        []char: resultModel "int"
-        []char: adapterResult "int"
-        []char: version "1.03"
-        []char: license "zlib AND ISC AND MIT (zlib selected for cute code; embedded libhydrogen/STROBE notices retained)"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "cute_net networking"
+            summary := "Client/server packet transport, endpoint values and connection tokens. Networking resources need explicit lifecycle management; endpoint comparisons are local pure operations."
+            operation := "Compare two identical IPv4 loopback endpoints without opening a socket."
+            nativeSymbol := "cn_endpoint_equals"
+            cDeclaration := "int cn_endpoint_equals ( cn_endpoint_t a , cn_endpoint_t b )"
+            nativeResult := "int"
+            resultModel := "int"
+            adapterResult := "int"
+            version := "1.03"
+            license := "zlib AND ISC AND MIT (zlib selected for cute code; embedded libhydrogen/STROBE notices retained)"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "cute_net — сеть"
-            []char: summary "Клиент-серверная передача пакетов, адреса соединений и токены подключения. Сетевые ресурсы требуют явного управления временем жизни; сравнение адресов выполняется локально."
-            []char: operation "Сравнение двух одинаковых IPv4 loopback-адресов без открытия сокета."
+            []char:
+                title := "cute_net — сеть"
+                summary := "Клиент-серверная передача пакетов, адреса соединений и токены подключения. Сетевые ресурсы требуют явного управления временем жизни; сравнение адресов выполняется локально."
+                operation := "Сравнение двух одинаковых IPv4 loopback-адресов без открытия сокета."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
     ---
     Fixture:
-        []char: entry "capi_250538f5fde876c0"
-        []char: adapter "net\\cn_endpoint_equals"
-        []char: call "net\\cn_endpoint_equals"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_250538f5fde876c0"
+            adapter := "net\\cn_endpoint_equals"
+            call := "net\\cn_endpoint_equals"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "a"
-            []char: meaning "A cn_endpoint_t value with type CN_ADDRESS_TYPE_IPV4, IPv4 bytes [127, 0, 0, 1], port 4000."
+            []char:
+                name := "a"
+                meaning := "A cn_endpoint_t value with type CN_ADDRESS_TYPE_IPV4, IPv4 bytes [127, 0, 0, 1], port 4000."
         argument01:
-            []char: name "b"
-            []char: meaning "A separate cn_endpoint_t value with the same type, address bytes and port 4000."
+            []char:
+                name := "b"
+                meaning := "A separate cn_endpoint_t value with the same type, address bytes and port 4000."
     ---
     Examples:
         usage:
-            net\cute_net\cn_endpoint_t: a
-            net\cute_net\cn_endpoint_t: b
+            net\cute_net\cn_endpoint_t: a b
             return: int
             run:
                 return: net\cn_endpoint_equals(a b)
     ---
     Tests:
-        []char: file "bundles_extra_cute_net.help.lm2"
-        []char: entry "C99Help_bundles_extra_cute_net\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_bundles_extra_cute_net\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "Compare two identical IPv4 loopback endpoints without opening a socket."
+        []char:
+            file := "bundles_extra_cute_net.help.lm2"
+            entry := "C99Help_bundles_extra_cute_net\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_bundles_extra_cute_net\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "Compare two identical IPv4 loopback endpoints without opening a socket."
         behavior:
-            net\cute_net\cn_endpoint_t: a
-            net\cute_net\cn_endpoint_t: b
+            net\cute_net\cn_endpoint_t: a b
             return: int
             check:
-                net\cute_net\cn_endpoint_t: input00_00 a
-                net\cute_net\cn_endpoint_t: input00_01 b
-                int: actual00 C99Help_bundles_extra_cute_net\Examples\usage\run(input00_00 input00_01)
+                net\cute_net\cn_endpoint_t:
+                    input00_00 := a
+                    input00_01 := b
+                int: actual00 := C99Help_bundles_extra_cute_net\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h"
-            int: line 4898
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Equality checks endpoint kind, port and all address bytes, returning 1 when all match."
-            []char: sha256 "2c38ff7b0474f92ff65c05e11df1cfc672b4bbe07f18e119e1ee9ac0b3e6ef5a"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h"
+            int: line := 4898
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Equality checks endpoint kind, port and all address bytes, returning 1 when all match."
+                sha256 := "2c38ff7b0474f92ff65c05e11df1cfc672b4bbe07f18e119e1ee9ac0b3e6ef5a"
         upstream000:
-            []char: url "https://github.com/RandyGaul/cute_headers/tree/476d688d8cdcaf1c3890a106a6421849a29ed988"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/RandyGaul/cute_headers/tree/476d688d8cdcaf1c3890a106a6421849a29ed988"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char: url "https://codeload.github.com/RandyGaul/cute_headers/tar.gz/476d688d8cdcaf1c3890a106a6421849a29ed988"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://codeload.github.com/RandyGaul/cute_headers/tar.gz/476d688d8cdcaf1c3890a106a6421849a29ed988"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h"
-            int: line 4898
-            []char: kind "header_implementation"
-            []char: symbol "cn_endpoint_equals"
-            []char: sha256 "2c38ff7b0474f92ff65c05e11df1cfc672b4bbe07f18e119e1ee9ac0b3e6ef5a"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-4898"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-4898"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h"
+            int: line := 4898
+            []char:
+                kind := "header_implementation"
+                symbol := "cn_endpoint_equals"
+                sha256 := "2c38ff7b0474f92ff65c05e11df1cfc672b4bbe07f18e119e1ee9ac0b3e6ef5a"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-4898"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-4898"

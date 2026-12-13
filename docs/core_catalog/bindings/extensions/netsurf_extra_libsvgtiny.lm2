@@ -3,26 +3,24 @@ include: "<assert.h>" "<stdio.h>" "<string.h>" "<svgtiny.h>"
 
 SvgtinyNative:
     RgbCall:
-        int: red
-        int: green
-        int: blue
+        int: red green blue
         return: int
         run:
             return: c.svgtiny_RGB(red, green, blue)
     ---
     RgbCallSignature :: RgbCall
-    @RgbCallSignature: rgb RgbCall\run
+    @RgbCallSignature: rgb := RgbCall\run
     Svgtiny_OKCall:
         return: image\svg\libsvgtiny\svgtiny_code
         run:
             return: c.svgtiny_OK
     ---
     Svgtiny_OKCallSignature :: Svgtiny_OKCall
-    @Svgtiny_OKCallSignature: svgtiny_OK Svgtiny_OKCall\run
+    @Svgtiny_OKCallSignature: svgtiny_OK := Svgtiny_OKCall\run
     Svgtiny_PATH_MOVECall:
         return: int
         run:
             return: c.svgtiny_PATH_MOVE
     ---
     Svgtiny_PATH_MOVECallSignature :: Svgtiny_PATH_MOVECall
-    @Svgtiny_PATH_MOVECallSignature: svgtiny_PATH_MOVE Svgtiny_PATH_MOVECall\run
+    @Svgtiny_PATH_MOVECallSignature: svgtiny_PATH_MOVE := Svgtiny_PATH_MOVECall\run

@@ -39,6 +39,9 @@ TRANSITION_FIELDS = ['old_id', 'old_sha256', 'new_id', 'new_sha256', 'evidence',
                      'prior_doc', 'prior_kind', 'prior_block', 'prior_line', 'prior_revision',
                      'current_doc', 'current_kind', 'current_block', 'current_line']
 EXTRA_MARKDOWN = ('docs/spec/ARROW_EXAMPLES.md',)
+SOURCE_ROOTS = (Path('docs/spec/patterns'), Path('docs/spec/comparision'))
+# Old anchors and fixture IDs keep their original provenance across the move.
+OLD_COMPARISONS = SOURCE_ROOTS[0] / 'examples'
 CATALOGUE = Path('tests/doc_examples')
 
 
@@ -191,9 +194,8 @@ def in_scope(path: Path, patterns: Path):
 
 
 def input_paths(root: Path):
-    patterns = root / 'docs/spec/patterns'
-    paths = {path for path in patterns.rglob('*')
-             if path.is_file() and in_scope(path, patterns)}
+    paths = {path for folder in SOURCE_ROOTS for path in (root / folder).rglob('*')
+             if path.is_file() and in_scope(path, root / folder)}
     paths.update(root/relative for relative in EXTRA_MARKDOWN if (root/relative).is_file())
     return sorted(paths)
 
@@ -241,7 +243,10 @@ def load_path_map(path: Path | None):
 
 
 def remapped_doc(doc, mapping):
-    return mapping.get(doc, doc)
+    mapped = Path(mapping.get(doc, doc))
+    if mapped.is_relative_to(OLD_COMPARISONS):
+        mapped = SOURCE_ROOTS[1] / mapped.relative_to(OLD_COMPARISONS)
+    return mapped.as_posix()
 
 
 def removed_sources(root: Path):
@@ -285,7 +290,11 @@ def load_catalogue(root: Path):
 def source_id_prefix(place):
     if place['doc'] == 'docs/spec/ARROW_EXAMPLES.md':
         return 'ARROW_EXAMPLES'
-    relative = Path(place['doc'].removeprefix('docs/spec/patterns/'))
+    doc = Path(place['doc'])
+    if doc.is_relative_to(SOURCE_ROOTS[1]):
+        # Preserve the ID family for a new version of an existing example.
+        doc = OLD_COMPARISONS / doc.relative_to(SOURCE_ROOTS[1])
+    relative = doc.relative_to(SOURCE_ROOTS[0])
     return relative.with_suffix('').as_posix().replace('/', '__')
 
 
@@ -568,7 +577,7 @@ def merge(root: Path, baseline: Path, path_map, revision):
     receipt = {'format':'doc-examples-merge-v2','revision':revision,
                'project_layout':'LMX/docs/spec and LMX/tests/doc_examples; ROOT is LMX',
                'normalization':'CRLF/CR to LF; exactly one final LF; all other bytes, spaces and indentation preserved',
-               'scope':'all .lm3, non-package .lmx, and lmx-tagged Markdown fences under docs/spec/patterns, plus explicit docs/spec/ARROW_EXAMPLES.md',
+               'scope':'all .lm3, non-package .lmx, and lmx-tagged Markdown fences under docs/spec/patterns and docs/spec/comparision, plus explicit docs/spec/ARROW_EXAMPLES.md',
                'explicit_additional_markdown':list(EXTRA_MARKDOWN),
                'parser_execution':'NOT_RUN','build_execution':'NOT_RUN','runtime_execution':'NOT_RUN',
                'explicitly_removed_sources':len(removed), 'removed_sources_manifest':'removed_sources.json',
@@ -670,7 +679,7 @@ def site_inputs(root):
 def site_section(source):
     if 'negative' in source.parts:
         return 'negative'
-    if source.is_relative_to('docs/spec/patterns') or source.name == 'ARROW_EXAMPLES.md':
+    if any(source.is_relative_to(folder) for folder in SOURCE_ROOTS) or source.name == 'ARROW_EXAMPLES.md':
         return 'patterns'
     if source.suffix.lower() != '.md':
         return 'examples'

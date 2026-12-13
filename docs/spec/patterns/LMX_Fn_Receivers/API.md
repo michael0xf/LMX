@@ -162,9 +162,10 @@ Structure уже есть массив `@`. `(5; "x"; 1.5)` непосредст
 процедуру. Обе формы используют `FxToTokens` / `FxToTypes` без второй нормализации.
 
 ```lmx
-@: unary := `->`(int int)
-@: binary := (int -> int int)
-@: procedure := `->`(int void)
+@:
+    unary := `->`(int int)
+    binary := (int -> int int)
+    procedure := `->`(int void)
 f :: int -> int int
 ```
 

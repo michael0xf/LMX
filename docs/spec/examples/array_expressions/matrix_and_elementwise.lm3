@@ -7,26 +7,21 @@
 # and rank two; ordinary operators select scalar cells at maximum depth (explicit depth zero).
 
 MatrixExpression:
-    @: a
-    @: b
-    @: e
+    @: a b e
     return: @
     run:
         throws: copy(@`[*]`\throws) copy(@`+`\throws)
         return: a [*] b + e
 
 ElementwiseExpression:
-    @: a
-    @: b
-    @: e
+    @: a b e
     return: @
     run:
         throws: copy(@fuse\throws) copy(@`*`\throws) copy(@`+`\throws)
         return: fuse(a * b + e)
 
 SameCoordinates:
-    @: left
-    @: right
+    @: left right
     return: @
     run:
         throws: copy(@`=`\throws)

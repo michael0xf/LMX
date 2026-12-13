@@ -14,9 +14,7 @@
 
 ```lmx
 FxEqualFields:
-    @: first
-    @: second
-    @: same := 0
+    @: first second same := 0
     return: int
     equalFields:
         throws: copy(@FxThrows\predicate)
@@ -34,7 +32,7 @@ FxEqualFields:
 
 [Исходник](source/lmx/096_money_value_equality_implementation_generalized.lm3)
 
-Точные общие определения FxEqualFields из текущего ядра. Общий договор сохраняет явно указанные типы, контекст вызова и отказы.
+Точные общие определения FxEqualFields из текущего ядра. Общий договор сохраняет явно указанные типы, контекст вызова и отказы. Копия обновляется из единственного исходника; runtime LMX — NOT_RUN.
 
 ## Python
 
@@ -104,7 +102,7 @@ public readonly struct Money : IEquatable<Money> {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 266 |
+| LMX | 264 |
 | Python | 637 |
 | C# | 1037 |
 

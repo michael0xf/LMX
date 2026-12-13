@@ -6,55 +6,65 @@ code:
     channel:
         libcorrect:
             correct_convolutional:
-                []char: lmxType "correct_convolutional"
-                []char: cType "correct_convolutional"
-                []char: cRole "any"
-                []char: header "correct.h"
-                []char: binding "native_alias"
-                []char: component "channel_codes:libcorrect"
-                []char: target "LMX::correct|LMX::correct_fec"
-                []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "correct_convolutional"
+                    cType := "correct_convolutional"
+                    cRole := "any"
+                    header := "correct.h"
+                    binding := "native_alias"
+                    component := "channel_codes:libcorrect"
+                    target := "LMX::correct|LMX::correct_fec"
+                    source := "third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             correct_convolutional_polynomial_t:
-                []char: lmxType "correct_convolutional_polynomial_t"
-                []char: cType "correct_convolutional_polynomial_t"
-                []char: cRole "any"
-                []char: header "correct-sse.h|correct.h"
-                []char: binding "native_alias"
-                []char: component "channel_codes:libcorrect"
-                []char: target "LMX::correct|LMX::correct_fec"
-                []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct-sse.h|third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "correct_convolutional_polynomial_t"
+                    cType := "correct_convolutional_polynomial_t"
+                    cRole := "any"
+                    header := "correct-sse.h|correct.h"
+                    binding := "native_alias"
+                    component := "channel_codes:libcorrect"
+                    target := "LMX::correct|LMX::correct_fec"
+                    source := "third_party/lmx_c99_compact/vendor/libcorrect/include/correct-sse.h|third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             correct_convolutional_soft_t:
-                []char: lmxType "correct_convolutional_soft_t"
-                []char: cType "correct_convolutional_soft_t"
-                []char: cRole "any"
-                []char: header "correct-sse.h|correct.h"
-                []char: binding "native_alias"
-                []char: component "channel_codes:libcorrect"
-                []char: target "LMX::correct|LMX::correct_fec"
-                []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct-sse.h|third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "correct_convolutional_soft_t"
+                    cType := "correct_convolutional_soft_t"
+                    cRole := "any"
+                    header := "correct-sse.h|correct.h"
+                    binding := "native_alias"
+                    component := "channel_codes:libcorrect"
+                    target := "LMX::correct|LMX::correct_fec"
+                    source := "third_party/lmx_c99_compact/vendor/libcorrect/include/correct-sse.h|third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             correct_convolutional_sse:
-                []char: lmxType "correct_convolutional_sse"
-                []char: cType "correct_convolutional_sse"
-                []char: cRole "any"
-                []char: header "correct-sse.h"
-                []char: binding "native_alias"
-                []char: component "channel_codes:libcorrect"
-                []char: target "LMX::correct|LMX::correct_fec"
-                []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct-sse.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "correct_convolutional_sse"
+                    cType := "correct_convolutional_sse"
+                    cRole := "any"
+                    header := "correct-sse.h"
+                    binding := "native_alias"
+                    component := "channel_codes:libcorrect"
+                    target := "LMX::correct|LMX::correct_fec"
+                    source := "third_party/lmx_c99_compact/vendor/libcorrect/include/correct-sse.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             correct_reed_solomon:
-                []char: lmxType "correct_reed_solomon"
-                []char: cType "correct_reed_solomon"
-                []char: cRole "any"
-                []char: header "correct.h"
-                []char: binding "native_alias"
-                []char: component "channel_codes:libcorrect"
-                []char: target "LMX::correct|LMX::correct_fec"
-                []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "correct_reed_solomon"
+                    cType := "correct_reed_solomon"
+                    cRole := "any"
+                    header := "correct.h"
+                    binding := "native_alias"
+                    component := "channel_codes:libcorrect"
+                    target := "LMX::correct|LMX::correct_fec"
+                    source := "third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             int:
                 num_decoded_bits_to_ref_:
                     int: num_decoded_bits
@@ -86,11 +96,7 @@ code:
             ---
             mixed_int_int_int_int_int_uint:
                 symbol_size_primitive_polynomial_first_consecutive_root_root_gap_num_9c30fa95245a:
-                    int: symbol_size
-                    int: primitive_polynomial
-                    int: first_consecutive_root
-                    int: root_gap
-                    int: number_roots
+                    int: symbol_size primitive_polynomial first_consecutive_root root_gap number_roots
                     uint: pad
                     return: @
                     # Arguments:
@@ -210,8 +216,7 @@ code:
                 vit_decoded_n_decoded_bits__mystery_to_int:
                     @: vit
                     @uchar: decoded
-                    uint: n_decoded_bits
-                    uint: _mystery
+                    uint: n_decoded_bits _mystery
                     return: int
                     # Arguments:
                     #   vit (void *): Viterbi compatibility state with the convolutional decoder and buffered decoded bytes.
@@ -460,8 +465,7 @@ code:
             ---
             mixed_size_t_size_t_ref_const_correct_convolutional_polynomial_t:
                 inv_rate_order_poly_to_ref_correct_convolutional:
-                    size_t: inv_rate
-                    size_t: order
+                    size_t: inv_rate order
                     const: @correct_convolutional_polynomial_t: poly
                     return: @correct_convolutional
                     # Arguments:
@@ -477,8 +481,7 @@ code:
                         return: c.correct_convolutional_create(inv_rate order poly)
                 ---
                 rate_order_poly_to_ref_correct_convolutional_sse:
-                    size_t: rate
-                    size_t: order
+                    size_t: rate order
                     const: @correct_convolutional_polynomial_t: poly
                     return: @correct_convolutional_sse
                     # Arguments:
@@ -495,8 +498,7 @@ code:
             mixed_uint16_t_uint8_t_uint8_t_size_t:
                 primitive_polynomial_first_consecutive_root_generator_root_gap_num_r_f012265e5da1:
                     uint16_t: primitive_polynomial
-                    uint8_t: first_consecutive_root
-                    uint8_t: generator_root_gap
+                    uint8_t: first_consecutive_root generator_root_gap
                     size_t: num_roots
                     return: @correct_reed_solomon
                     # Arguments:
@@ -615,10 +617,11 @@ code:
             libcorrect_ref_correct_convolutional_sse_conv_to_void :: code\channel\libcorrect\ref_correct_convolutional_sse\conv_to_void
             libcorrect_ref_correct_reed_solomon_rs_to_void :: code\channel\libcorrect\ref_correct_reed_solomon\rs_to_void
             libcorrect_uint_x_to_int :: code\channel\libcorrect\uint\x_to_int
-            @libcorrect_mixed_ref__ref_uchar_uint_uint_vit_decoded_n_decoded_bits__mystery_to_int: chainback_viterbi27 := code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int\chainback_viterbi27
-            @libcorrect_mixed_ref__ref_uchar_uint_uint_vit_decoded_n_decoded_bits__mystery_to_int: chainback_viterbi29 := code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int\chainback_viterbi29
-            @libcorrect_mixed_ref__ref_uchar_uint_uint_vit_decoded_n_decoded_bits__mystery_to_int: chainback_viterbi39 := code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int\chainback_viterbi39
-            @libcorrect_mixed_ref__ref_uchar_uint_uint_vit_decoded_n_decoded_bits__mystery_to_int: chainback_viterbi615 := code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int\chainback_viterbi615
+            @libcorrect_mixed_ref__ref_uchar_uint_uint_vit_decoded_n_decoded_bits__mystery_to_int:
+                chainback_viterbi27 := code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int\chainback_viterbi27
+                chainback_viterbi29 := code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int\chainback_viterbi29
+                chainback_viterbi39 := code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int\chainback_viterbi39
+                chainback_viterbi615 := code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int\chainback_viterbi615
             @libcorrect_mixed_size_t_size_t_ref_const_correct_convolutional_polyn_aa87cbaecb6a: correct_convolutional_create := code\channel\libcorrect\mixed_size_t_size_t_ref_const_correct_convolutional_polynomial_t\inv_rate_order_poly_to_ref_correct_convolutional\correct_convolutional_create
             @libcorrect_mixed_ref_correct_convolutional_const_uint8_t_ptr_size_t_856414895d62: correct_convolutional_decode := code\channel\libcorrect\mixed_ref_correct_convolutional_const_uint8_t_ptr_size_t_ref_uint8_t\conv_encoded_num_encoded_bits_msg_to_native_ssize_t\correct_convolutional_decode
             @libcorrect_mixed_ref_correct_convolutional_ref_const_correct_convolu_f5e53ca39be0: correct_convolutional_decode_soft := code\channel\libcorrect\mixed_ref_correct_convolutional_ref_const_correct_convolutional_soft_fcf530b3b8ef\conv_encoded_num_encoded_bits_msg_to_native_ssize_t\correct_convolutional_decode_soft
@@ -636,31 +639,37 @@ code:
             @libcorrect_mixed_ref_correct_reed_solomon_const_uint8_t_ptr_size_t_c_ea3151bdf4f6: correct_reed_solomon_decode_with_erasures := code\channel\libcorrect\mixed_ref_correct_reed_solomon_const_uint8_t_ptr_size_t_const_uint8_07cff7e5b492\rs_encoded_encoded_length_erasure_locations_erasure_length_msg_to_native_ssize_t\correct_reed_solomon_decode_with_erasures
             @libcorrect_ref_correct_reed_solomon_rs_to_void: correct_reed_solomon_destroy := code\channel\libcorrect\ref_correct_reed_solomon\rs_to_void\correct_reed_solomon_destroy
             @libcorrect_mixed_ref_correct_reed_solomon_const_uint8_t_ptr_size_t_r_58268850c8ab: correct_reed_solomon_encode := code\channel\libcorrect\mixed_ref_correct_reed_solomon_const_uint8_t_ptr_size_t_ref_uint8_t\rs_msg_msg_length_encoded_to_native_ssize_t\correct_reed_solomon_encode
-            @libcorrect_int_num_decoded_bits_to_ref_: create_viterbi27 := code\channel\libcorrect\int\num_decoded_bits_to_ref_\create_viterbi27
-            @libcorrect_int_num_decoded_bits_to_ref_: create_viterbi29 := code\channel\libcorrect\int\num_decoded_bits_to_ref_\create_viterbi29
-            @libcorrect_int_num_decoded_bits_to_ref_: create_viterbi39 := code\channel\libcorrect\int\num_decoded_bits_to_ref_\create_viterbi39
-            @libcorrect_int_num_decoded_bits_to_ref_: create_viterbi615 := code\channel\libcorrect\int\num_decoded_bits_to_ref_\create_viterbi615
+            @libcorrect_int_num_decoded_bits_to_ref_:
+                create_viterbi27 := code\channel\libcorrect\int\num_decoded_bits_to_ref_\create_viterbi27
+                create_viterbi29 := code\channel\libcorrect\int\num_decoded_bits_to_ref_\create_viterbi29
+                create_viterbi39 := code\channel\libcorrect\int\num_decoded_bits_to_ref_\create_viterbi39
+                create_viterbi615 := code\channel\libcorrect\int\num_decoded_bits_to_ref_\create_viterbi615
             @libcorrect_mixed_ref__ref_uchar_ref_int_int_rs_block_erasure_locatio_751be9fb97a3: decode_rs_char := code\channel\libcorrect\mixed_ref__ref_uchar_ref_int_int\rs_block_erasure_locations_num_erasures_to_void\decode_rs_char
-            @libcorrect_ref__vit_to_void: delete_viterbi27 := code\channel\libcorrect\ref_\vit_to_void\delete_viterbi27
-            @libcorrect_ref__vit_to_void: delete_viterbi29 := code\channel\libcorrect\ref_\vit_to_void\delete_viterbi29
-            @libcorrect_ref__vit_to_void: delete_viterbi39 := code\channel\libcorrect\ref_\vit_to_void\delete_viterbi39
-            @libcorrect_ref__vit_to_void: delete_viterbi615 := code\channel\libcorrect\ref_\vit_to_void\delete_viterbi615
+            @libcorrect_ref__vit_to_void:
+                delete_viterbi27 := code\channel\libcorrect\ref_\vit_to_void\delete_viterbi27
+                delete_viterbi29 := code\channel\libcorrect\ref_\vit_to_void\delete_viterbi29
+                delete_viterbi39 := code\channel\libcorrect\ref_\vit_to_void\delete_viterbi39
+                delete_viterbi615 := code\channel\libcorrect\ref_\vit_to_void\delete_viterbi615
             @libcorrect_mixed_ref__const_uchar_ptr_ref_uchar_rs_msg_parity_to_void: encode_rs_char := code\channel\libcorrect\mixed_ref__const_uchar_ptr_ref_uchar\rs_msg_parity_to_void\encode_rs_char
             @libcorrect_ref__rs_to_void: free_rs_char := code\channel\libcorrect\ref_\rs_to_void\free_rs_char
             @libcorrect_mixed_int_int_int_int_int_uint_symbol_size_primitive_poly_683cc1605642: init_rs_char := code\channel\libcorrect\mixed_int_int_int_int_int_uint\symbol_size_primitive_polynomial_first_consecutive_root_root_gap_num_9c30fa95245a\init_rs_char
-            @libcorrect_mixed_ref__int_vit__mystery_to_int: init_viterbi27 := code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int\init_viterbi27
-            @libcorrect_mixed_ref__int_vit__mystery_to_int: init_viterbi29 := code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int\init_viterbi29
-            @libcorrect_mixed_ref__int_vit__mystery_to_int: init_viterbi39 := code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int\init_viterbi39
-            @libcorrect_mixed_ref__int_vit__mystery_to_int: init_viterbi615 := code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int\init_viterbi615
+            @libcorrect_mixed_ref__int_vit__mystery_to_int:
+                init_viterbi27 := code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int\init_viterbi27
+                init_viterbi29 := code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int\init_viterbi29
+                init_viterbi39 := code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int\init_viterbi39
+                init_viterbi615 := code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int\init_viterbi615
             @libcorrect_uint_x_to_int: parity := code\channel\libcorrect\uint\x_to_int\parity
-            @libcorrect_mixed_ref__ref_uchar_int_vit_encoded_soft_n_encoded_groups_to_int: update_viterbi27_blk := code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int\update_viterbi27_blk
-            @libcorrect_mixed_ref__ref_uchar_int_vit_encoded_soft_n_encoded_groups_to_int: update_viterbi29_blk := code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int\update_viterbi29_blk
-            @libcorrect_mixed_ref__ref_uchar_int_vit_encoded_soft_n_encoded_groups_to_int: update_viterbi39_blk := code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int\update_viterbi39_blk
-            @libcorrect_mixed_ref__ref_uchar_int_vit_encoded_soft_n_encoded_groups_to_int: update_viterbi615_blk := code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int\update_viterbi615_blk
-        @code\channel\libcorrect\libcorrect_mixed_ref__ref_uchar_uint_uint_vit_decoded_n_decoded_bits__mystery_to_int: chainback_viterbi27 := code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int\chainback_viterbi27
-        @code\channel\libcorrect\libcorrect_mixed_ref__ref_uchar_uint_uint_vit_decoded_n_decoded_bits__mystery_to_int: chainback_viterbi29 := code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int\chainback_viterbi29
-        @code\channel\libcorrect\libcorrect_mixed_ref__ref_uchar_uint_uint_vit_decoded_n_decoded_bits__mystery_to_int: chainback_viterbi39 := code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int\chainback_viterbi39
-        @code\channel\libcorrect\libcorrect_mixed_ref__ref_uchar_uint_uint_vit_decoded_n_decoded_bits__mystery_to_int: chainback_viterbi615 := code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int\chainback_viterbi615
+            @libcorrect_mixed_ref__ref_uchar_int_vit_encoded_soft_n_encoded_groups_to_int:
+                update_viterbi27_blk := code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int\update_viterbi27_blk
+                update_viterbi29_blk := code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int\update_viterbi29_blk
+                update_viterbi39_blk := code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int\update_viterbi39_blk
+                update_viterbi615_blk := code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int\update_viterbi615_blk
+        ---
+        @code\channel\libcorrect\libcorrect_mixed_ref__ref_uchar_uint_uint_vit_decoded_n_decoded_bits__mystery_to_int:
+            chainback_viterbi27 := code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int\chainback_viterbi27
+            chainback_viterbi29 := code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int\chainback_viterbi29
+            chainback_viterbi39 := code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int\chainback_viterbi39
+            chainback_viterbi615 := code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int\chainback_viterbi615
         @code\channel\libcorrect\libcorrect_mixed_size_t_size_t_ref_const_correct_convolutional_polyn_aa87cbaecb6a: correct_convolutional_create := code\channel\libcorrect\mixed_size_t_size_t_ref_const_correct_convolutional_polynomial_t\inv_rate_order_poly_to_ref_correct_convolutional\correct_convolutional_create
         @code\channel\libcorrect\libcorrect_mixed_ref_correct_convolutional_const_uint8_t_ptr_size_t_856414895d62: correct_convolutional_decode := code\channel\libcorrect\mixed_ref_correct_convolutional_const_uint8_t_ptr_size_t_ref_uint8_t\conv_encoded_num_encoded_bits_msg_to_native_ssize_t\correct_convolutional_decode
         @code\channel\libcorrect\libcorrect_mixed_ref_correct_convolutional_ref_const_correct_convolu_f5e53ca39be0: correct_convolutional_decode_soft := code\channel\libcorrect\mixed_ref_correct_convolutional_ref_const_correct_convolutional_soft_fcf530b3b8ef\conv_encoded_num_encoded_bits_msg_to_native_ssize_t\correct_convolutional_decode_soft
@@ -678,139 +687,166 @@ code:
         @code\channel\libcorrect\libcorrect_mixed_ref_correct_reed_solomon_const_uint8_t_ptr_size_t_c_ea3151bdf4f6: correct_reed_solomon_decode_with_erasures := code\channel\libcorrect\mixed_ref_correct_reed_solomon_const_uint8_t_ptr_size_t_const_uint8_07cff7e5b492\rs_encoded_encoded_length_erasure_locations_erasure_length_msg_to_native_ssize_t\correct_reed_solomon_decode_with_erasures
         @code\channel\libcorrect\libcorrect_ref_correct_reed_solomon_rs_to_void: correct_reed_solomon_destroy := code\channel\libcorrect\ref_correct_reed_solomon\rs_to_void\correct_reed_solomon_destroy
         @code\channel\libcorrect\libcorrect_mixed_ref_correct_reed_solomon_const_uint8_t_ptr_size_t_r_58268850c8ab: correct_reed_solomon_encode := code\channel\libcorrect\mixed_ref_correct_reed_solomon_const_uint8_t_ptr_size_t_ref_uint8_t\rs_msg_msg_length_encoded_to_native_ssize_t\correct_reed_solomon_encode
-        @code\channel\libcorrect\libcorrect_int_num_decoded_bits_to_ref_: create_viterbi27 := code\channel\libcorrect\int\num_decoded_bits_to_ref_\create_viterbi27
-        @code\channel\libcorrect\libcorrect_int_num_decoded_bits_to_ref_: create_viterbi29 := code\channel\libcorrect\int\num_decoded_bits_to_ref_\create_viterbi29
-        @code\channel\libcorrect\libcorrect_int_num_decoded_bits_to_ref_: create_viterbi39 := code\channel\libcorrect\int\num_decoded_bits_to_ref_\create_viterbi39
-        @code\channel\libcorrect\libcorrect_int_num_decoded_bits_to_ref_: create_viterbi615 := code\channel\libcorrect\int\num_decoded_bits_to_ref_\create_viterbi615
+        @code\channel\libcorrect\libcorrect_int_num_decoded_bits_to_ref_:
+            create_viterbi27 := code\channel\libcorrect\int\num_decoded_bits_to_ref_\create_viterbi27
+            create_viterbi29 := code\channel\libcorrect\int\num_decoded_bits_to_ref_\create_viterbi29
+            create_viterbi39 := code\channel\libcorrect\int\num_decoded_bits_to_ref_\create_viterbi39
+            create_viterbi615 := code\channel\libcorrect\int\num_decoded_bits_to_ref_\create_viterbi615
         @code\channel\libcorrect\libcorrect_mixed_ref__ref_uchar_ref_int_int_rs_block_erasure_locatio_751be9fb97a3: decode_rs_char := code\channel\libcorrect\mixed_ref__ref_uchar_ref_int_int\rs_block_erasure_locations_num_erasures_to_void\decode_rs_char
-        @code\channel\libcorrect\libcorrect_ref__vit_to_void: delete_viterbi27 := code\channel\libcorrect\ref_\vit_to_void\delete_viterbi27
-        @code\channel\libcorrect\libcorrect_ref__vit_to_void: delete_viterbi29 := code\channel\libcorrect\ref_\vit_to_void\delete_viterbi29
-        @code\channel\libcorrect\libcorrect_ref__vit_to_void: delete_viterbi39 := code\channel\libcorrect\ref_\vit_to_void\delete_viterbi39
-        @code\channel\libcorrect\libcorrect_ref__vit_to_void: delete_viterbi615 := code\channel\libcorrect\ref_\vit_to_void\delete_viterbi615
+        @code\channel\libcorrect\libcorrect_ref__vit_to_void:
+            delete_viterbi27 := code\channel\libcorrect\ref_\vit_to_void\delete_viterbi27
+            delete_viterbi29 := code\channel\libcorrect\ref_\vit_to_void\delete_viterbi29
+            delete_viterbi39 := code\channel\libcorrect\ref_\vit_to_void\delete_viterbi39
+            delete_viterbi615 := code\channel\libcorrect\ref_\vit_to_void\delete_viterbi615
         @code\channel\libcorrect\libcorrect_mixed_ref__const_uchar_ptr_ref_uchar_rs_msg_parity_to_void: encode_rs_char := code\channel\libcorrect\mixed_ref__const_uchar_ptr_ref_uchar\rs_msg_parity_to_void\encode_rs_char
         @code\channel\libcorrect\libcorrect_ref__rs_to_void: free_rs_char := code\channel\libcorrect\ref_\rs_to_void\free_rs_char
         @code\channel\libcorrect\libcorrect_mixed_int_int_int_int_int_uint_symbol_size_primitive_poly_683cc1605642: init_rs_char := code\channel\libcorrect\mixed_int_int_int_int_int_uint\symbol_size_primitive_polynomial_first_consecutive_root_root_gap_num_9c30fa95245a\init_rs_char
-        @code\channel\libcorrect\libcorrect_mixed_ref__int_vit__mystery_to_int: init_viterbi27 := code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int\init_viterbi27
-        @code\channel\libcorrect\libcorrect_mixed_ref__int_vit__mystery_to_int: init_viterbi29 := code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int\init_viterbi29
-        @code\channel\libcorrect\libcorrect_mixed_ref__int_vit__mystery_to_int: init_viterbi39 := code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int\init_viterbi39
-        @code\channel\libcorrect\libcorrect_mixed_ref__int_vit__mystery_to_int: init_viterbi615 := code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int\init_viterbi615
+        @code\channel\libcorrect\libcorrect_mixed_ref__int_vit__mystery_to_int:
+            init_viterbi27 := code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int\init_viterbi27
+            init_viterbi29 := code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int\init_viterbi29
+            init_viterbi39 := code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int\init_viterbi39
+            init_viterbi615 := code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int\init_viterbi615
         @code\channel\libcorrect\libcorrect_uint_x_to_int: parity := code\channel\libcorrect\uint\x_to_int\parity
-        @code\channel\libcorrect\libcorrect_mixed_ref__ref_uchar_int_vit_encoded_soft_n_encoded_groups_to_int: update_viterbi27_blk := code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int\update_viterbi27_blk
-        @code\channel\libcorrect\libcorrect_mixed_ref__ref_uchar_int_vit_encoded_soft_n_encoded_groups_to_int: update_viterbi29_blk := code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int\update_viterbi29_blk
-        @code\channel\libcorrect\libcorrect_mixed_ref__ref_uchar_int_vit_encoded_soft_n_encoded_groups_to_int: update_viterbi39_blk := code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int\update_viterbi39_blk
-        @code\channel\libcorrect\libcorrect_mixed_ref__ref_uchar_int_vit_encoded_soft_n_encoded_groups_to_int: update_viterbi615_blk := code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int\update_viterbi615_blk
+        @code\channel\libcorrect\libcorrect_mixed_ref__ref_uchar_int_vit_encoded_soft_n_encoded_groups_to_int:
+            update_viterbi27_blk := code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int\update_viterbi27_blk
+            update_viterbi29_blk := code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int\update_viterbi29_blk
+            update_viterbi39_blk := code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int\update_viterbi39_blk
+            update_viterbi615_blk := code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int\update_viterbi615_blk
+    ---
     jit:
         sljit:
             SLJIT_API_FUNC_ATTRIBUTE_const_char:
-                []char: lmxType "SLJIT_API_FUNC_ATTRIBUTE_const_char"
-                []char: cType "SLJIT_API_FUNC_ATTRIBUTE const char"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SLJIT_API_FUNC_ATTRIBUTE_const_char"
+                    cType := "SLJIT_API_FUNC_ATTRIBUTE const char"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
-                []char: lmxType "SLJIT_API_FUNC_ATTRIBUTE_sljit_s32"
-                []char: cType "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SLJIT_API_FUNC_ATTRIBUTE_sljit_s32"
+                    cType := "SLJIT_API_FUNC_ATTRIBUTE sljit_s32"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SLJIT_API_FUNC_ATTRIBUTE_sljit_u8_ptr_SLJIT_FUNC:
-                []char: lmxType "SLJIT_API_FUNC_ATTRIBUTE_sljit_u8_ptr_SLJIT_FUNC"
-                []char: cType "SLJIT_API_FUNC_ATTRIBUTE sljit_u8 * SLJIT_FUNC"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SLJIT_API_FUNC_ATTRIBUTE_sljit_u8_ptr_SLJIT_FUNC"
+                    cType := "SLJIT_API_FUNC_ATTRIBUTE sljit_u8 * SLJIT_FUNC"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SLJIT_API_FUNC_ATTRIBUTE_sljit_uw:
-                []char: lmxType "SLJIT_API_FUNC_ATTRIBUTE_sljit_uw"
-                []char: cType "SLJIT_API_FUNC_ATTRIBUTE sljit_uw"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SLJIT_API_FUNC_ATTRIBUTE_sljit_uw"
+                    cType := "SLJIT_API_FUNC_ATTRIBUTE sljit_uw"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_compiler:
-                []char: lmxType "SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_compiler"
-                []char: cType "SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_compiler"
+                    cType := "SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_const:
-                []char: lmxType "SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_const"
-                []char: cType "SLJIT_API_FUNC_ATTRIBUTE struct sljit_const"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_const"
+                    cType := "SLJIT_API_FUNC_ATTRIBUTE struct sljit_const"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump:
-                []char: lmxType "SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump"
-                []char: cType "SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump"
+                    cType := "SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label:
-                []char: lmxType "SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label"
-                []char: cType "SLJIT_API_FUNC_ATTRIBUTE struct sljit_label"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label"
+                    cType := "SLJIT_API_FUNC_ATTRIBUTE struct sljit_label"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_stack_ptr_SLJIT_FUNC:
-                []char: lmxType "SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_stack_ptr_SLJIT_FUNC"
-                []char: cType "SLJIT_API_FUNC_ATTRIBUTE struct sljit_stack * SLJIT_FUNC"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_stack_ptr_SLJIT_FUNC"
+                    cType := "SLJIT_API_FUNC_ATTRIBUTE struct sljit_stack * SLJIT_FUNC"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SLJIT_API_FUNC_ATTRIBUTE_void:
-                []char: lmxType "SLJIT_API_FUNC_ATTRIBUTE_void"
-                []char: cType "SLJIT_API_FUNC_ATTRIBUTE void"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SLJIT_API_FUNC_ATTRIBUTE_void"
+                    cType := "SLJIT_API_FUNC_ATTRIBUTE void"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SLJIT_API_FUNC_ATTRIBUTE_void_SLJIT_FUNC:
-                []char: lmxType "SLJIT_API_FUNC_ATTRIBUTE_void_SLJIT_FUNC"
-                []char: cType "SLJIT_API_FUNC_ATTRIBUTE void SLJIT_FUNC"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SLJIT_API_FUNC_ATTRIBUTE_void_SLJIT_FUNC"
+                    cType := "SLJIT_API_FUNC_ATTRIBUTE void SLJIT_FUNC"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             mixed_ref_ref__ref_struct_sljit_function_context_sljit_uw_sljit_set_9239055baf82:
                 func_ptr_context_addr_func_to_SLJIT_API_FUNC_ATTRIBUTE_void:
                     @@: func_ptr
@@ -1029,8 +1065,7 @@ code:
             mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32:
                 compiler_type_arg_types_to_ref_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: type
-                    sljit_s32: arg_types
+                    sljit_s32: type arg_types
                     return: @SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump
                     # Arguments:
                     #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
@@ -1047,9 +1082,7 @@ code:
             mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32:
                 compiler_op_dst_reg_mem_reg_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: op
-                    sljit_s32: dst_reg
-                    sljit_s32: mem_reg
+                    sljit_s32: op dst_reg mem_reg
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
                     #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
@@ -1066,9 +1099,7 @@ code:
                 ---
                 compiler_op_freg_reg_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: op
-                    sljit_s32: freg
-                    sljit_s32: reg
+                    sljit_s32: op freg reg
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
                     #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
@@ -1083,9 +1114,7 @@ code:
             mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_6208dad6a30e:
                 compiler_op_dst_freg_src1_src1w_src2_src2w_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: op
-                    sljit_s32: dst_freg
-                    sljit_s32: src1
+                    sljit_s32: op dst_freg src1
                     sljit_sw: src1w
                     sljit_s32: src2
                     sljit_sw: src2w
@@ -1105,9 +1134,7 @@ code:
                 ---
                 compiler_op_dst_reg_src1_src1w_src2_src2w_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: op
-                    sljit_s32: dst_reg
-                    sljit_s32: src1
+                    sljit_s32: op dst_reg src1
                     sljit_sw: src1w
                     sljit_s32: src2
                     sljit_sw: src2w
@@ -1128,11 +1155,7 @@ code:
             mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_86fb6e843b63:
                 compiler_op_dst_reg_src1_reg_src2_reg_src3_src3w_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: op
-                    sljit_s32: dst_reg
-                    sljit_s32: src1_reg
-                    sljit_s32: src2_reg
-                    sljit_s32: src3
+                    sljit_s32: op dst_reg src1_reg src2_reg src3
                     sljit_sw: src3w
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
@@ -1152,10 +1175,7 @@ code:
             mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_s32:
                 compiler_op_src_reg_mem_reg_temp_reg_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: op
-                    sljit_s32: src_reg
-                    sljit_s32: mem_reg
-                    sljit_s32: temp_reg
+                    sljit_s32: op src_reg mem_reg temp_reg
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
                     #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
@@ -1172,10 +1192,7 @@ code:
                 ---
                 compiler_type_vreg_src_src_lane_index_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: type
-                    sljit_s32: vreg
-                    sljit_s32: src
-                    sljit_s32: src_lane_index
+                    sljit_s32: type vreg src src_lane_index
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
                     #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
@@ -1191,11 +1208,7 @@ code:
             mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_s32_sljit_s32:
                 compiler_options_arg_types_scratches_saveds_local_size_to_SLJIT_API_208123c3f2dd:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: options
-                    sljit_s32: arg_types
-                    sljit_s32: scratches
-                    sljit_s32: saveds
-                    sljit_s32: local_size
+                    sljit_s32: options arg_types scratches saveds local_size
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
                     #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
@@ -1228,10 +1241,7 @@ code:
             mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_s32_sljit_sw:
                 compiler_type_dst_vreg_src1_vreg_src2_src2w_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: type
-                    sljit_s32: dst_vreg
-                    sljit_s32: src1_vreg
-                    sljit_s32: src2
+                    sljit_s32: type dst_vreg src1_vreg src2
                     sljit_sw: src2w
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
@@ -1248,10 +1258,7 @@ code:
                 ---
                 compiler_type_vreg_lane_index_srcdst_srcdstw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: type
-                    sljit_s32: vreg
-                    sljit_s32: lane_index
-                    sljit_s32: srcdst
+                    sljit_s32: type vreg lane_index srcdst
                     sljit_sw: srcdstw
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
@@ -1270,9 +1277,7 @@ code:
             mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_sw:
                 compiler_type_arg_types_src_srcw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: type
-                    sljit_s32: arg_types
-                    sljit_s32: src
+                    sljit_s32: type arg_types src
                     sljit_sw: srcw
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
@@ -1292,9 +1297,7 @@ code:
                 ---
                 compiler_type_freg_mem_memw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: type
-                    sljit_s32: freg
-                    sljit_s32: mem
+                    sljit_s32: type freg mem
                     sljit_sw: memw
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
@@ -1320,9 +1323,7 @@ code:
                 ---
                 compiler_type_reg_mem_memw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: type
-                    sljit_s32: reg
-                    sljit_s32: mem
+                    sljit_s32: type reg mem
                     sljit_sw: memw
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
@@ -1350,9 +1351,7 @@ code:
                 ---
                 compiler_type_vreg_dst_dstw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: type
-                    sljit_s32: vreg
-                    sljit_s32: dst
+                    sljit_s32: type vreg dst
                     sljit_sw: dstw
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
@@ -1368,9 +1367,7 @@ code:
                 ---
                 compiler_type_vreg_src_srcw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: type
-                    sljit_s32: vreg
-                    sljit_s32: src
+                    sljit_s32: type vreg src
                     sljit_sw: srcw
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
@@ -1397,9 +1394,7 @@ code:
                 ---
                 compiler_type_vreg_srcdst_srcdstw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: type
-                    sljit_s32: vreg
-                    sljit_s32: srcdst
+                    sljit_s32: type vreg srcdst
                     sljit_sw: srcdstw
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
@@ -1416,9 +1411,7 @@ code:
             mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_sw_sljit_s32:
                 compiler_type_dst_freg_src1_src1w_src2_freg_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: type
-                    sljit_s32: dst_freg
-                    sljit_s32: src1
+                    sljit_s32: type dst_freg src1
                     sljit_sw: src1w
                     sljit_s32: src2_freg
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
@@ -1438,9 +1431,7 @@ code:
                 ---
                 compiler_type_dst_reg_src1_src1w_src2_reg_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: type
-                    sljit_s32: dst_reg
-                    sljit_s32: src1
+                    sljit_s32: type dst_reg src1
                     sljit_sw: src1w
                     sljit_s32: src2_reg
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
@@ -1461,8 +1452,7 @@ code:
             mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw:
                 compiler_op_dst_dstw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: op
-                    sljit_s32: dst
+                    sljit_s32: op dst
                     sljit_sw: dstw
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
@@ -1478,8 +1468,7 @@ code:
                 ---
                 compiler_op_dst_dstw_to_ref_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: op
-                    sljit_s32: dst
+                    sljit_s32: op dst
                     sljit_sw: dstw
                     return: @SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump
                     # Arguments:
@@ -1494,8 +1483,7 @@ code:
                 ---
                 compiler_op_src_srcw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: op
-                    sljit_s32: src
+                    sljit_s32: op src
                     sljit_sw: srcw
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
@@ -1520,8 +1508,7 @@ code:
                 ---
                 compiler_type_src_srcw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: type
-                    sljit_s32: src
+                    sljit_s32: type src
                     sljit_sw: srcw
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
@@ -1538,8 +1525,7 @@ code:
             mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_sljit_s32:
                 compiler_op_dst_dstw_type_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: op
-                    sljit_s32: dst
+                    sljit_s32: op dst
                     sljit_sw: dstw
                     sljit_s32: type
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
@@ -1559,8 +1545,7 @@ code:
             mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_sljit_s32_sljit_sw:
                 compiler_op_dst_dstw_src_srcw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: op
-                    sljit_s32: dst
+                    sljit_s32: op dst
                     sljit_sw: dstw
                     sljit_s32: src
                     sljit_sw: srcw
@@ -1592,8 +1577,7 @@ code:
                 ---
                 compiler_op_src1_src1w_src2_src2w_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: op
-                    sljit_s32: src1
+                    sljit_s32: op src1
                     sljit_sw: src1w
                     sljit_s32: src2
                     sljit_sw: src2w
@@ -1612,8 +1596,7 @@ code:
                 ---
                 compiler_type_src1_src1w_src2_src2w_to_ref_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: type
-                    sljit_s32: src1
+                    sljit_s32: type src1
                     sljit_sw: src1w
                     sljit_s32: src2
                     sljit_sw: src2w
@@ -1650,14 +1633,12 @@ code:
             mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_sljit_s_8c2f376e348b:
                 compiler_op_dst_dstw_src1_src1w_src2_src2w_shift_arg_to_SLJIT_API_FU_c60456455362:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: op
-                    sljit_s32: dst
+                    sljit_s32: op dst
                     sljit_sw: dstw
                     sljit_s32: src1
                     sljit_sw: src1w
                     sljit_s32: src2
-                    sljit_sw: src2w
-                    sljit_sw: shift_arg
+                    sljit_sw: src2w shift_arg
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
                     #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
@@ -1677,8 +1658,7 @@ code:
             mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_sljit_s_e63c2670aead:
                 compiler_op_dst_dstw_src1_src1w_src2_src2w_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: op
-                    sljit_s32: dst
+                    sljit_s32: op dst
                     sljit_sw: dstw
                     sljit_s32: src1
                     sljit_sw: src1w
@@ -1715,8 +1695,7 @@ code:
                 ---
                 compiler_op_dst_dstw_src1_src1w_src2_src2w_to_ref_SLJIT_API_FUNC_ATT_b98921e2f7e0:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: op
-                    sljit_s32: dst
+                    sljit_s32: op dst
                     sljit_sw: dstw
                     sljit_s32: src1
                     sljit_sw: src1w
@@ -1743,10 +1722,8 @@ code:
             mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_sljit_sw:
                 compiler_op_dst_dstw_init_value_to_ref_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_const:
                     @struct_sljit_compiler: compiler
-                    sljit_s32: op
-                    sljit_s32: dst
-                    sljit_sw: dstw
-                    sljit_sw: init_value
+                    sljit_s32: op dst
+                    sljit_sw: dstw init_value
                     return: @SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_const
                     # Arguments:
                     #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
@@ -1782,8 +1759,7 @@ code:
                 compiler_dst_dstw_offset_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     @struct_sljit_compiler: compiler
                     sljit_s32: dst
-                    sljit_sw: dstw
-                    sljit_sw: offset
+                    sljit_sw: dstw offset
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
                     #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
@@ -1857,8 +1833,7 @@ code:
                 addr_op_new_constant_executable_offset_to_SLJIT_API_FUNC_ATTRIBUTE_void:
                     sljit_uw: addr
                     sljit_s32: op
-                    sljit_sw: new_constant
-                    sljit_sw: executable_offset
+                    sljit_sw: new_constant executable_offset
                     return: SLJIT_API_FUNC_ATTRIBUTE_void
                     # Arguments:
                     #   addr (sljit_uw): Address of the emitted constant patch site.
@@ -1873,8 +1848,7 @@ code:
             ---
             mixed_sljit_uw_sljit_uw_ref_:
                 start_size_max_size_allocator_data_to_SLJIT_API_FUNC_ATTRIBUTE_struc_0755acfc1936:
-                    sljit_uw: start_size
-                    sljit_uw: max_size
+                    sljit_uw: start_size max_size
                     @: allocator_data
                     return: SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_stack_ptr_SLJIT_FUNC
                     # Arguments:
@@ -1889,8 +1863,7 @@ code:
             ---
             mixed_sljit_uw_sljit_uw_sljit_sw:
                 addr_new_target_executable_offset_to_SLJIT_API_FUNC_ATTRIBUTE_void:
-                    sljit_uw: addr
-                    sljit_uw: new_target
+                    sljit_uw: addr new_target
                     sljit_sw: executable_offset
                     return: SLJIT_API_FUNC_ATTRIBUTE_void
                     # Arguments:
@@ -1905,8 +1878,7 @@ code:
                         return: c.sljit_set_jump_addr(addr new_target executable_offset)
                 ---
                 addr_size_executable_offset_to_SLJIT_API_FUNC_ATTRIBUTE_void:
-                    sljit_uw: addr
-                    sljit_uw: size
+                    sljit_uw: addr size
                     sljit_sw: executable_offset
                     return: SLJIT_API_FUNC_ATTRIBUTE_void
                     # Arguments:
@@ -1919,8 +1891,7 @@ code:
                         return: c.sljit_read_only_buffer_end_writing(addr size executable_offset)
                 ---
                 addr_size_executable_offset_to_ref_SLJIT_API_FUNC_ATTRIBUTE_void:
-                    sljit_uw: addr
-                    sljit_uw: size
+                    sljit_uw: addr size
                     sljit_sw: executable_offset
                     return: @SLJIT_API_FUNC_ATTRIBUTE_void
                     # Arguments:
@@ -1970,8 +1941,7 @@ code:
                         return: c.sljit_create_compiler(allocator_data)
                 ---
                 code_exec_allocator_data_to_SLJIT_API_FUNC_ATTRIBUTE_void:
-                    @: code
-                    @: exec_allocator_data
+                    @: code exec_allocator_data
                     return: SLJIT_API_FUNC_ATTRIBUTE_void
                     # Arguments:
                     #   code (void *): Generated executable code allocation to release.
@@ -2222,35 +2192,41 @@ code:
                         return: c.sljit_get_label_addr(label)
             ---
             sljit_f32:
-                []char: lmxType "sljit_f32"
-                []char: cType "sljit_f32"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "sljit_f32"
+                    cType := "sljit_f32"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             sljit_f64:
-                []char: lmxType "sljit_f64"
-                []char: cType "sljit_f64"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "sljit_f64"
+                    cType := "sljit_f64"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             sljit_s32:
-                []char: lmxType "sljit_s32"
-                []char: cType "sljit_s32"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "sljit_s32"
+                    cType := "sljit_s32"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             sljit_s32_arguments:
                 feature_type_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
                     sljit_s32: feature_type
@@ -2262,8 +2238,7 @@ code:
                         return: c.sljit_has_cpu_feature(feature_type)
                 ---
                 type_reg_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
-                    sljit_s32: type
-                    sljit_s32: reg
+                    sljit_s32: type reg
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
                     #   type (sljit_s32): Register class: general-purpose, floating-point or a supported SIMD width.
@@ -2287,125 +2262,149 @@ code:
                         return: c.sljit_cmp_info(type)
             ---
             sljit_set_function_context_func_callback:
-                []char: lmxType "sljit_set_function_context_func_callback"
-                []char: cType "void ( * ) ( void )"
-                []char: cRole "parameter"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "sljit_set_function_context_func_callback"
+                    cType := "void ( * ) ( void )"
+                    cRole := "parameter"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             sljit_sw:
-                []char: lmxType "sljit_sw"
-                []char: cType "sljit_sw"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "sljit_sw"
+                    cType := "sljit_sw"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             sljit_u32:
-                []char: lmxType "sljit_u32"
-                []char: cType "sljit_u32"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "sljit_u32"
+                    cType := "sljit_u32"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             sljit_u8:
-                []char: lmxType "sljit_u8"
-                []char: cType "sljit_u8"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "sljit_u8"
+                    cType := "sljit_u8"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             sljit_uw:
-                []char: lmxType "sljit_uw"
-                []char: cType "sljit_uw"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "sljit_uw"
+                    cType := "sljit_uw"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             struct_sljit_compiler:
-                []char: lmxType "struct_sljit_compiler"
-                []char: cType "struct sljit_compiler"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "struct_sljit_compiler"
+                    cType := "struct sljit_compiler"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             struct_sljit_const:
-                []char: lmxType "struct_sljit_const"
-                []char: cType "struct sljit_const"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "struct_sljit_const"
+                    cType := "struct sljit_const"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             struct_sljit_function_context:
-                []char: lmxType "struct_sljit_function_context"
-                []char: cType "struct sljit_function_context"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "struct_sljit_function_context"
+                    cType := "struct sljit_function_context"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             struct_sljit_jump:
-                []char: lmxType "struct_sljit_jump"
-                []char: cType "struct sljit_jump"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "struct_sljit_jump"
+                    cType := "struct sljit_jump"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             struct_sljit_label:
-                []char: lmxType "struct_sljit_label"
-                []char: cType "struct sljit_label"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "struct_sljit_label"
+                    cType := "struct sljit_label"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             struct_sljit_read_only_buffer:
-                []char: lmxType "struct_sljit_read_only_buffer"
-                []char: cType "struct sljit_read_only_buffer"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "struct_sljit_read_only_buffer"
+                    cType := "struct sljit_read_only_buffer"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             struct_sljit_stack:
-                []char: lmxType "struct_sljit_stack"
-                []char: cType "struct sljit_stack"
-                []char: cRole "any"
-                []char: header "sljitLir.h"
-                []char: binding "native_alias"
-                []char: component "base:sljit"
-                []char: target "LMX::sljit"
-                []char: source "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "struct_sljit_stack"
+                    cType := "struct sljit_stack"
+                    cRole := "any"
+                    header := "sljitLir.h"
+                    binding := "native_alias"
+                    component := "base:sljit"
+                    target := "LMX::sljit"
+                    source := "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             sljit_mixed_ref_ref__ref_struct_sljit_function_context_sljit_uw_slji_9725a58ac325 :: code\jit\sljit\mixed_ref_ref__ref_struct_sljit_function_context_sljit_uw_sljit_set_9239055baf82\func_ptr_context_addr_func_to_SLJIT_API_FUNC_ATTRIBUTE_void
             sljit_mixed_ref_sljit_uw_sljit_uw_sljit_s32_ref__buffer_size_options_da1d91deb07c :: code\jit\sljit\mixed_ref_sljit_uw_sljit_uw_sljit_s32_ref_\buffer_size_options_allocator_data_to_ref_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_compiler
             sljit_mixed_ref_struct_sljit_compiler_ref_FILE_compiler_verbose_to_S_c2220158244d :: code\jit\sljit\mixed_ref_struct_sljit_compiler_ref_FILE\compiler_verbose_to_SLJIT_API_FUNC_ATTRIBUTE_void
@@ -2491,8 +2490,9 @@ code:
             @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_compiler_size_to_ref_33ec12639c63: sljit_alloc_memory := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32\compiler_size_to_ref_SLJIT_API_FUNC_ATTRIBUTE_void\sljit_alloc_memory
             @sljit_mixed_sljit_uw_sljit_uw_ref__start_size_max_size_allocator_dat_abefdf4764f9: sljit_allocate_stack := code\jit\sljit\mixed_sljit_uw_sljit_uw_ref_\start_size_max_size_allocator_data_to_SLJIT_API_FUNC_ATTRIBUTE_struc_0755acfc1936\sljit_allocate_stack
             @sljit_sljit_s32_arguments_type_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32: sljit_cmp_info := code\jit\sljit\sljit_s32_arguments\type_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_cmp_info
-            @sljit_ref_struct_sljit_compiler_compiler_to_ref_: sljit_compiler_get_allocator_data := code\jit\sljit\ref_struct_sljit_compiler\compiler_to_ref_\sljit_compiler_get_allocator_data
-            @sljit_ref_struct_sljit_compiler_compiler_to_ref_: sljit_compiler_get_user_data := code\jit\sljit\ref_struct_sljit_compiler\compiler_to_ref_\sljit_compiler_get_user_data
+            @sljit_ref_struct_sljit_compiler_compiler_to_ref_:
+                sljit_compiler_get_allocator_data := code\jit\sljit\ref_struct_sljit_compiler\compiler_to_ref_\sljit_compiler_get_allocator_data
+                sljit_compiler_get_user_data := code\jit\sljit\ref_struct_sljit_compiler\compiler_to_ref_\sljit_compiler_get_user_data
             @sljit_mixed_ref_struct_sljit_compiler_ref__compiler_user_data_to_void: sljit_compiler_set_user_data := code\jit\sljit\mixed_ref_struct_sljit_compiler_ref_\compiler_user_data_to_void\sljit_compiler_set_user_data
             @sljit_mixed_ref_struct_sljit_compiler_ref_FILE_compiler_verbose_to_S_c2220158244d: sljit_compiler_verbose := code\jit\sljit\mixed_ref_struct_sljit_compiler_ref_FILE\compiler_verbose_to_SLJIT_API_FUNC_ATTRIBUTE_void\sljit_compiler_verbose
             @sljit_ref__allocator_data_to_ref_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_compiler: sljit_create_compiler := code\jit\sljit\ref_\allocator_data_to_ref_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_compiler\sljit_create_compiler
@@ -2506,8 +2506,9 @@ code:
             @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_b271a58cce3a: sljit_emit_enter := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_s32_sljit_s32\compiler_options_arg_types_scratches_saveds_local_size_to_SLJIT_API_208123c3f2dd\sljit_emit_enter
             @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_s_662c5146b91e: sljit_emit_fcmp := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_sljit_s32_sljit_sw\compiler_type_src1_src1w_src2_src2w_to_ref_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump\sljit_emit_fcmp
             @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_558768a8c5a2: sljit_emit_fcopy := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32\compiler_op_freg_reg_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_fcopy
-            @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_9ab2b7980508: sljit_emit_fmem := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_sw\compiler_type_freg_mem_memw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_fmem
-            @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_9ab2b7980508: sljit_emit_fmem_update := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_sw\compiler_type_freg_mem_memw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_fmem_update
+            @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_9ab2b7980508:
+                sljit_emit_fmem := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_sw\compiler_type_freg_mem_memw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_fmem
+                sljit_emit_fmem_update := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_sw\compiler_type_freg_mem_memw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_fmem_update
             @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_s_84fd47940dac: sljit_emit_fop1 := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_sljit_s32_sljit_sw\compiler_op_dst_dstw_src_srcw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_fop1
             @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_s_fcb7b4506d4d: sljit_emit_fop2 := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_sljit_s_e63c2670aead\compiler_op_dst_dstw_src1_src1w_src2_src2w_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_fop2
             @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_a51679d9d9be: sljit_emit_fop2r := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_6208dad6a30e\compiler_op_dst_freg_src1_src1w_src2_src2w_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_fop2r
@@ -2518,8 +2519,9 @@ code:
             @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_c_5a405cfb08cd: sljit_emit_ijump := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw\compiler_type_src_srcw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_ijump
             @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_compiler_type_to_ref_ecd367bef873: sljit_emit_jump := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32\compiler_type_to_ref_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump\sljit_emit_jump
             @sljit_ref_struct_sljit_compiler_compiler_to_ref_SLJIT_API_FUNC_ATTRI_7a3566f6933f: sljit_emit_label := code\jit\sljit\ref_struct_sljit_compiler\compiler_to_ref_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label\sljit_emit_label
-            @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_544866912b25: sljit_emit_mem := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_sw\compiler_type_reg_mem_memw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_mem
-            @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_544866912b25: sljit_emit_mem_update := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_sw\compiler_type_reg_mem_memw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_mem_update
+            @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_544866912b25:
+                sljit_emit_mem := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_sw\compiler_type_reg_mem_memw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_mem
+                sljit_emit_mem_update := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_sw\compiler_type_reg_mem_memw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_mem_update
             @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_compiler_op_to_SLJIT_60fb5eb64a2d: sljit_emit_op0 := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32\compiler_op_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_op0
             @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_s_84fd47940dac: sljit_emit_op1 := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_sljit_s32_sljit_sw\compiler_op_dst_dstw_src_srcw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_op1
             @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_s_fcb7b4506d4d: sljit_emit_op2 := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_sljit_s_e63c2670aead\compiler_op_dst_dstw_src1_src1w_src2_src2w_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_op2
@@ -2531,8 +2533,9 @@ code:
             @sljit_mixed_ref_struct_sljit_compiler_ref__sljit_u32_compiler_instru_67dcd530c647: sljit_emit_op_custom := code\jit\sljit\mixed_ref_struct_sljit_compiler_ref__sljit_u32\compiler_instruction_size_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_op_custom
             @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_c_3161f10a34fa: sljit_emit_op_dst := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw\compiler_op_dst_dstw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_op_dst
             @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_s_4ccaa3970458: sljit_emit_op_flags := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_sljit_s32\compiler_op_dst_dstw_type_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_op_flags
-            @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_c_9eb1c8b6d71c: sljit_emit_op_src := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw\compiler_op_src_srcw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_op_src
-            @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_c_9eb1c8b6d71c: sljit_emit_return := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw\compiler_op_src_srcw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_return
+            @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_c_9eb1c8b6d71c:
+                sljit_emit_op_src := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw\compiler_op_src_srcw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_op_src
+                sljit_emit_return := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw\compiler_op_src_srcw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_return
             @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_sw_compiler_sr_b33a36ffc9bd: sljit_emit_return_to := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_sw\compiler_src_srcw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_return_to
             @sljit_ref_struct_sljit_compiler_compiler_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32: sljit_emit_return_void := code\jit\sljit\ref_struct_sljit_compiler\compiler_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_return_void
             @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_7db4ef2f85e5: sljit_emit_select := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_sw_sljit_s32\compiler_type_dst_reg_src1_src1w_src2_reg_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_select
@@ -2557,8 +2560,9 @@ code:
             @sljit_ref_struct_sljit_compiler_compiler_to_ref_struct_sljit_label: sljit_get_first_label := code\jit\sljit\ref_struct_sljit_compiler\compiler_to_ref_struct_sljit_label\sljit_get_first_label
             @sljit_ref_struct_sljit_compiler_compiler_to_sljit_uw: sljit_get_generated_code_size := code\jit\sljit\ref_struct_sljit_compiler\compiler_to_sljit_uw\sljit_get_generated_code_size
             @sljit_ref_struct_sljit_jump_jump_to_sljit_uw: sljit_get_jump_addr := code\jit\sljit\ref_struct_sljit_jump\jump_to_sljit_uw\sljit_get_jump_addr
-            @sljit_ref_struct_sljit_label_label_to_sljit_uw: sljit_get_label_abs_addr := code\jit\sljit\ref_struct_sljit_label\label_to_sljit_uw\sljit_get_label_abs_addr
-            @sljit_ref_struct_sljit_label_label_to_sljit_uw: sljit_get_label_addr := code\jit\sljit\ref_struct_sljit_label\label_to_sljit_uw\sljit_get_label_addr
+            @sljit_ref_struct_sljit_label_label_to_sljit_uw:
+                sljit_get_label_abs_addr := code\jit\sljit\ref_struct_sljit_label\label_to_sljit_uw\sljit_get_label_abs_addr
+                sljit_get_label_addr := code\jit\sljit\ref_struct_sljit_label\label_to_sljit_uw\sljit_get_label_addr
             @sljit_ref_struct_sljit_label_label_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_uw: sljit_get_label_index := code\jit\sljit\ref_struct_sljit_label\label_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_uw\sljit_get_label_index
             @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_sw_sljit_sw_co_f438d78244e6: sljit_get_local_base := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_sw_sljit_sw\compiler_dst_dstw_offset_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_get_local_base
             @sljit_ref_struct_sljit_const_const_: sljit_get_next_const := code\jit\sljit\ref_struct_sljit_const\const_\sljit_get_next_const
@@ -2569,9 +2573,10 @@ code:
             @sljit_sljit_s32_arguments_feature_type_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32: sljit_has_cpu_feature := code\jit\sljit\sljit_s32_arguments\feature_type_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_has_cpu_feature
             @sljit_ref_struct_sljit_jump_jump_to_ref_struct_sljit_label: sljit_jump_get_label := code\jit\sljit\ref_struct_sljit_jump\jump_to_ref_struct_sljit_label\sljit_jump_get_label
             @sljit_ref_struct_sljit_jump_jump_to_sljit_uw: sljit_jump_get_target := code\jit\sljit\ref_struct_sljit_jump\jump_to_sljit_uw\sljit_jump_get_target
-            @sljit_ref_struct_sljit_jump_jump_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32: sljit_jump_has_label := code\jit\sljit\ref_struct_sljit_jump\jump_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_jump_has_label
-            @sljit_ref_struct_sljit_jump_jump_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32: sljit_jump_has_target := code\jit\sljit\ref_struct_sljit_jump\jump_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_jump_has_target
-            @sljit_ref_struct_sljit_jump_jump_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32: sljit_jump_is_mov_addr := code\jit\sljit\ref_struct_sljit_jump\jump_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_jump_is_mov_addr
+            @sljit_ref_struct_sljit_jump_jump_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
+                sljit_jump_has_label := code\jit\sljit\ref_struct_sljit_jump\jump_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_jump_has_label
+                sljit_jump_has_target := code\jit\sljit\ref_struct_sljit_jump\jump_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_jump_has_target
+                sljit_jump_is_mov_addr := code\jit\sljit\ref_struct_sljit_jump\jump_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_jump_is_mov_addr
             @sljit_mixed_sljit_uw_sljit_uw_sljit_sw_addr_size_executable_offset_t_7a3a13de5152: sljit_read_only_buffer_end_writing := code\jit\sljit\mixed_sljit_uw_sljit_uw_sljit_sw\addr_size_executable_offset_to_SLJIT_API_FUNC_ATTRIBUTE_void\sljit_read_only_buffer_end_writing
             @sljit_mixed_sljit_uw_sljit_uw_sljit_sw_addr_size_executable_offset_t_e6845100a8e5: sljit_read_only_buffer_start_writing := code\jit\sljit\mixed_sljit_uw_sljit_uw_sljit_sw\addr_size_executable_offset_to_ref_SLJIT_API_FUNC_ATTRIBUTE_void\sljit_read_only_buffer_start_writing
             @sljit_mixed_ref_struct_sljit_compiler_sljit_s32_ref_sljit_uw_compile_f79c9fb4ddae: sljit_serialize_compiler := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_ref_sljit_uw\compiler_options_size_to_ref_SLJIT_API_FUNC_ATTRIBUTE_sljit_uw\sljit_serialize_compiler
@@ -2587,8 +2592,9 @@ code:
         @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_compiler_size_to_ref_33ec12639c63: sljit_alloc_memory := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32\compiler_size_to_ref_SLJIT_API_FUNC_ATTRIBUTE_void\sljit_alloc_memory
         @code\jit\sljit\sljit_mixed_sljit_uw_sljit_uw_ref__start_size_max_size_allocator_dat_abefdf4764f9: sljit_allocate_stack := code\jit\sljit\mixed_sljit_uw_sljit_uw_ref_\start_size_max_size_allocator_data_to_SLJIT_API_FUNC_ATTRIBUTE_struc_0755acfc1936\sljit_allocate_stack
         @code\jit\sljit\sljit_sljit_s32_arguments_type_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32: sljit_cmp_info := code\jit\sljit\sljit_s32_arguments\type_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_cmp_info
-        @code\jit\sljit\sljit_ref_struct_sljit_compiler_compiler_to_ref_: sljit_compiler_get_allocator_data := code\jit\sljit\ref_struct_sljit_compiler\compiler_to_ref_\sljit_compiler_get_allocator_data
-        @code\jit\sljit\sljit_ref_struct_sljit_compiler_compiler_to_ref_: sljit_compiler_get_user_data := code\jit\sljit\ref_struct_sljit_compiler\compiler_to_ref_\sljit_compiler_get_user_data
+        @code\jit\sljit\sljit_ref_struct_sljit_compiler_compiler_to_ref_:
+            sljit_compiler_get_allocator_data := code\jit\sljit\ref_struct_sljit_compiler\compiler_to_ref_\sljit_compiler_get_allocator_data
+            sljit_compiler_get_user_data := code\jit\sljit\ref_struct_sljit_compiler\compiler_to_ref_\sljit_compiler_get_user_data
         @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_ref__compiler_user_data_to_void: sljit_compiler_set_user_data := code\jit\sljit\mixed_ref_struct_sljit_compiler_ref_\compiler_user_data_to_void\sljit_compiler_set_user_data
         @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_ref_FILE_compiler_verbose_to_S_c2220158244d: sljit_compiler_verbose := code\jit\sljit\mixed_ref_struct_sljit_compiler_ref_FILE\compiler_verbose_to_SLJIT_API_FUNC_ATTRIBUTE_void\sljit_compiler_verbose
         @code\jit\sljit\sljit_ref__allocator_data_to_ref_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_compiler: sljit_create_compiler := code\jit\sljit\ref_\allocator_data_to_ref_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_compiler\sljit_create_compiler
@@ -2602,8 +2608,9 @@ code:
         @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_b271a58cce3a: sljit_emit_enter := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_s32_sljit_s32\compiler_options_arg_types_scratches_saveds_local_size_to_SLJIT_API_208123c3f2dd\sljit_emit_enter
         @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_s_662c5146b91e: sljit_emit_fcmp := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_sljit_s32_sljit_sw\compiler_type_src1_src1w_src2_src2w_to_ref_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump\sljit_emit_fcmp
         @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_558768a8c5a2: sljit_emit_fcopy := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32\compiler_op_freg_reg_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_fcopy
-        @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_9ab2b7980508: sljit_emit_fmem := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_sw\compiler_type_freg_mem_memw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_fmem
-        @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_9ab2b7980508: sljit_emit_fmem_update := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_sw\compiler_type_freg_mem_memw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_fmem_update
+        @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_9ab2b7980508:
+            sljit_emit_fmem := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_sw\compiler_type_freg_mem_memw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_fmem
+            sljit_emit_fmem_update := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_sw\compiler_type_freg_mem_memw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_fmem_update
         @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_s_84fd47940dac: sljit_emit_fop1 := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_sljit_s32_sljit_sw\compiler_op_dst_dstw_src_srcw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_fop1
         @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_s_fcb7b4506d4d: sljit_emit_fop2 := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_sljit_s_e63c2670aead\compiler_op_dst_dstw_src1_src1w_src2_src2w_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_fop2
         @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_a51679d9d9be: sljit_emit_fop2r := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_6208dad6a30e\compiler_op_dst_freg_src1_src1w_src2_src2w_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_fop2r
@@ -2614,8 +2621,9 @@ code:
         @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_c_5a405cfb08cd: sljit_emit_ijump := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw\compiler_type_src_srcw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_ijump
         @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_compiler_type_to_ref_ecd367bef873: sljit_emit_jump := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32\compiler_type_to_ref_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump\sljit_emit_jump
         @code\jit\sljit\sljit_ref_struct_sljit_compiler_compiler_to_ref_SLJIT_API_FUNC_ATTRI_7a3566f6933f: sljit_emit_label := code\jit\sljit\ref_struct_sljit_compiler\compiler_to_ref_SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label\sljit_emit_label
-        @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_544866912b25: sljit_emit_mem := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_sw\compiler_type_reg_mem_memw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_mem
-        @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_544866912b25: sljit_emit_mem_update := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_sw\compiler_type_reg_mem_memw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_mem_update
+        @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_544866912b25:
+            sljit_emit_mem := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_sw\compiler_type_reg_mem_memw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_mem
+            sljit_emit_mem_update := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_sw\compiler_type_reg_mem_memw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_mem_update
         @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_compiler_op_to_SLJIT_60fb5eb64a2d: sljit_emit_op0 := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32\compiler_op_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_op0
         @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_s_84fd47940dac: sljit_emit_op1 := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_sljit_s32_sljit_sw\compiler_op_dst_dstw_src_srcw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_op1
         @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_s_fcb7b4506d4d: sljit_emit_op2 := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_sljit_s_e63c2670aead\compiler_op_dst_dstw_src1_src1w_src2_src2w_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_op2
@@ -2627,8 +2635,9 @@ code:
         @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_ref__sljit_u32_compiler_instru_67dcd530c647: sljit_emit_op_custom := code\jit\sljit\mixed_ref_struct_sljit_compiler_ref__sljit_u32\compiler_instruction_size_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_op_custom
         @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_c_3161f10a34fa: sljit_emit_op_dst := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw\compiler_op_dst_dstw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_op_dst
         @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_s_4ccaa3970458: sljit_emit_op_flags := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_sljit_s32\compiler_op_dst_dstw_type_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_op_flags
-        @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_c_9eb1c8b6d71c: sljit_emit_op_src := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw\compiler_op_src_srcw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_op_src
-        @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_c_9eb1c8b6d71c: sljit_emit_return := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw\compiler_op_src_srcw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_return
+        @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw_c_9eb1c8b6d71c:
+            sljit_emit_op_src := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw\compiler_op_src_srcw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_op_src
+            sljit_emit_return := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_sw\compiler_op_src_srcw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_return
         @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_sw_compiler_sr_b33a36ffc9bd: sljit_emit_return_to := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_sw\compiler_src_srcw_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_return_to
         @code\jit\sljit\sljit_ref_struct_sljit_compiler_compiler_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32: sljit_emit_return_void := code\jit\sljit\ref_struct_sljit_compiler\compiler_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_return_void
         @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_7db4ef2f85e5: sljit_emit_select := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_s32_sljit_s32_sljit_sw_sljit_s32\compiler_type_dst_reg_src1_src1w_src2_reg_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_emit_select
@@ -2653,8 +2662,9 @@ code:
         @code\jit\sljit\sljit_ref_struct_sljit_compiler_compiler_to_ref_struct_sljit_label: sljit_get_first_label := code\jit\sljit\ref_struct_sljit_compiler\compiler_to_ref_struct_sljit_label\sljit_get_first_label
         @code\jit\sljit\sljit_ref_struct_sljit_compiler_compiler_to_sljit_uw: sljit_get_generated_code_size := code\jit\sljit\ref_struct_sljit_compiler\compiler_to_sljit_uw\sljit_get_generated_code_size
         @code\jit\sljit\sljit_ref_struct_sljit_jump_jump_to_sljit_uw: sljit_get_jump_addr := code\jit\sljit\ref_struct_sljit_jump\jump_to_sljit_uw\sljit_get_jump_addr
-        @code\jit\sljit\sljit_ref_struct_sljit_label_label_to_sljit_uw: sljit_get_label_abs_addr := code\jit\sljit\ref_struct_sljit_label\label_to_sljit_uw\sljit_get_label_abs_addr
-        @code\jit\sljit\sljit_ref_struct_sljit_label_label_to_sljit_uw: sljit_get_label_addr := code\jit\sljit\ref_struct_sljit_label\label_to_sljit_uw\sljit_get_label_addr
+        @code\jit\sljit\sljit_ref_struct_sljit_label_label_to_sljit_uw:
+            sljit_get_label_abs_addr := code\jit\sljit\ref_struct_sljit_label\label_to_sljit_uw\sljit_get_label_abs_addr
+            sljit_get_label_addr := code\jit\sljit\ref_struct_sljit_label\label_to_sljit_uw\sljit_get_label_addr
         @code\jit\sljit\sljit_ref_struct_sljit_label_label_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_uw: sljit_get_label_index := code\jit\sljit\ref_struct_sljit_label\label_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_uw\sljit_get_label_index
         @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_sljit_sw_sljit_sw_co_f438d78244e6: sljit_get_local_base := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_sljit_sw_sljit_sw\compiler_dst_dstw_offset_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_get_local_base
         @code\jit\sljit\sljit_ref_struct_sljit_const_const_: sljit_get_next_const := code\jit\sljit\ref_struct_sljit_const\const_\sljit_get_next_const
@@ -2665,9 +2675,10 @@ code:
         @code\jit\sljit\sljit_sljit_s32_arguments_feature_type_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32: sljit_has_cpu_feature := code\jit\sljit\sljit_s32_arguments\feature_type_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_has_cpu_feature
         @code\jit\sljit\sljit_ref_struct_sljit_jump_jump_to_ref_struct_sljit_label: sljit_jump_get_label := code\jit\sljit\ref_struct_sljit_jump\jump_to_ref_struct_sljit_label\sljit_jump_get_label
         @code\jit\sljit\sljit_ref_struct_sljit_jump_jump_to_sljit_uw: sljit_jump_get_target := code\jit\sljit\ref_struct_sljit_jump\jump_to_sljit_uw\sljit_jump_get_target
-        @code\jit\sljit\sljit_ref_struct_sljit_jump_jump_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32: sljit_jump_has_label := code\jit\sljit\ref_struct_sljit_jump\jump_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_jump_has_label
-        @code\jit\sljit\sljit_ref_struct_sljit_jump_jump_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32: sljit_jump_has_target := code\jit\sljit\ref_struct_sljit_jump\jump_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_jump_has_target
-        @code\jit\sljit\sljit_ref_struct_sljit_jump_jump_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32: sljit_jump_is_mov_addr := code\jit\sljit\ref_struct_sljit_jump\jump_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_jump_is_mov_addr
+        @code\jit\sljit\sljit_ref_struct_sljit_jump_jump_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32:
+            sljit_jump_has_label := code\jit\sljit\ref_struct_sljit_jump\jump_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_jump_has_label
+            sljit_jump_has_target := code\jit\sljit\ref_struct_sljit_jump\jump_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_jump_has_target
+            sljit_jump_is_mov_addr := code\jit\sljit\ref_struct_sljit_jump\jump_to_SLJIT_API_FUNC_ATTRIBUTE_sljit_s32\sljit_jump_is_mov_addr
         @code\jit\sljit\sljit_mixed_sljit_uw_sljit_uw_sljit_sw_addr_size_executable_offset_t_7a3a13de5152: sljit_read_only_buffer_end_writing := code\jit\sljit\mixed_sljit_uw_sljit_uw_sljit_sw\addr_size_executable_offset_to_SLJIT_API_FUNC_ATTRIBUTE_void\sljit_read_only_buffer_end_writing
         @code\jit\sljit\sljit_mixed_sljit_uw_sljit_uw_sljit_sw_addr_size_executable_offset_t_e6845100a8e5: sljit_read_only_buffer_start_writing := code\jit\sljit\mixed_sljit_uw_sljit_uw_sljit_sw\addr_size_executable_offset_to_ref_SLJIT_API_FUNC_ATTRIBUTE_void\sljit_read_only_buffer_start_writing
         @code\jit\sljit\sljit_mixed_ref_struct_sljit_compiler_sljit_s32_ref_sljit_uw_compile_f79c9fb4ddae: sljit_serialize_compiler := code\jit\sljit\mixed_ref_struct_sljit_compiler_sljit_s32_ref_sljit_uw\compiler_options_size_to_ref_SLJIT_API_FUNC_ATTRIBUTE_sljit_uw\sljit_serialize_compiler
@@ -2683,189 +2694,224 @@ code:
     test:
         sdl:
             CrcUint32:
-                []char: lmxType "CrcUint32"
-                []char: cType "CrcUint32"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_crc32.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_crc32.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "CrcUint32"
+                    cType := "CrcUint32"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_crc32.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_crc32.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             CrcUint8:
-                []char: lmxType "CrcUint8"
-                []char: cType "CrcUint8"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_crc32.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_crc32.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "CrcUint8"
+                    cType := "CrcUint8"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_crc32.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_crc32.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDLTest_CommonState:
-                []char: lmxType "SDLTest_CommonState"
-                []char: cType "SDLTest_CommonState"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_common.h|SDL3/SDL_test_harness.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_harness.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDLTest_CommonState"
+                    cType := "SDLTest_CommonState"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_common.h|SDL3/SDL_test_harness.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_harness.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDLTest_Crc32Context:
-                []char: lmxType "SDLTest_Crc32Context"
-                []char: cType "SDLTest_Crc32Context"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_crc32.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_crc32.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDLTest_Crc32Context"
+                    cType := "SDLTest_Crc32Context"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_crc32.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_crc32.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDLTest_Md5Context:
-                []char: lmxType "SDLTest_Md5Context"
-                []char: cType "SDLTest_Md5Context"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_md5.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_md5.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDLTest_Md5Context"
+                    cType := "SDLTest_Md5Context"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_md5.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_md5.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDLTest_TestSuiteReference:
-                []char: lmxType "SDLTest_TestSuiteReference"
-                []char: cType "SDLTest_TestSuiteReference"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_harness.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_harness.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDLTest_TestSuiteReference"
+                    cType := "SDLTest_TestSuiteReference"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_harness.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_harness.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDLTest_TestSuiteRunner:
-                []char: lmxType "SDLTest_TestSuiteRunner"
-                []char: cType "SDLTest_TestSuiteRunner"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_harness.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_harness.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDLTest_TestSuiteRunner"
+                    cType := "SDLTest_TestSuiteRunner"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_harness.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_harness.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDLTest_TextWindow:
-                []char: lmxType "SDLTest_TextWindow"
-                []char: cType "SDLTest_TextWindow"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_font.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDLTest_TextWindow"
+                    cType := "SDLTest_TextWindow"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_font.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_AppResult:
-                []char: lmxType "SDL_AppResult"
-                []char: cType "SDL_AppResult"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_common.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_AppResult"
+                    cType := "SDL_AppResult"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_common.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_Event:
-                []char: lmxType "SDL_Event"
-                []char: cType "SDL_Event"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_common.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_Event"
+                    cType := "SDL_Event"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_common.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_InitFlags:
-                []char: lmxType "SDL_InitFlags"
-                []char: cType "SDL_InitFlags"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_common.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_InitFlags"
+                    cType := "SDL_InitFlags"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_common.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_LogPriority:
-                []char: lmxType "SDL_LogPriority"
-                []char: cType "SDL_LogPriority"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_log.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_LogPriority"
+                    cType := "SDL_LogPriority"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_log.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_PRINTF_FORMAT_STRING_const_char:
-                []char: lmxType "SDL_PRINTF_FORMAT_STRING_const_char"
-                []char: cType "SDL_PRINTF_FORMAT_STRING const char"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_assert.h|SDL3/SDL_test_font.h|SDL3/SDL_test_log.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_PRINTF_FORMAT_STRING_const_char"
+                    cType := "SDL_PRINTF_FORMAT_STRING const char"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_assert.h|SDL3/SDL_test_font.h|SDL3/SDL_test_log.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_Renderer:
-                []char: lmxType "SDL_Renderer"
-                []char: cType "SDL_Renderer"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_common.h|SDL3/SDL_test_font.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_Renderer"
+                    cType := "SDL_Renderer"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_common.h|SDL3/SDL_test_font.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_Surface:
-                []char: lmxType "SDL_Surface"
-                []char: cType "SDL_Surface"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_compare.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_compare.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_Surface"
+                    cType := "SDL_Surface"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_compare.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_compare.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_Window:
-                []char: lmxType "SDL_Window"
-                []char: cType "SDL_Window"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_common.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_Window"
+                    cType := "SDL_Window"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_common.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             Sint16:
-                []char: lmxType "Sint16"
-                []char: cType "Sint16"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_fuzzer.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "Sint16"
+                    cType := "Sint16"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_fuzzer.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             Sint32:
-                []char: lmxType "Sint32"
-                []char: cType "Sint32"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_fuzzer.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "Sint32"
+                    cType := "Sint32"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_fuzzer.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             Sint32_arguments:
                 min_max:
-                    Sint32: min
-                    Sint32: max
+                    Sint32: min max
                     return: Sint32
                     # Arguments:
                     #   min (Sint32): Minimum inclusive value of returned random number
@@ -2878,55 +2924,65 @@ code:
                         return: c.SDLTest_RandomIntegerInRange(min max)
             ---
             Sint64:
-                []char: lmxType "Sint64"
-                []char: cType "Sint64"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_fuzzer.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "Sint64"
+                    cType := "Sint64"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_fuzzer.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             Sint8:
-                []char: lmxType "Sint8"
-                []char: cType "Sint8"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_fuzzer.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "Sint8"
+                    cType := "Sint8"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_fuzzer.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             Uint16:
-                []char: lmxType "Uint16"
-                []char: cType "Uint16"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_fuzzer.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "Uint16"
+                    cType := "Uint16"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_fuzzer.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             Uint32:
-                []char: lmxType "Uint32"
-                []char: cType "Uint32"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_font.h|SDL3/SDL_test_fuzzer.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "Uint32"
+                    cType := "Uint32"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_font.h|SDL3/SDL_test_fuzzer.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             Uint64:
-                []char: lmxType "Uint64"
-                []char: cType "Uint64"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_fuzzer.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "Uint64"
+                    cType := "Uint64"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_fuzzer.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             Uint64_arguments:
                 execKey_to_void:
                     Uint64: execKey
@@ -2938,21 +2994,20 @@ code:
                         c.SDLTest_FuzzerInit(execKey)
             ---
             Uint8:
-                []char: lmxType "Uint8"
-                []char: cType "Uint8"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_fuzzer.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "Uint8"
+                    cType := "Uint8"
+                    cRole := "any"
+                    header := "SDL3/SDL_test_fuzzer.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             float:
                 xywh_to_ref_SDLTest_TextWindow:
-                    float: x
-                    float: y
-                    float: w
-                    float: h
+                    float: x y w h
                     return: @SDLTest_TextWindow
                     # Arguments:
                     #   x (float): The X coordinate of the upper left corner of the window.
@@ -2992,8 +3047,7 @@ code:
             ---
             mixed_Sint16_Sint16_native_bool:
                 boundary1_boundary2_validDomain:
-                    Sint16: boundary1
-                    Sint16: boundary2
+                    Sint16: boundary1 boundary2
                     native_bool: validDomain
                     return: Sint16
                     # Arguments:
@@ -3010,8 +3064,7 @@ code:
             ---
             mixed_Sint32_Sint32_native_bool:
                 boundary1_boundary2_validDomain:
-                    Sint32: boundary1
-                    Sint32: boundary2
+                    Sint32: boundary1 boundary2
                     native_bool: validDomain
                     return: Sint32
                     # Arguments:
@@ -3028,8 +3081,7 @@ code:
             ---
             mixed_Sint64_Sint64_native_bool:
                 boundary1_boundary2_validDomain:
-                    Sint64: boundary1
-                    Sint64: boundary2
+                    Sint64: boundary1 boundary2
                     native_bool: validDomain
                     return: Sint64
                     # Arguments:
@@ -3046,8 +3098,7 @@ code:
             ---
             mixed_Sint8_Sint8_native_bool:
                 boundary1_boundary2_validDomain:
-                    Sint8: boundary1
-                    Sint8: boundary2
+                    Sint8: boundary1 boundary2
                     native_bool: validDomain
                     return: Sint8
                     # Arguments:
@@ -3064,8 +3115,7 @@ code:
             ---
             mixed_Uint16_Uint16_native_bool:
                 boundary1_boundary2_validDomain:
-                    Uint16: boundary1
-                    Uint16: boundary2
+                    Uint16: boundary1 boundary2
                     native_bool: validDomain
                     return: Uint16
                     # Arguments:
@@ -3082,8 +3132,7 @@ code:
             ---
             mixed_Uint32_Uint32_native_bool:
                 boundary1_boundary2_validDomain:
-                    Uint32: boundary1
-                    Uint32: boundary2
+                    Uint32: boundary1 boundary2
                     native_bool: validDomain
                     return: Uint32
                     # Arguments:
@@ -3100,8 +3149,7 @@ code:
             ---
             mixed_Uint64_Uint64_native_bool:
                 boundary1_boundary2_validDomain:
-                    Uint64: boundary1
-                    Uint64: boundary2
+                    Uint64: boundary1 boundary2
                     native_bool: validDomain
                     return: Uint64
                     # Arguments:
@@ -3118,8 +3166,7 @@ code:
             ---
             mixed_Uint8_Uint8_native_bool:
                 boundary1_boundary2_validDomain:
-                    Uint8: boundary1
-                    Uint8: boundary2
+                    Uint8: boundary1 boundary2
                     native_bool: validDomain
                     return: Uint8
                     # Arguments:
@@ -3349,8 +3396,7 @@ code:
             mixed_ref_SDL_Renderer_float_float_Uint32:
                 renderer_x_y_c_to_native_bool:
                     @SDL_Renderer: renderer
-                    float: x
-                    float: y
+                    float: x y
                     Uint32: c
                     return: native_bool
                     # Arguments:
@@ -3367,8 +3413,7 @@ code:
             mixed_ref_SDL_Renderer_float_float_const_char_ptr:
                 renderer_x_y_s_to_native_bool:
                     @SDL_Renderer: renderer
-                    float: x
-                    float: y
+                    float: x y
                     const: @char: s
                     return: native_bool
                     # Arguments:
@@ -3398,8 +3443,7 @@ code:
             ---
             mixed_ref_SDL_Surface_ref_SDL_Surface_int:
                 surface_referenceSurface_allowable_error_to_int:
-                    @SDL_Surface: surface
-                    @SDL_Surface: referenceSurface
+                    @SDL_Surface: surface referenceSurface
                     int: allowable_error
                     return: int
                     # Arguments:
@@ -3809,14 +3853,18 @@ code:
             @SDL_mixed_ref_SDLTest_CommonState_const_char_ptr_const_char_ptr_ptr_34ff79a2b2a7: SDLTest_CommonLogUsage := code\test\sdl\mixed_ref_SDLTest_CommonState_const_char_ptr_const_char_ptr_ptr\state_argv0_options_to_void\SDLTest_CommonLogUsage
             @SDL_ref_SDLTest_CommonState_state_to_void: SDLTest_CommonQuit := code\test\sdl\ref_SDLTest_CommonState\state_to_void\SDLTest_CommonQuit
             @SDL_mixed_const_void_ptr_size_t_const_void_ptr_size_t_actual_size_ac_c78f563d7a5e: SDLTest_CompareMemory := code\test\sdl\mixed_const_void_ptr_size_t_const_void_ptr_size_t\actual_size_actual_reference_size_reference_to_int\SDLTest_CompareMemory
-            @SDL_mixed_ref_SDL_Surface_ref_SDL_Surface_int_surface_referenceSurfa_22c8230490b7: SDLTest_CompareSurfaces := code\test\sdl\mixed_ref_SDL_Surface_ref_SDL_Surface_int\surface_referenceSurface_allowable_error_to_int\SDLTest_CompareSurfaces
-            @SDL_mixed_ref_SDL_Surface_ref_SDL_Surface_int_surface_referenceSurfa_22c8230490b7: SDLTest_CompareSurfacesIgnoreTransparentPixels := code\test\sdl\mixed_ref_SDL_Surface_ref_SDL_Surface_int\surface_referenceSurface_allowable_error_to_int\SDLTest_CompareSurfacesIgnoreTransparentPixels
-            @SDL_mixed_ref_SDLTest_Crc32Context_ref_CrcUint8_CrcUint32_ref_CrcUin_b091927cda79: SDLTest_Crc32Calc := code\test\sdl\mixed_ref_SDLTest_Crc32Context_ref_CrcUint8_CrcUint32_ref_CrcUint32\crcContext_inBuf_inLen_crc32_to_native_bool\SDLTest_Crc32Calc
-            @SDL_mixed_ref_SDLTest_Crc32Context_ref_CrcUint8_CrcUint32_ref_CrcUin_b091927cda79: SDLTest_Crc32CalcBuffer := code\test\sdl\mixed_ref_SDLTest_Crc32Context_ref_CrcUint8_CrcUint32_ref_CrcUint32\crcContext_inBuf_inLen_crc32_to_native_bool\SDLTest_Crc32CalcBuffer
-            @SDL_mixed_ref_SDLTest_Crc32Context_ref_CrcUint32_crcContext_crc32_to_native_bool: SDLTest_Crc32CalcEnd := code\test\sdl\mixed_ref_SDLTest_Crc32Context_ref_CrcUint32\crcContext_crc32_to_native_bool\SDLTest_Crc32CalcEnd
-            @SDL_mixed_ref_SDLTest_Crc32Context_ref_CrcUint32_crcContext_crc32_to_native_bool: SDLTest_Crc32CalcStart := code\test\sdl\mixed_ref_SDLTest_Crc32Context_ref_CrcUint32\crcContext_crc32_to_native_bool\SDLTest_Crc32CalcStart
-            @SDL_ref_SDLTest_Crc32Context_crcContext_to_native_bool: SDLTest_Crc32Done := code\test\sdl\ref_SDLTest_Crc32Context\crcContext_to_native_bool\SDLTest_Crc32Done
-            @SDL_ref_SDLTest_Crc32Context_crcContext_to_native_bool: SDLTest_Crc32Init := code\test\sdl\ref_SDLTest_Crc32Context\crcContext_to_native_bool\SDLTest_Crc32Init
+            @SDL_mixed_ref_SDL_Surface_ref_SDL_Surface_int_surface_referenceSurfa_22c8230490b7:
+                SDLTest_CompareSurfaces := code\test\sdl\mixed_ref_SDL_Surface_ref_SDL_Surface_int\surface_referenceSurface_allowable_error_to_int\SDLTest_CompareSurfaces
+                SDLTest_CompareSurfacesIgnoreTransparentPixels := code\test\sdl\mixed_ref_SDL_Surface_ref_SDL_Surface_int\surface_referenceSurface_allowable_error_to_int\SDLTest_CompareSurfacesIgnoreTransparentPixels
+            @SDL_mixed_ref_SDLTest_Crc32Context_ref_CrcUint8_CrcUint32_ref_CrcUin_b091927cda79:
+                SDLTest_Crc32Calc := code\test\sdl\mixed_ref_SDLTest_Crc32Context_ref_CrcUint8_CrcUint32_ref_CrcUint32\crcContext_inBuf_inLen_crc32_to_native_bool\SDLTest_Crc32Calc
+                SDLTest_Crc32CalcBuffer := code\test\sdl\mixed_ref_SDLTest_Crc32Context_ref_CrcUint8_CrcUint32_ref_CrcUint32\crcContext_inBuf_inLen_crc32_to_native_bool\SDLTest_Crc32CalcBuffer
+            @SDL_mixed_ref_SDLTest_Crc32Context_ref_CrcUint32_crcContext_crc32_to_native_bool:
+                SDLTest_Crc32CalcEnd := code\test\sdl\mixed_ref_SDLTest_Crc32Context_ref_CrcUint32\crcContext_crc32_to_native_bool\SDLTest_Crc32CalcEnd
+                SDLTest_Crc32CalcStart := code\test\sdl\mixed_ref_SDLTest_Crc32Context_ref_CrcUint32\crcContext_crc32_to_native_bool\SDLTest_Crc32CalcStart
+            @SDL_ref_SDLTest_Crc32Context_crcContext_to_native_bool:
+                SDLTest_Crc32Done := code\test\sdl\ref_SDLTest_Crc32Context\crcContext_to_native_bool\SDLTest_Crc32Done
+                SDLTest_Crc32Init := code\test\sdl\ref_SDLTest_Crc32Context\crcContext_to_native_bool\SDLTest_Crc32Init
             @SDL_mixed_ref_SDLTest_CommonState_SDLTest_TestSuiteReference_ptr_arr_60611e4b8675: SDLTest_CreateTestSuiteRunner := code\test\sdl\mixed_ref_SDLTest_CommonState_SDLTest_TestSuiteReference_ptr_array\state_testSuites_to_ref_SDLTest_TestSuiteRunner\SDLTest_CreateTestSuiteRunner
             @SDL_ref_SDLTest_TestSuiteRunner_runner_to_void: SDLTest_DestroyTestSuiteRunner := code\test\sdl\ref_SDLTest_TestSuiteRunner\runner_to_void\SDLTest_DestroyTestSuiteRunner
             @SDL_mixed_ref_SDL_Renderer_float_float_Uint32_renderer_x_y_c_to_native_bool: SDLTest_DrawCharacter := code\test\sdl\mixed_ref_SDL_Renderer_float_float_Uint32\renderer_x_y_c_to_native_bool\SDLTest_DrawCharacter
@@ -3825,11 +3873,13 @@ code:
             @SDL_Uint64_arguments_execKey_to_void: SDLTest_FuzzerInit := code\test\sdl\Uint64_arguments\execKey_to_void\SDLTest_FuzzerInit
             @SDL_mixed_ref_char_int_buffer_length: SDLTest_GenerateRunSeed := code\test\sdl\mixed_ref_char_int\buffer_length\SDLTest_GenerateRunSeed
             @SDL_none_empty_to_int: SDLTest_GetFuzzerInvocationCount := code\test\sdl\none\empty_to_int\SDLTest_GetFuzzerInvocationCount
-            @SDL_none_empty_to_void: SDLTest_LogAllocations := code\test\sdl\none\empty_to_void\SDLTest_LogAllocations
-            @SDL_none_empty_to_void: SDLTest_LogAssertSummary := code\test\sdl\none\empty_to_void\SDLTest_LogAssertSummary
+            @SDL_none_empty_to_void:
+                SDLTest_LogAllocations := code\test\sdl\none\empty_to_void\SDLTest_LogAllocations
+                SDLTest_LogAssertSummary := code\test\sdl\none\empty_to_void\SDLTest_LogAssertSummary
             @SDL_mixed_const_char_ptr_const_void_ptr_size_t_prefix_buffer_size_to_void: SDLTest_LogEscapedString := code\test\sdl\mixed_const_char_ptr_const_void_ptr_size_t\prefix_buffer_size_to_void\SDLTest_LogEscapedString
-            @SDL_ref_SDLTest_Md5Context_mdContext_to_void: SDLTest_Md5Final := code\test\sdl\ref_SDLTest_Md5Context\mdContext_to_void\SDLTest_Md5Final
-            @SDL_ref_SDLTest_Md5Context_mdContext_to_void: SDLTest_Md5Init := code\test\sdl\ref_SDLTest_Md5Context\mdContext_to_void\SDLTest_Md5Init
+            @SDL_ref_SDLTest_Md5Context_mdContext_to_void:
+                SDLTest_Md5Final := code\test\sdl\ref_SDLTest_Md5Context\mdContext_to_void\SDLTest_Md5Final
+                SDLTest_Md5Init := code\test\sdl\ref_SDLTest_Md5Context\mdContext_to_void\SDLTest_Md5Init
             @SDL_mixed_ref_SDLTest_Md5Context_ref_uchar_uint_mdContext_inBuf_inLen_to_void: SDLTest_Md5Update := code\test\sdl\mixed_ref_SDLTest_Md5Context_ref_uchar_uint\mdContext_inBuf_inLen_to_void\SDLTest_Md5Update
             @SDL_ref_const_SDL_Event_event_to_void: SDLTest_PrintEvent := code\test\sdl\ref_const_SDL_Event\event_to_void\SDLTest_PrintEvent
             @SDL_none_empty_to_void: SDLTest_RandFillAllocations := code\test\sdl\none\empty_to_void\SDLTest_RandFillAllocations
@@ -3877,14 +3927,18 @@ code:
         @code\test\sdl\SDL_mixed_ref_SDLTest_CommonState_const_char_ptr_const_char_ptr_ptr_34ff79a2b2a7: SDLTest_CommonLogUsage := code\test\sdl\mixed_ref_SDLTest_CommonState_const_char_ptr_const_char_ptr_ptr\state_argv0_options_to_void\SDLTest_CommonLogUsage
         @code\test\sdl\SDL_ref_SDLTest_CommonState_state_to_void: SDLTest_CommonQuit := code\test\sdl\ref_SDLTest_CommonState\state_to_void\SDLTest_CommonQuit
         @code\test\sdl\SDL_mixed_const_void_ptr_size_t_const_void_ptr_size_t_actual_size_ac_c78f563d7a5e: SDLTest_CompareMemory := code\test\sdl\mixed_const_void_ptr_size_t_const_void_ptr_size_t\actual_size_actual_reference_size_reference_to_int\SDLTest_CompareMemory
-        @code\test\sdl\SDL_mixed_ref_SDL_Surface_ref_SDL_Surface_int_surface_referenceSurfa_22c8230490b7: SDLTest_CompareSurfaces := code\test\sdl\mixed_ref_SDL_Surface_ref_SDL_Surface_int\surface_referenceSurface_allowable_error_to_int\SDLTest_CompareSurfaces
-        @code\test\sdl\SDL_mixed_ref_SDL_Surface_ref_SDL_Surface_int_surface_referenceSurfa_22c8230490b7: SDLTest_CompareSurfacesIgnoreTransparentPixels := code\test\sdl\mixed_ref_SDL_Surface_ref_SDL_Surface_int\surface_referenceSurface_allowable_error_to_int\SDLTest_CompareSurfacesIgnoreTransparentPixels
-        @code\test\sdl\SDL_mixed_ref_SDLTest_Crc32Context_ref_CrcUint8_CrcUint32_ref_CrcUin_b091927cda79: SDLTest_Crc32Calc := code\test\sdl\mixed_ref_SDLTest_Crc32Context_ref_CrcUint8_CrcUint32_ref_CrcUint32\crcContext_inBuf_inLen_crc32_to_native_bool\SDLTest_Crc32Calc
-        @code\test\sdl\SDL_mixed_ref_SDLTest_Crc32Context_ref_CrcUint8_CrcUint32_ref_CrcUin_b091927cda79: SDLTest_Crc32CalcBuffer := code\test\sdl\mixed_ref_SDLTest_Crc32Context_ref_CrcUint8_CrcUint32_ref_CrcUint32\crcContext_inBuf_inLen_crc32_to_native_bool\SDLTest_Crc32CalcBuffer
-        @code\test\sdl\SDL_mixed_ref_SDLTest_Crc32Context_ref_CrcUint32_crcContext_crc32_to_native_bool: SDLTest_Crc32CalcEnd := code\test\sdl\mixed_ref_SDLTest_Crc32Context_ref_CrcUint32\crcContext_crc32_to_native_bool\SDLTest_Crc32CalcEnd
-        @code\test\sdl\SDL_mixed_ref_SDLTest_Crc32Context_ref_CrcUint32_crcContext_crc32_to_native_bool: SDLTest_Crc32CalcStart := code\test\sdl\mixed_ref_SDLTest_Crc32Context_ref_CrcUint32\crcContext_crc32_to_native_bool\SDLTest_Crc32CalcStart
-        @code\test\sdl\SDL_ref_SDLTest_Crc32Context_crcContext_to_native_bool: SDLTest_Crc32Done := code\test\sdl\ref_SDLTest_Crc32Context\crcContext_to_native_bool\SDLTest_Crc32Done
-        @code\test\sdl\SDL_ref_SDLTest_Crc32Context_crcContext_to_native_bool: SDLTest_Crc32Init := code\test\sdl\ref_SDLTest_Crc32Context\crcContext_to_native_bool\SDLTest_Crc32Init
+        @code\test\sdl\SDL_mixed_ref_SDL_Surface_ref_SDL_Surface_int_surface_referenceSurfa_22c8230490b7:
+            SDLTest_CompareSurfaces := code\test\sdl\mixed_ref_SDL_Surface_ref_SDL_Surface_int\surface_referenceSurface_allowable_error_to_int\SDLTest_CompareSurfaces
+            SDLTest_CompareSurfacesIgnoreTransparentPixels := code\test\sdl\mixed_ref_SDL_Surface_ref_SDL_Surface_int\surface_referenceSurface_allowable_error_to_int\SDLTest_CompareSurfacesIgnoreTransparentPixels
+        @code\test\sdl\SDL_mixed_ref_SDLTest_Crc32Context_ref_CrcUint8_CrcUint32_ref_CrcUin_b091927cda79:
+            SDLTest_Crc32Calc := code\test\sdl\mixed_ref_SDLTest_Crc32Context_ref_CrcUint8_CrcUint32_ref_CrcUint32\crcContext_inBuf_inLen_crc32_to_native_bool\SDLTest_Crc32Calc
+            SDLTest_Crc32CalcBuffer := code\test\sdl\mixed_ref_SDLTest_Crc32Context_ref_CrcUint8_CrcUint32_ref_CrcUint32\crcContext_inBuf_inLen_crc32_to_native_bool\SDLTest_Crc32CalcBuffer
+        @code\test\sdl\SDL_mixed_ref_SDLTest_Crc32Context_ref_CrcUint32_crcContext_crc32_to_native_bool:
+            SDLTest_Crc32CalcEnd := code\test\sdl\mixed_ref_SDLTest_Crc32Context_ref_CrcUint32\crcContext_crc32_to_native_bool\SDLTest_Crc32CalcEnd
+            SDLTest_Crc32CalcStart := code\test\sdl\mixed_ref_SDLTest_Crc32Context_ref_CrcUint32\crcContext_crc32_to_native_bool\SDLTest_Crc32CalcStart
+        @code\test\sdl\SDL_ref_SDLTest_Crc32Context_crcContext_to_native_bool:
+            SDLTest_Crc32Done := code\test\sdl\ref_SDLTest_Crc32Context\crcContext_to_native_bool\SDLTest_Crc32Done
+            SDLTest_Crc32Init := code\test\sdl\ref_SDLTest_Crc32Context\crcContext_to_native_bool\SDLTest_Crc32Init
         @code\test\sdl\SDL_mixed_ref_SDLTest_CommonState_SDLTest_TestSuiteReference_ptr_arr_60611e4b8675: SDLTest_CreateTestSuiteRunner := code\test\sdl\mixed_ref_SDLTest_CommonState_SDLTest_TestSuiteReference_ptr_array\state_testSuites_to_ref_SDLTest_TestSuiteRunner\SDLTest_CreateTestSuiteRunner
         @code\test\sdl\SDL_ref_SDLTest_TestSuiteRunner_runner_to_void: SDLTest_DestroyTestSuiteRunner := code\test\sdl\ref_SDLTest_TestSuiteRunner\runner_to_void\SDLTest_DestroyTestSuiteRunner
         @code\test\sdl\SDL_mixed_ref_SDL_Renderer_float_float_Uint32_renderer_x_y_c_to_native_bool: SDLTest_DrawCharacter := code\test\sdl\mixed_ref_SDL_Renderer_float_float_Uint32\renderer_x_y_c_to_native_bool\SDLTest_DrawCharacter
@@ -3893,11 +3947,13 @@ code:
         @code\test\sdl\SDL_Uint64_arguments_execKey_to_void: SDLTest_FuzzerInit := code\test\sdl\Uint64_arguments\execKey_to_void\SDLTest_FuzzerInit
         @code\test\sdl\SDL_mixed_ref_char_int_buffer_length: SDLTest_GenerateRunSeed := code\test\sdl\mixed_ref_char_int\buffer_length\SDLTest_GenerateRunSeed
         @code\test\sdl\SDL_none_empty_to_int: SDLTest_GetFuzzerInvocationCount := code\test\sdl\none\empty_to_int\SDLTest_GetFuzzerInvocationCount
-        @code\test\sdl\SDL_none_empty_to_void: SDLTest_LogAllocations := code\test\sdl\none\empty_to_void\SDLTest_LogAllocations
-        @code\test\sdl\SDL_none_empty_to_void: SDLTest_LogAssertSummary := code\test\sdl\none\empty_to_void\SDLTest_LogAssertSummary
+        @code\test\sdl\SDL_none_empty_to_void:
+            SDLTest_LogAllocations := code\test\sdl\none\empty_to_void\SDLTest_LogAllocations
+            SDLTest_LogAssertSummary := code\test\sdl\none\empty_to_void\SDLTest_LogAssertSummary
         @code\test\sdl\SDL_mixed_const_char_ptr_const_void_ptr_size_t_prefix_buffer_size_to_void: SDLTest_LogEscapedString := code\test\sdl\mixed_const_char_ptr_const_void_ptr_size_t\prefix_buffer_size_to_void\SDLTest_LogEscapedString
-        @code\test\sdl\SDL_ref_SDLTest_Md5Context_mdContext_to_void: SDLTest_Md5Final := code\test\sdl\ref_SDLTest_Md5Context\mdContext_to_void\SDLTest_Md5Final
-        @code\test\sdl\SDL_ref_SDLTest_Md5Context_mdContext_to_void: SDLTest_Md5Init := code\test\sdl\ref_SDLTest_Md5Context\mdContext_to_void\SDLTest_Md5Init
+        @code\test\sdl\SDL_ref_SDLTest_Md5Context_mdContext_to_void:
+            SDLTest_Md5Final := code\test\sdl\ref_SDLTest_Md5Context\mdContext_to_void\SDLTest_Md5Final
+            SDLTest_Md5Init := code\test\sdl\ref_SDLTest_Md5Context\mdContext_to_void\SDLTest_Md5Init
         @code\test\sdl\SDL_mixed_ref_SDLTest_Md5Context_ref_uchar_uint_mdContext_inBuf_inLen_to_void: SDLTest_Md5Update := code\test\sdl\mixed_ref_SDLTest_Md5Context_ref_uchar_uint\mdContext_inBuf_inLen_to_void\SDLTest_Md5Update
         @code\test\sdl\SDL_ref_const_SDL_Event_event_to_void: SDLTest_PrintEvent := code\test\sdl\ref_const_SDL_Event\event_to_void\SDLTest_PrintEvent
         @code\test\sdl\SDL_none_empty_to_void: SDLTest_RandFillAllocations := code\test\sdl\none\empty_to_void\SDLTest_RandFillAllocations

@@ -451,7 +451,7 @@
       },
       "negative": false,
       "result_kind": "structure_value",
-      "note": "Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. Типы входят в пути графа. В `Tensor` два вхождения `@`, поэтому `view\\[0]@\\array` получает адрес массива `@values`, а `view\\[1]@\\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.",
+      "note": "Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. Типы входят в пути графа. В `Tensor` оба поля лежат под одной головой `@`. Поле `view\\@\\array` получает адрес массива `@values`, а `view\\@\\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.",
       "required_loaded_lmx_sources": [
         "docs/core_catalog/types/common_models.lmx"
       ],
@@ -465,7 +465,7 @@
           "implementation": "REQUIRE_IMPLEMENTATION"
         }
       ],
-      "source_sha256": "c68b2a19db83c3d340a05e6a7944f2dc124261a216e9515f76fa2c63686cc505",
+      "source_sha256": "0d889535c4aac360467e75d18df2fb674103680c71ddd52a512b5a486373949e",
       "observation_revision_id": "array_expressions__008_matrix_bridge_models__1.20261213.c68b2a19db83"
     },
     {
@@ -499,13 +499,13 @@
       },
       "negative": false,
       "result_kind": "structure_value",
-      "note": "Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. Типы входят в пути графа. В `Tensor` два вхождения `@`, поэтому `view\\[0]@\\array` получает адрес массива `@values`, а `view\\[1]@\\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.",
+      "note": "Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. Типы входят в пути графа. В `Tensor` оба поля лежат под одной головой `@`. Поле `view\\@\\array` получает адрес массива `@values`, а `view\\@\\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.",
       "required_loaded_lmx_sources": [
         "docs/core_catalog/types/common_models.lmx"
       ],
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "source_sha256": "c68b2a19db83c3d340a05e6a7944f2dc124261a216e9515f76fa2c63686cc505",
+      "source_sha256": "0d889535c4aac360467e75d18df2fb674103680c71ddd52a512b5a486373949e",
       "observation_revision_id": "array_expressions__008_matrix_bridge_models__2.20261213.c68b2a19db83"
     },
     {
@@ -541,13 +541,13 @@
       },
       "negative": false,
       "result_kind": "structure_value",
-      "note": "Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. Типы входят в пути графа. В `Tensor` два вхождения `@`, поэтому `view\\[0]@\\array` получает адрес массива `@values`, а `view\\[1]@\\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.",
+      "note": "Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. Типы входят в пути графа. В `Tensor` оба поля лежат под одной головой `@`. Поле `view\\@\\array` получает адрес массива `@values`, а `view\\@\\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.",
       "required_loaded_lmx_sources": [
         "docs/core_catalog/types/common_models.lmx"
       ],
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "source_sha256": "c68b2a19db83c3d340a05e6a7944f2dc124261a216e9515f76fa2c63686cc505",
+      "source_sha256": "0d889535c4aac360467e75d18df2fb674103680c71ddd52a512b5a486373949e",
       "observation_revision_id": "array_expressions__008_matrix_bridge_models__3.20261213.c68b2a19db83"
     },
     {

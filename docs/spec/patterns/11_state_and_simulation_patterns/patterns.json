@@ -35,7 +35,7 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Buffers:\n    @: current := 0\n    @: next := 0\n\nBufferMake:\n    []int: cells\n    int: steps\n    return: @\n    make:\n        throws: InvalidSteps InvalidCell copy(@sys\\resize\\throws)\n        if: steps < 0\n            throw: InvalidSteps()\n        int: i := 0\n        while: i < length(cells)\n            if: cells[i] != 0 && cells[i] != 1\n                throw: InvalidCell()\n            i += 1\n        []int: current := [copy(cells)]\n        []int: next := []\n        sys\\resize(next, length(cells))\n        @: state := (@: current := 0; @: next := 0)\n        state\\current := @current\n        state\\next := @next\n        return: state\n\nRing:\n    @Buffers: state\n    int: index\n    return: int\n    value:\n        @: source := state\\current\n        int: left := index - 1\n        int: right := index + 1\n        if: left < 0\n            left := length(source) - 1\n        if: right = length(source)\n            right := 0\n        return: (source[left] + source[right]) % 2\n\nPublish:\n    @Buffers: state\n    return: @\n    swap:\n        (state\\current state\\next) := (state\\next state\\current)\n        return: state\n\nFill:\n    @Buffers: state\n    int: index\n    return: @\n    cell:\n        state\\next[index] := Ring\\value(state index)\n        return: state\n\nGeneration:\n    @Buffers: state\n    int: tick\n    return: @\n    advance:\n        throws: copy(@foldl\\throws) copy(@range\\throws)\n        foldl(range(0, length(state\\current)), state, @Fill\\cell)\n        return: Publish\\swap(state)\n\nEvolve:\n    []int: cells\n    int: steps\n    return: @\n    run:\n        throws: copy(@BufferMake\\make\\throws) copy(@foldl\\throws) copy(@range\\throws)\n        @: initial := BufferMake\\make(cells steps)\n        @: state := foldl(range(0 steps), initial, @Generation\\advance)\n        return: state\\current\n",
+          "code": "Buffers:\n    @:\n        current := 0\n        next := 0\n\nBufferMake:\n    []int: cells\n    int: steps\n    return: @\n    make:\n        throws: InvalidSteps InvalidCell copy(@sys\\resize\\throws)\n        if: steps < 0\n            throw: InvalidSteps()\n        int: i := 0\n        while: i < length(cells)\n            if: cells[i] != 0 && cells[i] != 1\n                throw: InvalidCell()\n            i += 1\n        []int: current := [copy(cells)], next := []\n        sys\\resize(next, length(cells))\n        @: state := (merge(@Buffers, ()))\n        state\\@\\current := @current\n        state\\@\\next := @next\n        return: state\n\nRing:\n    @Buffers: state\n    int: index\n    return: int\n    value:\n        @: source := state\\@\\current\n        int: left := index - 1, right := index + 1\n        if: left < 0\n            left := length(source) - 1\n        if: right = length(source)\n            right := 0\n        return: (source[left] + source[right]) % 2\n\nPublish:\n    @Buffers: state\n    return: @\n    swap:\n        (state\\@\\current state\\@\\next) := (state\\@\\next state\\@\\current)\n        return: state\n\nFill:\n    @Buffers: state\n    int: index\n    return: @\n    cell:\n        state\\@\\next[index] := Ring\\value(state index)\n        return: state\n\nGeneration:\n    @Buffers: state\n    int: tick\n    return: @\n    advance:\n        throws: copy(@foldl\\throws) copy(@range\\throws)\n        foldl(range(0, length(state\\@\\current)), state, @Fill\\cell)\n        return: Publish\\swap(state)\n\nEvolve:\n    []int: cells\n    int: steps\n    return: @\n    run:\n        throws: copy(@BufferMake\\make\\throws) copy(@foldl\\throws) copy(@range\\throws)\n        @:\n            initial := BufferMake\\make(cells steps)\n            state := foldl(range(0 steps), initial, @Generation\\advance)\n        return: state\\@\\current\n",
           "source_file": "examples/lmx/106_double_buffer.lm3",
           "source_files": [
             "examples/lmx/shared/106_double_buffer.lm3",
@@ -45,10 +45,10 @@
           "metrics_status": "CURRENT_FULL_SOURCE",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 1189,
+            "characters": 1193,
             "nonblank_lines": 66,
-            "utf8_bytes": 1788,
-            "sha256": "a66b3ad13b40b5332902982e5aca8b6532ab6534399fe7b31a4684e4297d706f"
+            "utf8_bytes": 1794,
+            "sha256": "ea8fa7e3394b644ca587c75bae4a24d25597578ec87319ef1a50cb5714152e55"
           }
         },
         {
@@ -82,7 +82,7 @@
       ],
       "lmx_variants": {
         "procedural": {
-          "code": "Buffers:\n    @: current := 0\n    @: next := 0\n\nBufferMake:\n    []int: cells\n    int: steps\n    return: @\n    make:\n        throws: InvalidSteps InvalidCell copy(@sys\\resize\\throws)\n        if: steps < 0\n            throw: InvalidSteps()\n        int: i := 0\n        while: i < length(cells)\n            if: cells[i] != 0 && cells[i] != 1\n                throw: InvalidCell()\n            i += 1\n        []int: current := [copy(cells)]\n        []int: next := []\n        sys\\resize(next, length(cells))\n        @: state := (@: current := 0; @: next := 0)\n        state\\current := @current\n        state\\next := @next\n        return: state\n\nRing:\n    @Buffers: state\n    int: index\n    return: int\n    value:\n        @: source := state\\current\n        int: left := index - 1\n        int: right := index + 1\n        if: left < 0\n            left := length(source) - 1\n        if: right = length(source)\n            right := 0\n        return: (source[left] + source[right]) % 2\n\nPublish:\n    @Buffers: state\n    return: @\n    swap:\n        (state\\current state\\next) := (state\\next state\\current)\n        return: state\n\nEvolve:\n    []int: cells\n    int: steps\n    return: @\n    run:\n        throws: copy(@BufferMake\\make\\throws)\n        @: state := BufferMake\\make(cells steps)\n        int: tick := 0\n        while: tick < steps\n            int: i := 0\n            while: i < length(cells)\n                state\\next[i] := Ring\\value(state i)\n                i += 1\n            Publish\\swap(state)\n            tick += 1\n        return: state\\current\n",
+          "code": "Buffers:\n    @:\n        current := 0\n        next := 0\n\nBufferMake:\n    []int: cells\n    int: steps\n    return: @\n    make:\n        throws: InvalidSteps InvalidCell copy(@sys\\resize\\throws)\n        if: steps < 0\n            throw: InvalidSteps()\n        int: i := 0\n        while: i < length(cells)\n            if: cells[i] != 0 && cells[i] != 1\n                throw: InvalidCell()\n            i += 1\n        []int: current := [copy(cells)], next := []\n        sys\\resize(next, length(cells))\n        @: state := (merge(@Buffers, ()))\n        state\\@\\current := @current\n        state\\@\\next := @next\n        return: state\n\nRing:\n    @Buffers: state\n    int: index\n    return: int\n    value:\n        @: source := state\\@\\current\n        int: left := index - 1, right := index + 1\n        if: left < 0\n            left := length(source) - 1\n        if: right = length(source)\n            right := 0\n        return: (source[left] + source[right]) % 2\n\nPublish:\n    @Buffers: state\n    return: @\n    swap:\n        (state\\@\\current state\\@\\next) := (state\\@\\next state\\@\\current)\n        return: state\n\nEvolve:\n    []int: cells\n    int: steps\n    return: @\n    run:\n        throws: copy(@BufferMake\\make\\throws)\n        @: state := BufferMake\\make(cells steps)\n        int: tick := 0\n        while: tick < steps\n            int: i := 0\n            while: i < length(cells)\n                state\\@\\next[i] := Ring\\value(state i)\n                i += 1\n            Publish\\swap(state)\n            tick += 1\n        return: state\\@\\current\n",
           "source_file": "examples/lmx/procedural/106_double_buffer.lm3",
           "source_files": [
             "examples/lmx/shared/106_double_buffer.lm3",
@@ -95,15 +95,15 @@
           "parser_execution": "NOT_RUN",
           "metrics_status": "CURRENT_FULL_SOURCE",
           "metrics": {
-            "characters": 943,
-            "characters_with_whitespace": 1543,
-            "nonblank_lines": 58,
-            "utf8_bytes": 1543,
-            "sha256": "7934a918cb13acc720d880d1ab77856b11a85b8bf1070b3f8dc93973956954ef"
+            "characters": 947,
+            "characters_with_whitespace": 1534,
+            "nonblank_lines": 57,
+            "utf8_bytes": 1534,
+            "sha256": "b532505d8ff76a72b4616cea5c4c5c1ac3fa15e36a9a1a557303b1bf6c689e6e"
           }
         },
         "functional": {
-          "code": "Buffers:\n    @: current := 0\n    @: next := 0\n\nBufferMake:\n    []int: cells\n    int: steps\n    return: @\n    make:\n        throws: InvalidSteps InvalidCell copy(@sys\\resize\\throws)\n        if: steps < 0\n            throw: InvalidSteps()\n        int: i := 0\n        while: i < length(cells)\n            if: cells[i] != 0 && cells[i] != 1\n                throw: InvalidCell()\n            i += 1\n        []int: current := [copy(cells)]\n        []int: next := []\n        sys\\resize(next, length(cells))\n        @: state := (@: current := 0; @: next := 0)\n        state\\current := @current\n        state\\next := @next\n        return: state\n\nRing:\n    @Buffers: state\n    int: index\n    return: int\n    value:\n        @: source := state\\current\n        int: left := index - 1\n        int: right := index + 1\n        if: left < 0\n            left := length(source) - 1\n        if: right = length(source)\n            right := 0\n        return: (source[left] + source[right]) % 2\n\nPublish:\n    @Buffers: state\n    return: @\n    swap:\n        (state\\current state\\next) := (state\\next state\\current)\n        return: state\n\nFill:\n    @Buffers: state\n    int: index\n    return: @\n    cell:\n        state\\next[index] := Ring\\value(state index)\n        return: state\n\nGeneration:\n    @Buffers: state\n    int: tick\n    return: @\n    advance:\n        throws: copy(@foldl\\throws) copy(@range\\throws)\n        foldl(range(0, length(state\\current)), state, @Fill\\cell)\n        return: Publish\\swap(state)\n\nEvolve:\n    []int: cells\n    int: steps\n    return: @\n    run:\n        throws: copy(@BufferMake\\make\\throws) copy(@foldl\\throws) copy(@range\\throws)\n        @: initial := BufferMake\\make(cells steps)\n        @: state := foldl(range(0 steps), initial, @Generation\\advance)\n        return: state\\current\n",
+          "code": "Buffers:\n    @:\n        current := 0\n        next := 0\n\nBufferMake:\n    []int: cells\n    int: steps\n    return: @\n    make:\n        throws: InvalidSteps InvalidCell copy(@sys\\resize\\throws)\n        if: steps < 0\n            throw: InvalidSteps()\n        int: i := 0\n        while: i < length(cells)\n            if: cells[i] != 0 && cells[i] != 1\n                throw: InvalidCell()\n            i += 1\n        []int: current := [copy(cells)], next := []\n        sys\\resize(next, length(cells))\n        @: state := (merge(@Buffers, ()))\n        state\\@\\current := @current\n        state\\@\\next := @next\n        return: state\n\nRing:\n    @Buffers: state\n    int: index\n    return: int\n    value:\n        @: source := state\\@\\current\n        int: left := index - 1, right := index + 1\n        if: left < 0\n            left := length(source) - 1\n        if: right = length(source)\n            right := 0\n        return: (source[left] + source[right]) % 2\n\nPublish:\n    @Buffers: state\n    return: @\n    swap:\n        (state\\@\\current state\\@\\next) := (state\\@\\next state\\@\\current)\n        return: state\n\nFill:\n    @Buffers: state\n    int: index\n    return: @\n    cell:\n        state\\@\\next[index] := Ring\\value(state index)\n        return: state\n\nGeneration:\n    @Buffers: state\n    int: tick\n    return: @\n    advance:\n        throws: copy(@foldl\\throws) copy(@range\\throws)\n        foldl(range(0, length(state\\@\\current)), state, @Fill\\cell)\n        return: Publish\\swap(state)\n\nEvolve:\n    []int: cells\n    int: steps\n    return: @\n    run:\n        throws: copy(@BufferMake\\make\\throws) copy(@foldl\\throws) copy(@range\\throws)\n        @:\n            initial := BufferMake\\make(cells steps)\n            state := foldl(range(0 steps), initial, @Generation\\advance)\n        return: state\\@\\current\n",
           "source_file": "examples/lmx/106_double_buffer.lm3",
           "source_files": [
             "examples/lmx/shared/106_double_buffer.lm3",
@@ -116,11 +116,11 @@
           "parser_execution": "NOT_RUN",
           "metrics_status": "CURRENT_FULL_SOURCE",
           "metrics": {
-            "characters": 1189,
-            "characters_with_whitespace": 1788,
+            "characters": 1193,
+            "characters_with_whitespace": 1794,
             "nonblank_lines": 66,
-            "utf8_bytes": 1788,
-            "sha256": "a66b3ad13b40b5332902982e5aca8b6532ab6534399fe7b31a4684e4297d706f"
+            "utf8_bytes": 1794,
+            "sha256": "ea8fa7e3394b644ca587c75bae4a24d25597578ec87319ef1a50cb5714152e55"
           }
         }
       },
@@ -173,7 +173,7 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "CachedMaximum:\n    @: values := 0\n    int: dirty := 1\n    int: cached := 0\n    int: rebuilds := 0\n\nCacheMake:\n    []int: values\n    return: @\n    make:\n        @: state := (@: values := 0; int: dirty := 1; int: cached := 0; int: rebuilds := 0)\n        return: CacheWrite\\reset(state values)\n\nCacheWrite:\n    @CachedMaximum: state\n    []int: values\n    int: index\n    int: value\n    return: @\n    reset:\n        []int: owned := [copy(values)]\n        state\\values := @owned\n        state\\int\\dirty := 1\n        return: state\n    set:\n        throws: InvalidIndex\n        if: index < 0 || index >= length(state\\values)\n            throw: InvalidIndex()\n        state\\values[index] := value\n        state\\int\\dirty := 1\n        return: state\n\nCacheRead:\n    @CachedMaximum: state\n    return: int\n    get:\n        throws: copy(@Maximum\\calculate\\throws)\n        if: state\\int\\dirty != 0\n            state\\int\\cached := Maximum\\calculate(state\\values)\n            state\\int\\dirty := 0\n            state\\int\\rebuilds += 1\n        return: state\\int\\cached\n\nMaximum:\n    []int: values\n    return: int\n    calculate:\n        throws: copy(@maximum\\throws)\n        if: length(values) = 0\n            return: 0\n        return: \\maximum(values)\n",
+          "code": "CachedMaximum:\n    @: values := 0\n    int:\n        dirty := 1\n        cached := 0\n        rebuilds := 0\n\nCacheMake:\n    []int: values\n    return: @\n    make:\n        @: state := (merge(@CachedMaximum, ()))\n        return: CacheWrite\\reset(state values)\n\nCacheWrite:\n    @CachedMaximum: state\n    []int: values\n    int: index value\n    return: @\n    reset:\n        []int: owned := [copy(values)]\n        state\\@\\values := @owned\n        state\\int\\dirty := 1\n        return: state\n    set:\n        throws: InvalidIndex\n        if: index < 0 || index >= length(state\\@\\values)\n            throw: InvalidIndex()\n        state\\@\\values[index] := value\n        state\\int\\dirty := 1\n        return: state\n\nCacheRead:\n    @CachedMaximum: state\n    return: int\n    get:\n        throws: copy(@Maximum\\calculate\\throws)\n        if: state\\int\\dirty != 0\n            state\\int\\cached := Maximum\\calculate(state\\@\\values)\n            state\\int\\dirty := 0\n            state\\int\\rebuilds += 1\n        return: state\\int\\cached\n\nMaximum:\n    []int: values\n    return: int\n    calculate:\n        throws: copy(@maximum\\throws)\n        if: length(values) = 0\n            return: 0\n        return: \\maximum(values)\n",
           "source_file": "examples/lmx/107_dirty_flag.lm3",
           "source_files": [
             "examples/lmx/shared/107_dirty_flag.lm3",
@@ -183,10 +183,10 @@
           "metrics_status": "CURRENT_FULL_SOURCE",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 823,
+            "characters": 789,
             "nonblank_lines": 47,
-            "utf8_bytes": 1232,
-            "sha256": "b5288d763ec23abcfa9cffdd52503899101f0303cf248d5e99f3703f70cc6507"
+            "utf8_bytes": 1193,
+            "sha256": "2a43b3718de88035d5c5ab915ddfe664bddfe55682c1ebc69fc2b54680afa069"
           }
         },
         {
@@ -220,7 +220,7 @@
       ],
       "lmx_variants": {
         "procedural": {
-          "code": "CachedMaximum:\n    @: values := 0\n    int: dirty := 1\n    int: cached := 0\n    int: rebuilds := 0\n\nCacheMake:\n    []int: values\n    return: @\n    make:\n        @: state := (@: values := 0; int: dirty := 1; int: cached := 0; int: rebuilds := 0)\n        return: CacheWrite\\reset(state values)\n\nCacheWrite:\n    @CachedMaximum: state\n    []int: values\n    int: index\n    int: value\n    return: @\n    reset:\n        []int: owned := [copy(values)]\n        state\\values := @owned\n        state\\int\\dirty := 1\n        return: state\n    set:\n        throws: InvalidIndex\n        if: index < 0 || index >= length(state\\values)\n            throw: InvalidIndex()\n        state\\values[index] := value\n        state\\int\\dirty := 1\n        return: state\n\nCacheRead:\n    @CachedMaximum: state\n    return: int\n    get:\n        throws: copy(@Maximum\\calculate\\throws)\n        if: state\\int\\dirty != 0\n            state\\int\\cached := Maximum\\calculate(state\\values)\n            state\\int\\dirty := 0\n            state\\int\\rebuilds += 1\n        return: state\\int\\cached\n\nMaximum:\n    []int: values\n    return: int\n    calculate:\n        throws:\n        if: length(values) = 0\n            return: 0\n        int: result := values[0]\n        int: i := 1\n        while: i < length(values)\n            if: values[i] > result\n                result := values[i]\n            i += 1\n        return: result\n",
+          "code": "CachedMaximum:\n    @: values := 0\n    int:\n        dirty := 1\n        cached := 0\n        rebuilds := 0\n\nCacheMake:\n    []int: values\n    return: @\n    make:\n        @: state := (merge(@CachedMaximum, ()))\n        return: CacheWrite\\reset(state values)\n\nCacheWrite:\n    @CachedMaximum: state\n    []int: values\n    int: index value\n    return: @\n    reset:\n        []int: owned := [copy(values)]\n        state\\@\\values := @owned\n        state\\int\\dirty := 1\n        return: state\n    set:\n        throws: InvalidIndex\n        if: index < 0 || index >= length(state\\@\\values)\n            throw: InvalidIndex()\n        state\\@\\values[index] := value\n        state\\int\\dirty := 1\n        return: state\n\nCacheRead:\n    @CachedMaximum: state\n    return: int\n    get:\n        throws: copy(@Maximum\\calculate\\throws)\n        if: state\\int\\dirty != 0\n            state\\int\\cached := Maximum\\calculate(state\\@\\values)\n            state\\int\\dirty := 0\n            state\\int\\rebuilds += 1\n        return: state\\int\\cached\n\nMaximum:\n    []int: values\n    return: int\n    calculate:\n        throws:\n        if: length(values) = 0\n            return: 0\n        int: result := values[0], i := 1\n        while: i < length(values)\n            if: values[i] > result\n                result := values[i]\n            i += 1\n        return: result\n",
           "source_file": "examples/lmx/procedural/107_dirty_flag.lm3",
           "source_files": [
             "examples/lmx/shared/107_dirty_flag.lm3",
@@ -233,15 +233,15 @@
           "parser_execution": "NOT_RUN",
           "metrics_status": "CURRENT_FULL_SOURCE",
           "metrics": {
-            "characters": 883,
-            "characters_with_whitespace": 1377,
-            "nonblank_lines": 53,
-            "utf8_bytes": 1377,
-            "sha256": "8e917370ef46b5013736d3eb6fdd799d98ce4111d625fe16e17b5ed5eba10946"
+            "characters": 846,
+            "characters_with_whitespace": 1326,
+            "nonblank_lines": 52,
+            "utf8_bytes": 1326,
+            "sha256": "1ff50713eb873a8dc40eb74159ac790a4d1fe44d72f4bef6fa5b4e6b5a38368d"
           }
         },
         "functional": {
-          "code": "CachedMaximum:\n    @: values := 0\n    int: dirty := 1\n    int: cached := 0\n    int: rebuilds := 0\n\nCacheMake:\n    []int: values\n    return: @\n    make:\n        @: state := (@: values := 0; int: dirty := 1; int: cached := 0; int: rebuilds := 0)\n        return: CacheWrite\\reset(state values)\n\nCacheWrite:\n    @CachedMaximum: state\n    []int: values\n    int: index\n    int: value\n    return: @\n    reset:\n        []int: owned := [copy(values)]\n        state\\values := @owned\n        state\\int\\dirty := 1\n        return: state\n    set:\n        throws: InvalidIndex\n        if: index < 0 || index >= length(state\\values)\n            throw: InvalidIndex()\n        state\\values[index] := value\n        state\\int\\dirty := 1\n        return: state\n\nCacheRead:\n    @CachedMaximum: state\n    return: int\n    get:\n        throws: copy(@Maximum\\calculate\\throws)\n        if: state\\int\\dirty != 0\n            state\\int\\cached := Maximum\\calculate(state\\values)\n            state\\int\\dirty := 0\n            state\\int\\rebuilds += 1\n        return: state\\int\\cached\n\nMaximum:\n    []int: values\n    return: int\n    calculate:\n        throws: copy(@maximum\\throws)\n        if: length(values) = 0\n            return: 0\n        return: \\maximum(values)\n",
+          "code": "CachedMaximum:\n    @: values := 0\n    int:\n        dirty := 1\n        cached := 0\n        rebuilds := 0\n\nCacheMake:\n    []int: values\n    return: @\n    make:\n        @: state := (merge(@CachedMaximum, ()))\n        return: CacheWrite\\reset(state values)\n\nCacheWrite:\n    @CachedMaximum: state\n    []int: values\n    int: index value\n    return: @\n    reset:\n        []int: owned := [copy(values)]\n        state\\@\\values := @owned\n        state\\int\\dirty := 1\n        return: state\n    set:\n        throws: InvalidIndex\n        if: index < 0 || index >= length(state\\@\\values)\n            throw: InvalidIndex()\n        state\\@\\values[index] := value\n        state\\int\\dirty := 1\n        return: state\n\nCacheRead:\n    @CachedMaximum: state\n    return: int\n    get:\n        throws: copy(@Maximum\\calculate\\throws)\n        if: state\\int\\dirty != 0\n            state\\int\\cached := Maximum\\calculate(state\\@\\values)\n            state\\int\\dirty := 0\n            state\\int\\rebuilds += 1\n        return: state\\int\\cached\n\nMaximum:\n    []int: values\n    return: int\n    calculate:\n        throws: copy(@maximum\\throws)\n        if: length(values) = 0\n            return: 0\n        return: \\maximum(values)\n",
           "source_file": "examples/lmx/107_dirty_flag.lm3",
           "source_files": [
             "examples/lmx/shared/107_dirty_flag.lm3",
@@ -254,11 +254,11 @@
           "parser_execution": "NOT_RUN",
           "metrics_status": "CURRENT_FULL_SOURCE",
           "metrics": {
-            "characters": 823,
-            "characters_with_whitespace": 1232,
+            "characters": 789,
+            "characters_with_whitespace": 1193,
             "nonblank_lines": 47,
-            "utf8_bytes": 1232,
-            "sha256": "b5288d763ec23abcfa9cffdd52503899101f0303cf248d5e99f3703f70cc6507"
+            "utf8_bytes": 1193,
+            "sha256": "2a43b3718de88035d5c5ab915ddfe664bddfe55682c1ebc69fc2b54680afa069"
           }
         }
       },
@@ -316,7 +316,7 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "SimulationState:\n    int: step := 0\n    int: lag := 0\n    int: ticks := 0\n    int: position := 0\n    int: velocity := 0\n\nSimulationMake:\n    int: step\n    []int: deltas\n    return: @\n    make:\n        throws: InvalidStep InvalidElapsed TimeOverflow\n        if: step <= 0\n            throw: InvalidStep()\n        int: total := 0\n        int: i := 0\n        while: i < length(deltas)\n            int: elapsed := deltas[i]\n            if: elapsed < 0\n                throw: InvalidElapsed()\n            if: elapsed > 2147483647 - total\n                throw: TimeOverflow()\n            total += elapsed\n            i += 1\n        @: state := (merge(@SimulationState, ()))\n        state\\int\\step := step\n        return: state\n\nTick:\n    @SimulationState: state\n    return: @\n    update:\n        state\\int\\velocity := (state\\int\\velocity + 1) % 7\n        state\\int\\position := (state\\int\\position + state\\int\\velocity) % 97\n        state\\int\\ticks += 1\n        state\\int\\lag -= state\\int\\step\n        return: state\n\nTickFold:\n    @SimulationState: state\n    int: index\n    return: @\n    advance:\n        return: Tick\\update(state)\n\nFrame:\n    @SimulationState: state\n    int: elapsed\n    return: @\n    advance:\n        throws: copy(@foldl\\throws) copy(@range\\throws)\n        @: next := (merge(state, ()))\n        next\\int\\lag += elapsed\n        foldl(range(0, next\\int\\lag / next\\int\\step), next, @TickFold\\advance)\n        return: FxStdPair\\make(next next)\n\nFrames:\n    int: step\n    []int: deltas\n    return: @\n    run:\n        throws: copy(@SimulationMake\\make\\throws) copy(@mapAccumL\\throws)\n        @: initial := SimulationMake\\make(step deltas)\n        @: result := mapAccumL(deltas, initial, @Frame\\advance)\n        return: result\\second\n",
+          "code": "SimulationState:\n    int:\n        step := 0\n        lag := 0\n        ticks := 0\n        position := 0\n        velocity := 0\n\nSimulationMake:\n    int: step\n    []int: deltas\n    return: @\n    make:\n        throws: InvalidStep InvalidElapsed TimeOverflow\n        if: step <= 0\n            throw: InvalidStep()\n        int: total := 0, i := 0\n        while: i < length(deltas)\n            int: elapsed := deltas[i]\n            if: elapsed < 0\n                throw: InvalidElapsed()\n            if: elapsed > 2147483647 - total\n                throw: TimeOverflow()\n            total += elapsed\n            i += 1\n        @: state := (merge(@SimulationState, ()))\n        state\\int\\step := step\n        return: state\n\nTick:\n    @SimulationState: state\n    return: @\n    update:\n        state\\int\\velocity := (state\\int\\velocity + 1) % 7\n        state\\int\\position := (state\\int\\position + state\\int\\velocity) % 97\n        state\\int\\ticks += 1\n        state\\int\\lag -= state\\int\\step\n        return: state\n\nTickFold:\n    @SimulationState: state\n    int: index\n    return: @\n    advance:\n        return: Tick\\update(state)\n\nFrame:\n    @SimulationState: state\n    int: elapsed\n    return: @\n    advance:\n        throws: copy(@foldl\\throws) copy(@range\\throws)\n        @: next := (merge(state, ()))\n        next\\int\\lag += elapsed\n        foldl(range(0, next\\int\\lag / next\\int\\step), next, @TickFold\\advance)\n        return: FxStdPair\\make(next next)\n\nFrames:\n    int: step\n    []int: deltas\n    return: @\n    run:\n        throws: copy(@SimulationMake\\make\\throws) copy(@mapAccumL\\throws)\n        @:\n            initial := SimulationMake\\make(step deltas)\n            result := mapAccumL(deltas, initial, @Frame\\advance)\n        return: result\\second\n",
           "source_file": "examples/lmx/108_fixed_timestep.lm3",
           "source_files": [
             "examples/lmx/shared/108_fixed_timestep.lm3",
@@ -326,10 +326,10 @@
           "metrics_status": "CURRENT_FULL_SOURCE",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 1176,
-            "nonblank_lines": 61,
-            "utf8_bytes": 1740,
-            "sha256": "bf8d694410224ad81a94939765fa7b87be0c942bfd20338b6901706d289fcd31"
+            "characters": 1155,
+            "nonblank_lines": 62,
+            "utf8_bytes": 1745,
+            "sha256": "de9a55c15272aae4b3c1921cf4126f8c6aa9276d26328d038e23f21b91865565"
           }
         },
         {
@@ -363,7 +363,7 @@
       ],
       "lmx_variants": {
         "procedural": {
-          "code": "SimulationState:\n    int: step := 0\n    int: lag := 0\n    int: ticks := 0\n    int: position := 0\n    int: velocity := 0\n\nSimulationMake:\n    int: step\n    []int: deltas\n    return: @\n    make:\n        throws: InvalidStep InvalidElapsed TimeOverflow\n        if: step <= 0\n            throw: InvalidStep()\n        int: total := 0\n        int: i := 0\n        while: i < length(deltas)\n            int: elapsed := deltas[i]\n            if: elapsed < 0\n                throw: InvalidElapsed()\n            if: elapsed > 2147483647 - total\n                throw: TimeOverflow()\n            total += elapsed\n            i += 1\n        @: state := (merge(@SimulationState, ()))\n        state\\int\\step := step\n        return: state\n\nTick:\n    @SimulationState: state\n    return: @\n    update:\n        state\\int\\velocity := (state\\int\\velocity + 1) % 7\n        state\\int\\position := (state\\int\\position + state\\int\\velocity) % 97\n        state\\int\\ticks += 1\n        state\\int\\lag -= state\\int\\step\n        return: state\n\nFrames:\n    int: step\n    []int: deltas\n    return: @\n    run:\n        throws: copy(@SimulationMake\\make\\throws) copy(@sys\\resize\\throws)\n        @: state := SimulationMake\\make(step deltas)\n        []@: output := []\n        sys\\resize(output, length(deltas))\n        int: frame := 0\n        while: frame < length(deltas)\n            state\\int\\lag += deltas[frame]\n            while: state\\int\\lag >= step\n                Tick\\update(state)\n            @: snapshot := (merge(state, ()))\n            output[frame] := snapshot\n            frame += 1\n        return: output\n",
+          "code": "SimulationState:\n    int:\n        step := 0\n        lag := 0\n        ticks := 0\n        position := 0\n        velocity := 0\n\nSimulationMake:\n    int: step\n    []int: deltas\n    return: @\n    make:\n        throws: InvalidStep InvalidElapsed TimeOverflow\n        if: step <= 0\n            throw: InvalidStep()\n        int: total := 0, i := 0\n        while: i < length(deltas)\n            int: elapsed := deltas[i]\n            if: elapsed < 0\n                throw: InvalidElapsed()\n            if: elapsed > 2147483647 - total\n                throw: TimeOverflow()\n            total += elapsed\n            i += 1\n        @: state := (merge(@SimulationState, ()))\n        state\\int\\step := step\n        return: state\n\nTick:\n    @SimulationState: state\n    return: @\n    update:\n        state\\int\\velocity := (state\\int\\velocity + 1) % 7\n        state\\int\\position := (state\\int\\position + state\\int\\velocity) % 97\n        state\\int\\ticks += 1\n        state\\int\\lag -= state\\int\\step\n        return: state\n\nFrames:\n    int: step\n    []int: deltas\n    return: @\n    run:\n        throws: copy(@SimulationMake\\make\\throws) copy(@sys\\resize\\throws)\n        @: state := SimulationMake\\make(step deltas)\n        []@: output := []\n        sys\\resize(output, length(deltas))\n        int: frame := 0\n        while: frame < length(deltas)\n            state\\int\\lag += deltas[frame]\n            while: state\\int\\lag >= step\n                Tick\\update(state)\n            @: snapshot := (merge(state, ()))\n            output[frame] := snapshot\n            frame += 1\n        return: output\n",
           "source_file": "examples/lmx/procedural/108_fixed_timestep.lm3",
           "source_files": [
             "examples/lmx/shared/108_fixed_timestep.lm3",
@@ -376,15 +376,15 @@
           "parser_execution": "NOT_RUN",
           "metrics_status": "CURRENT_FULL_SOURCE",
           "metrics": {
-            "characters": 1011,
-            "characters_with_whitespace": 1582,
+            "characters": 992,
+            "characters_with_whitespace": 1574,
             "nonblank_lines": 54,
-            "utf8_bytes": 1582,
-            "sha256": "84abc041b0057c7691ef72541f489af3f9e3a7dff4f7d3c95cc5bde5557d3f1a"
+            "utf8_bytes": 1574,
+            "sha256": "4ebf17c3b51e2b5082285f7cd5c42b15d351eff7992e5f0c8fb45a04709499a5"
           }
         },
         "functional": {
-          "code": "SimulationState:\n    int: step := 0\n    int: lag := 0\n    int: ticks := 0\n    int: position := 0\n    int: velocity := 0\n\nSimulationMake:\n    int: step\n    []int: deltas\n    return: @\n    make:\n        throws: InvalidStep InvalidElapsed TimeOverflow\n        if: step <= 0\n            throw: InvalidStep()\n        int: total := 0\n        int: i := 0\n        while: i < length(deltas)\n            int: elapsed := deltas[i]\n            if: elapsed < 0\n                throw: InvalidElapsed()\n            if: elapsed > 2147483647 - total\n                throw: TimeOverflow()\n            total += elapsed\n            i += 1\n        @: state := (merge(@SimulationState, ()))\n        state\\int\\step := step\n        return: state\n\nTick:\n    @SimulationState: state\n    return: @\n    update:\n        state\\int\\velocity := (state\\int\\velocity + 1) % 7\n        state\\int\\position := (state\\int\\position + state\\int\\velocity) % 97\n        state\\int\\ticks += 1\n        state\\int\\lag -= state\\int\\step\n        return: state\n\nTickFold:\n    @SimulationState: state\n    int: index\n    return: @\n    advance:\n        return: Tick\\update(state)\n\nFrame:\n    @SimulationState: state\n    int: elapsed\n    return: @\n    advance:\n        throws: copy(@foldl\\throws) copy(@range\\throws)\n        @: next := (merge(state, ()))\n        next\\int\\lag += elapsed\n        foldl(range(0, next\\int\\lag / next\\int\\step), next, @TickFold\\advance)\n        return: FxStdPair\\make(next next)\n\nFrames:\n    int: step\n    []int: deltas\n    return: @\n    run:\n        throws: copy(@SimulationMake\\make\\throws) copy(@mapAccumL\\throws)\n        @: initial := SimulationMake\\make(step deltas)\n        @: result := mapAccumL(deltas, initial, @Frame\\advance)\n        return: result\\second\n",
+          "code": "SimulationState:\n    int:\n        step := 0\n        lag := 0\n        ticks := 0\n        position := 0\n        velocity := 0\n\nSimulationMake:\n    int: step\n    []int: deltas\n    return: @\n    make:\n        throws: InvalidStep InvalidElapsed TimeOverflow\n        if: step <= 0\n            throw: InvalidStep()\n        int: total := 0, i := 0\n        while: i < length(deltas)\n            int: elapsed := deltas[i]\n            if: elapsed < 0\n                throw: InvalidElapsed()\n            if: elapsed > 2147483647 - total\n                throw: TimeOverflow()\n            total += elapsed\n            i += 1\n        @: state := (merge(@SimulationState, ()))\n        state\\int\\step := step\n        return: state\n\nTick:\n    @SimulationState: state\n    return: @\n    update:\n        state\\int\\velocity := (state\\int\\velocity + 1) % 7\n        state\\int\\position := (state\\int\\position + state\\int\\velocity) % 97\n        state\\int\\ticks += 1\n        state\\int\\lag -= state\\int\\step\n        return: state\n\nTickFold:\n    @SimulationState: state\n    int: index\n    return: @\n    advance:\n        return: Tick\\update(state)\n\nFrame:\n    @SimulationState: state\n    int: elapsed\n    return: @\n    advance:\n        throws: copy(@foldl\\throws) copy(@range\\throws)\n        @: next := (merge(state, ()))\n        next\\int\\lag += elapsed\n        foldl(range(0, next\\int\\lag / next\\int\\step), next, @TickFold\\advance)\n        return: FxStdPair\\make(next next)\n\nFrames:\n    int: step\n    []int: deltas\n    return: @\n    run:\n        throws: copy(@SimulationMake\\make\\throws) copy(@mapAccumL\\throws)\n        @:\n            initial := SimulationMake\\make(step deltas)\n            result := mapAccumL(deltas, initial, @Frame\\advance)\n        return: result\\second\n",
           "source_file": "examples/lmx/108_fixed_timestep.lm3",
           "source_files": [
             "examples/lmx/shared/108_fixed_timestep.lm3",
@@ -397,11 +397,11 @@
           "parser_execution": "NOT_RUN",
           "metrics_status": "CURRENT_FULL_SOURCE",
           "metrics": {
-            "characters": 1176,
-            "characters_with_whitespace": 1740,
-            "nonblank_lines": 61,
-            "utf8_bytes": 1740,
-            "sha256": "bf8d694410224ad81a94939765fa7b87be0c942bfd20338b6901706d289fcd31"
+            "characters": 1155,
+            "characters_with_whitespace": 1745,
+            "nonblank_lines": 62,
+            "utf8_bytes": 1745,
+            "sha256": "de9a55c15272aae4b3c1921cf4126f8c6aa9276d26328d038e23f21b91865565"
           }
         }
       },

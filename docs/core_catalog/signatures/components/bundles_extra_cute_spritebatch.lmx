@@ -3,26 +3,20 @@
 
 C99SignatureData_bundles_extra_cute_spritebatch:
     d_019d575e4294d34c12c1:
-        @BridgeAbi\Pointer: arg_sb
-        @BridgeAbi\Pointer: arg_atlas
-        @BridgeAbi\Pointer: arg_sentinel
-        @BridgeAbi\Pointer: arg_next
+        @BridgeAbi\Pointer: arg_sb arg_atlas arg_sentinel arg_next
     d_02c6d060dbdf733e4a5e:
         @BridgeAbi\Pointer: arg_sb
         @BridgeAbi\NativeValue: arg_key
         return: int
     d_0320c9018412e219d3b1:
         @BridgeAbi\Pointer: arg_b
-        int: arg_lo
-        int: arg_hi
+        int: arg_lo arg_hi
         @BridgeAbi\Pointer: arg_a
     d_04c5dd26aabf3911244f:
-        @BridgeAbi\Pointer: arg_lonely_table
-        @BridgeAbi\Pointer: arg_items
+        @BridgeAbi\Pointer: arg_lonely_table arg_items
         int: arg_count
     d_0bb63dfbff5bfcd6aabc:
-        @BridgeAbi\Pointer: arg_sb
-        @BridgeAbi\Pointer: arg_table
+        @BridgeAbi\Pointer: arg_sb arg_table
     d_0bfb28805bb77e67fe81:
         @BridgeAbi\Pointer: arg_sb
     d_1cb59a7015f4236a1fbf:
@@ -43,38 +37,29 @@ C99SignatureData_bundles_extra_cute_spritebatch:
         @BridgeAbi\Pointer: arg_udata
     d_408372a686e83d8d3f63:
         @BridgeAbi\Pointer: arg_sprites
-        int: arg_count
-        int: arg_texture_w
-        int: arg_texture_h
+        int: arg_count arg_texture_w arg_texture_h
         @BridgeAbi\Pointer: arg_udata
     d_41daa0d3b8d0c70545b3:
         @BridgeAbi\Pointer: arg_sb
         @BridgeAbi\NativeValue: arg_image_id
-        int: arg_w
-        int: arg_h
+        int: arg_w arg_h
     d_43742600ac08be264a71:
-        @BridgeAbi\Pointer: arg_a
-        @BridgeAbi\Pointer: arg_b
+        @BridgeAbi\Pointer: arg_a arg_b
         int: arg_n
     d_43e047a91dcaf8009551:
         @BridgeAbi\Pointer: arg_sb
         @BridgeAbi\NativeValue: arg_image_id
-        int: arg_w
-        int: arg_h
-        int: arg_make_tex
+        int: arg_w arg_h arg_make_tex
         return: @BridgeAbi\Pointer
     d_57a8f1f45065a4bc19c3:
         unsigned: arg_v
         return: unsigned
     d_5b1ad611376ab63ff3ef:
-        int: arg_sp
-        int: arg_w
-        int: arg_h
+        int: arg_sp arg_w arg_h
         @BridgeAbi\Pointer: arg_nodes
         return: @BridgeAbi\Pointer
     d_5cecadb5fa78f65c7f98:
-        @BridgeAbi\Pointer: arg_a
-        @BridgeAbi\Pointer: arg_b
+        @BridgeAbi\Pointer: arg_a arg_b
         return: int
     d_711692779d0015e7738a:
         @BridgeAbi\Pointer: arg_map
@@ -94,44 +79,35 @@ C99SignatureData_bundles_extra_cute_spritebatch:
         return: @BridgeAbi\Pointer
     d_9b04ea0943ee453d5f4c:
         @BridgeAbi\Pointer: arg_pixels
-        int: arg_w
-        int: arg_h
+        int: arg_w arg_h
         @BridgeAbi\Pointer: arg_udata
         return: @BridgeAbi\NativeValue
     d_9e777b2432b1ec33adf5:
         @BridgeAbi\Pointer: arg_map
     d_9f4498bc2be76c8df98c:
-        @BridgeAbi\NativeValue: arg_a
-        @BridgeAbi\NativeValue: arg_b
+        @BridgeAbi\NativeValue: arg_a arg_b
         return: @BridgeAbi\NativeValue
     d_a3310a76fe1dc270e04b:
         @BridgeAbi\Pointer: arg_sb
         @BridgeAbi\NativeValue: arg_image_id
-        int: arg_w
-        int: arg_h
+        int: arg_w arg_h
         return: @BridgeAbi\NativeValue
     d_ace4d8940ce1f0745ac9:
         @BridgeAbi\Pointer: arg_map
-        int: arg_item_size
-        int: arg_initial_capacity
+        int: arg_item_size arg_initial_capacity
         @BridgeAbi\Pointer: arg_mem_ctx
     d_cdd73dd604a8bc0f607a:
         @BridgeAbi\Pointer: arg_a
-        int: arg_lo
-        int: arg_split
-        int: arg_hi
+        int: arg_lo arg_split arg_hi
         @BridgeAbi\Pointer: arg_b
     d_dd052d39a0b362527934:
-        @BridgeAbi\Pointer: arg_sb
-        @BridgeAbi\Pointer: arg_atlas_out
-        @BridgeAbi\Pointer: arg_imgs
+        @BridgeAbi\Pointer: arg_sb arg_atlas_out arg_imgs
         int: arg_img_count
     d_dd92bda88f669a9cf4ac:
         @BridgeAbi\Pointer: arg_sprites
         int: arg_count
     d_e0533225ea165f75ae8d:
-        @BridgeAbi\Pointer: arg_sb
-        @BridgeAbi\Pointer: arg_s
+        @BridgeAbi\Pointer: arg_sb arg_s
         int: arg_skip_missing_textures
         return: int
     d_e0e01e1706d27d6ea75a:
@@ -148,8 +124,7 @@ C99SignatureData_bundles_extra_cute_spritebatch:
         @BridgeAbi\NativeValue: arg_key
         return: int
     d_f625d64b1fd16af8b6c4:
-        int: arg_x
-        int: arg_y
+        int: arg_x arg_y
         return: @BridgeAbi\NativeValue
     d_f6f8a867472a8fb2c8a8:
         @BridgeAbi\Pointer: arg_map
@@ -157,8 +132,7 @@ C99SignatureData_bundles_extra_cute_spritebatch:
         return: @BridgeAbi\Pointer
     d_ffb04a7d1cdefe8a3f81:
         @BridgeAbi\Pointer: arg_map
-        int: arg_index_a
-        int: arg_index_b
+        int: arg_index_a arg_index_b
 
 C99Signatures_bundles_extra_cute_spritebatch:
     Facades:

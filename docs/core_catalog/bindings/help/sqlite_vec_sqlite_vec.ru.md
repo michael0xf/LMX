@@ -56,7 +56,7 @@ SQLITE_VEC_API int sqlite3_vec_init ( sqlite3 * db , char * * pzErrMsg , const s
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vec_init`](../db.lm2#L31300):**
+**Форма вызова [`sqlite3_vec_init`](../db.lm2#L32082):**
 
 ```lm2
 db\sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
@@ -64,7 +64,7 @@ db\sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
 
 **Реализация C:** [sqlite-vec.c:10064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=ru#line-10064)
 
-Источник: [sqlite-vec.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.h&lang=ru#line-34) · [Адаптер LMX: db.lm2:31291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-31291)
+Источник: [sqlite-vec.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.h&lang=ru#line-34) · [Адаптер LMX: db.lm2:32073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-32073)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Vector database (англ.)](https://en.wikipedia.org/wiki/Vector_database) · [Википедия: База данных](https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%B7%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Репозиторий: sqlite_vec](https://github.com/asg017/sqlite-vec)
 
@@ -117,7 +117,7 @@ SQLITE_VEC_API int sqlite3_vec_numpy_init ( sqlite3 * db , char * * pzErrMsg , c
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vec_numpy_init`](../db.lm2#L31307):**
+**Форма вызова [`sqlite3_vec_numpy_init`](../db.lm2#L32089):**
 
 ```lm2
 db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(input_db input_pzErrMsg input_pApi)
@@ -129,8 +129,9 @@ db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(input_db input_pzErrMsg input_pA
 Подключим чтение массивов NumPy в открытом соединении SQLite. Расширение получает указатели на сообщение об ошибке и таблицу функций SQLite.
 
 ```lm2
-int: status := db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(connection errorMessage api)
-int: ready := status = 0
+int:
+    status := db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(connection errorMessage api)
+    ready := status = 0
 ```
 
 Код 0 означает, что в этом соединении зарегистрированы функция `vec_npy_file` и модуль `vec_npy_each`.
@@ -161,7 +162,7 @@ SQLITE_VEC_API int sqlite3_vec_static_blobs_init ( sqlite3 * db , char * * pzErr
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vec_static_blobs_init`](../db.lm2#L31314):**
+**Форма вызова [`sqlite3_vec_static_blobs_init`](../db.lm2#L32096):**
 
 ```lm2
 db\sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(input_db input_pzErrMsg input_pApi)

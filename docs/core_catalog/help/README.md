@@ -54,9 +54,9 @@ Inside a method, the final `return` in this fragment is a sibling of `if` and
 `else`, so it executes after either selected branch:
 
 ```lmx
-@size_t: place reserve_query\find(arena item)
+@size_t: place := reserve_query\find(arena item)
 if: place = 0
-    \result := item\length
+    \result := length(item)
 else:
     \result := \place
 return: 0

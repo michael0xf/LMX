@@ -14,8 +14,7 @@
 
 ```lmx
 ProducerMessage:
-    int: value
-    int: credit := 0
+    int: value credit := 0
     @: consumer
     return: int
     grant:
@@ -74,7 +73,7 @@ sealed class Producer(System.Action<int> send) {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 187 | 17 |
+| LMX | 201 | 16 |
 | Go | 194 | 6 |
 | C# | 166 | 8 |
 

@@ -19,13 +19,13 @@ requests:
     proxy:
         if: value < 0
             return: 0
-        return: real(value)
+        return: real()
     demo:
         @: request := @proxy
-        int: denied := request(-3)
-        int: allowed := request(7)
+        int: total := request(-3)
+        total += request(7)
         request := @real
-        return: denied + allowed + request(-3)
+        return: total + request(-3)
 ```
 
 ## 2. Python
@@ -211,14 +211,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 196 | 330 | 15 | 1.00× |
-| Python | 181 | 259 | 14 | 0.92× |
-| Java | 346 | 493 | 20 | 1.77× |
-| C++ | 209 | 290 | 16 | 1.07× |
-| C# | 274 | 424 | 20 | 1.40× |
-| TypeScript | 256 | 340 | 16 | 1.31× |
-| Go | 217 | 315 | 20 | 1.11× |
-| Rust | 220 | 323 | 18 | 1.12× |
+| LMX | 183 | 317 | 15 | 1.00× |
+| Python | 181 | 259 | 14 | 0.99× |
+| Java | 346 | 493 | 20 | 1.89× |
+| C++ | 209 | 290 | 16 | 1.14× |
+| C# | 274 | 424 | 20 | 1.50× |
+| TypeScript | 256 | 340 | 16 | 1.40× |
+| Go | 217 | 315 | 20 | 1.19× |
+| Rust | 220 | 323 | 18 | 1.20× |
 
 The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
 

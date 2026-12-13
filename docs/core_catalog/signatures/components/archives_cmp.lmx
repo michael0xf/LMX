@@ -3,13 +3,11 @@
 
 C99SignatureData_archives_cmp:
     d_1894e7c3cc2ed0fd4163:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_ctx arg_data
         size_t: arg_count
         return: size_t
     d_a8321c7982f046ddf91f:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_ctx arg_data
         size_t: arg_limit
         return: _Bool
     d_e283f3b83565047f749f:

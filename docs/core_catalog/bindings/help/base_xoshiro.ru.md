@@ -50,15 +50,15 @@ static inline double c99_gsl_rng_uniform ( lmx_rng * rng )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`c99_gsl_rng_uniform`](../random.lm2#L3501):**
+**Форма вызова [`c99_gsl_rng_uniform`](../random.lm2#L3537):**
 
 ```lm2
 random\xoshiro\c99_gsl_rng_uniform(input_rng)
 ```
 
-**Реализация в заголовке:** [c99_gsl.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=ru#line-34) · [Адаптер LMX: random.lm2:3493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3493)
+**Реализация в заголовке:** [c99_gsl.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=ru#line-34) · [Адаптер LMX: random.lm2:3529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3529)
 
-Источник: [c99_gsl.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=ru#line-27) · [Адаптер LMX: random.lm2:3493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3493) · [c99_gsl.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=ru#line-34) · [Адаптер LMX: random.lm2:3493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3493)
+Источник: [c99_gsl.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=ru#line-27) · [Адаптер LMX: random.lm2:3529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3529) · [c99_gsl.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=ru#line-34) · [Адаптер LMX: random.lm2:3529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3529)
 
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Непрерывное равномерное распределение](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%BF%D1%80%D0%B5%D1%80%D1%8B%D0%B2%D0%BD%D0%BE%D0%B5_%D1%80%D0%B0%D0%B2%D0%BD%D0%BE%D0%BC%D0%B5%D1%80%D0%BD%D0%BE%D0%B5_%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
 
@@ -78,7 +78,7 @@ void lmx_rng_jump ( lmx_rng * rng )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lmx_rng_jump`](../random.lm2#L3527):**
+**Форма вызова [`lmx_rng_jump`](../random.lm2#L3563):**
 
 ```lm2
 random\xoshiro\lmx_rng_jump(input_rng)
@@ -86,7 +86,7 @@ random\xoshiro\lmx_rng_jump(input_rng)
 
 **Реализация C:** [scientific_rng.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=ru#line-61)
 
-Источник: [lmx_rng.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-12) · [Адаптер LMX: random.lm2:3522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3522)
+Источник: [lmx_rng.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-12) · [Адаптер LMX: random.lm2:3558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3558)
 
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
 
@@ -108,7 +108,7 @@ void lmx_rng_jump_ce ( lmx_rng * rng , uint64_t c , uint32_t e )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lmx_rng_jump_ce`](../random.lm2#L3488):**
+**Форма вызова [`lmx_rng_jump_ce`](../random.lm2#L3524):**
 
 ```lm2
 random\xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
@@ -116,7 +116,7 @@ random\xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
 
 **Реализация C:** [scientific_rng.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=ru#line-164)
 
-Источник: [lmx_rng.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-14) · [Адаптер LMX: random.lm2:3479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3479)
+Источник: [lmx_rng.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-14) · [Адаптер LMX: random.lm2:3515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3515)
 
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
 
@@ -137,7 +137,7 @@ void lmx_rng_jump_n ( lmx_rng * rng , const uint64_t jump [ 4 ] )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lmx_rng_jump_n`](../random.lm2#L3461):**
+**Форма вызова [`lmx_rng_jump_n`](../random.lm2#L3497):**
 
 ```lm2
 random\xoshiro\lmx_rng_jump_n(input_rng input_jump)
@@ -145,7 +145,7 @@ random\xoshiro\lmx_rng_jump_n(input_rng input_jump)
 
 **Реализация C:** [scientific_rng.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=ru#line-176)
 
-Источник: [lmx_rng.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-15) · [Адаптер LMX: random.lm2:3453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3453) · [scientific_rng.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=ru#line-176)
+Источник: [lmx_rng.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-15) · [Адаптер LMX: random.lm2:3489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3489) · [scientific_rng.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=ru#line-176)
 
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
 
@@ -165,7 +165,7 @@ void lmx_rng_long_jump ( lmx_rng * rng )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lmx_rng_long_jump`](../random.lm2#L3533):**
+**Форма вызова [`lmx_rng_long_jump`](../random.lm2#L3569):**
 
 ```lm2
 random\xoshiro\lmx_rng_long_jump(input_rng)
@@ -173,7 +173,7 @@ random\xoshiro\lmx_rng_long_jump(input_rng)
 
 **Реализация C:** [scientific_rng.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=ru#line-93)
 
-Источник: [lmx_rng.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-13) · [Адаптер LMX: random.lm2:3522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3522)
+Источник: [lmx_rng.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-13) · [Адаптер LMX: random.lm2:3558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3558)
 
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
 
@@ -195,7 +195,7 @@ uint64_t lmx_rng_next ( lmx_rng * rng )
 
 **Нативный результат:** `uint64_t`.
 
-**Форма вызова [`lmx_rng_next`](../random.lm2#L3518):**
+**Форма вызова [`lmx_rng_next`](../random.lm2#L3554):**
 
 ```lm2
 random\xoshiro\lmx_rng_next(input_rng)
@@ -203,7 +203,7 @@ random\xoshiro\lmx_rng_next(input_rng)
 
 **Реализация C:** [scientific_rng.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=ru#line-38)
 
-Источник: [lmx_rng.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-11) · [Адаптер LMX: random.lm2:3512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3512)
+Источник: [lmx_rng.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-11) · [Адаптер LMX: random.lm2:3548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3548)
 
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
 
@@ -226,7 +226,7 @@ void lmx_rng_seed ( lmx_rng * rng , uint64_t seed )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lmx_rng_seed`](../random.lm2#L3474):**
+**Форма вызова [`lmx_rng_seed`](../random.lm2#L3510):**
 
 ```lm2
 random\xoshiro\lmx_rng_seed(input_rng input_seed)
@@ -234,7 +234,7 @@ random\xoshiro\lmx_rng_seed(input_rng input_seed)
 
 **Реализация C:** [scientific_rng.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=ru#line-228)
 
-Источник: [lmx_rng.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-9) · [Адаптер LMX: random.lm2:3466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3466) · [lmx_rng.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-10) · [Адаптер LMX: random.lm2:3466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3466)
+Источник: [lmx_rng.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-9) · [Адаптер LMX: random.lm2:3502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3502) · [lmx_rng.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-10) · [Адаптер LMX: random.lm2:3502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3502)
 
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
 
@@ -258,7 +258,7 @@ double lmx_rng_uniform ( lmx_rng * rng )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_rng_uniform`](../random.lm2#L3508):**
+**Форма вызова [`lmx_rng_uniform`](../random.lm2#L3544):**
 
 ```lm2
 random\xoshiro\lmx_rng_uniform(input_rng)
@@ -266,7 +266,7 @@ random\xoshiro\lmx_rng_uniform(input_rng)
 
 **Реализация C:** [scientific_rng.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=ru#line-232)
 
-Источник: [lmx_rng.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-16) · [Адаптер LMX: random.lm2:3493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3493) · [lmx_rng.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-17) · [Адаптер LMX: random.lm2:3493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3493)
+Источник: [lmx_rng.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-16) · [Адаптер LMX: random.lm2:3529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3529) · [lmx_rng.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-17) · [Адаптер LMX: random.lm2:3529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3529)
 
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Непрерывное равномерное распределение](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%BF%D1%80%D0%B5%D1%80%D1%8B%D0%B2%D0%BD%D0%BE%D0%B5_%D1%80%D0%B0%D0%B2%D0%BD%D0%BE%D0%BC%D0%B5%D1%80%D0%BD%D0%BE%D0%B5_%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
 
@@ -282,15 +282,15 @@ include: "../bindings/random.lm2"
 RepeatableUniform:
     return: int
     run:
-        random\xoshiro\lmx_rng: a
-        random\xoshiro\lmx_rng: b
+        random\xoshiro\lmx_rng: a b
         random\lmx_rng_seed(@a 2026)
         random\lmx_rng_seed(@b 2026)
         double: first := 0
         int: i := 0
         while: i < 8
-            double: x := random\lmx_rng_uniform(@a)
-            double: y := random\lmx_rng_uniform(@b)
+            double:
+                x := random\lmx_rng_uniform(@a)
+                y := random\lmx_rng_uniform(@b)
             Standard\assert(x = y && x >= 0 && x < 1)
             if: i = 0
                 first := x

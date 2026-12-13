@@ -3,14 +3,12 @@
 # actual finite typed Array and invokes one ordinary binary operation per item.
 # Default seeds are int zero/one; callers may supply their profile's own record.
 FxNumericFold:
-    @: items
-    @: initial
+    @: items initial
     int: multiply
     return: @
     fold:
         throws: copy(@FxThrows\sequence) FxRecordArity
-        @: heldItems := items
-        @: total := initial
+        @: heldItems := items, total := initial
         int: product := multiply
         FxSeqInfo\get(heldItems)
         int: i := 0
@@ -24,16 +22,14 @@ FxNumericFold:
         return: total
 
 FxSum:
-    @: items
-    @: initial := (0 record)
+    @: items initial := (0 record)
     return: @
     sum:
         throws: copy(@FxThrows\sequence) FxRecordArity
         return: FxNumericFold\fold(items initial 0)
 
 FxProduct:
-    @: items
-    @: initial := (1 record)
+    @: items initial := (1 record)
     return: @
     product:
         throws: copy(@FxThrows\sequence) FxRecordArity
@@ -49,11 +45,11 @@ FxNumericExtreme:
         if: length(items) = 0
             throw: SequenceSize()
         @: value := FxSeqRead\read(items 0)
-        int: at := 0
-        int: i := 1
+        int: at := 0, i := 1
         while: i < length(items)
-            @: candidate := FxSeqRead\read(items i)
-            @: selected := FxNumericPair\choose(value candidate greatest)
+            @:
+                candidate := FxSeqRead\read(items i)
+                selected := FxNumericPair\choose(value candidate greatest)
             if: selected != value
                 value := selected
                 at := i
@@ -100,8 +96,7 @@ FxExtrema:
         return: FxTwo\make(FxMinimum\minimum(items), FxMaximum\maximum(items))
 
 FxNumericPair:
-    @: first
-    @: second
+    @: first second
     int: greatest
     return: @
     choose:
@@ -111,22 +106,19 @@ FxNumericPair:
         return: first
 
 FxMin:
-    @: first
-    @: second
+    @: first second
     return: @
     min:
         return: FxNumericPair\choose(first second 0)
 
 FxMax:
-    @: first
-    @: second
+    @: first second
     return: @
     max:
         return: FxNumericPair\choose(first second 1)
 
 FxMinMax:
-    @: first
-    @: second
+    @: first second
     return: @
     minMax:
         if: \second < \first
@@ -134,9 +126,7 @@ FxMinMax:
         return: FxTwo\make(first second)
 
 FxClamp:
-    @: value
-    @: lower
-    @: upper
+    @: value lower upper
     return: @
     clamp:
         throws: NumericDomain
@@ -153,8 +143,7 @@ FxSign:
 # Exact integer helpers select bigint explicitly, avoiding MIN_INT negation
 # and intermediate machine overflow. Machine narrowing is a caller conversion.
 FxGcd:
-    bigint: first
-    bigint: second
+    bigint: first second
     return: bigint
     gcd:
         if: first < 0
@@ -168,8 +157,7 @@ FxGcd:
         return: first
 
 FxLcm:
-    bigint: first
-    bigint: second
+    bigint: first second
     return: bigint
     lcm:
         if: first = 0 || second = 0
@@ -181,15 +169,13 @@ FxLcm:
 
 # Floor quotient, unlike the target C99 truncating division for negative input.
 FxDivMod:
-    bigint: dividend
-    bigint: divisor
+    bigint: dividend divisor
     return: @
     divMod:
         throws: NumericDomain
         if: divisor = 0
             throw: NumericDomain()
-        bigint: quotient := dividend / divisor
-        bigint: remainder := dividend % divisor
+        bigint: quotient := dividend / divisor, remainder := dividend % divisor
         if: remainder != 0 && ((remainder < 0) != (divisor < 0))
             quotient -= 1
             remainder += divisor

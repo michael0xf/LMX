@@ -22,26 +22,28 @@ heapq and priority_queue are neither imported nor replaced by a nonexistent LMX 
 
 ## LMX: shared contract of the two forms
 
-DijkstraPick and DijkstraRelax are shared. The procedural form contains explicit passes over steps, vertices, and edges. The functional form uses foldl for selection and relaxation, and collect for the sequence of settled vertices until Stop. The -1 sentinel is not confused with a reachable zero distance. LMX bigint avoids artificially narrowing its arithmetic to match the reference C++ type.
+As in Python, each step selects the nearest reachable unsettled vertex and updates its neighbors. The procedure keeps the arrays and the chosen index local. The functional version uses `foldl` for selection and relaxation, and `collect` stops on `Stop`.
 
 | Style | Ordinary call after startup |
 | --- | --- |
-| Procedural | `Dijkstra\run(graph start DijkstraProcedural\run)` |
+| Procedural | `DijkstraProcedural\run(graph start)` |
 | Functional | `Dijkstra\run(graph start DijkstraFunctional\run)` |
 
 [Shared AlgorithmArray — complete body](README.md#общая-подготовка-массива), [source](examples/lmx/common/array.lm3), allocates an array and explicitly fills it using [core fill](../LMX_Fn_Receivers/src/fill.lmx). Its body is included once in the complete boundary of each style. It does not assume a zero-valued resize result and does not hide the task algorithm.
 
-### Shared preparation and step implementation
+### Functional helpers
 
-[Source](examples/lmx/common/105_dijkstra.lm3). This is a necessary part of both complete listings; its cost does not disappear in the comparison.
+[Source](examples/lmx/common/105_dijkstra.lm3). Only the functional version uses these definitions. Its size includes their full source.
 
 ```lmx
 DijkstraState:
-    @: graph := 0
-    int: n := 0
-    @: distance := 0
-    @: settled := 0
-    int: best := -1
+    @:
+        graph := 0
+        distance := 0
+        settled := 0
+    int:
+        n := 0
+        best := -1
 
 Dijkstra:
     @: graph
@@ -50,7 +52,7 @@ Dijkstra:
     return: @
     run:
         throws: copy(@AlgorithmArray\make\throws) copy(@FxApply\apply\throws) ReceiverIndex
-        @: state := (@: graph := 0; int: n := 0; @: distance := 0; @: settled := 0; int: best := -1)
+        @: state := (merge(@DijkstraState, ()))
         state\@\graph := graph
         state\int\n := length(graph)
         state\@\distance := AlgorithmArray\make([]bigint, state\int\n, (-1 record))
@@ -63,8 +65,7 @@ Dijkstra:
 
 DijkstraPick:
     @: state
-    int: chosen
-    int: vertex
+    int: chosen vertex
     return: int
     run:
         throws: ReceiverIndex
@@ -92,31 +93,46 @@ DijkstraRelax:
 
 ## LMX — procedural
 
-[Source](examples/lmx/procedural/105_dijkstra.lm3); the shared part above is required.
+[Source](examples/lmx/procedural/105_dijkstra.lm3). The listing also uses `AlgorithmArray`.
 
 ```lmx
 DijkstraProcedural:
-    @: state
-    return: int
+    @: graph
+    int: start
+    return: @
     run:
-        throws: copy(@DijkstraPick\run\throws) copy(@DijkstraRelax\run\throws)
+        throws: copy(@AlgorithmArray\make\throws) ReceiverIndex
+        int: n := length(graph)
+        @: distance := AlgorithmArray\make([]bigint, n, (-1 record))
+        if: n = 0
+            return: distance
+        @: settled := AlgorithmArray\make([]int, n, (0 record))
+        distance[start] := 0
         int: step := 0
-        while: step < state\n
-            state\best := -1
-            int: vertex := 0
-            while: vertex < state\n
-                state\best := DijkstraPick\run(state state\best vertex)
+        while: step < n
+            int: best := -1, vertex := 0
+            while: vertex < n
+                if: !settled[vertex] && distance[vertex] >= 0
+                    if: best = -1
+                        best := vertex
+                    else:
+                        if: distance[vertex] < distance[best]
+                            best := vertex
                 vertex += 1
-            if: state\best = -1
-                return: 0
-            state\settled[state\best] := 1
-            @: row := state\graph[state\best]
+            if: best = -1
+                return: distance
+            settled[best] := 1
+            @: row := graph[best]
             int: i := 0
             while: i < length(row)
-                DijkstraRelax\run(state, 0, row[i])
+                @: edge := row[i]
+                int: neighbor := edge[0]
+                bigint: candidate := distance[best] + edge[1]
+                if: distance[neighbor] = -1 || candidate < distance[neighbor]
+                    distance[neighbor] := candidate
                 i += 1
             step += 1
-        return: 0
+        return: distance
 ```
 
 ## LMX — functional
@@ -129,12 +145,12 @@ DijkstraStep:
     return: int
     next:
         throws: copy(@range\throws) copy(@foldl\throws) copy(@partial\throws) ReceiverIndex Stop
-        state\best := \foldl(range(0 state\n), (-1 record), partial(@DijkstraPick\run, (state)))
-        if: state\best = -1
+        state\int\best := \foldl(range(0 state\int\n), (-1 record), partial(@DijkstraPick\run, (state)))
+        if: state\int\best = -1
             throw: Stop()
-        state\settled[state\best] := 1
-        foldl(state\graph[state\best], (0 record), partial(@DijkstraRelax\run, (state)))
-        return: state\best
+        state\@\settled[state\int\best] := 1
+        foldl(state\@\graph[state\int\best], (0 record), partial(@DijkstraRelax\run, (state)))
+        return: state\int\best
 
 DijkstraFunctional:
     @: state
@@ -220,9 +236,9 @@ All fixed cases for this task from [cases.json](tests/cases.json) are shown belo
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 1588 | 80 |
-| LMX — functional | 1680 | 76 |
+| LMX — procedural | 909 | 46 |
+| LMX — functional | 1737 | 77 |
 | Python | <span style="color:#176233"><u>443</u></span> | 20 |
 | C++ | 753 | 25 |
 
-Each size includes the shared code, the code specific to that version and all failure declarations. [Counting rules](../COMPARISON_METHODOLOGY.en.md).
+Each size includes all source fragments used by that version, including its error declarations.

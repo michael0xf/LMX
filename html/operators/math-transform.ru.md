@@ -12,9 +12,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| KISS FFT | [Справка](../../docs/core_catalog/bindings/base_kissfft.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L39877) | Компактное FFT со смешанными основаниями. |
-| wavelib | [Справка](../../docs/core_catalog/bindings/base_wavelib.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L40925) | Дискретные, пакетные и непрерывные вейвлет-преобразования. |
-| PFFFT | [Справка](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L40196) | FFT одинарной и двойной точности с выровненными буферами и ограничениями размера для конкретного преобразования. |
+| KISS FFT | [Справка](../../docs/core_catalog/bindings/base_kissfft.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L39999) | Компактное FFT со смешанными основаниями. |
+| wavelib | [Справка](../../docs/core_catalog/bindings/base_wavelib.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L41060) | Дискретные, пакетные и непрерывные вейвлет-преобразования. |
+| PFFFT | [Справка](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L40327) | FFT одинарной и двойной точности с выровненными буферами и ограничениями размера для конкретного преобразования. |
 
 ## Содержание
 
@@ -36,11 +36,11 @@
 | `dft_a`, `dft_b`, `dft_ab`, `scaling` | Спектры двух сигналов, место для спектра их свёртки и коэффициент масштаба. |
 | `mem`, `lenmem` | Готовая память плана и её размер в байтах; запрос размера позволяет подготовить её заранее. |
 
-- [`math\transform\fft_init`](../../docs/core_catalog/bindings/math.lm2#L41035)
+- [`math\transform\fft_init`](../../docs/core_catalog/bindings/math.lm2#L41178)
 
   hsfft.c
 
-  **Форма вызова [`fft_init`](../../docs/core_catalog/bindings/math.lm2#L41035):**
+  **Форма вызова [`fft_init`](../../docs/core_catalog/bindings/math.lm2#L41178):**
 
   ```lm2
   math\transform\wavelib\fft_init(input_N input_sgn)
@@ -56,17 +56,17 @@
 
   **Реализация C:** [hsfft.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fhsfft.c&lang=ru#line-11)
 
-  Источник: [hsfft.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fhsfft.c&lang=ru#line-1) · [wavelib.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-52) · [Адаптер LMX: math.lm2:41027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41027)
+  Источник: [hsfft.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fhsfft.c&lang=ru#line-1) · [wavelib.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-52) · [Адаптер LMX: math.lm2:41171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41171)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_f17cead4809255ae).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:52 (wavelib: fft_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-52) · [Адаптер LMX: math.lm2:41027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41027)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:52 (wavelib: fft_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-52) · [Адаптер LMX: math.lm2:41171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41171)
 
-- [`math\transform\fft_real_init`](../../docs/core_catalog/bindings/math.lm2#L41047)
+- [`math\transform\fft_real_init`](../../docs/core_catalog/bindings/math.lm2#L41189)
 
   реальный.с
 
-  **Форма вызова [`fft_real_init`](../../docs/core_catalog/bindings/math.lm2#L41047):**
+  **Форма вызова [`fft_real_init`](../../docs/core_catalog/bindings/math.lm2#L41189):**
 
   ```lm2
   math\transform\wavelib\fft_real_init(input_N input_sgn)
@@ -82,17 +82,17 @@
 
   **Реализация C:** [real.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Freal.c&lang=ru#line-10)
 
-  Источник: [real.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Freal.c&lang=ru#line-1) · [wavelib.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-65) · [Адаптер LMX: math.lm2:41039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41039)
+  Источник: [real.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Freal.c&lang=ru#line-1) · [wavelib.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-65) · [Адаптер LMX: math.lm2:41182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41182)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_f9816f5992956126).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:65 (wavelib: fft_real_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-65) · [Адаптер LMX: math.lm2:41039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41039)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:65 (wavelib: fft_real_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-65) · [Адаптер LMX: math.lm2:41182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41182)
 
-- [`math\transform\kfc_fft`](../../docs/core_catalog/bindings/math.lm2#L40031)
+- [`math\transform\kfc_fft`](../../docs/core_catalog/bindings/math.lm2#L40161)
 
   передовой комплекс FFT
 
-  **Форма вызова [`kfc_fft`](../../docs/core_catalog/bindings/math.lm2#L40031):**
+  **Форма вызова [`kfc_fft`](../../docs/core_catalog/bindings/math.lm2#L40161):**
 
   ```lm2
   math\transform\kissfft\kfc_fft(input_nfft input_fin input_fout)
@@ -100,17 +100,17 @@
 
   **Реализация C:** [kfc.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.c&lang=ru#line-75)
 
-  Источник: [kfc.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-42) · [Адаптер LMX: math.lm2:40022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40022) · [kfc.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-43) · [Адаптер LMX: math.lm2:40022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40022)
+  Источник: [kfc.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-42) · [Адаптер LMX: math.lm2:40152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40152) · [kfc.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-43) · [Адаптер LMX: math.lm2:40152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40152)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_efbe456a765fdfa1).
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\kfc_ifft`](../../docs/core_catalog/bindings/math.lm2#L40039)
+- [`math\transform\kfc_ifft`](../../docs/core_catalog/bindings/math.lm2#L40169)
 
   обратный комплекс FFT
 
-  **Форма вызова [`kfc_ifft`](../../docs/core_catalog/bindings/math.lm2#L40039):**
+  **Форма вызова [`kfc_ifft`](../../docs/core_catalog/bindings/math.lm2#L40169):**
 
   ```lm2
   math\transform\kissfft\kfc_ifft(input_nfft input_fin input_fout)
@@ -118,17 +118,17 @@
 
   **Реализация C:** [kfc.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.c&lang=ru#line-80)
 
-  Источник: [kfc.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-44) · [Адаптер LMX: math.lm2:40022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40022) · [kfc.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-45) · [Адаптер LMX: math.lm2:40022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40022)
+  Источник: [kfc.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-44) · [Адаптер LMX: math.lm2:40152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40152) · [kfc.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-45) · [Адаптер LMX: math.lm2:40152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40152)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_4d486dcd91cde067).
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\kiss_fft`](../../docs/core_catalog/bindings/math.lm2#L40054)
+- [`math\transform\kiss_fft`](../../docs/core_catalog/bindings/math.lm2#L40184)
 
   kiss_fft(cfg,in_out_buf)
 
-  **Форма вызова [`kiss_fft`](../../docs/core_catalog/bindings/math.lm2#L40054):**
+  **Форма вызова [`kiss_fft`](../../docs/core_catalog/bindings/math.lm2#L40184):**
 
   ```lm2
   math\transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
@@ -144,7 +144,7 @@
 
   **Реализация C:** [kiss_fft.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-397)
 
-  Источник: [kiss_fft.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-119) · [Адаптер LMX: math.lm2:40044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40044) · [kiss_fft.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-129) · [Адаптер LMX: math.lm2:40044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40044)
+  Источник: [kiss_fft.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-119) · [Адаптер LMX: math.lm2:40174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40174) · [kiss_fft.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-129) · [Адаптер LMX: math.lm2:40174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40174)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_fe71bec71a4ba0fb).
 
@@ -162,15 +162,11 @@
   KissfftLinearConvolution:
       return: int
       run:
-          [4]float: values := [1.0, 2.0, 3.0, 0.0]
-          [4]float: taps := [1.0, -1.0, 0.0, 0.0]
-          [4]float: expected := [1.0, 1.0, 1.0, -3.0]
-          [4]math\transform\kissfft\kiss_fft_cpx: input
-          [4]math\transform\kissfft\kiss_fft_cpx: filter
-          [4]math\transform\kissfft\kiss_fft_cpx: a
-          [4]math\transform\kissfft\kiss_fft_cpx: b
-          [4]math\transform\kissfft\kiss_fft_cpx: product
-          [4]math\transform\kissfft\kiss_fft_cpx: output
+          [4]float:
+              values := [1.0, 2.0, 3.0, 0.0]
+              taps := [1.0, -1.0, 0.0, 0.0]
+              expected := [1.0, 1.0, 1.0, -3.0]
+          [4]math\transform\kissfft\kiss_fft_cpx: input filter a b product output
           int: i := 0
           while: i < 4
               input[i]\r := values[i]
@@ -178,8 +174,9 @@
               filter[i]\r := taps[i]
               filter[i]\i := 0.0
               i := i + 1
-          math\transform\kissfft\kiss_fft_cfg: forward := math\transform\kiss_fft_alloc(4 0 0 0)
-          math\transform\kissfft\kiss_fft_cfg: inverse := math\transform\kiss_fft_alloc(4 1 0 0)
+          math\transform\kissfft\kiss_fft_cfg:
+              forward := math\transform\kiss_fft_alloc(4 0 0 0)
+              inverse := math\transform\kiss_fft_alloc(4 1 0 0)
           Standard\assert(forward != 0)
           Standard\assert(inverse != 0)
           math\transform\kiss_fft(forward @input[0] @a[0])
@@ -205,11 +202,11 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.lm3&lang=ru&ref=main#line-1)
 
-- [`math\transform\kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L40001)
+- [`math\transform\kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L40132)
 
   kiss_fft_alloc
 
-  **Форма вызова [`kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L40001):**
+  **Форма вызова [`kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L40132):**
 
   ```lm2
   math\transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
@@ -240,17 +237,17 @@
 
   **Реализация C:** [kiss_fft.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-337)
 
-  Источник: [kiss_fft.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-330) · [kiss_fft.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-94) · [Адаптер LMX: math.lm2:39988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39988)
+  Источник: [kiss_fft.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-330) · [kiss_fft.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-94) · [Адаптер LMX: math.lm2:40120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40120)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_8318dc5908d4364d).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\kiss_fft_cleanup`](../../docs/core_catalog/bindings/math.lm2#L40163)
+- [`math\transform\kiss_fft_cleanup`](../../docs/core_catalog/bindings/math.lm2#L40293)
 
   Очищает часть memory, которая управляется внутри. Вызывать не обязательно, но перед выходом вы можете очистить выходные данные compiler.
 
-  **Форма вызова [`kiss_fft_cleanup`](../../docs/core_catalog/bindings/math.lm2#L40163):**
+  **Форма вызова [`kiss_fft_cleanup`](../../docs/core_catalog/bindings/math.lm2#L40293):**
 
   ```lm2
   math\transform\kissfft\kiss_fft_cleanup()
@@ -258,13 +255,13 @@
 
   **Реализация C:** [kiss_fft.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-403)
 
-  Источник: [kiss_fft.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-140) · [Адаптер LMX: math.lm2:40151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40151) · [kiss_fft.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-144) · [Адаптер LMX: math.lm2:40151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40151)
+  Источник: [kiss_fft.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-140) · [Адаптер LMX: math.lm2:40281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40281) · [kiss_fft.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-144) · [Адаптер LMX: math.lm2:40281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40281)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_6b5e51bf4cb6ae9f).
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/math.lm2#L39886)
+- [`math\transform\kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/math.lm2#L40008)
 
   Возвращает наименьшее integer k, такое, что k>=n и k имеет только множители "fast" (2,3,5)
 
@@ -276,7 +273,7 @@
 
   Ожидаемый результат — `18`.
 
-  **Форма вызова [`kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/math.lm2#L39886):**
+  **Форма вызова [`kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/math.lm2#L40008):**
 
   ```lm2
   math\transform\kissfft\kiss_fft_next_fast_size(input_n)
@@ -284,17 +281,17 @@
 
   **Реализация C:** [kiss_fft.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-408)
 
-  Источник: [kiss_fft.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-147) · [Адаптер LMX: math.lm2:39880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39880) · [kiss_fft.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-150) · [Адаптер LMX: math.lm2:39880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39880)
+  Источник: [kiss_fft.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-147) · [Адаптер LMX: math.lm2:40002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40002) · [kiss_fft.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-150) · [Адаптер LMX: math.lm2:40002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40002)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_4488a19c73e22051).
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\kiss_fft_stride`](../../docs/core_catalog/bindings/math.lm2#L40071)
+- [`math\transform\kiss_fft_stride`](../../docs/core_catalog/bindings/math.lm2#L40201)
 
   Более общая версия вышеуказанной function. Он считывает входные данные из каждой N-й выборки.
 
-  **Форма вызова [`kiss_fft_stride`](../../docs/core_catalog/bindings/math.lm2#L40071):**
+  **Форма вызова [`kiss_fft_stride`](../../docs/core_catalog/bindings/math.lm2#L40201):**
 
   ```lm2
   math\transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_stride)
@@ -302,7 +299,7 @@
 
   **Реализация C:** [kiss_fft.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-371)
 
-  Источник: [kiss_fft.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-131) · [Адаптер LMX: math.lm2:40059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40059) · [kiss_fft.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-134) · [Адаптер LMX: math.lm2:40059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40059)
+  Источник: [kiss_fft.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-131) · [Адаптер LMX: math.lm2:40189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40189) · [kiss_fft.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-134) · [Адаптер LMX: math.lm2:40189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40189)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_55a4d7c587d73fca).
 
@@ -322,8 +319,7 @@
       run:
           [8]float: values := [1.0, 2.0, 0.0, 2.0, -1.0, 2.0, 0.0, 2.0]
           [8]math\transform\kissfft\kiss_fft_cpx: interleaved
-          [4]math\transform\kissfft\kiss_fft_cpx: left
-          [4]math\transform\kissfft\kiss_fft_cpx: right
+          [4]math\transform\kissfft\kiss_fft_cpx: left right
           int: i := 0
           while: i < 8
               interleaved[i]\r := values[i]
@@ -350,11 +346,11 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.lm3&lang=ru&ref=main#line-1)
 
-- [`math\transform\kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L40086)
+- [`math\transform\kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L40216)
 
   Это работает, рассматривая одно измерение за раз.
 
-  **Форма вызова [`kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L40086):**
+  **Форма вызова [`kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L40216):**
 
   ```lm2
   math\transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
@@ -398,15 +394,15 @@
 
   **Реализация C:** [kiss_fftnd.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=ru#line-156)
 
-  Источник: [kiss_fftnd.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=ru#line-94) · [kiss_fftnd.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.h&lang=ru#line-21) · [Адаптер LMX: math.lm2:40076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40076)
+  Источник: [kiss_fftnd.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=ru#line-94) · [kiss_fftnd.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.h&lang=ru#line-21) · [Адаптер LMX: math.lm2:40206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40206)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_c4861bb39d1b570d).
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\kiss_fftnd_alloc`](../../docs/core_catalog/bindings/math.lm2#L39965)
+- [`math\transform\kiss_fftnd_alloc`](../../docs/core_catalog/bindings/math.lm2#L40098)
 
-  **Форма вызова [`kiss_fftnd_alloc`](../../docs/core_catalog/bindings/math.lm2#L39965):**
+  **Форма вызова [`kiss_fftnd_alloc`](../../docs/core_catalog/bindings/math.lm2#L40098):**
 
   ```lm2
   math\transform\kissfft\kiss_fftnd_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
@@ -414,17 +410,17 @@
 
   **Реализация C:** [kiss_fftnd.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=ru#line-20)
 
-  Источник: [kiss_fftnd.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.h&lang=ru#line-20) · [Адаптер LMX: math.lm2:39951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39951)
+  Источник: [kiss_fftnd.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.h&lang=ru#line-20) · [Адаптер LMX: math.lm2:40085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40085)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_e00b29335be3d451).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\kiss_fftndr`](../../docs/core_catalog/bindings/math.lm2#L40117)
+- [`math\transform\kiss_fftndr`](../../docs/core_catalog/bindings/math.lm2#L40247)
 
   dims[0] должны быть четными
 
-  **Форма вызова [`kiss_fftndr`](../../docs/core_catalog/bindings/math.lm2#L40117):**
+  **Форма вызова [`kiss_fftndr`](../../docs/core_catalog/bindings/math.lm2#L40247):**
 
   ```lm2
   math\transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
@@ -439,15 +435,15 @@
 
   **Реализация C:** [kiss_fftndr.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.c&lang=ru#line-74)
 
-  Источник: [kiss_fftndr.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-24) · [Адаптер LMX: math.lm2:40107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40107) · [kiss_fftndr.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-31) · [Адаптер LMX: math.lm2:40107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40107)
+  Источник: [kiss_fftndr.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-24) · [Адаптер LMX: math.lm2:40237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40237) · [kiss_fftndr.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-31) · [Адаптер LMX: math.lm2:40237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40237)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_4ca8e1bfccf3006f).
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\kiss_fftndr_alloc`](../../docs/core_catalog/bindings/math.lm2#L39983)
+- [`math\transform\kiss_fftndr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40115)
 
-  **Форма вызова [`kiss_fftndr_alloc`](../../docs/core_catalog/bindings/math.lm2#L39983):**
+  **Форма вызова [`kiss_fftndr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40115):**
 
   ```lm2
   math\transform\kissfft\kiss_fftndr_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
@@ -455,17 +451,17 @@
 
   **Реализация C:** [kiss_fftndr.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.c&lang=ru#line-30)
 
-  Источник: [kiss_fftndr.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-23) · [Адаптер LMX: math.lm2:39969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39969)
+  Источник: [kiss_fftndr.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-23) · [Адаптер LMX: math.lm2:40102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40102)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_853c2de1df470a8e).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\kiss_fftndri`](../../docs/core_catalog/bindings/math.lm2#L40102)
+- [`math\transform\kiss_fftndri`](../../docs/core_catalog/bindings/math.lm2#L40232)
 
   входные временные данные имеют dims[0] X dims[1] X ... X dims[ndims-1] скалярные точки выходные данные частоты имеют dims[0] X dims[1] X ... X dims[ndims-1]/2+1 комплексные точки
 
-  **Форма вызова [`kiss_fftndri`](../../docs/core_catalog/bindings/math.lm2#L40102):**
+  **Форма вызова [`kiss_fftndri`](../../docs/core_catalog/bindings/math.lm2#L40232):**
 
   ```lm2
   math\transform\kissfft\kiss_fftndri(input_cfg input_freqdata input_timedata)
@@ -473,17 +469,17 @@
 
   **Реализация C:** [kiss_fftndr.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.c&lang=ru#line-100)
 
-  Источник: [kiss_fftndr.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-35) · [Адаптер LMX: math.lm2:40091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40091) · [kiss_fftndr.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-40) · [Адаптер LMX: math.lm2:40091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40091)
+  Источник: [kiss_fftndr.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-35) · [Адаптер LMX: math.lm2:40221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40221) · [kiss_fftndr.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-40) · [Адаптер LMX: math.lm2:40221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40221)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_4214401cc8fa50ce).
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\kiss_fftr`](../../docs/core_catalog/bindings/math.lm2#L40147)
+- [`math\transform\kiss_fftr`](../../docs/core_catalog/bindings/math.lm2#L40277)
 
   нффт должно быть четным
 
-  **Форма вызова [`kiss_fftr`](../../docs/core_catalog/bindings/math.lm2#L40147):**
+  **Форма вызова [`kiss_fftr`](../../docs/core_catalog/bindings/math.lm2#L40277):**
 
   ```lm2
   math\transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
@@ -498,7 +494,7 @@
 
   **Реализация C:** [kiss_fftr.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.c&lang=ru#line-63)
 
-  Источник: [kiss_fftr.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-30) · [Адаптер LMX: math.lm2:40137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40137) · [kiss_fftr.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-37) · [Адаптер LMX: math.lm2:40137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40137)
+  Источник: [kiss_fftr.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-30) · [Адаптер LMX: math.lm2:40267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40267) · [kiss_fftr.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-37) · [Адаптер LMX: math.lm2:40267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40267)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_a3e765d3dfc10e81).
 
@@ -516,11 +512,13 @@
   KissfftRealTone:
       return: int
       run:
-          [8]math\transform\kissfft\kiss_fft_scalar: input := [1.0, 0.0, -1.0, 0.0, 1.0, 0.0, -1.0, 0.0]
-          [8]math\transform\kissfft\kiss_fft_scalar: restored
+          [8]math\transform\kissfft\kiss_fft_scalar:
+              input := [1.0, 0.0, -1.0, 0.0, 1.0, 0.0, -1.0, 0.0]
+              restored
           [5]math\transform\kissfft\kiss_fft_cpx: spectrum
-          math\transform\kissfft\kiss_fftr_cfg: forward := math\transform\kiss_fftr_alloc(8 0 0 0)
-          math\transform\kissfft\kiss_fftr_cfg: inverse := math\transform\kiss_fftr_alloc(8 1 0 0)
+          math\transform\kissfft\kiss_fftr_cfg:
+              forward := math\transform\kiss_fftr_alloc(8 0 0 0)
+              inverse := math\transform\kiss_fftr_alloc(8 1 0 0)
           Standard\assert(forward != 0)
           Standard\assert(inverse != 0)
           math\transform\kiss_fftr(forward @input[0] @spectrum[0])
@@ -547,9 +545,9 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.lm3&lang=ru&ref=main#line-1)
 
-- [`math\transform\kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40017)
+- [`math\transform\kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40147)
 
-  **Форма вызова [`kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40017):**
+  **Форма вызова [`kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40147):**
 
   ```lm2
   math\transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
@@ -557,17 +555,17 @@
 
   **Реализация C:** [kiss_fftr.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.c&lang=ru#line-21)
 
-  Источник: [kiss_fftr.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-29) · [Адаптер LMX: math.lm2:40005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40005)
+  Источник: [kiss_fftr.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-29) · [Адаптер LMX: math.lm2:40136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_1bd7eeaf6e1b9b01).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\kiss_fftri`](../../docs/core_catalog/bindings/math.lm2#L40132)
+- [`math\transform\kiss_fftri`](../../docs/core_catalog/bindings/math.lm2#L40262)
 
   Входные данные времени имеют скалярные точки nfft. Выходные данные частоты имеют комплексные точки nfft/2+1 .
 
-  **Форма вызова [`kiss_fftri`](../../docs/core_catalog/bindings/math.lm2#L40132):**
+  **Форма вызова [`kiss_fftri`](../../docs/core_catalog/bindings/math.lm2#L40262):**
 
   ```lm2
   math\transform\kissfft\kiss_fftri(input_cfg input_freqdata input_timedata)
@@ -575,17 +573,17 @@
 
   **Реализация C:** [kiss_fftr.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.c&lang=ru#line-119)
 
-  Источник: [kiss_fftr.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-38) · [Адаптер LMX: math.lm2:40122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40122) · [kiss_fftr.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-43) · [Адаптер LMX: math.lm2:40122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40122)
+  Источник: [kiss_fftr.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-38) · [Адаптер LMX: math.lm2:40252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40252) · [kiss_fftr.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-43) · [Адаптер LMX: math.lm2:40252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40252)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_f184bbf783bbdf1e).
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\pffastconv_apply`](../../docs/core_catalog/bindings/math.lm2#L40366)
+- [`math\transform\pffastconv_apply`](../../docs/core_catalog/bindings/math.lm2#L40503)
 
   Выполните быструю свертку.
 
-  **Форма вызова [`pffastconv_apply`](../../docs/core_catalog/bindings/math.lm2#L40366):**
+  **Форма вызова [`pffastconv_apply`](../../docs/core_catalog/bindings/math.lm2#L40503):**
 
   ```lm2
   math\transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
@@ -613,15 +611,15 @@
 
   **Реализация C:** [pffastconv.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-142)
 
-  Источник: [pffastconv.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-149) · [Адаптер LMX: math.lm2:40351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40351) · [pffastconv.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-174) · [Адаптер LMX: math.lm2:40351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40351)
+  Источник: [pffastconv.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-149) · [Адаптер LMX: math.lm2:40488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40488) · [pffastconv.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-174) · [Адаптер LMX: math.lm2:40488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40488)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_8e7e537cd920f1cf).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffastconv.h:174 (pffft: pffastconv_apply)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-174) · [Адаптер LMX: math.lm2:40351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40351)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffastconv.h:174 (pffft: pffastconv_apply)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-174) · [Адаптер LMX: math.lm2:40488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40488)
 
-- [`math\transform\pffastconv_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L40797)
+- [`math\transform\pffastconv_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L40928)
 
-  **Форма вызова [`pffastconv_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L40797):**
+  **Форма вызова [`pffastconv_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L40928):**
 
   ```lm2
   math\transform\pffft\pffastconv_destroy_setup(input_arg1)
@@ -629,15 +627,15 @@
 
   **Реализация C:** [pffastconv.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-128)
 
-  Источник: [pffastconv.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-147) · [Адаптер LMX: math.lm2:40792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40792) · [pffastconv.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-128)
+  Источник: [pffastconv.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-147) · [Адаптер LMX: math.lm2:40923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40923) · [pffastconv.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-128)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_afff1c9f7173eae8).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffastconv.h:147 (pffft: pffastconv_destroy_setup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-147) · [Адаптер LMX: math.lm2:40792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40792)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffastconv.h:147 (pffft: pffastconv_destroy_setup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-147) · [Адаптер LMX: math.lm2:40923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40923)
 
-- [`math\transform\pffastconv_free`](../../docs/core_catalog/bindings/math.lm2#L40777)
+- [`math\transform\pffastconv_free`](../../docs/core_catalog/bindings/math.lm2#L40908)
 
-  **Форма вызова [`pffastconv_free`](../../docs/core_catalog/bindings/math.lm2#L40777):**
+  **Форма вызова [`pffastconv_free`](../../docs/core_catalog/bindings/math.lm2#L40908):**
 
   ```lm2
   math\transform\pffft\pffastconv_free(input_arg1)
@@ -645,17 +643,17 @@
 
   **Реализация C:** [pffastconv.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-32)
 
-  Источник: [pffastconv.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-177) · [Адаптер LMX: math.lm2:40773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40773) · [pffastconv.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-32)
+  Источник: [pffastconv.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-177) · [Адаптер LMX: math.lm2:40904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40904) · [pffastconv.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-32)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_23848ec2258efce2).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffastconv.h:177 (pffft: pffastconv_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-177) · [Адаптер LMX: math.lm2:40773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40773)
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffastconv.h:177 (pffft: pffastconv_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-177) · [Адаптер LMX: math.lm2:40904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40904)
 
-- [`math\transform\pffastconv_malloc`](../../docs/core_catalog/bindings/math.lm2#L40826)
+- [`math\transform\pffastconv_malloc`](../../docs/core_catalog/bindings/math.lm2#L40957)
 
   обнаружить вкус compiler
 
-  **Форма вызова [`pffastconv_malloc`](../../docs/core_catalog/bindings/math.lm2#L40826):**
+  **Форма вызова [`pffastconv_malloc`](../../docs/core_catalog/bindings/math.lm2#L40957):**
 
   ```lm2
   math\transform\pffft\pffastconv_malloc(input_nb_bytes)
@@ -663,17 +661,17 @@
 
   **Реализация C:** [pffastconv.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-27)
 
-  Источник: [pffastconv.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-18) · [pffastconv.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-176) · [Адаптер LMX: math.lm2:40820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40820)
+  Источник: [pffastconv.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-18) · [pffastconv.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-176) · [Адаптер LMX: math.lm2:40951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40951)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_096bbfdadcade5ba).
 
-  **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffastconv.h:176 (pffft: pffastconv_malloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-176) · [Адаптер LMX: math.lm2:40820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40820)
+  **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffastconv.h:176 (pffft: pffastconv_malloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-176) · [Адаптер LMX: math.lm2:40951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40951)
 
-- [`math\transform\pffastconv_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40274)
+- [`math\transform\pffastconv_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40411)
 
   подготовьтесь к выполнению быстрой свертки 'filterLen' с входными данными 'blockLen'. Выходные данные 'blockLen' могут быть больше, чтобы обеспечить быструю свертку.
 
-  **Форма вызова [`pffastconv_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40274):**
+  **Форма вызова [`pffastconv_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40411):**
 
   ```lm2
   math\transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen input_blockLen input_flags)
@@ -690,11 +688,11 @@
 
   **Реализация C:** [pffastconv.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-57)
 
-  Источник: [pffastconv.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-136) · [Адаптер LMX: math.lm2:40258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40258) · [pffastconv.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-145) · [Адаптер LMX: math.lm2:40258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40258)
+  Источник: [pffastconv.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-136) · [Адаптер LMX: math.lm2:40395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40395) · [pffastconv.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-145) · [Адаптер LMX: math.lm2:40395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40395)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_0a335932014b1ae5).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffastconv.h:145 (pffft: pffastconv_new_setup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-145) · [Адаптер LMX: math.lm2:40258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40258)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffastconv.h:145 (pffft: pffastconv_new_setup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-145) · [Адаптер LMX: math.lm2:40395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40395)
 
 - [`math\transform\pffastconv_simd_size`](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_9c5dbab43042a659)
 
@@ -710,9 +708,9 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffastconv.h:180 (pffft: pffastconv_simd_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-180) · [Описание LMX: numeric_extra_pffft.lmx:49](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_pffft.lmx&lang=ru#line-49)
 
-- [`math\transform\pffft_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L40782)
+- [`math\transform\pffft_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L40913)
 
-  **Форма вызова [`pffft_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L40782):**
+  **Форма вызова [`pffft_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L40913):**
 
   ```lm2
   math\transform\pffft\pffft_aligned_free(input_arg1)
@@ -720,17 +718,17 @@
 
   **Реализация C:** [pffft_common.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-48)
 
-  Источник: [pffft.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-320) · [Адаптер LMX: math.lm2:40773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40773) · [pffft_common.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-48)
+  Источник: [pffft.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-320) · [Адаптер LMX: math.lm2:40904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40904) · [pffft_common.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-48)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_625135b660c577ff).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:320 (pffft: pffft_aligned_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-320) · [Адаптер LMX: math.lm2:40773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40773)
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:320 (pffft: pffft_aligned_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-320) · [Адаптер LMX: math.lm2:40904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40904)
 
-- [`math\transform\pffft_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L40833)
+- [`math\transform\pffft_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L40964)
 
   buffer float должны иметь правильное alignment (граница byte 16 на Intel и PowerPC). Эту function можно использовать для получения таких правильно выровненных buffer.
 
-  **Форма вызова [`pffft_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L40833):**
+  **Форма вызова [`pffft_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L40964):**
 
   ```lm2
   math\transform\pffft\pffft_aligned_malloc(input_nb_bytes)
@@ -738,33 +736,33 @@
 
   **Реализация C:** [pffft_common.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-47)
 
-  Источник: [pffft.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-314) · [Адаптер LMX: math.lm2:40820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40820) · [pffft.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-319) · [Адаптер LMX: math.lm2:40820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40820)
+  Источник: [pffft.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-314) · [Адаптер LMX: math.lm2:40951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40951) · [pffft.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-319) · [Адаптер LMX: math.lm2:40951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40951)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_3c43fd9c8cec40c2).
 
-  **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:319 (pffft: pffft_aligned_malloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-319) · [Адаптер LMX: math.lm2:40820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40820)
+  **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:319 (pffft: pffft_aligned_malloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-319) · [Адаптер LMX: math.lm2:40951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40951)
 
-- [`math\transform\pffft_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L40815)
+- [`math\transform\pffft_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L40946)
 
-  **Форма вызова [`pffft_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L40815):**
+  **Форма вызова [`pffft_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L40946):**
 
   ```lm2
   math\transform\pffft\pffft_destroy_setup(input_arg1)
   ```
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:2200 (FUNC_DESTROY)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2200) · [Адаптер LMX: math.lm2:40811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40811)
+  **Реализация в заголовке:** [pffft_priv_impl.h:2200 (FUNC_DESTROY)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2200) · [Адаптер LMX: math.lm2:40942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40942)
 
-  Источник: [pffft.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-135) · [Адаптер LMX: math.lm2:40811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40811)
+  Источник: [pffft.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-135) · [Адаптер LMX: math.lm2:40942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40942)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_bb07286e208ce8a1).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:135 (pffft: pffft_destroy_setup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-135) · [Адаптер LMX: math.lm2:40811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40811)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:135 (pffft: pffft_destroy_setup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-135) · [Адаптер LMX: math.lm2:40942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40942)
 
-- [`math\transform\pffft_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40235)
+- [`math\transform\pffft_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40372)
 
   простой помощник для определения степени 2 - возвращает bool
 
-  **Форма вызова [`pffft_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40235):**
+  **Форма вызова [`pffft_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40372):**
 
   ```lm2
   math\transform\pffft\pffft_is_power_of_two(input_N)
@@ -787,35 +785,35 @@
 
   **Реализация C:** [pffft_common.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-50)
 
-  Источник: [pffft.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-299) · [Адаптер LMX: math.lm2:40229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40229) · [pffft.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-300) · [Адаптер LMX: math.lm2:40229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40229)
+  Источник: [pffft.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-299) · [Адаптер LMX: math.lm2:40366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40366) · [pffft.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-300) · [Адаптер LMX: math.lm2:40366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40366)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_188a6ab40bb54de2).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:300 (pffft: pffft_is_power_of_two)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-300) · [Адаптер LMX: math.lm2:40229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40229)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:300 (pffft: pffft_is_power_of_two)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-300) · [Адаптер LMX: math.lm2:40366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40366)
 
-- [`math\transform\pffft_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L40288)
+- [`math\transform\pffft_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L40425)
 
   простой помощник для определения допустимого размера N - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5 , возвращает bool
 
-  **Форма вызова [`pffft_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L40288):**
+  **Форма вызова [`pffft_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L40425):**
 
   ```lm2
   math\transform\pffft\pffft_is_valid_size(input_N input_cplx)
   ```
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:91 (FUNC_IS_VALID_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-91) · [Адаптер LMX: math.lm2:40279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40279)
+  **Реализация в заголовке:** [pffft_priv_impl.h:91 (FUNC_IS_VALID_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-91) · [Адаптер LMX: math.lm2:40416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40416)
 
-  Источник: [pffft.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-302) · [Адаптер LMX: math.lm2:40279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40279) · [pffft.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-306) · [Адаптер LMX: math.lm2:40279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40279)
+  Источник: [pffft.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-302) · [Адаптер LMX: math.lm2:40416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40416) · [pffft.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-306) · [Адаптер LMX: math.lm2:40416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40416)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_a3e174b4f11c18dc).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:306 (pffft: pffft_is_valid_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-306) · [Адаптер LMX: math.lm2:40279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40279)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:306 (pffft: pffft_is_valid_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-306) · [Адаптер LMX: math.lm2:40416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40416)
 
-- [`math\transform\pffft_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L40762)
+- [`math\transform\pffft_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L40893)
 
   простой помощник для получения минимально возможного размера FFT
 
-  **Форма вызова [`pffft_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L40762):**
+  **Форма вызова [`pffft_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L40893):**
 
   ```lm2
   math\transform\pffft\pffft_min_fft_size(input_transform)
@@ -827,61 +825,62 @@
   Сравним результат `pffft_min_fft_size` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := math\transform\pffft\pffft_min_fft_size(transform)
-  int: atLeast16 := measured >= 16
+  int:
+      measured := math\transform\pffft\pffft_min_fft_size(transform)
+      atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:78 (FUNC_MIN_FFT_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-78) · [Адаптер LMX: math.lm2:40756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40756)
+  **Реализация в заголовке:** [pffft_priv_impl.h:78 (FUNC_MIN_FFT_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-78) · [Адаптер LMX: math.lm2:40887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40887)
 
-  Источник: [pffft.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-291) · [Адаптер LMX: math.lm2:40756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40756) · [pffft.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-292) · [Адаптер LMX: math.lm2:40756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40756)
+  Источник: [pffft.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-291) · [Адаптер LMX: math.lm2:40887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40887) · [pffft.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-292) · [Адаптер LMX: math.lm2:40887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40887)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_9e60a93b1dd3493c).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:292 (pffft: pffft_min_fft_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-292) · [Адаптер LMX: math.lm2:40756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40756)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:292 (pffft: pffft_min_fft_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-292) · [Адаптер LMX: math.lm2:40887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40887)
 
-- [`math\transform\pffft_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L40337)
+- [`math\transform\pffft_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L40474)
 
   определить ближайший действительный размер преобразования (путем грубой силы) - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5.
 
-  **Форма вызова [`pffft_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L40337):**
+  **Форма вызова [`pffft_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L40474):**
 
   ```lm2
   math\transform\pffft\pffft_nearest_transform_size(input_N input_cplx input_higher)
   ```
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:100 (FUNC_NEAREST_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-100) · [Адаптер LMX: math.lm2:40326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40326)
+  **Реализация в заголовке:** [pffft_priv_impl.h:100 (FUNC_NEAREST_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-100) · [Адаптер LMX: math.lm2:40463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40463)
 
-  Источник: [pffft.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-308) · [Адаптер LMX: math.lm2:40326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40326) · [pffft.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-312) · [Адаптер LMX: math.lm2:40326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40326)
+  Источник: [pffft.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-308) · [Адаптер LMX: math.lm2:40463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40463) · [pffft.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-312) · [Адаптер LMX: math.lm2:40463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40463)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_f1cd2a169f04671b).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:312 (pffft: pffft_nearest_transform_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-312) · [Адаптер LMX: math.lm2:40326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40326)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:312 (pffft: pffft_nearest_transform_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-312) · [Адаптер LMX: math.lm2:40463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40463)
 
-- [`math\transform\pffft_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40321)
+- [`math\transform\pffft_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40458)
 
   подготовьтесь к выполнению преобразований размера N — возвращаемая structure PFFFT_Setup доступна read-only, поэтому ее можно безопасно использовать несколькими параллельными thread.
 
-  **Форма вызова [`pffft_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40321):**
+  **Форма вызова [`pffft_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40458):**
 
   ```lm2
   math\transform\pffft\pffft_new_setup(input_N input_transform)
   ```
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:2147 (FUNC_NEW_SETUP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2147) · [Адаптер LMX: math.lm2:40312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40312)
+  **Реализация в заголовке:** [pffft_priv_impl.h:2147 (FUNC_NEW_SETUP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2147) · [Адаптер LMX: math.lm2:40449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40449)
 
-  Источник: [pffft.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-129) · [Адаптер LMX: math.lm2:40312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40312) · [pffft.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-134) · [Адаптер LMX: math.lm2:40312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40312)
+  Источник: [pffft.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-129) · [Адаптер LMX: math.lm2:40449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40449) · [pffft.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-134) · [Адаптер LMX: math.lm2:40449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40449)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_c3302ee56493b5a8).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:134 (pffft: pffft_new_setup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-134) · [Адаптер LMX: math.lm2:40312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40312)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:134 (pffft: pffft_new_setup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-134) · [Адаптер LMX: math.lm2:40449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40449)
 
-- [`math\transform\pffft_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40241)
+- [`math\transform\pffft_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40378)
 
   простой помощник для определения следующей степени 2 - без неточных/округлений операций с плавающей запятой
 
-  **Форма вызова [`pffft_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40241):**
+  **Форма вызова [`pffft_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40378):**
 
   ```lm2
   math\transform\pffft\pffft_next_power_of_two(input_N)
@@ -889,53 +888,53 @@
 
   **Реализация C:** [pffft_common.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-49)
 
-  Источник: [pffft.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-294) · [Адаптер LMX: math.lm2:40229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40229) · [pffft.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-297) · [Адаптер LMX: math.lm2:40229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40229)
+  Источник: [pffft.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-294) · [Адаптер LMX: math.lm2:40366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40366) · [pffft.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-297) · [Адаптер LMX: math.lm2:40366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40366)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_59749e9a3e6b7a49).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:297 (pffft: pffft_next_power_of_two)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-297) · [Адаптер LMX: math.lm2:40229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40229)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:297 (pffft: pffft_next_power_of_two)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-297) · [Адаптер LMX: math.lm2:40366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40366)
 
-- [`math\transform\pffft_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L40722)
+- [`math\transform\pffft_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L40849)
 
   идентификатор возвращаемой string используемой архитектуры (SSE/NEON/Altivec/..)
 
-  **Форма вызова [`pffft_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L40722):**
+  **Форма вызова [`pffft_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L40849):**
 
   ```lm2
   math\transform\pffft\pffft_simd_arch()
   ```
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:116 (FUNC_SIMD_ARCH)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-116) · [Адаптер LMX: math.lm2:40716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40716)
+  **Реализация в заголовке:** [pffft_priv_impl.h:116 (FUNC_SIMD_ARCH)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-116) · [Адаптер LMX: math.lm2:40843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40843)
 
-  Источник: [pffft.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-285) · [Адаптер LMX: math.lm2:40716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40716) · [pffft.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-286) · [Адаптер LMX: math.lm2:40716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40716)
+  Источник: [pffft.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-285) · [Адаптер LMX: math.lm2:40843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40843) · [pffft.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-286) · [Адаптер LMX: math.lm2:40843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40843)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_ac88ada43f30995a).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:286 (pffft: pffft_simd_arch)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-286) · [Адаптер LMX: math.lm2:40716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40716)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:286 (pffft: pffft_simd_arch)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-286) · [Адаптер LMX: math.lm2:40843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40843)
 
-- [`math\transform\pffft_simd_size`](../../docs/core_catalog/bindings/math.lm2#L40731)
+- [`math\transform\pffft_simd_size`](../../docs/core_catalog/bindings/math.lm2#L40858)
 
   вернуть 4 или 1, была ли включена поддержка инструкций SSE/NEON/Altivec при сборке pffft.c
 
-  **Форма вызова [`pffft_simd_size`](../../docs/core_catalog/bindings/math.lm2#L40731):**
+  **Форма вызова [`pffft_simd_size`](../../docs/core_catalog/bindings/math.lm2#L40858):**
 
   ```lm2
   math\transform\pffft\pffft_simd_size()
   ```
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:76 (FUNC_SIMD_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-76) · [Адаптер LMX: math.lm2:40725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40725)
+  **Реализация в заголовке:** [pffft_priv_impl.h:76 (FUNC_SIMD_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-76) · [Адаптер LMX: math.lm2:40852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40852)
 
-  Источник: [pffft.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-282) · [Адаптер LMX: math.lm2:40725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40725) · [pffft.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-283) · [Адаптер LMX: math.lm2:40725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40725)
+  Источник: [pffft.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-282) · [Адаптер LMX: math.lm2:40852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40852) · [pffft.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-283) · [Адаптер LMX: math.lm2:40852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40852)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_e894367463387d6e).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:283 (pffft: pffft_simd_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-283) · [Адаптер LMX: math.lm2:40725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40725)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:283 (pffft: pffft_simd_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-283) · [Адаптер LMX: math.lm2:40852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40852)
 
-- [`math\transform\pffft_transform`](../../docs/core_catalog/bindings/math.lm2#L40699)
+- [`math\transform\pffft_transform`](../../docs/core_catalog/bindings/math.lm2#L40826)
 
   Выполните преобразование Фурье. Данные z-домена сохраняются в наиболее эффективном порядке для их обратного преобразования или использования для свертки. Если вам нужно отсортировать его содержимое способом "usual", то есть как array чередующихся комплексных чисел, либо используйте pffft_transform_ordered , либо вызовите pffft_zreorder после прямого БПФ и перед обратным БПФ.
 
-  **Форма вызова [`pffft_transform`](../../docs/core_catalog/bindings/math.lm2#L40699):**
+  **Форма вызова [`pffft_transform`](../../docs/core_catalog/bindings/math.lm2#L40826):**
 
   ```lm2
   math\transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
@@ -960,19 +959,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:3026 (FUNC_TRANSFORM_UNORDRD)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3026) · [Адаптер LMX: math.lm2:40681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40681)
+  **Реализация в заголовке:** [pffft_priv_impl.h:3026 (FUNC_TRANSFORM_UNORDRD)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3026) · [Адаптер LMX: math.lm2:40809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40809)
 
-  Источник: [pffft.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-136) · [Адаптер LMX: math.lm2:40681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40681) · [pffft.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-169) · [Адаптер LMX: math.lm2:40681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40681)
+  Источник: [pffft.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-136) · [Адаптер LMX: math.lm2:40809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40809) · [pffft.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-169) · [Адаптер LMX: math.lm2:40809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40809)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_33ae0ce19380a7d3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:169 (pffft: pffft_transform)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-169) · [Адаптер LMX: math.lm2:40681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40681)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:169 (pffft: pffft_transform)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-169) · [Адаптер LMX: math.lm2:40809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40809)
 
-- [`math\transform\pffft_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L40712)
+- [`math\transform\pffft_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L40839)
 
   Аналогично pffft_transform, но обеспечивает правильный порядок вывода (чередующиеся комплексные числа). Это похоже на вызов pffft_transform, а затем pffft_zreorder.
 
-  **Форма вызова [`pffft_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L40712):**
+  **Форма вызова [`pffft_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L40839):**
 
   ```lm2
   math\transform\pffft\pffft_transform_ordered(input_setup input_input input_output input_work input_direction)
@@ -985,13 +984,13 @@
 
   </details>
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:3030 (FUNC_TRANSFORM_ORDERED)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3030) · [Адаптер LMX: math.lm2:40681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40681)
+  **Реализация в заголовке:** [pffft_priv_impl.h:3030 (FUNC_TRANSFORM_ORDERED)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3030) · [Адаптер LMX: math.lm2:40809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40809)
 
-  Источник: [pffft.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-171) · [Адаптер LMX: math.lm2:40681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40681) · [pffft.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-178) · [Адаптер LMX: math.lm2:40681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40681)
+  Источник: [pffft.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-171) · [Адаптер LMX: math.lm2:40809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40809) · [pffft.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-178) · [Адаптер LMX: math.lm2:40809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40809)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_b49ad375cea68ddd).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:178 (pffft: pffft_transform_ordered)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-178) · [Адаптер LMX: math.lm2:40681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40681)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:178 (pffft: pffft_transform_ordered)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-178) · [Адаптер LMX: math.lm2:40809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40809)
 
   <a id="scenario-more_science_real_fft_roundtrip"></a>
   **Постоянный сигнал и обратное БПФ**
@@ -1006,9 +1005,10 @@
       return: int
       run:
           @math\transform\pffft\PFFFT_Setup: plan := math\transform\pffft_new_setup(32 PffftNative\realTransform())
-          @float: input := math\transform\pffft_aligned_malloc(32 * sizeof(float))
-          @float: spectrum := math\transform\pffft_aligned_malloc(32 * sizeof(float))
-          @float: output := math\transform\pffft_aligned_malloc(32 * sizeof(float))
+          @float:
+              input := math\transform\pffft_aligned_malloc(32 * sizeof(float))
+              spectrum := math\transform\pffft_aligned_malloc(32 * sizeof(float))
+              output := math\transform\pffft_aligned_malloc(32 * sizeof(float))
           Standard\assert(plan != 0 && input != 0 && spectrum != 0 && output != 0)
           int: i := 0
           while: i < 32
@@ -1037,11 +1037,11 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_real_fft_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_real_fft_roundtrip.lm3&lang=ru&ref=main#line-1)
 
-- [`math\transform\pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L40657)
+- [`math\transform\pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L40785)
 
   Преобразование неупорядоченного результата прямого преобразования PFFFT_REAL (выдаваемого pffft_transform(.., PFFFT_FORWARD))  в форму "zero-phase": мнимые векторные полосы обнуляются, реальные полосы умножаются на 'scaling' и нормализуются на 1/N. Полезно для линейно-фазовых фильтров FIR, Импульсная характеристика сосредоточена в точке t = 0 с левыми отводами, обернутыми до конца блока преобразования: их спектр не имеет мнимых компонентов. 'in' может иметь псевдоним 'out'.
 
-  **Форма вызова [`pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L40657):**
+  **Форма вызова [`pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L40785):**
 
   ```lm2
   math\transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
@@ -1060,19 +1060,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:2774 (FUNC_ZCONVERT_ZP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2774) · [Адаптер LMX: math.lm2:40640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40640)
+  **Реализация в заголовке:** [pffft_priv_impl.h:2774 (FUNC_ZCONVERT_ZP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2774) · [Адаптер LMX: math.lm2:40768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40768)
 
-  Источник: [pffft.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-236) · [Адаптер LMX: math.lm2:40640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40640) · [pffft.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-261) · [Адаптер LMX: math.lm2:40640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40640)
+  Источник: [pffft.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-236) · [Адаптер LMX: math.lm2:40768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40768) · [pffft.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-261) · [Адаптер LMX: math.lm2:40768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40768)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_7a606ef8e29c59c0).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:261 (pffft: pffft_zconvert_zp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-261) · [Адаптер LMX: math.lm2:40640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40640)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:261 (pffft: pffft_zconvert_zp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-261) · [Адаптер LMX: math.lm2:40768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40768)
 
-- [`math\transform\pffft_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L40559)
+- [`math\transform\pffft_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L40690)
 
   Выполните умножение частотных составляющих dft_a и dft_b и поместите результат в dft_ab, без накопления и без масштабирования. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и *не* переупорядочены с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся как чередующиеся комплексные числа).
 
-  **Форма вызова [`pffft_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L40559):**
+  **Форма вызова [`pffft_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L40690):**
 
   ```lm2
   math\transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
@@ -1087,19 +1087,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:2723 (FUNC_ZCONVOLVE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2723) · [Адаптер LMX: math.lm2:40544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40544)
+  **Реализация в заголовке:** [pffft_priv_impl.h:2723 (FUNC_ZCONVOLVE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2723) · [Адаптер LMX: math.lm2:40676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40676)
 
-  Источник: [pffft.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-222) · [Адаптер LMX: math.lm2:40544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40544) · [pffft.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-234) · [Адаптер LMX: math.lm2:40544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40544)
+  Источник: [pffft.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-222) · [Адаптер LMX: math.lm2:40676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40676) · [pffft.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-234) · [Адаптер LMX: math.lm2:40676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40676)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_db5b7a515f1cb600).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:234 (pffft: pffft_zconvolve)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-234) · [Адаптер LMX: math.lm2:40544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40544)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:234 (pffft: pffft_zconvolve)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-234) · [Адаптер LMX: math.lm2:40676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40676)
 
-- [`math\transform\pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L40602)
+- [`math\transform\pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L40731)
 
   Выполните умножение частотных составляющих dft_a и dft_b и накопите их в dft_ab. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и не должны* переупорядочиваться с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся в виде чередующихся комплексных чисел).
 
-  **Форма вызова [`pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L40602):**
+  **Форма вызова [`pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L40731):**
 
   ```lm2
   math\transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -1114,19 +1114,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:2619 (FUNC_ZCONVOLVE_ACCUMULATE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2619) · [Адаптер LMX: math.lm2:40585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40585)
+  **Реализация в заголовке:** [pffft_priv_impl.h:2619 (FUNC_ZCONVOLVE_ACCUMULATE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2619) · [Адаптер LMX: math.lm2:40715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40715)
 
-  Источник: [pffft.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-194) · [Адаптер LMX: math.lm2:40585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40585) · [pffft.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-206) · [Адаптер LMX: math.lm2:40585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40585)
+  Источник: [pffft.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-194) · [Адаптер LMX: math.lm2:40715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40715) · [pffft.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-206) · [Адаптер LMX: math.lm2:40715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40715)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_b4aee48f806e89dc).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:206 (pffft: pffft_zconvolve_accumulate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-206) · [Адаптер LMX: math.lm2:40585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40585)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:206 (pffft: pffft_zconvolve_accumulate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-206) · [Адаптер LMX: math.lm2:40715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40715)
 
-- [`math\transform\pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L40635)
+- [`math\transform\pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L40763)
 
   устаревший синоним для pffft_zconvolve_scale()
 
-  **Форма вызова [`pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L40635):**
+  **Форма вызова [`pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L40763):**
 
   ```lm2
   math\transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -1141,17 +1141,17 @@
 
   **Реализация C:** [pffft.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft.c&lang=ru#line-140)
 
-  Источник: [pffft.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft.c&lang=ru#line-139) · [pffft.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-277) · [Адаптер LMX: math.lm2:40620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40620)
+  Источник: [pffft.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft.c&lang=ru#line-139) · [pffft.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-277) · [Адаптер LMX: math.lm2:40749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40749)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_0e75a16e23f8f315).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:280 (pffft: pffft_zconvolve_no_accu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-280) · [Адаптер LMX: math.lm2:40620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40620)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:280 (pffft: pffft_zconvolve_no_accu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-280) · [Адаптер LMX: math.lm2:40749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40749)
 
-- [`math\transform\pffft_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L40616)
+- [`math\transform\pffft_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L40745)
 
   Выполните умножение частотных составляющих dft_a и dft_b и поместите результат в dft_ab. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и не должны* переупорядочиваться с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся в виде чередующихся комплексных чисел).
 
-  **Форма вызова [`pffft_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L40616):**
+  **Форма вызова [`pffft_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L40745):**
 
   ```lm2
   math\transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -1166,19 +1166,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:2671 (FUNC_ZCONVOLVE_SCALE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2671) · [Адаптер LMX: math.lm2:40585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40585)
+  **Реализация в заголовке:** [pffft_priv_impl.h:2671 (FUNC_ZCONVOLVE_SCALE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2671) · [Адаптер LMX: math.lm2:40715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40715)
 
-  Источник: [pffft.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-208) · [Адаптер LMX: math.lm2:40585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40585) · [pffft.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-220) · [Адаптер LMX: math.lm2:40585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40585)
+  Источник: [pffft.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-208) · [Адаптер LMX: math.lm2:40715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40715) · [pffft.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-220) · [Адаптер LMX: math.lm2:40715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40715)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_9a3fe418ccbf59b2).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:220 (pffft: pffft_zconvolve_scale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-220) · [Адаптер LMX: math.lm2:40585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40585)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:220 (pffft: pffft_zconvolve_scale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-220) · [Адаптер LMX: math.lm2:40715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40715)
 
-- [`math\transform\pffft_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L40580)
+- [`math\transform\pffft_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L40710)
 
   Умножение в частотной области неупорядоченного прямого спектра PFFFT_REAL dft_x со спектром фильтра нулевой фазы dft_hzp, полученным с помощью pffft_zconvert_zp(): dft_ab = dft_x * dft_hzp. . Без накопления. При преобразовании фильтра с использованием масштабирования == 1 конвейер Transform(x, FORWARD) -> zconvolve_zp() -> transform(.., BACKWARD) дает круговую свертку с единичным усилением. Все pointer могут иметь псевдонимы.
 
-  **Форма вызова [`pffft_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L40580):**
+  **Форма вызова [`pffft_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L40710):**
 
   ```lm2
   math\transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
@@ -1191,19 +1191,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:2812 (FUNC_ZCONVOLVE_ZP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2812) · [Адаптер LMX: math.lm2:40563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40563)
+  **Реализация в заголовке:** [pffft_priv_impl.h:2812 (FUNC_ZCONVOLVE_ZP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2812) · [Адаптер LMX: math.lm2:40694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40694)
 
-  Источник: [pffft.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-263) · [Адаптер LMX: math.lm2:40563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40563) · [pffft.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-275) · [Адаптер LMX: math.lm2:40563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40563)
+  Источник: [pffft.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-263) · [Адаптер LMX: math.lm2:40694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40694) · [pffft.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-275) · [Адаптер LMX: math.lm2:40694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40694)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_dad96c7b27d27536).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:275 (pffft: pffft_zconvolve_zp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-275) · [Адаптер LMX: math.lm2:40563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40563)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:275 (pffft: pffft_zconvolve_zp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-275) · [Адаптер LMX: math.lm2:40694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40694)
 
-- [`math\transform\pffft_zreorder`](../../docs/core_catalog/bindings/math.lm2#L40676)
+- [`math\transform\pffft_zreorder`](../../docs/core_catalog/bindings/math.lm2#L40804)
 
   вызовите pffft_zreorder(.., PFFFT_FORWARD)  после pffft_transform(..., PFFFT_FORWARD) , если вы хотите, чтобы частотные компоненты располагались в правильном порядке "canonical" в виде чередующихся комплексных чисел.
 
-  **Форма вызова [`pffft_zreorder`](../../docs/core_catalog/bindings/math.lm2#L40676):**
+  **Форма вызова [`pffft_zreorder`](../../docs/core_catalog/bindings/math.lm2#L40804):**
 
   ```lm2
   math\transform\pffft\pffft_zreorder(input_setup input_input input_output input_direction)
@@ -1218,17 +1218,17 @@
 
   </details>
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:2243 (FUNC_ZREORDER)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2243) · [Адаптер LMX: math.lm2:40662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40662)
+  **Реализация в заголовке:** [pffft_priv_impl.h:2243 (FUNC_ZREORDER)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2243) · [Адаптер LMX: math.lm2:40790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40790)
 
-  Источник: [pffft.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-180) · [Адаптер LMX: math.lm2:40662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40662) · [pffft.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-192) · [Адаптер LMX: math.lm2:40662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40662)
+  Источник: [pffft.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-180) · [Адаптер LMX: math.lm2:40790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40790) · [pffft.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-192) · [Адаптер LMX: math.lm2:40790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40790)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_83cd2482efaad04e).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:192 (pffft: pffft_zreorder)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-192) · [Адаптер LMX: math.lm2:40662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40662)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft.h:192 (pffft: pffft_zreorder)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-192) · [Адаптер LMX: math.lm2:40790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40790)
 
-- [`math\transform\pffftd_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L40787)
+- [`math\transform\pffftd_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L40918)
 
-  **Форма вызова [`pffftd_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L40787):**
+  **Форма вызова [`pffftd_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L40918):**
 
   ```lm2
   math\transform\pffft\pffftd_aligned_free(input_arg1)
@@ -1236,17 +1236,17 @@
 
   **Реализация C:** [pffft_common.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-53)
 
-  Источник: [pffft_double.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-314) · [Адаптер LMX: math.lm2:40773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40773) · [pffft_common.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-53)
+  Источник: [pffft_double.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-314) · [Адаптер LMX: math.lm2:40904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40904) · [pffft_common.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-53)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_00bd0b300b25ffa7).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:314 (pffft: pffftd_aligned_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-314) · [Адаптер LMX: math.lm2:40773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40773)
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:314 (pffft: pffftd_aligned_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-314) · [Адаптер LMX: math.lm2:40904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40904)
 
-- [`math\transform\pffftd_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L40840)
+- [`math\transform\pffftd_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L40971)
 
   buffer double должны иметь правильное alignment (граница byte 32 на Intel и PowerPC). Эту function можно использовать для получения таких правильно выровненных buffer.
 
-  **Форма вызова [`pffftd_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L40840):**
+  **Форма вызова [`pffftd_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L40971):**
 
   ```lm2
   math\transform\pffft\pffftd_aligned_malloc(input_nb_bytes)
@@ -1254,33 +1254,33 @@
 
   **Реализация C:** [pffft_common.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-52)
 
-  Источник: [pffft_double.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-307) · [Адаптер LMX: math.lm2:40820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40820) · [pffft_double.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-312) · [Адаптер LMX: math.lm2:40820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40820)
+  Источник: [pffft_double.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-307) · [Адаптер LMX: math.lm2:40951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40951) · [pffft_double.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-312) · [Адаптер LMX: math.lm2:40951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40951)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_ba4a1fea26e1dd13).
 
-  **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:312 (pffft: pffftd_aligned_malloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-312) · [Адаптер LMX: math.lm2:40820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40820)
+  **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:312 (pffft: pffftd_aligned_malloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-312) · [Адаптер LMX: math.lm2:40951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40951)
 
-- [`math\transform\pffftd_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L40806)
+- [`math\transform\pffftd_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L40937)
 
-  **Форма вызова [`pffftd_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L40806):**
+  **Форма вызова [`pffftd_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L40937):**
 
   ```lm2
   math\transform\pffft\pffftd_destroy_setup(input_arg1)
   ```
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:2200 (FUNC_DESTROY)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2200) · [Адаптер LMX: math.lm2:40802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40802)
+  **Реализация в заголовке:** [pffft_priv_impl.h:2200 (FUNC_DESTROY)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2200) · [Адаптер LMX: math.lm2:40933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40933)
 
-  Источник: [pffft_double.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-140) · [Адаптер LMX: math.lm2:40802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40802)
+  Источник: [pffft_double.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-140) · [Адаптер LMX: math.lm2:40933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40933)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_111168c5ab8ee2d3).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:140 (pffft: pffftd_destroy_setup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-140) · [Адаптер LMX: math.lm2:40802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40802)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:140 (pffft: pffftd_destroy_setup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-140) · [Адаптер LMX: math.lm2:40933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40933)
 
-- [`math\transform\pffftd_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40247)
+- [`math\transform\pffftd_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40384)
 
   простой помощник для определения степени 2 - возвращает bool
 
-  **Форма вызова [`pffftd_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40247):**
+  **Форма вызова [`pffftd_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40384):**
 
   ```lm2
   math\transform\pffft\pffftd_is_power_of_two(input_N)
@@ -1288,89 +1288,89 @@
 
   **Реализация C:** [pffft_common.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-55)
 
-  Источник: [pffft_double.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-303) · [Адаптер LMX: math.lm2:40229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40229) · [pffft_double.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-304) · [Адаптер LMX: math.lm2:40229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40229)
+  Источник: [pffft_double.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-303) · [Адаптер LMX: math.lm2:40366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40366) · [pffft_double.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-304) · [Адаптер LMX: math.lm2:40366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40366)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_a99734d03a6e4910).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:304 (pffft: pffftd_is_power_of_two)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-304) · [Адаптер LMX: math.lm2:40229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40229)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:304 (pffft: pffftd_is_power_of_two)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-304) · [Адаптер LMX: math.lm2:40366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40366)
 
-- [`math\transform\pffftd_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L40295)
+- [`math\transform\pffftd_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L40432)
 
   простой помощник для определения допустимого размера N - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5
 
-  **Форма вызова [`pffftd_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L40295):**
+  **Форма вызова [`pffftd_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L40432):**
 
   ```lm2
   math\transform\pffft\pffftd_is_valid_size(input_N input_cplx)
   ```
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:91 (FUNC_IS_VALID_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-91) · [Адаптер LMX: math.lm2:40279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40279)
+  **Реализация в заголовке:** [pffft_priv_impl.h:91 (FUNC_IS_VALID_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-91) · [Адаптер LMX: math.lm2:40416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40416)
 
-  Источник: [pffft_double.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-283) · [Адаптер LMX: math.lm2:40279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40279) · [pffft_double.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-286) · [Адаптер LMX: math.lm2:40279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40279)
+  Источник: [pffft_double.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-283) · [Адаптер LMX: math.lm2:40416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40416) · [pffft_double.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-286) · [Адаптер LMX: math.lm2:40416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40416)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_4829caf128e34c20).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:286 (pffft: pffftd_is_valid_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-286) · [Адаптер LMX: math.lm2:40279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40279)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:286 (pffft: pffftd_is_valid_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-286) · [Адаптер LMX: math.lm2:40416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40416)
 
-- [`math\transform\pffftd_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L40768)
+- [`math\transform\pffftd_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L40899)
 
   простой помощник для получения минимально возможного размера FFT
 
-  **Форма вызова [`pffftd_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L40768):**
+  **Форма вызова [`pffftd_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L40899):**
 
   ```lm2
   math\transform\pffft\pffftd_min_fft_size(input_transform)
   ```
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:78 (FUNC_MIN_FFT_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-78) · [Адаптер LMX: math.lm2:40756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40756)
+  **Реализация в заголовке:** [pffft_priv_impl.h:78 (FUNC_MIN_FFT_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-78) · [Адаптер LMX: math.lm2:40887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40887)
 
-  Источник: [pffft_double.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-280) · [Адаптер LMX: math.lm2:40756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40756) · [pffft_double.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-281) · [Адаптер LMX: math.lm2:40756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40756)
+  Источник: [pffft_double.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-280) · [Адаптер LMX: math.lm2:40887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40887) · [pffft_double.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-281) · [Адаптер LMX: math.lm2:40887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40887)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_cf0de83186bac8aa).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:281 (pffft: pffftd_min_fft_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-281) · [Адаптер LMX: math.lm2:40756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40756)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:281 (pffft: pffftd_min_fft_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-281) · [Адаптер LMX: math.lm2:40887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40887)
 
-- [`math\transform\pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L40346)
+- [`math\transform\pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L40483)
 
   определить ближайший действительный размер преобразования (путем грубой силы) - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5.
 
-  **Форма вызова [`pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L40346):**
+  **Форма вызова [`pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L40483):**
 
   ```lm2
   math\transform\pffft\pffftd_nearest_transform_size(input_N input_cplx input_higher)
   ```
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:100 (FUNC_NEAREST_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-100) · [Адаптер LMX: math.lm2:40326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40326)
+  **Реализация в заголовке:** [pffft_priv_impl.h:100 (FUNC_NEAREST_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-100) · [Адаптер LMX: math.lm2:40463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40463)
 
-  Источник: [pffft_double.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-288) · [Адаптер LMX: math.lm2:40326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40326) · [pffft_double.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-292) · [Адаптер LMX: math.lm2:40326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40326)
+  Источник: [pffft_double.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-288) · [Адаптер LMX: math.lm2:40463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40463) · [pffft_double.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-292) · [Адаптер LMX: math.lm2:40463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40463)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_584b5da861efd983).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:292 (pffft: pffftd_nearest_transform_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-292) · [Адаптер LMX: math.lm2:40326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40326)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:292 (pffft: pffftd_nearest_transform_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-292) · [Адаптер LMX: math.lm2:40463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40463)
 
-- [`math\transform\pffftd_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40308)
+- [`math\transform\pffftd_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40445)
 
   подготовьтесь к выполнению преобразований размера N — возвращаемая structure PFFFTD_Setup доступна read-only, поэтому ее можно безопасно использовать несколькими параллельными thread.
 
-  **Форма вызова [`pffftd_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40308):**
+  **Форма вызова [`pffftd_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40445):**
 
   ```lm2
   math\transform\pffft\pffftd_new_setup(input_N input_transform)
   ```
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:2147 (FUNC_NEW_SETUP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2147) · [Адаптер LMX: math.lm2:40299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40299)
+  **Реализация в заголовке:** [pffft_priv_impl.h:2147 (FUNC_NEW_SETUP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2147) · [Адаптер LMX: math.lm2:40436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40436)
 
-  Источник: [pffft_double.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-134) · [Адаптер LMX: math.lm2:40299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40299) · [pffft_double.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-139) · [Адаптер LMX: math.lm2:40299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40299)
+  Источник: [pffft_double.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-134) · [Адаптер LMX: math.lm2:40436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40436) · [pffft_double.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-139) · [Адаптер LMX: math.lm2:40436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40436)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_ea58aafe997c0eef).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:139 (pffft: pffftd_new_setup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-139) · [Адаптер LMX: math.lm2:40299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40299)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:139 (pffft: pffftd_new_setup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-139) · [Адаптер LMX: math.lm2:40436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40436)
 
-- [`math\transform\pffftd_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40253)
+- [`math\transform\pffftd_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40390)
 
   простой помощник для определения следующей степени 2 - без неточных/округлений операций с плавающей запятой
 
-  **Форма вызова [`pffftd_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40253):**
+  **Форма вызова [`pffftd_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40390):**
 
   ```lm2
   math\transform\pffft\pffftd_next_power_of_two(input_N)
@@ -1393,11 +1393,11 @@
 
   **Реализация C:** [pffft_common.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-54)
 
-  Источник: [pffft_double.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-297) · [Адаптер LMX: math.lm2:40229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40229) · [pffft_double.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-300) · [Адаптер LMX: math.lm2:40229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40229)
+  Источник: [pffft_double.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-297) · [Адаптер LMX: math.lm2:40366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40366) · [pffft_double.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-300) · [Адаптер LMX: math.lm2:40366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40366)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_7485ae620a95019d).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:300 (pffft: pffftd_next_power_of_two)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-300) · [Адаптер LMX: math.lm2:40229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40229)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:300 (pffft: pffftd_next_power_of_two)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-300) · [Адаптер LMX: math.lm2:40366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40366)
 
 - [`math\transform\pffftd_simd_arch`](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_781b5fb639d7cc5f)
 
@@ -1427,11 +1427,11 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:275 (pffft: pffftd_simd_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-275) · [Описание LMX: numeric_extra_pffft.lmx:80](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_pffft.lmx&lang=ru#line-80)
 
-- [`math\transform\pffftd_transform`](../../docs/core_catalog/bindings/math.lm2#L40526)
+- [`math\transform\pffftd_transform`](../../docs/core_catalog/bindings/math.lm2#L40658)
 
   Выполните преобразование Фурье. Данные z-домена сохраняются в наиболее эффективном порядке для их обратного преобразования или использования для свертки. Если вам нужно отсортировать его содержимое способом "usual", то есть как array чередующихся комплексных чисел, либо используйте pffft_transform_ordered , либо вызовите pffft_zreorder после прямого БПФ и перед обратным БПФ.
 
-  **Форма вызова [`pffftd_transform`](../../docs/core_catalog/bindings/math.lm2#L40526):**
+  **Форма вызова [`pffftd_transform`](../../docs/core_catalog/bindings/math.lm2#L40658):**
 
   ```lm2
   math\transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
@@ -1450,19 +1450,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:3026 (FUNC_TRANSFORM_UNORDRD)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3026) · [Адаптер LMX: math.lm2:40508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40508)
+  **Реализация в заголовке:** [pffft_priv_impl.h:3026 (FUNC_TRANSFORM_UNORDRD)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3026) · [Адаптер LMX: math.lm2:40641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40641)
 
-  Источник: [pffft_double.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-141) · [Адаптер LMX: math.lm2:40508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40508) · [pffft_double.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-161) · [Адаптер LMX: math.lm2:40508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40508)
+  Источник: [pffft_double.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-141) · [Адаптер LMX: math.lm2:40641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40641) · [pffft_double.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-161) · [Адаптер LMX: math.lm2:40641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40641)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_5362253430a56a22).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:161 (pffft: pffftd_transform)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-161) · [Адаптер LMX: math.lm2:40508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40508)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:161 (pffft: pffftd_transform)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-161) · [Адаптер LMX: math.lm2:40641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40641)
 
-- [`math\transform\pffftd_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L40539)
+- [`math\transform\pffftd_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L40671)
 
   Аналогично pffft_transform, но обеспечивает правильный порядок вывода (чередующиеся комплексные числа). Это похоже на вызов pffft_transform, а затем pffft_zreorder.
 
-  **Форма вызова [`pffftd_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L40539):**
+  **Форма вызова [`pffftd_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L40671):**
 
   ```lm2
   math\transform\pffft\pffftd_transform_ordered(input_setup input_input input_output input_work input_direction)
@@ -1475,19 +1475,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:3030 (FUNC_TRANSFORM_ORDERED)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3030) · [Адаптер LMX: math.lm2:40508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40508)
+  **Реализация в заголовке:** [pffft_priv_impl.h:3030 (FUNC_TRANSFORM_ORDERED)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3030) · [Адаптер LMX: math.lm2:40641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40641)
 
-  Источник: [pffft_double.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-163) · [Адаптер LMX: math.lm2:40508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40508) · [pffft_double.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-170) · [Адаптер LMX: math.lm2:40508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40508)
+  Источник: [pffft_double.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-163) · [Адаптер LMX: math.lm2:40641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40641) · [pffft_double.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-170) · [Адаптер LMX: math.lm2:40641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40641)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_a8d6ae5f8030bab3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:170 (pffft: pffftd_transform_ordered)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-170) · [Адаптер LMX: math.lm2:40508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40508)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:170 (pffft: pffftd_transform_ordered)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-170) · [Адаптер LMX: math.lm2:40641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40641)
 
-- [`math\transform\pffftd_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L40484)
+- [`math\transform\pffftd_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L40617)
 
   Преобразование неупорядоченного результата прямого преобразования PFFFT_REAL (выдаваемого pffftd_transform(.., PFFFT_FORWARD))  в форму "zero-phase": мнимые векторные полосы обнуляются, реальные полосы умножаются на 'scaling' и нормализуются на 1/N. Полезно для линейно-фазовых фильтров FIR, Импульсная характеристика сосредоточена в точке t = 0 с левыми отводами, обернутыми до конца блока преобразования: их спектр не имеет мнимых компонентов. 'in' может иметь псевдоним 'out'.
 
-  **Форма вызова [`pffftd_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L40484):**
+  **Форма вызова [`pffftd_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L40617):**
 
   ```lm2
   math\transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
@@ -1507,19 +1507,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:2774 (FUNC_ZCONVERT_ZP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2774) · [Адаптер LMX: math.lm2:40467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40467)
+  **Реализация в заголовке:** [pffft_priv_impl.h:2774 (FUNC_ZCONVERT_ZP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2774) · [Адаптер LMX: math.lm2:40600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40600)
 
-  Источник: [pffft_double.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-228) · [Адаптер LMX: math.lm2:40467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40467) · [pffft_double.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-253) · [Адаптер LMX: math.lm2:40467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40467)
+  Источник: [pffft_double.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-228) · [Адаптер LMX: math.lm2:40600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40600) · [pffft_double.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-253) · [Адаптер LMX: math.lm2:40600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40600)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_cfd896b40ad5fd76).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:253 (pffft: pffftd_zconvert_zp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-253) · [Адаптер LMX: math.lm2:40467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40467)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:253 (pffft: pffftd_zconvert_zp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-253) · [Адаптер LMX: math.lm2:40600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40600)
 
-- [`math\transform\pffftd_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L40386)
+- [`math\transform\pffftd_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L40522)
 
   Выполните умножение частотных составляющих dft_a и dft_b и поместите результат в dft_ab, без накопления и без масштабирования. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и *не* переупорядочены с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся как чередующиеся комплексные числа).
 
-  **Форма вызова [`pffftd_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L40386):**
+  **Форма вызова [`pffftd_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L40522):**
 
   ```lm2
   math\transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
@@ -1534,19 +1534,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:2723 (FUNC_ZCONVOLVE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2723) · [Адаптер LMX: math.lm2:40371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40371)
+  **Реализация в заголовке:** [pffft_priv_impl.h:2723 (FUNC_ZCONVOLVE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2723) · [Адаптер LMX: math.lm2:40508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40508)
 
-  Источник: [pffft_double.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-214) · [Адаптер LMX: math.lm2:40371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40371) · [pffft_double.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-226) · [Адаптер LMX: math.lm2:40371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40371)
+  Источник: [pffft_double.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-214) · [Адаптер LMX: math.lm2:40508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40508) · [pffft_double.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-226) · [Адаптер LMX: math.lm2:40508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40508)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_5da5784b4b91239c).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:226 (pffft: pffftd_zconvolve)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-226) · [Адаптер LMX: math.lm2:40371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40371)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:226 (pffft: pffftd_zconvolve)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-226) · [Адаптер LMX: math.lm2:40508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40508)
 
-- [`math\transform\pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L40429)
+- [`math\transform\pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L40563)
 
   Выполните умножение частотных составляющих dft_a и dft_b и накопите их в dft_ab. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и не должны* переупорядочиваться с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся в виде чередующихся комплексных чисел).
 
-  **Форма вызова [`pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L40429):**
+  **Форма вызова [`pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L40563):**
 
   ```lm2
   math\transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -1561,19 +1561,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:2619 (FUNC_ZCONVOLVE_ACCUMULATE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2619) · [Адаптер LMX: math.lm2:40412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40412)
+  **Реализация в заголовке:** [pffft_priv_impl.h:2619 (FUNC_ZCONVOLVE_ACCUMULATE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2619) · [Адаптер LMX: math.lm2:40547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40547)
 
-  Источник: [pffft_double.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-186) · [Адаптер LMX: math.lm2:40412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40412) · [pffft_double.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-198) · [Адаптер LMX: math.lm2:40412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40412)
+  Источник: [pffft_double.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-186) · [Адаптер LMX: math.lm2:40547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40547) · [pffft_double.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-198) · [Адаптер LMX: math.lm2:40547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40547)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_d6952572548f3dd4).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:198 (pffft: pffftd_zconvolve_accumulate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-198) · [Адаптер LMX: math.lm2:40412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40412)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:198 (pffft: pffftd_zconvolve_accumulate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-198) · [Адаптер LMX: math.lm2:40547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40547)
 
-- [`math\transform\pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L40462)
+- [`math\transform\pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L40595)
 
   устаревший синоним для pffftd_zconvolve_scale()
 
-  **Форма вызова [`pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L40462):**
+  **Форма вызова [`pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L40595):**
 
   ```lm2
   math\transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -1588,17 +1588,17 @@
 
   **Реализация C:** [pffft_double.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_double.c&lang=ru#line-151)
 
-  Источник: [pffft_double.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_double.c&lang=ru#line-150) · [pffft_double.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-269) · [Адаптер LMX: math.lm2:40447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40447)
+  Источник: [pffft_double.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_double.c&lang=ru#line-150) · [pffft_double.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-269) · [Адаптер LMX: math.lm2:40581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40581)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_cf0edb3ec8e6e267).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:272 (pffft: pffftd_zconvolve_no_accu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-272) · [Адаптер LMX: math.lm2:40447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40447)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:272 (pffft: pffftd_zconvolve_no_accu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-272) · [Адаптер LMX: math.lm2:40581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40581)
 
-- [`math\transform\pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L40443)
+- [`math\transform\pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L40577)
 
   Выполните умножение частотных составляющих dft_a и dft_b и поместите результат в dft_ab. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и не должны* переупорядочиваться с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся в виде чередующихся комплексных чисел).
 
-  **Форма вызова [`pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L40443):**
+  **Форма вызова [`pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L40577):**
 
   ```lm2
   math\transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -1613,19 +1613,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:2671 (FUNC_ZCONVOLVE_SCALE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2671) · [Адаптер LMX: math.lm2:40412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40412)
+  **Реализация в заголовке:** [pffft_priv_impl.h:2671 (FUNC_ZCONVOLVE_SCALE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2671) · [Адаптер LMX: math.lm2:40547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40547)
 
-  Источник: [pffft_double.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-200) · [Адаптер LMX: math.lm2:40412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40412) · [pffft_double.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-212) · [Адаптер LMX: math.lm2:40412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40412)
+  Источник: [pffft_double.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-200) · [Адаптер LMX: math.lm2:40547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40547) · [pffft_double.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-212) · [Адаптер LMX: math.lm2:40547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40547)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_abc7542406b96db3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:212 (pffft: pffftd_zconvolve_scale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-212) · [Адаптер LMX: math.lm2:40412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40412)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:212 (pffft: pffftd_zconvolve_scale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-212) · [Адаптер LMX: math.lm2:40547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40547)
 
-- [`math\transform\pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L40407)
+- [`math\transform\pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L40542)
 
   Умножение в частотной области неупорядоченного прямого спектра PFFFT_REAL dft_x со спектром фильтра нулевой фазы dft_hzp, полученным с помощью pffftd_zconvert_zp(): dft_ab = dft_x * dft_hzp. , без накопления. При преобразовании фильтра с использованием масштабирования == 1 конвейер pffftd_transform(x, FORWARD) -> zconvolve_zp() -> pffftd_transform(.., BACKWARD)  обеспечивает круговую свертку с единичным усилением. Все pointer могут иметь псевдонимы.
 
-  **Форма вызова [`pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L40407):**
+  **Форма вызова [`pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L40542):**
 
   ```lm2
   math\transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
@@ -1638,19 +1638,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:2812 (FUNC_ZCONVOLVE_ZP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2812) · [Адаптер LMX: math.lm2:40390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40390)
+  **Реализация в заголовке:** [pffft_priv_impl.h:2812 (FUNC_ZCONVOLVE_ZP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2812) · [Адаптер LMX: math.lm2:40526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40526)
 
-  Источник: [pffft_double.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-255) · [Адаптер LMX: math.lm2:40390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40390) · [pffft_double.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-267) · [Адаптер LMX: math.lm2:40390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40390)
+  Источник: [pffft_double.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-255) · [Адаптер LMX: math.lm2:40526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40526) · [pffft_double.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-267) · [Адаптер LMX: math.lm2:40526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40526)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_a1632329012c18dc).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:267 (pffft: pffftd_zconvolve_zp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-267) · [Адаптер LMX: math.lm2:40390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40390)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:267 (pffft: pffftd_zconvolve_zp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-267) · [Адаптер LMX: math.lm2:40526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40526)
 
-- [`math\transform\pffftd_zreorder`](../../docs/core_catalog/bindings/math.lm2#L40503)
+- [`math\transform\pffftd_zreorder`](../../docs/core_catalog/bindings/math.lm2#L40636)
 
   вызовите pffft_zreorder(.., PFFFT_FORWARD)  после pffft_transform(..., PFFFT_FORWARD) , если вы хотите, чтобы частотные компоненты располагались в правильном порядке "canonical" в виде чередующихся комплексных чисел.
 
-  **Форма вызова [`pffftd_zreorder`](../../docs/core_catalog/bindings/math.lm2#L40503):**
+  **Форма вызова [`pffftd_zreorder`](../../docs/core_catalog/bindings/math.lm2#L40636):**
 
   ```lm2
   math\transform\pffft\pffftd_zreorder(input_setup input_input input_output input_direction)
@@ -1665,13 +1665,13 @@
 
   </details>
 
-  **Реализация в заголовке:** [pffft_priv_impl.h:2243 (FUNC_ZREORDER)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2243) · [Адаптер LMX: math.lm2:40489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40489)
+  **Реализация в заголовке:** [pffft_priv_impl.h:2243 (FUNC_ZREORDER)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2243) · [Адаптер LMX: math.lm2:40622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40622)
 
-  Источник: [pffft_double.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-172) · [Адаптер LMX: math.lm2:40489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40489) · [pffft_double.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-184) · [Адаптер LMX: math.lm2:40489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40489)
+  Источник: [pffft_double.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-172) · [Адаптер LMX: math.lm2:40622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40622) · [pffft_double.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-184) · [Адаптер LMX: math.lm2:40622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40622)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_6d8f51fef65e0cd6).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:184 (pffft: pffftd_zreorder)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-184) · [Адаптер LMX: math.lm2:40489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40489)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Исходник C: pffft_double.h:184 (pffft: pffftd_zreorder)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-184) · [Адаптер LMX: math.lm2:40622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40622)
 
 <a id="example-capi_4488a19c73e22051"></a>
 ### Пример на LMX · `kiss_fft_next_fast_size`
@@ -1682,14 +1682,15 @@
 PaddingForTransform:
     return: int
     run:
-        int: samples := 17
-        int: length := math\transform\kissfft\kiss_fft_next_fast_size(samples)
+        int:
+            samples := 17
+            length := math\transform\kissfft\kiss_fft_next_fast_size(samples)
         return: length - samples
 ```
 
 Подходит 18, то есть 2 × 3 × 3. Метод возвращает число добавочных нулей. Здесь достаточно одного.
 
-[`kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_4488a19c73e22051) · [Исходные данные](../../docs/core_catalog/bindings/base_kissfft.help.lm2#L42) · [Проверка вызова](../../docs/core_catalog/bindings/base_kissfft.help.lm2#L54)
+[`kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_4488a19c73e22051) · [Исходные данные](../../docs/core_catalog/bindings/base_kissfft.help.lm2#L46) · [Проверка вызова](../../docs/core_catalog/bindings/base_kissfft.help.lm2#L59)
 
 **Практические примеры**
 
@@ -1706,14 +1707,15 @@ PaddingForTransform:
 PaddingToPowerOfTwo:
     return: int
     run:
-        int: samples := 17
-        int: length := math\transform\pffft\pffft_next_power_of_two(samples)
+        int:
+            samples := 17
+            length := math\transform\pffft\pffft_next_power_of_two(samples)
         return: length - samples
 ```
 
 Ближайшая длина равна 32. Значит, нужно добавить 15 нулей.
 
-[`pffft_next_power_of_two`](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_59749e9a3e6b7a49) · [Исходные данные](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2#L48) · [Проверка вызова](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2#L61)
+[`pffft_next_power_of_two`](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_59749e9a3e6b7a49) · [Исходные данные](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2#L54) · [Проверка вызова](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2#L68)
 
 **Практические примеры**
 
@@ -1730,9 +1732,9 @@ PaddingToPowerOfTwo:
 | `ext`, `extension`, `dwtop` | Способ продолжения границ и вариант вычисления DWT. |
 | `dt`, `s0`, `dj` | Шаг исходного сигнала, начальный масштаб и шаг по масштабам CWT. |
 
-- [`math\transform\cwt`](../../docs/core_catalog/bindings/math.lm2#L41078)
+- [`math\transform\cwt`](../../docs/core_catalog/bindings/math.lm2#L41220)
 
-  **Форма вызова [`cwt`](../../docs/core_catalog/bindings/math.lm2#L41078):**
+  **Форма вызова [`cwt`](../../docs/core_catalog/bindings/math.lm2#L41220):**
 
   ```lm2
   math\transform\wavelib\cwt(input_wt input_inp)
@@ -1740,15 +1742,15 @@ PaddingToPowerOfTwo:
 
   **Реализация C:** [wavelib.c:1569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1569)
 
-  Источник: [wavelib.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-265) · [Адаптер LMX: math.lm2:41071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41071)
+  Источник: [wavelib.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-265) · [Адаптер LMX: math.lm2:41213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41213)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_d675fb6f8a0a8996).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:265 (wavelib: cwt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-265) · [Адаптер LMX: math.lm2:41071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41071)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:265 (wavelib: cwt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-265) · [Адаптер LMX: math.lm2:41213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41213)
 
-- [`math\transform\cwt_free`](../../docs/core_catalog/bindings/math.lm2#L40963)
+- [`math\transform\cwt_free`](../../docs/core_catalog/bindings/math.lm2#L41102)
 
-  **Форма вызова [`cwt_free`](../../docs/core_catalog/bindings/math.lm2#L40963):**
+  **Форма вызова [`cwt_free`](../../docs/core_catalog/bindings/math.lm2#L41102):**
 
   ```lm2
   math\transform\wavelib\cwt_free(input_object)
@@ -1769,15 +1771,15 @@ PaddingToPowerOfTwo:
 
   **Реализация C:** [wavelib.c:4280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4280)
 
-  Источник: [wavelib.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-307) · [Адаптер LMX: math.lm2:40958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40958)
+  Источник: [wavelib.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-307) · [Адаптер LMX: math.lm2:41097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41097)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_bc0457d07f3f13ac).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:307 (wavelib: cwt_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-307) · [Адаптер LMX: math.lm2:40958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40958)
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:307 (wavelib: cwt_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-307) · [Адаптер LMX: math.lm2:41097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41097)
 
-- [`math\transform\cwt_init`](../../docs/core_catalog/bindings/math.lm2#L41066)
+- [`math\transform\cwt_init`](../../docs/core_catalog/bindings/math.lm2#L41208)
 
-  **Форма вызова [`cwt_init`](../../docs/core_catalog/bindings/math.lm2#L41066):**
+  **Форма вызова [`cwt_init`](../../docs/core_catalog/bindings/math.lm2#L41208):**
 
   ```lm2
   math\transform\wavelib\cwt_init(input_wave input_param input_siglength input_dt input_J)
@@ -1785,15 +1787,15 @@ PaddingToPowerOfTwo:
 
   **Реализация C:** [wavelib.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-274)
 
-  Источник: [wavelib.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-169) · [Адаптер LMX: math.lm2:41052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41052)
+  Источник: [wavelib.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-169) · [Адаптер LMX: math.lm2:41194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41194)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_de5b76bbc2a5a5df).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:169 (wavelib: cwt_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-169) · [Адаптер LMX: math.lm2:41052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41052)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:169 (wavelib: cwt_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-169) · [Адаптер LMX: math.lm2:41194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41194)
 
-- [`math\transform\cwt_summary`](../../docs/core_catalog/bindings/math.lm2#L40972)
+- [`math\transform\cwt_summary`](../../docs/core_catalog/bindings/math.lm2#L41111)
 
-  **Форма вызова [`cwt_summary`](../../docs/core_catalog/bindings/math.lm2#L40972):**
+  **Форма вызова [`cwt_summary`](../../docs/core_catalog/bindings/math.lm2#L41111):**
 
   ```lm2
   math\transform\wavelib\cwt_summary(input_wt)
@@ -1801,15 +1803,15 @@ PaddingToPowerOfTwo:
 
   **Реализация C:** [wavelib.c:4199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4199)
 
-  Источник: [wavelib.h:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-295) · [Адаптер LMX: math.lm2:40967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40967)
+  Источник: [wavelib.h:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-295) · [Адаптер LMX: math.lm2:41106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41106)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_a89e9ec527fed634).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:295 (wavelib: cwt_summary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-295) · [Адаптер LMX: math.lm2:40967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40967)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:295 (wavelib: cwt_summary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-295) · [Адаптер LMX: math.lm2:41106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41106)
 
-- [`math\transform\dwt`](../../docs/core_catalog/bindings/math.lm2#L41428)
+- [`math\transform\dwt`](../../docs/core_catalog/bindings/math.lm2#L41558)
 
-  **Форма вызова [`dwt`](../../docs/core_catalog/bindings/math.lm2#L41428):**
+  **Форма вызова [`dwt`](../../docs/core_catalog/bindings/math.lm2#L41558):**
 
   ```lm2
   math\transform\wavelib\dwt(input_wt input_inp)
@@ -1817,11 +1819,11 @@ PaddingToPowerOfTwo:
 
   **Реализация C:** [wavelib.c:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-728)
 
-  Источник: [wavelib.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-215) · [Адаптер LMX: math.lm2:41421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41421)
+  Источник: [wavelib.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-215) · [Адаптер LMX: math.lm2:41551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41551)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_895eada2929b4390).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:215 (wavelib: dwt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-215) · [Адаптер LMX: math.lm2:41421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41421)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:215 (wavelib: dwt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-215) · [Адаптер LMX: math.lm2:41551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41551)
 
   <a id="scenario-more_science_haar_reconstruction"></a>
   **Разложение Хаара и восстановление**
@@ -1835,8 +1837,9 @@ PaddingToPowerOfTwo:
   HaarReconstruction:
       return: int
       run:
-          [8]double: input := [1, 2, 3, 4, 5, 6, 7, 8]
-          [8]double: output
+          [8]double:
+              input := [1, 2, 3, 4, 5, 6, 7, 8]
+              output
           math\transform\wavelib\wave_object: wave := math\transform\wave_init("haar")
           Standard\assert(wave != 0)
           math\transform\wavelib\wt_object: transform := math\transform\wt_init(wave "dwt" 8 1)
@@ -1857,9 +1860,9 @@ PaddingToPowerOfTwo:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_haar_reconstruction.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_haar_reconstruction.lm3&lang=ru&ref=main#line-1)
 
-- [`math\transform\dwt2`](../../docs/core_catalog/bindings/math.lm2#L41323)
+- [`math\transform\dwt2`](../../docs/core_catalog/bindings/math.lm2#L41456)
 
-  **Форма вызова [`dwt2`](../../docs/core_catalog/bindings/math.lm2#L41323):**
+  **Форма вызова [`dwt2`](../../docs/core_catalog/bindings/math.lm2#L41456):**
 
   ```lm2
   math\transform\wavelib\dwt2(input_wt input_inp)
@@ -1867,13 +1870,13 @@ PaddingToPowerOfTwo:
 
   **Реализация C:** [wavelib.c:3362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3362)
 
-  Источник: [wavelib.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-271) · [Адаптер LMX: math.lm2:41315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41315)
+  Источник: [wavelib.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-271) · [Адаптер LMX: math.lm2:41448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41448)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_91055192f2ec3460).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:271 (wavelib: dwt2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-271) · [Адаптер LMX: math.lm2:41315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41315)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:271 (wavelib: dwt2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-271) · [Адаптер LMX: math.lm2:41448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41448)
 
-- [`math\transform\getCWTScaleLength`](../../docs/core_catalog/bindings/math.lm2#L41012)
+- [`math\transform\getCWTScaleLength`](../../docs/core_catalog/bindings/math.lm2#L41157)
 
   **Пример LMX:**
 
@@ -1883,7 +1886,7 @@ PaddingToPowerOfTwo:
 
   Ожидаемый результат — `4`.
 
-  **Форма вызова [`getCWTScaleLength`](../../docs/core_catalog/bindings/math.lm2#L41012):**
+  **Форма вызова [`getCWTScaleLength`](../../docs/core_catalog/bindings/math.lm2#L41157):**
 
   ```lm2
   math\transform\wavelib\getCWTScaleLength(input_N)
@@ -1891,11 +1894,11 @@ PaddingToPowerOfTwo:
 
   **Реализация C:** [wavelib.c:1506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1506)
 
-  Источник: [wavelib.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-269) · [Адаптер LMX: math.lm2:41007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41007)
+  Источник: [wavelib.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-269) · [Адаптер LMX: math.lm2:41152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41152)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_083f8084ae837c48).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:269 (wavelib: getCWTScaleLength)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-269) · [Адаптер LMX: math.lm2:41007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41007)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:269 (wavelib: getCWTScaleLength)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-269) · [Адаптер LMX: math.lm2:41152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41152)
 
 - [`math\transform\getDWTRecCoeff`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_0c1d0e18a62c03e8)
 
@@ -1907,9 +1910,9 @@ PaddingToPowerOfTwo:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib](https://github.com/rafat/wavelib)
 
-- [`math\transform\icwt`](../../docs/core_catalog/bindings/math.lm2#L41138)
+- [`math\transform\icwt`](../../docs/core_catalog/bindings/math.lm2#L41278)
 
-  **Форма вызова [`icwt`](../../docs/core_catalog/bindings/math.lm2#L41138):**
+  **Форма вызова [`icwt`](../../docs/core_catalog/bindings/math.lm2#L41278):**
 
   ```lm2
   math\transform\wavelib\icwt(input_wt input_cwtop)
@@ -1917,15 +1920,15 @@ PaddingToPowerOfTwo:
 
   **Реализация C:** [wavelib.c:1601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1601)
 
-  Источник: [wavelib.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-267) · [Адаптер LMX: math.lm2:41131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41131)
+  Источник: [wavelib.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-267) · [Адаптер LMX: math.lm2:41271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41271)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_d6cd8b2ded2a6820).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:267 (wavelib: icwt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-267) · [Адаптер LMX: math.lm2:41131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41131)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:267 (wavelib: icwt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-267) · [Адаптер LMX: math.lm2:41271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41271)
 
-- [`math\transform\idwt`](../../docs/core_catalog/bindings/math.lm2#L41454)
+- [`math\transform\idwt`](../../docs/core_catalog/bindings/math.lm2#L41584)
 
-  **Форма вызова [`idwt`](../../docs/core_catalog/bindings/math.lm2#L41454):**
+  **Форма вызова [`idwt`](../../docs/core_catalog/bindings/math.lm2#L41584):**
 
   ```lm2
   math\transform\wavelib\idwt(input_wt input_dwtop)
@@ -1933,15 +1936,15 @@ PaddingToPowerOfTwo:
 
   **Реализация C:** [wavelib.c:1677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1677)
 
-  Источник: [wavelib.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-217) · [Адаптер LMX: math.lm2:41447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41447)
+  Источник: [wavelib.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-217) · [Адаптер LMX: math.lm2:41577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41577)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_5279029d14eeb6b2).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:217 (wavelib: idwt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-217) · [Адаптер LMX: math.lm2:41447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41447)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:217 (wavelib: idwt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-217) · [Адаптер LMX: math.lm2:41577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41577)
 
-- [`math\transform\idwt2`](../../docs/core_catalog/bindings/math.lm2#L41372)
+- [`math\transform\idwt2`](../../docs/core_catalog/bindings/math.lm2#L41503)
 
-  **Форма вызова [`idwt2`](../../docs/core_catalog/bindings/math.lm2#L41372):**
+  **Форма вызова [`idwt2`](../../docs/core_catalog/bindings/math.lm2#L41503):**
 
   ```lm2
   math\transform\wavelib\idwt2(input_wt input_wavecoeff input_oup)
@@ -1949,15 +1952,15 @@ PaddingToPowerOfTwo:
 
   **Реализация C:** [wavelib.c:3509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3509)
 
-  Источник: [wavelib.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-273) · [Адаптер LMX: math.lm2:41363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41363)
+  Источник: [wavelib.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-273) · [Адаптер LMX: math.lm2:41495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41495)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_f4b9fc531a026ab8).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:273 (wavelib: idwt2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-273) · [Адаптер LMX: math.lm2:41363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41363)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:273 (wavelib: idwt2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-273) · [Адаптер LMX: math.lm2:41495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41495)
 
-- [`math\transform\imodwt`](../../docs/core_catalog/bindings/math.lm2#L41461)
+- [`math\transform\imodwt`](../../docs/core_catalog/bindings/math.lm2#L41591)
 
-  **Форма вызова [`imodwt`](../../docs/core_catalog/bindings/math.lm2#L41461):**
+  **Форма вызова [`imodwt`](../../docs/core_catalog/bindings/math.lm2#L41591):**
 
   ```lm2
   math\transform\wavelib\imodwt(input_wt input_dwtop)
@@ -1965,15 +1968,15 @@ PaddingToPowerOfTwo:
 
   **Реализация C:** [wavelib.c:3250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3250)
 
-  Источник: [wavelib.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-235) · [Адаптер LMX: math.lm2:41447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41447)
+  Источник: [wavelib.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-235) · [Адаптер LMX: math.lm2:41577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41577)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_a8e56604ba74221f).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:235 (wavelib: imodwt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-235) · [Адаптер LMX: math.lm2:41447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41447)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:235 (wavelib: imodwt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-235) · [Адаптер LMX: math.lm2:41577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41577)
 
-- [`math\transform\imodwt2`](../../docs/core_catalog/bindings/math.lm2#L41380)
+- [`math\transform\imodwt2`](../../docs/core_catalog/bindings/math.lm2#L41511)
 
-  **Форма вызова [`imodwt2`](../../docs/core_catalog/bindings/math.lm2#L41380):**
+  **Форма вызова [`imodwt2`](../../docs/core_catalog/bindings/math.lm2#L41511):**
 
   ```lm2
   math\transform\wavelib\imodwt2(input_wt input_wavecoeff input_oup)
@@ -1981,15 +1984,15 @@ PaddingToPowerOfTwo:
 
   **Реализация C:** [wavelib.c:3940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3940)
 
-  Источник: [wavelib.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-281) · [Адаптер LMX: math.lm2:41363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41363)
+  Источник: [wavelib.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-281) · [Адаптер LMX: math.lm2:41495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41495)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_eb8b5adcab67359f).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:281 (wavelib: imodwt2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-281) · [Адаптер LMX: math.lm2:41363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41363)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:281 (wavelib: imodwt2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-281) · [Адаптер LMX: math.lm2:41495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41495)
 
-- [`math\transform\modwt`](../../docs/core_catalog/bindings/math.lm2#L41435)
+- [`math\transform\modwt`](../../docs/core_catalog/bindings/math.lm2#L41565)
 
-  **Форма вызова [`modwt`](../../docs/core_catalog/bindings/math.lm2#L41435):**
+  **Форма вызова [`modwt`](../../docs/core_catalog/bindings/math.lm2#L41565):**
 
   ```lm2
   math\transform\wavelib\modwt(input_wt input_inp)
@@ -1997,15 +2000,15 @@ PaddingToPowerOfTwo:
 
   **Реализация C:** [wavelib.c:2852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2852)
 
-  Источник: [wavelib.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-233) · [Адаптер LMX: math.lm2:41421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41421)
+  Источник: [wavelib.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-233) · [Адаптер LMX: math.lm2:41551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41551)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_4cbfdb077a9212a6).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:233 (wavelib: modwt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-233) · [Адаптер LMX: math.lm2:41421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41421)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:233 (wavelib: modwt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-233) · [Адаптер LMX: math.lm2:41551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41551)
 
-- [`math\transform\modwt2`](../../docs/core_catalog/bindings/math.lm2#L41330)
+- [`math\transform\modwt2`](../../docs/core_catalog/bindings/math.lm2#L41463)
 
-  **Форма вызова [`modwt2`](../../docs/core_catalog/bindings/math.lm2#L41330):**
+  **Форма вызова [`modwt2`](../../docs/core_catalog/bindings/math.lm2#L41463):**
 
   ```lm2
   math\transform\wavelib\modwt2(input_wt input_inp)
@@ -2013,11 +2016,11 @@ PaddingToPowerOfTwo:
 
   **Реализация C:** [wavelib.c:3852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3852)
 
-  Источник: [wavelib.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-279) · [Адаптер LMX: math.lm2:41315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41315)
+  Источник: [wavelib.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-279) · [Адаптер LMX: math.lm2:41448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41448)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_93500a763908665b).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:279 (wavelib: modwt2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-279) · [Адаптер LMX: math.lm2:41315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41315)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:279 (wavelib: modwt2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-279) · [Адаптер LMX: math.lm2:41448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41448)
 
 - [`math\transform\modwtshrink`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_b0e045fa22c4dbad)
 
@@ -2029,9 +2032,9 @@ PaddingToPowerOfTwo:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib](https://github.com/rafat/wavelib)
 
-- [`math\transform\setCWTPadding`](../../docs/core_catalog/bindings/math.lm2#L41126)
+- [`math\transform\setCWTPadding`](../../docs/core_catalog/bindings/math.lm2#L41266)
 
-  **Форма вызова [`setCWTPadding`](../../docs/core_catalog/bindings/math.lm2#L41126):**
+  **Форма вызова [`setCWTPadding`](../../docs/core_catalog/bindings/math.lm2#L41266):**
 
   ```lm2
   math\transform\wavelib\setCWTPadding(input_wt input_pad)
@@ -2039,15 +2042,15 @@ PaddingToPowerOfTwo:
 
   **Реализация C:** [wavelib.c:1560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1560)
 
-  Источник: [wavelib.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-263) · [Адаптер LMX: math.lm2:41119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41119)
+  Источник: [wavelib.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-263) · [Адаптер LMX: math.lm2:41259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41259)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_6480121d76a261bc).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:263 (wavelib: setCWTPadding)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-263) · [Адаптер LMX: math.lm2:41119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41119)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:263 (wavelib: setCWTPadding)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-263) · [Адаптер LMX: math.lm2:41259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41259)
 
-- [`math\transform\setCWTScaleVector`](../../docs/core_catalog/bindings/math.lm2#L41096)
+- [`math\transform\setCWTScaleVector`](../../docs/core_catalog/bindings/math.lm2#L41237)
 
-  **Форма вызова [`setCWTScaleVector`](../../docs/core_catalog/bindings/math.lm2#L41096):**
+  **Форма вызова [`setCWTScaleVector`](../../docs/core_catalog/bindings/math.lm2#L41237):**
 
   ```lm2
   math\transform\wavelib\setCWTScaleVector(input_wt input_scale input_J input_s0 input_dj)
@@ -2055,15 +2058,15 @@ PaddingToPowerOfTwo:
 
   **Реализация C:** [wavelib.c:1544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1544)
 
-  Источник: [wavelib.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-261) · [Адаптер LMX: math.lm2:41083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41083)
+  Источник: [wavelib.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-261) · [Адаптер LMX: math.lm2:41225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41225)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_2b8053aa691877ca).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:261 (wavelib: setCWTScaleVector)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-261) · [Адаптер LMX: math.lm2:41083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41083)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:261 (wavelib: setCWTScaleVector)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-261) · [Адаптер LMX: math.lm2:41225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41225)
 
-- [`math\transform\setCWTScales`](../../docs/core_catalog/bindings/math.lm2#L41114)
+- [`math\transform\setCWTScales`](../../docs/core_catalog/bindings/math.lm2#L41254)
 
-  **Форма вызова [`setCWTScales`](../../docs/core_catalog/bindings/math.lm2#L41114):**
+  **Форма вызова [`setCWTScales`](../../docs/core_catalog/bindings/math.lm2#L41254):**
 
   ```lm2
   math\transform\wavelib\setCWTScales(input_wt input_s0 input_dj input_type input_power)
@@ -2071,15 +2074,15 @@ PaddingToPowerOfTwo:
 
   **Реализация C:** [wavelib.c:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1518)
 
-  Источник: [wavelib.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-259) · [Адаптер LMX: math.lm2:41101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41101)
+  Источник: [wavelib.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-259) · [Адаптер LMX: math.lm2:41242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41242)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_4fc875d5f0ca72b6).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:259 (wavelib: setCWTScales)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-259) · [Адаптер LMX: math.lm2:41101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41101)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:259 (wavelib: setCWTScales)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-259) · [Адаптер LMX: math.lm2:41242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41242)
 
-- [`math\transform\setDWT2Extension`](../../docs/core_catalog/bindings/math.lm2#L41310)
+- [`math\transform\setDWT2Extension`](../../docs/core_catalog/bindings/math.lm2#L41443)
 
-  **Форма вызова [`setDWT2Extension`](../../docs/core_catalog/bindings/math.lm2#L41310):**
+  **Форма вызова [`setDWT2Extension`](../../docs/core_catalog/bindings/math.lm2#L41443):**
 
   ```lm2
   math\transform\wavelib\setDWT2Extension(input_wt input_extension)
@@ -2087,15 +2090,15 @@ PaddingToPowerOfTwo:
 
   **Реализация C:** [wavelib.c:3303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3303)
 
-  Источник: [wavelib.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-245) · [Адаптер LMX: math.lm2:41303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41303)
+  Источник: [wavelib.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-245) · [Адаптер LMX: math.lm2:41436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41436)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_a96fe56d3993c3d2).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:245 (wavelib: setDWT2Extension)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-245) · [Адаптер LMX: math.lm2:41303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41303)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:245 (wavelib: setDWT2Extension)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-245) · [Адаптер LMX: math.lm2:41436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41436)
 
-- [`math\transform\setDWTExtension`](../../docs/core_catalog/bindings/math.lm2#L41416)
+- [`math\transform\setDWTExtension`](../../docs/core_catalog/bindings/math.lm2#L41546)
 
-  **Форма вызова [`setDWTExtension`](../../docs/core_catalog/bindings/math.lm2#L41416):**
+  **Форма вызова [`setDWTExtension`](../../docs/core_catalog/bindings/math.lm2#L41546):**
 
   ```lm2
   math\transform\wavelib\setDWTExtension(input_wt input_extension)
@@ -2103,11 +2106,11 @@ PaddingToPowerOfTwo:
 
   **Реализация C:** [wavelib.c:3264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3264)
 
-  Источник: [wavelib.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-239) · [Адаптер LMX: math.lm2:41409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41409)
+  Источник: [wavelib.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-239) · [Адаптер LMX: math.lm2:41539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41539)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_b82e62778c552dbe).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:239 (wavelib: setDWTExtension)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-239) · [Адаптер LMX: math.lm2:41409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41409)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:239 (wavelib: setDWTExtension)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-239) · [Адаптер LMX: math.lm2:41539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41539)
 
 <a id="example-capi_083f8084ae837c48"></a>
 ### Пример на LMX · `getCWTScaleLength`
@@ -2118,14 +2121,13 @@ PaddingToPowerOfTwo:
 ScalePositions:
     return: int
     run:
-        int: samples := 8
-        int: scales := math\transform\wavelib\getCWTScaleLength(samples)
+        int: samples := 8, scales := math\transform\wavelib\getCWTScaleLength(samples)
         return: scales * samples
 ```
 
 Библиотека предлагает 4 масштаба. По 8 позиций на масштаб дают 32 позиции в сетке.
 
-[`getCWTScaleLength`](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_083f8084ae837c48) · [Исходные данные](../../docs/core_catalog/bindings/base_wavelib.help.lm2#L42) · [Проверка вызова](../../docs/core_catalog/bindings/base_wavelib.help.lm2#L54)
+[`getCWTScaleLength`](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_083f8084ae837c48) · [Исходные данные](../../docs/core_catalog/bindings/base_wavelib.help.lm2#L46) · [Проверка вызова](../../docs/core_catalog/bindings/base_wavelib.help.lm2#L59)
 
 **Практические примеры**
 
@@ -2143,9 +2145,9 @@ ScalePositions:
 | `inp`, `signal`, `X`, `Y`, `wavecoeffs`, `coeffs`, `rows` | Сигнал или матрица входных данных и коэффициенты; `rows` задаёт число строк двумерного случая. |
 | `denoised`, `thresh`, `level` | Выходной сигнал после удаления шума, способ порога и выбранный уровень. |
 
-- [`math\transform\conv_init`](../../docs/core_catalog/bindings/math.lm2#L41023)
+- [`math\transform\conv_init`](../../docs/core_catalog/bindings/math.lm2#L41167)
 
-  **Форма вызова [`conv_init`](../../docs/core_catalog/bindings/math.lm2#L41023):**
+  **Форма вызова [`conv_init`](../../docs/core_catalog/bindings/math.lm2#L41167):**
 
   ```lm2
   math\transform\wavelib\conv_init(input_N input_L)
@@ -2153,11 +2155,11 @@ ScalePositions:
 
   **Реализация C:** [conv.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fconv.c&lang=ru#line-55)
 
-  Источник: [wavelib.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-74) · [Адаптер LMX: math.lm2:41016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41016)
+  Источник: [wavelib.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-74) · [Адаптер LMX: math.lm2:41161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41161)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_211e472aa0d2e50a).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:74 (wavelib: conv_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-74) · [Адаптер LMX: math.lm2:41016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41016)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:74 (wavelib: conv_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-74) · [Адаптер LMX: math.lm2:41161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41161)
 
 - [`math\transform\denoise`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_d610d69a996555e0)
 
@@ -2189,9 +2191,9 @@ ScalePositions:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib](https://github.com/rafat/wavelib)
 
-- [`math\transform\dispWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L41151)
+- [`math\transform\dispWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L41290)
 
-  **Форма вызова [`dispWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L41151):**
+  **Форма вызова [`dispWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L41290):**
 
   ```lm2
   math\transform\wavelib\dispWT2Coeffs(input_A input_row input_col)
@@ -2199,15 +2201,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:4047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4047)
 
-  Источник: [wavelib.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-285) · [Адаптер LMX: math.lm2:41143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41143)
+  Источник: [wavelib.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-285) · [Адаптер LMX: math.lm2:41283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41283)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_f6555ebbfb3adab5).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:285 (wavelib: dispWT2Coeffs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-285) · [Адаптер LMX: math.lm2:41143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41143)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:285 (wavelib: dispWT2Coeffs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-285) · [Адаптер LMX: math.lm2:41283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41283)
 
-- [`math\transform\dwpt`](../../docs/core_catalog/bindings/math.lm2#L41255)
+- [`math\transform\dwpt`](../../docs/core_catalog/bindings/math.lm2#L41389)
 
-  **Форма вызова [`dwpt`](../../docs/core_catalog/bindings/math.lm2#L41255):**
+  **Форма вызова [`dwpt`](../../docs/core_catalog/bindings/math.lm2#L41389):**
 
   ```lm2
   math\transform\wavelib\dwpt(input_wt input_inp)
@@ -2215,15 +2217,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1150)
 
-  Источник: [wavelib.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-223) · [Адаптер LMX: math.lm2:41248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41248)
+  Источник: [wavelib.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-223) · [Адаптер LMX: math.lm2:41382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41382)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_43f032a6b968a7fa).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:223 (wavelib: dwpt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-223) · [Адаптер LMX: math.lm2:41248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41248)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:223 (wavelib: dwpt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-223) · [Адаптер LMX: math.lm2:41382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41382)
 
-- [`math\transform\getDWPTCoeffs`](../../docs/core_catalog/bindings/math.lm2#L41286)
+- [`math\transform\getDWPTCoeffs`](../../docs/core_catalog/bindings/math.lm2#L41419)
 
-  **Форма вызова [`getDWPTCoeffs`](../../docs/core_catalog/bindings/math.lm2#L41286):**
+  **Форма вызова [`getDWPTCoeffs`](../../docs/core_catalog/bindings/math.lm2#L41419):**
 
   ```lm2
   math\transform\wavelib\getDWPTCoeffs(input_wt input_X input_Y input_coeffs input_N)
@@ -2231,15 +2233,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:1455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1455)
 
-  Источник: [wavelib.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-257) · [Адаптер LMX: math.lm2:41273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41273)
+  Источник: [wavelib.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-257) · [Адаптер LMX: math.lm2:41407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41407)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_e570752fc1ab069e).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:257 (wavelib: getDWPTCoeffs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-257) · [Адаптер LMX: math.lm2:41273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41273)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:257 (wavelib: getDWPTCoeffs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-257) · [Адаптер LMX: math.lm2:41407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41407)
 
-- [`math\transform\getDWPTNodelength`](../../docs/core_catalog/bindings/math.lm2#L41268)
+- [`math\transform\getDWPTNodelength`](../../docs/core_catalog/bindings/math.lm2#L41402)
 
-  **Форма вызова [`getDWPTNodelength`](../../docs/core_catalog/bindings/math.lm2#L41268):**
+  **Форма вызова [`getDWPTNodelength`](../../docs/core_catalog/bindings/math.lm2#L41402):**
 
   ```lm2
   math\transform\wavelib\getDWPTNodelength(input_wt input_X)
@@ -2251,23 +2253,24 @@ ScalePositions:
   Сравним результат `getDWPTNodelength` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := math\transform\wavelib\getDWPTNodelength(wt X)
-  int: atLeast16 := measured >= 16
+  int:
+      measured := math\transform\wavelib\getDWPTNodelength(wt X)
+      atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
   **Реализация C:** [wavelib.c:1400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1400)
 
-  Источник: [wavelib.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-255) · [Адаптер LMX: math.lm2:41260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41260)
+  Источник: [wavelib.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-255) · [Адаптер LMX: math.lm2:41394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41394)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_4a1f3d25be4691a1).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:255 (wavelib: getDWPTNodelength)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-255) · [Адаптер LMX: math.lm2:41260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41260)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:255 (wavelib: getDWPTNodelength)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-255) · [Адаптер LMX: math.lm2:41394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41394)
 
-- [`math\transform\getDWTmra`](../../docs/core_catalog/bindings/math.lm2#L41485)
+- [`math\transform\getDWTmra`](../../docs/core_catalog/bindings/math.lm2#L41615)
 
-  **Форма вызова [`getDWTmra`](../../docs/core_catalog/bindings/math.lm2#L41485):**
+  **Форма вызова [`getDWTmra`](../../docs/core_catalog/bindings/math.lm2#L41615):**
 
   ```lm2
   math\transform\wavelib\getDWTmra(input_wt input_wavecoeffs)
@@ -2275,15 +2278,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-986)
 
-  Источник: [wavelib.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-219) · [Адаптер LMX: math.lm2:41476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41476) · [wavelib.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-986)
+  Источник: [wavelib.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-219) · [Адаптер LMX: math.lm2:41606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41606) · [wavelib.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-986)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_868cb5a788edd286).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:219 (wavelib: getDWTmra)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-219) · [Адаптер LMX: math.lm2:41476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41476)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:219 (wavelib: getDWTmra)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-219) · [Адаптер LMX: math.lm2:41606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41606)
 
-- [`math\transform\getMODWTmra`](../../docs/core_catalog/bindings/math.lm2#L41493)
+- [`math\transform\getMODWTmra`](../../docs/core_catalog/bindings/math.lm2#L41623)
 
-  **Форма вызова [`getMODWTmra`](../../docs/core_catalog/bindings/math.lm2#L41493):**
+  **Форма вызова [`getMODWTmra`](../../docs/core_catalog/bindings/math.lm2#L41623):**
 
   ```lm2
   math\transform\wavelib\getMODWTmra(input_wt input_wavecoeffs)
@@ -2291,15 +2294,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:2943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2943)
 
-  Источник: [wavelib.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-237) · [Адаптер LMX: math.lm2:41476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41476) · [wavelib.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-986)
+  Источник: [wavelib.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-237) · [Адаптер LMX: math.lm2:41606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41606) · [wavelib.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-986)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_4e368fa64c89e437).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:237 (wavelib: getMODWTmra)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-237) · [Адаптер LMX: math.lm2:41476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41476)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:237 (wavelib: getMODWTmra)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-237) · [Адаптер LMX: math.lm2:41606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41606)
 
-- [`math\transform\getSWTmra`](../../docs/core_catalog/bindings/math.lm2#L41501)
+- [`math\transform\getSWTmra`](../../docs/core_catalog/bindings/math.lm2#L41631)
 
-  **Форма вызова [`getSWTmra`](../../docs/core_catalog/bindings/math.lm2#L41501):**
+  **Форма вызова [`getSWTmra`](../../docs/core_catalog/bindings/math.lm2#L41631):**
 
   ```lm2
   math\transform\wavelib\getSWTmra(input_wt input_wavecoeffs)
@@ -2307,15 +2310,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:2468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2468)
 
-  Источник: [wavelib.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-231) · [Адаптер LMX: math.lm2:41476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41476) · [wavelib.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-986)
+  Источник: [wavelib.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-231) · [Адаптер LMX: math.lm2:41606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41606) · [wavelib.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-986)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_b2f5e120252935c9).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:231 (wavelib: getSWTmra)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-231) · [Адаптер LMX: math.lm2:41476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41476)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:231 (wavelib: getSWTmra)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-231) · [Адаптер LMX: math.lm2:41606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41606)
 
-- [`math\transform\getWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L41358)
+- [`math\transform\getWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L41490)
 
-  **Форма вызова [`getWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L41358):**
+  **Форма вызова [`getWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L41490):**
 
   ```lm2
   math\transform\wavelib\getWT2Coeffs(input_wt input_wcoeffs input_level input_type input_rows input_cols)
@@ -2323,15 +2326,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:4001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4001)
 
-  Источник: [wavelib.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-283) · [Адаптер LMX: math.lm2:41342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41342)
+  Источник: [wavelib.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-283) · [Адаптер LMX: math.lm2:41475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41475)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_7decb97f79f1ddb0).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:283 (wavelib: getWT2Coeffs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-283) · [Адаптер LMX: math.lm2:41342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41342)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:283 (wavelib: getWT2Coeffs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-283) · [Адаптер LMX: math.lm2:41475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41475)
 
-- [`math\transform\getWTREECoeffs`](../../docs/core_catalog/bindings/math.lm2#L41556)
+- [`math\transform\getWTREECoeffs`](../../docs/core_catalog/bindings/math.lm2#L41685)
 
-  **Форма вызова [`getWTREECoeffs`](../../docs/core_catalog/bindings/math.lm2#L41556):**
+  **Форма вызова [`getWTREECoeffs`](../../docs/core_catalog/bindings/math.lm2#L41685):**
 
   ```lm2
   math\transform\wavelib\getWTREECoeffs(input_wt input_X input_Y input_coeffs input_N)
@@ -2339,15 +2342,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:1416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1416)
 
-  Источник: [wavelib.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-253) · [Адаптер LMX: math.lm2:41543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41543)
+  Источник: [wavelib.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-253) · [Адаптер LMX: math.lm2:41673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41673)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_60ebd134b37cc450).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:253 (wavelib: getWTREECoeffs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-253) · [Адаптер LMX: math.lm2:41543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41543)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:253 (wavelib: getWTREECoeffs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-253) · [Адаптер LMX: math.lm2:41673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41673)
 
-- [`math\transform\getWTREENodelength`](../../docs/core_catalog/bindings/math.lm2#L41538)
+- [`math\transform\getWTREENodelength`](../../docs/core_catalog/bindings/math.lm2#L41668)
 
-  **Форма вызова [`getWTREENodelength`](../../docs/core_catalog/bindings/math.lm2#L41538):**
+  **Форма вызова [`getWTREENodelength`](../../docs/core_catalog/bindings/math.lm2#L41668):**
 
   ```lm2
   math\transform\wavelib\getWTREENodelength(input_wt input_X)
@@ -2355,15 +2358,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1384)
 
-  Источник: [wavelib.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-251) · [Адаптер LMX: math.lm2:41530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41530)
+  Источник: [wavelib.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-251) · [Адаптер LMX: math.lm2:41660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41660)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_beeaeb65e382cfa3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:251 (wavelib: getWTREENodelength)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-251) · [Адаптер LMX: math.lm2:41530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41530)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:251 (wavelib: getWTREENodelength)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-251) · [Адаптер LMX: math.lm2:41660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41660)
 
-- [`math\transform\idwpt`](../../docs/core_catalog/bindings/math.lm2#L41298)
+- [`math\transform\idwpt`](../../docs/core_catalog/bindings/math.lm2#L41431)
 
-  **Форма вызова [`idwpt`](../../docs/core_catalog/bindings/math.lm2#L41298):**
+  **Форма вызова [`idwpt`](../../docs/core_catalog/bindings/math.lm2#L41431):**
 
   ```lm2
   math\transform\wavelib\idwpt(input_wt input_dwtop)
@@ -2371,15 +2374,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1894)
 
-  Источник: [wavelib.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-225) · [Адаптер LMX: math.lm2:41291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41291)
+  Источник: [wavelib.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-225) · [Адаптер LMX: math.lm2:41424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41424)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_9db07e5a0b125fec).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:225 (wavelib: idwpt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-225) · [Адаптер LMX: math.lm2:41291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41291)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:225 (wavelib: idwpt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-225) · [Адаптер LMX: math.lm2:41424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41424)
 
-- [`math\transform\iswt`](../../docs/core_catalog/bindings/math.lm2#L41472)
+- [`math\transform\iswt`](../../docs/core_catalog/bindings/math.lm2#L41602)
 
-  **Форма вызова [`iswt`](../../docs/core_catalog/bindings/math.lm2#L41472):**
+  **Форма вызова [`iswt`](../../docs/core_catalog/bindings/math.lm2#L41602):**
 
   ```lm2
   math\transform\wavelib\iswt(input_wt input_swtop)
@@ -2387,15 +2390,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:2490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2490)
 
-  Источник: [wavelib.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-229) · [Адаптер LMX: math.lm2:41465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41465)
+  Источник: [wavelib.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-229) · [Адаптер LMX: math.lm2:41595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41595)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_d5e7efd9b40849da).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:229 (wavelib: iswt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-229) · [Адаптер LMX: math.lm2:41465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41465)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:229 (wavelib: iswt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-229) · [Адаптер LMX: math.lm2:41595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41595)
 
-- [`math\transform\iswt2`](../../docs/core_catalog/bindings/math.lm2#L41393)
+- [`math\transform\iswt2`](../../docs/core_catalog/bindings/math.lm2#L41523)
 
-  **Форма вызова [`iswt2`](../../docs/core_catalog/bindings/math.lm2#L41393):**
+  **Форма вызова [`iswt2`](../../docs/core_catalog/bindings/math.lm2#L41523):**
 
   ```lm2
   math\transform\wavelib\iswt2(input_wt input_wavecoeffs input_oup)
@@ -2403,17 +2406,17 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:3764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3764)
 
-  Источник: [wavelib.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-277) · [Адаптер LMX: math.lm2:41384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41384)
+  Источник: [wavelib.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-277) · [Адаптер LMX: math.lm2:41515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41515)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_5f9fa70e79c28176).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:277 (wavelib: iswt2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-277) · [Адаптер LMX: math.lm2:41384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41384)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:277 (wavelib: iswt2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-277) · [Адаптер LMX: math.lm2:41515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41515)
 
-- [`math\transform\kfc_cleanup`](../../docs/core_catalog/bindings/math.lm2#L40156)
+- [`math\transform\kfc_cleanup`](../../docs/core_catalog/bindings/math.lm2#L40286)
 
   освободить все кэшированные object
 
-  **Форма вызова [`kfc_cleanup`](../../docs/core_catalog/bindings/math.lm2#L40156):**
+  **Форма вызова [`kfc_cleanup`](../../docs/core_catalog/bindings/math.lm2#L40286):**
 
   ```lm2
   math\transform\kissfft\kfc_cleanup()
@@ -2421,7 +2424,7 @@ ScalePositions:
 
   **Реализация C:** [kfc.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.c&lang=ru#line-63)
 
-  Источник: [kfc.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-47) · [Адаптер LMX: math.lm2:40151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40151) · [kfc.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-48) · [Адаптер LMX: math.lm2:40151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40151)
+  Источник: [kfc.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-47) · [Адаптер LMX: math.lm2:40281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40281) · [kfc.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-48) · [Адаптер LMX: math.lm2:40281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40281)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_99508543c44899a0).
 
@@ -2437,9 +2440,9 @@ ScalePositions:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib](https://github.com/rafat/wavelib)
 
-- [`math\transform\setDWPTEntropy`](../../docs/core_catalog/bindings/math.lm2#L41243)
+- [`math\transform\setDWPTEntropy`](../../docs/core_catalog/bindings/math.lm2#L41377)
 
-  **Форма вызова [`setDWPTEntropy`](../../docs/core_catalog/bindings/math.lm2#L41243):**
+  **Форма вызова [`setDWPTEntropy`](../../docs/core_catalog/bindings/math.lm2#L41377):**
 
   ```lm2
   math\transform\wavelib\setDWPTEntropy(input_wt input_entropy input_eparam)
@@ -2447,15 +2450,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:3328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3328)
 
-  Источник: [wavelib.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-247) · [Адаптер LMX: math.lm2:41233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41233)
+  Источник: [wavelib.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-247) · [Адаптер LMX: math.lm2:41367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41367)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_a065b04b72bbe16a).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:247 (wavelib: setDWPTEntropy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-247) · [Адаптер LMX: math.lm2:41233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41233)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:247 (wavelib: setDWPTEntropy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-247) · [Адаптер LMX: math.lm2:41367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41367)
 
-- [`math\transform\setDWPTExtension`](../../docs/core_catalog/bindings/math.lm2#L41228)
+- [`math\transform\setDWPTExtension`](../../docs/core_catalog/bindings/math.lm2#L41362)
 
-  **Форма вызова [`setDWPTExtension`](../../docs/core_catalog/bindings/math.lm2#L41228):**
+  **Форма вызова [`setDWPTExtension`](../../docs/core_catalog/bindings/math.lm2#L41362):**
 
   ```lm2
   math\transform\wavelib\setDWPTExtension(input_wt input_extension)
@@ -2463,11 +2466,11 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:3290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3290)
 
-  Источник: [wavelib.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-243) · [Адаптер LMX: math.lm2:41221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41221)
+  Источник: [wavelib.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-243) · [Адаптер LMX: math.lm2:41355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41355)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_4c62ac78d2aa3162).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:243 (wavelib: setDWPTExtension)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-243) · [Адаптер LMX: math.lm2:41221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41221)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:243 (wavelib: setDWPTExtension)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-243) · [Адаптер LMX: math.lm2:41355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41355)
 
 - [`math\transform\setDenoiseMethod`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_48c76368f5cc260a)
 
@@ -2509,9 +2512,9 @@ ScalePositions:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib](https://github.com/rafat/wavelib)
 
-- [`math\transform\setWTConv`](../../docs/core_catalog/bindings/math.lm2#L41405)
+- [`math\transform\setWTConv`](../../docs/core_catalog/bindings/math.lm2#L41535)
 
-  **Форма вызова [`setWTConv`](../../docs/core_catalog/bindings/math.lm2#L41405):**
+  **Форма вызова [`setWTConv`](../../docs/core_catalog/bindings/math.lm2#L41535):**
 
   ```lm2
   math\transform\wavelib\setWTConv(input_wt input_cmethod)
@@ -2519,15 +2522,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:3349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3349)
 
-  Источник: [wavelib.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-249) · [Адаптер LMX: math.lm2:41398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41398)
+  Источник: [wavelib.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-249) · [Адаптер LMX: math.lm2:41528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41528)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_e417438a54aed4ef).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:249 (wavelib: setWTConv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-249) · [Адаптер LMX: math.lm2:41398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41398)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:249 (wavelib: setWTConv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-249) · [Адаптер LMX: math.lm2:41528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41528)
 
-- [`math\transform\setWTREEExtension`](../../docs/core_catalog/bindings/math.lm2#L41513)
+- [`math\transform\setWTREEExtension`](../../docs/core_catalog/bindings/math.lm2#L41643)
 
-  **Форма вызова [`setWTREEExtension`](../../docs/core_catalog/bindings/math.lm2#L41513):**
+  **Форма вызова [`setWTREEExtension`](../../docs/core_catalog/bindings/math.lm2#L41643):**
 
   ```lm2
   math\transform\wavelib\setWTREEExtension(input_wt input_extension)
@@ -2535,11 +2538,11 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:3277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3277)
 
-  Источник: [wavelib.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-241) · [Адаптер LMX: math.lm2:41506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41506)
+  Источник: [wavelib.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-241) · [Адаптер LMX: math.lm2:41636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41636)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_d7beeea8e21e2cf4).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:241 (wavelib: setWTREEExtension)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-241) · [Адаптер LMX: math.lm2:41506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41506)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:241 (wavelib: setWTREEExtension)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-241) · [Адаптер LMX: math.lm2:41636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41636)
 
 - [`math\transform\sureshrink`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_b628ba5f93808aad)
 
@@ -2551,9 +2554,9 @@ ScalePositions:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib](https://github.com/rafat/wavelib)
 
-- [`math\transform\swt`](../../docs/core_catalog/bindings/math.lm2#L41442)
+- [`math\transform\swt`](../../docs/core_catalog/bindings/math.lm2#L41572)
 
-  **Форма вызова [`swt`](../../docs/core_catalog/bindings/math.lm2#L41442):**
+  **Форма вызова [`swt`](../../docs/core_catalog/bindings/math.lm2#L41572):**
 
   ```lm2
   math\transform\wavelib\swt(input_wt input_inp)
@@ -2561,15 +2564,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:2311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-2311)
 
-  Источник: [wavelib.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-227) · [Адаптер LMX: math.lm2:41421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41421)
+  Источник: [wavelib.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-227) · [Адаптер LMX: math.lm2:41551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41551)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_b772e5a05fcfeb27).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:227 (wavelib: swt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-227) · [Адаптер LMX: math.lm2:41421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41421)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:227 (wavelib: swt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-227) · [Адаптер LMX: math.lm2:41551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41551)
 
-- [`math\transform\swt2`](../../docs/core_catalog/bindings/math.lm2#L41337)
+- [`math\transform\swt2`](../../docs/core_catalog/bindings/math.lm2#L41470)
 
-  **Форма вызова [`swt2`](../../docs/core_catalog/bindings/math.lm2#L41337):**
+  **Форма вызова [`swt2`](../../docs/core_catalog/bindings/math.lm2#L41470):**
 
   ```lm2
   math\transform\wavelib\swt2(input_wt input_inp)
@@ -2577,11 +2580,11 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:3684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-3684)
 
-  Источник: [wavelib.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-275) · [Адаптер LMX: math.lm2:41315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41315)
+  Источник: [wavelib.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-275) · [Адаптер LMX: math.lm2:41448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41448)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_9c91e9acabef4a4c).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:275 (wavelib: swt2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-275) · [Адаптер LMX: math.lm2:41315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41315)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:275 (wavelib: swt2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-275) · [Адаптер LMX: math.lm2:41448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41448)
 
 - [`math\transform\visushrink`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_70adcb569b4fe9bf)
 
@@ -2593,9 +2596,9 @@ ScalePositions:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib](https://github.com/rafat/wavelib)
 
-- [`math\transform\wave_free`](../../docs/core_catalog/bindings/math.lm2#L41585)
+- [`math\transform\wave_free`](../../docs/core_catalog/bindings/math.lm2#L41716)
 
-  **Форма вызова [`wave_free`](../../docs/core_catalog/bindings/math.lm2#L41585):**
+  **Форма вызова [`wave_free`](../../docs/core_catalog/bindings/math.lm2#L41716):**
 
   ```lm2
   math\transform\wavelib\wave_free(input_object)
@@ -2603,15 +2606,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:4264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4264)
 
-  Источник: [wavelib.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-299) · [Адаптер LMX: math.lm2:41580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41580)
+  Источник: [wavelib.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-299) · [Адаптер LMX: math.lm2:41711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41711)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_a03d2a1a7379fb65).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:299 (wavelib: wave_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-299) · [Адаптер LMX: math.lm2:41580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41580)
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:299 (wavelib: wave_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-299) · [Адаптер LMX: math.lm2:41711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41711)
 
-- [`math\transform\wave_init`](../../docs/core_catalog/bindings/math.lm2#L40933)
+- [`math\transform\wave_init`](../../docs/core_catalog/bindings/math.lm2#L41068)
 
-  **Форма вызова [`wave_init`](../../docs/core_catalog/bindings/math.lm2#L40933):**
+  **Форма вызова [`wave_init`](../../docs/core_catalog/bindings/math.lm2#L41068):**
 
   ```lm2
   math\transform\wavelib\wave_init(input_wname)
@@ -2619,15 +2622,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-14)
 
-  Источник: [wavelib.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-29) · [Адаптер LMX: math.lm2:40928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40928)
+  Источник: [wavelib.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-29) · [Адаптер LMX: math.lm2:41063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41063)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_32b928228bb44578).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:29 (wavelib: wave_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-29) · [Адаптер LMX: math.lm2:40928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40928)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:29 (wavelib: wave_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-29) · [Адаптер LMX: math.lm2:41063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41063)
 
-- [`math\transform\wave_summary`](../../docs/core_catalog/bindings/math.lm2#L41576)
+- [`math\transform\wave_summary`](../../docs/core_catalog/bindings/math.lm2#L41707)
 
-  **Форма вызова [`wave_summary`](../../docs/core_catalog/bindings/math.lm2#L41576):**
+  **Форма вызова [`wave_summary`](../../docs/core_catalog/bindings/math.lm2#L41707):**
 
   ```lm2
   math\transform\wavelib\wave_summary(input_obj)
@@ -2635,15 +2638,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:4060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4060)
 
-  Источник: [wavelib.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-287) · [Адаптер LMX: math.lm2:41571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41571)
+  Источник: [wavelib.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-287) · [Адаптер LMX: math.lm2:41702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41702)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_8769c93ac9a85ba3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:287 (wavelib: wave_summary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-287) · [Адаптер LMX: math.lm2:41571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41571)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:287 (wavelib: wave_summary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-287) · [Адаптер LMX: math.lm2:41702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41702)
 
-- [`math\transform\wpt_free`](../../docs/core_catalog/bindings/math.lm2#L41605)
+- [`math\transform\wpt_free`](../../docs/core_catalog/bindings/math.lm2#L41738)
 
-  **Форма вызова [`wpt_free`](../../docs/core_catalog/bindings/math.lm2#L41605):**
+  **Форма вызова [`wpt_free`](../../docs/core_catalog/bindings/math.lm2#L41738):**
 
   ```lm2
   math\transform\wavelib\wpt_free(input_object)
@@ -2651,15 +2654,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:4276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4276)
 
-  Источник: [wavelib.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-305) · [Адаптер LMX: math.lm2:41600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41600)
+  Источник: [wavelib.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-305) · [Адаптер LMX: math.lm2:41733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41733)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_163639cb77e47a2a).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:305 (wavelib: wpt_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-305) · [Адаптер LMX: math.lm2:41600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41600)
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:305 (wavelib: wpt_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-305) · [Адаптер LMX: math.lm2:41733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41733)
 
-- [`math\transform\wpt_init`](../../docs/core_catalog/bindings/math.lm2#L41202)
+- [`math\transform\wpt_init`](../../docs/core_catalog/bindings/math.lm2#L41337)
 
-  **Форма вызова [`wpt_init`](../../docs/core_catalog/bindings/math.lm2#L41202):**
+  **Форма вызова [`wpt_init`](../../docs/core_catalog/bindings/math.lm2#L41337):**
 
   ```lm2
   math\transform\wavelib\wpt_init(input_wave input_siglength input_J)
@@ -2667,15 +2670,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-198)
 
-  Источник: [wavelib.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-139) · [Адаптер LMX: math.lm2:41192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41192)
+  Источник: [wavelib.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-139) · [Адаптер LMX: math.lm2:41328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41328)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_6b5751ec676b5fc7).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:139 (wavelib: wpt_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-139) · [Адаптер LMX: math.lm2:41192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41192)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:139 (wavelib: wpt_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-139) · [Адаптер LMX: math.lm2:41328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41328)
 
-- [`math\transform\wpt_summary`](../../docs/core_catalog/bindings/math.lm2#L41614)
+- [`math\transform\wpt_summary`](../../docs/core_catalog/bindings/math.lm2#L41747)
 
-  **Форма вызова [`wpt_summary`](../../docs/core_catalog/bindings/math.lm2#L41614):**
+  **Форма вызова [`wpt_summary`](../../docs/core_catalog/bindings/math.lm2#L41747):**
 
   ```lm2
   math\transform\wavelib\wpt_summary(input_wt)
@@ -2683,15 +2686,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:4158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4158)
 
-  Источник: [wavelib.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-293) · [Адаптер LMX: math.lm2:41609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41609)
+  Источник: [wavelib.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-293) · [Адаптер LMX: math.lm2:41742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41742)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_acd1d5ad4a3e735e).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:293 (wavelib: wpt_summary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-293) · [Адаптер LMX: math.lm2:41609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41609)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:293 (wavelib: wpt_summary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-293) · [Адаптер LMX: math.lm2:41742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41742)
 
-- [`math\transform\wt2_free`](../../docs/core_catalog/bindings/math.lm2#L41634)
+- [`math\transform\wt2_free`](../../docs/core_catalog/bindings/math.lm2#L41769)
 
-  **Форма вызова [`wt2_free`](../../docs/core_catalog/bindings/math.lm2#L41634):**
+  **Форма вызова [`wt2_free`](../../docs/core_catalog/bindings/math.lm2#L41769):**
 
   ```lm2
   math\transform\wavelib\wt2_free(input_wt)
@@ -2699,15 +2702,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:4284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4284)
 
-  Источник: [wavelib.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-309) · [Адаптер LMX: math.lm2:41629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41629)
+  Источник: [wavelib.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-309) · [Адаптер LMX: math.lm2:41764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41764)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_496716d982e9e6dc).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:309 (wavelib: wt2_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-309) · [Адаптер LMX: math.lm2:41629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41629)
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:309 (wavelib: wt2_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-309) · [Адаптер LMX: math.lm2:41764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41764)
 
-- [`math\transform\wt2_init`](../../docs/core_catalog/bindings/math.lm2#L41187)
+- [`math\transform\wt2_init`](../../docs/core_catalog/bindings/math.lm2#L41323)
 
-  **Форма вызова [`wt2_init`](../../docs/core_catalog/bindings/math.lm2#L41187):**
+  **Форма вызова [`wt2_init`](../../docs/core_catalog/bindings/math.lm2#L41323):**
 
   ```lm2
   math\transform\wavelib\wt2_init(input_wave input_method input_rows input_cols input_J)
@@ -2715,15 +2718,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-369)
 
-  Источник: [wavelib.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-196) · [Адаптер LMX: math.lm2:41173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41173)
+  Источник: [wavelib.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-196) · [Адаптер LMX: math.lm2:41311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41311)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_e417b9633363c89d).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:196 (wavelib: wt2_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-196) · [Адаптер LMX: math.lm2:41173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41173)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:196 (wavelib: wt2_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-196) · [Адаптер LMX: math.lm2:41311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41311)
 
-- [`math\transform\wt2_summary`](../../docs/core_catalog/bindings/math.lm2#L41640)
+- [`math\transform\wt2_summary`](../../docs/core_catalog/bindings/math.lm2#L41775)
 
-  **Форма вызова [`wt2_summary`](../../docs/core_catalog/bindings/math.lm2#L41640):**
+  **Форма вызова [`wt2_summary`](../../docs/core_catalog/bindings/math.lm2#L41775):**
 
   ```lm2
   math\transform\wavelib\wt2_summary(input_wt)
@@ -2731,15 +2734,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:4223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4223)
 
-  Источник: [wavelib.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-297) · [Адаптер LMX: math.lm2:41629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41629)
+  Источник: [wavelib.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-297) · [Адаптер LMX: math.lm2:41764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41764)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_21eee4040705c64e).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:297 (wavelib: wt2_summary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-297) · [Адаптер LMX: math.lm2:41629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41629)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:297 (wavelib: wt2_summary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-297) · [Адаптер LMX: math.lm2:41764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41764)
 
-- [`math\transform\wt_free`](../../docs/core_catalog/bindings/math.lm2#L41660)
+- [`math\transform\wt_free`](../../docs/core_catalog/bindings/math.lm2#L41797)
 
-  **Форма вызова [`wt_free`](../../docs/core_catalog/bindings/math.lm2#L41660):**
+  **Форма вызова [`wt_free`](../../docs/core_catalog/bindings/math.lm2#L41797):**
 
   ```lm2
   math\transform\wavelib\wt_free(input_object)
@@ -2747,15 +2750,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:4268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4268)
 
-  Источник: [wavelib.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-301) · [Адаптер LMX: math.lm2:41655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41655)
+  Источник: [wavelib.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-301) · [Адаптер LMX: math.lm2:41792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41792)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_b2b384b494bafc16).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:301 (wavelib: wt_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-301) · [Адаптер LMX: math.lm2:41655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41655)
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:301 (wavelib: wt_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-301) · [Адаптер LMX: math.lm2:41792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41792)
 
-- [`math\transform\wt_init`](../../docs/core_catalog/bindings/math.lm2#L41168)
+- [`math\transform\wt_init`](../../docs/core_catalog/bindings/math.lm2#L41306)
 
-  **Форма вызова [`wt_init`](../../docs/core_catalog/bindings/math.lm2#L41168):**
+  **Форма вызова [`wt_init`](../../docs/core_catalog/bindings/math.lm2#L41306):**
 
   ```lm2
   math\transform\wavelib\wt_init(input_wave input_method input_siglength input_J)
@@ -2763,15 +2766,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-40)
 
-  Источник: [wavelib.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-86) · [Адаптер LMX: math.lm2:41156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41156)
+  Источник: [wavelib.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-86) · [Адаптер LMX: math.lm2:41295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41295)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_5376050f6d67c1a1).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:86 (wavelib: wt_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-86) · [Адаптер LMX: math.lm2:41156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41156)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:86 (wavelib: wt_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-86) · [Адаптер LMX: math.lm2:41295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41295)
 
-- [`math\transform\wt_summary`](../../docs/core_catalog/bindings/math.lm2#L41669)
+- [`math\transform\wt_summary`](../../docs/core_catalog/bindings/math.lm2#L41806)
 
-  **Форма вызова [`wt_summary`](../../docs/core_catalog/bindings/math.lm2#L41669):**
+  **Форма вызова [`wt_summary`](../../docs/core_catalog/bindings/math.lm2#L41806):**
 
   ```lm2
   math\transform\wavelib\wt_summary(input_wt)
@@ -2779,15 +2782,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:4093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4093)
 
-  Источник: [wavelib.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-289) · [Адаптер LMX: math.lm2:41664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41664)
+  Источник: [wavelib.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-289) · [Адаптер LMX: math.lm2:41801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41801)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_32fcd698d8ec8ca5).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:289 (wavelib: wt_summary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-289) · [Адаптер LMX: math.lm2:41664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41664)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:289 (wavelib: wt_summary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-289) · [Адаптер LMX: math.lm2:41801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41801)
 
-- [`math\transform\wtree`](../../docs/core_catalog/bindings/math.lm2#L41525)
+- [`math\transform\wtree`](../../docs/core_catalog/bindings/math.lm2#L41655)
 
-  **Форма вызова [`wtree`](../../docs/core_catalog/bindings/math.lm2#L41525):**
+  **Форма вызова [`wtree`](../../docs/core_catalog/bindings/math.lm2#L41655):**
 
   ```lm2
   math\transform\wavelib\wtree(input_wt input_inp)
@@ -2795,15 +2798,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1008)
 
-  Источник: [wavelib.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-221) · [Адаптер LMX: math.lm2:41518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41518)
+  Источник: [wavelib.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-221) · [Адаптер LMX: math.lm2:41648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41648)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_1728cff4783058d9).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:221 (wavelib: wtree)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-221) · [Адаптер LMX: math.lm2:41518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41518)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:221 (wavelib: wtree)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-221) · [Адаптер LMX: math.lm2:41648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41648)
 
-- [`math\transform\wtree_free`](../../docs/core_catalog/bindings/math.lm2#L41689)
+- [`math\transform\wtree_free`](../../docs/core_catalog/bindings/math.lm2#L41828)
 
-  **Форма вызова [`wtree_free`](../../docs/core_catalog/bindings/math.lm2#L41689):**
+  **Форма вызова [`wtree_free`](../../docs/core_catalog/bindings/math.lm2#L41828):**
 
   ```lm2
   math\transform\wavelib\wtree_free(input_object)
@@ -2811,15 +2814,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:4272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4272)
 
-  Источник: [wavelib.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-303) · [Адаптер LMX: math.lm2:41684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41684)
+  Источник: [wavelib.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-303) · [Адаптер LMX: math.lm2:41823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41823)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_4c69c8588e95ea15).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:303 (wavelib: wtree_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-303) · [Адаптер LMX: math.lm2:41684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41684)
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:303 (wavelib: wtree_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-303) · [Адаптер LMX: math.lm2:41823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41823)
 
-- [`math\transform\wtree_init`](../../docs/core_catalog/bindings/math.lm2#L41216)
+- [`math\transform\wtree_init`](../../docs/core_catalog/bindings/math.lm2#L41350)
 
-  **Форма вызова [`wtree_init`](../../docs/core_catalog/bindings/math.lm2#L41216):**
+  **Форма вызова [`wtree_init`](../../docs/core_catalog/bindings/math.lm2#L41350):**
 
   ```lm2
   math\transform\wavelib\wtree_init(input_wave input_siglength input_J)
@@ -2827,15 +2830,15 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-136)
 
-  Источник: [wavelib.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-112) · [Адаптер LMX: math.lm2:41206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41206)
+  Источник: [wavelib.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-112) · [Адаптер LMX: math.lm2:41341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41341)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_3cdd0875904a0ed8).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:112 (wavelib: wtree_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-112) · [Адаптер LMX: math.lm2:41206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41206)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:112 (wavelib: wtree_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-112) · [Адаптер LMX: math.lm2:41341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41341)
 
-- [`math\transform\wtree_summary`](../../docs/core_catalog/bindings/math.lm2#L41698)
+- [`math\transform\wtree_summary`](../../docs/core_catalog/bindings/math.lm2#L41837)
 
-  **Форма вызова [`wtree_summary`](../../docs/core_catalog/bindings/math.lm2#L41698):**
+  **Форма вызова [`wtree_summary`](../../docs/core_catalog/bindings/math.lm2#L41837):**
 
   ```lm2
   math\transform\wavelib\wtree_summary(input_wt)
@@ -2843,10 +2846,10 @@ ScalePositions:
 
   **Реализация C:** [wavelib.c:4126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-4126)
 
-  Источник: [wavelib.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-291) · [Адаптер LMX: math.lm2:41693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41693)
+  Источник: [wavelib.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-291) · [Адаптер LMX: math.lm2:41832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41832)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_d1a6083cb1671f35).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:291 (wavelib: wtree_summary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-291) · [Адаптер LMX: math.lm2:41693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41693)
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: wavelib.h:291 (wavelib: wtree_summary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=ru#line-291) · [Адаптер LMX: math.lm2:41832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-41832)
 
 [Все группы операторов](../operators.ru.md)

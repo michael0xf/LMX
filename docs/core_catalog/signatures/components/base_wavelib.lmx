@@ -11,19 +11,12 @@ C99SignatureData_base_wavelib:
         return: double
     d_11041b3cc5369010c761:
         @BridgeAbi\Pointer: arg_signal
-        int: arg_N
-        int: arg_J
-        @BridgeAbi\Pointer: arg_wname
-        @BridgeAbi\Pointer: arg_method
-        @BridgeAbi\Pointer: arg_ext
-        @BridgeAbi\Pointer: arg_thresh
-        @BridgeAbi\Pointer: arg_level
-        @BridgeAbi\Pointer: arg_denoised
+        int: arg_N arg_J
+        @BridgeAbi\Pointer: arg_wname arg_method arg_ext arg_thresh arg_level arg_denoised
     d_11ed020a19a66b1f10f8:
         @BridgeAbi\NativeValue: arg_object
     d_220459529c17cfe87b9d:
-        int: arg_length
-        int: arg_J
+        int: arg_length arg_J
         @BridgeAbi\Pointer: arg_wname
         return: @BridgeAbi\NativeValue
     d_2ef6e2b6701c394f1c69:
@@ -31,36 +24,23 @@ C99SignatureData_base_wavelib:
         @BridgeAbi\Pointer: arg_wmethod
     d_8fd3ebb0fe16594c3acb:
         @BridgeAbi\Pointer: arg_signal
-        int: arg_N
-        int: arg_J
-        @BridgeAbi\Pointer: arg_wname
-        @BridgeAbi\Pointer: arg_cmethod
-        @BridgeAbi\Pointer: arg_ext
-        @BridgeAbi\Pointer: arg_thresh
-        @BridgeAbi\Pointer: arg_denoised
+        int: arg_N arg_J
+        @BridgeAbi\Pointer: arg_wname arg_cmethod arg_ext arg_thresh arg_denoised
     d_921d8a7709be9af3392c:
         @BridgeAbi\NativeValue: arg_obj
         @BridgeAbi\Pointer: arg_dmethod
     d_9e36e92d1bef94ae9a87:
-        @BridgeAbi\Pointer: arg_coeff
-        @BridgeAbi\Pointer: arg_length
-        @BridgeAbi\Pointer: arg_ctype
-        @BridgeAbi\Pointer: arg_ext
-        int: arg_level
-        int: arg_J
-        @BridgeAbi\Pointer: arg_lpr
-        @BridgeAbi\Pointer: arg_hpr
-        int: arg_lf
-        int: arg_siglength
+        @BridgeAbi\Pointer: arg_coeff arg_length arg_ctype arg_ext
+        int: arg_level arg_J
+        @BridgeAbi\Pointer: arg_lpr arg_hpr
+        int: arg_lf arg_siglength
         @BridgeAbi\Pointer: arg_reccoeff
     d_a2886888a3ad82634892:
         @BridgeAbi\NativeValue: arg_obj
-        @BridgeAbi\Pointer: arg_thresh
-        @BridgeAbi\Pointer: arg_level
+        @BridgeAbi\Pointer: arg_thresh arg_level
     d_e364d10cb228281d3e37:
         @BridgeAbi\NativeValue: arg_obj
-        @BridgeAbi\Pointer: arg_signal
-        @BridgeAbi\Pointer: arg_denoised
+        @BridgeAbi\Pointer: arg_signal arg_denoised
 
 C99Signatures_base_wavelib:
     Facades:

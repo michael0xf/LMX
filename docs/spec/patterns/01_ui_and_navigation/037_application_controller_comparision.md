@@ -14,8 +14,9 @@
 
 ```lmx
 Navigation:
-    int: screen := 1
-    int: valid
+    int:
+        screen := 1
+        valid
     return: int
     submit:
         if: node\int\screen = 1 && valid != 0
@@ -74,7 +75,7 @@ static class Example {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 148 | 11 |
+| LMX | 162 | 12 |
 | TypeScript | 165 | 8 |
 | C# | 177 | 10 |
 

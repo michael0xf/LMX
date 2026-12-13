@@ -12,7 +12,7 @@ An evbuffer stores a byte sequence, while a bufferevent connects input and outpu
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Libevent | [Help](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2) · [Example](../../docs/core_catalog/bindings/help/network_extra_libevent.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L9948) | Portable event dispatch and buffered I/O. |
+| Libevent | [Help](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2) · [Example](../../docs/core_catalog/bindings/help/network_extra_libevent.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L10293) | Portable event dispatch and buffered I/O. |
 
 <a id="purpose-buffers"></a>
 ## Buffers and stream I/O
@@ -28,11 +28,11 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 | `read_rate`, `write_rate`, `read_burst`, `write_burst`, `tick_len`, `share`, `decr` | Rate gives bytes per tick_len; burst gives bucket capacity in bytes. Share is the group’s minimum byte share. Decr subtracts bytes from the available limit; a negative value increases it. |
 | `total_read_out`, `total_written_out` | Output totals of bytes read and written by the group. |
 
-- [`net\event\bufferevent_add_to_rate_limit_group`](../../docs/core_catalog/bindings/net.lm2#L11891)
+- [`net\event\bufferevent_add_to_rate_limit_group`](../../docs/core_catalog/bindings/net.lm2#L12368)
 
   Add 'bev' to the list of bufferevents whose aggregate reading and writing is restricted by 'g'. If 'g' is NULL, remove 'bev' from its current group.
 
-  **Call shape [`bufferevent_add_to_rate_limit_group`](../../docs/core_catalog/bindings/net.lm2#L11891):**
+  **Call shape [`bufferevent_add_to_rate_limit_group`](../../docs/core_catalog/bindings/net.lm2#L12368):**
 
   ```lm2
   net\event\libevent\bufferevent_add_to_rate_limit_group(input_bev input_g)
@@ -51,15 +51,15 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   **C implementation:** [bufferevent_ratelim.c:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-735)
 
-  Source: [bufferevent.h:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-869) · [LMX adapter: net.lm2:11881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11881) · [bufferevent.h:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-880) · [LMX adapter: net.lm2:11881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11881)
+  Source: [bufferevent.h:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-869) · [LMX adapter: net.lm2:12358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12358) · [bufferevent.h:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-880) · [LMX adapter: net.lm2:12358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12358)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4df48167934c523d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_decrement_read_limit`](../../docs/core_catalog/bindings/net.lm2#L11685)
+- [`net\event\bufferevent_decrement_read_limit`](../../docs/core_catalog/bindings/net.lm2#L12166)
 
-  **Call shape [`bufferevent_decrement_read_limit`](../../docs/core_catalog/bindings/net.lm2#L11685):**
+  **Call shape [`bufferevent_decrement_read_limit`](../../docs/core_catalog/bindings/net.lm2#L12166):**
 
   ```lm2
   net\event\libevent\bufferevent_decrement_read_limit(input_bev input_decr)
@@ -67,15 +67,15 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   **C implementation:** [bufferevent_ratelim.c:969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-969)
 
-  Source: [bufferevent.h:957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-957) · [LMX adapter: net.lm2:11678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11678) · [bufferevent.h:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-972) · [LMX adapter: net.lm2:11678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11678)
+  Source: [bufferevent.h:957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-957) · [LMX adapter: net.lm2:12159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12159) · [bufferevent.h:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-972) · [LMX adapter: net.lm2:12159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12159)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e0a4b18718b9785b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_decrement_write_limit`](../../docs/core_catalog/bindings/net.lm2#L11691)
+- [`net\event\bufferevent_decrement_write_limit`](../../docs/core_catalog/bindings/net.lm2#L12172)
 
-  **Call shape [`bufferevent_decrement_write_limit`](../../docs/core_catalog/bindings/net.lm2#L11691):**
+  **Call shape [`bufferevent_decrement_write_limit`](../../docs/core_catalog/bindings/net.lm2#L12172):**
 
   ```lm2
   net\event\libevent\bufferevent_decrement_write_limit(input_bev input_decr)
@@ -83,17 +83,17 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   **C implementation:** [bufferevent_ratelim.c:996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-996)
 
-  Source: [bufferevent.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-974) · [LMX adapter: net.lm2:11678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11678)
+  Source: [bufferevent.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-974) · [LMX adapter: net.lm2:12159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12159)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d4cf0fa02e4a793e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_get_read_limit`](../../docs/core_catalog/bindings/net.lm2#L15533)
+- [`net\event\bufferevent_get_read_limit`](../../docs/core_catalog/bindings/net.lm2#L15988)
 
   Mostly you don't want to use this function from inside libevent; bufferevent_get_read_max_() is more likely what you want
 
-  **Call shape [`bufferevent_get_read_limit`](../../docs/core_catalog/bindings/net.lm2#L15533):**
+  **Call shape [`bufferevent_get_read_limit`](../../docs/core_catalog/bindings/net.lm2#L15988):**
 
   ```lm2
   net\event\libevent\bufferevent_get_read_limit(input_bev)
@@ -116,15 +116,15 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   **C implementation:** [bufferevent_ratelim.c:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-819)
 
-  Source: [bufferevent_ratelim.c:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-816) · [bufferevent.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-915) · [LMX adapter: net.lm2:15504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15504)
+  Source: [bufferevent_ratelim.c:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-816) · [bufferevent.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-915) · [LMX adapter: net.lm2:15959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15959)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9dfc9d9b9482b5f5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_get_token_bucket_cfg`](../../docs/core_catalog/bindings/net.lm2#L15217)
+- [`net\event\bufferevent_get_token_bucket_cfg`](../../docs/core_catalog/bindings/net.lm2#L15672)
 
-  **Call shape [`bufferevent_get_token_bucket_cfg`](../../docs/core_catalog/bindings/net.lm2#L15217):**
+  **Call shape [`bufferevent_get_token_bucket_cfg`](../../docs/core_catalog/bindings/net.lm2#L15672):**
 
   ```lm2
   net\event\libevent\bufferevent_get_token_bucket_cfg(input_bev)
@@ -132,17 +132,17 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   **C implementation:** [bufferevent_ratelim.c:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-925)
 
-  Source: [bufferevent.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-938) · [LMX adapter: net.lm2:15212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15212)
+  Source: [bufferevent.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-938) · [LMX adapter: net.lm2:15667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15667)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_18aef42f2e592723).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_get_write_limit`](../../docs/core_catalog/bindings/net.lm2#L15540)
+- [`net\event\bufferevent_get_write_limit`](../../docs/core_catalog/bindings/net.lm2#L15995)
 
   Mostly you don't want to use this function from inside libevent; bufferevent_get_write_max_() is more likely what you want
 
-  **Call shape [`bufferevent_get_write_limit`](../../docs/core_catalog/bindings/net.lm2#L15540):**
+  **Call shape [`bufferevent_get_write_limit`](../../docs/core_catalog/bindings/net.lm2#L15995):**
 
   ```lm2
   net\event\libevent\bufferevent_get_write_limit(input_bev)
@@ -150,17 +150,17 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   **C implementation:** [bufferevent_ratelim.c:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-838)
 
-  Source: [bufferevent_ratelim.c:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-835) · [bufferevent.h:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-929) · [LMX adapter: net.lm2:15504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15504)
+  Source: [bufferevent_ratelim.c:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-835) · [bufferevent.h:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-929) · [LMX adapter: net.lm2:15959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15959)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f8bf0b727d8709ac).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_getwatermark`](../../docs/core_catalog/bindings/net.lm2#L12033)
+- [`net\event\bufferevent_getwatermark`](../../docs/core_catalog/bindings/net.lm2#L12509)
 
   Retrieves the watermarks for read or write events. Returns non-zero if events contains not only EV_READ or EV_WRITE. Returns zero if events equal EV_READ or EV_WRITE
 
-  **Call shape [`bufferevent_getwatermark`](../../docs/core_catalog/bindings/net.lm2#L12033):**
+  **Call shape [`bufferevent_getwatermark`](../../docs/core_catalog/bindings/net.lm2#L12509):**
 
   ```lm2
   net\event\libevent\bufferevent_getwatermark(input_bufev input_events input_lowmark input_highmark)
@@ -168,15 +168,15 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   **C implementation:** [bufferevent.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-641)
 
-  Source: [bufferevent.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-540) · [LMX adapter: net.lm2:12020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12020) · [bufferevent.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-551) · [LMX adapter: net.lm2:12020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12020)
+  Source: [bufferevent.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-540) · [LMX adapter: net.lm2:12497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12497) · [bufferevent.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-551) · [LMX adapter: net.lm2:12497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12497)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_abf062d82d39df6d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_rate_limit_group_decrement_read`](../../docs/core_catalog/bindings/net.lm2#L11755)
+- [`net\event\bufferevent_rate_limit_group_decrement_read`](../../docs/core_catalog/bindings/net.lm2#L12235)
 
-  **Call shape [`bufferevent_rate_limit_group_decrement_read`](../../docs/core_catalog/bindings/net.lm2#L11755):**
+  **Call shape [`bufferevent_rate_limit_group_decrement_read`](../../docs/core_catalog/bindings/net.lm2#L12235):**
 
   ```lm2
   net\event\libevent\bufferevent_rate_limit_group_decrement_read(input_arg1 input_arg2)
@@ -184,15 +184,15 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   **C implementation:** [bufferevent_ratelim.c:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1025)
 
-  Source: [bufferevent.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-977) · [LMX adapter: net.lm2:11747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11747) · [bufferevent.h:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-991) · [LMX adapter: net.lm2:11747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11747)
+  Source: [bufferevent.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-977) · [LMX adapter: net.lm2:12227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12227) · [bufferevent.h:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-991) · [LMX adapter: net.lm2:12227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12227)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ba3dba401b5d422a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_rate_limit_group_decrement_write`](../../docs/core_catalog/bindings/net.lm2#L11762)
+- [`net\event\bufferevent_rate_limit_group_decrement_write`](../../docs/core_catalog/bindings/net.lm2#L12242)
 
-  **Call shape [`bufferevent_rate_limit_group_decrement_write`](../../docs/core_catalog/bindings/net.lm2#L11762):**
+  **Call shape [`bufferevent_rate_limit_group_decrement_write`](../../docs/core_catalog/bindings/net.lm2#L12242):**
 
   ```lm2
   net\event\libevent\bufferevent_rate_limit_group_decrement_write(input_arg1 input_arg2)
@@ -200,17 +200,17 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   **C implementation:** [bufferevent_ratelim.c:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1045)
 
-  Source: [bufferevent.h:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-994) · [LMX adapter: net.lm2:11747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11747) · [bufferevent_ratelim.c:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1045)
+  Source: [bufferevent.h:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-994) · [LMX adapter: net.lm2:12227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12227) · [bufferevent_ratelim.c:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1045)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9855b531485b6d51).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_rate_limit_group_free`](../../docs/core_catalog/bindings/net.lm2#L15720)
+- [`net\event\bufferevent_rate_limit_group_free`](../../docs/core_catalog/bindings/net.lm2#L16175)
 
   Free a rate-limiting group. The group must have no members when this function is called.
 
-  **Call shape [`bufferevent_rate_limit_group_free`](../../docs/core_catalog/bindings/net.lm2#L15720):**
+  **Call shape [`bufferevent_rate_limit_group_free`](../../docs/core_catalog/bindings/net.lm2#L16175):**
 
   ```lm2
   net\event\libevent\bufferevent_rate_limit_group_free(input_arg1)
@@ -218,17 +218,17 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   **C implementation:** [bufferevent_ratelim.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-724)
 
-  Source: [bufferevent.h:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-862) · [LMX adapter: net.lm2:15714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15714) · [bufferevent.h:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-867) · [LMX adapter: net.lm2:15714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15714)
+  Source: [bufferevent.h:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-862) · [LMX adapter: net.lm2:16169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16169) · [bufferevent.h:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-867) · [LMX adapter: net.lm2:16169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16169)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d2ba573208e512e2).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_rate_limit_group_get_read_limit`](../../docs/core_catalog/bindings/net.lm2#L15702)
+- [`net\event\bufferevent_rate_limit_group_get_read_limit`](../../docs/core_catalog/bindings/net.lm2#L16157)
 
   Mostly you don't want to use this function from inside libevent; bufferevent_get_read_max_() is more likely what you want
 
-  **Call shape [`bufferevent_rate_limit_group_get_read_limit`](../../docs/core_catalog/bindings/net.lm2#L15702):**
+  **Call shape [`bufferevent_rate_limit_group_get_read_limit`](../../docs/core_catalog/bindings/net.lm2#L16157):**
 
   ```lm2
   net\event\libevent\bufferevent_rate_limit_group_get_read_limit(input_arg1)
@@ -236,17 +236,17 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   **C implementation:** [bufferevent_ratelim.c:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-945)
 
-  Source: [bufferevent_ratelim.c:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-942) · [bufferevent.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-940) · [LMX adapter: net.lm2:15694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15694)
+  Source: [bufferevent_ratelim.c:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-942) · [bufferevent.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-940) · [LMX adapter: net.lm2:16149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16149)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2988151a202248ce).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_rate_limit_group_get_totals`](../../docs/core_catalog/bindings/net.lm2#L11792)
+- [`net\event\bufferevent_rate_limit_group_get_totals`](../../docs/core_catalog/bindings/net.lm2#L12271)
 
   Inspect the total bytes read/written on a group.
 
-  **Call shape [`bufferevent_rate_limit_group_get_totals`](../../docs/core_catalog/bindings/net.lm2#L11792):**
+  **Call shape [`bufferevent_rate_limit_group_get_totals`](../../docs/core_catalog/bindings/net.lm2#L12271):**
 
   ```lm2
   net\event\libevent\bufferevent_rate_limit_group_get_totals(input_grp input_total_read_out input_total_written_out)
@@ -263,17 +263,17 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   **C implementation:** [bufferevent_ratelim.c:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1065)
 
-  Source: [bufferevent.h:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-999) · [LMX adapter: net.lm2:11782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11782) · [bufferevent.h:1006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-1006) · [LMX adapter: net.lm2:11782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11782)
+  Source: [bufferevent.h:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-999) · [LMX adapter: net.lm2:12262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12262) · [bufferevent.h:1006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-1006) · [LMX adapter: net.lm2:12262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2d1d8f3645de34db).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_rate_limit_group_get_write_limit`](../../docs/core_catalog/bindings/net.lm2#L15710)
+- [`net\event\bufferevent_rate_limit_group_get_write_limit`](../../docs/core_catalog/bindings/net.lm2#L16165)
 
   Mostly you don't want to use this function from inside libevent; bufferevent_get_write_max_() is more likely what you want.
 
-  **Call shape [`bufferevent_rate_limit_group_get_write_limit`](../../docs/core_catalog/bindings/net.lm2#L15710):**
+  **Call shape [`bufferevent_rate_limit_group_get_write_limit`](../../docs/core_catalog/bindings/net.lm2#L16165):**
 
   ```lm2
   net\event\libevent\bufferevent_rate_limit_group_get_write_limit(input_arg1)
@@ -281,17 +281,17 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   **C implementation:** [bufferevent_ratelim.c:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-958)
 
-  Source: [bufferevent_ratelim.c:955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-955) · [bufferevent.h:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-953) · [LMX adapter: net.lm2:15694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15694)
+  Source: [bufferevent_ratelim.c:955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-955) · [bufferevent.h:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-953) · [LMX adapter: net.lm2:16149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16149)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_98dcb7b8fada4f17).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_rate_limit_group_new`](../../docs/core_catalog/bindings/net.lm2#L13602)
+- [`net\event\bufferevent_rate_limit_group_new`](../../docs/core_catalog/bindings/net.lm2#L14064)
 
   Create a new rate-limit group for bufferevents. A rate-limit group constrains the maximum number of bytes sent and received, in toto, by all of its bufferevents.
 
-  **Call shape [`bufferevent_rate_limit_group_new`](../../docs/core_catalog/bindings/net.lm2#L13602):**
+  **Call shape [`bufferevent_rate_limit_group_new`](../../docs/core_catalog/bindings/net.lm2#L14064):**
 
   ```lm2
   net\event\libevent\bufferevent_rate_limit_group_new(input_base input_cfg)
@@ -299,17 +299,17 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   **C implementation:** [bufferevent_ratelim.c:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-638)
 
-  Source: [bufferevent.h:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-811) · [LMX adapter: net.lm2:13589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13589) · [bufferevent.h:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-829) · [LMX adapter: net.lm2:13589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13589)
+  Source: [bufferevent.h:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-811) · [LMX adapter: net.lm2:14051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14051) · [bufferevent.h:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-829) · [LMX adapter: net.lm2:14051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14051)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9b173be54831dae7).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_rate_limit_group_reset_totals`](../../docs/core_catalog/bindings/net.lm2#L15730)
+- [`net\event\bufferevent_rate_limit_group_reset_totals`](../../docs/core_catalog/bindings/net.lm2#L16185)
 
   Reset the total bytes read/written on a group.
 
-  **Call shape [`bufferevent_rate_limit_group_reset_totals`](../../docs/core_catalog/bindings/net.lm2#L15730):**
+  **Call shape [`bufferevent_rate_limit_group_reset_totals`](../../docs/core_catalog/bindings/net.lm2#L16185):**
 
   ```lm2
   net\event\libevent\bufferevent_rate_limit_group_reset_totals(input_grp)
@@ -325,17 +325,17 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   **C implementation:** [bufferevent_ratelim.c:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1076)
 
-  Source: [bufferevent.h:1010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-1010) · [LMX adapter: net.lm2:15724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15724) · [bufferevent.h:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-1017) · [LMX adapter: net.lm2:15724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15724)
+  Source: [bufferevent.h:1010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-1010) · [LMX adapter: net.lm2:16179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16179) · [bufferevent.h:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-1017) · [LMX adapter: net.lm2:16179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16179)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9a7bf1a6e7778e83).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_rate_limit_group_set_cfg`](../../docs/core_catalog/bindings/net.lm2#L11777)
+- [`net\event\bufferevent_rate_limit_group_set_cfg`](../../docs/core_catalog/bindings/net.lm2#L12257)
 
   Change the rate-limiting settings for a given rate-limiting group.
 
-  **Call shape [`bufferevent_rate_limit_group_set_cfg`](../../docs/core_catalog/bindings/net.lm2#L11777):**
+  **Call shape [`bufferevent_rate_limit_group_set_cfg`](../../docs/core_catalog/bindings/net.lm2#L12257):**
 
   ```lm2
   net\event\libevent\bufferevent_rate_limit_group_set_cfg(input_arg1 input_arg2)
@@ -350,17 +350,17 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   **C implementation:** [bufferevent_ratelim.c:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-672)
 
-  Source: [bufferevent.h:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-832) · [LMX adapter: net.lm2:11767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11767) · [bufferevent.h:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-838) · [LMX adapter: net.lm2:11767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11767)
+  Source: [bufferevent.h:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-832) · [LMX adapter: net.lm2:12247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12247) · [bufferevent.h:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-838) · [LMX adapter: net.lm2:12247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12247)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_410138064b821df8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_rate_limit_group_set_min_share`](../../docs/core_catalog/bindings/net.lm2#L11807)
+- [`net\event\bufferevent_rate_limit_group_set_min_share`](../../docs/core_catalog/bindings/net.lm2#L12286)
 
   Change the smallest quantum we're willing to allocate to any single bufferevent in a group for reading or writing at a time.
 
-  **Call shape [`bufferevent_rate_limit_group_set_min_share`](../../docs/core_catalog/bindings/net.lm2#L11807):**
+  **Call shape [`bufferevent_rate_limit_group_set_min_share`](../../docs/core_catalog/bindings/net.lm2#L12286):**
 
   ```lm2
   net\event\libevent\bufferevent_rate_limit_group_set_min_share(input_arg1 input_arg2)
@@ -385,17 +385,17 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   **C implementation:** [bufferevent_ratelim.c:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-703)
 
-  Source: [bufferevent.h:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-842) · [LMX adapter: net.lm2:11797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11797) · [bufferevent.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-859) · [LMX adapter: net.lm2:11797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11797)
+  Source: [bufferevent.h:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-842) · [LMX adapter: net.lm2:12276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12276) · [bufferevent.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-859) · [LMX adapter: net.lm2:12276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12276)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9ac10ff53b989e93).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_remove_from_rate_limit_group`](../../docs/core_catalog/bindings/net.lm2#L15556)
+- [`net\event\bufferevent_remove_from_rate_limit_group`](../../docs/core_catalog/bindings/net.lm2#L16011)
 
   Remove 'bev' from its current rate-limit group (if any).
 
-  **Call shape [`bufferevent_remove_from_rate_limit_group`](../../docs/core_catalog/bindings/net.lm2#L15556):**
+  **Call shape [`bufferevent_remove_from_rate_limit_group`](../../docs/core_catalog/bindings/net.lm2#L16011):**
 
   ```lm2
   net\event\libevent\bufferevent_remove_from_rate_limit_group(input_bev)
@@ -403,17 +403,17 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   **C implementation:** [bufferevent_ratelim.c:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-781)
 
-  Source: [bufferevent.h:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-883) · [LMX adapter: net.lm2:15544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15544) · [bufferevent.h:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-885) · [LMX adapter: net.lm2:15544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15544)
+  Source: [bufferevent.h:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-883) · [LMX adapter: net.lm2:15999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15999) · [bufferevent.h:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-885) · [LMX adapter: net.lm2:15999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15999)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6b6df8553b0a1abe).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_set_rate_limit`](../../docs/core_catalog/bindings/net.lm2#L11906)
+- [`net\event\bufferevent_set_rate_limit`](../../docs/core_catalog/bindings/net.lm2#L12383)
 
   Set the rate-limit of a the bufferevent 'bev' to the one specified in 'cfg'. If 'cfg' is NULL, disable any per-bufferevent rate-limiting on 'bev'.
 
-  **Call shape [`bufferevent_set_rate_limit`](../../docs/core_catalog/bindings/net.lm2#L11906):**
+  **Call shape [`bufferevent_set_rate_limit`](../../docs/core_catalog/bindings/net.lm2#L12383):**
 
   ```lm2
   net\event\libevent\bufferevent_set_rate_limit(input_bev input_cfg)
@@ -432,17 +432,17 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   **C implementation:** [bufferevent_ratelim.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-560)
 
-  Source: [bufferevent.h:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-796) · [LMX adapter: net.lm2:11896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11896) · [bufferevent.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-808) · [LMX adapter: net.lm2:11896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11896)
+  Source: [bufferevent.h:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-796) · [LMX adapter: net.lm2:12373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12373) · [bufferevent.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-808) · [LMX adapter: net.lm2:12373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12373)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4cf86460fae63aa9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_setwatermark`](../../docs/core_catalog/bindings/net.lm2#L12049)
+- [`net\event\bufferevent_setwatermark`](../../docs/core_catalog/bindings/net.lm2#L12524)
 
   Sets the watermarks for read and write events.
 
-  **Call shape [`bufferevent_setwatermark`](../../docs/core_catalog/bindings/net.lm2#L12049):**
+  **Call shape [`bufferevent_setwatermark`](../../docs/core_catalog/bindings/net.lm2#L12524):**
 
   ```lm2
   net\event\libevent\bufferevent_setwatermark(input_bufev input_events input_lowmark input_highmark)
@@ -469,17 +469,17 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   **C implementation:** [bufferevent.c:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-594)
 
-  Source: [bufferevent.c:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-589) · [bufferevent.h:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-515) · [LMX adapter: net.lm2:12038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12038)
+  Source: [bufferevent.c:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-589) · [bufferevent.h:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-515) · [LMX adapter: net.lm2:12514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12514)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8544342c0102e0ac).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\ev_token_bucket_cfg_free`](../../docs/core_catalog/bindings/net.lm2#L15741)
+- [`net\event\ev_token_bucket_cfg_free`](../../docs/core_catalog/bindings/net.lm2#L16196)
 
   Free all storage held in 'cfg'.
 
-  **Call shape [`ev_token_bucket_cfg_free`](../../docs/core_catalog/bindings/net.lm2#L15741):**
+  **Call shape [`ev_token_bucket_cfg_free`](../../docs/core_catalog/bindings/net.lm2#L16196):**
 
   ```lm2
   net\event\libevent\ev_token_bucket_cfg_free(input_cfg)
@@ -495,17 +495,17 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   **C implementation:** [bufferevent_ratelim.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-176)
 
-  Source: [bufferevent.h:788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-788) · [LMX adapter: net.lm2:15735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15735) · [bufferevent.h:794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-794) · [LMX adapter: net.lm2:15735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15735)
+  Source: [bufferevent.h:788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-788) · [LMX adapter: net.lm2:16190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16190) · [bufferevent.h:794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-794) · [LMX adapter: net.lm2:16190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2634b817fef112ed).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\ev_token_bucket_cfg_new`](../../docs/core_catalog/bindings/net.lm2#L14930)
+- [`net\event\ev_token_bucket_cfg_new`](../../docs/core_catalog/bindings/net.lm2#L15385)
 
   Initialize and return a new object to configure the rate-limiting behavior of bufferevents.
 
-  **Call shape [`ev_token_bucket_cfg_new`](../../docs/core_catalog/bindings/net.lm2#L14930):**
+  **Call shape [`ev_token_bucket_cfg_new`](../../docs/core_catalog/bindings/net.lm2#L15385):**
 
   ```lm2
   net\event\libevent\ev_token_bucket_cfg_new(input_read_rate input_read_burst input_write_rate input_write_burst input_tick_len)
@@ -513,7 +513,7 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   **C implementation:** [bufferevent_ratelim.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-143)
 
-  Source: [bufferevent.h:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-766) · [LMX adapter: net.lm2:14914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14914) · [bufferevent.h:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-783) · [LMX adapter: net.lm2:14914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14914)
+  Source: [bufferevent.h:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-766) · [LMX adapter: net.lm2:15372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15372) · [bufferevent.h:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-783) · [LMX adapter: net.lm2:15372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15372)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f0f94c534d83c796).
 
@@ -533,13 +533,13 @@ Input and output buffers are serviced through readiness events and callbacks.
 | `sa`, `socklen`, `evdns_base`, `family`, `hostname`, `port` | Connect reads address sa of socklen bytes. Connect_hostname uses resolver evdns_base and family for hostname/port. |
 | `ssl`, `state`, `allow_dirty_shutdown` | Ssl is the TLS object; state selects connecting/accepting/open. Allow_dirty_shutdown determines whether EOF without TLS close_notify counts as normal shutdown. |
 
-- [`net\event\bufferevent_base_set`](../../docs/core_catalog/bindings/net.lm2#L13643)
+- [`net\event\bufferevent_base_set`](../../docs/core_catalog/bindings/net.lm2#L14105)
 
   Assign a bufferevent to a specific event_base.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`bufferevent_base_set`](../../docs/core_catalog/bindings/net.lm2#L13643):**
+  **Call shape [`bufferevent_base_set`](../../docs/core_catalog/bindings/net.lm2#L14105):**
 
   ```lm2
   net\event\libevent\bufferevent_base_set(input_base input_bufev)
@@ -558,19 +558,19 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent_sock.c:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-678)
 
-  Source: [bufferevent_sock.c:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-676) · [bufferevent.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-256) · [LMX adapter: net.lm2:13634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13634)
+  Source: [bufferevent_sock.c:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-676) · [bufferevent.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-256) · [LMX adapter: net.lm2:14096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14096)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_63079a6cc73f92cf).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_decref`](../../docs/core_catalog/bindings/net.lm2#L15622)
+- [`net\event\bufferevent_decref`](../../docs/core_catalog/bindings/net.lm2#L16077)
 
   Public interface to manually decrement the reference count of a bufferevent
 
   **Result:** 1 if the bufferevent was freed, otherwise 0 (still referenced)
 
-  **Call shape [`bufferevent_decref`](../../docs/core_catalog/bindings/net.lm2#L15622):**
+  **Call shape [`bufferevent_decref`](../../docs/core_catalog/bindings/net.lm2#L16077):**
 
   ```lm2
   net\event\libevent\bufferevent_decref(input_bufev)
@@ -587,19 +587,19 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-799)
 
-  Source: [bufferevent.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-580) · [LMX adapter: net.lm2:15615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15615) · [bufferevent.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-592) · [LMX adapter: net.lm2:15615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15615)
+  Source: [bufferevent.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-580) · [LMX adapter: net.lm2:16070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16070) · [bufferevent.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-592) · [LMX adapter: net.lm2:16070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16070)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_231dd8c497b2bede).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_disable`](../../docs/core_catalog/bindings/net.lm2#L11964)
+- [`net\event\bufferevent_disable`](../../docs/core_catalog/bindings/net.lm2#L12441)
 
   Disable a bufferevent.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`bufferevent_disable`](../../docs/core_catalog/bindings/net.lm2#L11964):**
+  **Call shape [`bufferevent_disable`](../../docs/core_catalog/bindings/net.lm2#L12441):**
 
   ```lm2
   net\event\libevent\bufferevent_disable(input_bufev input_event)
@@ -614,19 +614,19 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-573)
 
-  Source: [bufferevent.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-465) · [LMX adapter: net.lm2:11955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11955) · [bufferevent.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-474) · [LMX adapter: net.lm2:11955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11955)
+  Source: [bufferevent.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-465) · [LMX adapter: net.lm2:12432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12432) · [bufferevent.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-474) · [LMX adapter: net.lm2:12432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12432)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eb21bc36692ce9ad).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_enable`](../../docs/core_catalog/bindings/net.lm2#L11972)
+- [`net\event\bufferevent_enable`](../../docs/core_catalog/bindings/net.lm2#L12449)
 
   Enable a bufferevent.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`bufferevent_enable`](../../docs/core_catalog/bindings/net.lm2#L11972):**
+  **Call shape [`bufferevent_enable`](../../docs/core_catalog/bindings/net.lm2#L12449):**
 
   ```lm2
   net\event\libevent\bufferevent_enable(input_bufev input_event)
@@ -641,17 +641,17 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-482)
 
-  Source: [bufferevent.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-454) · [LMX adapter: net.lm2:11955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11955) · [bufferevent.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-463) · [LMX adapter: net.lm2:11955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11955)
+  Source: [bufferevent.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-454) · [LMX adapter: net.lm2:12432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12432) · [bufferevent.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-463) · [LMX adapter: net.lm2:12432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12432)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5235980c9a2d842b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_filter_new`](../../docs/core_catalog/bindings/net.lm2#L11657)
+- [`net\event\bufferevent_filter_new`](../../docs/core_catalog/bindings/net.lm2#L12138)
 
   Allocate a new filtering bufferevent on top of an existing bufferevent.
 
-  **Call shape [`bufferevent_filter_new`](../../docs/core_catalog/bindings/net.lm2#L11657):**
+  **Call shape [`bufferevent_filter_new`](../../docs/core_catalog/bindings/net.lm2#L12138):**
 
   ```lm2
   net\event\libevent\bufferevent_filter_new(input_underlying input_input_filter input_output_filter input_options input_free_context input_ctx)
@@ -659,19 +659,19 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent_filter.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_filter.c&lang=en#line-170)
 
-  Source: [bufferevent.h:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-707) · [LMX adapter: net.lm2:11640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11640) · [bufferevent.h:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-722) · [LMX adapter: net.lm2:11640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11640)
+  Source: [bufferevent.h:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-707) · [LMX adapter: net.lm2:12122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12122) · [bufferevent.h:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-722) · [LMX adapter: net.lm2:12122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12122)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9bead9ae0eb671e6).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_flush`](../../docs/core_catalog/bindings/net.lm2#L11988)
+- [`net\event\bufferevent_flush`](../../docs/core_catalog/bindings/net.lm2#L12465)
 
   Triggers the bufferevent to produce more data if possible.
 
   **Result:** -1 on failure, 0 if no data was produces, 1 if data was produced
 
-  **Call shape [`bufferevent_flush`](../../docs/core_catalog/bindings/net.lm2#L11988):**
+  **Call shape [`bufferevent_flush`](../../docs/core_catalog/bindings/net.lm2#L12465):**
 
   ```lm2
   net\event\libevent\bufferevent_flush(input_bufev input_iotype input_mode)
@@ -679,17 +679,17 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-667)
 
-  Source: [bufferevent.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-609) · [LMX adapter: net.lm2:11977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11977) · [bufferevent.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-618) · [LMX adapter: net.lm2:11977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11977)
+  Source: [bufferevent.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-609) · [LMX adapter: net.lm2:12454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12454) · [bufferevent.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-618) · [LMX adapter: net.lm2:12454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12454)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d603913774b76fe3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_free`](../../docs/core_catalog/bindings/net.lm2#L15670)
+- [`net\event\bufferevent_free`](../../docs/core_catalog/bindings/net.lm2#L16125)
 
   Deallocate the storage associated with a bufferevent structure.
 
-  **Call shape [`bufferevent_free`](../../docs/core_catalog/bindings/net.lm2#L15670):**
+  **Call shape [`bufferevent_free`](../../docs/core_catalog/bindings/net.lm2#L16125):**
 
   ```lm2
   net\event\libevent\bufferevent_free(input_bufev)
@@ -705,17 +705,17 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-806)
 
-  Source: [bufferevent.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-296) · [LMX adapter: net.lm2:15665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15665) · [bufferevent.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-305) · [LMX adapter: net.lm2:15665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15665)
+  Source: [bufferevent.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-296) · [LMX adapter: net.lm2:16120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16120) · [bufferevent.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-305) · [LMX adapter: net.lm2:16120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16120)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c775bc31b21defff).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_get_base`](../../docs/core_catalog/bindings/net.lm2#L15579)
+- [`net\event\bufferevent_get_base`](../../docs/core_catalog/bindings/net.lm2#L16034)
 
   Return the event_base used by a bufferevent
 
-  **Call shape [`bufferevent_get_base`](../../docs/core_catalog/bindings/net.lm2#L15579):**
+  **Call shape [`bufferevent_get_base`](../../docs/core_catalog/bindings/net.lm2#L16034):**
 
   ```lm2
   net\event\libevent\bufferevent_get_base(input_bev)
@@ -723,19 +723,19 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-436)
 
-  Source: [bufferevent.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-270) · [LMX adapter: net.lm2:15573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15573) · [bufferevent.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-274) · [LMX adapter: net.lm2:15573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15573)
+  Source: [bufferevent.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-270) · [LMX adapter: net.lm2:16028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16028) · [bufferevent.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-274) · [LMX adapter: net.lm2:16028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16028)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b0b92b2fa37a2319).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_get_enabled`](../../docs/core_catalog/bindings/net.lm2#L15661)
+- [`net\event\bufferevent_get_enabled`](../../docs/core_catalog/bindings/net.lm2#L16116)
 
   Return the events that are enabled on a given bufferevent.
 
   **Result:** A combination of EV_READ | EV_WRITE
 
-  **Call shape [`bufferevent_get_enabled`](../../docs/core_catalog/bindings/net.lm2#L15661):**
+  **Call shape [`bufferevent_get_enabled`](../../docs/core_catalog/bindings/net.lm2#L16116):**
 
   ```lm2
   net\event\libevent\bufferevent_get_enabled(input_bufev)
@@ -743,19 +743,19 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-919)
 
-  Source: [bufferevent.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-476) · [LMX adapter: net.lm2:15654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15654) · [bufferevent.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-483) · [LMX adapter: net.lm2:15654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15654)
+  Source: [bufferevent.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-476) · [LMX adapter: net.lm2:16109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16109) · [bufferevent.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-483) · [LMX adapter: net.lm2:16109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16109)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_09ca7f1d93ba06fa).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_get_input`](../../docs/core_catalog/bindings/net.lm2#L15633)
+- [`net\event\bufferevent_get_input`](../../docs/core_catalog/bindings/net.lm2#L16088)
 
   Returns the input buffer.
 
   **Result:** the evbuffer object for the input buffer
 
-  **Call shape [`bufferevent_get_input`](../../docs/core_catalog/bindings/net.lm2#L15633):**
+  **Call shape [`bufferevent_get_input`](../../docs/core_catalog/bindings/net.lm2#L16088):**
 
   ```lm2
   net\event\libevent\bufferevent_get_input(input_bufev)
@@ -782,17 +782,17 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-424)
 
-  Source: [bufferevent.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-427) · [LMX adapter: net.lm2:15626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15626) · [bufferevent.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-437) · [LMX adapter: net.lm2:15626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15626)
+  Source: [bufferevent.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-427) · [LMX adapter: net.lm2:16081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16081) · [bufferevent.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-437) · [LMX adapter: net.lm2:16081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16081)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_145f0c07779ef50b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_get_max_single_read`](../../docs/core_catalog/bindings/net.lm2#L15510)
+- [`net\event\bufferevent_get_max_single_read`](../../docs/core_catalog/bindings/net.lm2#L15965)
 
   Get the current size limit for single read operation.
 
-  **Call shape [`bufferevent_get_max_single_read`](../../docs/core_catalog/bindings/net.lm2#L15510):**
+  **Call shape [`bufferevent_get_max_single_read`](../../docs/core_catalog/bindings/net.lm2#L15965):**
 
   ```lm2
   net\event\libevent\bufferevent_get_max_single_read(input_bev)
@@ -800,17 +800,17 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent_ratelim.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-883)
 
-  Source: [bufferevent.h:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-907) · [LMX adapter: net.lm2:15504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15504) · [bufferevent.h:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-909) · [LMX adapter: net.lm2:15504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15504)
+  Source: [bufferevent.h:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-907) · [LMX adapter: net.lm2:15959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15959) · [bufferevent.h:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-909) · [LMX adapter: net.lm2:15959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15959)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9ad3412f6cb97319).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_get_max_single_write`](../../docs/core_catalog/bindings/net.lm2#L15516)
+- [`net\event\bufferevent_get_max_single_write`](../../docs/core_catalog/bindings/net.lm2#L15971)
 
   Get the current size limit for single write operation.
 
-  **Call shape [`bufferevent_get_max_single_write`](../../docs/core_catalog/bindings/net.lm2#L15516):**
+  **Call shape [`bufferevent_get_max_single_write`](../../docs/core_catalog/bindings/net.lm2#L15971):**
 
   ```lm2
   net\event\libevent\bufferevent_get_max_single_write(input_bev)
@@ -818,15 +818,15 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent_ratelim.c:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-894)
 
-  Source: [bufferevent.h:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-911) · [LMX adapter: net.lm2:15504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15504) · [bufferevent.h:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-913) · [LMX adapter: net.lm2:15504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15504)
+  Source: [bufferevent.h:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-911) · [LMX adapter: net.lm2:15959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15959) · [bufferevent.h:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-913) · [LMX adapter: net.lm2:15959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15959)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cc42169eb1ca6d58).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_get_max_to_read`](../../docs/core_catalog/bindings/net.lm2#L15521)
+- [`net\event\bufferevent_get_max_to_read`](../../docs/core_catalog/bindings/net.lm2#L15976)
 
-  **Call shape [`bufferevent_get_max_to_read`](../../docs/core_catalog/bindings/net.lm2#L15521):**
+  **Call shape [`bufferevent_get_max_to_read`](../../docs/core_catalog/bindings/net.lm2#L15976):**
 
   ```lm2
   net\event\libevent\bufferevent_get_max_to_read(input_bev)
@@ -834,15 +834,15 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent_ratelim.c:905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-905)
 
-  Source: [bufferevent.h:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-933) · [LMX adapter: net.lm2:15504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15504)
+  Source: [bufferevent.h:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-933) · [LMX adapter: net.lm2:15959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15959)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_288c3718784a0513).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_get_max_to_write`](../../docs/core_catalog/bindings/net.lm2#L15526)
+- [`net\event\bufferevent_get_max_to_write`](../../docs/core_catalog/bindings/net.lm2#L15981)
 
-  **Call shape [`bufferevent_get_max_to_write`](../../docs/core_catalog/bindings/net.lm2#L15526):**
+  **Call shape [`bufferevent_get_max_to_write`](../../docs/core_catalog/bindings/net.lm2#L15981):**
 
   ```lm2
   net\event\libevent\bufferevent_get_max_to_write(input_bev)
@@ -850,35 +850,35 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent_ratelim.c:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-915)
 
-  Source: [bufferevent.h:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-935) · [LMX adapter: net.lm2:15504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15504)
+  Source: [bufferevent.h:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-935) · [LMX adapter: net.lm2:15959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15959)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2cc847475b14e168).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_get_openssl_error`](../../docs/core_catalog/bindings/net.lm2#L15589)
+- [`net\event\bufferevent_get_openssl_error`](../../docs/core_catalog/bindings/net.lm2#L16044)
 
   Return the most recent OpenSSL error reported on an SSL bufferevent.
 
-  **Call shape [`bufferevent_get_openssl_error`](../../docs/core_catalog/bindings/net.lm2#L15589):**
+  **Call shape [`bufferevent_get_openssl_error`](../../docs/core_catalog/bindings/net.lm2#L16044):**
 
   ```lm2
   net\event\libevent\bufferevent_get_openssl_error(input_bev)
   ```
 
-  Source: [bufferevent_ssl.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-124) · [LMX adapter: net.lm2:15583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15583) · [bufferevent_ssl.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-126) · [LMX adapter: net.lm2:15583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15583)
+  Source: [bufferevent_ssl.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-124) · [LMX adapter: net.lm2:16038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16038) · [bufferevent_ssl.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-126) · [LMX adapter: net.lm2:16038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16038)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6e5f080e43b1b99a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_get_output`](../../docs/core_catalog/bindings/net.lm2#L15640)
+- [`net\event\bufferevent_get_output`](../../docs/core_catalog/bindings/net.lm2#L16095)
 
   Returns the output buffer.
 
   **Result:** the evbuffer object for the output buffer
 
-  **Call shape [`bufferevent_get_output`](../../docs/core_catalog/bindings/net.lm2#L15640):**
+  **Call shape [`bufferevent_get_output`](../../docs/core_catalog/bindings/net.lm2#L16095):**
 
   ```lm2
   net\event\libevent\bufferevent_get_output(input_bufev)
@@ -896,17 +896,17 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-430)
 
-  Source: [bufferevent.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-439) · [LMX adapter: net.lm2:15626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15626) · [bufferevent.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-452) · [LMX adapter: net.lm2:15626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15626)
+  Source: [bufferevent.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-439) · [LMX adapter: net.lm2:16081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16081) · [bufferevent.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-452) · [LMX adapter: net.lm2:16081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16081)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c8f682a6417e9807).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_get_priority`](../../docs/core_catalog/bindings/net.lm2#L15227)
+- [`net\event\bufferevent_get_priority`](../../docs/core_catalog/bindings/net.lm2#L15682)
 
   Return the priority of a bufferevent.
 
-  **Call shape [`bufferevent_get_priority`](../../docs/core_catalog/bindings/net.lm2#L15227):**
+  **Call shape [`bufferevent_get_priority`](../../docs/core_catalog/bindings/net.lm2#L15682):**
 
   ```lm2
   net\event\libevent\bufferevent_get_priority(input_bufev)
@@ -921,17 +921,17 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-442)
 
-  Source: [bufferevent.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-288) · [LMX adapter: net.lm2:15221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15221) · [bufferevent.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-294) · [LMX adapter: net.lm2:15221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15221)
+  Source: [bufferevent.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-288) · [LMX adapter: net.lm2:15676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15676) · [bufferevent.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-294) · [LMX adapter: net.lm2:15676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15676)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_938ebc88556700c2).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_get_underlying`](../../docs/core_catalog/bindings/net.lm2#L15600)
+- [`net\event\bufferevent_get_underlying`](../../docs/core_catalog/bindings/net.lm2#L16055)
 
   Returns the underlying bufferevent associated with a bufferevent (if the bufferevent is a wrapper), or NULL if there is no underlying bufferevent.
 
-  **Call shape [`bufferevent_get_underlying`](../../docs/core_catalog/bindings/net.lm2#L15600):**
+  **Call shape [`bufferevent_get_underlying`](../../docs/core_catalog/bindings/net.lm2#L16055):**
 
   ```lm2
   net\event\libevent\bufferevent_get_underlying(input_bufev)
@@ -939,17 +939,17 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-929)
 
-  Source: [bufferevent.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-365) · [LMX adapter: net.lm2:15593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15593) · [bufferevent.h:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-370) · [LMX adapter: net.lm2:15593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15593)
+  Source: [bufferevent.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-365) · [LMX adapter: net.lm2:16048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16048) · [bufferevent.h:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-370) · [LMX adapter: net.lm2:16048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16048)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8c88fb34c150bcf1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_getcb`](../../docs/core_catalog/bindings/net.lm2#L11845)
+- [`net\event\bufferevent_getcb`](../../docs/core_catalog/bindings/net.lm2#L12323)
 
   Retrieves the callbacks for a bufferevent.
 
-  **Call shape [`bufferevent_getcb`](../../docs/core_catalog/bindings/net.lm2#L11845):**
+  **Call shape [`bufferevent_getcb`](../../docs/core_catalog/bindings/net.lm2#L12323):**
 
   ```lm2
   net\event\libevent\bufferevent_getcb(input_bufev input_readcb_ptr input_writecb_ptr input_eventcb_ptr input_cbarg_ptr)
@@ -964,17 +964,17 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-404)
 
-  Source: [bufferevent.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-327) · [LMX adapter: net.lm2:11828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11828) · [bufferevent.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-342) · [LMX adapter: net.lm2:11828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11828)
+  Source: [bufferevent.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-327) · [LMX adapter: net.lm2:12307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12307) · [bufferevent.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-342) · [LMX adapter: net.lm2:12307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12307)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ffccff559e52d5d3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_getfd`](../../docs/core_catalog/bindings/net.lm2#L15611)
+- [`net\event\bufferevent_getfd`](../../docs/core_catalog/bindings/net.lm2#L16066)
 
   Returns the file descriptor associated with a bufferevent, or -1 if no file descriptor is associated with the bufferevent.
 
-  **Call shape [`bufferevent_getfd`](../../docs/core_catalog/bindings/net.lm2#L15611):**
+  **Call shape [`bufferevent_getfd`](../../docs/core_catalog/bindings/net.lm2#L16066):**
 
   ```lm2
   net\event\libevent\bufferevent_getfd(input_bufev)
@@ -982,17 +982,17 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-880)
 
-  Source: [bufferevent.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-358) · [LMX adapter: net.lm2:15604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15604) · [bufferevent.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-363) · [LMX adapter: net.lm2:15604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15604)
+  Source: [bufferevent.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-358) · [LMX adapter: net.lm2:16059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16059) · [bufferevent.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-363) · [LMX adapter: net.lm2:16059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16059)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3f7450a88cd6114f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_incref`](../../docs/core_catalog/bindings/net.lm2#L15677)
+- [`net\event\bufferevent_incref`](../../docs/core_catalog/bindings/net.lm2#L16132)
 
   Public interface to manually increase the reference count of a bufferevent this is useful in situations where a user may reference the bufferevent somewhere else (unknown to libevent)
 
-  **Call shape [`bufferevent_incref`](../../docs/core_catalog/bindings/net.lm2#L15677):**
+  **Call shape [`bufferevent_incref`](../../docs/core_catalog/bindings/net.lm2#L16132):**
 
   ```lm2
   net\event\libevent\bufferevent_incref(input_bufev)
@@ -1000,17 +1000,17 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-815)
 
-  Source: [bufferevent.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-569) · [LMX adapter: net.lm2:15665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15665) · [bufferevent.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-578) · [LMX adapter: net.lm2:15665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15665)
+  Source: [bufferevent.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-569) · [LMX adapter: net.lm2:16120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16120) · [bufferevent.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-578) · [LMX adapter: net.lm2:16120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16120)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c0ec99ec19cb6454).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_lock`](../../docs/core_catalog/bindings/net.lm2#L15683)
+- [`net\event\bufferevent_lock`](../../docs/core_catalog/bindings/net.lm2#L16138)
 
   Acquire the lock on a bufferevent. Has no effect if locking was not enabled with BEV_OPT_THREADSAFE.
 
-  **Call shape [`bufferevent_lock`](../../docs/core_catalog/bindings/net.lm2#L15683):**
+  **Call shape [`bufferevent_lock`](../../docs/core_catalog/bindings/net.lm2#L16138):**
 
   ```lm2
   net\event\libevent\bufferevent_lock(input_bufev)
@@ -1026,20 +1026,20 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-1027)
 
-  Source: [bufferevent.c:1024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-1024) · [bufferevent.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-554) · [LMX adapter: net.lm2:15665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15665)
+  Source: [bufferevent.c:1024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-1024) · [bufferevent.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-554) · [LMX adapter: net.lm2:16120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16120)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f2aca39eb986df91).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L11243)
+- [`net\event\bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L11731)
 
   Create a new bufferevent for an fd.
 
   **Result:** a pointer to a newly allocated bufferevent struct, or NULL if an
   error occurred
 
-  **Call shape [`bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L11243):**
+  **Call shape [`bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L11731):**
 
   ```lm2
   net\event\libevent\bufferevent_new(input_fd input_readcb input_writecb input_errorcb input_cbarg)
@@ -1078,35 +1078,35 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent_sock.c:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-559)
 
-  Source: [bufferevent_compat.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=en#line-36) · [LMX adapter: net.lm2:11226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11226) · [bufferevent_compat.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=en#line-78) · [LMX adapter: net.lm2:11226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11226)
+  Source: [bufferevent_compat.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=en#line-36) · [LMX adapter: net.lm2:11715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11715) · [bufferevent_compat.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=en#line-78) · [LMX adapter: net.lm2:11715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11715)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b5c49ff44eb2cf5e).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_openssl_filter_new`](../../docs/core_catalog/bindings/net.lm2#L13664)
+- [`net\event\bufferevent_openssl_filter_new`](../../docs/core_catalog/bindings/net.lm2#L14126)
 
   Create a new SSL bufferevent to send its data over another bufferevent.
 
   **Result:** A new bufferevent on success, or NULL on failure
 
-  **Call shape [`bufferevent_openssl_filter_new`](../../docs/core_catalog/bindings/net.lm2#L13664):**
+  **Call shape [`bufferevent_openssl_filter_new`](../../docs/core_catalog/bindings/net.lm2#L14126):**
 
   ```lm2
   net\event\libevent\bufferevent_openssl_filter_new(input_base input_underlying input_ssl input_state input_options)
   ```
 
-  Source: [bufferevent_ssl.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-56) · [LMX adapter: net.lm2:13648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13648) · [bufferevent_ssl.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-69) · [LMX adapter: net.lm2:13648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13648)
+  Source: [bufferevent_ssl.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-56) · [LMX adapter: net.lm2:14110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14110) · [bufferevent_ssl.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-69) · [LMX adapter: net.lm2:14110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14110)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b4b139712bbbdbb8).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_openssl_get_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L15550)
+- [`net\event\bufferevent_openssl_get_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L16005)
 
   Control how to report dirty SSL shutdowns.
 
-  **Call shape [`bufferevent_openssl_get_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L15550):**
+  **Call shape [`bufferevent_openssl_get_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L16005):**
 
   ```lm2
   net\event\libevent\bufferevent_openssl_get_allow_dirty_shutdown(input_bev)
@@ -1130,65 +1130,65 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   </details>
 
-  Source: [bufferevent_ssl.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-93) · [LMX adapter: net.lm2:15544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15544) · [bufferevent_ssl.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-110) · [LMX adapter: net.lm2:15544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15544)
+  Source: [bufferevent_ssl.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-93) · [LMX adapter: net.lm2:15999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15999) · [bufferevent_ssl.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-110) · [LMX adapter: net.lm2:15999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15999)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_39a3f257e34dbd57).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_openssl_get_ssl`](../../docs/core_catalog/bindings/net.lm2#L15650)
+- [`net\event\bufferevent_openssl_get_ssl`](../../docs/core_catalog/bindings/net.lm2#L16105)
 
   Return the underlying openssl SSL * object for an SSL bufferevent.
 
-  **Call shape [`bufferevent_openssl_get_ssl`](../../docs/core_catalog/bindings/net.lm2#L15650):**
+  **Call shape [`bufferevent_openssl_get_ssl`](../../docs/core_catalog/bindings/net.lm2#L16105):**
 
   ```lm2
   net\event\libevent\bufferevent_openssl_get_ssl(input_bufev)
   ```
 
-  Source: [bufferevent_ssl.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-115) · [LMX adapter: net.lm2:15644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15644) · [bufferevent_ssl.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-118) · [LMX adapter: net.lm2:15644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15644)
+  Source: [bufferevent_ssl.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-115) · [LMX adapter: net.lm2:16099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16099) · [bufferevent_ssl.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-118) · [LMX adapter: net.lm2:16099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16099)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cb8dd7f1d0e8c25e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_openssl_set_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L11715)
+- [`net\event\bufferevent_openssl_set_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L12196)
 
-  **Call shape [`bufferevent_openssl_set_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L11715):**
+  **Call shape [`bufferevent_openssl_set_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L12196):**
 
   ```lm2
   net\event\libevent\bufferevent_openssl_set_allow_dirty_shutdown(input_bev input_allow_dirty_shutdown)
   ```
 
-  Source: [bufferevent_ssl.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-112) · [LMX adapter: net.lm2:11709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11709)
+  Source: [bufferevent_ssl.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-112) · [LMX adapter: net.lm2:12190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_706283a598bf318c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_openssl_socket_new`](../../docs/core_catalog/bindings/net.lm2#L13453)
+- [`net\event\bufferevent_openssl_socket_new`](../../docs/core_catalog/bindings/net.lm2#L13915)
 
   Create a new SSL bufferevent to send its data over an SSL * on a socket.
 
   **Result:** A new bufferevent on success, or NULL on failure.
 
-  **Call shape [`bufferevent_openssl_socket_new`](../../docs/core_catalog/bindings/net.lm2#L13453):**
+  **Call shape [`bufferevent_openssl_socket_new`](../../docs/core_catalog/bindings/net.lm2#L13915):**
 
   ```lm2
   net\event\libevent\bufferevent_openssl_socket_new(input_base input_fd input_ssl input_state input_options)
   ```
 
-  Source: [bufferevent_ssl.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-75) · [LMX adapter: net.lm2:13438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13438) · [bufferevent_ssl.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-87) · [LMX adapter: net.lm2:13438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13438)
+  Source: [bufferevent_ssl.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-75) · [LMX adapter: net.lm2:13900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13900) · [bufferevent_ssl.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-87) · [LMX adapter: net.lm2:13900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13900)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f7092a1ab731d29a).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_pair_get_partner`](../../docs/core_catalog/bindings/net.lm2#L15500)
+- [`net\event\bufferevent_pair_get_partner`](../../docs/core_catalog/bindings/net.lm2#L15955)
 
   Given one bufferevent returned by bufferevent_pair_new(), returns the other one if it still exists. Otherwise returns NULL.
 
-  **Call shape [`bufferevent_pair_get_partner`](../../docs/core_catalog/bindings/net.lm2#L15500):**
+  **Call shape [`bufferevent_pair_get_partner`](../../docs/core_catalog/bindings/net.lm2#L15955):**
 
   ```lm2
   net\event\libevent\bufferevent_pair_get_partner(input_bev)
@@ -1196,19 +1196,19 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent_pair.c:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_pair.c&lang=en#line-340)
 
-  Source: [bufferevent.h:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-744) · [LMX adapter: net.lm2:15493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15493) · [bufferevent.h:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-749) · [LMX adapter: net.lm2:15493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15493)
+  Source: [bufferevent.h:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-744) · [LMX adapter: net.lm2:15948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15948) · [bufferevent.h:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-749) · [LMX adapter: net.lm2:15948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15948)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6736d7c14271b3c2).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_pair_new`](../../docs/core_catalog/bindings/net.lm2#L13572)
+- [`net\event\bufferevent_pair_new`](../../docs/core_catalog/bindings/net.lm2#L14034)
 
   Allocate a pair of linked bufferevents. The bufferevents behave as would two bufferevent_sock instances connected to opposite ends of a socketpair(), except that no internal socketpair is allocated.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`bufferevent_pair_new`](../../docs/core_catalog/bindings/net.lm2#L13572):**
+  **Call shape [`bufferevent_pair_new`](../../docs/core_catalog/bindings/net.lm2#L14034):**
 
   ```lm2
   net\event\libevent\bufferevent_pair_new(input_base input_options input_pair)
@@ -1216,19 +1216,19 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent_pair.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_pair.c&lang=en#line-115)
 
-  Source: [bufferevent.h:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-730) · [LMX adapter: net.lm2:13560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13560) · [bufferevent.h:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-741) · [LMX adapter: net.lm2:13560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13560)
+  Source: [bufferevent.h:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-730) · [LMX adapter: net.lm2:14022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14022) · [bufferevent.h:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-741) · [LMX adapter: net.lm2:14022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14022)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d20dd404394b1e79).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_priority_set`](../../docs/core_catalog/bindings/net.lm2#L11728)
+- [`net\event\bufferevent_priority_set`](../../docs/core_catalog/bindings/net.lm2#L12209)
 
   Assign a priority to a bufferevent.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`bufferevent_priority_set`](../../docs/core_catalog/bindings/net.lm2#L11728):**
+  **Call shape [`bufferevent_priority_set`](../../docs/core_catalog/bindings/net.lm2#L12209):**
 
   ```lm2
   net\event\libevent\bufferevent_priority_set(input_bufev input_pri)
@@ -1245,19 +1245,19 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent_sock.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-654)
 
-  Source: [bufferevent_sock.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-652) · [bufferevent.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-276) · [LMX adapter: net.lm2:11719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11719)
+  Source: [bufferevent_sock.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-652) · [bufferevent.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-276) · [LMX adapter: net.lm2:12200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12200)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eeec07cfb0a8e9e3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_read`](../../docs/core_catalog/bindings/net.lm2#L11823)
+- [`net\event\bufferevent_read`](../../docs/core_catalog/bindings/net.lm2#L12302)
 
   Read data from a bufferevent buffer.
 
   **Result:** the amount of data read, in bytes.
 
-  **Call shape [`bufferevent_read`](../../docs/core_catalog/bindings/net.lm2#L11823):**
+  **Call shape [`bufferevent_read`](../../docs/core_catalog/bindings/net.lm2#L12302):**
 
   ```lm2
   net\event\libevent\bufferevent_read(input_bufev input_data input_size)
@@ -1272,19 +1272,19 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-470)
 
-  Source: [bufferevent.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-403) · [LMX adapter: net.lm2:11812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11812) · [bufferevent.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-414) · [LMX adapter: net.lm2:11812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11812)
+  Source: [bufferevent.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-403) · [LMX adapter: net.lm2:12291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12291) · [bufferevent.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-414) · [LMX adapter: net.lm2:12291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12291)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_32316a48b363b8eb).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_read_buffer`](../../docs/core_catalog/bindings/net.lm2#L11920)
+- [`net\event\bufferevent_read_buffer`](../../docs/core_catalog/bindings/net.lm2#L12397)
 
   Read data from a bufferevent buffer into an evbuffer. This avoids memory copies.
 
   **Result:** 0 if successful, or -1 if an error occurred.
 
-  **Call shape [`bufferevent_read_buffer`](../../docs/core_catalog/bindings/net.lm2#L11920):**
+  **Call shape [`bufferevent_read_buffer`](../../docs/core_catalog/bindings/net.lm2#L12397):**
 
   ```lm2
   net\event\libevent\bufferevent_read_buffer(input_bufev input_buf)
@@ -1292,17 +1292,17 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-476)
 
-  Source: [bufferevent.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-416) · [LMX adapter: net.lm2:11911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11911) · [bufferevent.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-425) · [LMX adapter: net.lm2:11911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11911)
+  Source: [bufferevent.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-416) · [LMX adapter: net.lm2:12388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12388) · [bufferevent.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-425) · [LMX adapter: net.lm2:12388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12388)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5065598a6f4c2f37).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_set_max_single_read`](../../docs/core_catalog/bindings/net.lm2#L12062)
+- [`net\event\bufferevent_set_max_single_read`](../../docs/core_catalog/bindings/net.lm2#L12537)
 
   Set the size limit for single read operation.
 
-  **Call shape [`bufferevent_set_max_single_read`](../../docs/core_catalog/bindings/net.lm2#L12062):**
+  **Call shape [`bufferevent_set_max_single_read`](../../docs/core_catalog/bindings/net.lm2#L12537):**
 
   ```lm2
   net\event\libevent\bufferevent_set_max_single_read(input_bev input_size)
@@ -1319,17 +1319,17 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent_ratelim.c:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-855)
 
-  Source: [bufferevent.h:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-887) · [LMX adapter: net.lm2:12054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12054) · [bufferevent.h:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-895) · [LMX adapter: net.lm2:12054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12054)
+  Source: [bufferevent.h:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-887) · [LMX adapter: net.lm2:12529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12529) · [bufferevent.h:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-895) · [LMX adapter: net.lm2:12529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12529)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_52506e8a1ad8b7a1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_set_max_single_write`](../../docs/core_catalog/bindings/net.lm2#L12069)
+- [`net\event\bufferevent_set_max_single_write`](../../docs/core_catalog/bindings/net.lm2#L12544)
 
   Set the size limit for single write operation.
 
-  **Call shape [`bufferevent_set_max_single_write`](../../docs/core_catalog/bindings/net.lm2#L12069):**
+  **Call shape [`bufferevent_set_max_single_write`](../../docs/core_catalog/bindings/net.lm2#L12544):**
 
   ```lm2
   net\event\libevent\bufferevent_set_max_single_write(input_bev input_size)
@@ -1346,17 +1346,17 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent_ratelim.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-869)
 
-  Source: [bufferevent.h:897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-897) · [LMX adapter: net.lm2:12054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12054) · [bufferevent.h:905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-905) · [LMX adapter: net.lm2:12054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12054)
+  Source: [bufferevent.h:897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-897) · [LMX adapter: net.lm2:12529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12529) · [bufferevent.h:905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-905) · [LMX adapter: net.lm2:12529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12529)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_30e01e461c606b03).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_set_timeouts`](../../docs/core_catalog/bindings/net.lm2#L11876)
+- [`net\event\bufferevent_set_timeouts`](../../docs/core_catalog/bindings/net.lm2#L12353)
 
   Set the read and write timeout for a bufferevent.
 
-  **Call shape [`bufferevent_set_timeouts`](../../docs/core_catalog/bindings/net.lm2#L11876):**
+  **Call shape [`bufferevent_set_timeouts`](../../docs/core_catalog/bindings/net.lm2#L12353):**
 
   ```lm2
   net\event\libevent\bufferevent_set_timeouts(input_bufev input_timeout_read input_timeout_write)
@@ -1388,17 +1388,17 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-506)
 
-  Source: [bufferevent.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-485) · [LMX adapter: net.lm2:11866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11866) · [bufferevent.h:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-512) · [LMX adapter: net.lm2:11866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11866)
+  Source: [bufferevent.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-485) · [LMX adapter: net.lm2:12344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12344) · [bufferevent.h:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-512) · [LMX adapter: net.lm2:12344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12344)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d86936f97c63cd68).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_setcb`](../../docs/core_catalog/bindings/net.lm2#L11635)
+- [`net\event\bufferevent_setcb`](../../docs/core_catalog/bindings/net.lm2#L12117)
 
   Changes the callbacks for a bufferevent.
 
-  **Call shape [`bufferevent_setcb`](../../docs/core_catalog/bindings/net.lm2#L11635):**
+  **Call shape [`bufferevent_setcb`](../../docs/core_catalog/bindings/net.lm2#L12117):**
 
   ```lm2
   net\event\libevent\bufferevent_setcb(input_bufev input_readcb input_writecb input_eventcb input_cbarg)
@@ -1413,17 +1413,17 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-389)
 
-  Source: [bufferevent.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-308) · [LMX adapter: net.lm2:11620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11620) · [bufferevent.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-323) · [LMX adapter: net.lm2:11620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11620)
+  Source: [bufferevent.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-308) · [LMX adapter: net.lm2:12103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12103) · [bufferevent.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-323) · [LMX adapter: net.lm2:12103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12103)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e2ca9b661a28719e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_setfd`](../../docs/core_catalog/bindings/net.lm2#L11704)
+- [`net\event\bufferevent_setfd`](../../docs/core_catalog/bindings/net.lm2#L12185)
 
   Changes the file descriptor on which the bufferevent operates. Not supported for all bufferevent types.
 
-  **Call shape [`bufferevent_setfd`](../../docs/core_catalog/bindings/net.lm2#L11704):**
+  **Call shape [`bufferevent_setfd`](../../docs/core_catalog/bindings/net.lm2#L12185):**
 
   ```lm2
   net\event\libevent\bufferevent_setfd(input_bufev input_fd)
@@ -1431,17 +1431,17 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-865)
 
-  Source: [bufferevent.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-348) · [LMX adapter: net.lm2:11696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11696) · [bufferevent.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-356) · [LMX adapter: net.lm2:11696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11696)
+  Source: [bufferevent.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-348) · [LMX adapter: net.lm2:12177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12177) · [bufferevent.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-356) · [LMX adapter: net.lm2:12177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12177)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5075b5a423cec1ec).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_settimeout`](../../docs/core_catalog/bindings/net.lm2#L11742)
+- [`net\event\bufferevent_settimeout`](../../docs/core_catalog/bindings/net.lm2#L12222)
 
   Set the read and write timeout for a buffered event.
 
-  **Call shape [`bufferevent_settimeout`](../../docs/core_catalog/bindings/net.lm2#L11742):**
+  **Call shape [`bufferevent_settimeout`](../../docs/core_catalog/bindings/net.lm2#L12222):**
 
   ```lm2
   net\event\libevent\bufferevent_settimeout(input_bufev input_timeout_read input_timeout_write)
@@ -1456,19 +1456,19 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-533)
 
-  Source: [bufferevent.c:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-531) · [bufferevent_compat.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=en#line-82) · [LMX adapter: net.lm2:11733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11733)
+  Source: [bufferevent.c:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-531) · [bufferevent_compat.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=en#line-82) · [LMX adapter: net.lm2:12214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12214)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_257869a5b452b88e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L11861)
+- [`net\event\bufferevent_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L12339)
 
   Launch a connect() attempt with a socket-based bufferevent.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`bufferevent_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L11861):**
+  **Call shape [`bufferevent_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L12339):**
 
   ```lm2
   net\event\libevent\bufferevent_socket_connect(input_arg1 input_arg2 input_arg3)
@@ -1491,13 +1491,13 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent_sock.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-384)
 
-  Source: [bufferevent.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-192) · [LMX adapter: net.lm2:11850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11850) · [bufferevent.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-212) · [LMX adapter: net.lm2:11850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11850)
+  Source: [bufferevent.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-192) · [LMX adapter: net.lm2:12328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12328) · [bufferevent.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-212) · [LMX adapter: net.lm2:12328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12328)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8e11c81fc875ce47).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_socket_connect_hostname`](../../docs/core_catalog/bindings/net.lm2#L11950)
+- [`net\event\bufferevent_socket_connect_hostname`](../../docs/core_catalog/bindings/net.lm2#L12427)
 
   Resolve the hostname 'hostname' and connect to it as with bufferevent_socket_connect().
 
@@ -1514,7 +1514,7 @@ Input and output buffers are serviced through readiness events and callbacks.
   may block while it waits for a DNS response.	 This is probably not
   what you want.
 
-  **Call shape [`bufferevent_socket_connect_hostname`](../../docs/core_catalog/bindings/net.lm2#L11950):**
+  **Call shape [`bufferevent_socket_connect_hostname`](../../docs/core_catalog/bindings/net.lm2#L12427):**
 
   ```lm2
   net\event\libevent\bufferevent_socket_connect_hostname(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1522,20 +1522,20 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent_sock.c:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-501)
 
-  Source: [bufferevent.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-215) · [LMX adapter: net.lm2:11933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11933) · [bufferevent.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-242) · [LMX adapter: net.lm2:11933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11933)
+  Source: [bufferevent.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-215) · [LMX adapter: net.lm2:12410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12410) · [bufferevent.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-242) · [LMX adapter: net.lm2:12410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12410)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_af1c99d06144c004).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_socket_new`](../../docs/core_catalog/bindings/net.lm2#L13413)
+- [`net\event\bufferevent_socket_new`](../../docs/core_catalog/bindings/net.lm2#L13875)
 
   Create a new socket bufferevent over an existing socket.
 
   **Result:** a pointer to a newly allocated bufferevent struct, or NULL if an
   error occurred
 
-  **Call shape [`bufferevent_socket_new`](../../docs/core_catalog/bindings/net.lm2#L13413):**
+  **Call shape [`bufferevent_socket_new`](../../docs/core_catalog/bindings/net.lm2#L13875):**
 
   ```lm2
   net\event\libevent\bufferevent_socket_new(input_base input_fd input_options)
@@ -1550,33 +1550,33 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent_sock.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-348)
 
-  Source: [bufferevent.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-176) · [LMX adapter: net.lm2:13400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13400) · [bufferevent.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-190) · [LMX adapter: net.lm2:13400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13400)
+  Source: [bufferevent.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-176) · [LMX adapter: net.lm2:13862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13862) · [bufferevent.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-190) · [LMX adapter: net.lm2:13862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13862)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_51690e70e7eca968).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L15569)
+- [`net\event\bufferevent_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L16024)
 
   Tells a bufferevent to begin SSL renegotiation.
 
-  **Call shape [`bufferevent_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L15569):**
+  **Call shape [`bufferevent_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L16024):**
 
   ```lm2
   net\event\libevent\bufferevent_ssl_renegotiate(input_bev)
   ```
 
-  Source: [bufferevent_ssl.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-120) · [LMX adapter: net.lm2:15544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15544) · [bufferevent_ssl.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-122) · [LMX adapter: net.lm2:15544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15544)
+  Source: [bufferevent_ssl.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-120) · [LMX adapter: net.lm2:15999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15999) · [bufferevent_ssl.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-122) · [LMX adapter: net.lm2:15999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15999)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4c97194268e08c2e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_trigger`](../../docs/core_catalog/bindings/net.lm2#L12002)
+- [`net\event\bufferevent_trigger`](../../docs/core_catalog/bindings/net.lm2#L12479)
 
   Triggers bufferevent data callbacks.
 
-  **Call shape [`bufferevent_trigger`](../../docs/core_catalog/bindings/net.lm2#L12002):**
+  **Call shape [`bufferevent_trigger`](../../docs/core_catalog/bindings/net.lm2#L12479):**
 
   ```lm2
   net\event\libevent\bufferevent_trigger(input_bufev input_iotype input_options)
@@ -1593,17 +1593,17 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-277)
 
-  Source: [bufferevent.h:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-637) · [LMX adapter: net.lm2:11993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11993) · [bufferevent.h:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-649) · [LMX adapter: net.lm2:11993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11993)
+  Source: [bufferevent.h:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-637) · [LMX adapter: net.lm2:12470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12470) · [bufferevent.h:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-649) · [LMX adapter: net.lm2:12470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12470)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_142aef84ecf6949d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_trigger_event`](../../docs/core_catalog/bindings/net.lm2#L12015)
+- [`net\event\bufferevent_trigger_event`](../../docs/core_catalog/bindings/net.lm2#L12492)
 
   Triggers the bufferevent event callback.
 
-  **Call shape [`bufferevent_trigger_event`](../../docs/core_catalog/bindings/net.lm2#L12015):**
+  **Call shape [`bufferevent_trigger_event`](../../docs/core_catalog/bindings/net.lm2#L12492):**
 
   ```lm2
   net\event\libevent\bufferevent_trigger_event(input_bufev input_what input_options)
@@ -1618,17 +1618,17 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-301)
 
-  Source: [bufferevent.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-652) · [LMX adapter: net.lm2:12006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12006) · [bufferevent.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-662) · [LMX adapter: net.lm2:12006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12006)
+  Source: [bufferevent.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-652) · [LMX adapter: net.lm2:12483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12483) · [bufferevent.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-662) · [LMX adapter: net.lm2:12483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12483)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_492b387935babc8f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_unlock`](../../docs/core_catalog/bindings/net.lm2#L15689)
+- [`net\event\bufferevent_unlock`](../../docs/core_catalog/bindings/net.lm2#L16144)
 
   Release the lock on a bufferevent. Has no effect if locking was not enabled with BEV_OPT_THREADSAFE.
 
-  **Call shape [`bufferevent_unlock`](../../docs/core_catalog/bindings/net.lm2#L15689):**
+  **Call shape [`bufferevent_unlock`](../../docs/core_catalog/bindings/net.lm2#L16144):**
 
   ```lm2
   net\event\libevent\bufferevent_unlock(input_bufev)
@@ -1636,19 +1636,19 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:1033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-1033)
 
-  Source: [bufferevent.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-561) · [LMX adapter: net.lm2:15665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15665) · [bufferevent.h:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-566) · [LMX adapter: net.lm2:15665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15665)
+  Source: [bufferevent.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-561) · [LMX adapter: net.lm2:16120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16120) · [bufferevent.h:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-566) · [LMX adapter: net.lm2:16120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16120)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_47ed4d90ae9b532c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_write`](../../docs/core_catalog/bindings/net.lm2#L11673)
+- [`net\event\bufferevent_write`](../../docs/core_catalog/bindings/net.lm2#L12154)
 
   Write data to a bufferevent buffer.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`bufferevent_write`](../../docs/core_catalog/bindings/net.lm2#L11673):**
+  **Call shape [`bufferevent_write`](../../docs/core_catalog/bindings/net.lm2#L12154):**
 
   ```lm2
   net\event\libevent\bufferevent_write(input_bufev input_data input_size)
@@ -1667,19 +1667,19 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-452)
 
-  Source: [bufferevent.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-372) · [LMX adapter: net.lm2:11662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11662) · [bufferevent.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-386) · [LMX adapter: net.lm2:11662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11662)
+  Source: [bufferevent.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-372) · [LMX adapter: net.lm2:12143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12143) · [bufferevent.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-386) · [LMX adapter: net.lm2:12143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12143)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_764036394060779f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\bufferevent_write_buffer`](../../docs/core_catalog/bindings/net.lm2#L11928)
+- [`net\event\bufferevent_write_buffer`](../../docs/core_catalog/bindings/net.lm2#L12405)
 
   Write data from an evbuffer to a bufferevent buffer. The evbuffer is being drained as a result.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`bufferevent_write_buffer`](../../docs/core_catalog/bindings/net.lm2#L11928):**
+  **Call shape [`bufferevent_write_buffer`](../../docs/core_catalog/bindings/net.lm2#L12405):**
 
   ```lm2
   net\event\libevent\bufferevent_write_buffer(input_bufev input_buf)
@@ -1694,7 +1694,7 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   **C implementation:** [bufferevent.c:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-461)
 
-  Source: [bufferevent.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-390) · [LMX adapter: net.lm2:11911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11911) · [bufferevent.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-400) · [LMX adapter: net.lm2:11911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11911)
+  Source: [bufferevent.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-390) · [LMX adapter: net.lm2:12388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12388) · [bufferevent.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-400) · [LMX adapter: net.lm2:12388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12388)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_34adc39941e45758).
 
@@ -1714,13 +1714,13 @@ Data is appended and consumed from the front; some operations use accessible reg
 | `pos`, `ptr`, `position`, `how`, `start`, `end`, `at_front` | Pos/start/end bounds search or copying. Ptr_set adjusts ptr by position bytes according to how. At_front selects the front or back for freeze/unfreeze. |
 | `n_read_out`, `eol_len_out`, `eol_style`, `fmt`, `varargs`, `ap`, `tag` | Readln returns line length through n_read_out; search_eol returns terminator length through eol_len_out. Eol_style selects line endings. Fmt and its arguments specify text; tag labels the serialized data buffer. |
 
-- [`net\event\evbuffer_add`](../../docs/core_catalog/bindings/net.lm2#L12159)
+- [`net\event\evbuffer_add`](../../docs/core_catalog/bindings/net.lm2#L12633)
 
   Append data to the end of an evbuffer.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`evbuffer_add`](../../docs/core_catalog/bindings/net.lm2#L12159):**
+  **Call shape [`evbuffer_add`](../../docs/core_catalog/bindings/net.lm2#L12633):**
 
   ```lm2
   net\event\libevent\evbuffer_add(input_buf input_data input_datlen)
@@ -1735,19 +1735,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:1735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1735)
 
-  Source: [buffer.c:1732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1732) · [buffer.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-327) · [LMX adapter: net.lm2:12148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12148)
+  Source: [buffer.c:1732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1732) · [buffer.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-327) · [LMX adapter: net.lm2:12622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12622)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b0e425fd988ccb6a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_add_buffer`](../../docs/core_catalog/bindings/net.lm2#L15809)
+- [`net\event\evbuffer_add_buffer`](../../docs/core_catalog/bindings/net.lm2#L16262)
 
   Move all data from one evbuffer into another evbuffer.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`evbuffer_add_buffer`](../../docs/core_catalog/bindings/net.lm2#L15809):**
+  **Call shape [`evbuffer_add_buffer`](../../docs/core_catalog/bindings/net.lm2#L16262):**
 
   ```lm2
   net\event\libevent\evbuffer_add_buffer(input_outbuf input_inbuf)
@@ -1765,19 +1765,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-966)
 
-  Source: [buffer.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-441) · [LMX adapter: net.lm2:15800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15800) · [buffer.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-454) · [LMX adapter: net.lm2:15800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15800)
+  Source: [buffer.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-441) · [LMX adapter: net.lm2:16254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16254) · [buffer.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-454) · [LMX adapter: net.lm2:16254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16254)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7802a076827cbab9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_add_buffer_reference`](../../docs/core_catalog/bindings/net.lm2#L15817)
+- [`net\event\evbuffer_add_buffer_reference`](../../docs/core_catalog/bindings/net.lm2#L16270)
 
   Copy data from one evbuffer into another evbuffer.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`evbuffer_add_buffer_reference`](../../docs/core_catalog/bindings/net.lm2#L15817):**
+  **Call shape [`evbuffer_add_buffer_reference`](../../docs/core_catalog/bindings/net.lm2#L16270):**
 
   ```lm2
   net\event\libevent\evbuffer_add_buffer_reference(input_outbuf input_inbuf)
@@ -1796,19 +1796,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:1012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1012)
 
-  Source: [buffer.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-456) · [LMX adapter: net.lm2:15800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15800) · [buffer.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-470) · [LMX adapter: net.lm2:15800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15800)
+  Source: [buffer.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-456) · [LMX adapter: net.lm2:16254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16254) · [buffer.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-470) · [LMX adapter: net.lm2:16254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16254)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2d9b4a1cbd5ad969).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_add_cb`](../../docs/core_catalog/bindings/net.lm2#L12486)
+- [`net\event\evbuffer_add_cb`](../../docs/core_catalog/bindings/net.lm2#L12959)
 
   Add a new callback to an evbuffer.
 
   **Result:** a handle to the callback on success, or NULL on failure.
 
-  **Call shape [`evbuffer_add_cb`](../../docs/core_catalog/bindings/net.lm2#L12486):**
+  **Call shape [`evbuffer_add_cb`](../../docs/core_catalog/bindings/net.lm2#L12959):**
 
   ```lm2
   net\event\libevent\evbuffer_add_cb(input_buffer input_cb input_cbarg)
@@ -1824,19 +1824,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:3339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3339)
 
-  Source: [buffer.h:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-895) · [LMX adapter: net.lm2:12474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12474) · [buffer.h:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-907) · [LMX adapter: net.lm2:12474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12474)
+  Source: [buffer.h:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-895) · [LMX adapter: net.lm2:12947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12947) · [buffer.h:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-907) · [LMX adapter: net.lm2:12947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12947)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1d1e1a9cfb4eee91).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_add_file`](../../docs/core_catalog/bindings/net.lm2#L12607)
+- [`net\event\evbuffer_add_file`](../../docs/core_catalog/bindings/net.lm2#L13079)
 
   Copy data from a file into the evbuffer for writing to a socket.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`evbuffer_add_file`](../../docs/core_catalog/bindings/net.lm2#L12607):**
+  **Call shape [`evbuffer_add_file`](../../docs/core_catalog/bindings/net.lm2#L13079):**
 
   ```lm2
   net\event\libevent\evbuffer_add_file(input_outbuf input_fd input_offset input_length)
@@ -1862,19 +1862,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:3301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3301)
 
-  Source: [buffer.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-502) · [LMX adapter: net.lm2:12593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12593) · [buffer.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-527) · [LMX adapter: net.lm2:12593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12593)
+  Source: [buffer.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-502) · [LMX adapter: net.lm2:13066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13066) · [buffer.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-527) · [LMX adapter: net.lm2:13066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13066)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_624540f1d381286f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_add_file_segment`](../../docs/core_catalog/bindings/net.lm2#L12796)
+- [`net\event\evbuffer_add_file_segment`](../../docs/core_catalog/bindings/net.lm2#L13267)
 
   Insert some or all of an evbuffer_file_segment at the end of an evbuffer
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`evbuffer_add_file_segment`](../../docs/core_catalog/bindings/net.lm2#L12796):**
+  **Call shape [`evbuffer_add_file_segment`](../../docs/core_catalog/bindings/net.lm2#L13267):**
 
   ```lm2
   net\event\libevent\evbuffer_add_file_segment(input_buf input_seg input_offset input_length)
@@ -1900,19 +1900,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:3199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3199)
 
-  Source: [buffer.h:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-623) · [LMX adapter: net.lm2:12783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12783) · [buffer.h:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-646) · [LMX adapter: net.lm2:12783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12783)
+  Source: [buffer.h:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-623) · [LMX adapter: net.lm2:13255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13255) · [buffer.h:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-646) · [LMX adapter: net.lm2:13255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13255)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f66bed401731c3e7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_add_iovec`](../../docs/core_catalog/bindings/net.lm2#L12827)
+- [`net\event\evbuffer_add_iovec`](../../docs/core_catalog/bindings/net.lm2#L13298)
 
   Append data from 1 or more iovec's to an evbuffer
 
   **Result:** the number of bytes successfully written to the output buffer.
 
-  **Call shape [`evbuffer_add_iovec`](../../docs/core_catalog/bindings/net.lm2#L12827):**
+  **Call shape [`evbuffer_add_iovec`](../../docs/core_catalog/bindings/net.lm2#L13298):**
 
   ```lm2
   net\event\libevent\evbuffer_add_iovec(input_buffer input_vec input_n_vec)
@@ -1930,7 +1930,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-635)
 
-  Source: [buffer.h:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1057) · [LMX adapter: net.lm2:12816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12816) · [buffer.h:1071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1071) · [LMX adapter: net.lm2:12816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12816)
+  Source: [buffer.h:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1057) · [LMX adapter: net.lm2:13287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13287) · [buffer.h:1071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1071) · [LMX adapter: net.lm2:13287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13287)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4847650a7e057a14).
 
@@ -1963,13 +1963,13 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_add_reference`](../../docs/core_catalog/bindings/net.lm2#L12195)
+- [`net\event\evbuffer_add_reference`](../../docs/core_catalog/bindings/net.lm2#L12669)
 
   Reference memory into an evbuffer without copying.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`evbuffer_add_reference`](../../docs/core_catalog/bindings/net.lm2#L12195):**
+  **Call shape [`evbuffer_add_reference`](../../docs/core_catalog/bindings/net.lm2#L12669):**
 
   ```lm2
   net\event\libevent\evbuffer_add_reference(input_outbuf input_data input_datlen input_cleanupfn input_cleanupfn_arg)
@@ -1986,19 +1986,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:2926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2926)
 
-  Source: [buffer.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-482) · [LMX adapter: net.lm2:12179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12179) · [buffer.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-498) · [LMX adapter: net.lm2:12179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12179)
+  Source: [buffer.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-482) · [LMX adapter: net.lm2:12653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12653) · [buffer.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-498) · [LMX adapter: net.lm2:12653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12653)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_705c425142cd951b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_add_vprintf`](../../docs/core_catalog/bindings/net.lm2#L12127)
+- [`net\event\evbuffer_add_vprintf`](../../docs/core_catalog/bindings/net.lm2#L12601)
 
   Append a va_list formatted string to the end of an evbuffer.
 
   **Result:** The number of bytes added if successful, or -1 if an error occurred.
 
-  **Call shape [`evbuffer_add_vprintf`](../../docs/core_catalog/bindings/net.lm2#L12127):**
+  **Call shape [`evbuffer_add_vprintf`](../../docs/core_catalog/bindings/net.lm2#L12601):**
 
   ```lm2
   net\event\libevent\evbuffer_add_vprintf(input_buf input_fmt input_ap)
@@ -2006,19 +2006,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:2849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2849)
 
-  Source: [buffer.h:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-668) · [LMX adapter: net.lm2:12116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12116) · [buffer.h:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-677) · [LMX adapter: net.lm2:12116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12116)
+  Source: [buffer.h:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-668) · [LMX adapter: net.lm2:12590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12590) · [buffer.h:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-677) · [LMX adapter: net.lm2:12590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12590)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b99905c032e28617).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_cb_clear_flags`](../../docs/core_catalog/bindings/net.lm2#L12769)
+- [`net\event\evbuffer_cb_clear_flags`](../../docs/core_catalog/bindings/net.lm2#L13241)
 
   Change the flags that are set for a callback on a buffer by removing some
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`evbuffer_cb_clear_flags`](../../docs/core_catalog/bindings/net.lm2#L12769):**
+  **Call shape [`evbuffer_cb_clear_flags`](../../docs/core_catalog/bindings/net.lm2#L13241):**
 
   ```lm2
   net\event\libevent\evbuffer_cb_clear_flags(input_buffer input_cb input_flags)
@@ -2026,19 +2026,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:3394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3394)
 
-  Source: [buffer.h:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-948) · [LMX adapter: net.lm2:12758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12758) · [buffer.h:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-956) · [LMX adapter: net.lm2:12758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12758)
+  Source: [buffer.h:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-948) · [LMX adapter: net.lm2:13230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13230) · [buffer.h:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-956) · [LMX adapter: net.lm2:13230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13230)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b8017abb69869fec).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_cb_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12778)
+- [`net\event\evbuffer_cb_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13250)
 
   Change the flags that are set for a callback on a buffer by adding more.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`evbuffer_cb_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12778):**
+  **Call shape [`evbuffer_cb_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13250):**
 
   ```lm2
   net\event\libevent\evbuffer_cb_set_flags(input_buffer input_cb input_flags)
@@ -2046,19 +2046,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:3382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3382)
 
-  Source: [buffer.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-937) · [LMX adapter: net.lm2:12758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12758) · [buffer.h:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-945) · [LMX adapter: net.lm2:12758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12758)
+  Source: [buffer.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-937) · [LMX adapter: net.lm2:13230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13230) · [buffer.h:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-945) · [LMX adapter: net.lm2:13230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13230)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0f0d9298e468b4eb).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_clear_flags`](../../docs/core_catalog/bindings/net.lm2#L12436)
+- [`net\event\evbuffer_clear_flags`](../../docs/core_catalog/bindings/net.lm2#L12909)
 
   Change the flags that are set for an evbuffer by removing some.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`evbuffer_clear_flags`](../../docs/core_catalog/bindings/net.lm2#L12436):**
+  **Call shape [`evbuffer_clear_flags`](../../docs/core_catalog/bindings/net.lm2#L12909):**
 
   ```lm2
   net\event\libevent\evbuffer_clear_flags(input_buf input_flags)
@@ -2066,19 +2066,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-387)
 
-  Source: [buffer.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-217) · [LMX adapter: net.lm2:12427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12427) · [buffer.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-225) · [LMX adapter: net.lm2:12427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12427)
+  Source: [buffer.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-217) · [LMX adapter: net.lm2:12900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12900) · [buffer.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-225) · [LMX adapter: net.lm2:12900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12900)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8c934c0bbb0246b6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_commit_space`](../../docs/core_catalog/bindings/net.lm2#L12812)
+- [`net\event\evbuffer_commit_space`](../../docs/core_catalog/bindings/net.lm2#L13283)
 
   Commits previously reserved space.
 
   **Result:** 0 on success, -1 on error
 
-  **Call shape [`evbuffer_commit_space`](../../docs/core_catalog/bindings/net.lm2#L12812):**
+  **Call shape [`evbuffer_commit_space`](../../docs/core_catalog/bindings/net.lm2#L13283):**
 
   ```lm2
   net\event\libevent\evbuffer_commit_space(input_buf input_vec input_n_vecs)
@@ -2105,19 +2105,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-724)
 
-  Source: [buffer.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-302) · [LMX adapter: net.lm2:12801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12801) · [buffer.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-324) · [LMX adapter: net.lm2:12801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12801)
+  Source: [buffer.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-302) · [LMX adapter: net.lm2:13272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13272) · [buffer.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-324) · [LMX adapter: net.lm2:13272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13272)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1237d10fcae842ab).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_copyout`](../../docs/core_catalog/bindings/net.lm2#L12652)
+- [`net\event\evbuffer_copyout`](../../docs/core_catalog/bindings/net.lm2#L13124)
 
   Read data from an evbuffer, and leave the buffer unchanged.
 
   **Result:** the number of bytes read, or -1 if we can't drain the buffer.
 
-  **Call shape [`evbuffer_copyout`](../../docs/core_catalog/bindings/net.lm2#L12652):**
+  **Call shape [`evbuffer_copyout`](../../docs/core_catalog/bindings/net.lm2#L13124):**
 
   ```lm2
   net\event\libevent\evbuffer_copyout(input_buf input_data_out input_datlen)
@@ -2133,19 +2133,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1189)
 
-  Source: [buffer.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-353) · [LMX adapter: net.lm2:12641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12641) · [buffer.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-365) · [LMX adapter: net.lm2:12641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12641)
+  Source: [buffer.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-353) · [LMX adapter: net.lm2:13113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13113) · [buffer.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-365) · [LMX adapter: net.lm2:13113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13113)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_028e2337c95b04e3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_copyout_from`](../../docs/core_catalog/bindings/net.lm2#L12670)
+- [`net\event\evbuffer_copyout_from`](../../docs/core_catalog/bindings/net.lm2#L13142)
 
   Read data from the middle of an evbuffer, and leave the buffer unchanged.
 
   **Result:** the number of bytes read, or -1 if we can't drain the buffer.
 
-  **Call shape [`evbuffer_copyout_from`](../../docs/core_catalog/bindings/net.lm2#L12670):**
+  **Call shape [`evbuffer_copyout_from`](../../docs/core_catalog/bindings/net.lm2#L13142):**
 
   ```lm2
   net\event\libevent\evbuffer_copyout_from(input_buf input_pos input_data_out input_datlen)
@@ -2161,17 +2161,17 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1195)
 
-  Source: [buffer.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-367) · [LMX adapter: net.lm2:12657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12657) · [buffer.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-380) · [LMX adapter: net.lm2:12657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12657)
+  Source: [buffer.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-367) · [LMX adapter: net.lm2:13129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13129) · [buffer.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-380) · [LMX adapter: net.lm2:13129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13129)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2f8e510e096b3774).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_defer_callbacks`](../../docs/core_catalog/bindings/net.lm2#L12895)
+- [`net\event\evbuffer_defer_callbacks`](../../docs/core_catalog/bindings/net.lm2#L13365)
 
   Force all the callbacks on an evbuffer to be run, not immediately after the evbuffer is altered, but instead from inside the event loop.
 
-  **Call shape [`evbuffer_defer_callbacks`](../../docs/core_catalog/bindings/net.lm2#L12895):**
+  **Call shape [`evbuffer_defer_callbacks`](../../docs/core_catalog/bindings/net.lm2#L13365):**
 
   ```lm2
   net\event\libevent\evbuffer_defer_callbacks(input_buffer input_base)
@@ -2187,19 +2187,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-411)
 
-  Source: [buffer.h:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1047) · [LMX adapter: net.lm2:12886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12886) · [buffer.h:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1055) · [LMX adapter: net.lm2:12886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12886)
+  Source: [buffer.h:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1047) · [LMX adapter: net.lm2:13356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13356) · [buffer.h:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1055) · [LMX adapter: net.lm2:13356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13356)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d63eb49f4194c8ef).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_drain`](../../docs/core_catalog/bindings/net.lm2#L12922)
+- [`net\event\evbuffer_drain`](../../docs/core_catalog/bindings/net.lm2#L13392)
 
   Remove a specified number of bytes data from the beginning of an evbuffer.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`evbuffer_drain`](../../docs/core_catalog/bindings/net.lm2#L12922):**
+  **Call shape [`evbuffer_drain`](../../docs/core_catalog/bindings/net.lm2#L13392):**
 
   ```lm2
   net\event\libevent\evbuffer_drain(input_buf input_len)
@@ -2207,19 +2207,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:1106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1106)
 
-  Source: [buffer.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-684) · [LMX adapter: net.lm2:12913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12913) · [buffer.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-692) · [LMX adapter: net.lm2:12913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12913)
+  Source: [buffer.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-684) · [LMX adapter: net.lm2:13383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13383) · [buffer.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-692) · [LMX adapter: net.lm2:13383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13383)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4b059911dfbbe405).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_enable_locking`](../../docs/core_catalog/bindings/net.lm2#L12621)
+- [`net\event\evbuffer_enable_locking`](../../docs/core_catalog/bindings/net.lm2#L13093)
 
   Enable locking on an evbuffer so that it can safely be used by multiple threads at the same time.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`evbuffer_enable_locking`](../../docs/core_catalog/bindings/net.lm2#L12621):**
+  **Call shape [`evbuffer_enable_locking`](../../docs/core_catalog/bindings/net.lm2#L13093):**
 
   ```lm2
   net\event\libevent\evbuffer_enable_locking(input_buf input_lock)
@@ -2236,19 +2236,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-424)
 
-  Source: [buffer.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-161) · [LMX adapter: net.lm2:12612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12612) · [buffer.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-174) · [LMX adapter: net.lm2:12612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12612)
+  Source: [buffer.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-161) · [LMX adapter: net.lm2:13084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13084) · [buffer.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-174) · [LMX adapter: net.lm2:13084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13084)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c44610cd7f8a0f1d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_expand`](../../docs/core_catalog/bindings/net.lm2#L12909)
+- [`net\event\evbuffer_expand`](../../docs/core_catalog/bindings/net.lm2#L13379)
 
   Expands the available space in an evbuffer.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`evbuffer_expand`](../../docs/core_catalog/bindings/net.lm2#L12909):**
+  **Call shape [`evbuffer_expand`](../../docs/core_catalog/bindings/net.lm2#L13379):**
 
   ```lm2
   net\event\libevent\evbuffer_expand(input_buf input_datlen)
@@ -2264,17 +2264,17 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:2166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2166)
 
-  Source: [buffer.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-251) · [LMX adapter: net.lm2:12900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12900) · [buffer.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-262) · [LMX adapter: net.lm2:12900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12900)
+  Source: [buffer.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-251) · [LMX adapter: net.lm2:13370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13370) · [buffer.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-262) · [LMX adapter: net.lm2:13370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13370)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0389714bb2b23d99).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_file_segment_add_cleanup_cb`](../../docs/core_catalog/bindings/net.lm2#L12565)
+- [`net\event\evbuffer_file_segment_add_cleanup_cb`](../../docs/core_catalog/bindings/net.lm2#L13038)
 
   Add cleanup callback and argument for the callback to an evbuffer_file_segment.
 
-  **Call shape [`evbuffer_file_segment_add_cleanup_cb`](../../docs/core_catalog/bindings/net.lm2#L12565):**
+  **Call shape [`evbuffer_file_segment_add_cleanup_cb`](../../docs/core_catalog/bindings/net.lm2#L13038):**
 
   ```lm2
   net\event\libevent\evbuffer_file_segment_add_cleanup_cb(input_seg input_cb input_arg)
@@ -2290,17 +2290,17 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:3151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3151)
 
-  Source: [buffer.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-612) · [LMX adapter: net.lm2:12555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12555) · [buffer.h:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-620) · [LMX adapter: net.lm2:12555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12555)
+  Source: [buffer.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-612) · [LMX adapter: net.lm2:13028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13028) · [buffer.h:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-620) · [LMX adapter: net.lm2:13028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13028)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ae09cfaa3780e092).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_file_segment_free`](../../docs/core_catalog/bindings/net.lm2#L15828)
+- [`net\event\evbuffer_file_segment_free`](../../docs/core_catalog/bindings/net.lm2#L16281)
 
   Free an evbuffer_file_segment
 
-  **Call shape [`evbuffer_file_segment_free`](../../docs/core_catalog/bindings/net.lm2#L15828):**
+  **Call shape [`evbuffer_file_segment_free`](../../docs/core_catalog/bindings/net.lm2#L16281):**
 
   ```lm2
   net\event\libevent\evbuffer_file_segment_free(input_seg)
@@ -2317,19 +2317,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:3160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3160)
 
-  Source: [buffer.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-602) · [LMX adapter: net.lm2:15822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15822) · [buffer.h:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-610) · [LMX adapter: net.lm2:15822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15822)
+  Source: [buffer.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-602) · [LMX adapter: net.lm2:16275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16275) · [buffer.h:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-610) · [LMX adapter: net.lm2:16275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16275)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6ded1e3a9fff4faf).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_file_segment_new`](../../docs/core_catalog/bindings/net.lm2#L11361)
+- [`net\event\evbuffer_file_segment_new`](../../docs/core_catalog/bindings/net.lm2#L11848)
 
   Create and return a new evbuffer_file_segment for reading data from a file and sending it out via an evbuffer.
 
   **Result:** a new evbuffer_file_segment, or NULL on failure.
 
-  **Call shape [`evbuffer_file_segment_new`](../../docs/core_catalog/bindings/net.lm2#L11361):**
+  **Call shape [`evbuffer_file_segment_new`](../../docs/core_catalog/bindings/net.lm2#L11848):**
 
   ```lm2
   net\event\libevent\evbuffer_file_segment_new(input_fd input_offset input_length input_flags)
@@ -2356,19 +2356,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2969)
 
-  Source: [buffer.c:2965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2965) · [buffer.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-576) · [LMX adapter: net.lm2:11347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11347)
+  Source: [buffer.c:2965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2965) · [buffer.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-576) · [LMX adapter: net.lm2:11835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11835)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7cbec1fceb92412f).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_find`](../../docs/core_catalog/bindings/net.lm2#L12143)
+- [`net\event\evbuffer_find`](../../docs/core_catalog/bindings/net.lm2#L12617)
 
   Find a string within an evbuffer.
 
   **Result:** a pointer to the beginning of the search string, or NULL if the search failed.
 
-  **Call shape [`evbuffer_find`](../../docs/core_catalog/bindings/net.lm2#L12143):**
+  **Call shape [`evbuffer_find`](../../docs/core_catalog/bindings/net.lm2#L12617):**
 
   ```lm2
   net\event\libevent\evbuffer_find(input_buffer input_what input_len)
@@ -2376,17 +2376,17 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:2583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2583)
 
-  Source: [buffer_compat.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-99) · [LMX adapter: net.lm2:12132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12132) · [buffer_compat.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-108) · [LMX adapter: net.lm2:12132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12132)
+  Source: [buffer_compat.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-99) · [LMX adapter: net.lm2:12606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12606) · [buffer_compat.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-108) · [LMX adapter: net.lm2:12606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12606)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_643d7c7ed8f34ea6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_free`](../../docs/core_catalog/bindings/net.lm2#L15751)
+- [`net\event\evbuffer_free`](../../docs/core_catalog/bindings/net.lm2#L16206)
 
   Deallocate storage for an evbuffer.
 
-  **Call shape [`evbuffer_free`](../../docs/core_catalog/bindings/net.lm2#L15751):**
+  **Call shape [`evbuffer_free`](../../docs/core_catalog/bindings/net.lm2#L16206):**
 
   ```lm2
   net\event\libevent\evbuffer_free(input_buf)
@@ -2394,19 +2394,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-588)
 
-  Source: [buffer.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-153) · [LMX adapter: net.lm2:15746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15746) · [buffer.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-159) · [LMX adapter: net.lm2:15746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15746)
+  Source: [buffer.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-153) · [LMX adapter: net.lm2:16201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16201) · [buffer.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-159) · [LMX adapter: net.lm2:16201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16201)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_11158103da0a59d2).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_freeze`](../../docs/core_catalog/bindings/net.lm2#L12580)
+- [`net\event\evbuffer_freeze`](../../docs/core_catalog/bindings/net.lm2#L13053)
 
   Prevent calls that modify an evbuffer from succeeding. A buffer may frozen at the front, at the back, or at both the front and the back.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`evbuffer_freeze`](../../docs/core_catalog/bindings/net.lm2#L12580):**
+  **Call shape [`evbuffer_freeze`](../../docs/core_catalog/bindings/net.lm2#L13053):**
 
   ```lm2
   net\event\libevent\evbuffer_freeze(input_buf input_at_front)
@@ -2424,20 +2424,20 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:3406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3406)
 
-  Source: [buffer.h:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1019) · [LMX adapter: net.lm2:12570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12570) · [buffer.h:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1034) · [LMX adapter: net.lm2:12570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12570)
+  Source: [buffer.h:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1019) · [LMX adapter: net.lm2:13043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13043) · [buffer.h:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1034) · [LMX adapter: net.lm2:13043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13043)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e943363c3a6fc5d9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_get_contiguous_space`](../../docs/core_catalog/bindings/net.lm2#L15239)
+- [`net\event\evbuffer_get_contiguous_space`](../../docs/core_catalog/bindings/net.lm2#L15694)
 
   Returns the number of contiguous available bytes in the first buffer chain.
 
   **Result:** 0 if no data is available, otherwise the number of available bytes
   in the first buffer chain.
 
-  **Call shape [`evbuffer_get_contiguous_space`](../../docs/core_catalog/bindings/net.lm2#L15239):**
+  **Call shape [`evbuffer_get_contiguous_space`](../../docs/core_catalog/bindings/net.lm2#L15694):**
 
   ```lm2
   net\event\libevent\evbuffer_get_contiguous_space(input_buf)
@@ -2467,19 +2467,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-621)
 
-  Source: [buffer.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-236) · [LMX adapter: net.lm2:15232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15232) · [buffer.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-249) · [LMX adapter: net.lm2:15232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15232)
+  Source: [buffer.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-236) · [LMX adapter: net.lm2:15687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15687) · [buffer.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-249) · [LMX adapter: net.lm2:15687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15687)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b4d4af7d8f99346d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_get_length`](../../docs/core_catalog/bindings/net.lm2#L15246)
+- [`net\event\evbuffer_get_length`](../../docs/core_catalog/bindings/net.lm2#L15701)
 
   Returns the total number of bytes stored in the evbuffer
 
   **Result:** the number of bytes stored in the evbuffer
 
-  **Call shape [`evbuffer_get_length`](../../docs/core_catalog/bindings/net.lm2#L15246):**
+  **Call shape [`evbuffer_get_length`](../../docs/core_catalog/bindings/net.lm2#L15701):**
 
   ```lm2
   net\event\libevent\evbuffer_get_length(input_buf)
@@ -2487,17 +2487,17 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-607)
 
-  Source: [buffer.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-227) · [LMX adapter: net.lm2:15232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15232) · [buffer.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-234) · [LMX adapter: net.lm2:15232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15232)
+  Source: [buffer.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-227) · [LMX adapter: net.lm2:15687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15687) · [buffer.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-234) · [LMX adapter: net.lm2:15687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15687)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_72cf4e02aeee7df6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_lock`](../../docs/core_catalog/bindings/net.lm2#L15757)
+- [`net\event\evbuffer_lock`](../../docs/core_catalog/bindings/net.lm2#L16212)
 
   Acquire the lock on an evbuffer. Has no effect if locking was not enabled with evbuffer_enable_locking.
 
-  **Call shape [`evbuffer_lock`](../../docs/core_catalog/bindings/net.lm2#L15757):**
+  **Call shape [`evbuffer_lock`](../../docs/core_catalog/bindings/net.lm2#L16212):**
 
   ```lm2
   net\event\libevent\evbuffer_lock(input_buf)
@@ -2505,20 +2505,20 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-595)
 
-  Source: [buffer.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-176) · [LMX adapter: net.lm2:15746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15746) · [buffer.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-181) · [LMX adapter: net.lm2:15746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15746)
+  Source: [buffer.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-176) · [LMX adapter: net.lm2:16201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16201) · [buffer.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-181) · [LMX adapter: net.lm2:16201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16201)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ab5f7f8fca590f64).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_new`](../../docs/core_catalog/bindings/net.lm2#L15078)
+- [`net\event\evbuffer_new`](../../docs/core_catalog/bindings/net.lm2#L15533)
 
   Allocate storage for a new evbuffer.
 
   **Result:** a pointer to a newly allocated evbuffer struct, or NULL if an error
   occurred
 
-  **Call shape [`evbuffer_new`](../../docs/core_catalog/bindings/net.lm2#L15078):**
+  **Call shape [`evbuffer_new`](../../docs/core_catalog/bindings/net.lm2#L15533):**
 
   ```lm2
   net\event\libevent\evbuffer_new()
@@ -2526,7 +2526,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-362)
 
-  Source: [buffer.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-145) · [LMX adapter: net.lm2:15071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15071) · [buffer.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-152) · [LMX adapter: net.lm2:15071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15071)
+  Source: [buffer.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-145) · [LMX adapter: net.lm2:15526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15526) · [buffer.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-152) · [LMX adapter: net.lm2:15526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15526)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a3988625fe2c8b6e).
 
@@ -2567,7 +2567,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_event_split_lines.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_event_split_lines.lm3&lang=en&ref=main#line-1)
 
-- [`net\event\evbuffer_peek`](../../docs/core_catalog/bindings/net.lm2#L12255)
+- [`net\event\evbuffer_peek`](../../docs/core_catalog/bindings/net.lm2#L12729)
 
   Function to peek at data inside an evbuffer without removing it or copying it out.
 
@@ -2576,7 +2576,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   than n_vec if we would need more to return all the data that was
   requested.
 
-  **Call shape [`evbuffer_peek`](../../docs/core_catalog/bindings/net.lm2#L12255):**
+  **Call shape [`evbuffer_peek`](../../docs/core_catalog/bindings/net.lm2#L12729):**
 
   ```lm2
   net\event\libevent\evbuffer_peek(input_buffer input_len input_start_at input_vec_out input_n_vec)
@@ -2597,19 +2597,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:2790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2790)
 
-  Source: [buffer.h:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-825) · [LMX adapter: net.lm2:12235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12235) · [buffer.h:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-854) · [LMX adapter: net.lm2:12235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12235)
+  Source: [buffer.h:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-825) · [LMX adapter: net.lm2:12709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12709) · [buffer.h:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-854) · [LMX adapter: net.lm2:12709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12709)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5660f15d3f8efe3e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_prepend`](../../docs/core_catalog/bindings/net.lm2#L12174)
+- [`net\event\evbuffer_prepend`](../../docs/core_catalog/bindings/net.lm2#L12648)
 
   Prepends data to the beginning of the evbuffer
 
   **Result:** 0 if successful, or -1 otherwise
 
-  **Call shape [`evbuffer_prepend`](../../docs/core_catalog/bindings/net.lm2#L12174):**
+  **Call shape [`evbuffer_prepend`](../../docs/core_catalog/bindings/net.lm2#L12648):**
 
   ```lm2
   net\event\libevent\evbuffer_prepend(input_buf input_data input_size)
@@ -2617,19 +2617,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:1832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1832)
 
-  Source: [buffer.h:996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-996) · [LMX adapter: net.lm2:12163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12163) · [buffer.h:1006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1006) · [LMX adapter: net.lm2:12163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12163)
+  Source: [buffer.h:996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-996) · [LMX adapter: net.lm2:12637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12637) · [buffer.h:1006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1006) · [LMX adapter: net.lm2:12637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12637)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_648ced87792f0757).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_prepend_buffer`](../../docs/core_catalog/bindings/net.lm2#L15787)
+- [`net\event\evbuffer_prepend_buffer`](../../docs/core_catalog/bindings/net.lm2#L16241)
 
   Prepends all data from the src evbuffer to the beginning of the dst evbuffer.
 
   **Result:** 0 if successful, or -1 otherwise
 
-  **Call shape [`evbuffer_prepend_buffer`](../../docs/core_catalog/bindings/net.lm2#L15787):**
+  **Call shape [`evbuffer_prepend_buffer`](../../docs/core_catalog/bindings/net.lm2#L16241):**
 
   ```lm2
   net\event\libevent\evbuffer_prepend_buffer(input_dst input_src)
@@ -2637,19 +2637,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1060)
 
-  Source: [buffer.h:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1008) · [LMX adapter: net.lm2:15778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15778) · [buffer.h:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1017) · [LMX adapter: net.lm2:15778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15778)
+  Source: [buffer.h:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1008) · [LMX adapter: net.lm2:16233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16233) · [buffer.h:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1017) · [LMX adapter: net.lm2:16233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16233)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_34e127f50a504c0d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_ptr_set`](../../docs/core_catalog/bindings/net.lm2#L12864)
+- [`net\event\evbuffer_ptr_set`](../../docs/core_catalog/bindings/net.lm2#L13335)
 
   Sets the search pointer in the buffer to position.
 
   **Result:** 0 on success or -1 otherwise
 
-  **Call shape [`evbuffer_ptr_set`](../../docs/core_catalog/bindings/net.lm2#L12864):**
+  **Call shape [`evbuffer_ptr_set`](../../docs/core_catalog/bindings/net.lm2#L13335):**
 
   ```lm2
   net\event\libevent\evbuffer_ptr_set(input_buffer input_ptr input_position input_how)
@@ -2674,20 +2674,20 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:2628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2628)
 
-  Source: [buffer.h:780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-780) · [LMX adapter: net.lm2:12851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12851) · [buffer.h:803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-803) · [LMX adapter: net.lm2:12851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12851)
+  Source: [buffer.h:780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-780) · [LMX adapter: net.lm2:13322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13322) · [buffer.h:803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-803) · [LMX adapter: net.lm2:13322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13322)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5c1392d6294477ea).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_pullup`](../../docs/core_catalog/bindings/net.lm2#L12210)
+- [`net\event\evbuffer_pullup`](../../docs/core_catalog/bindings/net.lm2#L12684)
 
   Makes the data at the beginning of an evbuffer contiguous.
 
   **Result:** a pointer to the contiguous memory array, or NULL if param size
   requested more data than is present in the buffer.
 
-  **Call shape [`evbuffer_pullup`](../../docs/core_catalog/bindings/net.lm2#L12210):**
+  **Call shape [`evbuffer_pullup`](../../docs/core_catalog/bindings/net.lm2#L12684):**
 
   ```lm2
   net\event\libevent\evbuffer_pullup(input_buf input_size)
@@ -2695,19 +2695,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:1355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1355)
 
-  Source: [buffer.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-983) · [LMX adapter: net.lm2:12200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12200) · [buffer.h:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-994) · [LMX adapter: net.lm2:12200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12200)
+  Source: [buffer.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-983) · [LMX adapter: net.lm2:12674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12674) · [buffer.h:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-994) · [LMX adapter: net.lm2:12674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12674)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0a56f3c7e1d0dd23).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_read`](../../docs/core_catalog/bindings/net.lm2#L12550)
+- [`net\event\evbuffer_read`](../../docs/core_catalog/bindings/net.lm2#L13023)
 
   Read from a file descriptor and store the result in an evbuffer.
 
   **Result:** the number of bytes read, or -1 if an error occurred
 
-  **Call shape [`evbuffer_read`](../../docs/core_catalog/bindings/net.lm2#L12550):**
+  **Call shape [`evbuffer_read`](../../docs/core_catalog/bindings/net.lm2#L13023):**
 
   ```lm2
   net\event\libevent\evbuffer_read(input_buffer input_fd input_howmuch)
@@ -2725,19 +2725,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:2289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2289)
 
-  Source: [buffer.c:2286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2286) · [buffer.h:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-724) · [LMX adapter: net.lm2:12538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12538)
+  Source: [buffer.c:2286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2286) · [buffer.h:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-724) · [LMX adapter: net.lm2:13011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13011)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_949c8ef7e4a95156).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_readline`](../../docs/core_catalog/bindings/net.lm2#L15774)
+- [`net\event\evbuffer_readline`](../../docs/core_catalog/bindings/net.lm2#L16229)
 
   Obsolete alias for evbuffer_readln(buffer, NULL, EVBUFFER_EOL_ANY).
 
   **Result:** pointer to a single line, or NULL if an error occurred
 
-  **Call shape [`evbuffer_readline`](../../docs/core_catalog/bindings/net.lm2#L15774):**
+  **Call shape [`evbuffer_readline`](../../docs/core_catalog/bindings/net.lm2#L16229):**
 
   ```lm2
   net\event\libevent\evbuffer_readline(input_buffer)
@@ -2757,19 +2757,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:1473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1473)
 
-  Source: [buffer.c:1468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1468) · [buffer_compat.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-39) · [LMX adapter: net.lm2:15767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15767)
+  Source: [buffer.c:1468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1468) · [buffer_compat.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-39) · [LMX adapter: net.lm2:16222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_86c5f9075ffbefcc).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_readln`](../../docs/core_catalog/bindings/net.lm2#L12739)
+- [`net\event\evbuffer_readln`](../../docs/core_catalog/bindings/net.lm2#L13211)
 
   Read a single line from an evbuffer.
 
   **Result:** pointer to a single line, or NULL if an error occurred
 
-  **Call shape [`evbuffer_readln`](../../docs/core_catalog/bindings/net.lm2#L12739):**
+  **Call shape [`evbuffer_readln`](../../docs/core_catalog/bindings/net.lm2#L13211):**
 
   ```lm2
   net\event\libevent\evbuffer_readln(input_buffer input_n_read_out input_eol_style)
@@ -2786,19 +2786,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:1692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1692)
 
-  Source: [buffer.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-423) · [LMX adapter: net.lm2:12727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12727) · [buffer.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-438) · [LMX adapter: net.lm2:12727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12727)
+  Source: [buffer.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-423) · [LMX adapter: net.lm2:13199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13199) · [buffer.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-438) · [LMX adapter: net.lm2:13199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13199)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ba96eb7180da3634).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_remove`](../../docs/core_catalog/bindings/net.lm2#L12637)
+- [`net\event\evbuffer_remove`](../../docs/core_catalog/bindings/net.lm2#L13109)
 
   Read data from an evbuffer and drain the bytes read.
 
   **Result:** the number of bytes read, or -1 if we can't drain the buffer.
 
-  **Call shape [`evbuffer_remove`](../../docs/core_catalog/bindings/net.lm2#L12637):**
+  **Call shape [`evbuffer_remove`](../../docs/core_catalog/bindings/net.lm2#L13109):**
 
   ```lm2
   net\event\libevent\evbuffer_remove(input_buf input_data input_datlen)
@@ -2816,19 +2816,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1175)
 
-  Source: [buffer.c:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1173) · [buffer.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-339) · [LMX adapter: net.lm2:12626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12626)
+  Source: [buffer.c:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1173) · [buffer.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-339) · [LMX adapter: net.lm2:13098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13098)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c4b2d2df298741c6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_remove_buffer`](../../docs/core_catalog/bindings/net.lm2#L12881)
+- [`net\event\evbuffer_remove_buffer`](../../docs/core_catalog/bindings/net.lm2#L13351)
 
   Read data from an evbuffer into another evbuffer, draining the bytes from the source buffer. This function avoids copy operations to the extent possible.
 
   **Result:** the number of bytes read
 
-  **Call shape [`evbuffer_remove_buffer`](../../docs/core_catalog/bindings/net.lm2#L12881):**
+  **Call shape [`evbuffer_remove_buffer`](../../docs/core_catalog/bindings/net.lm2#L13351):**
 
   ```lm2
   net\event\libevent\evbuffer_remove_buffer(input_src input_dst input_datlen)
@@ -2846,20 +2846,20 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:1265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1265)
 
-  Source: [buffer.c:1263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1263) · [buffer.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-382) · [LMX adapter: net.lm2:12869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12869)
+  Source: [buffer.c:1263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1263) · [buffer.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-382) · [LMX adapter: net.lm2:13340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13340)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_814884cfe44fb79e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_remove_cb`](../../docs/core_catalog/bindings/net.lm2#L12470)
+- [`net\event\evbuffer_remove_cb`](../../docs/core_catalog/bindings/net.lm2#L12943)
 
   Remove a callback from an evbuffer, given the function and argument used to add it.
 
   **Result:** 0 if a callback was removed, or -1 if no matching callback was
   found.
 
-  **Call shape [`evbuffer_remove_cb`](../../docs/core_catalog/bindings/net.lm2#L12470):**
+  **Call shape [`evbuffer_remove_cb`](../../docs/core_catalog/bindings/net.lm2#L12943):**
 
   ```lm2
   net\event\libevent\evbuffer_remove_cb(input_buffer input_cb input_cbarg)
@@ -2867,20 +2867,20 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:3365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3365)
 
-  Source: [buffer.h:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-921) · [LMX adapter: net.lm2:12459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12459) · [buffer.h:928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-928) · [LMX adapter: net.lm2:12459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12459)
+  Source: [buffer.h:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-921) · [LMX adapter: net.lm2:12932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12932) · [buffer.h:928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-928) · [LMX adapter: net.lm2:12932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d842805fe012271c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_remove_cb_entry`](../../docs/core_catalog/bindings/net.lm2#L12753)
+- [`net\event\evbuffer_remove_cb_entry`](../../docs/core_catalog/bindings/net.lm2#L13225)
 
   Remove a callback from an evbuffer, given a handle returned from evbuffer_add_cb.
 
   **Result:** 0 if a callback was removed, or -1 if no matching callback was
   found.
 
-  **Call shape [`evbuffer_remove_cb_entry`](../../docs/core_catalog/bindings/net.lm2#L12753):**
+  **Call shape [`evbuffer_remove_cb_entry`](../../docs/core_catalog/bindings/net.lm2#L13225):**
 
   ```lm2
   net\event\libevent\evbuffer_remove_cb_entry(input_buffer input_ent)
@@ -2895,19 +2895,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:3354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3354)
 
-  Source: [buffer.h:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-909) · [LMX adapter: net.lm2:12744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12744) · [buffer.h:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-918) · [LMX adapter: net.lm2:12744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12744)
+  Source: [buffer.h:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-909) · [LMX adapter: net.lm2:13216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13216) · [buffer.h:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-918) · [LMX adapter: net.lm2:13216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13216)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9e885280a6afc133).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_reserve_space`](../../docs/core_catalog/bindings/net.lm2#L12230)
+- [`net\event\evbuffer_reserve_space`](../../docs/core_catalog/bindings/net.lm2#L12704)
 
   Reserves space in the last chain or chains of an evbuffer.
 
   **Result:** the number of provided extents, or -1 on error.
 
-  **Call shape [`evbuffer_reserve_space`](../../docs/core_catalog/bindings/net.lm2#L12230):**
+  **Call shape [`evbuffer_reserve_space`](../../docs/core_catalog/bindings/net.lm2#L12704):**
 
   ```lm2
   net\event\libevent\evbuffer_reserve_space(input_buf input_size input_vec input_n_vec)
@@ -2941,13 +2941,13 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-671)
 
-  Source: [buffer.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-264) · [LMX adapter: net.lm2:12215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12215) · [buffer.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-299) · [LMX adapter: net.lm2:12215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12215)
+  Source: [buffer.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-264) · [LMX adapter: net.lm2:12689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12689) · [buffer.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-299) · [LMX adapter: net.lm2:12689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12689)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6dc354419e0f524e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_search`](../../docs/core_catalog/bindings/net.lm2#L12111)
+- [`net\event\evbuffer_search`](../../docs/core_catalog/bindings/net.lm2#L12585)
 
   Search for a string within an evbuffer.
 
@@ -2955,7 +2955,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   first occurrence of the string in the buffer after 'start'.  The 'pos'
   field of the result is -1 if the string was not found.
 
-  **Call shape [`evbuffer_search`](../../docs/core_catalog/bindings/net.lm2#L12111):**
+  **Call shape [`evbuffer_search`](../../docs/core_catalog/bindings/net.lm2#L12585):**
 
   ```lm2
   net\event\libevent\evbuffer_search(input_buffer input_what input_len input_start)
@@ -2963,13 +2963,13 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:2720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2720)
 
-  Source: [buffer.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-737) · [LMX adapter: net.lm2:12097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12097) · [buffer.h:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-749) · [LMX adapter: net.lm2:12097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12097)
+  Source: [buffer.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-737) · [LMX adapter: net.lm2:12571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12571) · [buffer.h:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-749) · [LMX adapter: net.lm2:12571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12571)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c0a03c7647626e96).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_search_eol`](../../docs/core_catalog/bindings/net.lm2#L12846)
+- [`net\event\evbuffer_search_eol`](../../docs/core_catalog/bindings/net.lm2#L13317)
 
   Search for an end-of-line string within an evbuffer.
 
@@ -2977,7 +2977,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   first occurrence EOL in the buffer after 'start'.  The 'pos'
   field of the result is -1 if the string was not found.
 
-  **Call shape [`evbuffer_search_eol`](../../docs/core_catalog/bindings/net.lm2#L12846):**
+  **Call shape [`evbuffer_search_eol`](../../docs/core_catalog/bindings/net.lm2#L13317):**
 
   ```lm2
   net\event\libevent\evbuffer_search_eol(input_buffer input_start input_eol_len_out input_eol_style)
@@ -2985,13 +2985,13 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:1602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1602)
 
-  Source: [buffer.h:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-806) · [LMX adapter: net.lm2:12832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12832) · [buffer.h:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-821) · [LMX adapter: net.lm2:12832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12832)
+  Source: [buffer.h:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-806) · [LMX adapter: net.lm2:13303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13303) · [buffer.h:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-821) · [LMX adapter: net.lm2:13303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13303)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d1d5fe817e5b8610).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_search_range`](../../docs/core_catalog/bindings/net.lm2#L12092)
+- [`net\event\evbuffer_search_range`](../../docs/core_catalog/bindings/net.lm2#L12566)
 
   Search for a string within part of an evbuffer.
 
@@ -2999,7 +2999,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   first occurrence of the string in the buffer after 'start'.  The 'pos'
   field of the result is -1 if the string was not found.
 
-  **Call shape [`evbuffer_search_range`](../../docs/core_catalog/bindings/net.lm2#L12092):**
+  **Call shape [`evbuffer_search_range`](../../docs/core_catalog/bindings/net.lm2#L12566):**
 
   ```lm2
   net\event\libevent\evbuffer_search_range(input_buffer input_what input_len input_start input_end)
@@ -3007,19 +3007,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:2726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2726)
 
-  Source: [buffer.h:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-751) · [LMX adapter: net.lm2:12074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12074) · [buffer.h:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-766) · [LMX adapter: net.lm2:12074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12074)
+  Source: [buffer.h:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-751) · [LMX adapter: net.lm2:12549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12549) · [buffer.h:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-766) · [LMX adapter: net.lm2:12549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eed07744eba6205b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12444)
+- [`net\event\evbuffer_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12917)
 
   Change the flags that are set for an evbuffer by adding more.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`evbuffer_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12444):**
+  **Call shape [`evbuffer_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12917):**
 
   ```lm2
   net\event\libevent\evbuffer_set_flags(input_buf input_flags)
@@ -3027,19 +3027,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-378)
 
-  Source: [buffer.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-208) · [LMX adapter: net.lm2:12427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12427) · [buffer.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-216) · [LMX adapter: net.lm2:12427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12427)
+  Source: [buffer.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-208) · [LMX adapter: net.lm2:12900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12900) · [buffer.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-216) · [LMX adapter: net.lm2:12900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12900)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e02238133067da18).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_setcb`](../../docs/core_catalog/bindings/net.lm2#L12503)
+- [`net\event\evbuffer_setcb`](../../docs/core_catalog/bindings/net.lm2#L12976)
 
   Replace all callbacks on an evbuffer with a single new callback, or remove them.
 
   **Result:** 0 if successful, or -1 on error
 
-  **Call shape [`evbuffer_setcb`](../../docs/core_catalog/bindings/net.lm2#L12503):**
+  **Call shape [`evbuffer_setcb`](../../docs/core_catalog/bindings/net.lm2#L12976):**
 
   ```lm2
   net\event\libevent\evbuffer_setcb(input_buffer input_cb input_cbarg)
@@ -3062,19 +3062,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:3317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3317)
 
-  Source: [buffer_compat.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-75) · [LMX adapter: net.lm2:12491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12491) · [buffer_compat.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-96) · [LMX adapter: net.lm2:12491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12491)
+  Source: [buffer_compat.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-75) · [LMX adapter: net.lm2:12964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12964) · [buffer_compat.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-96) · [LMX adapter: net.lm2:12964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12964)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c3661f1613d8897d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_unfreeze`](../../docs/core_catalog/bindings/net.lm2#L12588)
+- [`net\event\evbuffer_unfreeze`](../../docs/core_catalog/bindings/net.lm2#L13061)
 
   Re-enable calls that modify an evbuffer.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`evbuffer_unfreeze`](../../docs/core_catalog/bindings/net.lm2#L12588):**
+  **Call shape [`evbuffer_unfreeze`](../../docs/core_catalog/bindings/net.lm2#L13061):**
 
   ```lm2
   net\event\libevent\evbuffer_unfreeze(input_buf input_at_front)
@@ -3082,17 +3082,17 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:3418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3418)
 
-  Source: [buffer.h:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1035) · [LMX adapter: net.lm2:12570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12570) · [buffer.h:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1044) · [LMX adapter: net.lm2:12570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12570)
+  Source: [buffer.h:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1035) · [LMX adapter: net.lm2:13043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13043) · [buffer.h:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1044) · [LMX adapter: net.lm2:13043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13043)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c21ce1dd972764a5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_unlock`](../../docs/core_catalog/bindings/net.lm2#L15763)
+- [`net\event\evbuffer_unlock`](../../docs/core_catalog/bindings/net.lm2#L16218)
 
   Release the lock on an evbuffer. Has no effect if locking was not enabled with evbuffer_enable_locking.
 
-  **Call shape [`evbuffer_unlock`](../../docs/core_catalog/bindings/net.lm2#L15763):**
+  **Call shape [`evbuffer_unlock`](../../docs/core_catalog/bindings/net.lm2#L16218):**
 
   ```lm2
   net\event\libevent\evbuffer_unlock(input_buf)
@@ -3100,19 +3100,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-601)
 
-  Source: [buffer.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-183) · [LMX adapter: net.lm2:15746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15746) · [buffer.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-188) · [LMX adapter: net.lm2:15746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15746)
+  Source: [buffer.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-183) · [LMX adapter: net.lm2:16201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16201) · [buffer.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-188) · [LMX adapter: net.lm2:16201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16201)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_63bb26fa61d84ce3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_write`](../../docs/core_catalog/bindings/net.lm2#L12517)
+- [`net\event\evbuffer_write`](../../docs/core_catalog/bindings/net.lm2#L12990)
 
   Write the contents of an evbuffer to a file descriptor.
 
   **Result:** the number of bytes written, or -1 if an error occurred
 
-  **Call shape [`evbuffer_write`](../../docs/core_catalog/bindings/net.lm2#L12517):**
+  **Call shape [`evbuffer_write`](../../docs/core_catalog/bindings/net.lm2#L12990):**
 
   ```lm2
   net\event\libevent\evbuffer_write(input_buffer input_fd)
@@ -3129,19 +3129,19 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:2577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2577)
 
-  Source: [buffer.h:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-695) · [LMX adapter: net.lm2:12508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12508) · [buffer.h:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-706) · [LMX adapter: net.lm2:12508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12508)
+  Source: [buffer.h:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-695) · [LMX adapter: net.lm2:12981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12981) · [buffer.h:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-706) · [LMX adapter: net.lm2:12981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12981)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_592aa37cf267c117).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evbuffer_write_atmost`](../../docs/core_catalog/bindings/net.lm2#L12533)
+- [`net\event\evbuffer_write_atmost`](../../docs/core_catalog/bindings/net.lm2#L13006)
 
   Write some of the contents of an evbuffer to a file descriptor.
 
   **Result:** the number of bytes written, or -1 if an error occurred
 
-  **Call shape [`evbuffer_write_atmost`](../../docs/core_catalog/bindings/net.lm2#L12533):**
+  **Call shape [`evbuffer_write_atmost`](../../docs/core_catalog/bindings/net.lm2#L13006):**
 
   ```lm2
   net\event\libevent\evbuffer_write_atmost(input_buffer input_fd input_howmuch)
@@ -3158,15 +3158,15 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [buffer.c:2529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2529)
 
-  Source: [buffer.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-708) · [LMX adapter: net.lm2:12522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12522) · [buffer.h:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-721) · [LMX adapter: net.lm2:12522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12522)
+  Source: [buffer.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-708) · [LMX adapter: net.lm2:12995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12995) · [buffer.h:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-721) · [LMX adapter: net.lm2:12995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5fc51324cb92d00d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
-- [`net\event\evtag_marshal_buffer`](../../docs/core_catalog/bindings/net.lm2#L12396)
+- [`net\event\evtag_marshal_buffer`](../../docs/core_catalog/bindings/net.lm2#L12869)
 
-  **Call shape [`evtag_marshal_buffer`](../../docs/core_catalog/bindings/net.lm2#L12396):**
+  **Call shape [`evtag_marshal_buffer`](../../docs/core_catalog/bindings/net.lm2#L12869):**
 
   ```lm2
   net\event\libevent\evtag_marshal_buffer(input_evbuf input_tag input_data)
@@ -3174,7 +3174,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **C implementation:** [event_tagging.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-271)
 
-  Source: [tag.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-80) · [LMX adapter: net.lm2:12388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12388)
+  Source: [tag.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-80) · [LMX adapter: net.lm2:12861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12861)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_405e2b7e9a581187).
 
@@ -3195,7 +3195,7 @@ BytesQueued:
 
 There are 3 bytes in the queue. Reading the length leaves them available for later use.
 
-[`evbuffer_get_length`](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_72cf4e02aeee7df6) · [Reference inputs](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2#L48) · [Call check](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2#L61)
+[`evbuffer_get_length`](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_72cf4e02aeee7df6) · [Reference inputs](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2#L54) · [Call check](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2#L68)
 
 **Practical examples**
 

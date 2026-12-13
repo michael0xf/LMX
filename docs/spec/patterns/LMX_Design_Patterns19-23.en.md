@@ -22,14 +22,14 @@ The main metric counts non-whitespace characters in each main application progra
 
 | Language | Total non-whitespace characters, 19–23 | Relative to LMX |
 | --- | ---: | ---: |
-| LMX | 1366 | 1.00× |
-| Python | 1627 | 1.19× |
-| Java | 1970 | 1.44× |
-| C++ | 1778 | 1.30× |
-| C# | 2144 | 1.57× |
-| TypeScript | 1957 | 1.43× |
-| Go | 1848 | 1.35× |
-| Rust | 2165 | 1.58× |
+| LMX | 1468 | 1.00× |
+| Python | 1627 | 1.11× |
+| Java | 1970 | 1.34× |
+| C++ | 1778 | 1.21× |
+| C# | 2144 | 1.46× |
+| TypeScript | 1957 | 1.33× |
+| Go | 1848 | 1.26× |
+| Rust | 2165 | 1.47× |
 
 ## 19. Singleton
 
@@ -46,13 +46,14 @@ Settings:
     int: value := 0
     return: @
     get:
-        return: Settings
+        return: @Settings
 
 Demo:
     return: int
     run:
-        @: first := Settings\get()
-        @: second := Settings\get()
+        @:
+            first := Settings\get()
+            second := Settings\get()
         first\int\value := 7
         return: second\int\value
 ```
@@ -64,7 +65,7 @@ This scenario provides one object within one serial execution context; in LMX, t
 
 The Rust comparison uses `thread_local` for the same scope. Cloning `Rc` creates another reference to the settings, while `Cell` permits changes to the numeric field without locking in this serial scenario.
 
-**LMX: 141** non-whitespace characters. [Eight-language comparison](19_singleton_comparison.md).
+**LMX: 154** non-whitespace characters. [Eight-language comparison](19_singleton_comparison.md).
 
 [Refactoring.Guru — Singleton](https://refactoring.guru/design-patterns/singleton) · [Refactoring.Guru — Singleton in Python](https://refactoring.guru/design-patterns/singleton/python/example)
 
@@ -107,8 +108,7 @@ Client:
     @: factory
     return: int
     render:
-        @: button := factory\button()
-        @: frame := factory\frame()
+        @: button := factory\button(), frame := factory\frame()
         return: frame\render(button := button)
     demo:
         return: render(factory := @Light) + render(factory := @Dark)
@@ -123,7 +123,7 @@ The construction process keeps the family consistent: the consumer obtains both 
 
 The comparison therefore focuses on selecting a family while the program runs. In C++, two function pointers represent the factory interface and serve the same roles as the LMX methods `button` and `frame`.
 
-**LMX: 433** non-whitespace characters. [Eight-language comparison](20_abstract_factory_comparison.md).
+**LMX: 444** non-whitespace characters. [Eight-language comparison](20_abstract_factory_comparison.md).
 
 [Refactoring.Guru — Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory) · [Refactoring.Guru — Abstract Factory in Python](https://refactoring.guru/design-patterns/abstract-factory/python/example)
 
@@ -164,8 +164,7 @@ Client:
     @: factory
     return: int
     render:
-        @: button := factory\button()
-        @: frame := factory\frame()
+        @: button := factory\button(), frame := factory\frame()
         return: frame\render()
     demo:
         return: render(factory := @Light) + render(factory := @Dark)
@@ -189,18 +188,19 @@ glyphs:
     immutable: thick: int: width := 3
     get:
         if: kind = 0
-            return: thin
-        return: thick
+            return: @thin
+        return: @thick
     drawing:
         @: glyph
         int: position
         return: int
         render:
-            return: glyph\width * 10 + position
+            return: glyph\int\width * 10 + position
         demo:
-            @: first := get(0)
-            @: second := get(0)
-            @: third := get(1)
+            @:
+                first := get(0)
+                second := get(0)
+                third := get(1)
             return: render(first 3) + render(second 7) + render(third 1)
 ```
 **Invocation:** `glyphs\drawing\demo()`. **Expected result: 81.**
@@ -211,7 +211,7 @@ glyphs:
 
 `immutable` protects the shared width from changes; a const binding alone does not make its contents immutable. All eight versions use two prebuilt flyweights, without dynamic caching or eviction. The `width` field stands for a potentially larger set of shared properties. This demonstrates state sharing and identity, rather than a measured memory saving. In Go, keeping shared data unchanged remains an API contract.
 
-**LMX: 281**, **Python: 309** non-whitespace characters. [Eight-language comparison](21_flyweight_comparison.md).
+**LMX: 293**, **Python: 309** non-whitespace characters. [Eight-language comparison](21_flyweight_comparison.md).
 
 [Refactoring.Guru — Flyweight in Python, conceptual example](https://refactoring.guru/design-patterns/flyweight/python/example)
 
@@ -237,9 +237,10 @@ glyphs:
         render:
             return: glyph\width * 10 + position
         demo:
-            @: first := get(0)
-            @: second := get(0)
-            @: third := get(1)
+            @:
+                first := get(0)
+                second := get(0)
+                third := get(1)
         return: render(first 3) + render(second 7) + render(third 1)
 ```
 ## 22. Mediator
@@ -278,9 +279,9 @@ Demo:
     run:
         @: room := (merge(@Room, ()))
         room\control\toggle()
-        int: first := room\fan\running
+        int: first := room\fan\int\running
         room\fan\stop()
-        return: first * 10 + room\control\enabled
+        return: first * 10 + room\control\int\enabled
 ```
 **Invocation:** `Demo\run()`. **Expected result: 10.**
 
@@ -288,7 +289,7 @@ After toggle, both flags equal 1, so first = 1. Calling stop clears running and 
 
 This synchronous example has two fixed components and two events. Each event identifies its sender, so no general subscriber registry is needed. The mediator’s direct writes do not raise further events and cannot create a notification loop. Rust uses a local mediator closure and Cell for the same links without cyclic ownership. Copying an already wired C++ Room and moving components between mediators are outside the scenario.
 
-**LMX: 355** non-whitespace characters. [Eight-language comparison](22_mediator_comparison.md).
+**LMX: 395** non-whitespace characters. [Eight-language comparison](22_mediator_comparison.md).
 
 [Refactoring.Guru — Mediator in Python, conceptual example](https://refactoring.guru/design-patterns/mediator/python/example)
 
@@ -307,10 +308,14 @@ One retained expression, `(x + 3) + x`, is evaluated with two values of its vari
 <!-- counted-code: LMX -->
 ```lmx
 operands:
-    copy: sys\OPERANDS_TEMPLATE
-    return: int
+    lmx: T
+    T: left
+    operatorPriority: "+"
+    T: right
+    required: left right
+    return: T
     add:
-        return: \left + \right
+        return: left + right
     example:
         int: n
         return: int
@@ -327,22 +332,6 @@ The first `lmx` input receives the common operation type. `operatorPriority` sep
 
 A whole group can be an argument: in `(a b) op (c d)`, the operator receives two groups and decides how to read them. Occurrences are selected before their demanded values are evaluated. This also allows an operation to receive a writable place or an unevaluated form. [Operator rules](../EXPRESSION_GROUPING.md).
 
-### Kernel template — explanatory code excluded from the count
-
-<!-- uncounted-code: kernel-reference -->
-```lmx
-sys:
-    OPERANDS_TEMPLATE:
-        lmx: T
-        @: left
-        operatorPriority: "+"
-        @: right
-        required: left right
-```
-The template uses general `@` references rather than constraining the arguments to `int`. Inside `sys`, the priority method is available as `priority("+")`. The template supplies no `return`: the concrete result is declared once in the application's `operands` as `return: int`. No repeated DATA declaration needs overriding, and no special copy rule is introduced.
-
-The application count includes the line that uses the template. Its definition belongs to the kernel and is excluded just as Python's and other languages' standard-library internals are excluded. It is shown here to make the origins of `left`, `right`, and the settings visible.
-
-**LMX: 156** non-whitespace characters, **266** characters including whitespace/LF, **12** lines. **Python: 185** non-whitespace characters. LMX is **14.05%** shorter by the primary metric in this pair. [Eight-language comparison](23_interpreter_comparison.md).
+**LMX: 182** non-whitespace characters, 314 characters including whitespace and line endings, 16 lines. **Python: 185** non-whitespace characters. [Eight-language comparison](23_interpreter_comparison.en.md).
 
 [GoF — Interpreter, intent, grammar, participants and sample code (MIT-hosted text)](https://people.csail.mit.edu/addy/pattern/pat5c.htm)

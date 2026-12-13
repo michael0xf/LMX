@@ -2,8 +2,8 @@
 from copy import deepcopy
 import unittest
 
-from build_library_help import help_source
-from check_library_help import data_lines
+from build_library_help import help_source, lines_text
+from check_library_help import data_lines, direct_strings, expanded_lines, header
 from library_help_types import companion_header, companion_type, observation_type
 from native_type_table import FORMAT, TypeTableError
 
@@ -36,6 +36,41 @@ def topic(row):
 
 
 class LibraryHelpTypeTests(unittest.TestCase):
+    def test_grouped_native_formals_keep_type_order_and_required(self):
+        text = ("Native:\n    int: a b c\n    const: @char: first second\n"
+                "    int: last\n    required: a b\n    return: int\n    method:\n        return: a\n")
+        self.assertEqual(header(text, "Native"), {
+            "formals": [{"type": typ, "name": name} for typ, name in
+                        [("int", "a"), ("int", "b"), ("int", "c"), ("const: @char", "first"),
+                         ("const: @char", "second"), ("int", "last")]],
+            "required": ["a", "b"], "return_type": "int"})
+
+    def test_grouped_defaults_and_strings_are_owned_by_the_original_block(self):
+        lines = ["Help:", '    []char: title := "a, b"', '    []char: summary := "a := b"',
+                 "    Usage:", "        int: a", "        int: b := 2",
+                 "        double: c := 1.0", "        double: d := 2.0", "        return: double",
+                 "        run:", "            return: c"]
+        text = lines_text(lines)
+        self.assertEqual(list(expanded_lines(text)), lines)
+        self.assertIn("    []char:\n        title :=", text)
+        self.assertIn("        int: a b := 2", text)
+        self.assertIn("        double:\n            c := 1.0\n            d := 2.0", text)
+        self.assertEqual(direct_strings(text, "Help"), {"title": "a, b", "summary": "a := b"})
+        with self.assertRaisesRegex(ValueError, "duplicate string field"):
+            direct_strings(text.replace("summary :=", "title :="), "Help")
+        self.assertEqual(data_lines(text, "Help\\Usage"), [line.strip() for line in lines[4:9]])
+
+    def test_equal_native_types_are_grouped_in_observer_and_snapshots(self):
+        row = binding()
+        row["data"] = [{"type": "int", "name": name} for name in ("x", "y", "z")]
+        row["return"] = "int"
+        text = help_source(topic(row), binding=row)["fixture_demo.help.lm2"]
+        self.assertIn("ObserveValue :: (int: input0 input1 input2 nativeResult; return: uint32_t)", text)
+        self.assertIn("            int: x y z\n", text)
+        self.assertIn("                int:\n                    input00_00 := x\n"
+                      "                    input00_01 := y\n                    input00_02 := z\n"
+                      "                    actual00 := C99Help_fixture_demo\\Examples\\usage\\run(", text)
+
     def test_external_scope_preserves_indirection_and_shared_types(self):
         row = binding()
         before = deepcopy(row)
@@ -79,12 +114,12 @@ class LibraryHelpTypeTests(unittest.TestCase):
                          ["@api\\demo\\Thing: resource", "const: @char: text", "return: @api\\demo\\Thing"])
         self.assertIn("ObserveValue :: (@api\\demo\\Thing: input0; const: @char: input1; "
                       "@api\\demo\\Thing: nativeResult; return: uint32_t)", text)
-        self.assertIn("@api\\demo\\Thing: input00_00 resource", text)
-        self.assertIn("@api\\demo\\Thing: actual00 C99Help_fixture_demo\\Examples\\usage\\run(input00_00 input00_01)", text)
+        self.assertIn("@api\\demo\\Thing: input00_00 := resource", text)
+        self.assertIn("@api\\demo\\Thing: actual00 := C99Help_fixture_demo\\Examples\\usage\\run(input00_00 input00_01)", text)
         self.assertIn("return: api\\demo\\consume(resource text)", text)
         self.assertIn("[]uint8_t: observed0Bytes", text)
         self.assertIn("if: observed0Bytes[1] != 255", text)
-        self.assertIn('cDeclaration "Thing *consume(Thing *, const char *)"', text)
+        self.assertIn('cDeclaration := "Thing *consume(Thing *, const char *)"', text)
         self.assertNotIn("c.lmx_", text)
         self.assertEqual(value, before)
 

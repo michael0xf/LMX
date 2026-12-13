@@ -1,7 +1,8 @@
 Host:
     int: value := 7
-    @: extension := 0
-    @: addon
+    @:
+        extension := 0
+        addon
     return: @
     install:
         node\@\extension := addon

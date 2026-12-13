@@ -1,2 +1,1 @@
-int: measured image\gpu\sdl\GetNumGPUDrivers()
-int: atLeast16 measured >= 16
+int: measured := image\gpu\sdl\GetNumGPUDrivers(), atLeast16 := measured >= 16

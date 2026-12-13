@@ -25,10 +25,17 @@ def collect():
         PRIMARY_CODES[int(p.name[:2])]=lmx_code
         text=re.sub(r'^\| Язык \| Непробельных символов \|.*$', '| Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |',text,flags=re.M)
         text=re.sub(r'(?m)(^\| Язык \| Непробельных символов \|.*\n)\|[-:| ]+\|$',r'\1|---|---:|---:|---:|---:|',text)
+        english=p.with_suffix('.en.md')
+        translated=english.read_text()
+        if re.findall(r'^```(\w+)\n(.*?)^```',text,re.M|re.S)!=re.findall(r'^```(\w+)\n(.*?)^```',translated,re.M|re.S):
+            raise ValueError(f'{english}: listings differ from Russian comparison')
         for lang,m in found.items():
             row=f"| {lang} | {m['characters']} | {m['total_characters']} | {m['physical_lines']} | {m['characters']/found['LMX']['characters']:.2f}× |"
             text,n=re.subn(r'^\|\s*'+re.escape(lang)+r'\s*\|\s*\d+\s*\|.*$',row,text,count=1,flags=re.M)
             if n!=1:raise ValueError(f'{p}/{lang}: expected one metric row, found {n}')
+            translated,n=re.subn(r'^\|\s*'+re.escape(lang)+r'\s*\|\s*\d+\s*\|.*$',row,translated,count=1,flags=re.M)
+            if n!=1:raise ValueError(f'{english}/{lang}: expected one metric row, found {n}')
+        english.write_text(translated)
         p.write_text(text)
         title=re.search(r'^#\s+(?:\d+[.]?\s*)?(.*)',text,re.M)[1]
         rows.append({'id':int(p.name[:2]),'file':p.name,'title':title,'metrics':found})
@@ -109,7 +116,7 @@ def main():
     p=ROOT/'README.md';s=p.read_text()
     s=re.sub(r'Для (?:исходной )?корневой подборки из 23 GoF-паттернов LMX занимает .*?Подробные цифры,',f"Для корневой подборки из 23 GoF-паттернов LMX занимает **{all_['totals']['LMX']}**, Python — **{all_['totals']['Python']}** непробельных символов: сокращение **{percent(all_['reduction_python'],True)}**. LMX короче Python в **{all_['shorter_python']} из 23** примеров и минимален среди восьми языков в **{all_['minimum_all']}**. Python имеет наименьшую сумму среди остальных семи языков. Подробные цифры,",s)
     p.write_text(s)
-    report={'date':'2026-12-05','scope':'23 GoF primary listings; all 184 counted blocks','records':rows,'aggregates':sets,'runtime_executed':False}
+    report={'date':'2026-12-13','scope':'23 GoF primary listings; all 184 counted blocks','records':rows,'aggregates':sets,'runtime_executed':False}
     (ROOT/'validation/gof_statistics_20261122.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     with (ROOT/'GoF_Comparison_1-23.csv').open('w',encoding='utf-8-sig',newline='') as stream:
         fields=['id','title']+[lang+'_characters' for lang in LANGS.values()]+['source']

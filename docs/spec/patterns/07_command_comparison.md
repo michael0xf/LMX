@@ -4,31 +4,28 @@
 
 ## Как получается результат
 
-В `CommandState` хранится число, вначале равное нулю. Первый вызов `invoke` по умолчанию выбирает `add_two` и получает 2. Во втором вызове явно передаём `@twice`. Команда удваивает уже изменённое число.
+Каждый вызов `demo` начинает с `value = 0`. Вызов `actions\invoke()` по умолчанию прибавляет 2. Затем передаём `@actions\twice` и удваиваем результат. Обе команды меняют одну переменную кадра `demo`, как при `nonlocal value` в Python.
 
 Вызов `commands\demo()` возвращает **4**.
 
 ## 1. LMX
 
 ```lmx
-CommandState:
-    int: value := 0
-
 commands:
-    @: state
-    @: command := @add_two
+    int: value := 0
     return: int
-    add_two:
-        state\int\value += 2
-    twice:
-        state\int\value *= 2
-    invoke:
-        command(state)
+    actions:
+        lmx: command := @add_two
+        add_two:
+            value += 2
+        twice:
+            value *= 2
+        invoke:
+            command()
     demo:
-        @: state := (int: value := 0)
-        invoke(state)
-        invoke(state, @twice)
-        return: state\int\value
+        actions\invoke()
+        actions\invoke(@actions\twice)
+        return: value
 ```
 
 ## 2. Python
@@ -221,14 +218,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 204 | 326 | 18 | 1.00× |
-| Python | 185 | 283 | 17 | 0.91× |
-| Java | 317 | 543 | 28 | 1.55× |
-| C++ | 252 | 371 | 18 | 1.24× |
-| C# | 250 | 437 | 20 | 1.23× |
-| TypeScript | 210 | 318 | 15 | 1.03× |
-| Go | 214 | 353 | 20 | 1.05× |
-| Rust | 281 | 361 | 13 | 1.38× |
+| LMX | 169 | 304 | 15 | 1.00× |
+| Python | 185 | 283 | 17 | 1.09× |
+| Java | 317 | 543 | 28 | 1.88× |
+| C++ | 252 | 371 | 18 | 1.49× |
+| C# | 250 | 437 | 20 | 1.48× |
+| TypeScript | 210 | 318 | 15 | 1.24× |
+| Go | 214 | 353 | 20 | 1.27× |
+| Rust | 281 | 361 | 13 | 1.66× |
 
 ## Источники
 

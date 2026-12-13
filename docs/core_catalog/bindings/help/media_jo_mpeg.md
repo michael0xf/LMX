@@ -12,9 +12,10 @@ BlackVideoFrame:
     @FILE: file
     const: @uchar: pixels
     run:
-        int: width := 16
-        int: height := 16
-        int: fps := 30
+        int:
+            width := 16
+            height := 16
+            fps := 30
         video\jo_mpeg\jo_write_mpeg(file pixels width height fps)
 ```
 
@@ -55,7 +56,7 @@ extern void jo_write_mpeg ( FILE * fp , const unsigned char * rgbx , int width ,
 
 **Native result:** `void`.
 
-**Call shape [`jo_write_mpeg`](../video.lm2#L2317):**
+**Call shape [`jo_write_mpeg`](../video.lm2#L2279):**
 
 ```lm2
 video\jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_fps)

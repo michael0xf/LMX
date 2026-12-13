@@ -7,7 +7,7 @@ ArrayActualType:
     return: @
     get:
         throws: BridgeLowerError
-        return: port\actualType(source := source)
+        return: port\@ArrayActualTypeAPI\actualType(source := source)
 
 ArrayRank:
     @ArrayDescriptorPort: port
@@ -15,8 +15,8 @@ ArrayRank:
     return: size_t
     get:
         throws: BridgeLowerError
-        @: actual port\actualType(source := source)
-        return: port\typeRank(arrayType := actual)
+        @: actual := port\@ArrayActualTypeAPI\actualType(source := source)
+        return: port\@ArrayTypeRankAPI\typeRank(arrayType := actual)
 
 ArrayAxis:
     @ArrayDescriptorPort: port
@@ -25,8 +25,8 @@ ArrayAxis:
     return: @ArrayAxisConstraint
     get:
         throws: BridgeLowerError
-        @: actual port\actualType(source := source)
-        return: port\typeAxis(arrayType := actual, axis := axis)
+        @: actual := port\@ArrayActualTypeAPI\actualType(source := source)
+        return: port\@ArrayTypeAxisAPI\typeAxis(arrayType := actual, axis := axis)
 
 ArrayExtent:
     @ArrayDescriptorPort: port
@@ -35,7 +35,7 @@ ArrayExtent:
     return: size_t
     get:
         throws: BridgeLowerError
-        return: port\extent(source := source, axis := axis)
+        return: port\@ArrayExtentAPI\extent(source := source, axis := axis)
 
 ArrayDenseStride:
     @ArrayDescriptorPort: port
@@ -44,4 +44,4 @@ ArrayDenseStride:
     return: size_t
     get:
         throws: BridgeLowerError
-        return: port\denseStride(source := source, axis := axis)
+        return: port\@ArrayDenseStrideAPI\denseStride(source := source, axis := axis)

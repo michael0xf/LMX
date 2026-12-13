@@ -73,7 +73,7 @@ static int Ambassador(System.Func<string,string,int> post) {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 219 | 8 |
+| LMX | 221 | 8 |
 | Go | 177 | 5 |
 | C# | 167 | 5 |
 

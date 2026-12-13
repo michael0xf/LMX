@@ -3,8 +3,9 @@ include: "sokol_args.h"
 
 SokolNative:
     Arguments:
-        []char: lmxType "Arguments"
-        []char: cType "sargs_desc"
-        []char: cRole "any"
-        []char: header "sokol_args.h"
-        []char: binding "native_alias"
+        []char:
+            lmxType := "Arguments"
+            cType := "sargs_desc"
+            cRole := "any"
+            header := "sokol_args.h"
+            binding := "native_alias"

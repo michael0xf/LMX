@@ -12,8 +12,7 @@ C99SignatureData_databases_hiredis:
         @BridgeAbi\Pointer: arg_truncated
         return: @BridgeAbi\NativeValue
     d_0127652d3f79d2f7282d:
-        @BridgeAbi\Pointer: arg_privdata
-        @BridgeAbi\Pointer: arg_key
+        @BridgeAbi\Pointer: arg_privdata arg_key
         return: @BridgeAbi\Pointer
     d_046dc7fb5c5eea9b0737:
         @BridgeAbi\Pointer: arg_sv
@@ -25,13 +24,11 @@ C99SignatureData_databases_hiredis:
     d_08896be2c6da41363a8c:
         return: @BridgeAbi\NativeValue
     d_08acb00ed7432fd2f775:
-        @BridgeAbi\Pointer: arg_actual_mixedcase
-        @BridgeAbi\Pointer: arg_expected_lowercase
+        @BridgeAbi\Pointer: arg_actual_mixedcase arg_expected_lowercase
         size_t: arg_char_width
         return: @BridgeAbi\NativeValue
     d_08c350022b3e49d7cd6f:
-        @BridgeAbi\Pointer: arg_privdata
-        @BridgeAbi\Pointer: arg_obj
+        @BridgeAbi\Pointer: arg_privdata arg_obj
     d_0ad7af5a6d6165123a99:
         int: arg_base
         return: @BridgeAbi\NativeValue
@@ -43,25 +40,20 @@ C99SignatureData_databases_hiredis:
         u64: arg_val
         return: @BridgeAbi\NativeValue
     d_174084805fe29fb49025:
-        u32: arg_r0
-        u32: arg_r1
-        u32: arg_r2
+        u32: arg_r0 arg_r1 arg_r2
         @BridgeAbi\Pointer: arg_truncated
         return: @BridgeAbi\NativeValue
     d_1959b20e539b01fcda17:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_pend
+        @BridgeAbi\Pointer: arg_p arg_pend
         @BridgeAbi\NativeValue: arg_options
         _Bool: arg_basic_json_fmt
         return: @BridgeAbi\NativeValue
     d_1a59191ebf124e567dc2:
         @BridgeAbi\Pointer: arg_big
-        @BridgeAbi\NativeValue: arg_power
-        @BridgeAbi\NativeValue: arg_value
+        @BridgeAbi\NativeValue: arg_power arg_value
         return: @BridgeAbi\NativeValue
     d_1b0530b9620e656a8694:
-        u32: arg_r0
-        u32: arg_r1
+        u32: arg_r0 arg_r1
         @BridgeAbi\Pointer: arg_truncated
         return: @BridgeAbi\NativeValue
     d_1bd7d0d8072984d8373b:
@@ -69,17 +61,14 @@ C99SignatureData_databases_hiredis:
         int: arg_arg2
         return: @BridgeAbi\Pointer
     d_211c7fe71d0a64563c83:
-        @BridgeAbi\Pointer: arg_chars
-        @BridgeAbi\Pointer: arg_i
+        @BridgeAbi\Pointer: arg_chars arg_i
         return: @BridgeAbi\NativeValue
     d_21d32eab45e44251a70c:
-        @BridgeAbi\NativeValue: arg_x
-        @BridgeAbi\NativeValue: arg_y
+        @BridgeAbi\NativeValue: arg_x arg_y
         @BridgeAbi\Pointer: arg_carry
         return: @BridgeAbi\NativeValue
     d_237ef9a57e44e9714024:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
         size_t: arg_arg3
         return: @BridgeAbi\Integer
     d_28d0435fbefd9fbc4a2e:
@@ -92,8 +81,7 @@ C99SignatureData_databases_hiredis:
         u8: arg_vk
         return: @BridgeAbi\NativeValue
     d_2f24c586f2bfd65b9a6c:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
         size_t: arg_arg3
         return: @BridgeAbi\Pointer
     d_311fbed60ccaf358a11d:
@@ -105,8 +93,7 @@ C99SignatureData_databases_hiredis:
     d_361560fbd913e9bf038c:
         @BridgeAbi\Pointer: arg_ac
     d_373ac751f2a65b048cca:
-        u64: arg_r0
-        u64: arg_r1
+        u64: arg_r0 arg_r1
         @BridgeAbi\Pointer: arg_truncated
         return: @BridgeAbi\NativeValue
     d_37626fbc16198ee71a95:
@@ -114,8 +101,7 @@ C99SignatureData_databases_hiredis:
         size_t: arg_n
         return: @BridgeAbi\NativeValue
     d_386dfafd72b2f2f062d7:
-        size_t: arg_arg1
-        size_t: arg_arg2
+        size_t: arg_arg1 arg_arg2
         return: @BridgeAbi\Pointer
     d_39f561c9ed85dcf63a2a:
         @BridgeAbi\Pointer: arg_arg1
@@ -135,11 +121,9 @@ C99SignatureData_databases_hiredis:
         i32: arg_shift
         return: @BridgeAbi\NativeValue
     d_4a1f5859a775ab0cd584:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
     d_4d356124cce91f869be9:
-        @BridgeAbi\Pointer: arg_timer
-        @BridgeAbi\Pointer: arg_privdata
+        @BridgeAbi\Pointer: arg_timer arg_privdata
     d_4f2b2b9661261e6082a4:
         @BridgeAbi\Pointer: arg_sv
         @BridgeAbi\NativeValue: arg_value
@@ -162,11 +146,9 @@ C99SignatureData_databases_hiredis:
     d_62b1740315617eac367a:
         @BridgeAbi\Pointer: arg_privdata
     d_6481644efd72567d62fa:
-        @BridgeAbi\Pointer: arg_privdata
-        @BridgeAbi\Pointer: arg_key
+        @BridgeAbi\Pointer: arg_privdata arg_key
     d_66283febfdd292bd7f5a:
-        @BridgeAbi\Pointer: arg_first
-        @BridgeAbi\Pointer: arg_last
+        @BridgeAbi\Pointer: arg_first arg_last
         @BridgeAbi\NativeValue: arg_options
         @BridgeAbi\Pointer: arg_value
         u8: arg_vk
@@ -180,8 +162,7 @@ C99SignatureData_databases_hiredis:
         size_t: arg_index
         return: @BridgeAbi\NativeValue
     d_77440213b20bc2b805d9:
-        @BridgeAbi\NativeValue: arg_num
-        @BridgeAbi\NativeValue: arg_am
+        @BridgeAbi\NativeValue: arg_num arg_am
         u8: arg_vk
         return: @BridgeAbi\NativeValue
     d_776c53c52018d5b1453d:
@@ -196,8 +177,7 @@ C99SignatureData_databases_hiredis:
         u8: arg_vk
         return: @BridgeAbi\NativeValue
     d_7e2ec959612cd7a03501:
-        u64: arg_a
-        u64: arg_b
+        u64: arg_a arg_b
         return: @BridgeAbi\NativeValue
     d_81b59bab588f5c95ff13:
         @BridgeAbi\NativeValue: arg_value
@@ -231,9 +211,7 @@ C99SignatureData_databases_hiredis:
         u8: arg_vk
         return: @BridgeAbi\NativeValue
     d_92d9328fc9a22cc2a2e4:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_pend
-        @BridgeAbi\Pointer: arg_value
+        @BridgeAbi\Pointer: arg_p arg_pend arg_value
         u8: arg_ik
         @BridgeAbi\NativeValue: arg_options
         int: arg_base
@@ -244,8 +222,7 @@ C99SignatureData_databases_hiredis:
         _Bool: arg_truncated
         return: @BridgeAbi\NativeValue
     d_95692936dfe66039454e:
-        @BridgeAbi\Pointer: arg_privdata
-        @BridgeAbi\Pointer: arg_obj
+        @BridgeAbi\Pointer: arg_privdata arg_obj
         return: @BridgeAbi\Pointer
     d_9d00e28897fc8d00de94:
         @BridgeAbi\NativeValue: arg_p
@@ -256,15 +233,11 @@ C99SignatureData_databases_hiredis:
         u8: arg_vk
         return: @BridgeAbi\NativeValue
     d_a46aa3b0e4f35ab5afbe:
-        @BridgeAbi\NativeValue: arg_x
-        @BridgeAbi\NativeValue: arg_y
+        @BridgeAbi\NativeValue: arg_x arg_y
         @BridgeAbi\Pointer: arg_overflow
         return: @BridgeAbi\NativeValue
     d_a5c7a9e80d3efd74dd0d:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_value
-        @BridgeAbi\Pointer: arg_counter
-        @BridgeAbi\Pointer: arg_count
+        @BridgeAbi\Pointer: arg_p arg_value arg_counter arg_count
         return: @BridgeAbi\NativeValue
     d_abddaa40b8f99f13cb1a:
         @BridgeAbi\NativeValue: arg_limb_span
@@ -280,9 +253,7 @@ C99SignatureData_databases_hiredis:
         size_t: arg_new_len
         return: @BridgeAbi\NativeValue
     d_b1a90352fe47ddecdc9f:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2 arg_arg3
     d_b3fa7eb8d3a5061a681d:
         @BridgeAbi\Pointer: arg_me
         u32: arg_exp
@@ -291,15 +262,12 @@ C99SignatureData_databases_hiredis:
         u32: arg_val
         return: @BridgeAbi\NativeValue
     d_b957945d68a576edfe1a:
-        @BridgeAbi\Pointer: arg_first
-        @BridgeAbi\Pointer: arg_last
-        @BridgeAbi\Pointer: arg_value
+        @BridgeAbi\Pointer: arg_first arg_last arg_value
         u8: arg_vk
         u64: arg_fmt
         return: @BridgeAbi\NativeValue
     d_c0f39fe62da132f193fd:
-        @BridgeAbi\Pointer: arg_first
-        @BridgeAbi\Pointer: arg_last
+        @BridgeAbi\Pointer: arg_first arg_last
         size_t: arg_char_width
         return: @BridgeAbi\NativeValue
     d_c151f67ab5d7493865b5:
@@ -308,8 +276,7 @@ C99SignatureData_databases_hiredis:
         u8: arg_vk
         return: @BridgeAbi\NativeValue
     d_c23138ab29be88e60403:
-        u32: arg_x
-        u32: arg_y
+        u32: arg_x arg_y
         return: @BridgeAbi\NativeValue
     d_c721cbd7457b8cf78a28:
         @BridgeAbi\Pointer: arg_sv
@@ -331,8 +298,7 @@ C99SignatureData_databases_hiredis:
         @BridgeAbi\Pointer: arg_arg1
         return: @BridgeAbi\Integer
     d_cc2c0c98c0f8e57f5bf6:
-        @BridgeAbi\Pointer: arg_big
-        @BridgeAbi\Pointer: arg_count
+        @BridgeAbi\Pointer: arg_big arg_count
         return: @BridgeAbi\NativeValue
     d_cd141d15b909090786ae:
         u64: arg_x
@@ -346,17 +312,14 @@ C99SignatureData_databases_hiredis:
         @BridgeAbi\Pointer: arg_truncated
         return: @BridgeAbi\NativeValue
     d_d1e507e5c9a9baaa523e:
-        @BridgeAbi\Pointer: arg_privdata
-        @BridgeAbi\Pointer: arg_key1
-        @BridgeAbi\Pointer: arg_key2
+        @BridgeAbi\Pointer: arg_privdata arg_key1 arg_key2
         return: int
     d_d578747ffc00efa7382c:
         @BridgeAbi\NativeValue: arg_me
         @BridgeAbi\Pointer: arg_truncated
         return: @BridgeAbi\NativeValue
     d_dab7b296146dfb39f20e:
-        u64: arg_ab
-        u64: arg_cd
+        u64: arg_ab arg_cd
         @BridgeAbi\Pointer: arg_hi
         return: @BridgeAbi\NativeValue
     d_dbf47ff248728b2d6f42:
@@ -373,8 +336,7 @@ C99SignatureData_databases_hiredis:
         @BridgeAbi\Pointer: arg_arg1
         int: arg_status
     d_e9d967a6b90afabc274f:
-        u64: arg_acc
-        u64: arg_d
+        u64: arg_acc arg_d
         return: @BridgeAbi\NativeValue
     d_ecc70ca7936879230f31:
         u64: arg_mantissa
@@ -396,9 +358,7 @@ C99SignatureData_databases_hiredis:
         size_t: arg_arg1
         return: @BridgeAbi\Pointer
     d_f629cacb9db21092183a:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_pend
-        @BridgeAbi\Pointer: arg_i
+        @BridgeAbi\Pointer: arg_p arg_pend arg_i
         return: @BridgeAbi\NativeValue
     d_fbf8a8ad40905a24570e:
         @BridgeAbi\Pointer: arg_arg1

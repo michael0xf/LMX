@@ -1,12 +1,9 @@
 Checkout:
-    @: db
-    @: repository
-    int: accountId
-    int: amount
+    @: db repository
+    int: accountId amount
     body:
         @: account := repository\load(accountId)
         account\debit(amount := amount)
         repository\save(account := account)
     execute:
-        throws: copy(@partial\throws)
-        db\atomic(body := partial(@body, (db; repository; accountId; amount)))
+        db\atomic(@body)

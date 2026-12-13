@@ -17,18 +17,10 @@ LMX uses existing core facilities or an explicitly named compact group defined i
 ## LMX
 
 ```lmx
-MoneyLibrary:
-    immutable: Money:
-        int: cents := 100
-        int: currency := 840
-    Equality:
-        copy: FxPreparedOperands
-        return: int
-        equals:
-            throws: OperandArity
-            @: a := \left
-            @: b := \right
-            return: a\int\cents = b\int\cents && a\int\currency = b\int\currency
+immutable: Money:
+    int:
+        cents := 100
+        currency := 840
 
 MoneyFields:
     @: value
@@ -40,14 +32,14 @@ Demo:
     return: int
     run:
         throws: copy(@FxThrows\predicate) FxRecordArity
-        @: money := MoneyLibrary\immutable\Money
-        @: first := (copy(money))
-        @: second := (copy(money))
-        @: third := (merge(money; immutable: (int: currency := 978)))
+        @:
+            first := (copy(@Money))
+            second := (copy(@Money))
+            third := (immutable: (int: cents := 100, currency := 978))
         return: equals(first, second, @MoneyFields\select) * 10 + equals(first, third, @MoneyFields\select)
 ```
 
-equals uses the single shared equality selection and an explicitly supplied MoneyFields projection. The projection selects only cents/currency, is evaluated once for each reached value, and returns integer fields. The shared equalFields is not applied to the entire Money structure in place of the domain relation. run returns 10 as before; copy/merge copy stored addresses; independent mutable fields must be created explicitly, while immutable values can be shared. The Money profile belongs to the client; the equality algorithm belongs to the core.
+Two instances receive the same fields from `Money`. The third has a different currency code. The shared `equals` compares the pair selected by `MoneyFields\select`, so `Demo\run()` yields 10.
 
 [Standalone listing](examples/lmx/032_value_object.lm3)
 
@@ -94,7 +86,7 @@ The amount is the same in both pairs. Changing the currency changes the second a
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 569 | 27 |
+| LMX | 368 | 18 |
 | Python | 213 | 8 |
 | C# | 203 | 7 |
 

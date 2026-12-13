@@ -4,19 +4,18 @@ include: "sqlite_catalog.h"
 
 SqlCatalogNative:
     # Allocated service state. NativeBind installs its actual lower before use.
-    @SqlCatalogLowerPort: lower 0
+    @SqlCatalogLowerPort: lower := 0
     Open:
-        []char: file
-        []char: table
+        []char: file table
         return: @BridgeData\Resource
         run:
             throws: copy(@SqlCatalogThrows)
-            @SqlCatalogLowerPort: activeLower lower
-            @: frame activeLower\open(operation := SqlCatalogOperations\open, arguments := (file; table))
+            @SqlCatalogLowerPort: activeLower := lower
+            @: frame := activeLower\@SqlCatalogLowerOpenAPI\open(operation := SqlCatalogOperations\int\open, arguments := (file; table))
             finally:
-                activeLower\release(frame := frame)
-            int: status c.lmx_sqlcat_open(frame)
-            return: activeLower\finish(frame := frame, status := status)
+                activeLower\@SqlCatalogLowerReleaseAPI\release(frame := frame)
+            int: status := c.lmx_sqlcat_open(frame)
+            return: activeLower\@SqlCatalogLowerFinishAPI\finish(frame := frame, status := status)
     ---
     Begin:
         @BridgeData\Resource: session
@@ -25,70 +24,72 @@ SqlCatalogNative:
         []char: graphLmx
         run:
             throws: copy(@SqlCatalogThrows)
-            @SqlCatalogLowerPort: activeLower lower
-            @: frame activeLower\open(operation := SqlCatalogOperations\begin, arguments := (session; snapshot; basis\ownerKey; "runtime-graph"; graphLmx; basis\coverageJSON; basis\sourceDigest; basis\createdUTC))
+            @SqlCatalogLowerPort: activeLower := lower
+            @: frame := activeLower\@SqlCatalogLowerOpenAPI\open(operation := SqlCatalogOperations\int\begin, arguments := (session; snapshot; basis\[]char\ownerKey; "runtime-graph"; graphLmx; basis\[]char\coverageJSON; basis\[]char\sourceDigest; basis\[]char\createdUTC))
             finally:
-                activeLower\release(frame := frame)
-            int: status c.lmx_sqlcat_begin(frame)
-            activeLower\finish(frame := frame, status := status)
+                activeLower\@SqlCatalogLowerReleaseAPI\release(frame := frame)
+            int: status := c.lmx_sqlcat_begin(frame)
+            activeLower\@SqlCatalogLowerFinishAPI\finish(frame := frame, status := status)
     ---
     Append:
         @BridgeData\Resource: session
         @LmxCatalogueFact: fact
         run:
             throws: copy(@SqlCatalogThrows)
-            @SqlCatalogLowerPort: activeLower lower
-            @SqlCatalogFactFields: fields fact\fields
-            @: frame activeLower\open(operation := SqlCatalogOperations\fact, arguments := (session; fact\recordKey; fact\kind; fields\subjectKey; fields\predicate; fields\objectKey; fields\ordinal; fields\name; fields\typeLmx; fields\valueLmx; fields\evidence))
+            @SqlCatalogLowerPort: activeLower := lower
+            @SqlCatalogFactFields: fields := fact\@\fields
+            @: frame := activeLower\@SqlCatalogLowerOpenAPI\open(operation := SqlCatalogOperations\int\fact, arguments := (session; fact\[]char\recordKey; fact\[]char\kind; fields\[0][]char\subjectKey; fields\[0][]char\predicate; fields\[0]@SqlCatalogOptionalBytes\objectKey; fields\@SqlCatalogOptionalOrdinal\ordinal; fields\[1]@SqlCatalogOptionalBytes\name; fields\[1]@SqlCatalogOptionalBytes\typeLmx; fields\[1]@SqlCatalogOptionalBytes\valueLmx; fields\[1][]char\evidence))
             finally:
-                activeLower\release(frame := frame)
-            int: status c.lmx_sqlcat_fact(frame)
-            activeLower\finish(frame := frame, status := status)
+                activeLower\@SqlCatalogLowerReleaseAPI\release(frame := frame)
+            int: status := c.lmx_sqlcat_fact(frame)
+            activeLower\@SqlCatalogLowerFinishAPI\finish(frame := frame, status := status)
     ---
     Commit:
         @BridgeData\Resource: session
         run:
             throws: copy(@SqlCatalogThrows)
-            @SqlCatalogLowerPort: activeLower lower
-            @: arguments (copy(()); session)
-            @: frame activeLower\open(operation := SqlCatalogOperations\commit, arguments := arguments)
+            @SqlCatalogLowerPort: activeLower := lower
+            @:
+                arguments := (copy(()); session)
+                frame := activeLower\@SqlCatalogLowerOpenAPI\open(operation := SqlCatalogOperations\int\commit, arguments := arguments)
             finally:
-                activeLower\release(frame := frame)
-            int: status c.lmx_sqlcat_commit(frame)
-            activeLower\finishCommit(frame := frame, status := status)
+                activeLower\@SqlCatalogLowerReleaseAPI\release(frame := frame)
+            int: status := c.lmx_sqlcat_commit(frame)
+            activeLower\@SqlCatalogLowerCommitAPI\finishCommit(frame := frame, status := status)
     ---
     Rollback:
         @BridgeData\Resource: session
         run:
-            @SqlCatalogLowerPort: activeLower lower
-            @: frame activeLower\cleanupOpen(operation := SqlCatalogOperations\rollback, session := session)
+            @SqlCatalogLowerPort: activeLower := lower
+            @: frame := activeLower\@SqlCatalogLowerCleanupOpenAPI\cleanupOpen(operation := SqlCatalogOperations\int\rollback, session := session)
             finally:
-                activeLower\release(frame := frame)
-            int: status c.lmx_sqlcat_rollback(frame)
-            activeLower\cleanup(frame := frame, status := status)
+                activeLower\@SqlCatalogLowerReleaseAPI\release(frame := frame)
+            int: status := c.lmx_sqlcat_rollback(frame)
+            activeLower\@SqlCatalogLowerCleanupAPI\cleanup(frame := frame, status := status)
     ---
     Close:
         @BridgeData\Resource: session
         run:
-            @SqlCatalogLowerPort: activeLower lower
-            @: frame activeLower\cleanupOpen(operation := SqlCatalogOperations\close, session := session)
+            @SqlCatalogLowerPort: activeLower := lower
+            @: frame := activeLower\@SqlCatalogLowerCleanupOpenAPI\cleanupOpen(operation := SqlCatalogOperations\int\close, session := session)
             finally:
-                activeLower\release(frame := frame)
-            int: status c.lmx_sqlcat_close(frame)
-            activeLower\cleanup(frame := frame, status := status)
+                activeLower\@SqlCatalogLowerReleaseAPI\release(frame := frame)
+            int: status := c.lmx_sqlcat_close(frame)
+            activeLower\@SqlCatalogLowerCleanupAPI\cleanup(frame := frame, status := status)
 
 SqlCatalogNativeBind:
     @SqlCatalogLowerPort: lower
     return: @SqlCatalogSqlPort
     bind:
-        @: service (merge(@SqlCatalogNative, ()))
-        @: owner parent(@service\Open)
-        owner\lower := lower
-        @: result (merge(@SqlCatalogSqlPort, ()))
-        result\open := @service\Open\run
-        result\begin := @service\Begin\run
-        result\append := @service\Append\run
-        result\commit := @service\Commit\run
-        result\rollback := @service\Rollback\run
-        result\close := @service\Close\run
+        @:
+            service := (merge(@SqlCatalogNative, ()))
+            owner := parent(@service\Open)
+        owner\@SqlCatalogLowerPort\lower := lower
+        @: result := (merge(@SqlCatalogSqlPort, ()))
+        result\@SqlCatalogOpenAPI\open := @service\Open\run
+        result\@SqlCatalogBeginAPI\begin := @service\Begin\run
+        result\@SqlCatalogFactAPI\append := @service\Append\run
+        result\@SqlCatalogCommitAPI\commit := @service\Commit\run
+        result\@SqlCatalogCleanupAPI\rollback := @service\Rollback\run
+        result\@SqlCatalogCleanupAPI\close := @service\Close\run
         return: result

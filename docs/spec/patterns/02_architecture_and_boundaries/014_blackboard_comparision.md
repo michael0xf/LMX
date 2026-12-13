@@ -14,9 +14,10 @@
 
 ```lmx
 Board:
-    int: raw := 4
-    int: normalized := 0
-    int: result := 0
+    int:
+        raw := 4
+        normalized := 0
+        result := 0
 
 Experts:
     @: board := @Board
@@ -102,7 +103,7 @@ func demo() int {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 355 | 24 |
+| LMX | 397 | 25 |
 | Java | 351 | 18 |
 | Go | 325 | 18 |
 

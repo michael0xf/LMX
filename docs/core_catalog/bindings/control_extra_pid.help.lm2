@@ -1,79 +1,87 @@
 C99Help_control_extra_pid:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "control_extra:pid"
-    []char: revision "2026-12-06"
-    []char: adapterFile "control.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/control_extra_pid.lmx"
-    []char: methodGuide "help/control_extra_pid.md#method-capi_939f3e869425716a"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "control_extra:pid"
+        revision := "2026-12-06"
+        adapterFile := "control.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/control_extra_pid.lmx"
+        methodGuide := "help/control_extra_pid.md#method-capi_939f3e869425716a"
     Brief:
-        []char: title "PID controller"
-        []char: summary "Discrete PID control with derivative filtering, integration limits and output clamps. Each caller-owned controller retains prior error, measurement and integrator state."
-        []char: operation "Update a proportional-only controller with gain 2, setpoint 3 and measurement 1."
-        []char: nativeSymbol "PIDController_Update"
-        []char: cDeclaration "float PIDController_Update ( PIDController * pid , float setpoint , float measurement )"
-        []char: nativeResult "float"
-        []char: resultModel "float"
-        []char: adapterResult "float"
-        []char: version "snapshot b871f94ebbeb"
-        []char: license "MIT"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "PID controller"
+            summary := "Discrete PID control with derivative filtering, integration limits and output clamps. Each caller-owned controller retains prior error, measurement and integrator state."
+            operation := "Update a proportional-only controller with gain 2, setpoint 3 and measurement 1."
+            nativeSymbol := "PIDController_Update"
+            cDeclaration := "float PIDController_Update ( PIDController * pid , float setpoint , float measurement )"
+            nativeResult := "float"
+            resultModel := "float"
+            adapterResult := "float"
+            version := "snapshot b871f94ebbeb"
+            license := "MIT"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "PID — регулятор"
-            []char: summary "Дискретное PID-регулирование с фильтрацией производной и ограничениями интегратора и выхода. Контроллер вызывающего сохраняет предыдущую ошибку, измерение и состояние интегратора."
-            []char: operation "Шаг пропорционального регулятора с коэффициентом 2, уставкой 3 и измерением 1."
+            []char:
+                title := "PID — регулятор"
+                summary := "Дискретное PID-регулирование с фильтрацией производной и ограничениями интегратора и выхода. Контроллер вызывающего сохраняет предыдущую ошибку, измерение и состояние интегратора."
+                operation := "Шаг пропорционального регулятора с коэффициентом 2, уставкой 3 и измерением 1."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-        []char: condition00 "Reset controller state before repeating the test; T and tau keep the derivative denominator nonzero."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+            condition00 := "Reset controller state before repeating the test; T and tau keep the derivative denominator nonzero."
     ---
     Fixture:
-        []char: entry "capi_939f3e869425716a"
-        []char: adapter "control\\PIDController_Update"
-        []char: call "control\\PIDController_Update"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_939f3e869425716a"
+            adapter := "control\\PIDController_Update"
+            call := "control\\PIDController_Update"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "pid"
-            []char: meaning "A PIDController with Kp = 2, Ki = 0, Kd = 0, tau = 1, T = 1, output/integral limits [-10, 10], initialized by PIDController_Init before each test."
+            []char:
+                name := "pid"
+                meaning := "A PIDController with Kp = 2, Ki = 0, Kd = 0, tau = 1, T = 1, output/integral limits [-10, 10], initialized by PIDController_Init before each test."
         argument01:
-            []char: name "setpoint"
-            []char: meaning "Desired setpoint."
-            []char: valueNotation "3.0"
+            []char:
+                name := "setpoint"
+                meaning := "Desired setpoint."
+                valueNotation := "3.0"
         argument02:
-            []char: name "measurement"
-            []char: meaning "Measured value."
-            []char: valueNotation "1.0"
+            []char:
+                name := "measurement"
+                meaning := "Measured value."
+                valueNotation := "1.0"
     ---
     Examples:
         usage:
             @control\pid\PIDController: pid
-            float: setpoint
-            float: measurement
+            float: setpoint measurement
             return: float
             run:
                 return: control\PIDController_Update(pid setpoint measurement)
     ---
     Tests:
-        []char: file "control_extra_pid.help.lm2"
-        []char: entry "C99Help_control_extra_pid\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_control_extra_pid\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "Update a proportional-only controller with gain 2, setpoint 3 and measurement 1."
+        []char:
+            file := "control_extra_pid.help.lm2"
+            entry := "C99Help_control_extra_pid\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_control_extra_pid\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "Update a proportional-only controller with gain 2, setpoint 3 and measurement 1."
         behavior:
             @control\pid\PIDController: pid
-            float: setpoint
-            float: measurement
+            float: setpoint measurement
             return: int
             check:
-                @control\pid\PIDController: input00_00 pid
-                float: input00_01 setpoint
-                float: input00_02 measurement
-                float: actual00 C99Help_control_extra_pid\Examples\usage\run(input00_00 input00_01 input00_02)
+                @control\pid\PIDController: input00_00 := pid
+                float:
+                    input00_01 := setpoint
+                    input00_02 := measurement
+                    actual00 := C99Help_control_extra_pid\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 < (4.0) - (0.000001)
                     return: 0
                 if: (actual00 <= (4.0) + (0.000001)) = 0
@@ -82,26 +90,31 @@ C99Help_control_extra_pid:
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/pid/PID.c"
-            int: line 16
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Computes error, proportional term, integral and filtered derivative, clamps the sum and returns output; the specified fixture yields 4."
-            []char: sha256 "19a7b4c1f721489fc3cc8718c2487633ac75e9c3dbaec30400cec43e568b3f85"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/pid/PID.c"
+            int: line := 16
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Computes error, proportional term, integral and filtered derivative, clamps the sum and returns output; the specified fixture yields 4."
+                sha256 := "19a7b4c1f721489fc3cc8718c2487633ac75e9c3dbaec30400cec43e568b3f85"
         upstream000:
-            []char: url "https://github.com/pms67/PID"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/pms67/PID"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char: url "https://github.com/pms67/PID/commit/b871f94ebbeba8879304af916bfd63b07630f270"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/pms67/PID/commit/b871f94ebbeba8879304af916bfd63b07630f270"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream002:
-            []char: url "https://codeload.github.com/pms67/PID/tar.gz/b871f94ebbeba8879304af916bfd63b07630f270"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://codeload.github.com/pms67/PID/tar.gz/b871f94ebbeba8879304af916bfd63b07630f270"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/pid/PID.c"
-            int: line 16
-            []char: kind "c_source"
-            []char: symbol "PIDController_Update"
-            []char: sha256 "19a7b4c1f721489fc3cc8718c2487633ac75e9c3dbaec30400cec43e568b3f85"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=en#line-16"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=ru#line-16"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/pid/PID.c"
+            int: line := 16
+            []char:
+                kind := "c_source"
+                symbol := "PIDController_Update"
+                sha256 := "19a7b4c1f721489fc3cc8718c2487633ac75e9c3dbaec30400cec43e568b3f85"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=en#line-16"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=ru#line-16"

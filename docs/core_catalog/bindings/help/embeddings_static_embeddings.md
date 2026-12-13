@@ -57,7 +57,7 @@ const char * lmx_embedding_status_string ( lmx_embedding_status status )
 
 **Native result:** `const char *`.
 
-**Call shape [`lmx_embedding_status_string`](../ml.lm2#L233):**
+**Call shape [`lmx_embedding_status_string`](../ml.lm2#L238):**
 
 ```lm2
 ml\embedding\static_embeddings\lmx_embedding_status_string(input_status)
@@ -77,7 +77,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [lmx_static_embeddings.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=en#line-64)
 
-Source: [lmx_static_embeddings.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=en#line-47) · [LMX adapter: ml.lm2:228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-228)
+Source: [lmx_static_embeddings.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=en#line-47) · [LMX adapter: ml.lm2:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-233)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Word embedding](https://en.wikipedia.org/wiki/Word_embedding) · [Repository: static_embeddings](https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings)
 
@@ -106,7 +106,7 @@ lmx_embedding_status lmx_static_embeddings_encode_ids ( const lmx_embedding_tabl
 
 **Native result:** `lmx_embedding_status`.
 
-**Call shape [`lmx_static_embeddings_encode_ids`](../ml.lm2#L266):**
+**Call shape [`lmx_static_embeddings_encode_ids`](../ml.lm2#L273):**
 
 ```lm2
 ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
@@ -132,7 +132,7 @@ not a promise of bit-identical NumPy/Model2Vec inference.
 
 **C implementation:** [lmx_static_embeddings.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=en#line-7)
 
-Source: [lmx_static_embeddings.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=en#line-27) · [LMX adapter: ml.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-248) · [lmx_static_embeddings.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=en#line-42) · [LMX adapter: ml.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-248)
+Source: [lmx_static_embeddings.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=en#line-27) · [LMX adapter: ml.lm2:255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-255) · [lmx_static_embeddings.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=en#line-42) · [LMX adapter: ml.lm2:255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-255)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Word embedding](https://en.wikipedia.org/wiki/Word_embedding) · [Repository: static_embeddings](https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings)
 

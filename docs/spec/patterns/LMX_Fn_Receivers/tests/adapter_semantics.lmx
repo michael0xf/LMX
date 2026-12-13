@@ -3,12 +3,13 @@
 # FxAdapterExamples\run(). Negative selection cases are separate in the matrix.
 
 FxAdapterJournal:
-    int: defaults := 0
-    int: bodies := 0
-    int: events := 0
-    int: stages := 0
-    int: terminal := 0
-    int: actuals := 0
+    int:
+        defaults := 0
+        bodies := 0
+        events := 0
+        stages := 0
+        terminal := 0
+        actuals := 0
 
 FxAdapterEffects:
     return: int
@@ -27,8 +28,9 @@ FxAdapterOwnDefault:
         return: x
 
 FxAdapterUnused:
-    int: x := FxAdapterEffects\defaultValue()
-    int: unused
+    int:
+        x := FxAdapterEffects\defaultValue()
+        unused
     return: int
     skip:
         FxAdapterJournal\int\bodies += 1
@@ -38,8 +40,7 @@ FxAdapterUnused:
         return: x
 
 FxAdapterDependent:
-    int: x
-    int: y := x + 1
+    int: x y := x + 1
     return: int
     value:
         return: y
@@ -73,16 +74,14 @@ FxAdapterCallerB:
         return: FxAdapterShared\@\operation()
 
 FxAdapterGuarded:
-    int: first := 1
-    int: untouched := FxAdapterEffects\defaultValue()
+    int: first := 1, untouched := FxAdapterEffects\defaultValue()
     return: int
     value:
         FxAdapterJournal\int\bodies += 1
         return: first
 
 FxAdapterPrecondition:
-    int: first
-    int: untouched
+    int: first untouched
     return: int
     accepts:
         return: first > 0
@@ -96,8 +95,7 @@ FxAdapterPassiveSink:
         sys\assert(observation\ready = 0)
 
 FxAdapterEqualKeys:
-    @: first
-    @: second
+    @: first second
     return: int
     same:
         return: \first[0] = \second[0]
@@ -175,8 +173,9 @@ FxAdapterExamples:
         sys\assert(same(p0 := 0) = 0)
         sys\assert(same() = 7)
         # A05/A06/A07: no entry-wide initialization; no factory/signature effect.
-        @: unused := FxPartial\partial(@FxAdapterUnused\skip, ())
-        @: description := RxSignature\signature(unused)
+        @:
+            unused := FxPartial\partial(@FxAdapterUnused\skip, ())
+            description := RxSignature\signature(unused)
         sys\assert(FxAdapterJournal\int\defaults = 0)
         sys\assert(unused() = 9)
         sys\assert(FxAdapterJournal\int\defaults = 0)
@@ -240,8 +239,9 @@ FxAdapterExamples:
         sys\assert(FxAdapterJournal\int\terminal = 0)
         sys\assert(nullary() = 42)
         sys\assert(FxAdapterJournal\int\terminal = 1)
-        @: stopAtCallable := FxUncurry\uncurry(@FxAdapterCallableResult\value, FxAdapterCallableFlat, ())
-        @: finalValue := stopAtCallable(0)
+        @:
+            stopAtCallable := FxUncurry\uncurry(@FxAdapterCallableResult\value, FxAdapterCallableFlat, ())
+            finalValue := stopAtCallable(0)
         sys\assert(FxAdapterJournal\int\terminal = 1)
         sys\assert(finalValue() = 42)
         sys\assert(FxAdapterJournal\int\terminal = 2)

@@ -4,9 +4,7 @@
 C99SignatureData_storage_extra_spiffs:
     d_f7a36b18007bad0ea86f:
         @BridgeAbi\Pointer: arg_fs
-        @BridgeAbi\NativeValue: arg_op
-        @BridgeAbi\NativeValue: arg_obj_id
-        @BridgeAbi\NativeValue: arg_pix
+        @BridgeAbi\NativeValue: arg_op arg_obj_id arg_pix
 
 C99Signatures_storage_extra_spiffs:
     Facades:

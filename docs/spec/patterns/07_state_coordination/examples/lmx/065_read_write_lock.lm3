@@ -1,6 +1,5 @@
 ValueMessage:
-    int: newValue
-    int: value := 10
+    int: newValue value := 10
     return: int
     read:
         return: node\int\value

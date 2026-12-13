@@ -39,8 +39,7 @@ Client:
     @: factory
     return: int
     render:
-        @: button := factory\button()
-        @: frame := factory\frame()
+        @: button := factory\button(), frame := factory\frame()
         return: frame\render(button := button)
     demo:
         return: render(factory := @Light) + render(factory := @Dark)
@@ -55,8 +54,7 @@ This excerpt comes from the [library](LMX_Fn_Receivers/src/structures.lmx). The 
 <!-- uncounted-lmx: core-implementation -->
 ```lmx
 RxDerive:
-    @: base
-    @: extension
+    @: base extension
     return: @
     derive:
         return: (merge(base extension))
@@ -370,14 +368,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 428 | 626 | 32 | 1.00× |
-| Python | 468 | 652 | 35 | 1.09× |
-| Java | 591 | 859 | 34 | 1.38× |
-| C++ | 470 | 624 | 34 | 1.10× |
-| C# | 572 | 834 | 34 | 1.34× |
-| TypeScript | 636 | 818 | 36 | 1.49× |
-| Go | 582 | 728 | 36 | 1.36× |
-| Rust | 598 | 793 | 40 | 1.40× |
+| LMX | 444 | 639 | 31 | 1.00× |
+| Python | 468 | 652 | 35 | 1.05× |
+| Java | 591 | 859 | 34 | 1.33× |
+| C++ | 470 | 624 | 34 | 1.06× |
+| C# | 572 | 834 | 34 | 1.29× |
+| TypeScript | 636 | 818 | 36 | 1.43× |
+| Go | 582 | 728 | 36 | 1.31× |
+| Rust | 598 | 793 | 40 | 1.35× |
 
 The combined table for these five patterns is available in [Excel](LMX_Comparison_19-23.xlsx) and [PDF](LMX_Comparison_19-23.pdf).
 

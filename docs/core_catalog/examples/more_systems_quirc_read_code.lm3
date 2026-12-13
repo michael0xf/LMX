@@ -11,11 +11,13 @@ MoreSystemsQuircReadCode:
         [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uchar: temporary
         [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uchar: qr
         Standard\assert(image\code\qrcodegen\qrcodegen_encodeText("LMX" @temporary[0] @qr[0] QrcodeNative\qrcodegen_Ecc_LOW() 1 1 QrcodeNative\qrcodegen_Mask_0() 0))
-        int: modules := image\code\qrcodegen\qrcodegen_getSize(@qr[0])
-        int: side := (modules + 8) * 4
+        int:
+            modules := image\code\qrcodegen\qrcodegen_getSize(@qr[0])
+            side := (modules + 8) * 4
         Standard\assert(image\code\quirc\quirc_resize(reader side side) = 0)
-        int: width := 0
-        int: height := 0
+        int:
+            width := 0
+            height := 0
         @uchar: pixels := image\code\quirc\quirc_begin(reader @width @height)
         Standard\assert(pixels != 0 && width = side && height = side)
         Standard\memset(pixels 255 side * side)

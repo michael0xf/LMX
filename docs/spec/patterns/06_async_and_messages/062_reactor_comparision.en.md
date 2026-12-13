@@ -15,8 +15,7 @@ This is not an epoll/kqueue implementation or zero-copy I/O. Buffers, edge-trigg
 ```lmx
 ReactorMessage:
     int: fd
-    @: io
-    @: sink
+    @: io sink
     ready:
         int: n := io\readReady(fd)
         if: n > 0
@@ -73,7 +72,7 @@ In LMX, a readiness event becomes a Message. The essential Reactor property is p
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 100 | 10 |
+| LMX | 100 | 9 |
 | Go | 157 | 8 |
 | Erlang | 168 | 8 |
 

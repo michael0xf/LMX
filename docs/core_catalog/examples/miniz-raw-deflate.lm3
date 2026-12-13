@@ -4,8 +4,7 @@ include: "../bindings/archive.lm2"
 MinizRawDeflate:
     return: int
     run:
-        [256]uchar: input
-        [256]uchar: restored
+        [256]uchar: input restored
         size_t: i := 0
         while: i < 256
             input[i] := 0xaa

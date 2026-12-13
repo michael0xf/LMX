@@ -1,4 +1,5 @@
-int: status document\config\inih\ini_parse_string_length(source byteCount handler context)
-int: errorLine 0
+int:
+    status := document\config\inih\ini_parse_string_length(source byteCount handler context)
+    errorLine := 0
 if: status > 0
     errorLine := status

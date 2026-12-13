@@ -162,8 +162,7 @@ int: N := 3
 Calls and nested VALUE indexing are parsed completely as well:
 
 ```lmx
-[]int: row := [1 2 3]
-[]int: sizes := [2 3]
+[]int: row := [1 2 3], sizes := [2 3]
 int: axis := 1
 [][length(row)]int: [1 2 3 4 5 6]
 [][sizes[axis]]int: [1 2 3 4 5 6]
@@ -270,16 +269,17 @@ Ordinary Structure construction and deep merge build the correct derived parent.
 
 ```lmx
 ArrayViewFields:
-    @: source := 0
-    @: owner := 0
-    @: sourceRegion := 0
-    @: shape := 0
-    @: strides := 0
-    int: offset := 0
-    int: writable := 0
-    []char: addressUnit := "element"
-    []char: lifetime := "retained"
-    []char: reallocation := "reject"
+    @:
+        source := 0
+        owner := 0
+        sourceRegion := 0
+        shape := 0
+        strides := 0
+    int: offset := 0, writable := 0
+    []char:
+        addressUnit := "element"
+        lifetime := "retained"
+        reallocation := "reject"
     @: read := 0
 ```
 
@@ -419,9 +419,10 @@ references receive the ordinary type refusal and lifetime rules.
 ```lmx
 []int: arr := [1 2 3]
 lmx: savedType := type(arr)
-@: instanceFields := sys\descriptor(arr)
-@: typeInfo := sys\descriptor(savedType)
-@: sameTypeInfo := sys\descriptor(type(arr))
+@:
+    instanceFields := sys\descriptor(arr)
+    typeInfo := sys\descriptor(savedType)
+    sameTypeInfo := sys\descriptor(type(arr))
 ```
 
 Here savedType, typeInfo, and sameTypeInfo refer to the same type Structure;
@@ -584,9 +585,10 @@ type to every square value.
 
 ```lmx
 []int: arr2 := [10 20]
-@: whole := [arr2]
-@: empty := []
-@: pair := [1 2]
+@:
+    whole := [arr2]
+    empty := []
+    pair := [1 2]
 ```
 
 Whole has one element holding the original arr2 value with its identity.

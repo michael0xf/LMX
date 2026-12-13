@@ -11,7 +11,7 @@ FxSome:
     @: value
     return: @FxMaybe
     some:
-        @: result := (int: present := 0; @: value := 0)
+        @: result := (merge(@FxMaybe, ()))
         result\int\present := 1
         result\@\value := value
         return: result
@@ -19,7 +19,7 @@ FxSome:
 FxNone:
     return: @FxMaybe
     none:
-        return: (int: present := 0; @: value := 0)
+        return: (merge(@FxMaybe, ()))
 
 FxBind:
     @FxMaybe: input
@@ -38,14 +38,15 @@ FxBind:
 # Result также не фиксирует тип полезного значения или причины неуспеха.
 FxResult:
     int: ok := 0
-    @: value := 0
-    @: reason := 0
+    @:
+        value := 0
+        reason := 0
 
 FxOk:
     @: value
     return: @FxResult
     ok:
-        @: result := (int: ok := 0; @: value := 0; @: reason := 0)
+        @: result := (merge(@FxResult, ()))
         result\int\ok := 1
         result\@\value := value
         return: result
@@ -54,7 +55,7 @@ FxErr:
     @: reason
     return: @FxResult
     err:
-        @: result := (int: ok := 0; @: value := 0; @: reason := 0)
+        @: result := (merge(@FxResult, ()))
         result\@\reason := reason
         return: result
 
@@ -101,14 +102,15 @@ FxListBind:
 # trampoline stops on done, not merely on whether the value is callable.
 FxBounce:
     int: done := 0
-    @: value := 0
-    @: next := 0
+    @:
+        value := 0
+        next := 0
 
 FxDone:
     @: value
     return: @FxBounce
     done:
-        @: result := (int: done := 0; @: value := 0; @: next := 0)
+        @: result := (merge(@FxBounce, ()))
         result\int\done := 1
         result\@\value := value
         return: result
@@ -121,7 +123,7 @@ FxMore:
         @: shape := FxKernel\signature(subject := thunk)
         if: length(shape\inputTypes) != 0
             throw: FxArity()
-        @: result := (int: done := 0; @: value := 0; @: next := 0)
+        @: result := (merge(@FxBounce, ()))
         result\@\next := thunk
         return: result
 

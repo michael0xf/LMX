@@ -1,115 +1,126 @@
 C99Help_media_jo_gif:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "media:jo_gif"
-    []char: revision "2026-12-06"
-    []char: adapterFile "image.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/media_jo_gif.lmx"
-    []char: methodGuide "help/media_jo_gif.md#method-capi_004a3b6330597532"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "media:jo_gif"
+        revision := "2026-12-06"
+        adapterFile := "image.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/media_jo_gif.lmx"
+        methodGuide := "help/media_jo_gif.md#method-capi_004a3b6330597532"
     Brief:
-        []char: title "Small GIF file encoder"
-        []char: summary "Write GIF frames through the retained C99 view of jo_gif; the returned struct owns an open FILE until finalization."
-        []char: operation "Create a 16 by 16 GIF, append a frame, finalize it and check GIF89a header dimensions and trailer."
-        []char: nativeSymbol "jo_gif_start"
-        []char: cDeclaration "extern jo_gif_t jo_gif_start ( const char * filename , short width , short height , short repeat , int palSize )"
-        []char: nativeResult "jo_gif_t"
-        []char: resultModel "jo_gif_t"
-        []char: adapterResult "jo_gif_t"
-        []char: version "1.00 (2015-11-03)"
-        []char: license "LicenseRef-Public-Domain-Jon-Olick"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "Small GIF file encoder"
+            summary := "Write GIF frames through the retained C99 view of jo_gif; the returned struct owns an open FILE until finalization."
+            operation := "Create a 16 by 16 GIF, append a frame, finalize it and check GIF89a header dimensions and trailer."
+            nativeSymbol := "jo_gif_start"
+            cDeclaration := "extern jo_gif_t jo_gif_start ( const char * filename , short width , short height , short repeat , int palSize )"
+            nativeResult := "jo_gif_t"
+            resultModel := "jo_gif_t"
+            adapterResult := "jo_gif_t"
+            version := "1.00 (2015-11-03)"
+            license := "LicenseRef-Public-Domain-Jon-Olick"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "Компактный файловый кодер GIF"
-            []char: summary "Запись кадров GIF через C99-интерфейс jo_gif. Возвращаемая структура владеет открытым FILE до завершения записи."
-            []char: operation "Создание GIF 16 × 16, добавление кадра, завершение и проверка размеров заголовка GIF89a и конечного маркера."
+            []char:
+                title := "Компактный файловый кодер GIF"
+                summary := "Запись кадров GIF через C99-интерфейс jo_gif. Возвращаемая структура владеет открытым FILE до завершения записи."
+                operation := "Создание GIF 16 × 16, добавление кадра, завершение и проверка размеров заголовка GIF89a и конечного маркера."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-        []char: condition00 "Use the by-value jo_gif_t result under the selected C header/build profile."
-        []char: condition01 "The fixture observer must check fp is non-null, append one live 16x16 RGBA frame, finalize exactly once with jo_gif_end and then inspect the closed output file."
-        []char: condition02 "The retained encoder writes native short dimension bytes directly, so this fixture uses the supported little-endian profile."
-        []char: condition03 "The fixture owns and removes only its own temporary output file after checks."
-        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
-        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+            condition00 := "Use the by-value jo_gif_t result under the selected C header/build profile."
+            condition01 := "The fixture observer must check fp is non-null, append one live 16x16 RGBA frame, finalize exactly once with jo_gif_end and then inspect the closed output file."
+            condition02 := "The retained encoder writes native short dimension bytes directly, so this fixture uses the supported little-endian profile."
+            condition03 := "The fixture owns and removes only its own temporary output file after checks."
+            observations := "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+            observationScope := "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
     ---
     Fixture:
-        []char: entry "capi_004a3b6330597532"
-        []char: adapter "image\\jo_gif_start"
-        []char: call "image\\jo_gif_start"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_004a3b6330597532"
+            adapter := "image\\jo_gif_start"
+            call := "image\\jo_gif_start"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "filename"
-            []char: meaning "NUL-terminated path to a fresh isolated test output file, never an existing user document."
+            []char:
+                name := "filename"
+                meaning := "NUL-terminated path to a fresh isolated test output file, never an existing user document."
         argument01:
-            []char: name "width"
-            []char: meaning "Frame width."
-            []char: valueNotation "16"
+            []char:
+                name := "width"
+                meaning := "Frame width."
+                valueNotation := "16"
         argument02:
-            []char: name "height"
-            []char: meaning "Frame height."
-            []char: valueNotation "16"
+            []char:
+                name := "height"
+                meaning := "Frame height."
+                valueNotation := "16"
         argument03:
-            []char: name "repeat"
-            []char: meaning "Loop forever according to the retained GIF API."
-            []char: valueNotation "0"
+            []char:
+                name := "repeat"
+                meaning := "Loop forever according to the retained GIF API."
+                valueNotation := "0"
         argument04:
-            []char: name "palSize"
-            []char: meaning "The declaration names this palSize, but the implementation consumes number of colors; use 32 colors."
-            []char: valueNotation "32"
+            []char:
+                name := "palSize"
+                meaning := "The declaration names this palSize, but the implementation consumes number of colors; use 32 colors."
+                valueNotation := "32"
     ---
     Contracts:
-        ObserveWidth :: (const: @char: input0; short: input1; short: input2; short: input3; int: input4; image\jo_gif\jo_gif_t: nativeResult; return: int)
-        ObserveHeaderBytes :: (const: @char: input0; short: input1; short: input2; short: input3; int: input4; image\jo_gif\jo_gif_t: nativeResult; return: []uint8_t)
-        ObserveHeight :: (const: @char: input0; short: input1; short: input2; short: input3; int: input4; image\jo_gif\jo_gif_t: nativeResult; return: int)
-        ObserveTrailer :: (const: @char: input0; short: input1; short: input2; short: input3; int: input4; image\jo_gif\jo_gif_t: nativeResult; return: uint8_t)
+        ObserveWidth :: (const: @char: input0; short: input1 input2 input3; int: input4; image\jo_gif\jo_gif_t: nativeResult; return: int)
+        ObserveHeaderBytes :: (const: @char: input0; short: input1 input2 input3; int: input4; image\jo_gif\jo_gif_t: nativeResult; return: []uint8_t)
+        ObserveHeight :: (const: @char: input0; short: input1 input2 input3; int: input4; image\jo_gif\jo_gif_t: nativeResult; return: int)
+        ObserveTrailer :: (const: @char: input0; short: input1 input2 input3; int: input4; image\jo_gif\jo_gif_t: nativeResult; return: uint8_t)
     ---
     Examples:
         usage:
             const: @char: filename
-            short: width
-            short: height
-            short: repeat
+            short: width height repeat
             int: palSize
             return: image\jo_gif\jo_gif_t
             run:
                 return: image\jo_gif_start(filename width height repeat palSize)
     ---
     Tests:
-        []char: file "media_jo_gif.help.lm2"
-        []char: entry "C99Help_media_jo_gif\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_media_jo_gif\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "Create a 16 by 16 GIF, append a frame, finalize it and check GIF89a header dimensions and trailer."
+        []char:
+            file := "media_jo_gif.help.lm2"
+            entry := "C99Help_media_jo_gif\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_media_jo_gif\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "Create a 16 by 16 GIF, append a frame, finalize it and check GIF89a header dimensions and trailer."
         observationWidth:
-            []char: argument "observeWidth"
-            []char: meaning "Project returned jo_gif_t.width as int while retaining the same mutable struct instance for frame/end calls."
-            []char: resultType "int"
-            []char: expected "16"
+            []char:
+                argument := "observeWidth"
+                meaning := "Project returned jo_gif_t.width as int while retaining the same mutable struct instance for frame/end calls."
+                resultType := "int"
+                expected := "16"
         observationHeaderBytes:
-            []char: argument "observeHeaderBytes"
-            []char: meaning "Read exactly the first six bytes of the completed GIF file. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
-            []char: resultType "[]uint8_t"
-            []char: expected "[71, 73, 70, 56, 57, 97]"
+            []char:
+                argument := "observeHeaderBytes"
+                meaning := "Read exactly the first six bytes of the completed GIF file. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
+                resultType := "[]uint8_t"
+                expected := "[71, 73, 70, 56, 57, 97]"
         observationHeight:
-            []char: argument "observeHeight"
-            []char: meaning "Decode file header bytes 8..9 as little-endian height."
-            []char: resultType "int"
-            []char: expected "16"
+            []char:
+                argument := "observeHeight"
+                meaning := "Decode file header bytes 8..9 as little-endian height."
+                resultType := "int"
+                expected := "16"
         observationTrailer:
-            []char: argument "observeTrailer"
-            []char: meaning "The last output byte after jo_gif_end is GIF trailer 0x3b."
-            []char: resultType "uint8_t"
-            []char: expected "59"
+            []char:
+                argument := "observeTrailer"
+                meaning := "The last output byte after jo_gif_end is GIF trailer 0x3b."
+                resultType := "uint8_t"
+                expected := "59"
         behavior:
             const: @char: filename
-            short: width
-            short: height
-            short: repeat
+            short: width height repeat
             int: palSize
             @C99Help_media_jo_gif\Contracts\ObserveWidth: observeWidth
             @C99Help_media_jo_gif\Contracts\ObserveHeaderBytes: observeHeaderBytes
@@ -118,20 +129,21 @@ C99Help_media_jo_gif:
             return: int
             check:
                 throws: copy(@observeWidth\throws) copy(@observeHeaderBytes\throws) copy(@observeHeight\throws) copy(@observeTrailer\throws)
-                @C99Help_media_jo_gif\Contracts\ObserveWidth: savedWidth observeWidth
-                @C99Help_media_jo_gif\Contracts\ObserveHeaderBytes: savedHeaderBytes observeHeaderBytes
-                @C99Help_media_jo_gif\Contracts\ObserveHeight: savedHeight observeHeight
-                @C99Help_media_jo_gif\Contracts\ObserveTrailer: savedTrailer observeTrailer
-                const: @char: input00_00 filename
-                short: input00_01 width
-                short: input00_02 height
-                short: input00_03 repeat
-                int: input00_04 palSize
-                image\jo_gif\jo_gif_t: actual00 C99Help_media_jo_gif\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04)
-                int: observed0Width savedWidth(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
+                @C99Help_media_jo_gif\Contracts\ObserveWidth: savedWidth := observeWidth
+                @C99Help_media_jo_gif\Contracts\ObserveHeaderBytes: savedHeaderBytes := observeHeaderBytes
+                @C99Help_media_jo_gif\Contracts\ObserveHeight: savedHeight := observeHeight
+                @C99Help_media_jo_gif\Contracts\ObserveTrailer: savedTrailer := observeTrailer
+                const: @char: input00_00 := filename
+                short:
+                    input00_01 := width
+                    input00_02 := height
+                    input00_03 := repeat
+                int: input00_04 := palSize
+                image\jo_gif\jo_gif_t: actual00 := C99Help_media_jo_gif\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04)
+                int: observed0Width := savedWidth(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: observed0Width != (16)
                     return: 0
-                []uint8_t: observed0HeaderBytes savedHeaderBytes(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
+                []uint8_t: observed0HeaderBytes := savedHeaderBytes(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: length(observed0HeaderBytes) != 6
                     return: 0
                 if: observed0HeaderBytes[0] != 71
@@ -146,36 +158,41 @@ C99Help_media_jo_gif:
                     return: 0
                 if: observed0HeaderBytes[5] != 97
                     return: 0
-                int: observed0Height savedHeight(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
+                int: observed0Height := savedHeight(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: observed0Height != (16)
                     return: 0
-                uint8_t: observed0Trailer savedTrailer(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
+                uint8_t: observed0Trailer := savedTrailer(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: observed0Trailer != (59)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/extensions/media/cmake/generate_views.py"
-            int: line 39
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "The retained build generates a C99 header view from upstream jo_gif."
-            []char: sha256 "a255e276ba3f5996de6b0b54493796ba2a9a49296a43b29a22554487fdbcbe1b"
+            []char: file := "../../../third_party/lmx_c99_compact/extensions/media/cmake/generate_views.py"
+            int: line := 39
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "The retained build generates a C99 header view from upstream jo_gif."
+                sha256 := "a255e276ba3f5996de6b0b54493796ba2a9a49296a43b29a22554487fdbcbe1b"
         local001:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp"
-            int: line 285
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Start records dimensions, opens the file, and writes GIF89a and the logical-screen descriptor."
-            []char: sha256 "9806033a95b50f8cf4d2e113347b0b308886b54fea0f6fc81404bfa5d54b4fe1"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp"
+            int: line := 285
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Start records dimensions, opens the file, and writes GIF89a and the logical-screen descriptor."
+                sha256 := "9806033a95b50f8cf4d2e113347b0b308886b54fea0f6fc81404bfa5d54b4fe1"
         local002:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp"
-            int: line 391
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "End appends byte 0x3b and closes the stream."
-            []char: sha256 "9806033a95b50f8cf4d2e113347b0b308886b54fea0f6fc81404bfa5d54b4fe1"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp"
+            int: line := 391
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "End appends byte 0x3b and closes the stream."
+                sha256 := "9806033a95b50f8cf4d2e113347b0b308886b54fea0f6fc81404bfa5d54b4fe1"
         upstream000:
-            []char: url "https://www.jonolick.com/uploads/7/9/2/1/7921194/jo_gif.cpp"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://www.jonolick.com/uploads/7/9/2/1/7921194/jo_gif.cpp"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char: url "https://www.jonolick.com/code.html"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://www.jonolick.com/code.html"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

@@ -3,8 +3,7 @@
 
 C99SignatureData_knowledge_extra_libxls:
     d_694e8f1f659a814f6654:
-        u16: arg_bof
-        u16: arg_len
+        u16: arg_bof arg_len
         @BridgeAbi\Pointer: arg_formula
 
 C99Signatures_knowledge_extra_libxls:

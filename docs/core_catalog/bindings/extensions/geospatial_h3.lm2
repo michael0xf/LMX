@@ -8,4 +8,4 @@ H3Native:
             return: c.E_SUCCESS
     ---
     SuccessCallSignature :: SuccessCall
-    @SuccessCallSignature: success SuccessCall\run
+    @SuccessCallSignature: success := SuccessCall\run

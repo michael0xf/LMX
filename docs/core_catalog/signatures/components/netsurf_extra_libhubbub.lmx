@@ -3,8 +3,7 @@
 
 C99SignatureData_netsurf_extra_libhubbub:
     d_1546111548c79f9821ac:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_node
+        @BridgeAbi\Pointer: arg_ctx arg_node
         _Bool: arg_element_only
         @BridgeAbi\Pointer: arg_result
         return: @BridgeAbi\NativeValue
@@ -13,80 +12,52 @@ C99SignatureData_netsurf_extra_libhubbub:
         @BridgeAbi\NativeValue: arg_mode
         return: @BridgeAbi\NativeValue
     d_23f40ed9dc368772d210:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_encname
+        @BridgeAbi\Pointer: arg_ctx arg_encname
         return: @BridgeAbi\NativeValue
     d_27dc53356acbdc3a0e94:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_parent
-        @BridgeAbi\Pointer: arg_child
-        @BridgeAbi\Pointer: arg_ref_child
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_ctx arg_parent arg_child arg_ref_child arg_result
         return: @BridgeAbi\NativeValue
     d_6b0bc5792cb4665c4bc6:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_tag
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_ctx arg_tag arg_result
         return: @BridgeAbi\NativeValue
     d_76829ec6920140ee19e1:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_doctype
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_ctx arg_doctype arg_result
         return: @BridgeAbi\NativeValue
     d_7b66b84a6965c7dd3e6f:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_parent
-        @BridgeAbi\Pointer: arg_child
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_ctx arg_parent arg_child arg_result
         return: @BridgeAbi\NativeValue
     d_7c1aa3495b23cd09cfe3:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_ctx arg_node arg_result
         return: @BridgeAbi\NativeValue
     d_87428dd2225d332b8472:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_ctx arg_data arg_result
         return: @BridgeAbi\NativeValue
     d_8770df9fde6e1997ad78:
-        u32: arg_line
-        u32: arg_col
-        @BridgeAbi\Pointer: arg_message
-        @BridgeAbi\Pointer: arg_pw
+        u32: arg_line arg_col
+        @BridgeAbi\Pointer: arg_message arg_pw
     d_98a29961dda1c9217105:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_attributes
+        @BridgeAbi\Pointer: arg_ctx arg_node arg_attributes
         u32: arg_n_attributes
         return: @BridgeAbi\NativeValue
     d_9f0c4df63b12f84f46db:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_new_parent
+        @BridgeAbi\Pointer: arg_ctx arg_node arg_new_parent
         return: @BridgeAbi\NativeValue
     d_be7af0180cb21a093218:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_node
+        @BridgeAbi\Pointer: arg_ctx arg_node
         return: @BridgeAbi\NativeValue
     d_cbcbb22c8c2b79ceaa37:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_node
+        @BridgeAbi\Pointer: arg_ctx arg_node
         _Bool: arg_deep
         @BridgeAbi\Pointer: arg_result
         return: @BridgeAbi\NativeValue
     d_cbd0e74ec6f24f64425f:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_form
-        @BridgeAbi\Pointer: arg_node
+        @BridgeAbi\Pointer: arg_ctx arg_form arg_node
         return: @BridgeAbi\NativeValue
     d_dff967510693fa0ad678:
-        @BridgeAbi\Pointer: arg_token
-        @BridgeAbi\Pointer: arg_pw
+        @BridgeAbi\Pointer: arg_token arg_pw
         return: @BridgeAbi\NativeValue
     d_e20895951837fd9a847e:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_script
+        @BridgeAbi\Pointer: arg_ctx arg_script
         return: @BridgeAbi\NativeValue
 
 C99Signatures_netsurf_extra_libhubbub:

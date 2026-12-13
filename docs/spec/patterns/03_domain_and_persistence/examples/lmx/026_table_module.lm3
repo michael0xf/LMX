@@ -2,10 +2,9 @@ OrderTable:
     []@: rows
     return: int
     total:
-        int: result := 0
-        int: i := 0
+        int: result := 0, i := 0
         while: i < length(rows)
             @: row := rows[i]
-            result += row\quantity * row\price
+            result += row\int\quantity * row\int\price
             i += 1
         return: result

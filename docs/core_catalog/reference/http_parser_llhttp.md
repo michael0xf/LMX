@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/http_parser_llhttp.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net\http](../bindings/net.lm2#L18163).
+Адаптеры: [net\http](../bindings/net.lm2#L18745).
 
 Версия: `9.4.4`.
 Записей: **45**; кандидатов вызова: **38**; scalar prototypes: **0**.

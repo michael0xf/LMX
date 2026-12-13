@@ -1,0 +1,7 @@
+[]int: obj := [1 2 3]
+lmx: savedType := type(obj)
+@:
+    valueFields := sys\descriptor(obj)
+    typeInfo := sys\descriptor(savedType)
+    currentTypeInfo := sys\descriptor(type(obj))
+    primitiveTypeInfo := sys\descriptor(int)

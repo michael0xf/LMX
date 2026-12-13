@@ -7,9 +7,7 @@ C99SignatureData_network_extra_cares:
         @BridgeAbi\Pointer: arg_arg2
         size_t: arg_arg3
         int: arg_arg4
-        @BridgeAbi\Pointer: arg_arg5
-        @BridgeAbi\Pointer: arg_arg6
-        @BridgeAbi\Pointer: arg_arg7
+        @BridgeAbi\Pointer: arg_arg5 arg_arg6 arg_arg7
         return: @BridgeAbi\NativeValue
     d_21d1c6148d9a681bfb1c:
         unsigned: arg_ifindex
@@ -24,22 +22,18 @@ C99SignatureData_network_extra_cares:
         @BridgeAbi\Pointer: arg_arg4
         return: @BridgeAbi\NativeValue
     d_233f5f73ccf5a577726b:
-        @BridgeAbi\NativeValue: arg_sock
-        @BridgeAbi\NativeValue: arg_opt
+        @BridgeAbi\NativeValue: arg_sock arg_opt
         @BridgeAbi\Pointer: arg_val
         @BridgeAbi\NativeValue: arg_val_size
         @BridgeAbi\Pointer: arg_user_data
         return: int
     d_253a27b581d39be9cc21:
         @BridgeAbi\Pointer: arg_arg
-        int: arg_status
-        int: arg_timeouts
+        int: arg_status arg_timeouts
         @BridgeAbi\Pointer: arg_abuf
         int: arg_alen
     d_2864c8bae613a810d140:
-        int: arg_arg1
-        int: arg_arg2
-        int: arg_arg3
+        int: arg_arg1 arg_arg2 arg_arg3
         @BridgeAbi\Pointer: arg_arg4
         return: @BridgeAbi\NativeValue
     d_2951a725bb74867308d2:
@@ -53,14 +47,11 @@ C99SignatureData_network_extra_cares:
         return: @BridgeAbi\NativeValue
     d_675fce1a9b0c4417f657:
         @BridgeAbi\Pointer: arg_arg
-        int: arg_status
-        int: arg_timeouts
+        int: arg_status arg_timeouts
         @BridgeAbi\Pointer: arg_hostent
     d_8c01573e6bbb24f07749:
         @BridgeAbi\NativeValue: arg_sock
-        @BridgeAbi\Pointer: arg_address
-        @BridgeAbi\Pointer: arg_address_len
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_address arg_address_len arg_user_data
         return: int
     d_9d3f3d10619d1735d0ae:
         @BridgeAbi\NativeValue: arg_socket_fd
@@ -74,19 +65,15 @@ C99SignatureData_network_extra_cares:
         @BridgeAbi\Pointer: arg_data
     d_aa5421f9149fb333b901:
         @BridgeAbi\Pointer: arg_arg
-        int: arg_status
-        int: arg_timeouts
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_service
+        int: arg_status arg_timeouts
+        @BridgeAbi\Pointer: arg_node arg_service
     d_bc6a0539b47cb6bb252c:
-        @BridgeAbi\Pointer: arg_ifname
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_ifname arg_user_data
         return: unsigned
     d_bccdbd29efaa4cf0d1f4:
         @BridgeAbi\Pointer: arg_data
         @BridgeAbi\NativeValue: arg_socket_fd
-        int: arg_readable
-        int: arg_writable
+        int: arg_readable arg_writable
     d_bde93a75366186936224:
         @BridgeAbi\Pointer: arg_arg
         @BridgeAbi\NativeValue: arg_status
@@ -109,8 +96,7 @@ C99SignatureData_network_extra_cares:
         return: int
     d_dbb9f80043fe76e9da3c:
         @BridgeAbi\Pointer: arg_arg
-        int: arg_status
-        int: arg_timeouts
+        int: arg_status arg_timeouts
         @BridgeAbi\Pointer: arg_res
     d_e74799e42d4b63abe491:
         size_t: arg_size

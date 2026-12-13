@@ -58,7 +58,7 @@ INI_API int ini_parse ( const char * filename , ini_handler handler , void * use
 
 **Native result:** `int`.
 
-**Call shape [`ini_parse`](../document.lm2#L22879):**
+**Call shape [`ini_parse`](../document.lm2#L23248):**
 
 ```lm2
 document\config\inih\ini_parse(input_filename input_handler input_user)
@@ -81,9 +81,9 @@ See documentation in header file.
 
 **C implementation:** [ini.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-280)
 
-Source: [ini.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-279) · [ini.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-69) · [LMX adapter: document.lm2:22866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22866) · [ini.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-82) · [LMX adapter: document.lm2:22866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22866)
+Source: [ini.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-279) · [ini.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-69) · [LMX adapter: document.lm2:23235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23235) · [ini.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-82) · [LMX adapter: document.lm2:23235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23235)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: INI file](https://en.wikipedia.org/wiki/INI_file) · [C source: ini.h:82 (inih: ini_parse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-82) · [LMX adapter: document.lm2:22866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22866)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: INI file](https://en.wikipedia.org/wiki/INI_file) · [C source: ini.h:82 (inih: ini_parse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-82) · [LMX adapter: document.lm2:23235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23235)
 
 
 <a id="method-capi_9a260b6f922c351c"></a>
@@ -107,7 +107,7 @@ INI_API int ini_parse_file ( FILE * file , ini_handler handler , void * user )
 
 **Native result:** `int`.
 
-**Call shape [`ini_parse_file`](../document.lm2#L22950):**
+**Call shape [`ini_parse_file`](../document.lm2#L23319):**
 
 ```lm2
 document\config\inih\ini_parse_file(input_file input_handler input_user)
@@ -122,9 +122,9 @@ See documentation in header file.
 
 **C implementation:** [ini.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-273)
 
-Source: [ini.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-272) · [ini.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-84) · [LMX adapter: document.lm2:22938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22938) · [ini.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-86) · [LMX adapter: document.lm2:22938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22938)
+Source: [ini.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-272) · [ini.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-84) · [LMX adapter: document.lm2:23307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23307) · [ini.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-86) · [LMX adapter: document.lm2:23307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23307)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: INI file](https://en.wikipedia.org/wiki/INI_file) · [C source: ini.h:86 (inih: ini_parse_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-86) · [LMX adapter: document.lm2:22938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22938)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: INI file](https://en.wikipedia.org/wiki/INI_file) · [C source: ini.h:86 (inih: ini_parse_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-86) · [LMX adapter: document.lm2:23307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23307)
 
 
 <a id="method-capi_40fc52218d9c1768"></a>
@@ -149,7 +149,7 @@ INI_API int ini_parse_stream ( ini_reader reader , void * stream , ini_handler h
 
 **Native result:** `int`.
 
-**Call shape [`ini_parse_stream`](../document.lm2#L22933):**
+**Call shape [`ini_parse_stream`](../document.lm2#L23302):**
 
 ```lm2
 document\config\inih\ini_parse_stream(input_reader input_stream input_handler input_user)
@@ -164,9 +164,9 @@ See documentation in header file.
 
 **C implementation:** [ini.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-95)
 
-Source: [ini.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-94) · [ini.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-88) · [LMX adapter: document.lm2:22919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22919) · [ini.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-91) · [LMX adapter: document.lm2:22919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22919)
+Source: [ini.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-94) · [ini.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-88) · [LMX adapter: document.lm2:23288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23288) · [ini.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-91) · [LMX adapter: document.lm2:23288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23288)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: INI file](https://en.wikipedia.org/wiki/INI_file) · [C source: ini.h:91 (inih: ini_parse_stream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-91) · [LMX adapter: document.lm2:22919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22919)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: INI file](https://en.wikipedia.org/wiki/INI_file) · [C source: ini.h:91 (inih: ini_parse_stream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-91) · [LMX adapter: document.lm2:23288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23288)
 
 
 <a id="method-capi_1117ef09b39579e4"></a>
@@ -190,7 +190,7 @@ INI_API int ini_parse_string ( const char * string , ini_handler handler , void 
 
 **Native result:** `int`.
 
-**Call shape [`ini_parse_string`](../document.lm2#L22895):**
+**Call shape [`ini_parse_string`](../document.lm2#L23264):**
 
 ```lm2
 document\config\inih\ini_parse_string(input_string input_handler input_user)
@@ -205,9 +205,9 @@ See documentation in header file.
 
 **C implementation:** [ini.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-321)
 
-Source: [ini.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-320) · [ini.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-94) · [LMX adapter: document.lm2:22883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22883) · [ini.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-97) · [LMX adapter: document.lm2:22883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22883)
+Source: [ini.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-320) · [ini.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-94) · [LMX adapter: document.lm2:23252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23252) · [ini.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-97) · [LMX adapter: document.lm2:23252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23252)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: INI file](https://en.wikipedia.org/wiki/INI_file) · [C source: ini.h:97 (inih: ini_parse_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-97) · [LMX adapter: document.lm2:22883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22883)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: INI file](https://en.wikipedia.org/wiki/INI_file) · [C source: ini.h:97 (inih: ini_parse_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-97) · [LMX adapter: document.lm2:23252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23252)
 
 <a id="scenario-more_data_ini_settings"></a>
 **Read INI settings and locate an invalid line**
@@ -258,7 +258,7 @@ INI_API int ini_parse_string_length ( const char * string , size_t length , ini_
 
 **Native result:** `int`.
 
-**Call shape [`ini_parse_string_length`](../document.lm2#L22914):**
+**Call shape [`ini_parse_string_length`](../document.lm2#L23283):**
 
 ```lm2
 document\config\inih\ini_parse_string_length(input_string input_length input_handler input_user)
@@ -270,8 +270,9 @@ document\config\inih\ini_parse_string_length(input_string input_length input_han
 Parse an INI buffer of known length. Send each name and value to the handler and keep the first line number that reports an error.
 
 ```lm2
-int: status := document\config\inih\ini_parse_string_length(source byteCount handler context)
-int: errorLine := 0
+int:
+    status := document\config\inih\ini_parse_string_length(source byteCount handler context)
+    errorLine := 0
 if: status > 0
     errorLine := status
 ```
@@ -287,6 +288,6 @@ See documentation in header file.
 
 **C implementation:** [ini.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-326)
 
-Source: [ini.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-325) · [ini.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-99) · [LMX adapter: document.lm2:22900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22900) · [ini.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-102) · [LMX adapter: document.lm2:22900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22900)
+Source: [ini.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-325) · [ini.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-99) · [LMX adapter: document.lm2:23269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23269) · [ini.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-102) · [LMX adapter: document.lm2:23269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23269)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: INI file](https://en.wikipedia.org/wiki/INI_file) · [C source: ini.h:102 (inih: ini_parse_string_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-102) · [LMX adapter: document.lm2:22900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22900)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: INI file](https://en.wikipedia.org/wiki/INI_file) · [C source: ini.h:102 (inih: ini_parse_string_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-102) · [LMX adapter: document.lm2:23269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23269)

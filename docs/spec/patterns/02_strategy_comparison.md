@@ -13,19 +13,18 @@
 ```lmx
 strategy:
     int: value
-    @: operation := @twice
+    @: selected := @twice
     return: int
     twice:
         return: value * 2
     thrice:
         return: value * 3
     apply:
-        return: operation(value)
+        return: selected(value)
     demo:
-        @: selected := @twice
-        int: first := apply(5 selected)
+        int: first := apply(5)
         selected := @thrice
-        return: first + apply(5 selected)
+        return: first + apply(5)
 ```
 
 ## 2. Python
@@ -243,14 +242,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 207 | 328 | 15 | 1.00× |
-| Python | 204 | 272 | 17 | 0.99× |
-| Java | 428 | 605 | 26 | 2.07× |
-| C++ | 304 | 393 | 22 | 1.47× |
-| C# | 360 | 540 | 26 | 1.74× |
-| TypeScript | 345 | 439 | 20 | 1.67× |
-| Go | 318 | 434 | 25 | 1.54× |
-| Rust | 305 | 398 | 20 | 1.47× |
+| LMX | 177 | 287 | 14 | 1.00× |
+| Python | 204 | 272 | 17 | 1.15× |
+| Java | 428 | 605 | 26 | 2.42× |
+| C++ | 304 | 393 | 22 | 1.72× |
+| C# | 360 | 540 | 26 | 2.03× |
+| TypeScript | 345 | 439 | 20 | 1.95× |
+| Go | 318 | 434 | 25 | 1.80× |
+| Rust | 305 | 398 | 20 | 1.72× |
 
 ## Источники
 

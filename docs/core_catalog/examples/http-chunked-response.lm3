@@ -10,8 +10,9 @@ HttpChunkedResponse:
         net\http\llhttp\llhttp_settings_t: settings
         net\http\llhttp_settings_init(@settings)
         net\http\llhttp_init(@parser LlhttpNative\HTTP_RESPONSE() @settings)
-        size_t: count := length(message)
-        size_t: i := 0
+        size_t:
+            count := length(message)
+            i := 0
         while: i < count
             if: net\http\llhttp_execute(@parser @message[i] 1) != LlhttpNative\HPE_OK()
                 return: 1

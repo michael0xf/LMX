@@ -410,7 +410,7 @@ def declaration_fields(declaration):
     values = {"lmxType": declaration["name"],
               **{key: declaration[key] for key in ("cType", "cRole", "header", "binding", "component", "target", "source")},
               "status": "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"}
-    return ["[]char: " + key + " " + json.dumps(value, ensure_ascii=False) for key, value in values.items()]
+    return ["[]char: " + key + " := " + json.dumps(value, ensure_ascii=False) for key, value in values.items()]
 
 
 def lower_native_type_declarations(text, records, *, adapter_file=None):
@@ -431,6 +431,30 @@ def lower_native_type_declarations(text, records, *, adapter_file=None):
         raise TypeTableError("Choose one adapter_file for a compatibility projection")
     locations = source_locations(text)
     lines = text.splitlines(keepends=True)
+    # The older consumer needs one formal per line. Expand only the
+    # registered DATA prefix, before assigning native types per argument.
+    expansions = {}
+    for record in records:
+        start = locations.get(record["data_path"])
+        if start is None:
+            continue
+        names = set(record["native_types"]["parameters"])
+        indent = len(lines[start - 1]) - len(lines[start - 1].lstrip(" ")) + 4
+        for pos in range(start, len(lines)):
+            source = lines[pos]
+            if not source.strip() or source.lstrip().startswith("#"):
+                continue
+            if len(source) - len(source.lstrip(" ")) != indent:
+                break
+            head, sep, tail = source.strip().rpartition(": ")
+            if not sep or head == "return":
+                break
+            fields = tail.split()
+            if len(fields) > 1 and all(name in names for name in fields):
+                expansions[pos] = [" " * indent + head + ": " + name + "\n" for name in fields]
+    if expansions:
+        lines = [item for i, line in enumerate(lines) for item in expansions.get(i, [line])]
+        locations = source_locations("".join(lines))
     replacements = {}
     for record in records:
         registration = record["native_types"]
@@ -489,7 +513,7 @@ def lower_native_type_declarations(text, records, *, adapter_file=None):
             previous = replacements.setdefault(position, replacement)
             if previous != replacement:
                 raise TypeTableError("Shared native body has conflicting Array-storage projections")
-    changed = sum(lines[position] != replacement for position, replacement in replacements.items())
+    changed = len(expansions) + sum(lines[position] != replacement for position, replacement in replacements.items())
     for position, replacement in replacements.items():
         lines[position] = replacement
     return "".join(lines), changed

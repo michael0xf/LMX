@@ -1,911 +1,1092 @@
 # LMX library help index; load topic source as ordinary graph data.
 C99LibraryHelpIndex:
-    int: formatVersion 1
-    []char: language "en"
-    int: libraries 181
+    int: formatVersion := 1
+    []char: language := "en"
+    int: libraries := 181
     Entries:
         item000:
-            []char: component "acoustic:jansson"
-            []char: title "Jansson JSON values"
-            []char: file "acoustic_jansson.help.lm2"
-            []char: entry "C99Help_acoustic_jansson"
+            []char:
+                component := "acoustic:jansson"
+                title := "Jansson JSON values"
+                file := "acoustic_jansson.help.lm2"
+                entry := "C99Help_acoustic_jansson"
         item001:
-            []char: component "acoustic:liquid_dsp"
-            []char: title "liquid-dsp signal processing"
-            []char: file "acoustic_liquid_dsp.help.lm2"
-            []char: entry "C99Help_acoustic_liquid_dsp"
+            []char:
+                component := "acoustic:liquid_dsp"
+                title := "liquid-dsp signal processing"
+                file := "acoustic_liquid_dsp.help.lm2"
+                entry := "C99Help_acoustic_liquid_dsp"
         item002:
-            []char: component "acoustic:quiet"
-            []char: title "Quiet data over audio"
-            []char: file "acoustic_quiet.help.lm2"
-            []char: entry "C99Help_acoustic_quiet"
+            []char:
+                component := "acoustic:quiet"
+                title := "Quiet data over audio"
+                file := "acoustic_quiet.help.lm2"
+                entry := "C99Help_acoustic_quiet"
         item003:
-            []char: component "archives:cmp"
-            []char: title "CMP MessagePack"
-            []char: file "archives_cmp.help.lm2"
-            []char: entry "C99Help_archives_cmp"
+            []char:
+                component := "archives:cmp"
+                title := "CMP MessagePack"
+                file := "archives_cmp.help.lm2"
+                entry := "C99Help_archives_cmp"
         item004:
-            []char: component "archives:kuba_zip"
-            []char: title "Kuba ZIP archives"
-            []char: file "archives_kuba_zip.help.lm2"
-            []char: entry "C99Help_archives_kuba_zip"
+            []char:
+                component := "archives:kuba_zip"
+                title := "Kuba ZIP archives"
+                file := "archives_kuba_zip.help.lm2"
+                entry := "C99Help_archives_kuba_zip"
         item005:
-            []char: component "archives:lzma_sdk"
-            []char: title "LZMA SDK compression"
-            []char: file "archives_lzma_sdk.help.lm2"
-            []char: entry "C99Help_archives_lzma_sdk"
+            []char:
+                component := "archives:lzma_sdk"
+                title := "LZMA SDK compression"
+                file := "archives_lzma_sdk.help.lm2"
+                entry := "C99Help_archives_lzma_sdk"
         item006:
-            []char: component "archives:mpack"
-            []char: title "MPack MessagePack"
-            []char: file "archives_mpack.help.lm2"
-            []char: entry "C99Help_archives_mpack"
+            []char:
+                component := "archives:mpack"
+                title := "MPack MessagePack"
+                file := "archives_mpack.help.lm2"
+                entry := "C99Help_archives_mpack"
         item007:
-            []char: component "archives:nanopb"
-            []char: title "Nanopb Protocol Buffers"
-            []char: file "archives_nanopb.help.lm2"
-            []char: entry "C99Help_archives_nanopb"
+            []char:
+                component := "archives:nanopb"
+                title := "Nanopb Protocol Buffers"
+                file := "archives_nanopb.help.lm2"
+                entry := "C99Help_archives_nanopb"
         item008:
-            []char: component "archives:zstd"
-            []char: title "Zstandard compression"
-            []char: file "archives_zstd.help.lm2"
-            []char: entry "C99Help_archives_zstd"
+            []char:
+                component := "archives:zstd"
+                title := "Zstandard compression"
+                file := "archives_zstd.help.lm2"
+                entry := "C99Help_archives_zstd"
         item009:
-            []char: component "base:cephes"
-            []char: title "Cephes special functions"
-            []char: file "base_cephes.help.lm2"
-            []char: entry "C99Help_base_cephes"
+            []char:
+                component := "base:cephes"
+                title := "Cephes special functions"
+                file := "base_cephes.help.lm2"
+                entry := "C99Help_base_cephes"
         item010:
-            []char: component "base:cmpfit"
-            []char: title "CMPFIT least-squares fitting"
-            []char: file "base_cmpfit.help.lm2"
-            []char: entry "C99Help_base_cmpfit"
+            []char:
+                component := "base:cmpfit"
+                title := "CMPFIT least-squares fitting"
+                file := "base_cmpfit.help.lm2"
+                entry := "C99Help_base_cmpfit"
         item011:
-            []char: component "base:cquadpack"
-            []char: title "C QUADPACK integration"
-            []char: file "base_cquadpack.help.lm2"
-            []char: entry "C99Help_base_cquadpack"
+            []char:
+                component := "base:cquadpack"
+                title := "C QUADPACK integration"
+                file := "base_cquadpack.help.lm2"
+                entry := "C99Help_base_cquadpack"
         item012:
-            []char: component "base:curl"
-            []char: title "libcurl transfers"
-            []char: file "base_curl.help.lm2"
-            []char: entry "C99Help_base_curl"
+            []char:
+                component := "base:curl"
+                title := "libcurl transfers"
+                file := "base_curl.help.lm2"
+                entry := "C99Help_base_curl"
         item013:
-            []char: component "base:decnumber"
-            []char: title "decNumber decimal arithmetic"
-            []char: file "base_decnumber.help.lm2"
-            []char: entry "C99Help_base_decnumber"
+            []char:
+                component := "base:decnumber"
+                title := "decNumber decimal arithmetic"
+                file := "base_decnumber.help.lm2"
+                entry := "C99Help_base_decnumber"
         item014:
-            []char: component "base:kissfft"
-            []char: title "Kiss FFT"
-            []char: file "base_kissfft.help.lm2"
-            []char: entry "C99Help_base_kissfft"
+            []char:
+                component := "base:kissfft"
+                title := "Kiss FFT"
+                file := "base_kissfft.help.lm2"
+                entry := "C99Help_base_kissfft"
         item015:
-            []char: component "base:klib"
-            []char: title "klib algorithms and containers"
-            []char: file "base_klib.help.lm2"
-            []char: entry "C99Help_base_klib"
+            []char:
+                component := "base:klib"
+                title := "klib algorithms and containers"
+                file := "base_klib.help.lm2"
+                entry := "C99Help_base_klib"
         item016:
-            []char: component "base:libsodium"
-            []char: title "libsodium cryptography"
-            []char: file "base_libsodium.help.lm2"
-            []char: entry "C99Help_base_libsodium"
+            []char:
+                component := "base:libsodium"
+                title := "libsodium cryptography"
+                file := "base_libsodium.help.lm2"
+                entry := "C99Help_base_libsodium"
         item017:
-            []char: component "base:libtommath"
-            []char: title "LibTomMath integers"
-            []char: file "base_libtommath.help.lm2"
-            []char: entry "C99Help_base_libtommath"
+            []char:
+                component := "base:libtommath"
+                title := "LibTomMath integers"
+                file := "base_libtommath.help.lm2"
+                entry := "C99Help_base_libtommath"
         item018:
-            []char: component "base:linmath"
-            []char: title "linmath vectors and matrices"
-            []char: file "base_linmath.help.lm2"
-            []char: entry "C99Help_base_linmath"
+            []char:
+                component := "base:linmath"
+                title := "linmath vectors and matrices"
+                file := "base_linmath.help.lm2"
+                entry := "C99Help_base_linmath"
         item019:
-            []char: component "base:mbedtls"
-            []char: title "Mbed TLS"
-            []char: file "base_mbedtls.help.lm2"
-            []char: entry "C99Help_base_mbedtls"
+            []char:
+                component := "base:mbedtls"
+                title := "Mbed TLS"
+                file := "base_mbedtls.help.lm2"
+                entry := "C99Help_base_mbedtls"
         item020:
-            []char: component "base:mpdecimal"
-            []char: title "mpdecimal arithmetic"
-            []char: file "base_mpdecimal.help.lm2"
-            []char: entry "C99Help_base_mpdecimal"
+            []char:
+                component := "base:mpdecimal"
+                title := "mpdecimal arithmetic"
+                file := "base_mpdecimal.help.lm2"
+                entry := "C99Help_base_mpdecimal"
         item021:
-            []char: component "base:sljit"
-            []char: title "SLJIT code generation"
-            []char: file "base_sljit.help.lm2"
-            []char: entry "C99Help_base_sljit"
+            []char:
+                component := "base:sljit"
+                title := "SLJIT code generation"
+                file := "base_sljit.help.lm2"
+                entry := "C99Help_base_sljit"
         item022:
-            []char: component "base:sobol"
-            []char: title "Sobol low-discrepancy sequences"
-            []char: file "base_sobol.help.lm2"
-            []char: entry "C99Help_base_sobol"
+            []char:
+                component := "base:sobol"
+                title := "Sobol low-discrepancy sequences"
+                file := "base_sobol.help.lm2"
+                entry := "C99Help_base_sobol"
         item023:
-            []char: component "base:sparse_grid_hw"
-            []char: title "Sparse-grid quadrature"
-            []char: file "base_sparse_grid_hw.help.lm2"
-            []char: entry "C99Help_base_sparse_grid_hw"
+            []char:
+                component := "base:sparse_grid_hw"
+                title := "Sparse-grid quadrature"
+                file := "base_sparse_grid_hw.help.lm2"
+                entry := "C99Help_base_sparse_grid_hw"
         item024:
-            []char: component "base:sqlite3"
-            []char: title "SQLite database engine"
-            []char: file "base_sqlite3.help.lm2"
-            []char: entry "C99Help_base_sqlite3"
+            []char:
+                component := "base:sqlite3"
+                title := "SQLite database engine"
+                file := "base_sqlite3.help.lm2"
+                entry := "C99Help_base_sqlite3"
         item025:
-            []char: component "base:stb"
-            []char: title "stb single-file utilities"
-            []char: file "base_stb.help.lm2"
-            []char: entry "C99Help_base_stb"
+            []char:
+                component := "base:stb"
+                title := "stb single-file utilities"
+                file := "base_stb.help.lm2"
+                entry := "C99Help_base_stb"
         item026:
-            []char: component "base:stc"
-            []char: title "STC containers and regular expressions"
-            []char: file "base_stc.help.lm2"
-            []char: entry "C99Help_base_stc"
+            []char:
+                component := "base:stc"
+                title := "STC containers and regular expressions"
+                file := "base_stc.help.lm2"
+                entry := "C99Help_base_stc"
         item027:
-            []char: component "base:stroud_rule"
-            []char: title "Stroud cubature rules"
-            []char: file "base_stroud_rule.help.lm2"
-            []char: entry "C99Help_base_stroud_rule"
+            []char:
+                component := "base:stroud_rule"
+                title := "Stroud cubature rules"
+                file := "base_stroud_rule.help.lm2"
+                entry := "C99Help_base_stroud_rule"
         item028:
-            []char: component "base:tinyspline"
-            []char: title "TinySpline B-splines"
-            []char: file "base_tinyspline.help.lm2"
-            []char: entry "C99Help_base_tinyspline"
+            []char:
+                component := "base:tinyspline"
+                title := "TinySpline B-splines"
+                file := "base_tinyspline.help.lm2"
+                entry := "C99Help_base_tinyspline"
         item029:
-            []char: component "base:wavelib"
-            []char: title "wavelib wavelets"
-            []char: file "base_wavelib.help.lm2"
-            []char: entry "C99Help_base_wavelib"
+            []char:
+                component := "base:wavelib"
+                title := "wavelib wavelets"
+                file := "base_wavelib.help.lm2"
+                entry := "C99Help_base_wavelib"
         item030:
-            []char: component "base:xoshiro"
-            []char: title "xoshiro256** random state"
-            []char: file "base_xoshiro.help.lm2"
-            []char: entry "C99Help_base_xoshiro"
+            []char:
+                component := "base:xoshiro"
+                title := "xoshiro256** random state"
+                file := "base_xoshiro.help.lm2"
+                entry := "C99Help_base_xoshiro"
         item031:
-            []char: component "base:zlib"
-            []char: title "zlib DEFLATE"
-            []char: file "base_zlib.help.lm2"
-            []char: entry "C99Help_base_zlib"
+            []char:
+                component := "base:zlib"
+                title := "zlib DEFLATE"
+                file := "base_zlib.help.lm2"
+                entry := "C99Help_base_zlib"
         item032:
-            []char: component "bundles_extra:cute_aseprite"
-            []char: title "cute_aseprite sprite assets"
-            []char: file "bundles_extra_cute_aseprite.help.lm2"
-            []char: entry "C99Help_bundles_extra_cute_aseprite"
+            []char:
+                component := "bundles_extra:cute_aseprite"
+                title := "cute_aseprite sprite assets"
+                file := "bundles_extra_cute_aseprite.help.lm2"
+                entry := "C99Help_bundles_extra_cute_aseprite"
         item033:
-            []char: component "bundles_extra:cute_c2"
-            []char: title "cute_c2 collision tests"
-            []char: file "bundles_extra_cute_c2.help.lm2"
-            []char: entry "C99Help_bundles_extra_cute_c2"
+            []char:
+                component := "bundles_extra:cute_c2"
+                title := "cute_c2 collision tests"
+                file := "bundles_extra_cute_c2.help.lm2"
+                entry := "C99Help_bundles_extra_cute_c2"
         item034:
-            []char: component "bundles_extra:cute_net"
-            []char: title "cute_net networking"
-            []char: file "bundles_extra_cute_net.help.lm2"
-            []char: entry "C99Help_bundles_extra_cute_net"
+            []char:
+                component := "bundles_extra:cute_net"
+                title := "cute_net networking"
+                file := "bundles_extra_cute_net.help.lm2"
+                entry := "C99Help_bundles_extra_cute_net"
         item035:
-            []char: component "bundles_extra:cute_png"
-            []char: title "cute_png PNG images"
-            []char: file "bundles_extra_cute_png.help.lm2"
-            []char: entry "C99Help_bundles_extra_cute_png"
+            []char:
+                component := "bundles_extra:cute_png"
+                title := "cute_png PNG images"
+                file := "bundles_extra_cute_png.help.lm2"
+                entry := "C99Help_bundles_extra_cute_png"
         item036:
-            []char: component "bundles_extra:cute_sound"
-            []char: title "cute_sound audio"
-            []char: file "bundles_extra_cute_sound.help.lm2"
-            []char: entry "C99Help_bundles_extra_cute_sound"
+            []char:
+                component := "bundles_extra:cute_sound"
+                title := "cute_sound audio"
+                file := "bundles_extra_cute_sound.help.lm2"
+                entry := "C99Help_bundles_extra_cute_sound"
         item037:
-            []char: component "bundles_extra:cute_spritebatch"
-            []char: title "cute_spritebatch batching"
-            []char: file "bundles_extra_cute_spritebatch.help.lm2"
-            []char: entry "C99Help_bundles_extra_cute_spritebatch"
+            []char:
+                component := "bundles_extra:cute_spritebatch"
+                title := "cute_spritebatch batching"
+                file := "bundles_extra_cute_spritebatch.help.lm2"
+                entry := "C99Help_bundles_extra_cute_spritebatch"
         item038:
-            []char: component "bundles_extra:cute_sync"
-            []char: title "cute_sync native concurrency"
-            []char: file "bundles_extra_cute_sync.help.lm2"
-            []char: entry "C99Help_bundles_extra_cute_sync"
+            []char:
+                component := "bundles_extra:cute_sync"
+                title := "cute_sync native concurrency"
+                file := "bundles_extra_cute_sync.help.lm2"
+                entry := "C99Help_bundles_extra_cute_sync"
         item039:
-            []char: component "bundles_extra:cute_tiled"
-            []char: title "cute_tiled map documents"
-            []char: file "bundles_extra_cute_tiled.help.lm2"
-            []char: entry "C99Help_bundles_extra_cute_tiled"
+            []char:
+                component := "bundles_extra:cute_tiled"
+                title := "cute_tiled map documents"
+                file := "bundles_extra_cute_tiled.help.lm2"
+                entry := "C99Help_bundles_extra_cute_tiled"
         item040:
-            []char: component "bundles_extra:ea_libc"
-            []char: title "EA libc collection namespace"
-            []char: file "bundles_extra_ea_libc.help.lm2"
-            []char: entry "C99Help_bundles_extra_ea_libc"
+            []char:
+                component := "bundles_extra:ea_libc"
+                title := "EA libc collection namespace"
+                file := "bundles_extra_ea_libc.help.lm2"
+                entry := "C99Help_bundles_extra_ea_libc"
         item041:
-            []char: component "bundles_extra:gb"
-            []char: title "gb utility library"
-            []char: file "bundles_extra_gb.help.lm2"
-            []char: entry "C99Help_bundles_extra_gb"
+            []char:
+                component := "bundles_extra:gb"
+                title := "gb utility library"
+                file := "bundles_extra_gb.help.lm2"
+                entry := "C99Help_bundles_extra_gb"
         item042:
-            []char: component "channel_codes:libcorrect"
-            []char: title "libcorrect channel coding"
-            []char: file "channel_codes_libcorrect.help.lm2"
-            []char: entry "C99Help_channel_codes_libcorrect"
+            []char:
+                component := "channel_codes:libcorrect"
+                title := "libcorrect channel coding"
+                file := "channel_codes_libcorrect.help.lm2"
+                entry := "C99Help_channel_codes_libcorrect"
         item043:
-            []char: component "control_extra:coremqtt"
-            []char: title "coreMQTT protocol engine"
-            []char: file "control_extra_coremqtt.help.lm2"
-            []char: entry "C99Help_control_extra_coremqtt"
+            []char:
+                component := "control_extra:coremqtt"
+                title := "coreMQTT protocol engine"
+                file := "control_extra_coremqtt.help.lm2"
+                entry := "C99Help_control_extra_coremqtt"
         item044:
-            []char: component "control_extra:fixkalman"
-            []char: title "fixkalman fixed-point filtering"
-            []char: file "control_extra_fixkalman.help.lm2"
-            []char: entry "C99Help_control_extra_fixkalman"
+            []char:
+                component := "control_extra:fixkalman"
+                title := "fixkalman fixed-point filtering"
+                file := "control_extra_fixkalman.help.lm2"
+                entry := "C99Help_control_extra_fixkalman"
         item045:
-            []char: component "control_extra:fusion"
-            []char: title "Fusion sensor orientation"
-            []char: file "control_extra_fusion.help.lm2"
-            []char: entry "C99Help_control_extra_fusion"
+            []char:
+                component := "control_extra:fusion"
+                title := "Fusion sensor orientation"
+                file := "control_extra_fusion.help.lm2"
+                entry := "C99Help_control_extra_fusion"
         item046:
-            []char: component "control_extra:libcanard"
-            []char: title "libcanard Cyphal/CAN"
-            []char: file "control_extra_libcanard.help.lm2"
-            []char: entry "C99Help_control_extra_libcanard"
+            []char:
+                component := "control_extra:libcanard"
+                title := "libcanard Cyphal/CAN"
+                file := "control_extra_libcanard.help.lm2"
+                entry := "C99Help_control_extra_libcanard"
         item047:
-            []char: component "control_extra:lwip"
-            []char: title "lwIP IP networking"
-            []char: file "control_extra_lwip.help.lm2"
-            []char: entry "C99Help_control_extra_lwip"
+            []char:
+                component := "control_extra:lwip"
+                title := "lwIP IP networking"
+                file := "control_extra_lwip.help.lm2"
+                entry := "C99Help_control_extra_lwip"
         item048:
-            []char: component "control_extra:nanomodbus"
-            []char: title "nanoMODBUS protocol"
-            []char: file "control_extra_nanomodbus.help.lm2"
-            []char: entry "C99Help_control_extra_nanomodbus"
+            []char:
+                component := "control_extra:nanomodbus"
+                title := "nanoMODBUS protocol"
+                file := "control_extra_nanomodbus.help.lm2"
+                entry := "C99Help_control_extra_nanomodbus"
         item049:
-            []char: component "control_extra:pid"
-            []char: title "PID controller"
-            []char: file "control_extra_pid.help.lm2"
-            []char: entry "C99Help_control_extra_pid"
+            []char:
+                component := "control_extra:pid"
+                title := "PID controller"
+                file := "control_extra_pid.help.lm2"
+                entry := "C99Help_control_extra_pid"
         item050:
-            []char: component "core_helpers:ryu"
-            []char: title "Ryu number formatting"
-            []char: file "core_helpers_ryu.help.lm2"
-            []char: entry "C99Help_core_helpers_ryu"
+            []char:
+                component := "core_helpers:ryu"
+                title := "Ryu number formatting"
+                file := "core_helpers_ryu.help.lm2"
+                entry := "C99Help_core_helpers_ryu"
         item051:
-            []char: component "core_helpers:tlsf"
-            []char: title "TLSF memory pools"
-            []char: file "core_helpers_tlsf.help.lm2"
-            []char: entry "C99Help_core_helpers_tlsf"
+            []char:
+                component := "core_helpers:tlsf"
+                title := "TLSF memory pools"
+                file := "core_helpers_tlsf.help.lm2"
+                entry := "C99Help_core_helpers_tlsf"
         item052:
-            []char: component "databases:hiredis"
-            []char: title "hiredis RESP client"
-            []char: file "databases_hiredis.help.lm2"
-            []char: entry "C99Help_databases_hiredis"
+            []char:
+                component := "databases:hiredis"
+                title := "hiredis RESP client"
+                file := "databases_hiredis.help.lm2"
+                entry := "C99Help_databases_hiredis"
         item053:
-            []char: component "databases:mongo_c_driver"
-            []char: title "MongoDB C driver and BSON"
-            []char: file "databases_mongo_c_driver.help.lm2"
-            []char: entry "C99Help_databases_mongo_c_driver"
+            []char:
+                component := "databases:mongo_c_driver"
+                title := "MongoDB C driver and BSON"
+                file := "databases_mongo_c_driver.help.lm2"
+                entry := "C99Help_databases_mongo_c_driver"
         item054:
-            []char: component "documents:cgltf"
-            []char: title "cgltf glTF assets"
-            []char: file "documents_cgltf.help.lm2"
-            []char: entry "C99Help_documents_cgltf"
+            []char:
+                component := "documents:cgltf"
+                title := "cgltf glTF assets"
+                file := "documents_cgltf.help.lm2"
+                entry := "C99Help_documents_cgltf"
         item055:
-            []char: component "documents:ezxml"
-            []char: title "ezXML document trees"
-            []char: file "documents_ezxml.help.lm2"
-            []char: entry "C99Help_documents_ezxml"
+            []char:
+                component := "documents:ezxml"
+                title := "ezXML document trees"
+                file := "documents_ezxml.help.lm2"
+                entry := "C99Help_documents_ezxml"
         item056:
-            []char: component "documents:fast_obj"
-            []char: title "fast_obj Wavefront OBJ"
-            []char: file "documents_fast_obj.help.lm2"
-            []char: entry "C99Help_documents_fast_obj"
+            []char:
+                component := "documents:fast_obj"
+                title := "fast_obj Wavefront OBJ"
+                file := "documents_fast_obj.help.lm2"
+                entry := "C99Help_documents_fast_obj"
         item057:
-            []char: component "documents:gumbo"
-            []char: title "Gumbo HTML parsing"
-            []char: file "documents_gumbo.help.lm2"
-            []char: entry "C99Help_documents_gumbo"
+            []char:
+                component := "documents:gumbo"
+                title := "Gumbo HTML parsing"
+                file := "documents_gumbo.help.lm2"
+                entry := "C99Help_documents_gumbo"
         item058:
-            []char: component "documents:libyaml"
-            []char: title "LibYAML events and documents"
-            []char: file "documents_libyaml.help.lm2"
-            []char: entry "C99Help_documents_libyaml"
+            []char:
+                component := "documents:libyaml"
+                title := "LibYAML events and documents"
+                file := "documents_libyaml.help.lm2"
+                entry := "C99Help_documents_libyaml"
         item059:
-            []char: component "documents:md4c"
-            []char: title "MD4C Markdown"
-            []char: file "documents_md4c.help.lm2"
-            []char: entry "C99Help_documents_md4c"
+            []char:
+                component := "documents:md4c"
+                title := "MD4C Markdown"
+                file := "documents_md4c.help.lm2"
+                entry := "C99Help_documents_md4c"
         item060:
-            []char: component "documents:pdfgen"
-            []char: title "PDFGen documents"
-            []char: file "documents_pdfgen.help.lm2"
-            []char: entry "C99Help_documents_pdfgen"
+            []char:
+                component := "documents:pdfgen"
+                title := "PDFGen documents"
+                file := "documents_pdfgen.help.lm2"
+                entry := "C99Help_documents_pdfgen"
         item061:
-            []char: component "documents:tomlc99"
-            []char: title "TOML arrays"
-            []char: file "documents_tomlc99.help.lm2"
-            []char: entry "C99Help_documents_tomlc99"
+            []char:
+                component := "documents:tomlc99"
+                title := "TOML arrays"
+                file := "documents_tomlc99.help.lm2"
+                entry := "C99Help_documents_tomlc99"
         item062:
-            []char: component "documents:yxml"
-            []char: title "Streaming XML names"
-            []char: file "documents_yxml.help.lm2"
-            []char: entry "C99Help_documents_yxml"
+            []char:
+                component := "documents:yxml"
+                title := "Streaming XML names"
+                file := "documents_yxml.help.lm2"
+                entry := "C99Help_documents_yxml"
         item063:
-            []char: component "embeddings:static_embeddings"
-            []char: title "Token-ID mean pooling"
-            []char: file "embeddings_static_embeddings.help.lm2"
-            []char: entry "C99Help_embeddings_static_embeddings"
+            []char:
+                component := "embeddings:static_embeddings"
+                title := "Token-ID mean pooling"
+                file := "embeddings_static_embeddings.help.lm2"
+                entry := "C99Help_embeddings_static_embeddings"
         item064:
-            []char: component "extras:cglm"
-            []char: title "Quadratic easing"
-            []char: file "extras_cglm.help.lm2"
-            []char: entry "C99Help_extras_cglm"
+            []char:
+                component := "extras:cglm"
+                title := "Quadratic easing"
+                file := "extras_cglm.help.lm2"
+                entry := "C99Help_extras_cglm"
         item065:
-            []char: component "extras:qrcodegen"
-            []char: title "QR numeric segments"
-            []char: file "extras_qrcodegen.help.lm2"
-            []char: entry "C99Help_extras_qrcodegen"
+            []char:
+                component := "extras:qrcodegen"
+                title := "QR numeric segments"
+                file := "extras_qrcodegen.help.lm2"
+                entry := "C99Help_extras_qrcodegen"
         item066:
-            []char: component "extras:quirc"
-            []char: title "QR image decoding"
-            []char: file "extras_quirc.help.lm2"
-            []char: entry "C99Help_extras_quirc"
+            []char:
+                component := "extras:quirc"
+                title := "QR image decoding"
+                file := "extras_quirc.help.lm2"
+                entry := "C99Help_extras_quirc"
         item067:
-            []char: component "extras:tiny_regex_c"
-            []char: title "Small regular expressions"
-            []char: file "extras_tiny_regex_c.help.lm2"
-            []char: entry "C99Help_extras_tiny_regex_c"
+            []char:
+                component := "extras:tiny_regex_c"
+                title := "Small regular expressions"
+                file := "extras_tiny_regex_c.help.lm2"
+                entry := "C99Help_extras_tiny_regex_c"
         item068:
-            []char: component "extras:tinyfiledialogs"
-            []char: title "Dialog configuration lookup"
-            []char: file "extras_tinyfiledialogs.help.lm2"
-            []char: entry "C99Help_extras_tinyfiledialogs"
+            []char:
+                component := "extras:tinyfiledialogs"
+                title := "Dialog configuration lookup"
+                file := "extras_tinyfiledialogs.help.lm2"
+                entry := "C99Help_extras_tinyfiledialogs"
         item069:
-            []char: component "extras:whereami"
-            []char: title "Executable path discovery"
-            []char: file "extras_whereami.help.lm2"
-            []char: entry "C99Help_extras_whereami"
+            []char:
+                component := "extras:whereami"
+                title := "Executable path discovery"
+                file := "extras_whereami.help.lm2"
+                entry := "C99Help_extras_whereami"
         item070:
-            []char: component "genann:genann"
-            []char: title "Neural-network activation"
-            []char: file "genann_genann.help.lm2"
-            []char: entry "C99Help_genann_genann"
+            []char:
+                component := "genann:genann"
+                title := "Neural-network activation"
+                file := "genann_genann.help.lm2"
+                entry := "C99Help_genann_genann"
         item071:
-            []char: component "geospatial:geodesic"
-            []char: title "Ellipsoidal geodesics"
-            []char: file "geospatial_geodesic.help.lm2"
-            []char: entry "C99Help_geospatial_geodesic"
+            []char:
+                component := "geospatial:geodesic"
+                title := "Ellipsoidal geodesics"
+                file := "geospatial_geodesic.help.lm2"
+                entry := "C99Help_geospatial_geodesic"
         item072:
-            []char: component "geospatial:h3"
-            []char: title "H3 angular units"
-            []char: file "geospatial_h3.help.lm2"
-            []char: entry "C99Help_geospatial_h3"
+            []char:
+                component := "geospatial:h3"
+                title := "H3 angular units"
+                file := "geospatial_h3.help.lm2"
+                entry := "C99Help_geospatial_h3"
         item073:
-            []char: component "geospatial:minmea"
-            []char: title "NMEA fixed-point values"
-            []char: file "geospatial_minmea.help.lm2"
-            []char: entry "C99Help_geospatial_minmea"
+            []char:
+                component := "geospatial:minmea"
+                title := "NMEA fixed-point values"
+                file := "geospatial_minmea.help.lm2"
+                entry := "C99Help_geospatial_minmea"
         item074:
-            []char: component "geospatial:rtree"
-            []char: title "Spatial rectangle index"
-            []char: file "geospatial_rtree.help.lm2"
-            []char: entry "C99Help_geospatial_rtree"
+            []char:
+                component := "geospatial:rtree"
+                title := "Spatial rectangle index"
+                file := "geospatial_rtree.help.lm2"
+                entry := "C99Help_geospatial_rtree"
         item075:
-            []char: component "geospatial:shapelib"
-            []char: title "DBF table schema"
-            []char: file "geospatial_shapelib.help.lm2"
-            []char: entry "C99Help_geospatial_shapelib"
+            []char:
+                component := "geospatial:shapelib"
+                title := "DBF table schema"
+                file := "geospatial_shapelib.help.lm2"
+                entry := "C99Help_geospatial_shapelib"
         item076:
-            []char: component "graphics:gifdec"
-            []char: title "GIF background colors"
-            []char: file "graphics_gifdec.help.lm2"
-            []char: entry "C99Help_graphics_gifdec"
+            []char:
+                component := "graphics:gifdec"
+                title := "GIF background colors"
+                file := "graphics_gifdec.help.lm2"
+                entry := "C99Help_graphics_gifdec"
         item077:
-            []char: component "graphics:libspng"
-            []char: title "PNG decoded buffer sizing"
-            []char: file "graphics_libspng.help.lm2"
-            []char: entry "C99Help_graphics_libspng"
+            []char:
+                component := "graphics:libspng"
+                title := "PNG decoded buffer sizing"
+                file := "graphics_libspng.help.lm2"
+                entry := "C99Help_graphics_libspng"
         item078:
-            []char: component "graphics:lodepng"
-            []char: title "PNG color modes"
-            []char: file "graphics_lodepng.help.lm2"
-            []char: entry "C99Help_graphics_lodepng"
+            []char:
+                component := "graphics:lodepng"
+                title := "PNG color modes"
+                file := "graphics_lodepng.help.lm2"
+                entry := "C99Help_graphics_lodepng"
         item079:
-            []char: component "graphics:microui"
-            []char: title "Immediate-mode UI clipping"
-            []char: file "graphics_microui.help.lm2"
-            []char: entry "C99Help_graphics_microui"
+            []char:
+                component := "graphics:microui"
+                title := "Immediate-mode UI clipping"
+                file := "graphics_microui.help.lm2"
+                entry := "C99Help_graphics_microui"
         item080:
-            []char: component "graphics:msf_gif"
-            []char: title "In-memory GIF encoding"
-            []char: file "graphics_msf_gif.help.lm2"
-            []char: entry "C99Help_graphics_msf_gif"
+            []char:
+                component := "graphics:msf_gif"
+                title := "In-memory GIF encoding"
+                file := "graphics_msf_gif.help.lm2"
+                entry := "C99Help_graphics_msf_gif"
         item081:
-            []char: component "graphics:nanojpeg"
-            []char: title "Baseline JPEG dimensions"
-            []char: file "graphics_nanojpeg.help.lm2"
-            []char: entry "C99Help_graphics_nanojpeg"
+            []char:
+                component := "graphics:nanojpeg"
+                title := "Baseline JPEG dimensions"
+                file := "graphics_nanojpeg.help.lm2"
+                entry := "C99Help_graphics_nanojpeg"
         item082:
-            []char: component "graphics:nuklear"
-            []char: title "Nuklear text utilities"
-            []char: file "graphics_nuklear.help.lm2"
-            []char: entry "C99Help_graphics_nuklear"
+            []char:
+                component := "graphics:nuklear"
+                title := "Nuklear text utilities"
+                file := "graphics_nuklear.help.lm2"
+                entry := "C99Help_graphics_nuklear"
         item083:
-            []char: component "graphics:olive"
-            []char: title "Software canvas bounds"
-            []char: file "graphics_olive.help.lm2"
-            []char: entry "C99Help_graphics_olive"
+            []char:
+                component := "graphics:olive"
+                title := "Software canvas bounds"
+                file := "graphics_olive.help.lm2"
+                entry := "C99Help_graphics_olive"
         item084:
-            []char: component "graphics:qoi"
-            []char: title "QOI image validation"
-            []char: file "graphics_qoi.help.lm2"
-            []char: entry "C99Help_graphics_qoi"
+            []char:
+                component := "graphics:qoi"
+                title := "QOI image validation"
+                file := "graphics_qoi.help.lm2"
+                entry := "C99Help_graphics_qoi"
         item085:
-            []char: component "graphics:sokol"
-            []char: title "Sokol argument parsing"
-            []char: file "graphics_sokol.help.lm2"
-            []char: entry "C99Help_graphics_sokol"
+            []char:
+                component := "graphics:sokol"
+                title := "Sokol argument parsing"
+                file := "graphics_sokol.help.lm2"
+                entry := "C99Help_graphics_sokol"
         item086:
-            []char: component "graphics:tjpgdec"
-            []char: title "Tiny JPEG stream input"
-            []char: file "graphics_tjpgdec.help.lm2"
-            []char: entry "C99Help_graphics_tjpgdec"
+            []char:
+                component := "graphics:tjpgdec"
+                title := "Tiny JPEG stream input"
+                file := "graphics_tjpgdec.help.lm2"
+                entry := "C99Help_graphics_tjpgdec"
         item087:
-            []char: component "graphics:tpng"
-            []char: title "PNG signature validation"
-            []char: file "graphics_tpng.help.lm2"
-            []char: entry "C99Help_graphics_tpng"
+            []char:
+                component := "graphics:tpng"
+                title := "PNG signature validation"
+                file := "graphics_tpng.help.lm2"
+                entry := "C99Help_graphics_tpng"
         item088:
-            []char: component "http_parser:llhttp"
-            []char: title "HTTP message versions"
-            []char: file "http_parser_llhttp.help.lm2"
-            []char: entry "C99Help_http_parser_llhttp"
+            []char:
+                component := "http_parser:llhttp"
+                title := "HTTP message versions"
+                file := "http_parser_llhttp.help.lm2"
+                entry := "C99Help_http_parser_llhttp"
         item089:
-            []char: component "kann:kann"
-            []char: title "Automatic-differentiation tensor shape"
-            []char: file "kann_kann.help.lm2"
-            []char: entry "C99Help_kann_kann"
+            []char:
+                component := "kann:kann"
+                title := "Automatic-differentiation tensor shape"
+                file := "kann_kann.help.lm2"
+                entry := "C99Help_kann_kann"
         item090:
-            []char: component "knowledge_extra:libdmtx"
-            []char: title "Data Matrix geometry"
-            []char: file "knowledge_extra_libdmtx.help.lm2"
-            []char: entry "C99Help_knowledge_extra_libdmtx"
+            []char:
+                component := "knowledge_extra:libdmtx"
+                title := "Data Matrix geometry"
+                file := "knowledge_extra_libdmtx.help.lm2"
+                entry := "C99Help_knowledge_extra_libdmtx"
         item091:
-            []char: component "knowledge_extra:liblbfgs"
-            []char: title "L-BFGS minimization"
-            []char: file "knowledge_extra_liblbfgs.help.lm2"
-            []char: entry "C99Help_knowledge_extra_liblbfgs"
+            []char:
+                component := "knowledge_extra:liblbfgs"
+                title := "L-BFGS minimization"
+                file := "knowledge_extra_liblbfgs.help.lm2"
+                entry := "C99Help_knowledge_extra_liblbfgs"
         item092:
-            []char: component "knowledge_extra:libtiff"
-            []char: title "LogL luminance decoding"
-            []char: file "knowledge_extra_libtiff.help.lm2"
-            []char: entry "C99Help_knowledge_extra_libtiff"
+            []char:
+                component := "knowledge_extra:libtiff"
+                title := "LogL luminance decoding"
+                file := "knowledge_extra_libtiff.help.lm2"
+                entry := "C99Help_knowledge_extra_libtiff"
         item093:
-            []char: component "knowledge_extra:libxls"
-            []char: title "Legacy spreadsheet palette"
-            []char: file "knowledge_extra_libxls.help.lm2"
-            []char: entry "C99Help_knowledge_extra_libxls"
+            []char:
+                component := "knowledge_extra:libxls"
+                title := "Legacy spreadsheet palette"
+                file := "knowledge_extra_libxls.help.lm2"
+                entry := "C99Help_knowledge_extra_libxls"
         item094:
-            []char: component "knowledge_extra:matio"
-            []char: title "MAT-file array indexing"
-            []char: file "knowledge_extra_matio.help.lm2"
-            []char: entry "C99Help_knowledge_extra_matio"
+            []char:
+                component := "knowledge_extra:matio"
+                title := "MAT-file array indexing"
+                file := "knowledge_extra_matio.help.lm2"
+                entry := "C99Help_knowledge_extra_matio"
         item095:
-            []char: component "knowledge_extra:pcre2"
-            []char: title "Regular-expression capture storage"
-            []char: file "knowledge_extra_pcre2.help.lm2"
-            []char: entry "C99Help_knowledge_extra_pcre2"
+            []char:
+                component := "knowledge_extra:pcre2"
+                title := "Regular-expression capture storage"
+                file := "knowledge_extra_pcre2.help.lm2"
+                entry := "C99Help_knowledge_extra_pcre2"
         item096:
-            []char: component "media:TinySoundFont"
-            []char: title "MIDI loader validation"
-            []char: file "media_TinySoundFont.help.lm2"
-            []char: entry "C99Help_media_TinySoundFont"
+            []char:
+                component := "media:TinySoundFont"
+                title := "MIDI loader validation"
+                file := "media_TinySoundFont.help.lm2"
+                entry := "C99Help_media_TinySoundFont"
         item097:
-            []char: component "media:dr_flac"
-            []char: title "FLAC sample seeking"
-            []char: file "media_dr_flac.help.lm2"
-            []char: entry "C99Help_media_dr_flac"
+            []char:
+                component := "media:dr_flac"
+                title := "FLAC sample seeking"
+                file := "media_dr_flac.help.lm2"
+                entry := "C99Help_media_dr_flac"
         item098:
-            []char: component "media:dr_mp3"
-            []char: title "MPEG audio frame detection"
-            []char: file "media_dr_mp3.help.lm2"
-            []char: entry "C99Help_media_dr_mp3"
+            []char:
+                component := "media:dr_mp3"
+                title := "MPEG audio frame detection"
+                file := "media_dr_mp3.help.lm2"
+                entry := "C99Help_media_dr_mp3"
         item099:
-            []char: component "media:dr_wav"
-            []char: title "Little-endian WAV samples"
-            []char: file "media_dr_wav.help.lm2"
-            []char: entry "C99Help_media_dr_wav"
+            []char:
+                component := "media:dr_wav"
+                title := "Little-endian WAV samples"
+                file := "media_dr_wav.help.lm2"
+                entry := "C99Help_media_dr_wav"
         item100:
-            []char: component "media:h264bsd"
-            []char: title "H.264 leading-zero codes"
-            []char: file "media_h264bsd.help.lm2"
-            []char: entry "C99Help_media_h264bsd"
+            []char:
+                component := "media:h264bsd"
+                title := "H.264 leading-zero codes"
+                file := "media_h264bsd.help.lm2"
+                entry := "C99Help_media_h264bsd"
         item101:
-            []char: component "media:jo_gif"
-            []char: title "Small GIF file encoder"
-            []char: file "media_jo_gif.help.lm2"
-            []char: entry "C99Help_media_jo_gif"
+            []char:
+                component := "media:jo_gif"
+                title := "Small GIF file encoder"
+                file := "media_jo_gif.help.lm2"
+                entry := "C99Help_media_jo_gif"
         item102:
-            []char: component "media:jo_mp1"
-            []char: title "MPEG Layer I validation"
-            []char: file "media_jo_mp1.help.lm2"
-            []char: entry "C99Help_media_jo_mp1"
+            []char:
+                component := "media:jo_mp1"
+                title := "MPEG Layer I validation"
+                file := "media_jo_mp1.help.lm2"
+                entry := "C99Help_media_jo_mp1"
         item103:
-            []char: component "media:jo_mpeg"
-            []char: title "Small MPEG video encoder"
-            []char: file "media_jo_mpeg.help.lm2"
-            []char: entry "C99Help_media_jo_mpeg"
+            []char:
+                component := "media:jo_mpeg"
+                title := "Small MPEG video encoder"
+                file := "media_jo_mpeg.help.lm2"
+                entry := "C99Help_media_jo_mpeg"
         item104:
-            []char: component "media:libwebp"
-            []char: title "WebP decoder version"
-            []char: file "media_libwebp.help.lm2"
-            []char: entry "C99Help_media_libwebp"
+            []char:
+                component := "media:libwebp"
+                title := "WebP decoder version"
+                file := "media_libwebp.help.lm2"
+                entry := "C99Help_media_libwebp"
         item105:
-            []char: component "media:miniaudio"
-            []char: title "Audio gain conversion"
-            []char: file "media_miniaudio.help.lm2"
-            []char: entry "C99Help_media_miniaudio"
+            []char:
+                component := "media:miniaudio"
+                title := "Audio gain conversion"
+                file := "media_miniaudio.help.lm2"
+                entry := "C99Help_media_miniaudio"
         item106:
-            []char: component "media:minih264"
-            []char: title "H.264 creation parameter checks"
-            []char: file "media_minih264.help.lm2"
-            []char: entry "C99Help_media_minih264"
+            []char:
+                component := "media:minih264"
+                title := "H.264 creation parameter checks"
+                file := "media_minih264.help.lm2"
+                entry := "C99Help_media_minih264"
         item107:
-            []char: component "media:minimp3"
-            []char: title "MPEG audio detection"
-            []char: file "media_minimp3.help.lm2"
-            []char: entry "C99Help_media_minimp3"
+            []char:
+                component := "media:minimp3"
+                title := "MPEG audio detection"
+                file := "media_minimp3.help.lm2"
+                entry := "C99Help_media_minimp3"
         item108:
-            []char: component "media:nestegg"
-            []char: title "WebM header sniffing"
-            []char: file "media_nestegg.help.lm2"
-            []char: entry "C99Help_media_nestegg"
+            []char:
+                component := "media:nestegg"
+                title := "WebM header sniffing"
+                file := "media_nestegg.help.lm2"
+                entry := "C99Help_media_nestegg"
         item109:
-            []char: component "media:pl_mpeg"
-            []char: title "MPEG input buffer accounting"
-            []char: file "media_pl_mpeg.help.lm2"
-            []char: entry "C99Help_media_pl_mpeg"
+            []char:
+                component := "media:pl_mpeg"
+                title := "MPEG input buffer accounting"
+                file := "media_pl_mpeg.help.lm2"
+                entry := "C99Help_media_pl_mpeg"
         item110:
-            []char: component "micro_mlp:afan_neural_network"
-            []char: title "Neural-network squared error"
-            []char: file "micro_mlp_afan_neural_network.help.lm2"
-            []char: entry "C99Help_micro_mlp_afan_neural_network"
+            []char:
+                component := "micro_mlp:afan_neural_network"
+                title := "Neural-network squared error"
+                file := "micro_mlp_afan_neural_network.help.lm2"
+                entry := "C99Help_micro_mlp_afan_neural_network"
         item111:
-            []char: component "micro_mlp:tinn"
-            []char: title "Tiny neural-network training"
-            []char: file "micro_mlp_tinn.help.lm2"
-            []char: entry "C99Help_micro_mlp_tinn"
+            []char:
+                component := "micro_mlp:tinn"
+                title := "Tiny neural-network training"
+                file := "micro_mlp_tinn.help.lm2"
+                entry := "C99Help_micro_mlp_tinn"
         item112:
-            []char: component "netsurf_extra:libcss"
-            []char: title "CSS fixed-point values"
-            []char: file "netsurf_extra_libcss.help.lm2"
-            []char: entry "C99Help_netsurf_extra_libcss"
+            []char:
+                component := "netsurf_extra:libcss"
+                title := "CSS fixed-point values"
+                file := "netsurf_extra_libcss.help.lm2"
+                entry := "C99Help_netsurf_extra_libcss"
         item113:
-            []char: component "netsurf_extra:libdom"
-            []char: title "DOM string byte length"
-            []char: file "netsurf_extra_libdom.help.lm2"
-            []char: entry "C99Help_netsurf_extra_libdom"
+            []char:
+                component := "netsurf_extra:libdom"
+                title := "DOM string byte length"
+                file := "netsurf_extra_libdom.help.lm2"
+                entry := "C99Help_netsurf_extra_libdom"
         item114:
-            []char: component "netsurf_extra:libhubbub"
-            []char: title "HTML end-of-input handling"
-            []char: file "netsurf_extra_libhubbub.help.lm2"
-            []char: entry "C99Help_netsurf_extra_libhubbub"
+            []char:
+                component := "netsurf_extra:libhubbub"
+                title := "HTML end-of-input handling"
+                file := "netsurf_extra_libhubbub.help.lm2"
+                entry := "C99Help_netsurf_extra_libhubbub"
         item115:
-            []char: component "netsurf_extra:libnsbmp"
-            []char: title "ICO image selection"
-            []char: file "netsurf_extra_libnsbmp.help.lm2"
-            []char: entry "C99Help_netsurf_extra_libnsbmp"
+            []char:
+                component := "netsurf_extra:libnsbmp"
+                title := "ICO image selection"
+                file := "netsurf_extra_libnsbmp.help.lm2"
+                entry := "C99Help_netsurf_extra_libnsbmp"
         item116:
-            []char: component "netsurf_extra:libnsgif"
-            []char: title "GIF local palettes"
-            []char: file "netsurf_extra_libnsgif.help.lm2"
-            []char: entry "C99Help_netsurf_extra_libnsgif"
+            []char:
+                component := "netsurf_extra:libnsgif"
+                title := "GIF local palettes"
+                file := "netsurf_extra_libnsgif.help.lm2"
+                entry := "C99Help_netsurf_extra_libnsgif"
         item117:
-            []char: component "netsurf_extra:libparserutils"
-            []char: title "Character-encoding aliases"
-            []char: file "netsurf_extra_libparserutils.help.lm2"
-            []char: entry "C99Help_netsurf_extra_libparserutils"
+            []char:
+                component := "netsurf_extra:libparserutils"
+                title := "Character-encoding aliases"
+                file := "netsurf_extra_libparserutils.help.lm2"
+                entry := "C99Help_netsurf_extra_libparserutils"
         item118:
-            []char: component "netsurf_extra:libsvgtiny"
-            []char: title "SVG shape parsing"
-            []char: file "netsurf_extra_libsvgtiny.help.lm2"
-            []char: entry "C99Help_netsurf_extra_libsvgtiny"
+            []char:
+                component := "netsurf_extra:libsvgtiny"
+                title := "SVG shape parsing"
+                file := "netsurf_extra_libsvgtiny.help.lm2"
+                entry := "C99Help_netsurf_extra_libsvgtiny"
         item119:
-            []char: component "netsurf_extra:libwapcaplet"
-            []char: title "Interned strings"
-            []char: file "netsurf_extra_libwapcaplet.help.lm2"
-            []char: entry "C99Help_netsurf_extra_libwapcaplet"
+            []char:
+                component := "netsurf_extra:libwapcaplet"
+                title := "Interned strings"
+                file := "netsurf_extra_libwapcaplet.help.lm2"
+                entry := "C99Help_netsurf_extra_libwapcaplet"
         item120:
-            []char: component "network_extra:cares"
-            []char: title "IP address text parsing"
-            []char: file "network_extra_cares.help.lm2"
-            []char: entry "C99Help_network_extra_cares"
+            []char:
+                component := "network_extra:cares"
+                title := "IP address text parsing"
+                file := "network_extra_cares.help.lm2"
+                entry := "C99Help_network_extra_cares"
         item121:
-            []char: component "network_extra:libevent"
-            []char: title "libevent: buffered bytes"
-            []char: file "network_extra_libevent.help.lm2"
-            []char: entry "C99Help_network_extra_libevent"
+            []char:
+                component := "network_extra:libevent"
+                title := "libevent: buffered bytes"
+                file := "network_extra_libevent.help.lm2"
+                entry := "C99Help_network_extra_libevent"
         item122:
-            []char: component "network_extra:mdns"
-            []char: title "mdns: decode a wire integer"
-            []char: file "network_extra_mdns.help.lm2"
-            []char: entry "C99Help_network_extra_mdns"
+            []char:
+                component := "network_extra:mdns"
+                title := "mdns: decode a wire integer"
+                file := "network_extra_mdns.help.lm2"
+                entry := "C99Help_network_extra_mdns"
         item123:
-            []char: component "nnabla_c_runtime:nnabla_c_runtime"
-            []char: title "NNabla C Runtime: NNB format compatibility"
-            []char: file "nnabla_c_runtime_nnabla_c_runtime.help.lm2"
-            []char: entry "C99Help_nnabla_c_runtime_nnabla_c_runtime"
+            []char:
+                component := "nnabla_c_runtime:nnabla_c_runtime"
+                title := "NNabla C Runtime: NNB format compatibility"
+                file := "nnabla_c_runtime_nnabla_c_runtime.help.lm2"
+                entry := "C99Help_nnabla_c_runtime_nnabla_c_runtime"
         item124:
-            []char: component "nnom:nnom"
-            []char: title "NNoM: shape element count"
-            []char: file "nnom_nnom.help.lm2"
-            []char: entry "C99Help_nnom_nnom"
+            []char:
+                component := "nnom:nnom"
+                title := "NNoM: shape element count"
+                file := "nnom_nnom.help.lm2"
+                entry := "C99Help_nnom_nnom"
         item125:
-            []char: component "numeric_extra:cminpack"
-            []char: title "CMINPACK: Euclidean residual norm"
-            []char: file "numeric_extra_cminpack.help.lm2"
-            []char: entry "C99Help_numeric_extra_cminpack"
+            []char:
+                component := "numeric_extra:cminpack"
+                title := "CMINPACK: Euclidean residual norm"
+                file := "numeric_extra_cminpack.help.lm2"
+                entry := "C99Help_numeric_extra_cminpack"
         item126:
-            []char: component "numeric_extra:fp16"
-            []char: title "FP16: decode IEEE binary16"
-            []char: file "numeric_extra_fp16.help.lm2"
-            []char: entry "C99Help_numeric_extra_fp16"
+            []char:
+                component := "numeric_extra:fp16"
+                title := "FP16: decode IEEE binary16"
+                file := "numeric_extra_fp16.help.lm2"
+                entry := "C99Help_numeric_extra_fp16"
         item127:
-            []char: component "numeric_extra:imath"
-            []char: title "imath: signed arbitrary-precision integer"
-            []char: file "numeric_extra_imath.help.lm2"
-            []char: entry "C99Help_numeric_extra_imath"
+            []char:
+                component := "numeric_extra:imath"
+                title := "imath: signed arbitrary-precision integer"
+                file := "numeric_extra_imath.help.lm2"
+                entry := "C99Help_numeric_extra_imath"
         item128:
-            []char: component "numeric_extra:libbf"
-            []char: title "LibBF: finite-value comparison"
-            []char: file "numeric_extra_libbf.help.lm2"
-            []char: entry "C99Help_numeric_extra_libbf"
+            []char:
+                component := "numeric_extra:libbf"
+                title := "LibBF: finite-value comparison"
+                file := "numeric_extra_libbf.help.lm2"
+                entry := "C99Help_numeric_extra_libbf"
         item129:
-            []char: component "numeric_extra:libfixmath"
-            []char: title "libfixmath: Q16.16 conversion"
-            []char: file "numeric_extra_libfixmath.help.lm2"
-            []char: entry "C99Help_numeric_extra_libfixmath"
+            []char:
+                component := "numeric_extra:libfixmath"
+                title := "libfixmath: Q16.16 conversion"
+                file := "numeric_extra_libfixmath.help.lm2"
+                entry := "C99Help_numeric_extra_libfixmath"
         item130:
-            []char: component "numeric_extra:libfixmatrix"
-            []char: title "libfixmatrix: fixed-point dot product"
-            []char: file "numeric_extra_libfixmatrix.help.lm2"
-            []char: entry "C99Help_numeric_extra_libfixmatrix"
+            []char:
+                component := "numeric_extra:libfixmatrix"
+                title := "libfixmatrix: fixed-point dot product"
+                file := "numeric_extra_libfixmatrix.help.lm2"
+                entry := "C99Help_numeric_extra_libfixmatrix"
         item131:
-            []char: component "numeric_extra:libtomfloat"
-            []char: title "LibTomFloat: multiprecision ordering"
-            []char: file "numeric_extra_libtomfloat.help.lm2"
-            []char: entry "C99Help_numeric_extra_libtomfloat"
+            []char:
+                component := "numeric_extra:libtomfloat"
+                title := "LibTomFloat: multiprecision ordering"
+                file := "numeric_extra_libtomfloat.help.lm2"
+                entry := "C99Help_numeric_extra_libtomfloat"
         item132:
-            []char: component "numeric_extra:pcg-c"
-            []char: title "PCG C: deterministic output permutation"
-            []char: file "numeric_extra_pcg_c.help.lm2"
-            []char: entry "C99Help_numeric_extra_pcg_c"
+            []char:
+                component := "numeric_extra:pcg-c"
+                title := "PCG C: deterministic output permutation"
+                file := "numeric_extra_pcg_c.help.lm2"
+                entry := "C99Help_numeric_extra_pcg_c"
         item133:
-            []char: component "numeric_extra:pffft"
-            []char: title "PFFFT: choose a power-of-two length"
-            []char: file "numeric_extra_pffft.help.lm2"
-            []char: entry "C99Help_numeric_extra_pffft"
+            []char:
+                component := "numeric_extra:pffft"
+                title := "PFFFT: choose a power-of-two length"
+                file := "numeric_extra_pffft.help.lm2"
+                entry := "C99Help_numeric_extra_pffft"
         item134:
-            []char: component "numeric_extra:softfloat"
-            []char: title "SoftFloat: IEEE signed-zero equality"
-            []char: file "numeric_extra_softfloat.help.lm2"
-            []char: entry "C99Help_numeric_extra_softfloat"
+            []char:
+                component := "numeric_extra:softfloat"
+                title := "SoftFloat: IEEE signed-zero equality"
+                file := "numeric_extra_softfloat.help.lm2"
+                entry := "C99Help_numeric_extra_softfloat"
         item135:
-            []char: component "orbits:sgp4"
-            []char: title "SGP4: Greenwich sidereal angle"
-            []char: file "orbits_sgp4.help.lm2"
-            []char: entry "C99Help_orbits_sgp4"
+            []char:
+                component := "orbits:sgp4"
+                title := "SGP4: Greenwich sidereal angle"
+                file := "orbits_sgp4.help.lm2"
+                entry := "C99Help_orbits_sgp4"
         item136:
-            []char: component "pdf_extra:pdfio"
-            []char: title "PDFio: PDF array length"
-            []char: file "pdf_extra_pdfio.help.lm2"
-            []char: entry "C99Help_pdf_extra_pdfio"
+            []char:
+                component := "pdf_extra:pdfio"
+                title := "PDFio: PDF array length"
+                file := "pdf_extra_pdfio.help.lm2"
+                entry := "C99Help_pdf_extra_pdfio"
         item137:
-            []char: component "platform_extra:apr"
-            []char: title "APR: pool-owned hash entries"
-            []char: file "platform_extra_apr.help.lm2"
-            []char: entry "C99Help_platform_extra_apr"
+            []char:
+                component := "platform_extra:apr"
+                title := "APR: pool-owned hash entries"
+                file := "platform_extra_apr.help.lm2"
+                entry := "C99Help_platform_extra_apr"
         item138:
-            []char: component "platform_extra:apr_util"
-            []char: title "APR-util: Base64 buffer capacity"
-            []char: file "platform_extra_apr_util.help.lm2"
-            []char: entry "C99Help_platform_extra_apr_util"
+            []char:
+                component := "platform_extra:apr_util"
+                title := "APR-util: Base64 buffer capacity"
+                file := "platform_extra_apr_util.help.lm2"
+                entry := "C99Help_platform_extra_apr_util"
         item139:
-            []char: component "platform_extra:sdl3"
-            []char: title "SDL3: offline math utility"
-            []char: file "platform_extra_sdl3.help.lm2"
-            []char: entry "C99Help_platform_extra_sdl3"
+            []char:
+                component := "platform_extra:sdl3"
+                title := "SDL3: offline math utility"
+                file := "platform_extra_sdl3.help.lm2"
+                entry := "C99Help_platform_extra_sdl3"
         item140:
-            []char: component "postgresql:postgresql-libpq"
-            []char: title "libpq: UTF-8 character byte length"
-            []char: file "postgresql_postgresql_libpq.help.lm2"
-            []char: entry "C99Help_postgresql_postgresql_libpq"
+            []char:
+                component := "postgresql:postgresql-libpq"
+                title := "libpq: UTF-8 character byte length"
+                file := "postgresql_postgresql_libpq.help.lm2"
+                entry := "C99Help_postgresql_postgresql_libpq"
         item141:
-            []char: component "science_extra:erfa"
-            []char: title "ERFA: normalize a radian angle"
-            []char: file "science_extra_erfa.help.lm2"
-            []char: entry "C99Help_science_extra_erfa"
+            []char:
+                component := "science_extra:erfa"
+                title := "ERFA: normalize a radian angle"
+                file := "science_extra_erfa.help.lm2"
+                entry := "C99Help_science_extra_erfa"
         item142:
-            []char: component "science_extra:liblsoda"
-            []char: title "liblsoda: integrate exponential decay"
-            []char: file "science_extra_liblsoda.help.lm2"
-            []char: entry "C99Help_science_extra_liblsoda"
+            []char:
+                component := "science_extra:liblsoda"
+                title := "liblsoda: integrate exponential decay"
+                file := "science_extra_liblsoda.help.lm2"
+                entry := "C99Help_science_extra_liblsoda"
         item143:
-            []char: component "scientific_formats:hdf5"
-            []char: title "HDF5: dataspace element count"
-            []char: file "scientific_formats_hdf5.help.lm2"
-            []char: entry "C99Help_scientific_formats_hdf5"
+            []char:
+                component := "scientific_formats:hdf5"
+                title := "HDF5: dataspace element count"
+                file := "scientific_formats_hdf5.help.lm2"
+                entry := "C99Help_scientific_formats_hdf5"
         item144:
-            []char: component "scientific_formats:libxml2"
-            []char: title "libxml2: UTF-8 byte length"
-            []char: file "scientific_formats_libxml2.help.lm2"
-            []char: entry "C99Help_scientific_formats_libxml2"
+            []char:
+                component := "scientific_formats:libxml2"
+                title := "libxml2: UTF-8 byte length"
+                file := "scientific_formats_libxml2.help.lm2"
+                entry := "C99Help_scientific_formats_libxml2"
         item145:
-            []char: component "scientific_formats:netcdf"
-            []char: title "NetCDF: missing-variable lookup"
-            []char: file "scientific_formats_netcdf.help.lm2"
-            []char: entry "C99Help_scientific_formats_netcdf"
+            []char:
+                component := "scientific_formats:netcdf"
+                title := "NetCDF: missing-variable lookup"
+                file := "scientific_formats_netcdf.help.lm2"
+                entry := "C99Help_scientific_formats_netcdf"
         item146:
-            []char: component "scientific_formats:pnetcdf"
-            []char: title "PnetCDF: missing-variable lookup"
-            []char: file "scientific_formats_pnetcdf.help.lm2"
-            []char: entry "C99Help_scientific_formats_pnetcdf"
+            []char:
+                component := "scientific_formats:pnetcdf"
+                title := "PnetCDF: missing-variable lookup"
+                file := "scientific_formats_pnetcdf.help.lm2"
+                entry := "C99Help_scientific_formats_pnetcdf"
         item147:
-            []char: component "sqlite_vec:sqlite_vec"
-            []char: title "sqlite-vec: register vector SQL operations"
-            []char: file "sqlite_vec_sqlite_vec.help.lm2"
-            []char: entry "C99Help_sqlite_vec_sqlite_vec"
+            []char:
+                component := "sqlite_vec:sqlite_vec"
+                title := "sqlite-vec: register vector SQL operations"
+                file := "sqlite_vec_sqlite_vec.help.lm2"
+                entry := "C99Help_sqlite_vec_sqlite_vec"
         item148:
-            []char: component "storage_extra:fatfs"
-            []char: title "FatFs: bounded file read"
-            []char: file "storage_extra_fatfs.help.lm2"
-            []char: entry "C99Help_storage_extra_fatfs"
+            []char:
+                component := "storage_extra:fatfs"
+                title := "FatFs: bounded file read"
+                file := "storage_extra_fatfs.help.lm2"
+                entry := "C99Help_storage_extra_fatfs"
         item149:
-            []char: component "storage_extra:flashdb"
-            []char: title "FlashDB: incremental record CRC"
-            []char: file "storage_extra_flashdb.help.lm2"
-            []char: entry "C99Help_storage_extra_flashdb"
+            []char:
+                component := "storage_extra:flashdb"
+                title := "FlashDB: incremental record CRC"
+                file := "storage_extra_flashdb.help.lm2"
+                entry := "C99Help_storage_extra_flashdb"
         item150:
-            []char: component "storage_extra:heatshrink"
-            []char: title "heatshrink: pending decoder output"
-            []char: file "storage_extra_heatshrink.help.lm2"
-            []char: entry "C99Help_storage_extra_heatshrink"
+            []char:
+                component := "storage_extra:heatshrink"
+                title := "heatshrink: pending decoder output"
+                file := "storage_extra_heatshrink.help.lm2"
+                entry := "C99Help_storage_extra_heatshrink"
         item151:
-            []char: component "storage_extra:littlefs"
-            []char: title "littlefs: metadata CRC accumulator"
-            []char: file "storage_extra_littlefs.help.lm2"
-            []char: entry "C99Help_storage_extra_littlefs"
+            []char:
+                component := "storage_extra:littlefs"
+                title := "littlefs: metadata CRC accumulator"
+                file := "storage_extra_littlefs.help.lm2"
+                entry := "C99Help_storage_extra_littlefs"
         item152:
-            []char: component "storage_extra:qcbor"
-            []char: title "QCBOR: preserve an unrecognized tag"
-            []char: file "storage_extra_qcbor.help.lm2"
-            []char: entry "C99Help_storage_extra_qcbor"
+            []char:
+                component := "storage_extra:qcbor"
+                title := "QCBOR: preserve an unrecognized tag"
+                file := "storage_extra_qcbor.help.lm2"
+                entry := "C99Help_storage_extra_qcbor"
         item153:
-            []char: component "storage_extra:spiffs"
-            []char: title "SPIFFS: count bytes read"
-            []char: file "storage_extra_spiffs.help.lm2"
-            []char: entry "C99Help_storage_extra_spiffs"
+            []char:
+                component := "storage_extra:spiffs"
+                title := "SPIFFS: count bytes read"
+                file := "storage_extra_spiffs.help.lm2"
+                entry := "C99Help_storage_extra_spiffs"
         item154:
-            []char: component "storage_extra:tinycbor"
-            []char: title "TinyCBOR: encoded byte count"
-            []char: file "storage_extra_tinycbor.help.lm2"
-            []char: entry "C99Help_storage_extra_tinycbor"
+            []char:
+                component := "storage_extra:tinycbor"
+                title := "TinyCBOR: encoded byte count"
+                file := "storage_extra_tinycbor.help.lm2"
+                entry := "C99Help_storage_extra_tinycbor"
         item155:
-            []char: component "systems:cjson"
-            []char: title "cJSON: parsed array length"
-            []char: file "systems_cjson.help.lm2"
-            []char: entry "C99Help_systems_cjson"
+            []char:
+                component := "systems:cjson"
+                title := "cJSON: parsed array length"
+                file := "systems_cjson.help.lm2"
+                entry := "C99Help_systems_cjson"
         item156:
-            []char: component "systems:dyad"
-            []char: title "dyad: offline stream counter"
-            []char: file "systems_dyad.help.lm2"
-            []char: entry "C99Help_systems_dyad"
+            []char:
+                component := "systems:dyad"
+                title := "dyad: offline stream counter"
+                file := "systems_dyad.help.lm2"
+                entry := "C99Help_systems_dyad"
         item157:
-            []char: component "systems:enet"
-            []char: title "ENet: intrusive queue length"
-            []char: file "systems_enet.help.lm2"
-            []char: entry "C99Help_systems_enet"
+            []char:
+                component := "systems:enet"
+                title := "ENet: intrusive queue length"
+                file := "systems_enet.help.lm2"
+                entry := "C99Help_systems_enet"
         item158:
-            []char: component "systems:jsmn"
-            []char: title "JSMN: structural JSON tokens"
-            []char: file "systems_jsmn.help.lm2"
-            []char: entry "C99Help_systems_jsmn"
+            []char:
+                component := "systems:jsmn"
+                title := "JSMN: structural JSON tokens"
+                file := "systems_jsmn.help.lm2"
+                entry := "C99Help_systems_jsmn"
         item159:
-            []char: component "systems:libssh2"
-            []char: title "libssh2: nonblocking session mode"
-            []char: file "systems_libssh2.help.lm2"
-            []char: entry "C99Help_systems_libssh2"
+            []char:
+                component := "systems:libssh2"
+                title := "libssh2: nonblocking session mode"
+                file := "systems_libssh2.help.lm2"
+                entry := "C99Help_systems_libssh2"
         item160:
-            []char: component "systems:libvterm"
-            []char: title "libvterm: feed terminal bytes"
-            []char: file "systems_libvterm.help.lm2"
-            []char: entry "C99Help_systems_libvterm"
+            []char:
+                component := "systems:libvterm"
+                title := "libvterm: feed terminal bytes"
+                file := "systems_libvterm.help.lm2"
+                entry := "C99Help_systems_libvterm"
         item161:
-            []char: component "systems:lz4"
-            []char: title "LZ4: compression capacity"
-            []char: file "systems_lz4.help.lm2"
-            []char: entry "C99Help_systems_lz4"
+            []char:
+                component := "systems:lz4"
+                title := "LZ4: compression capacity"
+                file := "systems_lz4.help.lm2"
+                entry := "C99Help_systems_lz4"
         item162:
-            []char: component "systems:microtar"
-            []char: title "microtar: end-of-archive record"
-            []char: file "systems_microtar.help.lm2"
-            []char: entry "C99Help_systems_microtar"
+            []char:
+                component := "systems:microtar"
+                title := "microtar: end-of-archive record"
+                file := "systems_microtar.help.lm2"
+                entry := "C99Help_systems_microtar"
         item163:
-            []char: component "systems:miniz"
-            []char: title "miniz: CRC-32 known answer"
-            []char: file "systems_miniz.help.lm2"
-            []char: entry "C99Help_systems_miniz"
+            []char:
+                component := "systems:miniz"
+                title := "miniz: CRC-32 known answer"
+                file := "systems_miniz.help.lm2"
+                entry := "C99Help_systems_miniz"
         item164:
-            []char: component "systems:monocypher"
-            []char: title "Monocypher: fixed-length verification"
-            []char: file "systems_monocypher.help.lm2"
-            []char: entry "C99Help_systems_monocypher"
+            []char:
+                component := "systems:monocypher"
+                title := "Monocypher: fixed-length verification"
+                file := "systems_monocypher.help.lm2"
+                entry := "C99Help_systems_monocypher"
         item165:
-            []char: component "systems:tinycthread"
-            []char: title "TinyCThread: native thread identity"
-            []char: file "systems_tinycthread.help.lm2"
-            []char: entry "C99Help_systems_tinycthread"
+            []char:
+                component := "systems:tinycthread"
+                title := "TinyCThread: native thread identity"
+                file := "systems_tinycthread.help.lm2"
+                entry := "C99Help_systems_tinycthread"
         item166:
-            []char: component "systems:tinydir"
-            []char: title "tinydir: reject an empty path"
-            []char: file "systems_tinydir.help.lm2"
-            []char: entry "C99Help_systems_tinydir"
+            []char:
+                component := "systems:tinydir"
+                title := "tinydir: reject an empty path"
+                file := "systems_tinydir.help.lm2"
+                entry := "C99Help_systems_tinydir"
         item167:
-            []char: component "tensors:mint"
-            []char: title "mint: tensor element count"
-            []char: file "tensors_mint.help.lm2"
-            []char: entry "C99Help_tensors_mint"
+            []char:
+                component := "tensors:mint"
+                title := "mint: tensor element count"
+                file := "tensors_mint.help.lm2"
+                entry := "C99Help_tensors_mint"
         item168:
-            []char: component "tensors:utensil"
-            []char: title "utensil: mean squared error"
-            []char: file "tensors_utensil.help.lm2"
-            []char: entry "C99Help_tensors_utensil"
+            []char:
+                component := "tensors:utensil"
+                title := "utensil: mean squared error"
+                file := "tensors_utensil.help.lm2"
+                entry := "C99Help_tensors_utensil"
         item169:
-            []char: component "text_hash_extra:inih"
-            []char: title "inih: error line reporting"
-            []char: file "text_hash_extra_inih.help.lm2"
-            []char: entry "C99Help_text_hash_extra_inih"
+            []char:
+                component := "text_hash_extra:inih"
+                title := "inih: error line reporting"
+                file := "text_hash_extra_inih.help.lm2"
+                entry := "C99Help_text_hash_extra_inih"
         item170:
-            []char: component "text_hash_extra:isocline"
-            []char: title "isocline: completion character class"
-            []char: file "text_hash_extra_isocline.help.lm2"
-            []char: entry "C99Help_text_hash_extra_isocline"
+            []char:
+                component := "text_hash_extra:isocline"
+                title := "isocline: completion character class"
+                file := "text_hash_extra_isocline.help.lm2"
+                entry := "C99Help_text_hash_extra_isocline"
         item171:
-            []char: component "text_hash_extra:libccd"
-            []char: title "libccd: disjoint convex boxes"
-            []char: file "text_hash_extra_libccd.help.lm2"
-            []char: entry "C99Help_text_hash_extra_libccd"
+            []char:
+                component := "text_hash_extra:libccd"
+                title := "libccd: disjoint convex boxes"
+                file := "text_hash_extra_libccd.help.lm2"
+                entry := "C99Help_text_hash_extra_libccd"
         item172:
-            []char: component "text_hash_extra:libdivsufsort"
-            []char: title "libdivsufsort: substring occurrences"
-            []char: file "text_hash_extra_libdivsufsort.help.lm2"
-            []char: entry "C99Help_text_hash_extra_libdivsufsort"
+            []char:
+                component := "text_hash_extra:libdivsufsort"
+                title := "libdivsufsort: substring occurrences"
+                file := "text_hash_extra_libdivsufsort.help.lm2"
+                entry := "C99Help_text_hash_extra_libdivsufsort"
         item173:
-            []char: component "text_hash_extra:libtess2"
-            []char: title "libtess2: triangulate one contour"
-            []char: file "text_hash_extra_libtess2.help.lm2"
-            []char: entry "C99Help_text_hash_extra_libtess2"
+            []char:
+                component := "text_hash_extra:libtess2"
+                title := "libtess2: triangulate one contour"
+                file := "text_hash_extra_libtess2.help.lm2"
+                entry := "C99Help_text_hash_extra_libtess2"
         item174:
-            []char: component "text_hash_extra:libunibreak"
-            []char: title "libunibreak: adjacent-letter line break"
-            []char: file "text_hash_extra_libunibreak.help.lm2"
-            []char: entry "C99Help_text_hash_extra_libunibreak"
+            []char:
+                component := "text_hash_extra:libunibreak"
+                title := "libunibreak: adjacent-letter line break"
+                file := "text_hash_extra_libunibreak.help.lm2"
+                entry := "C99Help_text_hash_extra_libunibreak"
         item175:
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: title "xxHash: fixed seeded byte hash"
-            []char: file "text_hash_extra_xxhash_modern.help.lm2"
-            []char: entry "C99Help_text_hash_extra_xxhash_modern"
+            []char:
+                component := "text_hash_extra:xxhash_modern"
+                title := "xxHash: fixed seeded byte hash"
+                file := "text_hash_extra_xxhash_modern.help.lm2"
+                entry := "C99Help_text_hash_extra_xxhash_modern"
         item176:
-            []char: component "text_paths:cwalk"
-            []char: title "cwalk: lexical path normalization"
-            []char: file "text_paths_cwalk.help.lm2"
-            []char: entry "C99Help_text_paths_cwalk"
+            []char:
+                component := "text_paths:cwalk"
+                title := "cwalk: lexical path normalization"
+                file := "text_paths_cwalk.help.lm2"
+                entry := "C99Help_text_paths_cwalk"
         item177:
-            []char: component "text_paths:utf8"
-            []char: title "utf8.h: code-point storage width"
-            []char: file "text_paths_utf8.help.lm2"
-            []char: entry "C99Help_text_paths_utf8"
+            []char:
+                component := "text_paths:utf8"
+                title := "utf8.h: code-point storage width"
+                file := "text_paths_utf8.help.lm2"
+                entry := "C99Help_text_paths_utf8"
         item178:
-            []char: component "xlsxio:expat"
-            []char: title "Expat: parser line position"
-            []char: file "xlsxio_expat.help.lm2"
-            []char: entry "C99Help_xlsxio_expat"
+            []char:
+                component := "xlsxio:expat"
+                title := "Expat: parser line position"
+                file := "xlsxio_expat.help.lm2"
+                entry := "C99Help_xlsxio_expat"
         item179:
-            []char: component "xlsxio:minizip"
-            []char: title "MiniZip: portable archive-name comparison"
-            []char: file "xlsxio_minizip.help.lm2"
-            []char: entry "C99Help_xlsxio_minizip"
+            []char:
+                component := "xlsxio:minizip"
+                title := "MiniZip: portable archive-name comparison"
+                file := "xlsxio_minizip.help.lm2"
+                entry := "C99Help_xlsxio_minizip"
         item180:
-            []char: component "xlsxio:xlsxio"
-            []char: title "XLSX I/O: current cell column"
-            []char: file "xlsxio_xlsxio.help.lm2"
-            []char: entry "C99Help_xlsxio_xlsxio"
+            []char:
+                component := "xlsxio:xlsxio"
+                title := "XLSX I/O: current cell column"
+                file := "xlsxio_xlsxio.help.lm2"
+                entry := "C99Help_xlsxio_xlsxio"

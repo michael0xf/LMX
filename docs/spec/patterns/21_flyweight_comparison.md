@@ -19,18 +19,19 @@ glyphs:
     immutable: thick: int: width := 3
     get:
         if: kind = 0
-            return: thin
-        return: thick
+            return: @thin
+        return: @thick
     drawing:
         @: glyph
         int: position
         return: int
         render:
-            return: glyph\width * 10 + position
+            return: glyph\int\width * 10 + position
         demo:
-            @: first := get(0)
-            @: second := get(0)
-            @: third := get(1)
+            @:
+                first := get(0)
+                second := get(0)
+                third := get(1)
             return: render(first 3) + render(second 7) + render(third 1)
 ```
 
@@ -237,14 +238,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 281 | 490 | 20 | 1.00× |
-| Python | 309 | 396 | 20 | 1.10× |
-| Java | 354 | 517 | 20 | 1.26× |
-| C++ | 312 | 411 | 20 | 1.11× |
-| C# | 359 | 522 | 20 | 1.28× |
-| TypeScript | 391 | 495 | 18 | 1.39× |
-| Go | 303 | 418 | 25 | 1.08× |
-| Rust | 328 | 444 | 21 | 1.17× |
+| LMX | 293 | 529 | 21 | 1.00× |
+| Python | 309 | 396 | 20 | 1.05× |
+| Java | 354 | 517 | 20 | 1.21× |
+| C++ | 312 | 411 | 20 | 1.06× |
+| C# | 359 | 522 | 20 | 1.23× |
+| TypeScript | 391 | 495 | 18 | 1.33× |
+| Go | 303 | 418 | 25 | 1.03× |
+| Rust | 328 | 444 | 21 | 1.12× |
 
 Общая таблица этой пятёрки доступна в [Excel](LMX_Comparison_19-23.xlsx) и [PDF](LMX_Comparison_19-23.pdf).
 

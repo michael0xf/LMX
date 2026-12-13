@@ -10,12 +10,12 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| gifdec | [Справка](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/graphics_gifdec.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2553) | Декодирование кадров GIF и композиция RGB-изображений с использованием действующего декодера и его текущей палитры. |
-| msf_gif | [Справка](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L72355) | Кодирование кадров анимированного GIF в буферы с явным освобождением кодера и результата. |
-| Olive.c | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L72601) | Рисование в пиксельной памяти вызывающего с явными шириной, высотой и шагом строки. |
-| jo_gif | [Справка](../../docs/core_catalog/bindings/media_jo_gif.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/media_jo_gif.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L66523) | Запись изображений и анимации в GIF. |
-| libwebp | [Справка](../../docs/core_catalog/bindings/media_libwebp.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L68125) | Кодирование и декодирование WebP, преобразование цвета и работа с анимацией. |
-| LibNSGIF | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L66769) | Сканирование и декодирование анимированного GIF с различением общей палитры и палитр отдельных кадров. |
+| gifdec | [Справка](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/graphics_gifdec.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2579) | Декодирование кадров GIF и композиция RGB-изображений с использованием действующего декодера и его текущей палитры. |
+| msf_gif | [Справка](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L71723) | Кодирование кадров анимированного GIF в буферы с явным освобождением кодера и результата. |
+| Olive.c | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L71975) | Рисование в пиксельной памяти вызывающего с явными шириной, высотой и шагом строки. |
+| jo_gif | [Справка](../../docs/core_catalog/bindings/media_jo_gif.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/media_jo_gif.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L65800) | Запись изображений и анимации в GIF. |
+| libwebp | [Справка](../../docs/core_catalog/bindings/media_libwebp.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L67461) | Кодирование и декодирование WebP, преобразование цвета и работа с анимацией. |
+| LibNSGIF | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L66053) | Сканирование и декодирование анимированного GIF с различением общей палитры и палитр отдельных кадров. |
 
 <a id="purpose-animation"></a>
 ## Кадры и анимация
@@ -37,29 +37,29 @@
 | `table`, `entries`, `color`, `bitmap_fmt`, `bitmap_vt`, `feature` | Палитра, формат пикселей, настройки качества/контейнера и способ владения копируемыми данными. |
 | `gif_out`, `area`, `err` | Приёмник записи или места для результата, области изменения и кода ошибки. |
 
-- [`image\WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L70816)
+- [`image\WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L70176)
 
   Анализирует полный файл WebP, заданный 'data'. Для отдельных изображений может отсутствовать только заголовок файла WebP или заголовок файла и заголовок фрагмента. Возвращает object WebPDemuxer при успешном анализе, в противном случае — NULL.
 
-  **Форма вызова [`WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L70816):**
+  **Форма вызова [`WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L70176):**
 
   ```lm2
   image\libwebp\WebPDemux(input_data)
   ```
 
-  **Реализация в заголовке:** [demux.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-97) · [Адаптер LMX: image.lm2:70809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70809)
+  **Реализация в заголовке:** [demux.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-97) · [Адаптер LMX: image.lm2:70169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70169)
 
-  Источник: [demux.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-94) · [Адаптер LMX: image.lm2:70809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70809) · [demux.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-97) · [Адаптер LMX: image.lm2:70809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70809)
+  Источник: [demux.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-94) · [Адаптер LMX: image.lm2:70169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70169) · [demux.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-97) · [Адаптер LMX: image.lm2:70169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70169)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_3204c87f4198c840).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L70639)
+- [`image\WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L69999)
 
   Освобождает memory, связанную с 'dmux'.
 
-  **Форма вызова [`WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L70639):**
+  **Форма вызова [`WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L69999):**
 
   ```lm2
   image\libwebp\WebPDemuxDelete(input_dmux)
@@ -67,17 +67,17 @@
 
   **Реализация C:** [demux.c:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-767)
 
-  Источник: [demux.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-114) · [Адаптер LMX: image.lm2:70634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70634) · [demux.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-115) · [Адаптер LMX: image.lm2:70634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70634)
+  Источник: [demux.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-114) · [Адаптер LMX: image.lm2:69994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69994) · [demux.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-115) · [Адаптер LMX: image.lm2:69994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69994)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_fdd599e080b05f82).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70048)
+- [`image\WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L69429)
 
   Извлекает instance 'chunk_number' чанка с идентификатором 'fourcc' из 'dmux'. 'fourcc'  — array символов, содержащего Fourcc возвращаемого чанка, например "ICCP", "XMP ", "EXIF", etc. Установка 'chunk_number' равным 0 вернет последний фрагмент в наборе. Возвращает true, если чанк найден, и false в противном случае. Доступ к payload фрагмента изображения осуществляется через WebPDemuxGetFrame() и связанные function. Вызовите WebPDemuxReleaseChunkIterator(), когда использование iterator будет завершено. примечание: 'dmux' должен сохраняться на протяжении всего lifetime iterator.
 
-  **Форма вызова [`WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70048):**
+  **Форма вызова [`WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L69429):**
 
   ```lm2
   image\libwebp\WebPDemuxGetChunk(input_dmux input_fourcc input_chunk_number input_iter)
@@ -85,17 +85,17 @@
 
   **Реализация C:** [demux.c:947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-947)
 
-  Источник: [demux.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-199) · [Адаптер LMX: image.lm2:70033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70033) · [demux.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-208) · [Адаптер LMX: image.lm2:70033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70033)
+  Источник: [demux.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-199) · [Адаптер LMX: image.lm2:69414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69414) · [demux.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-208) · [Адаптер LMX: image.lm2:69414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69414)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_b6c544d4c0221619).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L70066)
+- [`image\WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L69447)
 
   Извлекает frame 'frame_number' из 'dmux'. 'iter->fragment' указывает на frame при возврате из этой function. Установка 'frame_number' равным 0 вернет последний frame изображения. Возвращает false, если 'dmux' равен NULL или frame 'frame_number' отсутствует. Вызовите WebPDemuxReleaseIterator() после завершения использования iterator. примечание: 'dmux' должен сохраняться в течение всего срока службы 'iter'.
 
-  **Форма вызова [`WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L70066):**
+  **Форма вызова [`WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L69447):**
 
   ```lm2
   image\libwebp\WebPDemuxGetFrame(input_dmux input_frame_number input_iter)
@@ -103,17 +103,17 @@
 
   **Реализация C:** [demux.c:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-875)
 
-  Источник: [demux.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-164) · [Адаптер LMX: image.lm2:70053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70053) · [demux.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-170) · [Адаптер LMX: image.lm2:70053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70053)
+  Источник: [demux.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-164) · [Адаптер LMX: image.lm2:69434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69434) · [demux.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-170) · [Адаптер LMX: image.lm2:69434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_91749a3286fe859c).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L70028)
+- [`image\WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L69409)
 
   Получите значение 'feature' из 'dmux'. примечание: значения действительны только в том случае, если использовался WebPDemux() или WebPDemuxPartial() вернул состояние > WEBP_DEMUX_PARSING_HEADER. Если 'feature' — WEBP_FF_FORMAT_FLAGS, возвращаемое значение представляет собой побитовую комбинацию значений WebPFeatureFlags. Если 'feature' — WEBP_FF_LOOP_COUNT, WEBP_FF_BACKGROUND_COLOR, , возвращаемое значение имеет смысл только в том случае, если битовый поток анимирован.
 
-  **Форма вызова [`WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L70028):**
+  **Форма вызова [`WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L69409):**
 
   ```lm2
   image\libwebp\WebPDemuxGetI(input_dmux input_feature)
@@ -121,17 +121,17 @@
 
   **Реализация C:** [demux.c:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-787)
 
-  Источник: [demux.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-133) · [Адаптер LMX: image.lm2:70016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70016) · [demux.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-140) · [Адаптер LMX: image.lm2:70016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70016)
+  Источник: [demux.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-133) · [Адаптер LMX: image.lm2:69397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69397) · [demux.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-140) · [Адаптер LMX: image.lm2:69397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69397)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_299a4f1be02a42b0).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L69946)
+- [`image\WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L69327)
 
   Внутренняя, с проверкой версии, точка входа
 
-  **Форма вызова [`WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L69946):**
+  **Форма вызова [`WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L69327):**
 
   ```lm2
   image\libwebp\WebPDemuxInternal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -139,17 +139,17 @@
 
   **Реализация C:** [demux.c:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-708)
 
-  Источник: [demux.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-90) · [Адаптер LMX: image.lm2:69934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69934) · [demux.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-91) · [Адаптер LMX: image.lm2:69934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69934)
+  Источник: [demux.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-90) · [Адаптер LMX: image.lm2:69315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69315) · [demux.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-91) · [Адаптер LMX: image.lm2:69315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69315)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_7d7641b573db065d).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L70538)
+- [`image\WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L69898)
 
   Устанавливает 'iter->chunk' так, чтобы он указывал на следующий ('iter->chunk_num' + 1) или предыдущий ('iter->chunk_num' - 1) чанк. Эти function не зацикливаются. Возвращает true в случае успеха и false в противном случае.
 
-  **Форма вызова [`WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L70538):**
+  **Форма вызова [`WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L69898):**
 
   ```lm2
   image\libwebp\WebPDemuxNextChunk(input_iter)
@@ -157,17 +157,17 @@
 
   **Реализация C:** [demux.c:957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-957)
 
-  Источник: [demux.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-213) · [Адаптер LMX: image.lm2:70531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70531) · [demux.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-216) · [Адаптер LMX: image.lm2:70531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70531)
+  Источник: [demux.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-213) · [Адаптер LMX: image.lm2:69891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69891) · [demux.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-216) · [Адаптер LMX: image.lm2:69891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69891)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_10a1fda2e3ec0ba4).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L70662)
+- [`image\WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L70022)
 
   Устанавливает 'iter->fragment' так, чтобы он указывал на следующий ('iter->frame_num' + 1) или предыдущий ('iter->frame_num' - 1) frame. Эти function не зацикливаются. Возвращает true в случае успеха и false в противном случае.
 
-  **Форма вызова [`WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L70662):**
+  **Форма вызова [`WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L70022):**
 
   ```lm2
   image\libwebp\WebPDemuxNextFrame(input_iter)
@@ -175,33 +175,33 @@
 
   **Реализация C:** [demux.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-883)
 
-  Источник: [demux.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-173) · [Адаптер LMX: image.lm2:70655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70655) · [demux.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-176) · [Адаптер LMX: image.lm2:70655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70655)
+  Источник: [demux.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-173) · [Адаптер LMX: image.lm2:70015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70015) · [demux.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-176) · [Адаптер LMX: image.lm2:70015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70015)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_5524db8ae23c92ae).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L69976)
+- [`image\WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L69357)
 
   Анализирует возможно неполный файл WebP, заданный 'data'. Если 'state' не NULL, он будет установлен для указания состояния демультиплексора. Возвращает NULL в случае ошибки или если данных недостаточно для начала анализа; и object WebPDemuxer при успешном анализе. Обратите внимание, что WebPDemuxer сохраняет внутренние pointer на сегмент memory 'data'. Если эти данные нестабильны, object демультиплексора следует удалить (путем вызова WebPDemuxDelete()) и повторного вызова WebPDemuxPartial() для новых данных. Обычно это недорогая операция.
 
-  **Форма вызова [`WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L69976):**
+  **Форма вызова [`WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L69357):**
 
   ```lm2
   image\libwebp\WebPDemuxPartial(input_data input_state)
   ```
 
-  **Реализация в заголовке:** [demux.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-109) · [Адаптер LMX: image.lm2:69964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69964)
+  **Реализация в заголовке:** [demux.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-109) · [Адаптер LMX: image.lm2:69345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69345)
 
-  Источник: [demux.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-101) · [Адаптер LMX: image.lm2:69964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69964) · [demux.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-109) · [Адаптер LMX: image.lm2:69964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69964)
+  Источник: [demux.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-101) · [Адаптер LMX: image.lm2:69345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69345) · [demux.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-109) · [Адаптер LMX: image.lm2:69345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69345)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_8fd0075f38566ecf).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L70543)
+- [`image\WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L69903)
 
-  **Форма вызова [`WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L70543):**
+  **Форма вызова [`WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L69903):**
 
   ```lm2
   image\libwebp\WebPDemuxPrevChunk(input_iter)
@@ -209,15 +209,15 @@
 
   **Реализация C:** [demux.c:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-966)
 
-  Источник: [demux.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-217) · [Адаптер LMX: image.lm2:70531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70531)
+  Источник: [demux.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-217) · [Адаптер LMX: image.lm2:69891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69891)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_698356ffdf68dc4a).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L70667)
+- [`image\WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L70027)
 
-  **Форма вызова [`WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L70667):**
+  **Форма вызова [`WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L70027):**
 
   ```lm2
   image\libwebp\WebPDemuxPrevFrame(input_iter)
@@ -225,17 +225,17 @@
 
   **Реализация C:** [demux.c:888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-888)
 
-  Источник: [demux.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:70655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70655)
+  Источник: [demux.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:70015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70015)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_76f0738567f8ad79).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L70553)
+- [`image\WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L69913)
 
   Освобождает всю memory, связанную с 'iter'. Должен быть вызван перед уничтожением связанного WebPDemuxer с помощью WebPDemuxDelete().
 
-  **Форма вызова [`WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L70553):**
+  **Форма вызова [`WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L69913):**
 
   ```lm2
   image\libwebp\WebPDemuxReleaseChunkIterator(input_iter)
@@ -243,17 +243,17 @@
 
   **Реализация C:** [demux.c:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-975)
 
-  Источник: [demux.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-219) · [Адаптер LMX: image.lm2:70547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70547) · [demux.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-222) · [Адаптер LMX: image.lm2:70547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70547)
+  Источник: [demux.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-219) · [Адаптер LMX: image.lm2:69907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69907) · [demux.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-222) · [Адаптер LMX: image.lm2:69907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69907)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_20a1b105fc736cfa).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L70677)
+- [`image\WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L70037)
 
   Освобождает всю memory, связанную с 'iter'. Должен вызываться перед любыми последующими вызовами WebPDemuxGetChunk() на том же итере. Кроме того, его необходимо вызывать перед уничтожением связанного WebPDemuxer с помощью WebPDemuxDelete().
 
-  **Форма вызова [`WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L70677):**
+  **Форма вызова [`WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L70037):**
 
   ```lm2
   image\libwebp\WebPDemuxReleaseIterator(input_iter)
@@ -261,17 +261,17 @@
 
   **Реализация C:** [demux.c:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-894)
 
-  Источник: [demux.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-179) · [Адаптер LMX: image.lm2:70671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70671) · [demux.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-183) · [Адаптер LMX: image.lm2:70671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70671)
+  Источник: [demux.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-179) · [Адаптер LMX: image.lm2:70031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70031) · [demux.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-183) · [Адаптер LMX: image.lm2:70031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70031)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_ad8121c5f1924fc7).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L70423)
+- [`image\WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L69783)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L70423):**
+  **Форма вызова [`WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L69783):**
 
   ```lm2
   image\libwebp\WebPGetDemuxVersion()
@@ -283,8 +283,9 @@
   Проверим, совпадает ли числовая версия с сохранённой в `expectedVersion`.
 
   ```lm2
-  int: versionCode := image\libwebp\WebPGetDemuxVersion()
-  int: sameVersion := versionCode = expectedVersion
+  int:
+      versionCode := image\libwebp\WebPGetDemuxVersion()
+      sameVersion := versionCode = expectedVersion
   ```
 
   При несовпадении у нас есть оба номера версии, их можно вывести вместе.
@@ -298,15 +299,15 @@
 
   **Реализация C:** [demux.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-105)
 
-  Источник: [demux.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-73) · [Адаптер LMX: image.lm2:70404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70404) · [demux.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-77) · [Адаптер LMX: image.lm2:70404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70404)
+  Источник: [demux.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-73) · [Адаптер LMX: image.lm2:69764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69764) · [demux.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-77) · [Адаптер LMX: image.lm2:69764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69764)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_63dd141c89e87558).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2613)
+- [`image\gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2641)
 
-  **Форма вызова [`gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2613):**
+  **Форма вызова [`gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2641):**
 
   ```lm2
   image\gifdec\gd_close_gif(input_gif)
@@ -314,17 +315,17 @@
 
   **Реализация C:** [gifdec.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-525)
 
-  Источник: [gifdec.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-50) · [Адаптер LMX: image.lm2:2609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2609) · [gifdec.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-50) · [Адаптер LMX: image.lm2:2609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2609)
+  Источник: [gifdec.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-50) · [Адаптер LMX: image.lm2:2637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2637) · [gifdec.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-50) · [Адаптер LMX: image.lm2:2637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2637)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_gifdec.ru.md#method-capi_4de055fe79192dc9).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: gifdec.h:50 (gifdec: gd_close_gif)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-50) · [Адаптер LMX: image.lm2:2609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2609)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: gifdec.h:50 (gifdec: gd_close_gif)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-50) · [Адаптер LMX: image.lm2:2637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2637)
 
-- [`image\gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2605)
+- [`image\gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2633)
 
   Вернуть 1, если получен frame; 0, если есть прицеп GIF; -1 в случае ошибки.
 
-  **Форма вызова [`gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2605):**
+  **Форма вызова [`gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2633):**
 
   ```lm2
   image\gifdec\gd_get_frame(input_gif)
@@ -332,15 +333,15 @@
 
   **Реализация C:** [gifdec.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-486)
 
-  Источник: [gifdec.c:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-484) · [gifdec.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-46) · [Адаптер LMX: image.lm2:2599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2599)
+  Источник: [gifdec.c:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-484) · [gifdec.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-46) · [Адаптер LMX: image.lm2:2627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2627)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_gifdec.ru.md#method-capi_d4936fc32c91ea9e).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: gifdec.h:46 (gifdec: gd_get_frame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-46) · [Адаптер LMX: image.lm2:2599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2599)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: gifdec.h:46 (gifdec: gd_get_frame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-46) · [Адаптер LMX: image.lm2:2627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2627)
 
-- [`image\gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2594)
+- [`image\gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2622)
 
-  **Форма вызова [`gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2594):**
+  **Форма вызова [`gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2622):**
 
   ```lm2
   image\gifdec\gd_is_bgcolor(input_gif input_color)
@@ -348,15 +349,15 @@
 
   **Реализация C:** [gifdec.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-513)
 
-  Источник: [gifdec.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-48) · [Адаптер LMX: image.lm2:2587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2587) · [gifdec.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-48) · [Адаптер LMX: image.lm2:2587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2587)
+  Источник: [gifdec.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-48) · [Адаптер LMX: image.lm2:2615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2615) · [gifdec.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-48) · [Адаптер LMX: image.lm2:2615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2615)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_gifdec.ru.md#method-capi_f3edcc8f2606fd75).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: gifdec.h:48 (gifdec: gd_is_bgcolor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-48) · [Адаптер LMX: image.lm2:2587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2587)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: gifdec.h:48 (gifdec: gd_is_bgcolor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-48) · [Адаптер LMX: image.lm2:2615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2615)
 
-- [`image\gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2582)
+- [`image\gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2610)
 
-  **Форма вызова [`gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2582):**
+  **Форма вызова [`gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2610):**
 
   ```lm2
   image\gifdec\gd_render_frame(input_gif input_buffer)
@@ -364,15 +365,15 @@
 
   **Реализация C:** [gifdec.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-506)
 
-  Источник: [gifdec.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-47) · [Адаптер LMX: image.lm2:2576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2576) · [gifdec.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-47) · [Адаптер LMX: image.lm2:2576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2576)
+  Источник: [gifdec.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-47) · [Адаптер LMX: image.lm2:2604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2604) · [gifdec.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-47) · [Адаптер LMX: image.lm2:2604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2604)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_gifdec.ru.md#method-capi_7201a249ce2ea2f3).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: gifdec.h:47 (gifdec: gd_render_frame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-47) · [Адаптер LMX: image.lm2:2576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2576)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: gifdec.h:47 (gifdec: gd_render_frame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-47) · [Адаптер LMX: image.lm2:2604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2604)
 
-- [`image\gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2618)
+- [`image\gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2646)
 
-  **Форма вызова [`gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2618):**
+  **Форма вызова [`gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2646):**
 
   ```lm2
   image\gifdec\gd_rewind(input_gif)
@@ -380,19 +381,19 @@
 
   **Реализация C:** [gifdec.c:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-519)
 
-  Источник: [gifdec.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-49) · [Адаптер LMX: image.lm2:2609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2609) · [gifdec.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-49) · [Адаптер LMX: image.lm2:2609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2609)
+  Источник: [gifdec.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-49) · [Адаптер LMX: image.lm2:2637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2637) · [gifdec.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-49) · [Адаптер LMX: image.lm2:2637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2637)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_gifdec.ru.md#method-capi_873df9178571cf2c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: gifdec.h:49 (gifdec: gd_rewind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-49) · [Адаптер LMX: image.lm2:2609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2609)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: gifdec.h:49 (gifdec: gd_rewind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-49) · [Адаптер LMX: image.lm2:2637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2637)
 
-- [`image\nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L66805)
+- [`image\nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L66091)
 
   Создайте object NSGIF.
 
   **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-  **Форма вызова [`nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L66805):**
+  **Форма вызова [`nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L66091):**
 
   ```lm2
   image\libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
@@ -407,17 +408,17 @@
 
   **Реализация C:** [gif.c:1492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1492)
 
-  Источник: [gif.c:1491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1491) · [nsgif.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-251) · [Адаптер LMX: image.lm2:66794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66794)
+  Источник: [gif.c:1491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1491) · [nsgif.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-251) · [Адаптер LMX: image.lm2:66080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66080)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_98e336c155c20086).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:260 (libnsgif: nsgif_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-260) · [Адаптер LMX: image.lm2:66794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66794)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:260 (libnsgif: nsgif_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-260) · [Адаптер LMX: image.lm2:66080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66080)
 
-- [`image\nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L67041)
+- [`image\nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L66341)
 
   Сообщите libnsgif, что все данные gif предоставлены.
 
-  **Форма вызова [`nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L67041):**
+  **Форма вызова [`nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L66341):**
 
   ```lm2
   image\libnsgif\nsgif_data_complete(input_gif)
@@ -436,19 +437,19 @@
 
   **Реализация C:** [gif.c:1767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1767)
 
-  Источник: [gif.c:1766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1766) · [nsgif.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-306) · [Адаптер LMX: image.lm2:67036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67036)
+  Источник: [gif.c:1766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1766) · [nsgif.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-306) · [Адаптер LMX: image.lm2:66336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66336)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_246cd58d9ad18755).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:321 (libnsgif: nsgif_data_complete)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-321) · [Адаптер LMX: image.lm2:67036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67036)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:321 (libnsgif: nsgif_data_complete)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-321) · [Адаптер LMX: image.lm2:66336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66336)
 
-- [`image\nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L66885)
+- [`image\nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L66170)
 
   Сканируйте данные исходного изображения.
 
   **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-  **Форма вызова [`nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L66885):**
+  **Форма вызова [`nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L66170):**
 
   ```lm2
   image\libnsgif\nsgif_data_scan(input_gif input_size input_data)
@@ -477,17 +478,17 @@
 
   **Реализация C:** [gif.c:1612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1612)
 
-  Источник: [gif.c:1611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1611) · [nsgif.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-272) · [Адаптер LMX: image.lm2:66874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66874)
+  Источник: [gif.c:1611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1611) · [nsgif.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-272) · [Адаптер LMX: image.lm2:66159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66159)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_2c56dfa10ef8b568).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:301 (libnsgif: nsgif_data_scan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-301) · [Адаптер LMX: image.lm2:66874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66874)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:301 (libnsgif: nsgif_data_scan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-301) · [Адаптер LMX: image.lm2:66159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66159)
 
-- [`image\nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L67047)
+- [`image\nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L66347)
 
   Освободите object NSGIF.
 
-  **Форма вызова [`nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L67047):**
+  **Форма вызова [`nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L66347):**
 
   ```lm2
   image\libnsgif\nsgif_destroy(input_gif)
@@ -502,19 +503,19 @@
 
   **Реализация C:** [gif.c:1387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1387)
 
-  Источник: [gif.c:1386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1386) · [nsgif.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-265) · [Адаптер LMX: image.lm2:67036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67036)
+  Источник: [gif.c:1386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1386) · [nsgif.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-265) · [Адаптер LMX: image.lm2:66336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66336)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_f91738f806f53732).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:270 (libnsgif: nsgif_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-270) · [Адаптер LMX: image.lm2:67036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67036)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:270 (libnsgif: nsgif_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-270) · [Адаптер LMX: image.lm2:66336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66336)
 
-- [`image\nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L66869)
+- [`image\nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L66154)
 
   Приготовьтесь показать frame.
 
   **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-  **Форма вызова [`nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L66869):**
+  **Форма вызова [`nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L66154):**
 
   ```lm2
   image\libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_frame_new)
@@ -533,19 +534,19 @@
 
   **Реализация C:** [gif.c:1877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1877)
 
-  Источник: [gif.c:1876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1876) · [nsgif.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-324) · [Адаптер LMX: image.lm2:66856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66856)
+  Источник: [gif.c:1876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1876) · [nsgif.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-324) · [Адаптер LMX: image.lm2:66142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66142)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_f79d51bb6df6f93e).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:342 (libnsgif: nsgif_frame_prepare)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-342) · [Адаптер LMX: image.lm2:66856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66856)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:342 (libnsgif: nsgif_frame_prepare)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-342) · [Адаптер LMX: image.lm2:66142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66142)
 
-- [`image\nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L66819)
+- [`image\nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L66105)
 
   Получите информацию о GIF из object `nsgif_t`.
 
   **Результат:** Информация о frame gif или NULL в случае ошибки.
 
-  **Форма вызова [`nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L66819):**
+  **Форма вызова [`nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L66105):**
 
   ```lm2
   image\libnsgif\nsgif_get_frame_info(input_gif input_frame)
@@ -560,19 +561,19 @@
 
   **Реализация C:** [gif.c:1994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1994)
 
-  Источник: [gif.c:1993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1993) · [nsgif.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-452) · [Адаптер LMX: image.lm2:66810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66810)
+  Источник: [gif.c:1993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1993) · [nsgif.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-452) · [Адаптер LMX: image.lm2:66096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66096)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_033b2f8e2b6ab4f6).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:460 (libnsgif: nsgif_get_frame_info)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-460) · [Адаптер LMX: image.lm2:66810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66810)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:460 (libnsgif: nsgif_get_frame_info)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-460) · [Адаптер LMX: image.lm2:66096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66096)
 
-- [`image\nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L67020)
+- [`image\nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L66320)
 
   Получите информацию о GIF из object `nsgif_t`.
 
   **Результат:** Информация о gif или NULL в случае ошибки.
 
-  **Форма вызова [`nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L67020):**
+  **Форма вызова [`nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L66320):**
 
   ```lm2
   image\libnsgif\nsgif_get_info(input_gif)
@@ -587,17 +588,17 @@
 
   **Реализация C:** [gif.c:1988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1988)
 
-  Источник: [gif.c:1987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1987) · [nsgif.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-443) · [Адаптер LMX: image.lm2:67013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67013)
+  Источник: [gif.c:1987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1987) · [nsgif.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-443) · [Адаптер LMX: image.lm2:66313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66313)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_ee651b4a8b37800a).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:450 (libnsgif: nsgif_get_info)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-450) · [Адаптер LMX: image.lm2:67013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67013)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:450 (libnsgif: nsgif_get_info)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-450) · [Адаптер LMX: image.lm2:66313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66313)
 
-- [`image\nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L66833)
+- [`image\nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L66119)
 
   Получите глобальную цветовую палитру.
 
-  **Форма вызова [`nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L66833):**
+  **Форма вызова [`nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L66119):**
 
   ```lm2
   image\libnsgif\nsgif_global_palette(input_gif input_table input_entries)
@@ -616,19 +617,19 @@
 
   **Реализация C:** [gif.c:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2006)
 
-  Источник: [gif.c:2005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2005) · [nsgif.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-464) · [Адаптер LMX: image.lm2:66824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66824)
+  Источник: [gif.c:2005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2005) · [nsgif.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-464) · [Адаптер LMX: image.lm2:66110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66110)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_7ced7007f6340456).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:476 (libnsgif: nsgif_global_palette)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-476) · [Адаптер LMX: image.lm2:66824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66824)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:476 (libnsgif: nsgif_global_palette)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-476) · [Адаптер LMX: image.lm2:66110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66110)
 
-- [`image\nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L66851)
+- [`image\nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L66137)
 
   Получите локальную цветовую палитру для frame.
 
   **Результат:** true, если возвращается палитра, в противном случае — false.
 
-  **Форма вызова [`nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L66851):**
+  **Форма вызова [`nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L66137):**
 
   ```lm2
   image\libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entries)
@@ -648,19 +649,19 @@
 
   **Реализация C:** [gif.c:2018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2018)
 
-  Источник: [gif.c:2017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2017) · [nsgif.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-481) · [Адаптер LMX: image.lm2:66838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66838)
+  Источник: [gif.c:2017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2017) · [nsgif.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-481) · [Адаптер LMX: image.lm2:66124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66124)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_7824027916fd19fc).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:495 (libnsgif: nsgif_local_palette)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-495) · [Адаптер LMX: image.lm2:66838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66838)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:495 (libnsgif: nsgif_local_palette)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-495) · [Адаптер LMX: image.lm2:66124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66124)
 
-- [`image\nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L67032)
+- [`image\nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L66332)
 
   Сбросьте анимацию GIF.
 
   **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-  **Форма вызова [`nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L67032):**
+  **Форма вызова [`nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L66332):**
 
   ```lm2
   image\libnsgif\nsgif_reset(input_gif)
@@ -675,17 +676,17 @@
 
   **Реализация C:** [gif.c:1867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1867)
 
-  Источник: [nsgif.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-363) · [Адаптер LMX: image.lm2:67025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67025) · [nsgif.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-375) · [Адаптер LMX: image.lm2:67025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67025)
+  Источник: [nsgif.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-363) · [Адаптер LMX: image.lm2:66325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66325) · [nsgif.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-375) · [Адаптер LMX: image.lm2:66325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66325)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_5acdbee38771f57c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:375 (libnsgif: nsgif_reset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-375) · [Адаптер LMX: image.lm2:67025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67025)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:375 (libnsgif: nsgif_reset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-375) · [Адаптер LMX: image.lm2:66325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66325)
 
-- [`image\nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L66899)
+- [`image\nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L66183)
 
   Настройте обработку небольших задержек frame.
 
-  **Форма вызова [`nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L66899):**
+  **Форма вызова [`nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L66183):**
 
   ```lm2
   image\libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_delay_default)
@@ -708,19 +709,19 @@
 
   **Реализация C:** [gif.c:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1518)
 
-  Источник: [gif.c:1517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1517) · [nsgif.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-501) · [Адаптер LMX: image.lm2:66890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66890)
+  Источник: [gif.c:1517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1517) · [nsgif.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-501) · [Адаптер LMX: image.lm2:66175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66175)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_d009b30a7b436657).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:527 (libnsgif: nsgif_set_frame_delay_behaviour)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-527) · [Адаптер LMX: image.lm2:66890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66890)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:527 (libnsgif: nsgif_set_frame_delay_behaviour)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-527) · [Адаптер LMX: image.lm2:66175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66175)
 
-- [`image\nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L66789)
+- [`image\nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L66075)
 
   Преобразуйте method удаления в string.
 
   **Результат:** Строковое представление данного method утилизации.
 
-  **Форма вызова [`nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L66789):**
+  **Форма вызова [`nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L66075):**
 
   ```lm2
   image\libnsgif\nsgif_str_disposal(input_disposal)
@@ -735,19 +736,19 @@
 
   **Реализация C:** [gif.c:2065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2065)
 
-  Источник: [gif.c:2064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2064) · [nsgif.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-414) · [Адаптер LMX: image.lm2:66782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66782)
+  Источник: [gif.c:2064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2064) · [nsgif.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-414) · [Адаптер LMX: image.lm2:66068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66068)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_2c8edb29c9478e34).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:420 (libnsgif: nsgif_str_disposal)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-420) · [Адаптер LMX: image.lm2:66782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66782)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:420 (libnsgif: nsgif_str_disposal)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-420) · [Адаптер LMX: image.lm2:66068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66068)
 
-- [`image\nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L66968)
+- [`image\nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L66260)
 
   Преобразуйте error code в string.
 
   **Результат:** Строковое представление данного error code.
 
-  **Форма вызова [`nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L66968):**
+  **Форма вызова [`nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L66260):**
 
   ```lm2
   image\libnsgif\nsgif_strerror(input_err)
@@ -762,11 +763,11 @@
 
   **Реализация C:** [gif.c:2043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2043)
 
-  Источник: [gif.c:2042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2042) · [nsgif.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-243) · [Адаптер LMX: image.lm2:66961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66961)
+  Источник: [gif.c:2042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2042) · [nsgif.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-243) · [Адаптер LMX: image.lm2:66253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66253)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_8e35f8b1b5e35732).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:249 (libnsgif: nsgif_strerror)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-249) · [Адаптер LMX: image.lm2:66961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66961)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:249 (libnsgif: nsgif_strerror)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-249) · [Адаптер LMX: image.lm2:66253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66253)
 
 <a id="example-capi_f3edcc8f2606fd75"></a>
 #### Пример на LMX · `gd_is_bgcolor`
@@ -784,7 +785,7 @@ IsBackground:
 
 Результат 1 означает совпадение с фоном текущей палитры.
 
-[`gd_is_bgcolor`](../../docs/core_catalog/bindings/help/graphics_gifdec.ru.md#method-capi_f3edcc8f2606fd75) · [Исходные данные](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2#L51) · [Проверка вызова](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2#L65)
+[`gd_is_bgcolor`](../../docs/core_catalog/bindings/help/graphics_gifdec.ru.md#method-capi_f3edcc8f2606fd75) · [Исходные данные](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2#L58) · [Проверка вызова](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2#L73)
 
 **Практические примеры**
 
@@ -808,7 +809,7 @@ HasLocalPalette:
 
 Метод вернёт ложь. Отдельной палитры у кадра нет, поэтому нужно взять общую палитру файла.
 
-[`nsgif_local_palette`](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_7824027916fd19fc) · [Исходные данные](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2#L65) · [Проверка вызова](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2#L87)
+[`nsgif_local_palette`](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_7824027916fd19fc) · [Исходные данные](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2#L74) · [Проверка вызова](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2#L98)
 
 **Практические примеры**
 
@@ -828,11 +829,11 @@ HasLocalPalette:
 | `quality`, `localPalette`, `palSize` | Палитра, формат пикселей, настройки качества/контейнера и способ владения копируемыми данными. |
 | `filePointer`, `filename`, `func`, `result` | Приёмник записи или места для результата, области изменения и кода ошибки. |
 
-- [`image\jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L66580)
+- [`image\jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L65857)
 
   гиф | состояние (возвращено из jo_gif_start)
 
-  **Форма вызова [`jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L66580):**
+  **Форма вызова [`jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L65857):**
 
   ```lm2
   image\jo_gif\jo_gif_end(input_gif)
@@ -844,11 +845,11 @@ HasLocalPalette:
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходники автора: jo_gif](https://www.jonolick.com/code.html)
 
-- [`image\jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L66570)
+- [`image\jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L65847)
 
   гиф | состояние (возвращено из jo_gif_start) rgba | пиксели delayCsec | промежуток времени между frame (в сантисекундах) localPalette | true, если вы хотите, чтобы для этого frame была создана уникальная палитра (не влияет на будущие frame)
 
-  **Форма вызова [`jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L66570):**
+  **Форма вызова [`jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L65847):**
 
   ```lm2
   image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalette)
@@ -860,11 +861,11 @@ HasLocalPalette:
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходники автора: jo_gif](https://www.jonolick.com/code.html)
 
-- [`image\jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L66551)
+- [`image\jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L65828)
 
   ширина/высота | то же самое для каждого повтора frame | 0 = повторяться вечно, 1 = повторяться один раз и т. д. palSize | должна быть степенью 2 - 1. so, 255, а не 256.
 
-  **Форма вызова [`jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L66551):**
+  **Форма вызова [`jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L65828):**
 
   ```lm2
   image\jo_gif\jo_gif_start(input_filename input_width input_height input_repeat input_palSize)
@@ -920,23 +921,23 @@ HasLocalPalette:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jo_gif_file.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jo_gif_file.lm3&lang=ru&ref=main#line-1)
 
-- [`image\msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L72407)
+- [`image\msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L71780)
 
   **Результат:** Ненулевое значение в случае успеха, 0 в случае ошибки.
 
-  **Форма вызова [`msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L72407):**
+  **Форма вызова [`msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L71780):**
 
   ```lm2
   image\msf_gif\msf_gif_begin(input_handle input_width input_height)
   ```
 
-  **Реализация в заголовке:** [msf_gif.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-560) · [Адаптер LMX: image.lm2:72397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72397)
+  **Реализация в заголовке:** [msf_gif.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-560) · [Адаптер LMX: image.lm2:71771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71771)
 
-  Источник: [msf_gif.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-114) · [Адаптер LMX: image.lm2:72397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72397) · [msf_gif.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-119) · [Адаптер LMX: image.lm2:72397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72397)
+  Источник: [msf_gif.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-114) · [Адаптер LMX: image.lm2:71771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71771) · [msf_gif.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-119) · [Адаптер LMX: image.lm2:71771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71771)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_a98b7ab22c3a203c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:119 (msf_gif: msf_gif_begin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-119) · [Адаптер LMX: image.lm2:72397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72397)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:119 (msf_gif: msf_gif_begin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-119) · [Адаптер LMX: image.lm2:71771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71771)
 
   <a id="scenario-more_systems_msf_gif_memory"></a>
   **Собрать GIF в памяти и прочитать его кадр**
@@ -957,9 +958,10 @@ HasLocalPalette:
           Standard\assert(image\msf_gif\msf_gif_frame(@state @pixels[0] 10 16 8))
           image\msf_gif\MsfGifResult: result := image\msf_gif\msf_gif_end(@state)
           Standard\assert(result\data != 0 && result\dataSize > 0)
-          int: width := 0
-          int: height := 0
-          int: channels := 0
+          int:
+              width := 0
+              height := 0
+              channels := 0
           @uchar: rgb := image\stb\stbi_load_from_memory(result\data result\dataSize @width @height @channels 3)
           Standard\assert(rgb != 0 && width = 2 && height = 2)
           int: i := 0
@@ -976,11 +978,11 @@ HasLocalPalette:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_msf_gif_memory.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_msf_gif_memory.lm3&lang=ru&ref=main#line-1)
 
-- [`image\msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L72429)
+- [`image\msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L71801)
 
   TO-FILE FUNCTIONS Эти function эквивалентны приведенным выше, но они записывают результаты в файл постепенно, вместо создания buffer в memory. Это может привести к снижению использования memory при сохранении больших изображений GIF, поскольку использование memory ограничено только размером одного frame и не зависит от количества frame. В настоящее время нет причин использовать их, если только вы не находитесь на платформе с ограниченным объемом memory.
 
-  **Форма вызова [`msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L72429):**
+  **Форма вызова [`msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L71801):**
 
   ```lm2
   image\msf_gif\msf_gif_begin_to_file(input_handle input_width input_height input_func input_filePointer)
@@ -997,20 +999,20 @@ HasLocalPalette:
 
   </details>
 
-  **Реализация в заголовке:** [msf_gif.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-667) · [Адаптер LMX: image.lm2:72412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72412)
+  **Реализация в заголовке:** [msf_gif.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-667) · [Адаптер LMX: image.lm2:71785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71785)
 
-  Источник: [msf_gif.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-162) · [Адаптер LMX: image.lm2:72412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72412) · [msf_gif.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-176) · [Адаптер LMX: image.lm2:72412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72412)
+  Источник: [msf_gif.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-162) · [Адаптер LMX: image.lm2:71785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71785) · [msf_gif.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-176) · [Адаптер LMX: image.lm2:71785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71785)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_e2465970a924a42c).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:176 (msf_gif: msf_gif_begin_to_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-176) · [Адаптер LMX: image.lm2:72412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72412)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:176 (msf_gif: msf_gif_begin_to_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-176) · [Адаптер LMX: image.lm2:71785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71785)
 
-- [`image\msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L72478)
+- [`image\msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L71848)
 
   **Результат:** Блок memory, содержащий данные файла gif или NULL в случае ошибки.
   Вы несете ответственность за его освобождение через `msf_gif_free()`.
 
-  **Форма вызова [`msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L72478):**
+  **Форма вызова [`msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L71848):**
 
   ```lm2
   image\msf_gif\msf_gif_end(input_handle)
@@ -1031,79 +1033,79 @@ HasLocalPalette:
 
   При вызове `run` получим значение типа `MsfGifResult`. Его можно передать следующему методу с таким же типом входа.
 
-  **Реализация в заголовке:** [msf_gif.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-634) · [Адаптер LMX: image.lm2:72471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72471)
+  **Реализация в заголовке:** [msf_gif.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-634) · [Адаптер LMX: image.lm2:71841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71841)
 
-  Источник: [msf_gif.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-140) · [Адаптер LMX: image.lm2:72471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72471) · [msf_gif.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-144) · [Адаптер LMX: image.lm2:72471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72471)
+  Источник: [msf_gif.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-140) · [Адаптер LMX: image.lm2:71841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71841) · [msf_gif.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-144) · [Адаптер LMX: image.lm2:71841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_e362bf5394bf3291).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:144 (msf_gif: msf_gif_end)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-144) · [Адаптер LMX: image.lm2:72471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72471)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:144 (msf_gif: msf_gif_end)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-144) · [Адаптер LMX: image.lm2:71841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71841)
 
-- [`image\msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L72487)
+- [`image\msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L71857)
 
-  **Форма вызова [`msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L72487):**
+  **Форма вызова [`msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L71857):**
 
   ```lm2
   image\msf_gif\msf_gif_end_to_file(input_handle)
   ```
 
-  **Реализация в заголовке:** [msf_gif.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-684) · [Адаптер LMX: image.lm2:72482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72482)
+  **Реализация в заголовке:** [msf_gif.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-684) · [Адаптер LMX: image.lm2:71852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71852)
 
-  Источник: [msf_gif.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-178) · [Адаптер LMX: image.lm2:72482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72482) · [msf_gif.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-178) · [Адаптер LMX: image.lm2:72482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72482)
+  Источник: [msf_gif.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-178) · [Адаптер LMX: image.lm2:71852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71852) · [msf_gif.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-178) · [Адаптер LMX: image.lm2:71852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71852)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_bfd93ef75c1c7915).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:178 (msf_gif: msf_gif_end_to_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-178) · [Адаптер LMX: image.lm2:72482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72482)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:178 (msf_gif: msf_gif_end_to_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-178) · [Адаптер LMX: image.lm2:71852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71852)
 
-- [`image\msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L72457)
+- [`image\msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L71827)
 
   **Результат:** Ненулевое значение в случае успеха, 0 в случае ошибки.
 
-  **Форма вызова [`msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L72457):**
+  **Форма вызова [`msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L71827):**
 
   ```lm2
   image\msf_gif\msf_gif_frame(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
   ```
 
-  **Реализация в заголовке:** [msf_gif.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-607) · [Адаптер LMX: image.lm2:72434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72434)
+  **Реализация в заголовке:** [msf_gif.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-607) · [Адаптер LMX: image.lm2:71806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71806)
 
-  Источник: [msf_gif.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-121) · [Адаптер LMX: image.lm2:72434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72434) · [msf_gif.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-138) · [Адаптер LMX: image.lm2:72434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72434)
+  Источник: [msf_gif.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-121) · [Адаптер LMX: image.lm2:71806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71806) · [msf_gif.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-138) · [Адаптер LMX: image.lm2:71806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71806)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_3ceab790ef2a7849).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:138 (msf_gif: msf_gif_frame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-138) · [Адаптер LMX: image.lm2:72434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72434)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:138 (msf_gif: msf_gif_frame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-138) · [Адаптер LMX: image.lm2:71806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71806)
 
-- [`image\msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L72466)
+- [`image\msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L71836)
 
-  **Форма вызова [`msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L72466):**
+  **Форма вызова [`msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L71836):**
 
   ```lm2
   image\msf_gif\msf_gif_frame_to_file(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
   ```
 
-  **Реализация в заголовке:** [msf_gif.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-673) · [Адаптер LMX: image.lm2:72434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72434)
+  **Реализация в заголовке:** [msf_gif.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-673) · [Адаптер LMX: image.lm2:71806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71806)
 
-  Источник: [msf_gif.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:72434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72434) · [msf_gif.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:72434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72434)
+  Источник: [msf_gif.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:71806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71806) · [msf_gif.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:71806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71806)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_9736a133ad7c4c13).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:177 (msf_gif: msf_gif_frame_to_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:72434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72434)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:177 (msf_gif: msf_gif_frame_to_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:71806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71806)
 
-- [`image\msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L72382)
+- [`image\msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L71754)
 
-  **Форма вызова [`msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L72382):**
+  **Форма вызова [`msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L71754):**
 
   ```lm2
   image\msf_gif\msf_gif_free(input_result)
   ```
 
-  **Реализация в заголовке:** [msf_gif.h:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-659) · [Адаптер LMX: image.lm2:72378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72378)
+  **Реализация в заголовке:** [msf_gif.h:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-659) · [Адаптер LMX: image.lm2:71750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71750)
 
-  Источник: [msf_gif.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-146) · [Адаптер LMX: image.lm2:72378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72378) · [msf_gif.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-149) · [Адаптер LMX: image.lm2:72378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72378)
+  Источник: [msf_gif.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-146) · [Адаптер LMX: image.lm2:71750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71750) · [msf_gif.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-149) · [Адаптер LMX: image.lm2:71750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71750)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_5cc2ad6823eafb44).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:149 (msf_gif: msf_gif_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-149) · [Адаптер LMX: image.lm2:72378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72378)
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:149 (msf_gif: msf_gif_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-149) · [Адаптер LMX: image.lm2:71750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71750)
 
 <a id="example-capi_004a3b6330597532"></a>
 #### Пример на LMX · `jo_gif_start`
@@ -1115,16 +1117,17 @@ CreateSmallGif:
     const: @char: filename
     return: image\jo_gif\jo_gif_t
     run:
-        short: width := 16
-        short: height := 16
-        short: repeat := 0
+        short:
+            width := 16
+            height := 16
+            repeat := 0
         int: colors := 32
         return: image\jo_gif\jo_gif_start(filename width height repeat colors)
 ```
 
 Результат хранит состояние записи. Проверьте поле `fp`, затем добавьте кадр через `jo_gif_frame` и завершите файл вызовом `jo_gif_end`.
 
-[`jo_gif_start`](../../docs/core_catalog/bindings/help/media_jo_gif.ru.md#method-capi_004a3b6330597532) · [Исходные данные](../../docs/core_catalog/bindings/media_jo_gif.help.lm2#L78) · [Проверка вызова](../../docs/core_catalog/bindings/media_jo_gif.help.lm2#L119)
+[`jo_gif_start`](../../docs/core_catalog/bindings/help/media_jo_gif.ru.md#method-capi_004a3b6330597532) · [Исходные данные](../../docs/core_catalog/bindings/media_jo_gif.help.lm2#L86) · [Проверка вызова](../../docs/core_catalog/bindings/media_jo_gif.help.lm2#L130)
 
 **Практические примеры**
 
@@ -1140,14 +1143,13 @@ StartAnimation:
     @image\msf_gif\MsfGifState: encoder
     return: int
     run:
-        int: width := 16
-        int: height := 16
+        int: width := 16, height := 16
         return: image\msf_gif\msf_gif_begin(encoder width height)
 ```
 
 Результат 1 разрешает добавлять кадры. Завершите запись через `msf_gif_end`, а после использования освободите полученный буфер через `msf_gif_free`.
 
-[`msf_gif_begin`](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_a98b7ab22c3a203c) · [Исходные данные](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2#L65) · [Проверка вызова](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2#L98)
+[`msf_gif_begin`](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_a98b7ab22c3a203c) · [Исходные данные](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2#L72) · [Проверка вызова](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2#L108)
 
 **Практические примеры**
 
@@ -1162,7 +1164,7 @@ StartAnimation:
 | --- | --- |
 | `webp_data`, `src`, `dst` | Описание массива байтов WebP; src читается при копировании, dst получает собственную копию. Clear освобождает данные выбранного описания. |
 
-- [`image\WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L70576)
+- [`image\WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L69936)
 
   Очищает содержимое object 'webp_data' путем вызова WebPFree(). Не освобождает сам object.
 
@@ -1186,39 +1188,39 @@ StartAnimation:
 
   Лицензия примера — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Форма вызова [`WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L70576):**
+  **Форма вызова [`WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L69936):**
 
   ```lm2
   image\libwebp\WebPDataClear(input_webp_data)
   ```
 
-  **Реализация в заголовке:** [mux_types.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-74) · [Адаптер LMX: image.lm2:70571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70571)
+  **Реализация в заголовке:** [mux_types.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-74) · [Адаптер LMX: image.lm2:69931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69931)
 
-  Источник: [mux_types.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-72) · [Адаптер LMX: image.lm2:70571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70571) · [mux_types.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-74) · [Адаптер LMX: image.lm2:70571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70571)
+  Источник: [mux_types.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-72) · [Адаптер LMX: image.lm2:69931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69931) · [mux_types.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-74) · [Адаптер LMX: image.lm2:69931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69931)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_33279b1754e93e04).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L69959)
+- [`image\WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L69340)
 
   Выделяет необходимое пространство для 'dst' и копирует содержимое 'src'. Возвращает true в случае успеха.
 
-  **Форма вызова [`WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L69959):**
+  **Форма вызова [`WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L69340):**
 
   ```lm2
   image\libwebp\WebPDataCopy(input_src input_dst)
   ```
 
-  **Реализация в заголовке:** [mux_types.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-83) · [Адаптер LMX: image.lm2:69951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69951)
+  **Реализация в заголовке:** [mux_types.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-83) · [Адаптер LMX: image.lm2:69332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69332)
 
-  Источник: [mux_types.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-81) · [Адаптер LMX: image.lm2:69951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69951) · [mux_types.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-83) · [Адаптер LMX: image.lm2:69951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69951)
+  Источник: [mux_types.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-81) · [Адаптер LMX: image.lm2:69332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69332) · [mux_types.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-83) · [Адаптер LMX: image.lm2:69332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69332)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_7144bfcf73b1bf73).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L70582)
+- [`image\WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L69942)
 
   Инициализирует содержимое object 'webp_data' значениями по умолчанию.
 
@@ -1242,7 +1244,7 @@ StartAnimation:
 
   Лицензия примера — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Форма вызова [`WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L70582):**
+  **Форма вызова [`WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L69942):**
 
   ```lm2
   image\libwebp\WebPDataInit(input_webp_data)
@@ -1261,9 +1263,9 @@ StartAnimation:
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
-  **Реализация в заголовке:** [mux_types.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-66) · [Адаптер LMX: image.lm2:70571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70571)
+  **Реализация в заголовке:** [mux_types.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-66) · [Адаптер LMX: image.lm2:69931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69931)
 
-  Источник: [mux_types.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-65) · [Адаптер LMX: image.lm2:70571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70571) · [mux_types.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-66) · [Адаптер LMX: image.lm2:70571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70571)
+  Источник: [mux_types.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-65) · [Адаптер LMX: image.lm2:69931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69931) · [mux_types.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-66) · [Адаптер LMX: image.lm2:69931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69931)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_ed404817c844e0d8).
 
@@ -1283,7 +1285,7 @@ StartAnimation:
 | `frame`, `nth`, `fourcc`, `id`, `num_elements` | Номер кадра/части, идентификатор части и место для её описания или количества. |
 | `params`, `flags`, `copy_data` | Палитра, формат пикселей, настройки качества/контейнера и способ владения копируемыми данными. |
 
-- [`image\WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L70436)
+- [`image\WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L69796)
 
   ------------------------------------------------------------------------------
 
@@ -1307,7 +1309,7 @@ StartAnimation:
 
   Укажите изображения WebP и имена выходных файлов в аргументах команды. Лицензия примера — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Форма вызова [`WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L70436):**
+  **Форма вызова [`WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L69796):**
 
   ```lm2
   image\libwebp\WebPGetMuxVersion()
@@ -1322,13 +1324,13 @@ StartAnimation:
 
   **Реализация C:** [muxinternal.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxinternal.c&lang=ru#line-45)
 
-  Источник: [mux.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-98) · [Адаптер LMX: image.lm2:70404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70404) · [mux.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-102) · [Адаптер LMX: image.lm2:70404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70404)
+  Источник: [mux.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-98) · [Адаптер LMX: image.lm2:69764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69764) · [mux.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-102) · [Адаптер LMX: image.lm2:69764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69764)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_876e6ad063c417b6).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L69544)
+- [`image\WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L68930)
 
   Собирает все фрагменты в format WebP RIFF и возвращает в format 'assembled_data'. Эта function также проверяет object мультиплексора. Примечание. Содержимое 'assembled_data' будет проигнорировано и перезаписано. Кроме того, содержимое 'assembled_data' выделяется с помощью WebPMalloc() и не принадлежит object 'mux'. Он должен быть освобожден вызывающей стороной путем вызова WebPDataClear(). Всегда безопасно вызывать WebPDataClear() по возвращении, даже в случае ошибки. parameter: mux - object (вход/выход), фрагменты которого должны быть собраны. assembled_data - (out) assembled данные WebP.
 
@@ -1357,7 +1359,7 @@ StartAnimation:
 
   Укажите изображения WebP и имена выходных файлов в аргументах команды. Лицензия примера — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Форма вызова [`WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L69544):**
+  **Форма вызова [`WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L68930):**
 
   ```lm2
   image\libwebp\WebPMuxAssemble(input_mux input_assembled_data)
@@ -1365,13 +1367,13 @@ StartAnimation:
 
   **Реализация C:** [muxedit.c:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-610)
 
-  Источник: [mux.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-386) · [Адаптер LMX: image.lm2:69531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69531) · [mux.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-401) · [Адаптер LMX: image.lm2:69531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69531)
+  Источник: [mux.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-386) · [Адаптер LMX: image.lm2:68917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68917) · [mux.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-401) · [Адаптер LMX: image.lm2:68917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68917)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_92cd8b0256c94397).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L69913)
+- [`image\WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L69295)
 
   Создает object мультиплексирования из необработанных данных, заданных в format WebP RIFF. parameter: битовый поток - (in) данные битового потока в format WebP RIFF copy_data - (in) value 1 указывает, что данные WILL копируются в object мультиплексора, а значение 0 указывает, что данные не будут скопированы. Если данные не копируются, они должны существовать в течение всего времени существования object мультиплексирования.
 
@@ -1398,25 +1400,25 @@ StartAnimation:
 
   Укажите изображения WebP и имена выходных файлов в аргументах команды. Лицензия примера — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Форма вызова [`WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L69913):**
+  **Форма вызова [`WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L69295):**
 
   ```lm2
   image\libwebp\WebPMuxCreate(input_bitstream input_copy_data)
   ```
 
-  **Реализация в заголовке:** [mux.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-140) · [Адаптер LMX: image.lm2:69900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69900)
+  **Реализация в заголовке:** [mux.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-140) · [Адаптер LMX: image.lm2:69282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69282)
 
-  Источник: [mux.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-130) · [Адаптер LMX: image.lm2:69900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69900) · [mux.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-140) · [Адаптер LMX: image.lm2:69900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69900)
+  Источник: [mux.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-130) · [Адаптер LMX: image.lm2:69282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69282) · [mux.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-140) · [Адаптер LMX: image.lm2:69282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69282)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_4e495e7a65bdb14b).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L69929)
+- [`image\WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L69310)
 
   ------------------------------------------------------------------------------ Создайте мультиплексный object из данных WebP-RIFF.
 
-  **Форма вызова [`WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L69929):**
+  **Форма вызова [`WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L69310):**
 
   ```lm2
   image\libwebp\WebPMuxCreateInternal(input_arg1 input_arg2 input_arg3)
@@ -1424,13 +1426,13 @@ StartAnimation:
 
   **Реализация C:** [muxread.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-187)
 
-  Источник: [muxread.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-184) · [mux.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-127) · [Адаптер LMX: image.lm2:69918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69918)
+  Источник: [muxread.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-184) · [mux.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-127) · [Адаптер LMX: image.lm2:69300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69300)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_c67f2c99f5ae8dc2).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L70705)
+- [`image\WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L70065)
 
   Удаляет object мультиплексирования. parameter: mux - object (вход/выход), который необходимо удалить.
 
@@ -1454,7 +1456,7 @@ StartAnimation:
 
   Укажите изображения WebP и имена выходных файлов в аргументах команды. Лицензия примера — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Форма вызова [`WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L70705):**
+  **Форма вызова [`WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L70065):**
 
   ```lm2
   image\libwebp\WebPMuxDelete(input_mux)
@@ -1462,13 +1464,13 @@ StartAnimation:
 
   **Реализация C:** [muxedit.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-65)
 
-  Источник: [mux.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-118) · [Адаптер LMX: image.lm2:70700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70700) · [mux.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-121) · [Адаптер LMX: image.lm2:70700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70700)
+  Источник: [mux.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-118) · [Адаптер LMX: image.lm2:70060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70060) · [mux.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-121) · [Адаптер LMX: image.lm2:70060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70060)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_4ae08005508cae8b).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L69488)
+- [`image\WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L68875)
 
   Удаляет чанк с заданным 'fourcc' из object мультиплексирования. parameter: mux - object (входной/выходной), из которого необходимо удалить чанк fourcc - (in) array символов, содержащий Fourcc чанка; например, "ICCP", "XMP ", "EXIF" и т. д.
 
@@ -1496,7 +1498,7 @@ StartAnimation:
 
   Укажите изображения WebP и имена выходных файлов в аргументах команды. Лицензия примера — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Форма вызова [`WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L69488):**
+  **Форма вызова [`WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L68875):**
 
   ```lm2
   image\libwebp\WebPMuxDeleteChunk(input_mux input_fourcc)
@@ -1511,13 +1513,13 @@ StartAnimation:
 
   **Реализация C:** [muxedit.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-386)
 
-  Источник: [muxedit.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-383) · [mux.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-188) · [Адаптер LMX: image.lm2:69475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69475)
+  Источник: [muxedit.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-383) · [mux.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-188) · [Адаптер LMX: image.lm2:68862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68862)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_7b617a39a3d0712a).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L69618)
+- [`image\WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L69004)
 
   Удаляет frame из object мультиплексирования. nth=0 имеет особое значение — последняя позиция. parameter: mux - object (входной/выходной), из которого должен быть удален frame nth - (in) Позиция, из которой должен быть удален frame
 
@@ -1525,7 +1527,7 @@ StartAnimation:
   WEBP_MUX_NOT_FOUND - . Если перед удалением в object мультиплексирования меньше n-ных frame.
   WEBP_MUX_OK - об успехе.
 
-  **Форма вызова [`WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L69618):**
+  **Форма вызова [`WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L69004):**
 
   ```lm2
   image\libwebp\WebPMuxDeleteFrame(input_mux input_nth)
@@ -1533,13 +1535,13 @@ StartAnimation:
 
   **Реализация C:** [muxedit.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-391)
 
-  Источник: [mux.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-275) · [Адаптер LMX: image.lm2:69607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69607) · [mux.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-285) · [Адаптер LMX: image.lm2:69607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69607)
+  Источник: [mux.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-275) · [Адаптер LMX: image.lm2:68993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68993) · [mux.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-285) · [Адаптер LMX: image.lm2:68993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68993)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_b1f340c9d7d08b34).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L70220)
+- [`image\WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L69585)
 
   Получает parameter анимации из object мультиплексирования. parameter: mux — object (in), из которого извлекаются parameter анимации. params — parameter анимации (out), извлеченные из фрагмента ANIM.
 
@@ -1567,7 +1569,7 @@ StartAnimation:
 
   Укажите изображения WebP и имена выходных файлов в аргументах команды. Лицензия примера — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Форма вызова [`WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L70220):**
+  **Форма вызова [`WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L69585):**
 
   ```lm2
   image\libwebp\WebPMuxGetAnimationParams(input_mux input_params)
@@ -1575,13 +1577,13 @@ StartAnimation:
 
   **Реализация C:** [muxread.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-515)
 
-  Источник: [mux.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-312) · [Адаптер LMX: image.lm2:70209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70209) · [mux.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-320) · [Адаптер LMX: image.lm2:70209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70209)
+  Источник: [mux.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-312) · [Адаптер LMX: image.lm2:69574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69574) · [mux.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-320) · [Адаптер LMX: image.lm2:69574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69574)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_0d295b5817b0c8a5).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L70239)
+- [`image\WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L69603)
 
   Получает размер холста из object мультиплексирования. Примечание. Этот method предполагает, что чанк VP8X, если он присутствует, обновлен. То есть object мультиплексора не изменялся с момента последнего вызова WebPMuxAssemble() или WebPMuxCreate(). parameter: mux — object (in), из которого нужно получить размер холста, ширина — ширина холста (out), высота — высота холста (out).
 
@@ -1609,7 +1611,7 @@ StartAnimation:
 
   Укажите изображения WebP и имена выходных файлов в аргументах команды. Лицензия примера — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Форма вызова [`WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L70239):**
+  **Форма вызова [`WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L69603):**
 
   ```lm2
   image\libwebp\WebPMuxGetCanvasSize(input_mux input_width input_height)
@@ -1617,13 +1619,13 @@ StartAnimation:
 
   **Реализация C:** [muxread.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-374)
 
-  Источник: [mux.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-344) · [Адаптер LMX: image.lm2:70225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70225) · [mux.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-356) · [Адаптер LMX: image.lm2:70225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70225)
+  Источник: [mux.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-344) · [Адаптер LMX: image.lm2:69590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69590) · [mux.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-356) · [Адаптер LMX: image.lm2:69590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69590)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_2e8cb8d63b3f2d90).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70204)
+- [`image\WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L69569)
 
   Получает ссылку на данные фрагмента с идентификатором 'fourcc' в object mux. Вызывающий код НЕ должен освобождать возвращённые данные. parameter: mux — (in) object, из которого извлекаются данные фрагмента; fourcc — (in) array символов с кодом fourcc фрагмента, например "ICCP", "XMP ", "EXIF"; chunk_data — (out) возвращаемые данные фрагмента.
 
@@ -1651,7 +1653,7 @@ StartAnimation:
 
   Укажите изображения WebP и имена выходных файлов в аргументах команды. Лицензия примера — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Форма вызова [`WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70204):**
+  **Форма вызова [`WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L69569):**
 
   ```lm2
   image\libwebp\WebPMuxGetChunk(input_mux input_fourcc input_chunk_data)
@@ -1659,13 +1661,13 @@ StartAnimation:
 
   **Реализация C:** [muxread.c:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-437)
 
-  Источник: [mux.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-173) · [Адаптер LMX: image.lm2:70188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70188) · [mux.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-185) · [Адаптер LMX: image.lm2:70188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70188)
+  Источник: [mux.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-173) · [Адаптер LMX: image.lm2:69553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69553) · [mux.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-185) · [Адаптер LMX: image.lm2:69553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69553)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_52e3cd93051553c8).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L70258)
+- [`image\WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L69622)
 
   Получает flag функций из object мультиплексирования. Примечание. Этот method предполагает, что чанк VP8X, если он присутствует, обновлен. То есть object мультиплексора не изменялся с момента последнего вызова WebPMuxAssemble() или WebPMuxCreate(). parameter: mux — object (in), из которого должны быть извлечены функции, flag — (out) flag, указывающие, какие функции присутствуют в object мультиплексирования. Это будет OR с различными значениями flag. Enum 'WebPFeatureFlags' можно использовать для проверки отдельных значений flag.
 
@@ -1693,7 +1695,7 @@ StartAnimation:
 
   Укажите изображения WebP и имена выходных файлов в аргументах команды. Лицензия примера — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Форма вызова [`WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L70258):**
+  **Форма вызова [`WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L69622):**
 
   ```lm2
   image\libwebp\WebPMuxGetFeatures(input_mux input_flags)
@@ -1701,13 +1703,13 @@ StartAnimation:
 
   **Реализация C:** [muxread.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-381)
 
-  Источник: [mux.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-359) · [Адаптер LMX: image.lm2:70244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70244) · [mux.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-372) · [Адаптер LMX: image.lm2:70244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70244)
+  Источник: [mux.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-359) · [Адаптер LMX: image.lm2:69608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69608) · [mux.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-372) · [Адаптер LMX: image.lm2:69608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69608)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_8f8c59b620975263).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L70279)
+- [`image\WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L69643)
 
   Получает n-й frame из object мультиплексирования. Содержимое «frame->bitstream» выделяется с помощью WebPMalloc() и не принадлежит object 'mux'. Он должен быть освобожден вызывающей стороной путем вызова WebPDataClear(). nth=0 имеет особое значение — последняя позиция. parameter: mux — object (in), из которого должна быть получена информация nth — index (in) frame в frame object мультиплексирования — (out) данные возвращенного frame
 
@@ -1737,7 +1739,7 @@ StartAnimation:
 
   Укажите изображения WebP и имена выходных файлов в аргументах команды. Лицензия примера — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Форма вызова [`WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L70279):**
+  **Форма вызова [`WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L69643):**
 
   ```lm2
   image\libwebp\WebPMuxGetFrame(input_mux input_nth input_frame)
@@ -1745,13 +1747,13 @@ StartAnimation:
 
   **Реализация C:** [muxread.c:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-494)
 
-  Источник: [mux.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-257) · [Адаптер LMX: image.lm2:70263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70263) · [mux.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-272) · [Адаптер LMX: image.lm2:70263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70263)
+  Источник: [mux.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-257) · [Адаптер LMX: image.lm2:69627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69627) · [mux.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-272) · [Адаптер LMX: image.lm2:69627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69627)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_546caf516e3a1cb7).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L70446)
+- [`image\WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L69806)
 
   Создает пустой object мультиплексирования.
 
@@ -1778,21 +1780,21 @@ StartAnimation:
 
   Укажите изображения WebP и имена выходных файлов в аргументах команды. Лицензия примера — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Форма вызова [`WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L70446):**
+  **Форма вызова [`WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L69806):**
 
   ```lm2
   image\libwebp\WebPMuxNew()
   ```
 
-  **Реализация в заголовке:** [mux.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-114) · [Адаптер LMX: image.lm2:70439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70439)
+  **Реализация в заголовке:** [mux.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-114) · [Адаптер LMX: image.lm2:69799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69799)
 
-  Источник: [mux.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-110) · [Адаптер LMX: image.lm2:70439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70439) · [mux.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-114) · [Адаптер LMX: image.lm2:70439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70439)
+  Источник: [mux.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-110) · [Адаптер LMX: image.lm2:69799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69799) · [mux.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-114) · [Адаптер LMX: image.lm2:69799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69799)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_98e2050dd796478f).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L70183)
+- [`image\WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L69548)
 
   Получает количество фрагментов с заданным 'id' в object мультиплексирования. parameter: mux - object (in), из которого должна быть получена информация. id - идентификатор чанка (in), указывающий type чанка. num_elements - (out) Количество чанков с заданным идентификатором чанка.
 
@@ -1819,7 +1821,7 @@ StartAnimation:
 
   Укажите изображения WebP и имена выходных файлов в аргументах команды. Лицензия примера — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Форма вызова [`WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L70183):**
+  **Форма вызова [`WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L69548):**
 
   ```lm2
   image\libwebp\WebPMuxNumChunks(input_mux input_id input_num_elements)
@@ -1827,13 +1829,13 @@ StartAnimation:
 
   **Реализация C:** [muxread.c:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-553)
 
-  Источник: [mux.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-375) · [Адаптер LMX: image.lm2:70170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70170) · [mux.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-383) · [Адаптер LMX: image.lm2:70170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70170)
+  Источник: [mux.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-375) · [Адаптер LMX: image.lm2:69535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69535) · [mux.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-383) · [Адаптер LMX: image.lm2:69535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69535)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_553417cff9b70485).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L69602)
+- [`image\WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L68988)
 
   Добавляет frame в конец object мультиплексирования. Примечания: (1)frame.id должен быть WEBP_CHUNK_ANMF (2) . Для установки неанимированного изображения вместо этого используйте WebPMuxSetImage(). (3) type отправляемого frame должен совпадать с type frame в мультиплексоре. (4) Поскольку WebP поддерживает только четные offset, любое нечетное offset будет привязано к четному местоположению с помощью: offset &= ~1 parameter: mux - object (входной/выходной), к которому должен быть добавлен frame frame - данные frame (in).
 
@@ -1861,7 +1863,7 @@ StartAnimation:
 
   Укажите изображения WebP и имена выходных файлов в аргументах команды. Лицензия примера — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Форма вызова [`WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L69602):**
+  **Форма вызова [`WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L68988):**
 
   ```lm2
   image\libwebp\WebPMuxPushFrame(input_mux input_frame input_copy_data)
@@ -1878,13 +1880,13 @@ StartAnimation:
 
   **Реализация C:** [muxedit.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-275)
 
-  Источник: [mux.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-236) · [Адаптер LMX: image.lm2:69586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69586) · [mux.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-254) · [Адаптер LMX: image.lm2:69586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69586)
+  Источник: [mux.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-236) · [Адаптер LMX: image.lm2:68972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68972) · [mux.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-254) · [Адаптер LMX: image.lm2:68972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68972)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_b86c576fa2d14c62).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L69581)
+- [`image\WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L68967)
 
   Устанавливает parameter анимации в object мультиплексирования. Все существующие фрагменты ANIM будут удалены. parameter: mux - object (вход/выход), в котором должен быть установлен/добавлен чанк ANIM params - parameter анимации (in).
 
@@ -1912,7 +1914,7 @@ StartAnimation:
 
   Укажите изображения WebP и имена выходных файлов в аргументах команды. Лицензия примера — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Форма вызова [`WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L69581):**
+  **Форма вызова [`WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L68967):**
 
   ```lm2
   image\libwebp\WebPMuxSetAnimationParams(input_mux input_params)
@@ -1920,19 +1922,19 @@ StartAnimation:
 
   **Реализация C:** [muxedit.c:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-336)
 
-  Источник: [mux.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-300) · [Адаптер LMX: image.lm2:69570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69570) · [mux.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-309) · [Адаптер LMX: image.lm2:69570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69570)
+  Источник: [mux.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-300) · [Адаптер LMX: image.lm2:68956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68956) · [mux.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-309) · [Адаптер LMX: image.lm2:68956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68956)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_e2f8107d9aa69ed5).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L69526)
+- [`image\WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L68912)
 
   ------------------------------------------------------------------------------ Разные утилиты.
 
   **Результат:** WEBP_MUX_INVALID_ARGUMENT — если мультиплексор NULL; или ширина или высота недействительны или выходят за пределы WEBP_MUX_OK — в случае успеха.
 
-  **Форма вызова [`WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L69526):**
+  **Форма вызова [`WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L68912):**
 
   ```lm2
   image\libwebp\WebPMuxSetCanvasSize(input_mux input_width input_height)
@@ -1946,8 +1948,7 @@ StartAnimation:
   ```lm2
   ReadWebPMuxSetCanvasSize:
       @image\libwebp\WebPMux: mux
-      int: width
-      int: height
+      int: width height
       return: image\libwebp\WebPMuxError
       run:
           return: image\libwebp\WebPMuxSetCanvasSize(mux width height)
@@ -1968,13 +1969,13 @@ StartAnimation:
 
   **Реализация C:** [muxedit.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-357)
 
-  Источник: [mux.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-323) · [Адаптер LMX: image.lm2:69514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69514) · [mux.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-341) · [Адаптер LMX: image.lm2:69514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69514)
+  Источник: [mux.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-323) · [Адаптер LMX: image.lm2:68901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68901) · [mux.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-341) · [Адаптер LMX: image.lm2:68901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68901)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_71108fe4dc023c97).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L69509)
+- [`image\WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L68896)
 
   ------------------------------------------------------------------------------ Фрагменты, не являющиеся изображениями.
 
@@ -2002,7 +2003,7 @@ StartAnimation:
 
   Укажите изображения WebP и имена выходных файлов в аргументах команды. Лицензия примера — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Форма вызова [`WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L69509):**
+  **Форма вызова [`WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L68896):**
 
   ```lm2
   image\libwebp\WebPMuxSetChunk(input_mux input_fourcc input_chunk_data input_copy_data)
@@ -2028,13 +2029,13 @@ StartAnimation:
 
   **Реализация C:** [muxedit.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-189)
 
-  Источник: [muxedit.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-186) · [mux.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-145) · [Адаптер LMX: image.lm2:69493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69493)
+  Источник: [muxedit.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-186) · [mux.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-145) · [Адаптер LMX: image.lm2:68880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68880)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_55e09cd02e043d3a).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L69565)
+- [`image\WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L68951)
 
   Задаёт изображение без анимации в mux object.
 
@@ -2062,7 +2063,7 @@ StartAnimation:
 
   Укажите изображения WebP и имена выходных файлов в аргументах команды. Лицензия примера — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Форма вызова [`WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L69565):**
+  **Форма вызова [`WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L68951):**
 
   ```lm2
   image\libwebp\WebPMuxSetImage(input_mux input_bitstream input_copy_data)
@@ -2079,15 +2080,15 @@ StartAnimation:
 
   **Реализация C:** [muxedit.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-244)
 
-  Источник: [mux.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-219) · [Адаптер LMX: image.lm2:69549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69549) · [mux.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-233) · [Адаптер LMX: image.lm2:69549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69549)
+  Источник: [mux.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-219) · [Адаптер LMX: image.lm2:68935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68935) · [mux.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-233) · [Адаптер LMX: image.lm2:68935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68935)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_7d7fc335f32bad84).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L68615)
+- [`image\WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L68041)
 
-  **Форма вызова [`WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L68615):**
+  **Форма вызова [`WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L68041):**
 
   ```lm2
   image\libwebp\WebPNewInternal(input_arg1)
@@ -2095,7 +2096,7 @@ StartAnimation:
 
   **Реализация C:** [muxedit.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-37)
 
-  Источник: [mux.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-108) · [Адаптер LMX: image.lm2:68610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68610) · [muxedit.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-37)
+  Источник: [mux.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-108) · [Адаптер LMX: image.lm2:68036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68036) · [muxedit.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_5e113a2544a5e9d5).
 
@@ -2113,9 +2114,9 @@ StartAnimation:
 | `color` | Упакованный цвет рамки. |
 | `thiccness` | Толщина рамки в пикселях. |
 
-- [`image\olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L72901)
+- [`image\olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L72235)
 
-  **Форма вызова [`olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L72901):**
+  **Форма вызова [`olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L72235):**
 
   ```lm2
   image\olive\olivec_frame(input_oc input_x input_y input_w input_h input_thiccness input_color)

@@ -1,5 +1,5 @@
 BelowAverage:
     return: double
     run:
-        double: deviations 0.0
+        double: deviations := 0.0
         return: math\cephes\ndtr(deviations)

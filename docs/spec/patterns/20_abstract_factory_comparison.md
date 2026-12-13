@@ -39,8 +39,7 @@ Client:
     @: factory
     return: int
     render:
-        @: button := factory\button()
-        @: frame := factory\frame()
+        @: button := factory\button(), frame := factory\frame()
         return: frame\render(button := button)
     demo:
         return: render(factory := @Light) + render(factory := @Dark)
@@ -55,8 +54,7 @@ Client:
 <!-- uncounted-lmx: core-implementation -->
 ```lmx
 RxDerive:
-    @: base
-    @: extension
+    @: base extension
     return: @
     derive:
         return: (merge(base extension))
@@ -370,14 +368,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 433 | 631 | 32 | 1.00× |
-| Python | 468 | 652 | 35 | 1.08× |
-| Java | 591 | 859 | 34 | 1.36× |
-| C++ | 470 | 624 | 34 | 1.09× |
-| C# | 572 | 834 | 34 | 1.32× |
-| TypeScript | 636 | 818 | 36 | 1.47× |
-| Go | 582 | 728 | 36 | 1.34× |
-| Rust | 598 | 793 | 40 | 1.38× |
+| LMX | 444 | 639 | 31 | 1.00× |
+| Python | 468 | 652 | 35 | 1.05× |
+| Java | 591 | 859 | 34 | 1.33× |
+| C++ | 470 | 624 | 34 | 1.06× |
+| C# | 572 | 834 | 34 | 1.29× |
+| TypeScript | 636 | 818 | 36 | 1.43× |
+| Go | 582 | 728 | 36 | 1.31× |
+| Rust | 598 | 793 | 40 | 1.35× |
 
 Общая таблица этой пятёрки доступна в [Excel](LMX_Comparison_19-23.xlsx) и [PDF](LMX_Comparison_19-23.pdf).
 

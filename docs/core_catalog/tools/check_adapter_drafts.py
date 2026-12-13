@@ -14,7 +14,7 @@ from pathlib import Path
 import re
 
 import build_c_catalog as census
-from build_adapter_drafts import iterate_adapter_plans, plan_contract_errors, binding_index, source_locations
+from build_adapter_drafts import grouped_fields, alias_rows, iterate_adapter_plans, plan_contract_errors, binding_index, source_locations
 from check_lmx_sources import check
 import native_bindings as native
 
@@ -155,7 +155,7 @@ def main():
         policy_seen.add(public)
         checks["retained_default_choices"] += 1
     texts = {name: (root / name).read_text(encoding="utf-8") for name in {r["adapter_file"] for r in index.values()}}
-    lines = {name: text.splitlines() for name, text in texts.items()}
+    lines = {name: list(alias_rows(text)) for name, text in texts.items()}
     locations = {name: source_locations(text) for name, text in texts.items()}
     help_texts = {}
     facts = {}
@@ -250,7 +250,7 @@ def main():
         wanted = ["    " + f["type"] + ": " + f["name"] for f in expected["data"]]
         if expected["return"]:
             wanted.append("    return: " + expected["return"])
-        if data != wanted:
+        if data != ["    " + field for field in grouped_fields([item.strip() for item in wanted])]:
             errors.append(eid + ": shared DATA differs from complete native contract")
         code = [line.strip() for line in block(row, "body_line")[1:] if line.strip() and not line.lstrip().startswith(("#", "---"))]
         call = native.native_call_text(expected)

@@ -28,12 +28,12 @@ Example:
     run:
         throws: copy(@half\throws)
         @: result := half()
-        if: result\present = 0
+        if: result\int\present = 0
             return: result
         return: half(\result\value)
 ```
 
-[Full source](examples/lmx/procedural/082_monad.lm3). 191 non-whitespace characters; 14 non-empty lines. All declarations and Throws are included.
+[Full source](examples/lmx/procedural/082_monad.lm3). 197 non-whitespace characters; 14 non-empty lines. All declarations and Throws are included.
 
 ## LMX — functional
 
@@ -83,7 +83,7 @@ object MonadExample {
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 191 | 14 |
+| LMX — procedural | 197 | 14 |
 | LMX — functional | 183 | 11 |
 | Haskell | <span style="color:#176233"><u>125</u></span> | 5 |
 | Scala | 135 | 5 |

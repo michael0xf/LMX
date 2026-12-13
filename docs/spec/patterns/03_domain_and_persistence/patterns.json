@@ -20,8 +20,8 @@
       "scenario_en": "Use two materialized accounts (7,100) and (9,250); find 9 and then missing 10.",
       "expected_ru": "Первое обращение возвращает исходный объект id=9; второе — отсутствие. Сам поиск не создаёт новый экземпляр.",
       "expected_en": "Return the existing account 9, then absence; do not create a second instance.",
-      "lmx_notes_ru": "findFirst выполняет единственный общий поиск; локальный Match задаёт только доменное равенство id. id является явным первым входом Match; partial связывает его перед передачей unary-предиката в findFirst. Общий поиск не ограничен типом ключа. Maybe явно преобразуется в прежний договор клиента: исходная ссылка при успехе и нулевая ссылка при отсутствии. Тело обхода в клиенте не повторяется.",
-      "lmx_notes_en": "findFirst performs the shared search; local Match supplies only the domain id predicate. Match declares id as its first input; partial binds that explicit prefix before supplying the unary predicate to findFirst. The generic search does not restrict the key type. The client explicitly converts Maybe to its established result: the original reference or a null reference, with no copied traversal.",
+      "lmx_notes_ru": "`Match\\accepts` получает строку, а `id` читает из активного вызова `find`. Поиск `findFirst` вызывает предикат синхронно. При первом совпадении `find` возвращает исходную ссылку, при отсутствии возвращает нулевой адрес.",
+      "lmx_notes_en": "`Match\\accepts` receives a row and reads `id` from the active `find` call. `findFirst` invokes the predicate synchronously. The first match yields the original reference. A missing record yields a null address.",
       "comparison_ru": "Все версии ищут первую запись с нужным id и возвращают ссылку на неё. LMX использует `findFirst`, Python — `next` с генератором, C# — `FirstOrDefault`. Отсутствие записи представлено явно. Пример 094 показывает собственный алгоритм поиска отдельно от кода репозитория.",
       "comparison_en": "Each version finds the first record with the requested id and returns a reference to it. LMX uses `findFirst`, Python uses `next` with a generator, and C# uses `FirstOrDefault`. A missing record has an explicit result. Example 094 shows the search algorithm separately from the repository client.",
       "limits_ru": "In-memory последовательность, совпадение по одному целочисленному id и первая запись при дубликатах. Возвращается исходный объект, не snapshot. Это не общий LINQ engine, не ORM и не индекс БД. Dataclass/record в клиенте описывает поля Account; алгоритм поиска реализован отдельно и полностью.",
@@ -30,14 +30,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Repository:\n    []@: rows\n    int: id\n    return: @\n    Match:\n        int: id\n        @: row\n        return: int\n        accepts:\n            return: row\\int\\id = id\n    ---\n    find:\n        throws: copy(@FxThrows\\predicate) copy(@partial\\throws)\n        @: found := findFirst(rows, partial(@Match\\accepts, (id)))\n        if: found\\present != 0\n            return: \\found\\value\n        @: missing := 0\n        return: missing\n",
-          "notes_ru": "findFirst выполняет единственный общий поиск; локальный Match задаёт только доменное равенство id. id является явным первым входом Match; partial связывает его перед передачей unary-предиката в findFirst. Общий поиск не ограничен типом ключа. Maybe явно преобразуется в прежний договор клиента: исходная ссылка при успехе и нулевая ссылка при отсутствии. Тело обхода в клиенте не повторяется.",
-          "notes_en": "findFirst performs the shared search; local Match supplies only the domain id predicate. Match declares id as its first input; partial binds that explicit prefix before supplying the unary predicate to findFirst. The generic search does not restrict the key type. The client explicitly converts Maybe to its established result: the original reference or a null reference, with no copied traversal.",
+          "code": "Repository:\n    []@: rows\n    int: id\n    return: @\n    Match:\n        @: row\n        return: int\n        accepts:\n            return: row\\int\\id = id\n    find:\n        throws: copy(@FxThrows\\predicate)\n        @: found := findFirst(rows @Match\\accepts)\n        if: found\\int\\present\n            return: \\found\\@\\value\n        return: 0\n",
+          "notes_ru": "`Match\\accepts` получает строку, а `id` читает из активного вызова `find`. Поиск `findFirst` вызывает предикат синхронно. При первом совпадении `find` возвращает исходную ссылку, при отсутствии возвращает нулевой адрес.",
+          "notes_en": "`Match\\accepts` receives a row and reads `id` from the active `find` call. `findFirst` invokes the predicate synchronously. The first match yields the original reference. A missing record yields a null address.",
           "metrics": {
-            "characters": 266,
-            "nonblank_lines": 18,
-            "utf8_bytes": 428,
-            "sha256": "783704d9c2d1308a4019ba5eb7d46382cc507e6c74272ab2bb965aa5fae89921"
+            "characters": 206,
+            "nonblank_lines": 15,
+            "utf8_bytes": 337,
+            "sha256": "62ccbcbfafa5ed8c0dbe34bbe66a6af2938964d8e05567d21496461459ac974e"
           }
         },
         {
@@ -105,7 +105,7 @@
       "scenario_en": "Scan an ordered record sequence and return the first matching id or absence.",
       "expected_ru": "Для id 7 возвращается исходная запись 7; при повторном id возвращается первая; неизвестный id и пустой список дают отсутствие.",
       "expected_en": "Id 7 returns its original record; duplicate ids return the first; unknown ids and empty sequences return absence.",
-      "lmx_notes_ru": "Точное текущее определение FxFindFirst извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md).",
+      "lmx_notes_ru": "Точное текущее определение FxFindFirst извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся.",
       "lmx_notes_en": "The exact current FxFindFirst definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed.",
       "comparison_ru": "Во всех трёх языках написаны собственный цикл, сравнение id, ранний return и ветвь отсутствия. Python next/filter и C# FirstOrDefault не используются для реализации helper. LMX и Python требуют поле id структурно, C# выражает тот же нужный доступ через IIdentified. Обобщённая версия 23-Nov сохранена [отдельно](extended_comparisons/094_find_by_id_implementation_generalized_comparision.md); она не подменяет эту узкую задачу.",
       "comparison_en": "All implementations explicitly show their own loop, id comparison, early return, and absence branch. Python next/filter and C# FirstOrDefault are not used to implement the helper. LMX/Python require id structurally; C# exposes that required access through IIdentified. The wider 23-Nov contract remains in a separate comparison and does not replace this finite task.",
@@ -115,14 +115,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxFindFirst:\n    @: items\n    @: accepts\n    return: @\n    findFirst:\n        throws: copy(@FxThrows\\predicate)\n        @: heldItems := items\n        FxSeqInfo\\get(heldItems)\n        int: count := length(heldItems)\n        if: count = 0\n            return: FxNone\\none()\n        @: heldAccepts := accepts\n        int: i := 0\n        while: i < count\n            @: value := FxSeqRead\\read(heldItems i)\n            @: accepted := FxApply\\apply(heldAccepts, FxOne\\make(value))\n            if: FxSeqPredicate\\truth(accepted) != 0\n                return: FxSome\\some(value := value)\n            i += 1\n        return: FxNone\\none()\n",
-          "notes_ru": "Точное текущее определение FxFindFirst извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md).",
+          "code": "FxFindFirst:\n    @: items accepts\n    return: @\n    findFirst:\n        throws: copy(@FxThrows\\predicate)\n        @: heldItems := items\n        FxSeqInfo\\get(heldItems)\n        int: count := length(heldItems)\n        if: count = 0\n            return: FxNone\\none()\n        @: heldAccepts := accepts\n        int: i := 0\n        while: i < count\n            @:\n                value := FxSeqRead\\read(heldItems i)\n                accepted := FxApply\\apply(heldAccepts, FxOne\\make(value))\n            if: FxSeqPredicate\\truth(accepted) != 0\n                return: FxSome\\some(value := value)\n            i += 1\n        return: FxNone\\none()\n",
+          "notes_ru": "Точное текущее определение FxFindFirst извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся.",
           "notes_en": "The exact current FxFindFirst definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed.",
           "metrics": {
-            "characters": 404,
+            "characters": 400,
             "nonblank_lines": 20,
-            "utf8_bytes": 628,
-            "sha256": "55f2f381f21ce4c6074e143ddbc4a27ae75497c2ef67c8656bb4b1bfd46354f3"
+            "utf8_bytes": 638,
+            "sha256": "b9a9696b23277992e4f342b283dd0a0098d1ddc2a57d2118fadf69b372408f40"
           }
         },
         {
@@ -191,14 +191,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Work:\n    @: dirty\n    @: db\n    int: id\n    int: cents\n    mark:\n        node\\@\\dirty\\set(id cents)\n    writeAll:\n        @: rows := node\\@\\dirty\\entries()\n        int: i := 0\n        while: i < length(rows)\n            @: row := rows[i]\n            node\\@\\db\\upsert(row\\int\\id row\\int\\cents)\n            i += 1\n    ---\n    flush:\n        node\\@\\db\\atomic(body := writeAll)\n        node\\@\\dirty\\clear()\n",
+          "code": "Work:\n    @: dirty db\n    int: id cents\n    mark:\n        node\\@\\dirty\\set(id cents)\n    writeAll:\n        @: rows := node\\@\\dirty\\entries()\n        int: i := 0\n        while: i < length(rows)\n            @: row := rows[i]\n            node\\@\\db\\upsert(row\\int\\id row\\int\\cents)\n            i += 1\n    ---\n    flush:\n        node\\@\\db\\atomic(body := writeAll)\n        node\\@\\dirty\\clear()\n",
           "notes_ru": "dirty — явно переданная обычная карта с set/entries/clear, db — порт с upsert/atomic. atomic вызывает callback один раз в транзакции; commit/rollback реализует адаптер. node выбирает состояние этого Unit of Work. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.",
           "notes_en": "dirty is an explicitly supplied map with set/entries/clear; db supplies upsert/atomic. atomic invokes the callback once and owns commit/rollback. node selects this unit of work state. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.",
           "metrics": {
-            "characters": 248,
-            "nonblank_lines": 18,
-            "utf8_bytes": 404,
-            "sha256": "4d78ac63a6f605aaf1579b5f053cb5bf061adbf3e7e6d6279b498e16fd69eb28"
+            "characters": 242,
+            "nonblank_lines": 16,
+            "utf8_bytes": 388,
+            "sha256": "e1540ee9f35794e3b2f1466ab8bc99fdbed71419495534da0eaad1b15de9f73d"
           }
         },
         {
@@ -245,8 +245,8 @@
       "scenario_en": "Load row [7,1250], then save a domain account with cents=1300.",
       "expected_ru": "После load: id=7,cents=1250. После save в rowStore записана строка [7,1300]. Доменный объект не содержит ссылку на БД.",
       "expected_en": "load yields id=7,cents=1250; save writes [7,1300]. The domain object holds no database reference.",
-      "lmx_notes_ru": "rowStore.read(id) возвращает массив из двух int; write(id,cents) сохраняет такую строку. AccountData — independent-шаблон готовых примитивных полей. load копирует его и явно записывает id/cents в слоты результата; доменный объект не содержит rowStore.",
-      "lmx_notes_en": "rowStore.read(id) returns two ints; write(id,cents) persists the row. AccountData is an independent template of ready primitive fields. load copies it and explicitly replaces result slots with id/cents; the domain object has no rowStore reference.",
+      "lmx_notes_ru": "`load` собирает из строки новую запись с именованными полями. `save` преобразует запись обратно в значения двух колонок.",
+      "lmx_notes_en": "`load` builds a fresh record with named fields from a row. `save` converts the record back to two column values.",
       "comparison_ru": "Маппинг находится в отдельном компоненте во всех языках. Создание record/dataclass в контролях соответствует созданию обычной Structure LMX.",
       "comparison_en": "Every version separates mapping from the domain object. Records/dataclasses correspond to the ordinary LMX Structure.",
       "limits_ru": "Пример одной таблицы и двух целых колонок. Nullability, миграции схемы, отношения и SQL-драйвер требуют отдельного адаптера.",
@@ -255,14 +255,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "independent: AccountData:\n    int: id := 0\n    int: cents := 0\n\nMapper:\n    @: rowStore\n    int: id\n    @: account\n    return: @\n    load:\n        @: row := rowStore\\read(id)\n        @: result := (int: id := 0; int: cents := 0)\n        result\\int\\id := row[0]\n        result\\int\\cents := row[1]\n        return: result\n    save:\n        rowStore\\write(account\\int\\id account\\int\\cents)\n        return: account\n",
-          "notes_ru": "rowStore.read(id) возвращает массив из двух int; write(id,cents) сохраняет такую строку. AccountData — independent-шаблон готовых примитивных полей. load копирует его и явно записывает id/cents в слоты результата; доменный объект не содержит rowStore.",
-          "notes_en": "rowStore.read(id) returns two ints; write(id,cents) persists the row. AccountData is an independent template of ready primitive fields. load copies it and explicitly replaces result slots with id/cents; the domain object has no rowStore reference.",
+          "code": "Mapper:\n    @: rowStore\n    int: id\n    @: account\n    return: @\n    load:\n        @: row := rowStore\\read(id)\n        return: (int: id := row[0], cents := row[1])\n    save:\n        rowStore\\write(account\\int\\id account\\int\\cents)\n        return: account\n",
+          "notes_ru": "`load` собирает из строки новую запись с именованными полями. `save` преобразует запись обратно в значения двух колонок.",
+          "notes_en": "`load` builds a fresh record with named fields from a row. `save` converts the record back to two column values.",
           "metrics": {
-            "characters": 272,
-            "nonblank_lines": 17,
-            "utf8_bytes": 409,
-            "sha256": "69864abfb26f406bef577507f3e225643a3cf67287cab7964128f224b71b77cb"
+            "characters": 172,
+            "nonblank_lines": 11,
+            "utf8_bytes": 255,
+            "sha256": "146b929a29b19904aebcbfc0254d21efc2d70cc6d32e9c98264882e5f986c3ce"
           }
         },
         {
@@ -319,14 +319,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Account:\n    int: id := 7\n    int: cents := 100\n    @: db\n    int: amount\n    debit:\n        throws: Funds\n        if: amount < 0 || amount > node\\int\\cents\n            throw: Funds()\n        node\\int\\cents -= amount\n    save:\n        node\\@\\db\\upsert(node\\int\\id node\\int\\cents)\n",
+          "code": "Account:\n    int:\n        id := 7\n        cents := 100\n    @: db\n    int: amount\n    debit:\n        throws: Funds\n        if: amount < 0 || amount > node\\int\\cents\n            throw: Funds()\n        node\\int\\cents -= amount\n    save:\n        node\\@\\db\\upsert(node\\int\\id node\\int\\cents)\n",
           "notes_ru": "Состояние обновляется через node\\cents. db — явно заданный порт upsert(id,cents). Debit и Save принадлежат одному фактическому DATA.",
           "notes_en": "Persistent object state is updated through node. db explicitly supplies upsert. Debit and Save belong to the same actual DATA.",
           "metrics": {
-            "characters": 180,
-            "nonblank_lines": 12,
-            "utf8_bytes": 280,
-            "sha256": "c0337ee2e6161c84a2a1e8f1b5e8d77a04c4133f8c007dd84d8139ceb9662067"
+            "characters": 176,
+            "nonblank_lines": 13,
+            "utf8_bytes": 287,
+            "sha256": "736d137ab70337827c3d87741d404bd95d8ae8c08123c8abf73a0818141e4165"
           }
         },
         {
@@ -383,14 +383,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Accounts:\n    @: db\n    int: id\n    int: cents\n    return: int\n    balance:\n        return: db\\scalar(\"SELECT cents FROM account WHERE id = ?\" id)\n    update:\n        return: db\\execute(\"UPDATE account SET cents = ? WHERE id = ?\" cents id)\n",
+          "code": "Accounts:\n    @: db\n    int: id cents\n    return: int\n    balance:\n        return: db\\scalar(\"SELECT cents FROM account WHERE id = ?\" id)\n    update:\n        return: db\\execute(\"UPDATE account SET cents = ? WHERE id = ?\" cents id)\n",
           "notes_ru": "db.scalar(sql,id) и db.execute(sql,cents,id) — явно переданный драйвер параметризованных запросов. Текст SQL одинаков для всех трёх вариантов.",
           "notes_en": "db.scalar and db.execute are explicit parameterized-driver methods, with identical SQL in all listings.",
           "metrics": {
-            "characters": 166,
-            "nonblank_lines": 9,
-            "utf8_bytes": 240,
-            "sha256": "dd79070b310a685bff9251991a42e30c7cc0fc45947b68a2439843062d5cba84"
+            "characters": 162,
+            "nonblank_lines": 8,
+            "utf8_bytes": 231,
+            "sha256": "8f8c946f5bf7acced48e6c85f099b827f5b0da42121bd165bc061334a6bc8857"
           }
         },
         {
@@ -447,14 +447,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Row:\n    @: db\n    int: id := 7\n    int: cents := 150\n    return: int\n    update:\n        return: node\\@\\db\\execute(\"UPDATE account SET cents = ? WHERE id = ?\" node\\int\\cents node\\int\\id)\n",
+          "code": "Row:\n    @: db\n    int:\n        id := 7\n        cents := 150\n    return: int\n    update:\n        return: node\\@\\db\\execute(\"UPDATE account SET cents = ? WHERE id = ?\" node\\int\\cents node\\int\\id)\n",
           "notes_ru": "node выбирает хранимые id/cents шлюза. Внешний код может явным присваиванием изменить поле перед update.",
           "notes_en": "node selects the stored row fields. Client code explicitly edits cents before update.",
           "metrics": {
-            "characters": 133,
-            "nonblank_lines": 7,
-            "utf8_bytes": 188,
-            "sha256": "ac511cba2877200e652f1c9979cbc822e063686688ce2699fec99e454f4a2905"
+            "characters": 129,
+            "nonblank_lines": 8,
+            "utf8_bytes": 195,
+            "sha256": "eff6db9577a0f0416ca7457668990678d2f8b8bfb2c90dc75276a05cc3e7391a"
           }
         },
         {
@@ -565,8 +565,8 @@
       "scenario_en": "Account 7 has 1250 cents and a secret token. Export only id and cents.",
       "expected_ru": "Результат содержит ровно id=7 и cents=1250; token и методы доменного объекта не попадают в DTO.",
       "expected_en": "The result contains exactly id=7 and cents=1250; neither token nor domain methods is included.",
-      "lmx_notes_ru": "AccountDto — independent-шаблон двух готовых примитивных полей. dto копирует его, явно записывает вычисленные значения в слоты и возвращает готовый DTO. HTTP-профиль LMX уже передаёт application/lmx; проекция предшествует сериализации и Message intake. Сокращение 23-Nov: One merge initializes both independent DTO fields; the source account is not returned.",
-      "lmx_notes_en": "AccountDto is an independent template of two ready primitive fields. dto copies it, explicitly writes computed values to the result slots and returns the formed DTO. LMX HTTP already supports application/lmx; projection precedes serialization and Message intake.",
+      "lmx_notes_ru": "`dto` создаёт запись из двух целых значений. У неё нет ссылки на исходный счёт, его токена и методов.",
+      "lmx_notes_en": "`dto` constructs a two-integer record. It retains no account link, token or domain method.",
       "comparison_ru": "Во всех трёх вариантах проекция явная. Само наличие сериализатора не делает автоматическую выгрузку всего доменного графа подходящим DTO.",
       "comparison_en": "All three projections are explicit. A serializer does not make whole-domain-graph export an appropriate DTO.",
       "limits_ru": "Сетевой round trip не исполняется листингом. Транспортный профиль задаёт кодировку, versioning и допуск; DTO не является Value Object только из-за отсутствия методов.",
@@ -575,14 +575,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "independent: AccountDto:\n    int: id := 0\n    int: cents := 0\n\nExport:\n    @: account\n    return: @\n    dto:\n        return: (merge(@AccountDto, (int: id := account\\int\\id; int: cents := account\\int\\cents)))\n",
-          "notes_ru": "AccountDto — independent-шаблон двух готовых примитивных полей. dto копирует его, явно записывает вычисленные значения в слоты и возвращает готовый DTO. HTTP-профиль LMX уже передаёт application/lmx; проекция предшествует сериализации и Message intake. Сокращение 23-Nov: One merge initializes both independent DTO fields; the source account is not returned.",
-          "notes_en": "AccountDto is an independent template of two ready primitive fields. dto copies it, explicitly writes computed values to the result slots and returns the formed DTO. LMX HTTP already supports application/lmx; projection precedes serialization and Message intake.",
+          "code": "Export:\n    @: account\n    return: @\n    dto:\n        return: (int: id := account\\int\\id, cents := account\\int\\cents)\n",
+          "notes_ru": "`dto` создаёт запись из двух целых значений. У неё нет ссылки на исходный счёт, его токена и методов.",
+          "notes_en": "`dto` constructs a two-integer record. It retains no account link, token or domain method.",
           "metrics": {
-            "characters": 153,
-            "nonblank_lines": 8,
-            "utf8_bytes": 208,
-            "sha256": "24ef6adfc6bef563599c8913cef22d64759070f812b3a766a518b6027fc3e0dc"
+            "characters": 84,
+            "nonblank_lines": 5,
+            "utf8_bytes": 118,
+            "sha256": "b996ff3adf2277c2d1833aa10bfc2c23c8bbc2ceb5dec4eacde43169c4dcc001"
           }
         },
         {
@@ -639,14 +639,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Account:\n    int: balance := 100\n    int: amount\n    return: int\n    debit:\n        throws: Funds\n        if: amount < 0 || amount > node\\int\\balance\n            throw: Funds()\n        node\\int\\balance -= amount\n        return: node\\int\\balance\n",
+          "code": "Account:\n    int:\n        balance := 100\n        amount\n    return: int\n    debit:\n        throws: Funds\n        if: amount < 0 || amount > node\\int\\balance\n            throw: Funds()\n        node\\int\\balance -= amount\n        return: node\\int\\balance\n",
           "notes_ru": "node\\balance — явное доменное состояние выбранного экземпляра. Обычное balance := ... изменяло бы локальное место вызова.",
           "notes_en": "node\\balance selects instance state. An unqualified assignment would update the invocation local.",
           "metrics": {
-            "characters": 158,
-            "nonblank_lines": 10,
-            "utf8_bytes": 245,
-            "sha256": "2cc9d6b02ea34968479c79bf25f11eee6f873a531a7ae264960f2a3e88cb5ac1"
+            "characters": 154,
+            "nonblank_lines": 11,
+            "utf8_bytes": 252,
+            "sha256": "1a377eceef1c37839a67ffb81b9df094b86514bbc50972198686c4e53ea16ee8"
           }
         },
         {
@@ -693,8 +693,8 @@
       "scenario_en": "Transfer 30 from account 1 (100) to account 2 (20), then attempt 200 in a separate transaction.",
       "expected_ru": "Первый запрос атомарно даёт 70 и 50. Второй не меняет остатки и сообщает Funds.",
       "expected_en": "The first request atomically produces 70 and 50; the second raises Funds and changes neither balance.",
-      "lmx_notes_ru": "db.atomic вызывает body синхронно; readLocked блокирует нужную строку до конца транзакции. В сценарии fromId < toId; для общего случая нужен единый порядок захвата. Все db-методы — порт адаптера. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.",
-      "lmx_notes_en": "db.atomic runs body synchronously; readLocked holds each row lock to transaction end. This scenario uses fromId < toId; a general API needs consistent lock ordering. These are adapter methods. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.",
+      "lmx_notes_ru": "`atomic` синхронно вызывает `body()`. Пропущенные входы получают значения из активного кадра `execute` с той же шапкой. `readLocked` удерживает блокировки до конца транзакции. Здесь `fromId < toId`, для произвольной пары нужен согласованный порядок блокировок.",
+      "lmx_notes_en": "`atomic` calls `body()` synchronously. Omitted inputs take their values from the active `execute` frame with the same header. `readLocked` holds the locks until the transaction ends. This case assumes `fromId < toId`. General transfers need a consistent locking order.",
       "comparison_ru": "Правило и последовательность работы с БД находятся в одной процедуре каждого языка. Объекты доменной модели не обязательны для этого паттерна.",
       "comparison_en": "Each language places the request rule and database sequence in one procedure; a rich domain object hierarchy is unnecessary.",
       "limits_ru": "Одинаковый контракт атомарности и блокировок задан для всех вариантов. Исключения откатывают БД, но не произвольные внешние эффекты.",
@@ -703,14 +703,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Transfer:\n    @: db\n    int: fromId\n    int: toId\n    int: amount\n    body:\n        throws: Funds\n        int: a := db\\readLocked(fromId)\n        int: b := db\\readLocked(toId)\n        if: amount < 0 || fromId = toId || a < amount\n            throw: Funds()\n        db\\write(fromId, a - amount)\n        db\\write(toId, b + amount)\n    execute:\n        throws: copy(@partial\\throws)\n        db\\atomic(body := partial(@body, (db; fromId; toId; amount)))\n",
-          "notes_ru": "db.atomic вызывает body синхронно; readLocked блокирует нужную строку до конца транзакции. В сценарии fromId < toId; для общего случая нужен единый порядок захвата. Все db-методы — порт адаптера. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.",
-          "notes_en": "db.atomic runs body synchronously; readLocked holds each row lock to transaction end. This scenario uses fromId < toId; a general API needs consistent lock ordering. These are adapter methods. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.",
+          "code": "Transfer:\n    @: db\n    int: fromId toId amount\n    body:\n        throws: Funds\n        int: a := db\\readLocked(fromId), b := db\\readLocked(toId)\n        if: amount < 0 || fromId = toId || a < amount\n            throw: Funds()\n        db\\write(fromId, a - amount)\n        db\\write(toId, b + amount)\n    execute:\n        throws: Funds\n        db\\atomic(@body)\n",
+          "notes_ru": "`atomic` синхронно вызывает `body()`. Пропущенные входы получают значения из активного кадра `execute` с той же шапкой. `readLocked` удерживает блокировки до конца транзакции. Здесь `fromId < toId`, для произвольной пары нужен согласованный порядок блокировок.",
+          "notes_en": "`atomic` calls `body()` synchronously. Omitted inputs take their values from the active `execute` frame with the same header. `readLocked` holds the locks until the transaction ends. This case assumes `fromId < toId`. General transfers need a consistent locking order.",
           "metrics": {
-            "characters": 298,
-            "nonblank_lines": 16,
-            "utf8_bytes": 450,
-            "sha256": "4eca0e1b84c2dab0a75cde578b957a9bc0e9474747af90d5de2c74b3dbf63786"
+            "characters": 232,
+            "nonblank_lines": 13,
+            "utf8_bytes": 359,
+            "sha256": "f73f269a4badc54b3ff7ae22eb19217f1acac6ff3bf3e65dea28daa91fd5b97e"
           }
         },
         {
@@ -767,14 +767,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "OrderTable:\n    []@: rows\n    return: int\n    total:\n        int: result := 0\n        int: i := 0\n        while: i < length(rows)\n            @: row := rows[i]\n            result += row\\quantity * row\\price\n            i += 1\n        return: result\n",
+          "code": "OrderTable:\n    []@: rows\n    return: int\n    total:\n        int: result := 0, i := 0\n        while: i < length(rows)\n            @: row := rows[i]\n            result += row\\int\\quantity * row\\int\\price\n            i += 1\n        return: result\n",
           "notes_ru": "rows — массив структур quantity/price. Один метод обслуживает весь набор, не создавая доменный объект на каждую строку.",
           "notes_en": "rows is an Array of quantity/price Structures. One module owns the operation over the table.",
           "metrics": {
-            "characters": 137,
-            "nonblank_lines": 11,
-            "utf8_bytes": 249,
-            "sha256": "9ed3f0dcf2ccb1bac29d7f649850c3d9e685606bc7e4b61efb56a084bc3c2a1f"
+            "characters": 142,
+            "nonblank_lines": 10,
+            "utf8_bytes": 245,
+            "sha256": "2c61344a8612ba8c0b82d0f081ed10108b502fb68f921e6440dcab8c402182d4"
           }
         },
         {
@@ -821,8 +821,8 @@
       "scenario_en": "CLI and HTTP both invoke checkout(7,30). Load a fresh domain copy, debit it, then save in one transaction.",
       "expected_ru": "Оба входа выполняют одинаковую цепочку load → debit → save. При недостатке средств save не вызывается и транзакция откатывается.",
       "expected_en": "Both entrances use load → debit → save. Insufficient funds skip save and roll back the database.",
-      "lmx_notes_ru": "db.atomic, repository.load/save и доменный account.debit заданы портами. load даёт свежую копию; поэтому неуспешный запрос не портит общий identity map. Для HTTP используются существующий профиль и Message intake перед сервисом. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.",
-      "lmx_notes_en": "db.atomic, repository and account.debit are explicit ports. load returns a fresh copy. LMX HTTP uses its documented profile and Message intake before the service. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.",
+      "lmx_notes_ru": "`atomic` принимает адрес `body` и вызывает метод до возврата из `execute`. Входы общей шапки заполняются значениями активного вызова. `load` даёт свежую копию счёта. `debit` проверяет сумму, затем `save` сохраняет результат.",
+      "lmx_notes_en": "`atomic` accepts the address of `body` and calls it before `execute` returns. The common header supplies the active call’s input values. `load` gives a fresh account copy. `debit` checks the amount before `save` stores the result.",
       "comparison_ru": "Транспортные интерфейсы тонкие; сервис координирует домен и инфраструктуру. В отличие от Transaction Script, бизнес-правило debit вынесено в доменный объект.",
       "comparison_en": "Transport adapters stay thin. The service coordinates the domain and infrastructure; unlike Transaction Script, debit rules live in the domain object.",
       "limits_ru": "Листинг показывает сервис, а не маршрутизатор и SQL backend. Транзакция не откатывает внешние уведомления; для них нужен outbox.",
@@ -831,14 +831,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Checkout:\n    @: db\n    @: repository\n    int: accountId\n    int: amount\n    body:\n        @: account := repository\\load(accountId)\n        account\\debit(amount := amount)\n        repository\\save(account := account)\n    execute:\n        throws: copy(@partial\\throws)\n        db\\atomic(body := partial(@body, (db; repository; accountId; amount)))\n",
-          "notes_ru": "db.atomic, repository.load/save и доменный account.debit заданы портами. load даёт свежую копию; поэтому неуспешный запрос не портит общий identity map. Для HTTP используются существующий профиль и Message intake перед сервисом. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.",
-          "notes_en": "db.atomic, repository and account.debit are explicit ports. load returns a fresh copy. LMX HTTP uses its documented profile and Message intake before the service. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.",
+          "code": "Checkout:\n    @: db repository\n    int: accountId amount\n    body:\n        @: account := repository\\load(accountId)\n        account\\debit(amount := amount)\n        repository\\save(account := account)\n    execute:\n        db\\atomic(@body)\n",
+          "notes_ru": "`atomic` принимает адрес `body` и вызывает метод до возврата из `execute`. Входы общей шапки заполняются значениями активного вызова. `load` даёт свежую копию счёта. `debit` проверяет сумму, затем `save` сохраняет результат.",
+          "notes_en": "`atomic` accepts the address of `body` and calls it before `execute` returns. The common header supplies the active call’s input values. `load` gives a fresh account copy. `debit` checks the amount before `save` stores the result.",
           "metrics": {
-            "characters": 252,
-            "nonblank_lines": 12,
-            "utf8_bytes": 346,
-            "sha256": "fe44fdef67b443a1dba1bac7683d0ac6f60ac83e6d54e89d7006abf93d6b3816"
+            "characters": 170,
+            "nonblank_lines": 9,
+            "utf8_bytes": 238,
+            "sha256": "2c552117489023350fbceeb166f0722974b8c7fcf7c9e9fa544925ccd1e69d76"
           }
         },
         {
@@ -895,14 +895,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Session:\n    @: cache\n    @: load\n    int: id\n    return: @\n    get:\n        if: !cache\\has(id)\n            cache\\set(id, load(id))\n        return: cache\\get(id)\n",
+          "code": "Session:\n    @: cache load\n    int: id\n    return: @\n    get:\n        if: !cache\\has(id)\n            cache\\set(id, load(id))\n        return: cache\\get(id)\n",
           "notes_ru": "cache — явная карта с has/get/set; load — переданный callable. Identity Map принадлежит одной сессии или одному Message, не скрытому глобальному registry.",
           "notes_en": "cache supplies has/get/set; load is explicit. The identity map belongs to a session or one Message, never a hidden process registry.",
           "metrics": {
-            "characters": 98,
-            "nonblank_lines": 9,
-            "utf8_bytes": 162,
-            "sha256": "9be33de0c4cdf6f095fa29c542af717ecda1c9f859c42104b3e50e08e48ee37a"
+            "characters": 96,
+            "nonblank_lines": 8,
+            "utf8_bytes": 155,
+            "sha256": "cc92cfde3199a01541d8796eabfdf43f72e690cb6c9fa7849c7cb7cc26cd3892"
           }
         },
         {
@@ -959,14 +959,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Holder:\n    int: loaded := 0\n    int: value := 0\n    @: load\n    return: int\n    get:\n        if: !node\\int\\loaded\n            int: result := node\\load()\n            node\\int\\value := result\n            node\\int\\loaded := 1\n        return: node\\int\\value\n",
+          "code": "Holder:\n    int:\n        loaded := 0\n        value := 0\n    @: load\n    return: int\n    get:\n        if: !node\\int\\loaded\n            node\\int\\value := node\\@\\load()\n            node\\int\\loaded := 1\n        return: node\\int\\value\n",
           "notes_ru": "loaded отделён от value: ноль является корректным значением, а не отсутствием. Изменения хранимого holder проходят через node.",
           "notes_en": "loaded is separate from value because zero is valid. node updates the persistent holder fields.",
           "metrics": {
-            "characters": 155,
+            "characters": 135,
             "nonblank_lines": 11,
-            "utf8_bytes": 255,
-            "sha256": "5d0685634c319972513559bae2e7efc2a90380abeb81d4b7d16ed173138f7233"
+            "utf8_bytes": 230,
+            "sha256": "246be81b9a8a9d99403e7b1442563644cf3e1bd43e3057bb863bd71358fa94b1"
           }
         },
         {
@@ -1023,14 +1023,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "RangeQuery:\n    int: minimum\n    int: maximum\n    @: db\n    return: @\n    execute:\n        throws: Range\n        if: minimum > maximum\n            throw: Range()\n        return: db\\query(\"SELECT id,cents FROM account WHERE cents BETWEEN ? AND ?\" minimum maximum)\n",
+          "code": "RangeQuery:\n    int: minimum maximum\n    @: db\n    return: @\n    execute:\n        throws: Range\n        if: minimum > maximum\n            throw: Range()\n        return: db\\query(\"SELECT id,cents FROM account WHERE cents BETWEEN ? AND ?\" minimum maximum)\n",
           "notes_ru": "Поля query обычные данные; execute выполняет их интерпретацию. db.query(sql,min,max) — явный адаптер, результат — массив строк.",
           "notes_en": "Query fields are data; execute interprets them. db.query is an explicitly supplied adapter returning rows.",
           "metrics": {
-            "characters": 176,
-            "nonblank_lines": 10,
-            "utf8_bytes": 263,
-            "sha256": "dfae5bbc029cc209a0f851245c2a3a528455f4bf37f8c34234a1c0e7c2505ce0"
+            "characters": 172,
+            "nonblank_lines": 9,
+            "utf8_bytes": 254,
+            "sha256": "e36b66f9ea37fbf74f0bc1cdfa07b3ee1f59fac4a341510d5991cd7d6a2fac59"
           }
         },
         {
@@ -1087,14 +1087,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Predicates:\n    int: value\n    return: int\n    nonnegative:\n        return: value >= 0\n    below100:\n        return: value < 100\n\nSpecificationExample:\n    return: @\n    build:\n        throws: copy(@FxThrows\\adapter)\n        return: allOf(predicates := (Predicates\\nonnegative; @Predicates\\below100))\n",
+          "code": "Predicates:\n    int: value\n    return: int\n    nonnegative:\n        return: value >= 0\n    below100:\n        return: value < 100\n\nSpecificationExample:\n    return: @\n    build:\n        throws: copy(@FxThrows\\adapter)\n        return: allOf((@Predicates\\nonnegative; @Predicates\\below100))\n",
           "notes_ru": "allOf строит общий callable с фактической сигнатурой предикатов и коротким замыканием. Обход, проверка сигнатур и построение узла находятся в ядре; локального both нет. В примере используются два int-предиката, но построитель допускает произвольное конечное число совместимых предикатов. Пустому набору требуется явно переданный контракт. build не исполняет тела предикатов.",
           "notes_en": "allOf builds a callable with the predicates' actual signature and short-circuit evaluation. Traversal, signature admission and node construction belong to the core. This client uses two integer predicates, while the builder accepts any finite compatible collection; an empty collection requires an explicit contract. build does not execute predicate bodies.",
           "metrics": {
-            "characters": 218,
+            "characters": 207,
             "nonblank_lines": 12,
-            "utf8_bytes": 301,
-            "sha256": "569791fe2ef6dc590088a6df71fbbb9f7642a49a526102c8220b8e44ef677eb4"
+            "utf8_bytes": 288,
+            "sha256": "92b748e6e5673a732dfed9a793eef62a601afb189ae2cd35dfb64fb67c9fdcd4"
           }
         },
         {
@@ -1162,7 +1162,7 @@
       "scenario_en": "Retain two callable references and return a new int predicate. At each invocation evaluate the left side, then the right side only after true.",
       "expected_ru": "nonnegative both below100 даёт false,true,false для -1,50,100. При false слева счётчик правых вызовов не растёт. Повторный вызов использует сохранённые ссылки.",
       "expected_en": "nonnegative both below100 yields false,true,false for -1,50,100. A false left result does not increment a right-call counter. Repeated calls reuse the retained references.",
-      "lmx_notes_ru": "Точное текущее определение FxAllOfTypeToken, FxAllOfState, FxAllOfEngine, FxAllOf извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md).",
+      "lmx_notes_ru": "Точное текущее определение FxAllOfTypeToken, FxAllOfState, FxAllOfEngine, FxAllOf извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся.",
       "lmx_notes_en": "The exact current FxAllOfTypeToken, FxAllOfState, FxAllOfEngine, FxAllOf definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed.",
       "comparison_ru": "LMX явно строит сохраняемый граф и выбирает владельца; Python closure и C# lambda сохраняют ссылки средствами языка. Все три тела показывают собственный AND через &&/and и не вызывают готовый both. Ни SQL-expression builder, ни скрытый AST evaluator не используется. Обобщённая версия 23-Nov сохранена [отдельно](extended_comparisons/095_specification_combinator_implementation_generalized_comparision.md); она не подменяет эту узкую задачу.",
       "comparison_en": "LMX explicitly constructs the retained graph and selects its owner; Python closures and C# lambdas retain references through language facilities. All three implement their own AND using &&/and, without calling a ready both. No SQL expression builder or hidden AST evaluator is used. The wider 23-Nov contract remains in a separate comparison and does not replace this finite task.",
@@ -1172,14 +1172,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxAllOfTypeToken:\n    integer:\n        int: value\n\nFxAllOfState:\n    @: predicates := 0\n\nFxAllOfEngine:\n    @: state\n    @: frame\n    return: @\n    run:\n        throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex\n        @: activeState := state\n        @: activeFrame := frame\n        int: i := 0\n        while: i < length(activeState\\@\\predicates)\n            @: predicate := \\activeState\\predicates[i]\n            @: flag := FxApplyPlaces\\apply(predicate activeFrame)\n            if: FxSeqPredicate\\truth(flag) = 0\n                return: (0 FxRecordOperands\\record)\n            i += 1\n        return: (1 FxRecordOperands\\record)\n\nFxAllOf:\n    @: predicates\n    @: contract := 0\n    return: @\n    allOf:\n        throws: copy(@FxThrows\\adapter)\n        @: values := FxSeqRecords\\make(source := predicates)\n        @: selected := contract\n        @: integerType := FxKernel\\normalizeType(FxAllOfTypeToken\\integer[0])\n        @: policy := 0\n        if: selected = 0\n            if: length(values) = 0\n                throw: FxArity()\n            @: first := \\values[0]\n            @: info := FxKernel\\signature(first)\n            selected := FxSignatures\\make(info\\inputTypes integerType)\n            policy := FxFullPolicy\\make(first)\n        else:\n            policy := FxOwnPolicy\\make(selected)\n        @: shape := FxKernel\\signature(selected)\n        if: shape\\hasResult = 0\n            throw: FxTypeToken()\n        if: \\shape\\resultType != \\integerType\n            throw: FxTypeToken()\n        @: failures := (copy(()))\n        int: i := 0\n        while: i < length(values)\n            @: operation := \\values[i]\n            @: info := FxKernel\\signature(operation)\n            if: info\\hasResult = 0 || length(info\\inputTypes) != length(shape\\inputTypes)\n                throw: FxTypeToken()\n            if: \\info\\resultType != \\integerType\n                throw: FxTypeToken()\n            int: position := 0\n            while: position < length(shape\\inputTypes)\n                if: \\info\\inputTypes[position] != \\shape\\inputTypes[position]\n                    throw: FxTypeToken()\n                position += 1\n            failures := FxFailures\\union(failures info\\throws)\n            i += 1\n        @: state := (@: predicates := 0)\n        state\\@\\predicates := values\n        return: FxWrap\\make(selected, @FxAllOfEngine\\run, state, failures, policy)\n",
-          "notes_ru": "Точное текущее определение FxAllOfTypeToken, FxAllOfState, FxAllOfEngine, FxAllOf извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md).",
+          "code": "FxAllOfTypeToken:\n    integer:\n        int: value\n\nFxAllOfState:\n    @: predicates := 0\n\nFxAllOfEngine:\n    @: state frame\n    return: @\n    run:\n        throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex\n        @: activeState := state, activeFrame := frame\n        int: i := 0\n        while: i < length(activeState\\@\\predicates)\n            @:\n                predicate := \\activeState\\@\\predicates[i]\n                flag := FxApplyPlaces\\apply(predicate activeFrame)\n            if: FxSeqPredicate\\truth(flag) = 0\n                return: (0 FxRecordOperands\\record)\n            i += 1\n        return: (1 FxRecordOperands\\record)\n\nFxAllOf:\n    @:\n        predicates\n        contract := 0\n    return: @\n    allOf:\n        throws: copy(@FxThrows\\adapter)\n        @:\n            values := FxSeqRecords\\make(source := predicates)\n            selected := contract\n            integerType := FxKernel\\normalizeType(FxAllOfTypeToken\\integer[0])\n            policy := 0\n        if: selected = 0\n            if: length(values) = 0\n                throw: FxArity()\n            @: first := \\values[0], info := FxKernel\\signature(first)\n            selected := FxSignatures\\make(info\\inputTypes integerType)\n            policy := FxFullPolicy\\make(first)\n        else:\n            policy := FxOwnPolicy\\make(selected)\n        @: shape := FxKernel\\signature(selected)\n        if: shape\\hasResult = 0\n            throw: FxTypeToken()\n        if: \\shape\\resultType != \\integerType\n            throw: FxTypeToken()\n        @: failures := (copy(()))\n        int: i := 0\n        while: i < length(values)\n            @: operation := \\values[i], info := FxKernel\\signature(operation)\n            if: info\\hasResult = 0 || length(info\\inputTypes) != length(shape\\inputTypes)\n                throw: FxTypeToken()\n            if: \\info\\resultType != \\integerType\n                throw: FxTypeToken()\n            int: position := 0\n            while: position < length(shape\\inputTypes)\n                if: \\info\\inputTypes[position] != \\shape\\inputTypes[position]\n                    throw: FxTypeToken()\n                position += 1\n            failures := FxFailures\\union(failures info\\throws)\n            i += 1\n        @: state := (merge(@FxAllOfState, ()))\n        state\\@\\predicates := values\n        return: FxWrap\\make(selected, @FxAllOfEngine\\run, state, failures, policy)\n",
+          "notes_ru": "Точное текущее определение FxAllOfTypeToken, FxAllOfState, FxAllOfEngine, FxAllOf извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся.",
           "notes_en": "The exact current FxAllOfTypeToken, FxAllOfState, FxAllOfEngine, FxAllOf definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed.",
           "metrics": {
-            "characters": 1604,
-            "nonblank_lines": 64,
-            "utf8_bytes": 2400,
-            "sha256": "d8995a038cbb0354f0a9cd7c91b3d87af049ea9c3688bef0c406febaa33198f1"
+            "characters": 1599,
+            "nonblank_lines": 63,
+            "utf8_bytes": 2404,
+            "sha256": "172097e7689875cf5c032536961d557654ea5fee6a6af0714b3fa7972fd30aa3"
           }
         },
         {
@@ -1262,8 +1262,8 @@
       "scenario_en": "Compare distinct Money(100,840) values, then compare with Money(100,978). Currency is an integer code.",
       "expected_ru": "Первые два значения равны, третье отличается. demo кодирует эти две проверки как 10; идентичность объектов для равенства не требуется.",
       "expected_en": "The first pair is equal and the third value differs. demo encodes the two checks as 10; equality does not require object identity.",
-      "lmx_notes_ru": "`MoneyFields` выбирает сумму в центах и код валюты. Общий `equals` получает эту пару для каждого сравниваемого значения ровно один раз и сравнивает выбранные целые поля. Остальные поля Money в равенстве не участвуют.\n\nСамо отношение равенства задаётся прикладным кодом, а общий алгоритм сравнения предоставляет ядро. Метод `run` объединяет две проверки в число 10: первая пара равна, вторая различается валютой.",
-      "lmx_notes_en": "`MoneyFields` selects the amount in cents and the currency code. The shared `equals` obtains this pair once for each compared value and compares the selected integer fields. Other Money fields do not participate in equality.\n\nThe application defines which values constitute equality, while the kernel supplies the comparison algorithm. The `run` method combines the two checks into 10: the first pair is equal and the second has different currencies.",
+      "lmx_notes_ru": "Два экземпляра получают одинаковые поля из `Money`. У третьего другой код валюты. Общий `equals` сравнивает пару, выбранную `MoneyFields\\select`, поэтому вызов `Demo\\run()` даёт 10.",
+      "lmx_notes_en": "Two instances receive the same fields from `Money`. The third has a different currency code. The shared `equals` compares the pair selected by `MoneyFields\\select`, so `Demo\\run()` yields 10.",
       "comparison_ru": "Равенство определяется парой cents/currency. LMX явно выбирает эти поля, а Python dataclass и C# record предоставляют сравнение по содержимому. Независимые объекты с одинаковыми полями равны. Пример 096 отдельно показывает ручную реализацию того же сравнения.",
       "comparison_en": "Equality is determined by the cents/currency pair. LMX selects those fields explicitly; Python dataclass and C# record provide value-based equality. Independently created objects with equal fields compare equal. Example 096 separately shows a manual implementation of the same comparison.",
       "limits_ru": "Сравниваются только cents и currency двух уже допустимых Money-значений. Компоненты неизменяемы; низкоуровневая замена графовых фрагментов не является API компонента. Арифметика валют, хеширование и округление не включены. Клиент и полная реализация учитываются раздельно; типы и правила хранения языков не приравниваются.",
@@ -1272,14 +1272,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "MoneyLibrary:\n    immutable: Money:\n        int: cents := 100\n        int: currency := 840\n    Equality:\n        copy: FxPreparedOperands\n        return: int\n        equals:\n            throws: OperandArity\n            @: a := \\left\n            @: b := \\right\n            return: a\\int\\cents = b\\int\\cents && a\\int\\currency = b\\int\\currency\n\nMoneyFields:\n    @: value\n    return: @\n    select:\n        return: (value\\int\\cents; value\\int\\currency)\n\nDemo:\n    return: int\n    run:\n        throws: copy(@FxThrows\\predicate) FxRecordArity\n        @: money := MoneyLibrary\\immutable\\Money\n        @: first := (copy(money))\n        @: second := (copy(money))\n        @: third := (merge(money; immutable: (int: currency := 978)))\n        return: equals(first, second, @MoneyFields\\select) * 10 + equals(first, third, @MoneyFields\\select)\n",
-          "notes_ru": "`MoneyFields` выбирает сумму в центах и код валюты. Общий `equals` получает эту пару для каждого сравниваемого значения ровно один раз и сравнивает выбранные целые поля. Остальные поля Money в равенстве не участвуют.\n\nСамо отношение равенства задаётся прикладным кодом, а общий алгоритм сравнения предоставляет ядро. Метод `run` объединяет две проверки в число 10: первая пара равна, вторая различается валютой.",
-          "notes_en": "`MoneyFields` selects the amount in cents and the currency code. The shared `equals` obtains this pair once for each compared value and compares the selected integer fields. Other Money fields do not participate in equality.\n\nThe application defines which values constitute equality, while the kernel supplies the comparison algorithm. The `run` method combines the two checks into 10: the first pair is equal and the second has different currencies.",
+          "code": "immutable: Money:\n    int:\n        cents := 100\n        currency := 840\n\nMoneyFields:\n    @: value\n    return: @\n    select:\n        return: (value\\int\\cents; value\\int\\currency)\n\nDemo:\n    return: int\n    run:\n        throws: copy(@FxThrows\\predicate) FxRecordArity\n        @:\n            first := (copy(@Money))\n            second := (copy(@Money))\n            third := (immutable: (int: cents := 100, currency := 978))\n        return: equals(first, second, @MoneyFields\\select) * 10 + equals(first, third, @MoneyFields\\select)\n",
+          "notes_ru": "Два экземпляра получают одинаковые поля из `Money`. У третьего другой код валюты. Общий `equals` сравнивает пару, выбранную `MoneyFields\\select`, поэтому вызов `Demo\\run()` даёт 10.",
+          "notes_en": "Two instances receive the same fields from `Money`. The third has a different currency code. The shared `equals` compares the pair selected by `MoneyFields\\select`, so `Demo\\run()` yields 10.",
           "metrics": {
-            "characters": 576,
-            "nonblank_lines": 26,
-            "utf8_bytes": 832,
-            "sha256": "a8493ab9d5afc0da172b2897702feef387d9724c70bcd60db28a6d9982a99e30"
+            "characters": 368,
+            "nonblank_lines": 18,
+            "utf8_bytes": 530,
+            "sha256": "2122b90c8dbf2657c1a86e7a61a8bc387f0586406fbcaf41182fc58369af2fd6"
           }
         },
         {
@@ -1347,7 +1347,7 @@
       "scenario_en": "Store read-only cents/currency and compare both components in order. Defaults are 100/840, with alternative currency 978.",
       "expected_ru": "Два независимо созданных Money(100,840) дают true; Money(100,978) даёт false. Прямая запись в компоненты не входит в разрешённый API.",
       "expected_en": "Two independently constructed Money(100,840) values compare true; Money(100,978) compares false. Direct component mutation is not an admitted operation.",
-      "lmx_notes_ru": "Точное текущее определение FxEquals извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md).",
+      "lmx_notes_ru": "Точное текущее определение FxEquals извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся.",
       "lmx_notes_en": "The exact current FxEquals definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed.",
       "comparison_ru": "Python использует базовый immutable tuple, запрещает instance dictionary через __slots__ и предоставляет read-only properties; same написан вручную. C# использует readonly struct/get-only properties и ручной Same. LMX использует готовые immutable primitive records и ручной оператор. Вспомогательная библиотека равенства не импортируется собственной реализацией; dataclass/record equality не подменяют показанный алгоритм. Обобщённая версия 23-Nov сохранена [отдельно](extended_comparisons/096_money_value_equality_implementation_generalized_comparision.md); она не подменяет эту узкую задачу.",
       "comparison_en": "Python uses a basic immutable tuple, removes the instance dictionary with __slots__, and exposes read-only properties; same is explicit. C# uses a readonly struct/get-only properties and explicit Same. LMX uses ready immutable primitive records and an explicit operand. No ready equality helper is imported by its own implementation; dataclass/record equality does not replace the shown algorithm. The wider 23-Nov contract remains in a separate comparison and does not replace this finite task.",
@@ -1357,14 +1357,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxEquals:\n    @: first\n    @: second\n    @: projection := 0\n    @: same := 0\n    return: int\n    equals:\n        throws: copy(@FxThrows\\predicate)\n        @: heldFirst := first\n        @: heldSecond := second\n        @: heldProjection := projection\n        @: heldSame := same\n        @: a := FxProjectValue\\get(heldFirst heldProjection)\n        @: b := FxProjectValue\\get(heldSecond heldProjection)\n        return: FxValueSame\\test(a b heldSame)\n",
-          "notes_ru": "Точное текущее определение FxEquals извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md).",
+          "code": "FxEquals:\n    @:\n        first\n        second\n        projection := 0\n        same := 0\n    return: int\n    equals:\n        throws: copy(@FxThrows\\predicate)\n        @:\n            heldFirst := first\n            heldSecond := second\n            heldProjection := projection\n            heldSame := same\n            a := FxProjectValue\\get(heldFirst heldProjection)\n            b := FxProjectValue\\get(heldSecond heldProjection)\n        return: FxValueSame\\test(a b heldSame)\n",
+          "notes_ru": "Точное текущее определение FxEquals извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся.",
           "notes_en": "The exact current FxEquals definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed.",
           "metrics": {
-            "characters": 311,
-            "nonblank_lines": 15,
-            "utf8_bytes": 447,
-            "sha256": "fb719201950517f5ed0ed2c389292722543c78472abb58db9e9334a9506a8fc3"
+            "characters": 295,
+            "nonblank_lines": 17,
+            "utf8_bytes": 475,
+            "sha256": "614a7492cf876cde8aad7d877cd847084aba3262c9fee66eff0cedc66fb9bc6e"
           }
         },
         {
@@ -1451,14 +1451,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Save:\n    @: db\n    int: id\n    int: version\n    int: cents\n    execute:\n        throws: Conflict\n        if: db\\compareAndSet(id version cents) != 1\n            throw: Conflict()\n",
+          "code": "Save:\n    @: db\n    int: id version cents\n    execute:\n        throws: Conflict\n        if: db\\compareAndSet(id version cents) != 1\n            throw: Conflict()\n",
           "notes_ru": "db.compareAndSet(id,expected,cents) — один атомарный UPDATE с WHERE id/version и version=version+1; возвращает число строк. Не раздельные read/check/write.",
           "notes_en": "compareAndSet is one atomic UPDATE with id/version predicate and version increment, returning affected rows; it is not read/check/write.",
           "metrics": {
-            "characters": 112,
-            "nonblank_lines": 9,
-            "utf8_bytes": 180,
-            "sha256": "0a5b0ffdadbd3b7ed61eeba682574f58e041af5b16d5def05d6431c4ccc31334"
+            "characters": 104,
+            "nonblank_lines": 7,
+            "utf8_bytes": 162,
+            "sha256": "82b0f287efb41d4cde1edc6b7323253bb6012356f588d1be4b03e3a8786ab939"
           }
         },
         {
@@ -1515,14 +1515,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Edit:\n    @: locks\n    @: db\n    int: id\n    int: session\n    int: token\n    int: cents\n    return: int\n    acquire:\n        return: locks\\reserve(id session)\n    save:\n        return: db\\writeWithLease(id session token cents)\n    release:\n        return: locks\\release(id session token)\n",
+          "code": "Edit:\n    @: locks db\n    int: id session token cents\n    return: int\n    acquire:\n        return: locks\\reserve(id session)\n    save:\n        return: db\\writeWithLease(id session token cents)\n    release:\n        return: locks\\release(id session token)\n",
           "notes_ru": "locks.reserve/renew/release и db.writeWithLease — явные инфраструктурные порты. writeWithLease атомарно проверяет действующий lease и fencing token при записи; one Message serial lane этого не заменяет.",
           "notes_en": "locks.reserve/renew/release and db.writeWithLease are explicit infrastructure ports. writeWithLease atomically validates the live lease and fencing token; one serial Message does not replace that contract.",
           "metrics": {
-            "characters": 194,
-            "nonblank_lines": 14,
-            "utf8_bytes": 288,
-            "sha256": "f4768b606a4a3feb9cc5d0c0d61995f6281c2d138761d64c8813b14d0b7adbc0"
+            "characters": 180,
+            "nonblank_lines": 10,
+            "utf8_bytes": 254,
+            "sha256": "c1e4111f99f366714e26f40020ad197012d04f9084c18cab0fbc105015652df4"
           }
         },
         {

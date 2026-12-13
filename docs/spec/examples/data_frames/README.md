@@ -78,8 +78,7 @@ Scope:
     end: Deep
     Main:
         x := 9
-        int: ownRead := C()
-        int: outerRead := Deep\read()
+        int: ownRead := C(), outerRead := Deep\read()
         return: ownRead * 10 + outerRead
     WriteMain:
         x := 9
@@ -246,32 +245,29 @@ Counter:
 Check:
     return: @
     run:
-        int: first := Counter\run()
-        int: second := Counter\run()
+        int: first := Counter\run(), second := Counter\run()
         return: (first second Counter\int\count)
 ```
 
 ### 006_inactive_intermediate: Пропуск неактивного промежуточного DATA
 
-Вызван сразу Middle\Deep\read; Middle не исполняется и не получает фиктивную активацию ради заполнения цепочки.
+Вызов Middle\Deep\read пропускает неактивное DATA Middle. Если бы сработал инициализатор unused, метод Probe\initialize увеличил бы счётчик через node\int\evaluations.
 
 Наблюдение `Outer\run()`: ожидается [7, 0]. Deep читает 7 из живого Outer; выражение инициализации unused не исполняется. Проверка вызовов ниже отдельно требует отсутствия синтетической активации Middle.
 
 ```lmx
 Probe:
     int: evaluations := 0
-
-Initializer:
     return: int
-    run:
-        Probe\int\evaluations := Probe\int\evaluations + 1
+    initialize:
+        node\int\evaluations += 1
         return: 77
 
 Outer:
     int: value := 3
     return: @
     Middle:
-        int: unused := Initializer\run()
+        int: unused := Probe\initialize()
         Deep:
             return: int
             read:
@@ -288,7 +284,7 @@ Outer:
 
 ### 007_code_local_isolation: Локал CODE и явная передача
 
-Непомеченный локал CODE не захватывается вызываемым методом. Явная передача значения и ссылки на объект остаётся обычной. Изменяемый объект создаётся через merge(@Object, ()), поэтому запись не изменяет модель Object.
+Вызываемый метод не видит обычную локальную переменную вызывающего кода. Positive\run передаёт число в ReadArgument\read и указатель на безымянную структуру в WriteObject\write.
 
 Наблюдение `Positive\run()`: ожидается [9, 9, 7]. Вход value получает значение 9. Переданная ссылка позволяет изменить поле state\int\value в объекте.
 
@@ -301,22 +297,16 @@ ReadArgument:
     read:
         return: value
 
-Object:
-    int: value := 0
-
 WriteObject:
     @: state
-    return: int
     write:
         state\int\value := 7
-        return: state\int\value
 
 Positive:
     return: @
     run:
-        int: local := 9
-        int: received := ReadArgument\read(local)
-        @: object := (merge(@Object, ()))
+        int: local := 9, received := ReadArgument\read(local)
+        @: object := (int: value := 0)
         WriteObject\write(object)
         return: (local received object\int\value)
 
@@ -348,8 +338,9 @@ Check:
     return: @
     run:
         Model\const\int\value := 5
-        int: live := Model\inspect()
-        int: named := Model\const\int\value
+        int:
+            live := Model\inspect()
+            named := Model\const\int\value
         Model\const\int\[0]value := 9
         int: occurrence := Model\const\int\[0]value
         Model\const\int\value := 5
@@ -394,8 +385,7 @@ local
 
 ```lmx
 SharedArguments:
-    int: x := 5
-    int: y := 7
+    int: x := 5, y := 7
     return: int
     inspect:
         return: x * 10 + y
@@ -419,13 +409,13 @@ SharedArguments:
 
 Локальное присваивание меняет значение текущего вызова. Явный путь читает исходную запись.
 
-Наблюдение `CodeGraph\run()`: ожидается 95. Живой CODE-local local равен 9; readSource читает исходную запись local=5 по явному графовому пути. Это не доступ к месту приостановленного вызывающего CODE.
+Наблюдение `CodeGraph\run()`: ожидается 95. В кадре `run` у `local` значение 9. Вызов `readSource()` читает 5 по пути `CodeGraph\run\[0]int\local`. Второе вхождение `[1]int` содержит `sourceValue`.
 
 ```lmx
 CodeGraph:
     return: int
     readSource:
-        return: CodeGraph\run\int\local
+        return: CodeGraph\run\[0]int\local
     run:
         int: local := 5
         local := 9

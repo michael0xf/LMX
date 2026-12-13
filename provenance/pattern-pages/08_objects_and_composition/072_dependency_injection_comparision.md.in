@@ -14,7 +14,7 @@ Scope dependency — один client/call. Контейнер DI, автомат
 
 {{listing:LMX}}
 
-Вызов `Client\demo()`. Именованный actual read явно задаёт зависимость; это не неявное автодозаполнение и не скрытый registry.
+`Client\demo()` передаёт адрес источника первым аргументом каждого вызова `execute`. Источники возвращают 5 и 7.
 
 [Отдельный листинг](examples/lmx/072_dependency_injection.lm3)
 

@@ -12,7 +12,7 @@ NsBmpNative:
             return: callbacks
     ---
     BitmapCallbacksCallSignature :: BitmapCallbacksCall
-    @BitmapCallbacksCallSignature: bitmapCallbacks BitmapCallbacksCall\run
+    @BitmapCallbacksCallSignature: bitmapCallbacks := BitmapCallbacksCall\run
     PixelBufferCall:
         @: bitmap
         return: @uint8_t
@@ -20,11 +20,11 @@ NsBmpNative:
             return: c.more_data_bitmap_buffer(bitmap)
     ---
     PixelBufferCallSignature :: PixelBufferCall
-    @PixelBufferCallSignature: pixelBuffer PixelBufferCall\run
+    @PixelBufferCallSignature: pixelBuffer := PixelBufferCall\run
     BMP_OKCall:
         return: image\libnsbmp\bmp_result
         run:
             return: c.BMP_OK
     ---
     BMP_OKCallSignature :: BMP_OKCall
-    @BMP_OKCallSignature: BMP_OK BMP_OKCall\run
+    @BMP_OKCallSignature: BMP_OK := BMP_OKCall\run

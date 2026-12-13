@@ -9,4 +9,4 @@ CminpackNative:
             return: c.more_science_root_residual
     ---
     SquareRootResidualCallSignature :: SquareRootResidualCall
-    @SquareRootResidualCallSignature: squareRootResidual SquareRootResidualCall\run
+    @SquareRootResidualCallSignature: squareRootResidual := SquareRootResidualCall\run

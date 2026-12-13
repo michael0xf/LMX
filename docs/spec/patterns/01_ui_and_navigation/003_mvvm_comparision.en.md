@@ -14,14 +14,16 @@ One subscriber and one derived property, without XAML/DOM, subscription cleanup,
 
 ```lmx
 Screen:
-    int: shown := 0
-    int: value
+    int:
+        shown := 0
+        value
     show:
         node\int\shown := value
 
 ViewModel:
-    int: count := 0
-    int: value
+    int:
+        count := 0
+        value
     @: changed := @Screen\show
     set:
         node\int\count := value
@@ -100,7 +102,7 @@ LMX and TypeScript show one notification connection; C# uses the standard INotif
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 208 | 17 |
+| LMX | 222 | 19 |
 | TypeScript | 268 | 16 |
 | C# | 463 | 20 |
 

@@ -12,11 +12,11 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L3662) | Клиент-серверная передача пакетов, адреса соединений и токены подключения. |
-| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L18701) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
+| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L3791) | Клиент-серверная передача пакетов, адреса соединений и токены подключения. |
+| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L19306) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
 | Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L19) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
-| Dyad | [Справка](../../docs/core_catalog/bindings/systems_dyad.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L7881) | Асинхронные TCP-соединения, приём и отправка данных через события. |
-| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_enet.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L8240) | Надёжная передача пакетов по UDP и управление соединениями. |
+| Dyad | [Справка](../../docs/core_catalog/bindings/systems_dyad.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L8145) | Асинхронные TCP-соединения, приём и отправка данных через события. |
+| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_enet.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L8513) | Надёжная передача пакетов по UDP и управление соединениями. |
 
 <a id="purpose-address"></a>
 ## Адреса и разрешение имён
@@ -35,9 +35,9 @@
 | `eth_ret`, `ip_ret`, `hwaddrp`, `q`, `ip6addr` | Поиск соседа получает IP-адрес и возвращает найденные адреса через eth_ret/ip_ret или hwaddrp. Q — пакет, который lwIP ставит в очередь, пока выясняет адрес следующего узла. |
 | `dataptr`, `len`, `proto`, `proto_len`, `chksum_len`, `src_addr`, `dest_addr`, `c`, `src`, `dest` | Checksum читает len байтов dataptr либо pbuf; proto и адреса источника src/назначения dest задают pseudo-header, proto_len/chksum_len — полную и проверяемую длину в байтах. Chksum_copy копирует src в dst. ICMP c — код причины, src_addr/dest_addr — адреса сообщения. |
 
-- [`net\acd_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L21277)
+- [`net\acd_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L21900)
 
-  **Форма вызова [`acd_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L21277):**
+  **Форма вызова [`acd_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L21900):**
 
   ```lm2
   net\lwip\acd_netif_ip_addr_changed(input_netif input_old_addr input_new_addr)
@@ -45,17 +45,17 @@
 
   **Реализация C:** [acd.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=ru#line-525)
 
-  Источник: [acd.c:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=ru#line-516) · [acd.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Facd.h&lang=ru#line-100) · [Адаптер LMX: net.lm2:21269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21269)
+  Источник: [acd.c:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=ru#line-516) · [acd.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Facd.h&lang=ru#line-100) · [Адаптер LMX: net.lm2:21893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21893)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a0bb2cacd2331a24).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\ipsubnet_create`](../../docs/core_catalog/bindings/net.lm2#L702)
+- [`net\ipsubnet_create`](../../docs/core_catalog/bindings/net.lm2#L729)
 
   Создайте представление IP-подсети из адреса IP и дополнительной сетевой маски или количества bit.
 
-  **Форма вызова [`apr_ipsubnet_create`](../../docs/core_catalog/bindings/net.lm2#L702):**
+  **Форма вызова [`apr_ipsubnet_create`](../../docs/core_catalog/bindings/net.lm2#L729):**
 
   ```lm2
   net\apr\ipsubnet_create(input_ipsub input_ipstr input_mask_or_numbits input_p)
@@ -63,19 +63,19 @@
 
   **Реализация C:** [sockaddr.c:1132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-1132)
 
-  Источник: [apr_network_io.h:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-819) · [Адаптер LMX: net.lm2:690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-690) · [apr_network_io.h:827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-827) · [Адаптер LMX: net.lm2:690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-690)
+  Источник: [apr_network_io.h:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-819) · [Адаптер LMX: net.lm2:718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-718) · [apr_network_io.h:827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-827) · [Адаптер LMX: net.lm2:718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-718)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ca6dfa9394dae105).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`net\ipsubnet_test`](../../docs/core_catalog/bindings/net.lm2#L201)
+- [`net\ipsubnet_test`](../../docs/core_catalog/bindings/net.lm2#L235)
 
   Проверьте адрес IP в apr_sockaddr_t на соответствие предварительно созданному представлению IP-подсети.
 
   **Результат:** ненулевое значение, если адрес socket находится внутри подсети, 0 в противном случае
 
-  **Форма вызова [`apr_ipsubnet_test`](../../docs/core_catalog/bindings/net.lm2#L201):**
+  **Форма вызова [`apr_ipsubnet_test`](../../docs/core_catalog/bindings/net.lm2#L235):**
 
   ```lm2
   net\apr\ipsubnet_test(input_ipsub input_sa)
@@ -83,17 +83,17 @@
 
   **Реализация C:** [sockaddr.c:1198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-1198)
 
-  Источник: [apr_network_io.h:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-832) · [Адаптер LMX: net.lm2:192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-192) · [apr_network_io.h:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-839) · [Адаптер LMX: net.lm2:192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-192)
+  Источник: [apr_network_io.h:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-832) · [Адаптер LMX: net.lm2:226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-226) · [apr_network_io.h:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-839) · [Адаптер LMX: net.lm2:226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-226)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_401e2c0c4bc33c57).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`net\parse_addr_port`](../../docs/core_catalog/bindings/net.lm2#L846)
+- [`net\parse_addr_port`](../../docs/core_catalog/bindings/net.lm2#L870)
 
   Проанализируйте имя хоста/адрес IP с идентификатором области и портом.
 
-  **Форма вызова [`apr_parse_addr_port`](../../docs/core_catalog/bindings/net.lm2#L846):**
+  **Форма вызова [`apr_parse_addr_port`](../../docs/core_catalog/bindings/net.lm2#L870):**
 
   ```lm2
   net\apr\parse_addr_port(input_addr input_scope_id input_port input_str input_p)
@@ -115,17 +115,17 @@
 
   **Реализация C:** [sockaddr.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-250)
 
-  Источник: [apr_network_io.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-483) · [Адаптер LMX: net.lm2:829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-829) · [apr_network_io.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-513) · [Адаптер LMX: net.lm2:829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-829)
+  Источник: [apr_network_io.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-483) · [Адаптер LMX: net.lm2:854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-854) · [apr_network_io.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-513) · [Адаптер LMX: net.lm2:854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-854)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3560b40ebcad44fd).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`net\sockaddr_equal`](../../docs/core_catalog/bindings/net.lm2#L871)
+- [`net\sockaddr_equal`](../../docs/core_catalog/bindings/net.lm2#L894)
 
   Посмотрите, эквивалентны ли address IP в двух address socket APR. Имеется соответствующая логика для сравнения address IPv6, сопоставленных с IPv4, с address IPv4.
 
-  **Форма вызова [`apr_sockaddr_equal`](../../docs/core_catalog/bindings/net.lm2#L871):**
+  **Форма вызова [`apr_sockaddr_equal`](../../docs/core_catalog/bindings/net.lm2#L894):**
 
   ```lm2
   net\apr\sockaddr_equal(input_addr1 input_addr2)
@@ -140,17 +140,17 @@
 
   **Реализация C:** [sockaddr.c:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-949)
 
-  Источник: [apr_network_io.h:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-781) · [Адаптер LMX: net.lm2:862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-862) · [apr_network_io.h:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-791) · [Адаптер LMX: net.lm2:862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-862)
+  Источник: [apr_network_io.h:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-781) · [Адаптер LMX: net.lm2:886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-886) · [apr_network_io.h:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-791) · [Адаптер LMX: net.lm2:886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-886)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_58e672ff480f8f50).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сокет (программный интерфейс)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BA%D0%B5%D1%82_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D1%8B%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`net\sockaddr_info_copy`](../../docs/core_catalog/bindings/net.lm2#L759)
+- [`net\sockaddr_info_copy`](../../docs/core_catalog/bindings/net.lm2#L786)
 
   Скопируйте apr_sockaddr_t src в dst в пуле p.
 
-  **Форма вызова [`apr_sockaddr_info_copy`](../../docs/core_catalog/bindings/net.lm2#L759):**
+  **Форма вызова [`apr_sockaddr_info_copy`](../../docs/core_catalog/bindings/net.lm2#L786):**
 
   ```lm2
   net\apr\sockaddr_info_copy(input_dst input_src input_p)
@@ -158,17 +158,17 @@
 
   **Реализация C:** [sockaddr.c:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-705)
 
-  Источник: [apr_network_io.h:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-434) · [Адаптер LMX: net.lm2:749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-749) · [apr_network_io.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-440) · [Адаптер LMX: net.lm2:749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-749)
+  Источник: [apr_network_io.h:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-434) · [Адаптер LMX: net.lm2:776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-776) · [apr_network_io.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-440) · [Адаптер LMX: net.lm2:776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-776)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d80d960e9f0a04e5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сокет (программный интерфейс)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BA%D0%B5%D1%82_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D1%8B%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`net\sockaddr_info_get`](../../docs/core_catalog/bindings/net.lm2#L744)
+- [`net\sockaddr_info_get`](../../docs/core_catalog/bindings/net.lm2#L771)
 
   Создайте apr_sockaddr_t из имени хоста, семейства адресов и порта.
 
-  **Форма вызова [`apr_sockaddr_info_get`](../../docs/core_catalog/bindings/net.lm2#L744):**
+  **Форма вызова [`apr_sockaddr_info_get`](../../docs/core_catalog/bindings/net.lm2#L771):**
 
   ```lm2
   net\apr\sockaddr_info_get(input_sa input_hostname input_family input_port input_flags input_p)
@@ -176,17 +176,17 @@
 
   **Реализация C:** [sockaddr.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-644)
 
-  Источник: [apr_network_io.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-403) · [Адаптер LMX: net.lm2:723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-723) · [apr_network_io.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-427) · [Адаптер LMX: net.lm2:723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-723)
+  Источник: [apr_network_io.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-403) · [Адаптер LMX: net.lm2:750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-750) · [apr_network_io.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-427) · [Адаптер LMX: net.lm2:750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-750)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_96ed36c6d182b4f9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сокет (программный интерфейс)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BA%D0%B5%D1%82_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D1%8B%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`net\sockaddr_ip_get`](../../docs/core_catalog/bindings/net.lm2#L808)
+- [`net\sockaddr_ip_get`](../../docs/core_catalog/bindings/net.lm2#L833)
 
   Верните адрес IP (в format числовой string адреса) в адресе socket APR. APR выделит storage для адресной string IP из пула apr_sockaddr_t.
 
-  **Форма вызова [`apr_sockaddr_ip_get`](../../docs/core_catalog/bindings/net.lm2#L808):**
+  **Форма вызова [`apr_sockaddr_ip_get`](../../docs/core_catalog/bindings/net.lm2#L833):**
 
   ```lm2
   net\apr\sockaddr_ip_get(input_addr input_sockaddr)
@@ -194,17 +194,17 @@
 
   **Реализация C:** [sockaddr.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-173)
 
-  Источник: [apr_network_io.h:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-763) · [Адаптер LMX: net.lm2:799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-799) · [apr_network_io.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-770) · [Адаптер LMX: net.lm2:799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-799)
+  Источник: [apr_network_io.h:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-763) · [Адаптер LMX: net.lm2:824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-824) · [apr_network_io.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-770) · [Адаптер LMX: net.lm2:824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-824)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3f1678c992562b53).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сокет (программный интерфейс)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BA%D0%B5%D1%82_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D1%8B%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`net\sockaddr_ip_getbuf`](../../docs/core_catalog/bindings/net.lm2#L634)
+- [`net\sockaddr_ip_getbuf`](../../docs/core_catalog/bindings/net.lm2#L662)
 
   Запишите адрес IP (в format числовой string адреса) адреса socket APR `sockaddr` в buffer `buf` (размера `buflen`).
 
-  **Форма вызова [`apr_sockaddr_ip_getbuf`](../../docs/core_catalog/bindings/net.lm2#L634):**
+  **Форма вызова [`apr_sockaddr_ip_getbuf`](../../docs/core_catalog/bindings/net.lm2#L662):**
 
   ```lm2
   net\apr\sockaddr_ip_getbuf(input_buf input_buflen input_sockaddr)
@@ -212,17 +212,17 @@
 
   **Реализация C:** [sockaddr.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-118)
 
-  Источник: [apr_network_io.h:773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-773) · [Адаптер LMX: net.lm2:623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-623) · [apr_network_io.h:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-778) · [Адаптер LMX: net.lm2:623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-623)
+  Источник: [apr_network_io.h:773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-773) · [Адаптер LMX: net.lm2:651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-651) · [apr_network_io.h:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-778) · [Адаптер LMX: net.lm2:651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-651)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_6e3e8e77c218b581).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сокет (программный интерфейс)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BA%D0%B5%D1%82_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D1%8B%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`net\sockaddr_is_wildcard`](../../docs/core_catalog/bindings/net.lm2#L882)
+- [`net\sockaddr_is_wildcard`](../../docs/core_catalog/bindings/net.lm2#L905)
 
   Посмотрите, относится ли адрес IP в адресе socket APR к подстановочному адресу для семейства протоколов (например, INADDR_ANY для IPv4).
 
-  **Форма вызова [`apr_sockaddr_is_wildcard`](../../docs/core_catalog/bindings/net.lm2#L882):**
+  **Форма вызова [`apr_sockaddr_is_wildcard`](../../docs/core_catalog/bindings/net.lm2#L905):**
 
   ```lm2
   net\apr\sockaddr_is_wildcard(input_addr)
@@ -234,8 +234,7 @@
   Сохраним ответ `sockaddr_is_wildcard` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0
-  int: flag := net\apr\sockaddr_is_wildcard(addr)
+  int: matches := 0, flag := net\apr\sockaddr_is_wildcard(addr)
   if: flag
       matches += 1
   ```
@@ -251,19 +250,19 @@
 
   **Реализация C:** [sockaddr.c:968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-968)
 
-  Источник: [apr_network_io.h:794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-794) · [Адаптер LMX: net.lm2:875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-875) · [apr_network_io.h:802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-802) · [Адаптер LMX: net.lm2:875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-875)
+  Источник: [apr_network_io.h:794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-794) · [Адаптер LMX: net.lm2:898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-898) · [apr_network_io.h:802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-802) · [Адаптер LMX: net.lm2:898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-898)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_97abe7954c805e0b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сокет (программный интерфейс)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BA%D0%B5%D1%82_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D1%8B%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`net\sockaddr_zone_get`](../../docs/core_catalog/bindings/net.lm2#L670)
+- [`net\sockaddr_zone_get`](../../docs/core_catalog/bindings/net.lm2#L698)
 
   Получите зону object локального адреса канала IPv6. И имя, и идентификатор могут быть NULL; в случае ошибок они не изменяются, если они не NULL.
 
   **Результат:** Возвращает APR_EBADIP для socket, отличного от IPv6, или socket без установленного идентификатора зоны, или другой ошибки, если интерфейс не может быть сопоставлен с именем.
 
-  **Форма вызова [`apr_sockaddr_zone_get`](../../docs/core_catalog/bindings/net.lm2#L670):**
+  **Форма вызова [`apr_sockaddr_zone_get`](../../docs/core_catalog/bindings/net.lm2#L698):**
 
   ```lm2
   net\apr\sockaddr_zone_get(input_sa input_name input_id input_p)
@@ -271,19 +270,19 @@
 
   **Реализация C:** [sockaddr.c:1270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-1270)
 
-  Источник: [apr_network_io.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-455) · [Адаптер LMX: net.lm2:655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-655) · [apr_network_io.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-466) · [Адаптер LMX: net.lm2:655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-655)
+  Источник: [apr_network_io.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-455) · [Адаптер LMX: net.lm2:683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-683) · [apr_network_io.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-466) · [Адаптер LMX: net.lm2:683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-683)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ec8295c4ee12c188).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сокет (программный интерфейс)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BA%D0%B5%D1%82_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D1%8B%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`net\sockaddr_zone_set`](../../docs/core_catalog/bindings/net.lm2#L215)
+- [`net\sockaddr_zone_set`](../../docs/core_catalog/bindings/net.lm2#L249)
 
   Установите зону object локального адреса канала IPv6.
 
   **Результат:** Возвращает APR_EBADIP для socket, отличного от IPv6, или адреса IPv6, который не является локальным для канала.
 
-  **Форма вызова [`apr_sockaddr_zone_set`](../../docs/core_catalog/bindings/net.lm2#L215):**
+  **Форма вызова [`apr_sockaddr_zone_set`](../../docs/core_catalog/bindings/net.lm2#L249):**
 
   ```lm2
   net\apr\sockaddr_zone_set(input_sa input_zone_id)
@@ -291,17 +290,17 @@
 
   **Реализация C:** [sockaddr.c:1234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-1234)
 
-  Источник: [apr_network_io.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-444) · [Адаптер LMX: net.lm2:206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-206) · [apr_network_io.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-451) · [Адаптер LMX: net.lm2:206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-206)
+  Источник: [apr_network_io.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-444) · [Адаптер LMX: net.lm2:240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-240) · [apr_network_io.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-451) · [Адаптер LMX: net.lm2:240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-240)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_472d2d2a84f1dbdf).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сокет (программный интерфейс)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BA%D0%B5%D1%82_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D1%8B%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`net\socket_addr_get`](../../docs/core_catalog/bindings/net.lm2#L718)
+- [`net\socket_addr_get`](../../docs/core_catalog/bindings/net.lm2#L745)
 
   Вернуть адрес, связанный с socket; либо адрес, к которому socket привязан локально, либо адрес узла, к которому подключен socket.
 
-  **Форма вызова [`apr_socket_addr_get`](../../docs/core_catalog/bindings/net.lm2#L718):**
+  **Форма вызова [`apr_socket_addr_get`](../../docs/core_catalog/bindings/net.lm2#L745):**
 
   ```lm2
   net\apr\socket_addr_get(input_sa input_which input_sock)
@@ -309,20 +308,20 @@
 
   **Реализация C:** [sockaddr.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-219)
 
-  Источник: [apr_network_io.h:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-751) · [Адаптер LMX: net.lm2:707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-707) · [apr_network_io.h:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-759) · [Адаптер LMX: net.lm2:707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-707)
+  Источник: [apr_network_io.h:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-751) · [Адаптер LMX: net.lm2:734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-734) · [apr_network_io.h:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-759) · [Адаптер LMX: net.lm2:734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-734)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3953c4beeffce1a6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сокет (программный интерфейс)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BA%D0%B5%D1%82_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D1%8B%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`net\autoip_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L24313)
+- [`net\autoip_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L24919)
 
   проверьте, предоставил ли AutoIP netif->ip_addr
 
   **Результат:** 1, если AutoIP предоставил netif->ip_addr (в противном случае укажите BOUND),
   0
 
-  **Форма вызова [`autoip_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L24313):**
+  **Форма вызова [`autoip_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L24919):**
 
   ```lm2
   net\lwip\autoip_supplied_address(input_netif)
@@ -330,39 +329,39 @@
 
   **Реализация C:** [autoip.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=ru#line-363)
 
-  Источник: [autoip.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=ru#line-356) · [autoip.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fautoip.h&lang=ru#line-77) · [Адаптер LMX: net.lm2:24306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24306)
+  Источник: [autoip.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=ru#line-356) · [autoip.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fautoip.h&lang=ru#line-77) · [Адаптер LMX: net.lm2:24912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24912)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0973d5e144689de5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\cn_endpoint_equals`](../../docs/core_catalog/bindings/net.lm2#L3742)
+- [`net\cn_endpoint_equals`](../../docs/core_catalog/bindings/net.lm2#L3882)
 
-  **Форма вызова [`cn_endpoint_equals`](../../docs/core_catalog/bindings/net.lm2#L3742):**
+  **Форма вызова [`cn_endpoint_equals`](../../docs/core_catalog/bindings/net.lm2#L3882):**
 
   ```lm2
   net\cute_net\cn_endpoint_equals(input_a input_b)
   ```
 
-  **Реализация в заголовке:** [cute_net.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-4898) · [Адаптер LMX: net.lm2:3735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3735)
+  **Реализация в заголовке:** [cute_net.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-4898) · [Адаптер LMX: net.lm2:3876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3876)
 
-  Источник: [cute_net.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-279) · [Адаптер LMX: net.lm2:3735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3735)
+  Источник: [cute_net.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-279) · [Адаптер LMX: net.lm2:3876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3876)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_250538f5fde876c0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
-- [`net\cn_endpoint_init`](../../docs/core_catalog/bindings/net.lm2#L3967)
+- [`net\cn_endpoint_init`](../../docs/core_catalog/bindings/net.lm2#L4112)
 
-  **Форма вызова [`cn_endpoint_init`](../../docs/core_catalog/bindings/net.lm2#L3967):**
+  **Форма вызова [`cn_endpoint_init`](../../docs/core_catalog/bindings/net.lm2#L4112):**
 
   ```lm2
   net\cute_net\cn_endpoint_init(input_endpoint input_address_and_port_string)
   ```
 
-  **Реализация в заголовке:** [cute_net.h:4817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-4817) · [Адаптер LMX: net.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3960)
+  **Реализация в заголовке:** [cute_net.h:4817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-4817) · [Адаптер LMX: net.lm2:4105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4105)
 
-  Источник: [cute_net.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-277) · [Адаптер LMX: net.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3960)
+  Источник: [cute_net.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-277) · [Адаптер LMX: net.lm2:4105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4105)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_6d407134d422aa73).
 
@@ -380,9 +379,7 @@
   MoreSystemsCuteEndpoint:
       return: int
       run:
-          net\cute_net\cn_endpoint_t: first
-          net\cute_net\cn_endpoint_t: restored
-          net\cute_net\cn_endpoint_t: other
+          net\cute_net\cn_endpoint_t: first restored other
           [128]char: text
           Standard\assert(net\cute_net\cn_endpoint_init(@first "127.0.0.1:4000") = 0)
           net\cute_net\cn_endpoint_to_string(first @text[0] 128)
@@ -398,30 +395,30 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_endpoint.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_endpoint.lm3&lang=ru&ref=main#line-1)
 
-- [`net\cn_endpoint_to_string`](../../docs/core_catalog/bindings/net.lm2#L3826)
+- [`net\cn_endpoint_to_string`](../../docs/core_catalog/bindings/net.lm2#L3974)
 
-  **Форма вызова [`cn_endpoint_to_string`](../../docs/core_catalog/bindings/net.lm2#L3826):**
+  **Форма вызова [`cn_endpoint_to_string`](../../docs/core_catalog/bindings/net.lm2#L3974):**
 
   ```lm2
   net\cute_net\cn_endpoint_to_string(input_endpoint input_buffer input_buffer_size)
   ```
 
-  **Реализация в заголовке:** [cute_net.h:4858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-4858) · [Адаптер LMX: net.lm2:3818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3818)
+  **Реализация в заголовке:** [cute_net.h:4858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-4858) · [Адаптер LMX: net.lm2:3966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3966)
 
-  Источник: [cute_net.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-278) · [Адаптер LMX: net.lm2:3818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3818)
+  Источник: [cute_net.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-278) · [Адаптер LMX: net.lm2:3966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3966)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_5fe3b37bea1cc0a4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
-- [`net\dhcp_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L24017)
+- [`net\dhcp_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L24624)
 
   проверьте, предоставил ли DHCP netif->ip_addr
 
   **Результат:** 1, если DHCP предоставил netif->ip_addr (в противном случае указывается BOUND или RENEWING),
   0
 
-  **Форма вызова [`dhcp_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L24017):**
+  **Форма вызова [`dhcp_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L24624):**
 
   ```lm2
   net\lwip\dhcp_supplied_address(input_netif)
@@ -429,17 +426,17 @@
 
   **Реализация C:** [dhcp.c:2000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=ru#line-2000)
 
-  Источник: [dhcp.c:1993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=ru#line-1993) · [dhcp.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=ru#line-134) · [Адаптер LMX: net.lm2:24010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24010)
+  Источник: [dhcp.c:1993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=ru#line-1993) · [dhcp.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=ru#line-134) · [Адаптер LMX: net.lm2:24617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_93dbb5f406e9aa92).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\dns_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19325)
+- [`net\dns_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19972)
 
   **Результат:** код возврата err_t.
 
-  **Форма вызова [`dns_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19325):**
+  **Форма вызова [`dns_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19972):**
 
   ```lm2
   net\lwip\dns_gethostbyname(input_hostname input_addr input_found input_callback_arg)
@@ -447,15 +444,15 @@
 
   **Реализация C:** [dns.c:1549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-1549)
 
-  Источник: [dns.c:1528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-1528) · [dns.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=ru#line-109) · [Адаптер LMX: net.lm2:19311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19311)
+  Источник: [dns.c:1528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-1528) · [dns.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=ru#line-109) · [Адаптер LMX: net.lm2:19958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19958)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e4f7865d3416b5a8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\dns_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L19347)
+- [`net\dns_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L19994)
 
-  **Форма вызова [`dns_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L19347):**
+  **Форма вызова [`dns_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L19994):**
 
   ```lm2
   net\lwip\dns_gethostbyname_addrtype(input_hostname input_addr input_found input_callback_arg input_dns_addrtype)
@@ -463,17 +460,17 @@
 
   **Реализация C:** [dns.c:1570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-1570)
 
-  Источник: [dns.c:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-1555) · [dns.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=ru#line-111) · [Адаптер LMX: net.lm2:19330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19330)
+  Источник: [dns.c:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-1555) · [dns.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=ru#line-111) · [Адаптер LMX: net.lm2:19977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19977)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5cff9e259752b40c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\dns_init`](../../docs/core_catalog/bindings/net.lm2#L23618)
+- [`net\dns_init`](../../docs/core_catalog/bindings/net.lm2#L24224)
 
   Инициализируйте преобразователь: настройте плату UDP и настройте сервер по умолчанию (если установлен DNS_SERVER_ADDRESS).
 
-  **Форма вызова [`dns_init`](../../docs/core_catalog/bindings/net.lm2#L23618):**
+  **Форма вызова [`dns_init`](../../docs/core_catalog/bindings/net.lm2#L24224):**
 
   ```lm2
   net\lwip\dns_init()
@@ -481,17 +478,17 @@
 
   **Реализация C:** [dns.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-315)
 
-  Источник: [dns.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-310) · [dns.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=ru#line-105) · [Адаптер LMX: net.lm2:23584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23584)
+  Источник: [dns.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-310) · [dns.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=ru#line-105) · [Адаптер LMX: net.lm2:24190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24190)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f83a60215cff8134).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\dns_local_addhost`](../../docs/core_catalog/bindings/net.lm2#L19239)
+- [`net\dns_local_addhost`](../../docs/core_catalog/bindings/net.lm2#L19886)
 
   **Результат:** ERR_OK в случае успеха или ERR_MEM в случае ошибки memory.
 
-  **Форма вызова [`dns_local_addhost`](../../docs/core_catalog/bindings/net.lm2#L19239):**
+  **Форма вызова [`dns_local_addhost`](../../docs/core_catalog/bindings/net.lm2#L19886):**
 
   ```lm2
   net\lwip\dns_local_addhost(input_hostname input_addr)
@@ -499,17 +496,17 @@
 
   **Реализация C:** [dns.c:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-577)
 
-  Источник: [dns.c:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-567) · [dns.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=ru#line-121) · [Адаптер LMX: net.lm2:19231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19231)
+  Источник: [dns.c:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-567) · [dns.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=ru#line-121) · [Адаптер LMX: net.lm2:19878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19878)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c76984ec56aba2ed).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\dns_local_iterate`](../../docs/core_catalog/bindings/net.lm2#L19453)
+- [`net\dns_local_iterate`](../../docs/core_catalog/bindings/net.lm2#L20099)
 
   **Результат:** количество записей в локальном списке хостов
 
-  **Форма вызова [`dns_local_iterate`](../../docs/core_catalog/bindings/net.lm2#L19453):**
+  **Форма вызова [`dns_local_iterate`](../../docs/core_catalog/bindings/net.lm2#L20099):**
 
   ```lm2
   net\lwip\dns_local_iterate(input_iterator_fn input_iterator_arg)
@@ -517,17 +514,17 @@
 
   **Реализация C:** [dns.c:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-440)
 
-  Источник: [dns.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-431) · [dns.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=ru#line-117) · [Адаптер LMX: net.lm2:19445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19445)
+  Источник: [dns.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-431) · [dns.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=ru#line-117) · [Адаптер LMX: net.lm2:20091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20091)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d73eb5cd155531fe).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\dns_local_lookup`](../../docs/core_catalog/bindings/net.lm2#L19364)
+- [`net\dns_local_lookup`](../../docs/core_catalog/bindings/net.lm2#L20011)
 
   **Результат:** ERR_OK, если найден, ERR_ARG, если не найден.
 
-  **Форма вызова [`dns_local_lookup`](../../docs/core_catalog/bindings/net.lm2#L19364):**
+  **Форма вызова [`dns_local_lookup`](../../docs/core_catalog/bindings/net.lm2#L20011):**
 
   ```lm2
   net\lwip\dns_local_lookup(input_hostname input_addr input_dns_addrtype)
@@ -535,17 +532,17 @@
 
   **Реализация C:** [dns.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-477)
 
-  Источник: [dns.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-463) · [dns.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=ru#line-118) · [Адаптер LMX: net.lm2:19352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19352)
+  Источник: [dns.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-463) · [dns.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=ru#line-118) · [Адаптер LMX: net.lm2:19999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19999)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_8a623c2847d3d3d0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\dns_local_removehost`](../../docs/core_catalog/bindings/net.lm2#L19251)
+- [`net\dns_local_removehost`](../../docs/core_catalog/bindings/net.lm2#L19898)
 
   **Результат:** количество удаленных записей
 
-  **Форма вызова [`dns_local_removehost`](../../docs/core_catalog/bindings/net.lm2#L19251):**
+  **Форма вызова [`dns_local_removehost`](../../docs/core_catalog/bindings/net.lm2#L19898):**
 
   ```lm2
   net\lwip\dns_local_removehost(input_hostname input_addr)
@@ -553,15 +550,15 @@
 
   **Реализация C:** [dns.c:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-541)
 
-  Источник: [dns.c:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-530) · [dns.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=ru#line-120) · [Адаптер LMX: net.lm2:19243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19243)
+  Источник: [dns.c:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-530) · [dns.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=ru#line-120) · [Адаптер LMX: net.lm2:19890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19890)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_61c881fe49451eb9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\dns_setserver`](../../docs/core_catalog/bindings/net.lm2#L23334)
+- [`net\dns_setserver`](../../docs/core_catalog/bindings/net.lm2#L23918)
 
-  **Форма вызова [`dns_setserver`](../../docs/core_catalog/bindings/net.lm2#L23334):**
+  **Форма вызова [`dns_setserver`](../../docs/core_catalog/bindings/net.lm2#L23918):**
 
   ```lm2
   net\lwip\dns_setserver(input_numdns input_dnsserver)
@@ -569,17 +566,17 @@
 
   **Реализация C:** [dns.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-361)
 
-  Источник: [dns.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-353) · [dns.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=ru#line-107) · [Адаптер LMX: net.lm2:23328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23328)
+  Источник: [dns.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-353) · [dns.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=ru#line-107) · [Адаптер LMX: net.lm2:23912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23912)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c4338fdbe8a7070d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\dns_tmr`](../../docs/core_catalog/bindings/net.lm2#L23625)
+- [`net\dns_tmr`](../../docs/core_catalog/bindings/net.lm2#L24231)
 
   Таймер клиента преобразователя DNS обрабатывает повторные попытки и timeout и должен вызываться каждые миллисекунды DNS_TMR_INTERVAL (по умолчанию каждую секунду).
 
-  **Форма вызова [`dns_tmr`](../../docs/core_catalog/bindings/net.lm2#L23625):**
+  **Форма вызова [`dns_tmr`](../../docs/core_catalog/bindings/net.lm2#L24231):**
 
   ```lm2
   net\lwip\dns_tmr()
@@ -587,13 +584,13 @@
 
   **Реализация C:** [dns.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-395)
 
-  Источник: [dns.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-390) · [dns.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=ru#line-106) · [Адаптер LMX: net.lm2:23584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23584)
+  Источник: [dns.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-390) · [dns.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=ru#line-106) · [Адаптер LMX: net.lm2:24190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24190)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5c79c682a6d16b91).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\dyad_getAddress`](../../docs/core_catalog/bindings/net.lm2#L8136)
+- [`net\dyad_getAddress`](../../docs/core_catalog/bindings/net.lm2#L8407)
 
   **Фрагмент исходного примера:**
 
@@ -615,7 +612,7 @@
 
   Для сервера нужен свободный порт TCP 8000. Примеры путей запроса — `/`, `/date`, `/count` и `/ip`. Лицензия примера — MIT.
 
-  **Форма вызова [`dyad_getAddress`](../../docs/core_catalog/bindings/net.lm2#L8136):**
+  **Форма вызова [`dyad_getAddress`](../../docs/core_catalog/bindings/net.lm2#L8407):**
 
   ```lm2
   net\dyad\dyad_getAddress(input_stream)
@@ -623,19 +620,19 @@
 
   **Реализация C:** [dyad.c:1134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1134)
 
-  Источник: [dyad.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-96) · [Адаптер LMX: net.lm2:8130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8130) · [httpserv.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fhttpserv.c&lang=ru#line-17)
+  Источник: [dyad.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-96) · [Адаптер LMX: net.lm2:8401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8401) · [httpserv.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fhttpserv.c&lang=ru#line-17)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_dyad.ru.md#method-capi_9017edee0747072a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: dyad.h:96 (dyad: dyad_getAddress)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-96) · [Адаптер LMX: net.lm2:8130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8130)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходник C: dyad.h:96 (dyad: dyad_getAddress)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-96) · [Адаптер LMX: net.lm2:8401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8401)
 
-- [`net\enet_address_get_host`](../../docs/core_catalog/bindings/net.lm2#L9139)
+- [`net\enet_address_get_host`](../../docs/core_catalog/bindings/net.lm2#L9453)
 
   Пытается выполнить обратный поиск field хоста в parameter адреса.
 
   **Результат:** имя хоста, заканчивающееся нулем, в hostName в случае успеха 0 в случае успеха < 0 в случае неудачи
 
-  **Форма вызова [`enet_address_get_host`](../../docs/core_catalog/bindings/net.lm2#L9139):**
+  **Форма вызова [`enet_address_get_host`](../../docs/core_catalog/bindings/net.lm2#L9453):**
 
   ```lm2
   net\enet\enet_address_get_host(input_address input_hostName input_nameLength)
@@ -643,19 +640,19 @@
 
   **Реализация C — варианты исходников:** [unix.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-192) · [win32.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-121)
 
-  Источник: [enet.h:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-550) · [Адаптер LMX: net.lm2:9128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9128) · [enet.h:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-558) · [Адаптер LMX: net.lm2:9128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9128)
+  Источник: [enet.h:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-550) · [Адаптер LMX: net.lm2:9442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9442) · [enet.h:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-558) · [Адаптер LMX: net.lm2:9442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9442)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_19318b3d400c50b3).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: enet.h:558 (enet: enet_address_get_host)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-558) · [Адаптер LMX: net.lm2:9128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9128)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: enet.h:558 (enet: enet_address_get_host)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-558) · [Адаптер LMX: net.lm2:9442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9442)
 
-- [`net\enet_address_get_host_ip`](../../docs/core_catalog/bindings/net.lm2#L9148)
+- [`net\enet_address_get_host_ip`](../../docs/core_catalog/bindings/net.lm2#L9462)
 
   Предоставляет печатную форму адреса IP, указанного в parameter адреса.
 
   **Результат:** имя хоста, заканчивающееся нулем, в hostName в случае успеха 0 в случае успеха < 0 в случае неудачи
 
-  **Форма вызова [`enet_address_get_host_ip`](../../docs/core_catalog/bindings/net.lm2#L9148):**
+  **Форма вызова [`enet_address_get_host_ip`](../../docs/core_catalog/bindings/net.lm2#L9462):**
 
   ```lm2
   net\enet\enet_address_get_host_ip(input_address input_hostName input_nameLength)
@@ -663,19 +660,19 @@
 
   **Реализация C — варианты исходников:** [unix.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-172) · [win32.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-105)
 
-  Источник: [enet.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-540) · [Адаптер LMX: net.lm2:9128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9128) · [enet.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-548) · [Адаптер LMX: net.lm2:9128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9128)
+  Источник: [enet.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-540) · [Адаптер LMX: net.lm2:9442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9442) · [enet.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-548) · [Адаптер LMX: net.lm2:9442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9442)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_1eef69c015e6b309).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: enet.h:548 (enet: enet_address_get_host_ip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-548) · [Адаптер LMX: net.lm2:9128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9128)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: enet.h:548 (enet: enet_address_get_host_ip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-548) · [Адаптер LMX: net.lm2:9442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9442)
 
-- [`net\enet_address_set_host`](../../docs/core_catalog/bindings/net.lm2#L8759)
+- [`net\enet_address_set_host`](../../docs/core_catalog/bindings/net.lm2#L9078)
 
   Пытается разрешить хост, указанный в parameter hostName, и в случае успеха устанавливает field хоста в parameter адреса.
 
   **Результат:** 0 в случае успеха < 0 в случае сбоя адрес данного hostName в адресе в случае успеха
 
-  **Форма вызова [`enet_address_set_host`](../../docs/core_catalog/bindings/net.lm2#L8759):**
+  **Форма вызова [`enet_address_set_host`](../../docs/core_catalog/bindings/net.lm2#L9078):**
 
   ```lm2
   net\enet\enet_address_set_host(input_address input_hostName)
@@ -683,19 +680,19 @@
 
   **Реализация C — варианты исходников:** [unix.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-117) · [win32.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-90)
 
-  Источник: [enet.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-530) · [Адаптер LMX: net.lm2:8749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8749) · [enet.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-538) · [Адаптер LMX: net.lm2:8749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8749)
+  Источник: [enet.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-530) · [Адаптер LMX: net.lm2:9068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9068) · [enet.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-538) · [Адаптер LMX: net.lm2:9068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9068)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_d6f0944f0ff4b699).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: enet.h:538 (enet: enet_address_set_host)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-538) · [Адаптер LMX: net.lm2:8749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8749)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: enet.h:538 (enet: enet_address_set_host)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-538) · [Адаптер LMX: net.lm2:9068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9068)
 
-- [`net\enet_address_set_host_ip`](../../docs/core_catalog/bindings/net.lm2#L8768)
+- [`net\enet_address_set_host_ip`](../../docs/core_catalog/bindings/net.lm2#L9087)
 
   Пытается проанализировать печатную форму адреса IP в parameter hostName и в случае успеха устанавливает field хоста в parameter адреса.
 
   **Результат:** 0 в случае успеха < 0 в случае сбоя адрес данного hostName в адресе в случае успеха
 
-  **Форма вызова [`enet_address_set_host_ip`](../../docs/core_catalog/bindings/net.lm2#L8768):**
+  **Форма вызова [`enet_address_set_host_ip`](../../docs/core_catalog/bindings/net.lm2#L9087):**
 
   ```lm2
   net\enet\enet_address_set_host_ip(input_address input_hostName)
@@ -703,15 +700,15 @@
 
   **Реализация C — варианты исходников:** [unix.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-104) · [win32.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-64)
 
-  Источник: [enet.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-520) · [Адаптер LMX: net.lm2:8749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8749) · [enet.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-528) · [Адаптер LMX: net.lm2:8749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8749)
+  Источник: [enet.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-520) · [Адаптер LMX: net.lm2:9068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9068) · [enet.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-528) · [Адаптер LMX: net.lm2:9068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9068)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_23884bc6b11fd201).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: enet.h:528 (enet: enet_address_set_host_ip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-528) · [Адаптер LMX: net.lm2:8749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8749)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: enet.h:528 (enet: enet_address_set_host_ip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-528) · [Адаптер LMX: net.lm2:9068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9068)
 
-- [`net\enet_socket_get_address`](../../docs/core_catalog/bindings/net.lm2#L8628)
+- [`net\enet_socket_get_address`](../../docs/core_catalog/bindings/net.lm2#L8948)
 
-  **Форма вызова [`enet_socket_get_address`](../../docs/core_catalog/bindings/net.lm2#L8628):**
+  **Форма вызова [`enet_socket_get_address`](../../docs/core_catalog/bindings/net.lm2#L8948):**
 
   ```lm2
   net\enet\enet_socket_get_address(input_arg1 input_arg2)
@@ -719,19 +716,19 @@
 
   **Реализация C — варианты исходников:** [unix.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-273) · [win32.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-168)
 
-  Источник: [enet.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-501) · [Адаптер LMX: net.lm2:8621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8621) · [unix.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-273)
+  Источник: [enet.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-501) · [Адаптер LMX: net.lm2:8941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8941) · [unix.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-273)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_ce0122f343d445d6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: enet.h:501 (enet: enet_socket_get_address)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-501) · [Адаптер LMX: net.lm2:8621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8621)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: enet.h:501 (enet: enet_socket_get_address)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-501) · [Адаптер LMX: net.lm2:8941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8941)
 
-- [`net\etharp_find_addr`](../../docs/core_catalog/bindings/net.lm2#L21171)
+- [`net\etharp_find_addr`](../../docs/core_catalog/bindings/net.lm2#L21795)
 
   Находит (стабильную) пару адресов Ethernet/IP из таблицы ARP, используя интерфейс и index адреса IP.
 
   **Результат:** index таблицы, если найден, -1 в противном случае
 
-  **Форма вызова [`etharp_find_addr`](../../docs/core_catalog/bindings/net.lm2#L21171):**
+  **Форма вызова [`etharp_find_addr`](../../docs/core_catalog/bindings/net.lm2#L21795):**
 
   ```lm2
   net\lwip\etharp_find_addr(input_netif input_ipaddr input_eth_ret input_ip_ret)
@@ -746,17 +743,17 @@
 
   **Реализация C:** [etharp.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=ru#line-584)
 
-  Источник: [etharp.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=ru#line-572) · [etharp.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=ru#line-78) · [Адаптер LMX: net.lm2:21158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21158)
+  Источник: [etharp.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=ru#line-572) · [etharp.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=ru#line-78) · [Адаптер LMX: net.lm2:21782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21782)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c3f08dbfcdbfa5b9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\icmp6_time_exceeded_with_addrs`](../../docs/core_catalog/bindings/net.lm2#L21626)
+- [`net\icmp6_time_exceeded_with_addrs`](../../docs/core_catalog/bindings/net.lm2#L22243)
 
   Отправьте packet icmpv6 «превышено время» с явными address источника и назначения.
 
-  **Форма вызова [`icmp6_time_exceeded_with_addrs`](../../docs/core_catalog/bindings/net.lm2#L21626):**
+  **Форма вызова [`icmp6_time_exceeded_with_addrs`](../../docs/core_catalog/bindings/net.lm2#L22243):**
 
   ```lm2
   net\lwip\icmp6_time_exceeded_with_addrs(input_p input_c input_src_addr input_dest_addr)
@@ -771,19 +768,19 @@
 
   **Реализация C:** [icmp6.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=ru#line-273)
 
-  Источник: [icmp6.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=ru#line-257) · [icmp6.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ficmp6.h&lang=ru#line-60) · [Адаптер LMX: net.lm2:21614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21614)
+  Источник: [icmp6.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=ru#line-257) · [icmp6.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ficmp6.h&lang=ru#line-60) · [Адаптер LMX: net.lm2:22232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22232)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_76bca386e9de63b9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\inet_chksum`](../../docs/core_catalog/bindings/net.lm2#L19440)
+- [`net\inet_chksum`](../../docs/core_catalog/bindings/net.lm2#L20086)
 
   inet_chksum:
 
   **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-  **Форма вызова [`inet_chksum`](../../docs/core_catalog/bindings/net.lm2#L19440):**
+  **Форма вызова [`inet_chksum`](../../docs/core_catalog/bindings/net.lm2#L20086):**
 
   ```lm2
   net\lwip\inet_chksum(input_dataptr input_len)
@@ -798,19 +795,19 @@
 
   **Реализация C:** [inet_chksum.c:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-555)
 
-  Источник: [inet_chksum.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-544) · [inet_chksum.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=ru#line-74) · [Адаптер LMX: net.lm2:19431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19431)
+  Источник: [inet_chksum.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-544) · [inet_chksum.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=ru#line-74) · [Адаптер LMX: net.lm2:20077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20077)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_222715dbd9a83724).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\inet_chksum_pbuf`](../../docs/core_catalog/bindings/net.lm2#L24534)
+- [`net\inet_chksum_pbuf`](../../docs/core_catalog/bindings/net.lm2#L25139)
 
   Вычислить контрольную сумму по цепочке pbufs (без псевдозаголовка, очень похоже на inet_chksum, используются только pbufs).
 
   **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-  **Форма вызова [`inet_chksum_pbuf`](../../docs/core_catalog/bindings/net.lm2#L24534):**
+  **Форма вызова [`inet_chksum_pbuf`](../../docs/core_catalog/bindings/net.lm2#L25139):**
 
   ```lm2
   net\lwip\inet_chksum_pbuf(input_p)
@@ -818,19 +815,19 @@
 
   **Реализация C:** [inet_chksum.c:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-568)
 
-  Источник: [inet_chksum.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-560) · [inet_chksum.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=ru#line-75) · [Адаптер LMX: net.lm2:24527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24527)
+  Источник: [inet_chksum.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-560) · [inet_chksum.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=ru#line-75) · [Адаптер LMX: net.lm2:25132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-25132)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_4b69b2d2b7f21107).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\inet_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L22273)
+- [`net\inet_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L22867)
 
   inet_chksum_pseudo:
 
   **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-  **Форма вызова [`inet_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L22273):**
+  **Форма вызова [`inet_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L22867):**
 
   ```lm2
   net\lwip\inet_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
@@ -846,19 +843,19 @@
 
   **Реализация C:** [inet_chksum.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-310)
 
-  Источник: [inet_chksum.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-297) · [inet_chksum.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=ru#line-81) · [Адаптер LMX: net.lm2:22258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22258)
+  Источник: [inet_chksum.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-297) · [inet_chksum.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=ru#line-81) · [Адаптер LMX: net.lm2:22853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22853)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_6821539add3ce2d7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\inet_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22336)
+- [`net\inet_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22926)
 
   inet_chksum_pseudo_partial:
 
   **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-  **Форма вызова [`inet_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22336):**
+  **Форма вызова [`inet_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22926):**
 
   ```lm2
   net\lwip\inet_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
@@ -874,19 +871,19 @@
 
   **Реализация C:** [inet_chksum.c:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-456)
 
-  Источник: [inet_chksum.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-443) · [inet_chksum.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=ru#line-83) · [Адаптер LMX: net.lm2:22319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22319)
+  Источник: [inet_chksum.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-443) · [inet_chksum.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=ru#line-83) · [Адаптер LMX: net.lm2:22911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22911)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_9ad56bd0a17e1c4e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\ip_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L22314)
+- [`net\ip_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L22906)
 
   ip_chksum_pseudo:
 
   **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-  **Форма вызова [`ip_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L22314):**
+  **Форма вызова [`ip_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L22906):**
 
   ```lm2
   net\lwip\ip_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
@@ -902,19 +899,19 @@
 
   **Реализация C:** [inet_chksum.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-379)
 
-  Источник: [inet_chksum.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-366) · [inet_chksum.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=ru#line-95) · [Адаптер LMX: net.lm2:22299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22299)
+  Источник: [inet_chksum.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-366) · [inet_chksum.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=ru#line-95) · [Адаптер LMX: net.lm2:22892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22892)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_7a55dff495418bef).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\ip_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22381)
+- [`net\ip_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22967)
 
   ip_chksum_pseudo_partial:
 
   **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-  **Форма вызова [`ip_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22381):**
+  **Форма вызова [`ip_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22967):**
 
   ```lm2
   net\lwip\ip_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
@@ -929,19 +926,19 @@
 
   **Реализация C:** [inet_chksum.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-526)
 
-  Источник: [inet_chksum.c:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-514) · [inet_chksum.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=ru#line-97) · [Адаптер LMX: net.lm2:22364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22364)
+  Источник: [inet_chksum.c:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-514) · [inet_chksum.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=ru#line-97) · [Адаптер LMX: net.lm2:22952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22952)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_6955220926bd153e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\ipaddr_addr`](../../docs/core_catalog/bindings/net.lm2#L18791)
+- [`net\ipaddr_addr`](../../docs/core_catalog/bindings/net.lm2#L19412)
 
   Для обратной совместимости
 
   **Результат:** IP-адрес в порядке сети
 
-  **Форма вызова [`ipaddr_addr`](../../docs/core_catalog/bindings/net.lm2#L18791):**
+  **Форма вызова [`ipaddr_addr`](../../docs/core_catalog/bindings/net.lm2#L19412):**
 
   ```lm2
   net\lwip\ipaddr_addr(input_cp)
@@ -957,17 +954,17 @@
 
   **Реализация C:** [ip4_addr.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-123)
 
-  Источник: [ip4_addr.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-115) · [ip4_addr.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=ru#line-210) · [Адаптер LMX: net.lm2:18784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18784)
+  Источник: [ip4_addr.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-115) · [ip4_addr.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=ru#line-210) · [Адаптер LMX: net.lm2:19405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19405)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_8c66d3294d16a594).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\ipaddr_aton`](../../docs/core_catalog/bindings/net.lm2#L19295)
+- [`net\ipaddr_aton`](../../docs/core_catalog/bindings/net.lm2#L19942)
 
   **Результат:** 1 в случае успеха, 0 в случае ошибки.
 
-  **Форма вызова [`ipaddr_aton`](../../docs/core_catalog/bindings/net.lm2#L19295):**
+  **Форма вызова [`ipaddr_aton`](../../docs/core_catalog/bindings/net.lm2#L19942):**
 
   ```lm2
   net\lwip\ipaddr_aton(input_cp input_addr)
@@ -975,17 +972,17 @@
 
   **Реализация C:** [ip.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=ru#line-123)
 
-  Источник: [ip.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=ru#line-113) · [ip_addr.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip_addr.h&lang=ru#line-265) · [Адаптер LMX: net.lm2:19287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19287)
+  Источник: [ip.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=ru#line-113) · [ip_addr.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip_addr.h&lang=ru#line-265) · [Адаптер LMX: net.lm2:19934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19934)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_9a9dfc7aa76bbcda).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\ipaddr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23994)
+- [`net\ipaddr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L24602)
 
   **Результат:** pointer на глобальный статический (!) buffer, содержащий представление ASCII адреса addr.
 
-  **Форма вызова [`ipaddr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23994):**
+  **Форма вызова [`ipaddr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L24602):**
 
   ```lm2
   net\lwip\ipaddr_ntoa(input_addr)
@@ -993,17 +990,17 @@
 
   **Реализация C:** [ip.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=ru#line-79)
 
-  Источник: [ip.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=ru#line-70) · [ip_addr.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip_addr.h&lang=ru#line-263) · [Адаптер LMX: net.lm2:23988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23988)
+  Источник: [ip.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=ru#line-70) · [ip_addr.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip_addr.h&lang=ru#line-263) · [Адаптер LMX: net.lm2:24596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24596)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_344b542a49ed64dd).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\ipaddr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L20085)
+- [`net\ipaddr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L20725)
 
   **Результат:** либо pointer на buf, который теперь содержит ASCII-представление addr, либо NULL, если buf был слишком мал.
 
-  **Форма вызова [`ipaddr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L20085):**
+  **Форма вызова [`ipaddr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L20725):**
 
   ```lm2
   net\lwip\ipaddr_ntoa_r(input_addr input_buf input_buflen)
@@ -1011,17 +1008,17 @@
 
   **Реализация C:** [ip.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=ru#line-101)
 
-  Источник: [ip.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=ru#line-91) · [ip_addr.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip_addr.h&lang=ru#line-264) · [Адаптер LMX: net.lm2:20075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20075)
+  Источник: [ip.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=ru#line-91) · [ip_addr.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip_addr.h&lang=ru#line-264) · [Адаптер LMX: net.lm2:20715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20715)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_09f3c6eb32f33055).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\lwip_chksum_copy`](../../docs/core_catalog/bindings/net.lm2#L19885)
+- [`net\lwip_chksum_copy`](../../docs/core_catalog/bindings/net.lm2#L20525)
 
   Безопасно, но медленно: сначала позвоните MEMCPY, затем позвоните LWIP_CHKSUM. В архитектурах с большими cache данные могут все еще находиться в cache при формировании контрольной суммы после копирования.
 
-  **Форма вызова [`lwip_chksum_copy`](../../docs/core_catalog/bindings/net.lm2#L19885):**
+  **Форма вызова [`lwip_chksum_copy`](../../docs/core_catalog/bindings/net.lm2#L20525):**
 
   ```lm2
   net\lwip\lwip_chksum_copy(input_dst input_src input_len)
@@ -1029,75 +1026,75 @@
 
   **Реализация C:** [inet_chksum.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-603)
 
-  Источник: [inet_chksum.c:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-598) · [inet_chksum.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=ru#line-77) · [Адаптер LMX: net.lm2:19874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19874)
+  Источник: [inet_chksum.c:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-598) · [inet_chksum.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=ru#line-77) · [Адаптер LMX: net.lm2:20514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20514)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1bf8dd8d9281e989).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\lwip_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L18809)
+- [`net\lwip_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19430)
 
-  **Форма вызова [`lwip_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L18809):**
+  **Форма вызова [`lwip_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19430):**
 
   ```lm2
   net\lwip\lwip_gethostbyname(input_name)
   ```
 
-  Источник: [netdb.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=ru#line-122) · [Адаптер LMX: net.lm2:18804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18804)
+  Источник: [netdb.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=ru#line-122) · [Адаптер LMX: net.lm2:19425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19425)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1d8db589e4f5f93e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\lwip_gethostbyname_r`](../../docs/core_catalog/bindings/net.lm2#L19397)
+- [`net\lwip_gethostbyname_r`](../../docs/core_catalog/bindings/net.lm2#L20044)
 
-  **Форма вызова [`lwip_gethostbyname_r`](../../docs/core_catalog/bindings/net.lm2#L19397):**
+  **Форма вызова [`lwip_gethostbyname_r`](../../docs/core_catalog/bindings/net.lm2#L20044):**
 
   ```lm2
   net\lwip\lwip_gethostbyname_r(input_name input_ret input_buf input_buflen input_result input_h_errnop)
   ```
 
-  Источник: [netdb.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=ru#line-123) · [Адаптер LMX: net.lm2:19382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19382)
+  Источник: [netdb.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=ru#line-123) · [Адаптер LMX: net.lm2:20029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20029)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a3b7790af57db46f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\lwip_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L19497)
+- [`net\lwip_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L20143)
 
-  **Форма вызова [`lwip_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L19497):**
+  **Форма вызова [`lwip_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L20143):**
 
   ```lm2
   net\lwip\lwip_inet_ntop(input_af input_src input_dst input_size)
   ```
 
-  Источник: [sockets.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-627) · [Адаптер LMX: net.lm2:19486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19486)
+  Источник: [sockets.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-627) · [Адаптер LMX: net.lm2:20132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20132)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b7dca365e3fd5af9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\lwip_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L19481)
+- [`net\lwip_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L20127)
 
-  **Форма вызова [`lwip_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L19481):**
+  **Форма вызова [`lwip_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L20127):**
 
   ```lm2
   net\lwip\lwip_inet_pton(input_af input_src input_dst)
   ```
 
-  Источник: [sockets.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-628) · [Адаптер LMX: net.lm2:19472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19472)
+  Источник: [sockets.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-628) · [Адаптер LMX: net.lm2:20118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20118)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a77c357e5dea907a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\nd6_get_next_hop_addr_or_queue`](../../docs/core_catalog/bindings/net.lm2#L21448)
+- [`net\nd6_get_next_hop_addr_or_queue`](../../docs/core_catalog/bindings/net.lm2#L22071)
 
   packet должен быть передан в определенный пункт назначения IPv6 на определенном интерфейсе. Проверьте, сможем ли мы найти аппаратный адрес следующего перехода, который будет использоваться для packet. Если да, сообщите аппаратный адрес вызывающему абоненту, который должен использовать его для немедленной отправки packet. В противном случае поставьте packet в очередь для последующей передачи, проверяя аппаратный адрес, если это возможно.
 
   **Результат:** - ERR_OK в случае успеха, ERR_RTE, если для packet не найден маршрут, или ERR_MEM, если нехватка memory вообще запрещает отправку packet.
 
-  **Форма вызова [`nd6_get_next_hop_addr_or_queue`](../../docs/core_catalog/bindings/net.lm2#L21448):**
+  **Форма вызова [`nd6_get_next_hop_addr_or_queue`](../../docs/core_catalog/bindings/net.lm2#L22071):**
 
   ```lm2
   net\lwip\nd6_get_next_hop_addr_or_queue(input_netif input_q input_ip6addr input_hwaddrp)
@@ -1116,59 +1113,59 @@
 
   **Реализация C:** [nd6.c:2299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=ru#line-2299)
 
-  Источник: [nd6.c:2276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=ru#line-2276) · [nd6.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnd6.h&lang=ru#line-73) · [Адаптер LMX: net.lm2:21430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21430)
+  Источник: [nd6.c:2276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=ru#line-2276) · [nd6.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnd6.h&lang=ru#line-73) · [Адаптер LMX: net.lm2:22053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22053)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_7f5410867428691d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\netconn_getaddr`](../../docs/core_catalog/bindings/net.lm2#L20724)
+- [`net\netconn_getaddr`](../../docs/core_catalog/bindings/net.lm2#L21357)
 
   Получите type сетевого подключения (в виде перечисления netconn_type).
 
-  **Форма вызова [`netconn_getaddr`](../../docs/core_catalog/bindings/net.lm2#L20724):**
+  **Форма вызова [`netconn_getaddr`](../../docs/core_catalog/bindings/net.lm2#L21357):**
 
   ```lm2
   net\lwip\netconn_getaddr(input_conn input_addr input_port input_local)
   ```
 
-  Источник: [api.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-316) · [Адаптер LMX: net.lm2:20712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20712) · [api.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-319) · [Адаптер LMX: net.lm2:20712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20712)
+  Источник: [api.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-316) · [Адаптер LMX: net.lm2:21345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21345) · [api.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-319) · [Адаптер LMX: net.lm2:21345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21345)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_ec0679517a7e4df3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\netconn_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19306)
+- [`net\netconn_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19953)
 
-  **Форма вызова [`netconn_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19306):**
+  **Форма вызова [`netconn_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19953):**
 
   ```lm2
   net\lwip\netconn_gethostbyname(input_name input_addr)
   ```
 
-  Источник: [api.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-364) · [Адаптер LMX: net.lm2:19299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19299)
+  Источник: [api.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-364) · [Адаптер LMX: net.lm2:19946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19946)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_339aae79c03bb8cd).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\netconn_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L19377)
+- [`net\netconn_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L20024)
 
-  **Форма вызова [`netconn_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L19377):**
+  **Форма вызова [`netconn_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L20024):**
 
   ```lm2
   net\lwip\netconn_gethostbyname_addrtype(input_name input_addr input_dns_addrtype)
   ```
 
-  Источник: [api.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-361) · [Адаптер LMX: net.lm2:19368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19368)
+  Источник: [api.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-361) · [Адаптер LMX: net.lm2:20015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20015)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_eaa14f0b84bae02e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\netif_add_noaddr`](../../docs/core_catalog/bindings/net.lm2#L20973)
+- [`net\netif_add_noaddr`](../../docs/core_catalog/bindings/net.lm2#L21605)
 
-  **Форма вызова [`netif_add_noaddr`](../../docs/core_catalog/bindings/net.lm2#L20973):**
+  **Форма вызова [`netif_add_noaddr`](../../docs/core_catalog/bindings/net.lm2#L21605):**
 
   ```lm2
   net\lwip\netif_add_noaddr(input_netif input_state input_init input_input)
@@ -1176,15 +1173,15 @@
 
   **Реализация C:** [netif.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-250)
 
-  Источник: [netif.h:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-431) · [Адаптер LMX: net.lm2:20962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20962)
+  Источник: [netif.h:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-431) · [Адаптер LMX: net.lm2:21594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21594)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_8f38614b7a99fd66).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Исходник C: netif.h:431 (lwip: netif_add_noaddr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-431) · [Адаптер LMX: net.lm2:20962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20962)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Исходник C: netif.h:431 (lwip: netif_add_noaddr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-431) · [Адаптер LMX: net.lm2:21594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21594)
 
-- [`net\netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L21153)
+- [`net\netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L21777)
 
-  **Форма вызова [`netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L21153):**
+  **Форма вызова [`netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L21777):**
 
   ```lm2
   net\lwip\netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
@@ -1192,15 +1189,15 @@
 
   **Реализация C:** [netif.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-681)
 
-  Источник: [netif.c:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-670) · [netif.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-437) · [Адаптер LMX: net.lm2:21143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21143)
+  Источник: [netif.c:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-670) · [netif.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-437) · [Адаптер LMX: net.lm2:21769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21769)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f65d1973a0cb9b82).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Исходник C: netif.h:437 (lwip: netif_set_addr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-437) · [Адаптер LMX: net.lm2:21143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21143)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Исходник C: netif.h:437 (lwip: netif_set_addr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-437) · [Адаптер LMX: net.lm2:21769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21769)
 
-- [`net\netif_set_ipaddr`](../../docs/core_catalog/bindings/net.lm2#L21070)
+- [`net\netif_set_ipaddr`](../../docs/core_catalog/bindings/net.lm2#L21702)
 
-  **Форма вызова [`netif_set_ipaddr`](../../docs/core_catalog/bindings/net.lm2#L21070):**
+  **Форма вызова [`netif_set_ipaddr`](../../docs/core_catalog/bindings/net.lm2#L21702):**
 
   ```lm2
   net\lwip\netif_set_ipaddr(input_netif input_ipaddr)
@@ -1215,31 +1212,31 @@
 
   **Реализация C:** [netif.c:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-523)
 
-  Источник: [netif.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-512) · [netif.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-453) · [Адаптер LMX: net.lm2:21064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21064)
+  Источник: [netif.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-512) · [netif.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-453) · [Адаптер LMX: net.lm2:21696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21696)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_9269998fdd5a4e05).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Исходник C: netif.h:453 (lwip: netif_set_ipaddr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-453) · [Адаптер LMX: net.lm2:21064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21064)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Исходник C: netif.h:453 (lwip: netif_set_ipaddr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-453) · [Адаптер LMX: net.lm2:21696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21696)
 
-- [`net\netifapi_netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L21139)
+- [`net\netifapi_netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L21765)
 
-  **Форма вызова [`netifapi_netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L21139):**
+  **Форма вызова [`netifapi_netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L21765):**
 
   ```lm2
   net\lwip\netifapi_netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
   ```
 
-  Источник: [netifapi.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=ru#line-78) · [Адаптер LMX: net.lm2:21128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21128)
+  Источник: [netifapi.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=ru#line-78) · [Адаптер LMX: net.lm2:21756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21756)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_08a0c12a16e9916c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\udp_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L24005)
+- [`net\udp_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L24612)
 
   Эта function вызывается из netif.c при изменении адреса.
 
-  **Форма вызова [`udp_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L24005):**
+  **Форма вызова [`udp_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L24612):**
 
   ```lm2
   net\lwip\udp_netif_ip_addr_changed(input_old_addr input_new_addr)
@@ -1247,7 +1244,7 @@
 
   **Реализация C:** [udp.c:1288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1288)
 
-  Источник: [udp.c:1283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1283) · [udp.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-187) · [Адаптер LMX: net.lm2:23998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23998)
+  Источник: [udp.c:1283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1283) · [udp.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=ru#line-187) · [Адаптер LMX: net.lm2:24606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24606)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_4392af4e2680d76b).
 
@@ -1269,7 +1266,7 @@ SameEndpoint:
 
 Результат 1 показывает, что адрес и порт совпали. Открывать соединение для сравнения не требуется.
 
-[`cn_endpoint_equals`](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_250538f5fde876c0) · [Исходные данные](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2#L50) · [Проверка вызова](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2#L64)
+[`cn_endpoint_equals`](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_250538f5fde876c0) · [Исходные данные](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2#L56) · [Проверка вызова](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2#L70)
 
 **Практические примеры**
 
@@ -1286,9 +1283,9 @@ SameEndpoint:
 | `nodename`, `hints`, `res`, `ai` | GetAddrInfo получает имя узла/службы и ограничения hints, возвращает список через res; FreeAddrInfo освобождает этот список ai. |
 | `numdns` | Индекс настроенного DNS-сервера, адрес которого возвращается. |
 
-- [`net\altcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L20413)
+- [`net\altcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L21049)
 
-  **Форма вызова [`altcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L20413):**
+  **Форма вызова [`altcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L21049):**
 
   ```lm2
   net\lwip\altcp_get_tcp_addrinfo(input_conn input_local input_addr input_port)
@@ -1296,17 +1293,17 @@ SameEndpoint:
 
   **Реализация C:** [altcp.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=ru#line-478)
 
-  Источник: [altcp.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=ru#line-129) · [Адаптер LMX: net.lm2:20402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20402)
+  Источник: [altcp.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=ru#line-129) · [Адаптер LMX: net.lm2:21038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21038)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2020d0728e621c37).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Исходник C: altcp.h:129 (lwip: altcp_get_tcp_addrinfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=ru#line-129) · [Адаптер LMX: net.lm2:20402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20402)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Исходник C: altcp.h:129 (lwip: altcp_get_tcp_addrinfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=ru#line-129) · [Адаптер LMX: net.lm2:21038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21038)
 
-- [`net\gethostname`](../../docs/core_catalog/bindings/net.lm2#L650)
+- [`net\gethostname`](../../docs/core_catalog/bindings/net.lm2#L678)
 
   Получить имя текущей машины. Если buffer недостаточно велик, будет возвращена ошибка.
 
-  **Форма вызова [`apr_gethostname`](../../docs/core_catalog/bindings/net.lm2#L650):**
+  **Форма вызова [`apr_gethostname`](../../docs/core_catalog/bindings/net.lm2#L678):**
 
   ```lm2
   net\apr\gethostname(input_buf input_len input_cont)
@@ -1314,17 +1311,17 @@ SameEndpoint:
 
   **Реализация C — варианты исходников:** [os2/sockopt.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockopt.c&lang=ru#line-132) · [unix/sockopt.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockopt.c&lang=ru#line-389) · [win32/sockopt.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockopt.c&lang=ru#line-289)
 
-  Источник: [apr_network_io.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-519) · [Адаптер LMX: net.lm2:639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-639) · [apr_network_io.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-527) · [Адаптер LMX: net.lm2:639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-639)
+  Источник: [apr_network_io.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-519) · [Адаптер LMX: net.lm2:667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-667) · [apr_network_io.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-527) · [Адаптер LMX: net.lm2:667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-667)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5e8566fa2a5ac576).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`net\getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L824)
+- [`net\getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L849)
 
   Найдите имя хоста по apr_sockaddr_t. Результаты могут значительно различаться на разных платформах при обработке address socket с подстановочными знаками.
 
-  **Форма вызова [`apr_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L824):**
+  **Форма вызова [`apr_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L849):**
 
   ```lm2
   net\apr\getnameinfo(input_hostname input_sa input_flags)
@@ -1332,17 +1329,17 @@ SameEndpoint:
 
   **Реализация C:** [sockaddr.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-741)
 
-  Источник: [apr_network_io.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-471) · [Адаптер LMX: net.lm2:813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-813) · [apr_network_io.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-479) · [Адаптер LMX: net.lm2:813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-813)
+  Источник: [apr_network_io.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-471) · [Адаптер LMX: net.lm2:838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-838) · [apr_network_io.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-479) · [Адаптер LMX: net.lm2:838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-838)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e2d93950766f3614).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`net\getservbyname`](../../docs/core_catalog/bindings/net.lm2#L227)
+- [`net\getservbyname`](../../docs/core_catalog/bindings/net.lm2#L261)
 
   Учитывая apr_sockaddr_t и имя службы, установите порт для службы.
 
-  **Форма вызова [`apr_getservbyname`](../../docs/core_catalog/bindings/net.lm2#L227):**
+  **Форма вызова [`apr_getservbyname`](../../docs/core_catalog/bindings/net.lm2#L261):**
 
   ```lm2
   net\apr\getservbyname(input_sockaddr input_servname)
@@ -1350,17 +1347,17 @@ SameEndpoint:
 
   **Реализация C:** [sockaddr.c:871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-871)
 
-  Источник: [apr_network_io.h:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-812) · [Адаптер LMX: net.lm2:219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-219) · [apr_network_io.h:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-817) · [Адаптер LMX: net.lm2:219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-219)
+  Источник: [apr_network_io.h:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-812) · [Адаптер LMX: net.lm2:253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-253) · [apr_network_io.h:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=ru#line-817) · [Адаптер LMX: net.lm2:253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-253)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ff63549b30fa3571).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`net\dns_getserver`](../../docs/core_catalog/bindings/net.lm2#L25473)
+- [`net\dns_getserver`](../../docs/core_catalog/bindings/net.lm2#L26190)
 
   **Результат:** IP адрес индексируемого сервера DNS или "ip_addr_any", если сервер DNS не настроен.
 
-  **Форма вызова [`dns_getserver`](../../docs/core_catalog/bindings/net.lm2#L25473):**
+  **Форма вызова [`dns_getserver`](../../docs/core_catalog/bindings/net.lm2#L26190):**
 
   ```lm2
   net\lwip\dns_getserver(input_numdns)
@@ -1380,43 +1377,43 @@ SameEndpoint:
 
   **Реализация C:** [dns.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-381)
 
-  Источник: [dns.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-372) · [dns.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=ru#line-108) · [Адаптер LMX: net.lm2:25467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-25467)
+  Источник: [dns.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-372) · [dns.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=ru#line-108) · [Адаптер LMX: net.lm2:26184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26184)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_4e688b14f5cd2869).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\lwip_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L24057)
+- [`net\lwip_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L24664)
 
-  **Форма вызова [`lwip_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L24057):**
+  **Форма вызова [`lwip_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L24664):**
 
   ```lm2
   net\lwip\lwip_freeaddrinfo(input_ai)
   ```
 
-  Источник: [netdb.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=ru#line-125) · [Адаптер LMX: net.lm2:24053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24053)
+  Источник: [netdb.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=ru#line-125) · [Адаптер LMX: net.lm2:24660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24660)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c9bfdff3aee62e42).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\lwip_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L19171)
+- [`net\lwip_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L19821)
 
-  **Форма вызова [`lwip_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L19171):**
+  **Форма вызова [`lwip_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L19821):**
 
   ```lm2
   net\lwip\lwip_getaddrinfo(input_nodename input_servname input_hints input_res)
   ```
 
-  Источник: [netdb.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=ru#line-126) · [Адаптер LMX: net.lm2:19159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19159)
+  Источник: [netdb.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=ru#line-126) · [Адаптер LMX: net.lm2:19810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19810)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1ef9855c36a9876f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\tcp_tcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L22594)
+- [`net\tcp_tcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L23178)
 
-  **Форма вызова [`tcp_tcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L22594):**
+  **Форма вызова [`tcp_tcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L23178):**
 
   ```lm2
   net\lwip\tcp_tcp_get_tcp_addrinfo(input_pcb input_local input_addr input_port)
@@ -1424,7 +1421,7 @@ SameEndpoint:
 
   **Реализация C:** [tcp.c:2370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=ru#line-2370)
 
-  Источник: [tcp.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=ru#line-480) · [Адаптер LMX: net.lm2:22583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22583)
+  Источник: [tcp.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=ru#line-480) · [Адаптер LMX: net.lm2:23167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23167)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_215dd4f45f215147).
 
@@ -1440,13 +1437,13 @@ SameEndpoint:
 | `buf`, `buflen` | Выходная строка IPv4 и её ёмкость в байтах, включая завершающий NUL. |
 | `netmask`, `netif` | Netmask — проверяемая маска IPv4; netif задаёт контекст интерфейса для проверки broadcast-адреса. |
 
-- [`net\ip4_addr_isbroadcast_u32`](../../docs/core_catalog/bindings/net.lm2#L23234)
+- [`net\ip4_addr_isbroadcast_u32`](../../docs/core_catalog/bindings/net.lm2#L23818)
 
   Определите, является ли адрес широковещательным адресом на сетевом интерфейсе.
 
   **Результат:** возвращает ненулевое значение, если адрес является широковещательным адресом
 
-  **Форма вызова [`ip4_addr_isbroadcast_u32`](../../docs/core_catalog/bindings/net.lm2#L23234):**
+  **Форма вызова [`ip4_addr_isbroadcast_u32`](../../docs/core_catalog/bindings/net.lm2#L23818):**
 
   ```lm2
   net\lwip\ip4_addr_isbroadcast_u32(input_addr input_netif)
@@ -1461,19 +1458,19 @@ SameEndpoint:
 
   **Реализация C:** [ip4_addr.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-58)
 
-  Источник: [ip4_addr.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-50) · [ip4_addr.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=ru#line-150) · [Адаптер LMX: net.lm2:23225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23225)
+  Источник: [ip4_addr.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-50) · [ip4_addr.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=ru#line-150) · [Адаптер LMX: net.lm2:23809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23809)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b3727d2e819510fd).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\ip4_addr_netmask_valid`](../../docs/core_catalog/bindings/net.lm2#L25403)
+- [`net\ip4_addr_netmask_valid`](../../docs/core_catalog/bindings/net.lm2#L26118)
 
   Проверяет, действительна ли сетевая маска (начиная с единиц, затем только с нулей)
 
   **Результат:** 1, если сетевая маска действительна, 0, если нет.
 
-  **Форма вызова [`ip4_addr_netmask_valid`](../../docs/core_catalog/bindings/net.lm2#L25403):**
+  **Форма вызова [`ip4_addr_netmask_valid`](../../docs/core_catalog/bindings/net.lm2#L26118):**
 
   ```lm2
   net\lwip\ip4_addr_netmask_valid(input_netmask)
@@ -1481,19 +1478,19 @@ SameEndpoint:
 
   **Реализация C:** [ip4_addr.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-93)
 
-  Источник: [ip4_addr.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-87) · [ip4_addr.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=ru#line-163) · [Адаптер LMX: net.lm2:25396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-25396)
+  Источник: [ip4_addr.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-87) · [ip4_addr.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=ru#line-163) · [Адаптер LMX: net.lm2:26111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26111)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d07e10ad3700a329).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\ip4addr_aton`](../../docs/core_catalog/bindings/net.lm2#L19267)
+- [`net\ip4addr_aton`](../../docs/core_catalog/bindings/net.lm2#L19914)
 
   Проверьте, является ли "cp" допустимым ascii-представлением интернет-адреса, и преобразуйте его в двоичный адрес. Возвращает 1, если адрес действителен, и 0, если нет. Это заменяет inet_addr, return value которого не позволяет отличить ошибку от локального широковещательного адреса.
 
   **Результат:** 1, если cp можно преобразовать в addr, 0 в случае ошибки
 
-  **Форма вызова [`ip4addr_aton`](../../docs/core_catalog/bindings/net.lm2#L19267):**
+  **Форма вызова [`ip4addr_aton`](../../docs/core_catalog/bindings/net.lm2#L19914):**
 
   ```lm2
   net\lwip\ip4addr_aton(input_cp input_addr)
@@ -1501,7 +1498,7 @@ SameEndpoint:
 
   **Реализация C:** [ip4_addr.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-145)
 
-  Источник: [ip4_addr.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-133) · [ip4_addr.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=ru#line-214) · [Адаптер LMX: net.lm2:19256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19256)
+  Источник: [ip4_addr.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-133) · [ip4_addr.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=ru#line-214) · [Адаптер LMX: net.lm2:19903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19903)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0810ebfd7bd991e2).
 
@@ -1519,8 +1516,7 @@ SameEndpoint:
   MoreSystemsLwipIpv4Text:
       return: int
       run:
-          net\lwip\ip4_addr_t: address
-          net\lwip\ip4_addr_t: mask
+          net\lwip\ip4_addr_t: address mask
           [16]char: text
           Standard\assert(net\lwip\ip4addr_aton("192.0.2.25" @address))
           Standard\assert(net\lwip\ip4addr_ntoa_r(@address @text[0] 16) = @text[0])
@@ -1536,13 +1532,13 @@ SameEndpoint:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_lwip_ipv4_text.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_lwip_ipv4_text.lm3&lang=ru&ref=main#line-1)
 
-- [`net\ip4addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23855)
+- [`net\ip4addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L24467)
 
   возвращает ptr в статический buffer; не реентерабельный!
 
   **Результат:** pointer на глобальный статический (!) buffer, содержащий представление ASCII адреса addr.
 
-  **Форма вызова [`ip4addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23855):**
+  **Форма вызова [`ip4addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L24467):**
 
   ```lm2
   net\lwip\ip4addr_ntoa(input_addr)
@@ -1570,19 +1566,19 @@ SameEndpoint:
 
   **Реализация C:** [ip4_addr.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-269)
 
-  Источник: [ip4_addr.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-260) · [ip4_addr.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=ru#line-215) · [Адаптер LMX: net.lm2:23848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23848)
+  Источник: [ip4_addr.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-260) · [ip4_addr.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=ru#line-215) · [Адаптер LMX: net.lm2:24460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24460)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_02c15d2561ad512e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\ip4addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L20011)
+- [`net\ip4addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L20651)
 
   То же, что ip4addr_ntoa, но реентерабельно, поскольку используется buffer, предоставленный пользователем.
 
   **Результат:** либо pointer на buf, который теперь содержит ASCII-представление addr, либо NULL, если buf был слишком мал.
 
-  **Форма вызова [`ip4addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L20011):**
+  **Форма вызова [`ip4addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L20651):**
 
   ```lm2
   net\lwip\ip4addr_ntoa_r(input_addr input_buf input_buflen)
@@ -1590,7 +1586,7 @@ SameEndpoint:
 
   **Реализация C:** [ip4_addr.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-285)
 
-  Источник: [ip4_addr.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-275) · [ip4_addr.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=ru#line-217) · [Адаптер LMX: net.lm2:20000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20000)
+  Источник: [ip4_addr.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-275) · [ip4_addr.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=ru#line-217) · [Адаптер LMX: net.lm2:20640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20640)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_af029e02368b0c3a).
 
@@ -1611,7 +1607,7 @@ SingleAddressMask:
 
 Результат 1 означает, что маска допустима. Свободных битов адреса не осталось, поэтому маска выделяет один адрес.
 
-[`ip4_addr_netmask_valid`](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d07e10ad3700a329) · [Исходные данные](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2#L60)
+[`ip4_addr_netmask_valid`](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d07e10ad3700a329) · [Исходные данные](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2#L53) · [Проверка вызова](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2#L67)
 
 **Практические примеры**
 
@@ -1628,13 +1624,13 @@ SingleAddressMask:
 | `from_mac_48bit`, `i0`, `i1`, `i2`, `i3` | From_mac_48bit выбирает построение link-local адреса из 48-битного MAC. I0…i3 задают четыре слова IPv6-адреса при установке по частям. |
 | `p`, `proto`, `proto_len`, `chksum_len`, `src` | P содержит проверяемое сообщение; src/dest и proto формируют IPv6 pseudo-header. Proto_len — длина сообщения, chksum_len — проверяемая часть, в байтах. |
 
-- [`net\ip6_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L22294)
+- [`net\ip6_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L22887)
 
   Вычисляет контрольную сумму с помощью псевдозаголовка IPv6, используемого TCP и UDP для цепочки pbuf. Ожидается, что address IPv6 будут располагаться в сетевом byte order.
 
   **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-  **Форма вызова [`ip6_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L22294):**
+  **Форма вызова [`ip6_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L22887):**
 
   ```lm2
   net\lwip\ip6_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
@@ -1642,19 +1638,19 @@ SingleAddressMask:
 
   **Реализация C:** [inet_chksum.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-343)
 
-  Источник: [inet_chksum.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-331) · [inet_chksum.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=ru#line-88) · [Адаптер LMX: net.lm2:22278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22278)
+  Источник: [inet_chksum.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-331) · [inet_chksum.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=ru#line-88) · [Адаптер LMX: net.lm2:22872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22872)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e385a4a49b4694fc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\ip6_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22359)
+- [`net\ip6_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22947)
 
   Вычисляет контрольную сумму с помощью псевдозаголовка IPv6, используемого TCP и UDP для цепочки pbuf. Ожидается, что address IPv6 будут располагаться в сетевом byte order. Будет вычисляться только для части payload.
 
   **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
-  **Форма вызова [`ip6_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22359):**
+  **Форма вызова [`ip6_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22947):**
 
   ```lm2
   net\lwip\ip6_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
@@ -1662,17 +1658,17 @@ SingleAddressMask:
 
   **Реализация C:** [inet_chksum.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-491)
 
-  Источник: [inet_chksum.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-477) · [inet_chksum.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=ru#line-90) · [Адаптер LMX: net.lm2:22341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22341)
+  Источник: [inet_chksum.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-477) · [inet_chksum.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=ru#line-90) · [Адаптер LMX: net.lm2:22931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22931)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_ed5b1a38749aa87e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\ip6_select_source_address`](../../docs/core_catalog/bindings/net.lm2#L21217)
+- [`net\ip6_select_source_address`](../../docs/core_catalog/bindings/net.lm2#L21841)
 
   **Результат:** наиболее подходящий адрес источника или NULL, если подходящий адрес источника не найден.
 
-  **Форма вызова [`ip6_select_source_address`](../../docs/core_catalog/bindings/net.lm2#L21217):**
+  **Форма вызова [`ip6_select_source_address`](../../docs/core_catalog/bindings/net.lm2#L21841):**
 
   ```lm2
   net\lwip\ip6_select_source_address(input_netif input_dest)
@@ -1680,19 +1676,19 @@ SingleAddressMask:
 
   **Реализация C:** [ip6.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=ru#line-283)
 
-  Источник: [ip6.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=ru#line-257) · [ip6.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6.h&lang=ru#line-61) · [Адаптер LMX: net.lm2:21209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21209)
+  Источник: [ip6.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=ru#line-257) · [ip6.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6.h&lang=ru#line-61) · [Адаптер LMX: net.lm2:21833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21833)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_30e35ffc503bc459).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\ip6addr_aton`](../../docs/core_catalog/bindings/net.lm2#L19282)
+- [`net\ip6addr_aton`](../../docs/core_catalog/bindings/net.lm2#L19929)
 
   Проверьте, является ли "cp" допустимым ascii-представлением адреса IPv6, и преобразуйте его в двоичный адрес. Возвращает 1, если адрес действителен, и 0, если нет.
 
   **Результат:** 1, если cp можно преобразовать в addr, 0 в случае ошибки
 
-  **Форма вызова [`ip6addr_aton`](../../docs/core_catalog/bindings/net.lm2#L19282):**
+  **Форма вызова [`ip6addr_aton`](../../docs/core_catalog/bindings/net.lm2#L19929):**
 
   ```lm2
   net\lwip\ip6addr_aton(input_cp input_addr)
@@ -1700,19 +1696,19 @@ SingleAddressMask:
 
   **Реализация C:** [ip6_addr.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=ru#line-72)
 
-  Источник: [ip6_addr.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=ru#line-62) · [ip6_addr.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6_addr.h&lang=ru#line-359) · [Адаптер LMX: net.lm2:19272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19272)
+  Источник: [ip6_addr.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=ru#line-62) · [ip6_addr.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6_addr.h&lang=ru#line-359) · [Адаптер LMX: net.lm2:19919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19919)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_ac074ebf4a5a8a4e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\ip6addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23923)
+- [`net\ip6addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L24533)
 
   возвращает ptr в статический buffer; не реентерабельный!
 
   **Результат:** pointer на глобальный статический (!) buffer, содержащий представление ASCII адреса addr.
 
-  **Форма вызова [`ip6addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23923):**
+  **Форма вызова [`ip6addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L24533):**
 
   ```lm2
   net\lwip\ip6addr_ntoa(input_addr)
@@ -1740,19 +1736,19 @@ SingleAddressMask:
 
   **Реализация C:** [ip6_addr.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=ru#line-218)
 
-  Источник: [ip6_addr.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=ru#line-209) · [ip6_addr.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6_addr.h&lang=ru#line-360) · [Адаптер LMX: net.lm2:23916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23916)
+  Источник: [ip6_addr.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=ru#line-209) · [ip6_addr.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6_addr.h&lang=ru#line-360) · [Адаптер LMX: net.lm2:24526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24526)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fbb2e1839d1607d5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\ip6addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L20056)
+- [`net\ip6addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L20696)
 
   То же, что ipaddr_ntoa, но реентерабельно, поскольку используется buffer, предоставляемый пользователем.
 
   **Результат:** либо pointer на buf, который теперь содержит ASCII-представление addr, либо NULL, если buf был слишком мал.
 
-  **Форма вызова [`ip6addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L20056):**
+  **Форма вызова [`ip6addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L20696):**
 
   ```lm2
   net\lwip\ip6addr_ntoa_r(input_addr input_buf input_buflen)
@@ -1760,15 +1756,15 @@ SingleAddressMask:
 
   **Реализация C:** [ip6_addr.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=ru#line-234)
 
-  Источник: [ip6_addr.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=ru#line-224) · [ip6_addr.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6_addr.h&lang=ru#line-362) · [Адаптер LMX: net.lm2:20045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20045)
+  Источник: [ip6_addr.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=ru#line-224) · [ip6_addr.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6_addr.h&lang=ru#line-362) · [Адаптер LMX: net.lm2:20685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20685)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_592b33c7fe421852).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
-- [`net\netif_add_ip6_address`](../../docs/core_catalog/bindings/net.lm2#L21264)
+- [`net\netif_add_ip6_address`](../../docs/core_catalog/bindings/net.lm2#L21888)
 
-  **Форма вызова [`netif_add_ip6_address`](../../docs/core_catalog/bindings/net.lm2#L21264):**
+  **Форма вызова [`netif_add_ip6_address`](../../docs/core_catalog/bindings/net.lm2#L21888):**
 
   ```lm2
   net\lwip\netif_add_ip6_address(input_netif input_ip6addr input_chosen_idx)
@@ -1776,15 +1772,15 @@ SingleAddressMask:
 
   **Реализация C:** [netif.c:1621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1621)
 
-  Источник: [netif.c:1610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1610) · [netif.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-542) · [Адаптер LMX: net.lm2:21255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21255)
+  Источник: [netif.c:1610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1610) · [netif.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-542) · [Адаптер LMX: net.lm2:21879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21879)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_158dcf23e8be74fe).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Исходник C: netif.h:542 (lwip: netif_add_ip6_address)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-542) · [Адаптер LMX: net.lm2:21255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21255)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Исходник C: netif.h:542 (lwip: netif_add_ip6_address)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-542) · [Адаптер LMX: net.lm2:21879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21879)
 
-- [`net\netif_create_ip6_linklocal_address`](../../docs/core_catalog/bindings/net.lm2#L21520)
+- [`net\netif_create_ip6_linklocal_address`](../../docs/core_catalog/bindings/net.lm2#L22140)
 
-  **Форма вызова [`netif_create_ip6_linklocal_address`](../../docs/core_catalog/bindings/net.lm2#L21520):**
+  **Форма вызова [`netif_create_ip6_linklocal_address`](../../docs/core_catalog/bindings/net.lm2#L22140):**
 
   ```lm2
   net\lwip\netif_create_ip6_linklocal_address(input_netif input_from_mac_48bit)
@@ -1792,19 +1788,19 @@ SingleAddressMask:
 
   **Реализация C:** [netif.c:1553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1553)
 
-  Источник: [netif.c:1544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1544) · [netif.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-541) · [Адаптер LMX: net.lm2:21513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21513)
+  Источник: [netif.c:1544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1544) · [netif.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-541) · [Адаптер LMX: net.lm2:22133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22133)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_9d7272d93c0cf265).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Исходник C: netif.h:541 (lwip: netif_create_ip6_linklocal_address)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-541) · [Адаптер LMX: net.lm2:21513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21513)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Исходник C: netif.h:541 (lwip: netif_create_ip6_linklocal_address)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-541) · [Адаптер LMX: net.lm2:22133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22133)
 
-- [`net\netif_get_ip6_addr_match`](../../docs/core_catalog/bindings/net.lm2#L21250)
+- [`net\netif_get_ip6_addr_match`](../../docs/core_catalog/bindings/net.lm2#L21874)
 
   Проверяет, присутствует ли конкретный локальный адрес в netif, и возвращает его index. В зависимости от его состояния он может быть назначен или не назначен интерфейсу (согласно терминологии RFC).
 
   **Результат:** >= 0: адрес найден, это его index -1: адрес не найден в этом нетифе
 
-  **Форма вызова [`netif_get_ip6_addr_match`](../../docs/core_catalog/bindings/net.lm2#L21250):**
+  **Форма вызова [`netif_get_ip6_addr_match`](../../docs/core_catalog/bindings/net.lm2#L21874):**
 
   ```lm2
   net\lwip\netif_get_ip6_addr_match(input_netif input_ip6addr)
@@ -1819,15 +1815,15 @@ SingleAddressMask:
 
   **Реализация C:** [netif.c:1520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1520)
 
-  Источник: [netif.c:1505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1505) · [netif.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-540) · [Адаптер LMX: net.lm2:21240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21240)
+  Источник: [netif.c:1505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1505) · [netif.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-540) · [Адаптер LMX: net.lm2:21864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21864)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_7b60527f0073ecca).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Исходник C: netif.h:540 (lwip: netif_get_ip6_addr_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-540) · [Адаптер LMX: net.lm2:21240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21240)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Исходник C: netif.h:540 (lwip: netif_get_ip6_addr_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-540) · [Адаптер LMX: net.lm2:21864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21864)
 
-- [`net\netif_ip6_addr_set`](../../docs/core_catalog/bindings/net.lm2#L21461)
+- [`net\netif_ip6_addr_set`](../../docs/core_catalog/bindings/net.lm2#L22084)
 
-  **Форма вызова [`netif_ip6_addr_set`](../../docs/core_catalog/bindings/net.lm2#L21461):**
+  **Форма вызова [`netif_ip6_addr_set`](../../docs/core_catalog/bindings/net.lm2#L22084):**
 
   ```lm2
   net\lwip\netif_ip6_addr_set(input_netif input_addr_idx input_addr6)
@@ -1842,17 +1838,17 @@ SingleAddressMask:
 
   **Реализация C:** [netif.c:1370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1370)
 
-  Источник: [netif.c:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1359) · [netif.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-534) · [Адаптер LMX: net.lm2:21453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21453)
+  Источник: [netif.c:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1359) · [netif.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-534) · [Адаптер LMX: net.lm2:22076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22076)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_83bfd2befb82d702).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Исходник C: netif.h:536 (lwip: netif_ip6_addr_set)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-536) · [Адаптер LMX: net.lm2:21453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21453)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Исходник C: netif.h:536 (lwip: netif_ip6_addr_set)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-536) · [Адаптер LMX: net.lm2:22076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22076)
 
-- [`net\netif_ip6_addr_set_parts`](../../docs/core_catalog/bindings/net.lm2#L21481)
+- [`net\netif_ip6_addr_set_parts`](../../docs/core_catalog/bindings/net.lm2#L22101)
 
   Измените IPv6-адрес сетевого интерфейса (внутренняя версия 4 * u32_t)).
 
-  **Форма вызова [`netif_ip6_addr_set_parts`](../../docs/core_catalog/bindings/net.lm2#L21481):**
+  **Форма вызова [`netif_ip6_addr_set_parts`](../../docs/core_catalog/bindings/net.lm2#L22101):**
 
   ```lm2
   net\lwip\netif_ip6_addr_set_parts(input_netif input_addr_idx input_i0 input_i1 input_i2 input_i3)
@@ -1860,15 +1856,15 @@ SingleAddressMask:
 
   **Реализация C:** [netif.c:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1392)
 
-  Источник: [netif.c:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1381) · [netif.h:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-537) · [Адаптер LMX: net.lm2:21466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21466)
+  Источник: [netif.c:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1381) · [netif.h:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-537) · [Адаптер LMX: net.lm2:22089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22089)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f165209ce296f021).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Исходник C: netif.h:537 (lwip: netif_ip6_addr_set_parts)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-537) · [Адаптер LMX: net.lm2:21466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21466)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Исходник C: netif.h:537 (lwip: netif_ip6_addr_set_parts)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-537) · [Адаптер LMX: net.lm2:22089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22089)
 
-- [`net\netif_ip6_addr_set_state`](../../docs/core_catalog/bindings/net.lm2#L21508)
+- [`net\netif_ip6_addr_set_state`](../../docs/core_catalog/bindings/net.lm2#L22128)
 
-  **Форма вызова [`netif_ip6_addr_set_state`](../../docs/core_catalog/bindings/net.lm2#L21508):**
+  **Форма вызова [`netif_ip6_addr_set_state`](../../docs/core_catalog/bindings/net.lm2#L22128):**
 
   ```lm2
   net\lwip\netif_ip6_addr_set_state(input_netif input_addr_idx input_state)
@@ -1876,10 +1872,10 @@ SingleAddressMask:
 
   **Реализация C:** [netif.c:1449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1449)
 
-  Источник: [netif.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1438) · [netif.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-539) · [Адаптер LMX: net.lm2:21500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21500)
+  Источник: [netif.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1438) · [netif.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-539) · [Адаптер LMX: net.lm2:22120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22120)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_8a800cd23640b783).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Исходник C: netif.h:539 (lwip: netif_ip6_addr_set_state)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-539) · [Адаптер LMX: net.lm2:21500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-21500)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Исходник C: netif.h:539 (lwip: netif_ip6_addr_set_state)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=ru#line-539) · [Адаптер LMX: net.lm2:22120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22120)
 
 [Все группы операторов](../operators.ru.md) · [Сетевые операции](net.ru.md)

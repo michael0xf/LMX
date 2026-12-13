@@ -6,14 +6,14 @@ HeatshrinkRoundtrip:
     return: int
     run:
         []char: input := "abababababababababababababababab\0"
-        [64]uint8_t: compressed
-        [64]uint8_t: restored
+        [64]uint8_t: compressed restored
         @archive\heatshrink\heatshrink_encoder: encoder := archive\heatshrink_encoder_alloc(8, 4)
         @archive\heatshrink\heatshrink_decoder: decoder := archive\heatshrink_decoder_alloc(64, 8, 4)
-        size_t: accepted
-        size_t: produced
-        size_t: encoded := 0
-        size_t: decoded := 0
+        size_t:
+            accepted
+            produced
+            encoded := 0
+            decoded := 0
         int: finished := 0
         Standard\assert(encoder != 0 && decoder != 0)
         Standard\assert(archive\heatshrink_encoder_sink(encoder, (cast: (@uint8_t) @input[0]), 32, @accepted) = HeatshrinkNative\HSER_SINK_OK() && accepted = 32)

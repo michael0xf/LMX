@@ -35,7 +35,7 @@ P0 уже принимает все ресиверы в Expression. Поддер
 | `uncurry` | `uncurry(operation contract failures)` | default: [FxUncurry\uncurry](LMX_Fn_Receivers/src/generic_functions.lmx) |
 | `flip` | `flip(operation)` | default: [FxFlip\flip](LMX_Fn_Receivers/src/generic_functions.lmx) |
 | `compose` | `compose(outer inner)` | default: [FxCompose\compose](LMX_Fn_Receivers/src/generic_combinators.lmx) |
-| `identity` | `identity(typeToken)` | default: [FxIdentity\identity](LMX_Fn_Receivers/src/generic_combinators.lmx) |
+| `identity` | `identity(T arg)` | default: [FxIdentity\identity](LMX_Fn_Receivers/src/generic_combinators.lmx) |
 | `map` | `map(items transform)` | default: [FxMap\map](LMX_Fn_Receivers/src/collections.lmx) |
 | `filter` | `filter(items accepts)` | default: [FxFilter\filter](LMX_Fn_Receivers/src/collections.lmx) |
 | `foldl` | `foldl(items seed step)` | default: [FxFold\fold](LMX_Fn_Receivers/src/collections.lmx) |
@@ -272,7 +272,7 @@ Maybe имеет present и ссылку value; Result — ok и ссылку va
 
 ## Примеры и метрика
 
-[Функциональная группа](09_functional_computation/README.md) и [корневые примеры](examples/README.ru.md) используют этот API. Для 109 клиентских договоров опубликованы полные процедурная и функциональная LMX-формы: 96 сценариев четырёх наборов examples, четыре клиента 082–085 и девять сценариев групп 10–11. Самостоятельные реализации на контрольных языках сравниваются с LMX отдельно, а клиенты используют настоящие библиотеки или средства языка. Функциональные LMX-клиенты используют прямые имена ядра; процедурные показывают явные алгоритмы. Общие библиотечные тела и зависимости хранятся и учитываются один раз.
+[Функциональная группа](09_functional_computation/README.md) и [корневые примеры](../comparision/README.ru.md) используют этот API. Для 112 клиентских договоров опубликованы полные процедурная и функциональная LMX-формы: 99 сценариев четырёх наборов examples, четыре клиента 082–085 и девять сценариев групп 10–11. Самостоятельные реализации на контрольных языках сравниваются с LMX отдельно, а клиенты используют настоящие библиотеки или средства языка. Функциональные LMX-клиенты используют прямые имена ядра; процедурные показывают явные алгоритмы. Общие библиотечные тела и зависимости хранятся и учитываются один раз.
 
 Это исходная реализация и контракт интеграции. Часть входов ядра требует реализации по [интеграции в ядро](../kernel-implementation.en.md#receiver-kernel-integration). Статический отчёт не заменяет запуск parser/transpiler или native/interpreter.
 

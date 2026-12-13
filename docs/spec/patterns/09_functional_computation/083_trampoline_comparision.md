@@ -29,7 +29,7 @@ Steps:
             return: value
 ```
 
-[Полный исходник](examples/lmx/procedural/083_trampoline.lm3). 82 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/procedural/083_trampoline.lm3). 84 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -39,8 +39,7 @@ Trampoline:
     return: @
     Throws: copy(@partial\throws) FxCallFailure
     lib:
-        int: x
-        int: n
+        int: x n
         @: next
         f:
             throws: copy(@Throws)
@@ -62,7 +61,7 @@ Trampoline:
             return: \trampoline(evenStep(n))
 ```
 
-[Полный исходник](examples/lmx/083_trampoline.lm3). 357 непробельных символов; 26 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/083_trampoline.lm3). 353 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -105,8 +104,8 @@ object TrampolineExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | <span style="color:#176233"><u>82</u></span> | 10 |
-| LMX — функциональный | 357 | 26 |
+| LMX — процедурный | <span style="color:#176233"><u>84</u></span> | 10 |
+| LMX — функциональный | 353 | 25 |
 | Haskell | 307 | 10 |
 | Scala | 265 | 8 |
 

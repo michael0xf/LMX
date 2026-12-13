@@ -10,6 +10,11 @@ from catalog_data import owner_data
 
 
 class OwnerDataExtraction(unittest.TestCase):
+    def test_one_head_keeps_argument_order_and_initializer_boundaries(self):
+        text = 'Owner:\n    int: a b c := 1\n    @: x := f(a, b), y := "a, b"\n    return: int'
+        self.assertEqual(owner_data(text)['declared_inputs'],
+                         ['int: a', 'int: b', 'int: c := 1', '@: x := f(a, b)', '@: y := "a, b"'])
+
     def test_method_code_is_not_owner_data(self):
         text = '''Owner:
     dynamic:

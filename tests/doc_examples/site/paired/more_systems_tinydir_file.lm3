@@ -4,7 +4,7 @@ include: "../bindings/standard.lm2"
 MoreSystemsTinydirFile:
     return: int
     run:
-        @Standard\File: output Standard\fopen("report.csv" "wb")
+        @Standard\File: output := Standard\fopen("report.csv" "wb")
         Standard\assert(output != 0)
         Standard\assert(Standard\fputs("name,value\n" output) >= 0)
         Standard\assert(Standard\fclose(output) = 0)

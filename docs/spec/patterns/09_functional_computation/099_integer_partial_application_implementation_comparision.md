@@ -14,22 +14,20 @@
 
 ```lmx
 FxPartial:
-    @: operation
-    @: prefix
+    @: operation prefix
     return: @
     partial:
         throws: copy(@FxThrows\capture)
-        @: target := operation
-        @: info := FxKernel\signature(subject := target)
-        int: n := length(info\inputTypes)
-        int: k := length(prefix)
+        @: target := operation, info := FxKernel\signature(subject := target)
+        int: n := length(info\inputTypes), k := length(prefix)
         if: k > n
             throw: FxArity()
-        @: captured := FxCapturePrefix\capture(info\inputTypes prefix)
-        @: remaining := FxSlice\slice(info\inputTypes, k, n - k)
-        @: contract := FxSignatures\make(remaining info\resultType)
-        @: policy := FxPrefixPolicy\make(target captured)
-        @: emptyPayload := ()
+        @:
+            captured := FxCapturePrefix\capture(info\inputTypes prefix)
+            remaining := FxSlice\slice(info\inputTypes, k, n - k)
+            contract := FxSignatures\make(remaining info\resultType)
+            policy := FxPrefixPolicy\make(target captured)
+            emptyPayload := ()
         return: FxWrap\make(contract, @FxForwardEngine\run, emptyPayload, info\throws, policy)
 ```
 
@@ -87,7 +85,7 @@ object Partial {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — общая реализация | 497 | 18 |
+| LMX — общая реализация | 501 | 16 |
 | Haskell | 699 | 17 |
 | Scala | <span style="color:#176233"><u>263</u></span> | 7 |
 

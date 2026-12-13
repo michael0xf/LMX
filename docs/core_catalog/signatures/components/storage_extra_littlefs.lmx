@@ -4,8 +4,7 @@
 C99SignatureData_storage_extra_littlefs:
     d_40d72dee75e781069b1a:
         @BridgeAbi\Pointer: arg_c
-        u32: arg_block
-        u32: arg_off
+        u32: arg_block arg_off
         @BridgeAbi\Pointer: arg_buffer
         u32: arg_size
         return: int

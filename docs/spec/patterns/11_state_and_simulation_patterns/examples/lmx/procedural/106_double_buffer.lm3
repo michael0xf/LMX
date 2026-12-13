@@ -9,8 +9,8 @@ Evolve:
         while: tick < steps
             int: i := 0
             while: i < length(cells)
-                state\next[i] := Ring\value(state i)
+                state\@\next[i] := Ring\value(state i)
                 i += 1
             Publish\swap(state)
             tick += 1
-        return: state\current
+        return: state\@\current

@@ -1,2 +1,1 @@
-double: observed astro\erfa\eraAnpm(a)
-double: difference observed - reference
+double: observed := astro\erfa\eraAnpm(a), difference := observed - reference

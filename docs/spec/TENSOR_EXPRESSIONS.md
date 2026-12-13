@@ -181,10 +181,11 @@ DepthProbe:
     apply:
         return: depth
 
-int: x := 10
-int: both := x .(1 + 1)DepthProbe\apply 20
-int: prefix := .(2)DepthProbe\apply 20
-int: direct := DepthProbe\apply(type(x), x, 20, depth := 2)
+int:
+    x := 10
+    both := x .(1 + 1)DepthProbe\apply 20
+    prefix := .(2)DepthProbe\apply 20
+    direct := DepthProbe\apply(type(x), x, 20, depth := 2)
 ```
 
 Общий тип определяют по обычным правилам операции с учётом поданных сторон. Например, `int` с `double` даёт `double` в обоих порядках. Первый неявный аргумент `someLmx` подставляют в первый вход. Внутренний счётчик слева уже равен 1, внешний пока равен 0. Далее подставляют имеющиеся стороны с обычным приведением. Только явный модификатор добавляет последним именованный `depth := val`.
@@ -206,11 +207,12 @@ int: direct := DepthProbe\apply(type(x), x, 20, depth := 2)
 Для A и B формы `(2,2)`:
 
 ```lmx
-@: components := A * B
-@: sameComponents := A .(0)* B
-@: explicitComponents := A .(2)* B
-@: rowDots := A .(1)[*] B
-@: matrixProduct := A [*] B
+@:
+    components := A * B
+    sameComponents := A .(0)* B
+    explicitComponents := A .(2)* B
+    rowDots := A .(1)[*] B
+    matrixProduct := A [*] B
 ```
 
 Первые три формы умножают элементы. Четвёртая передаёт пары строк векторному произведению и возвращает два числа. Пятая вызывает целостное матричное произведение. `A .(1)* B` не становится скрытым row-dot и не получает повторный автоматический scalar Map; без отдельного допуска Array у базового `*` это ошибка. `A .(3)* B` для этих двумерных входов — ошибка глубины.
@@ -267,54 +269,46 @@ Frame без осей означает одно применение. Нулев
 ```lmx
 IndexDefaults:
     roles:
-        []char: left := "value"
-        []char: right := "value"
+        []char: left := "value", right := "value"
     result:
         []char: assembly := "declared"
     numeric:
         []char: order := "lexicographic"
-        int: reassociate := 0
-        int: contractFma := 0
-        int: changePrecision := 0
+        int:
+            reassociate := 0
+            contractFma := 0
+            changePrecision := 0
     laws:
-        int: associative := 0
-        int: commutative := 0
-        int: distributive := 0
+        int:
+            associative := 0
+            commutative := 0
+            distributive := 0
     effects:
-        int: repeatEvaluation := 0
-        int: skipEvaluation := 0
+        int: repeatEvaluation := 0, skipEvaluation := 0
 
 ProductProfile:
     copy(@IndexDefaults)
-    @: kernel := `*`
-    @: reduce := `+`
+    @: kernel := `*`, reduce := `+`
     accumulation:
-        []char: start := "identity"
-        []char: empty := "identity"
+        []char: start := "identity", empty := "identity"
 
 MinPlusProfile:
     copy(@IndexDefaults)
-    @: kernel := `+`
-    @: reduce := min
+    @: kernel := `+`, reduce := min
     accumulation:
-        []char: start := "first"
-        []char: empty := "error"
+        []char: start := "first", empty := "error"
 
 BooleanProductProfile:
     copy(@IndexDefaults)
-    @: kernel := `&`
-    @: reduce := `|`
+    @: kernel := `&`, reduce := `|`
     accumulation:
-        []char: start := "identity"
-        []char: empty := "identity"
+        []char: start := "identity", empty := "identity"
 
 Gf2ProductProfile:
     copy(@IndexDefaults)
-    @: kernel := `&`
-    @: reduce := `^`
+    @: kernel := `&`, reduce := `^`
     accumulation:
-        []char: start := "identity"
-        []char: empty := "identity"
+        []char: start := "identity", empty := "identity"
 ```
 
 Числовой/типовой договор выбранных `+`, `|`, `^` предоставляет identity. Если его нет, профиль не считается заполненным. В частности, `BooleanProductProfile` получает смысл Boolean-произведения для отдельных допустимых битов; для произвольных машинных слов это иной, побитовой договор.
@@ -360,8 +354,7 @@ DATA шаблона продолжает общий транспорт опер�
 MatrixActuals:
     @: left
     int: depth
-    @: right
-    @: args
+    @: right args
 ```
 
 `args` — всё, что записано после двоеточия до `]`, в том виде, в каком его построил общий парсер. Его читает один общий шаблонный метод LMX и строит конфигурацию §5.2: `axisRules` с записями `contract` (`i:j`), `match` (`i=j`) и `combine` (`i*j`), присутствующий пустой список `()`, `outputOrder` из `-> p` и именованные настройки (`reduce := min`). Отсутствие `args` и пустой список различаются, как в §5.2. Сам оператор объявляет только свой профиль (§4): `kernel`, `reduce`, `accumulation` и при необходимости остальные поля. Чтение аргументов и обход осей общие для всех матричных операторов, своего парсера и своих циклов у оператора нет.
@@ -524,15 +517,17 @@ A .(1)[*: 2:1] B
 
 ```lmx
 AccumulatorPolicy:
-    []char: start := "identity"
-    []char: empty := "identity"
-    []char: order := "lexicographic"
+    []char:
+        start := "identity"
+        empty := "identity"
+        order := "lexicographic"
     int: shareMutableState := 0
 
 FirstPolicy:
-    []char: start := "first"
-    []char: empty := "error"
-    []char: order := "lexicographic"
+    []char:
+        start := "first"
+        empty := "error"
+        order := "lexicographic"
     int: shareMutableState := 0
 ```
 
@@ -853,8 +848,7 @@ C_{ij}=\sum_{t=0}^{k-1}A_{it}B_{tj},\qquad C:(m,n).
 Вектор B означает одну колонку правых частей; временная ось длины 1 удаляется из результата. Значения не сопрягаются.
 
 ```lmx
-[2][2]double: A := [2 1; 0 3]
-[2][2]double: B := [5 8; 9 12]
+[2][2]double: A := [2 1; 0 3], B := [5 8; 9 12]
 
 return: A [\] B
 # [1 2; 3 4]
@@ -878,8 +872,7 @@ return: A [\] B
 Вектор A означает одну строку правых частей, без комплексного сопряжения.
 
 ```lmx
-[2][2]double: A := [2 7; 6 15]
-[2][2]double: B := [2 1; 0 3]
+[2][2]double: A := [2 7; 6 15], B := [2 1; 0 3]
 
 return: A [/] B
 # [1 2; 3 4]
@@ -1342,9 +1335,10 @@ LU/Cholesky и другие факторизации могут публиков
 [2][2]double: A := [2 0; 0 3]
 [2]double: B := [2 6]
 [2][2]double: C := [4 2; 3 6]
-@: factors := math\linear\lu(A)
-@: firstSolution := factors\solve(factors B)
-@: secondSolution := factors\solve(factors C)
+@:
+    factors := math\linear\lu(A)
+    firstSolution := factors\solve(factors B)
+    secondSolution := factors\solve(factors C)
 # firstSolution: [1 2]
 # secondSolution: [2 1; 1 2]
 ```
@@ -1573,26 +1567,21 @@ TypeRef продолжает обозначать тип. Параметры к�
 
 ```lmx
 ArrayViewFields:
-    @: source := 0
-    @: owner := 0
-    @: sourceRegion := 0
-    @: shape := 0
-    @: strides := 0
-    int: offset := 0
-    int: writable := 0
-    []char: addressUnit := "element"
-    []char: lifetime := "retained"
-    []char: reallocation := "reject"
+    @:
+        source := 0
+        owner := 0
+        sourceRegion := 0
+        shape := 0
+        strides := 0
+    int: offset := 0, writable := 0
+    []char:
+        addressUnit := "element"
+        lifetime := "retained"
+        reallocation := "reject"
     @: read := 0
 
 ArrayViewContext:
-    @: baseParent
-    @: source
-    @: owner
-    @: sourceRegion
-    @: shape
-    @: strides
-    @: read
+    @: baseParent source owner sourceRegion shape strides read
     int: offset := 0
     return: @
     make:
@@ -1729,14 +1718,15 @@ values[:] .: values[0:1]
 
 ```lmx
 FuseMinimum:
-    int: scalar := 1
-    int: map := 1
-    int: mapReduce := 0
-    int: contractionMap := 0
-    int: streamingWrite := 0
-    int: preserveScalarTypes := 1
-    int: preserveDemand := 1
-    int: reassociate := 0
+    int:
+        scalar := 1
+        map := 1
+        mapReduce := 0
+        contractionMap := 0
+        streamingWrite := 0
+        preserveScalarTypes := 1
+        preserveDemand := 1
+        reassociate := 0
 ```
 
 Поля фиксируют реально поддержанный набор. Установка `mapReduce` в 1 сама по себе не создаёт алгоритм: capability публикуется после подключения и проверки реализации.
@@ -1966,7 +1956,7 @@ Whole matmul после подготовки своих автоматическ
 
 | Имя, требующее сверки | Уже установленная граница |
 | --- | --- |
-| `identity` | Существующий TYPE→typed-callable договор не подменяется новым `identity(value)`; нейтраль reducer — поле/метод выбранной алгебры |
+| `identity` | `identity(T arg)` возвращает `arg` типа `T`. Нейтраль свёртки задаёт выбранная алгебра. |
 | `select` | Существующий выбор `source; indices` не переименовывается в тернарный выбор |
 | `minMax` | Выбирает обе исходные записи в порядке; не название пары «min от max» и не автоматическое переименование агрегатора extrema |
 | `rank` | Число осей Array и алгебраический `math\linear\rank` различаются договором; параметр внешнего обхода называется depth |
@@ -2067,8 +2057,7 @@ A [+: 1:0; reduce := max] B     # [9 10; 11 12]
 Полный пример для отдельных битов:
 
 ```lmx
-[2][2]int: A := [1 1; 0 1]
-[2][2]int: B := [1 0; 1 1]
+[2][2]int: A := [1 1; 0 1], B := [1 0; 1 1]
 @: booleanProduct := A [&: 1:0; reduce := `|`] B
 # [1 1; 1 1]
 @: gf2Product := A [&: 1:0; reduce := `^`] B
@@ -2121,10 +2110,8 @@ A [/: 1:0; reduce := `+`] B     # сумма скалярных A[i,k] / B[k,j]
 Пусть выбранный профиль `=` сравнивает идентичность адресуемого значения и возвращает 0/1. В этом примере сами элементы P и Q имеют ссылочный тип; равные содержимые x и y не делают их адреса одинаковыми:
 
 ```lmx
-int: x := 7
-int: y := 7
-@int: p := @x
-@int: q := @y
+int: x := 7, y := 7
+@int: p := @x, q := @y
 [3]@int: P := [p q p]
 [2]@int: Q := [q p]
 @: sameAddress := P [=: ()] Q
@@ -2572,7 +2559,7 @@ D-источники: S3–S6. Передача строки, Pattern, стру�
 | OP193 | `normalizeUnicode` | P | 1 + form | NFC/NFD/NFKC/NFKD по явной форме | Нормализация не включается тайно в equality | M над cells; не R |
 | OP194 | `hash` | P | 1 + profile/seed | Детерминированный hash выбранного представления | Согласовать equality, seed, version; hash equality не equality значений | M при чистом профиле; не R |
 
-Не добавлять `sameText`, `startsWith`, `endsWith`, `replaceText`, `splitText`: D-документация уже направляет к `matches`, `hasPrefix`, `hasSuffix`, `replace`, `split` и выбранному text-профилю. Не занимать существующее `select(source indices)` новым случайным смыслом «ternary select». `identity(typeToken)` уже создаёт typed callable T→T, а не является готовым произвольным `identity(value)`.
+Не добавлять `sameText`, `startsWith`, `endsWith`, `replaceText`, `splitText`: D-документация уже направляет к `matches`, `hasPrefix`, `hasSuffix`, `replace`, `split` и выбранному text-профилю. Не занимать существующее `select(source indices)` новым случайным смыслом «ternary select». `identity(T arg)` принимает описание типа и значение. Результат имеет тип `T`.
 
 Упорядоченное множество хранит наблюдаемый порядок. Законы абстрактного set algebra не разрешают менять этот порядок или тождественность сохранённых записей при parallel reduction. Для callback-based операций допустимость M требует чистоты именно достигнутого callback-профиля, а не только библиотечной оболочки.
 
@@ -3193,7 +3180,7 @@ GraphBLAS задаёт полезную модель «типизированн�
 | E013 | RNG | Изменяемый либо явно переданный state | Нет произвольной перестановки; counter-based профиль возможен отдельно |
 | E014 | Время, ввод-вывод, общая память | Наблюдаемые эффекты | Не обещать pure/fuse/SIMD |
 | E015 | C out-parameters, callbacks, status | Чужой ABI и владение | Нужен VALUE-адаптер/договор ошибок |
-| E016 | `identity` | Уже означает построение typed T→T callable | Не переименовывать молча в identity(value) |
+| E016 | `identity` | `identity(T arg)` возвращает значение типа `T` | У операции единичной матрицы собственный контекст |
 | E017 | `select` | Уже означает выбор по индексам | Не занимать тем же именем несогласованный ternary |
 | E018 | `bind`, `curry`, `uncurry`, композиция функций | Callable/контекст/контракты | Целая ячейка или построение метода; не автоматически scalar numeric kernel |
 

@@ -9,9 +9,7 @@ C99SignatureData_media_dr_flac:
     d_08896be2c6da41363a8c:
         return: @BridgeAbi\NativeValue
     d_099e5127265570685438:
-        @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\Pointer: arg_pNumberOut
-        @BridgeAbi\Pointer: arg_pCRCOut
+        @BridgeAbi\Pointer: arg_bs arg_pNumberOut arg_pCRCOut
         return: int
     d_107573ce75ddc8513f49:
         @BridgeAbi\Pointer: arg_bs
@@ -28,70 +26,52 @@ C99SignatureData_media_dr_flac:
         return: @BridgeAbi\NativeValue
     d_1dfb5b78346f929ac8d3:
         @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_isLastBlock
-        @BridgeAbi\Pointer: arg_blockType
-        @BridgeAbi\Pointer: arg_blockSize
+        @BridgeAbi\Pointer: arg_pUserData arg_isLastBlock arg_blockType arg_blockSize
         return: @BridgeAbi\NativeValue
     d_20750a74bee9cbddae9e:
         @BridgeAbi\Pointer: arg_pFlac
-        @BridgeAbi\NativeValue: arg_frameCount
-        @BridgeAbi\NativeValue: arg_iFirstPCMFrame
+        @BridgeAbi\NativeValue: arg_frameCount arg_iFirstPCMFrame
         @BridgeAbi\Pointer: arg_pOutputSamples
     d_20e27bc2a6bb0318f1e8:
         @BridgeAbi\Pointer: arg_bs
-        unsigned: arg_blockSize
-        unsigned: arg_subframeBitsPerSample
-        @BridgeAbi\Pointer: arg_pDecodedSamplesS32
-        @BridgeAbi\Pointer: arg_pDecodedSamplesS64
+        unsigned: arg_blockSize arg_subframeBitsPerSample
+        @BridgeAbi\Pointer: arg_pDecodedSamplesS32 arg_pDecodedSamplesS64
         return: unsigned
     d_21fcbcd30f035b73483f:
         @BridgeAbi\Pointer: arg_pFlac
         @BridgeAbi\NativeValue: arg_frameCount
         unsigned: arg_unusedBitsPerSample
-        @BridgeAbi\Pointer: arg_pInputSamples0
-        @BridgeAbi\Pointer: arg_pInputSamples1
-        @BridgeAbi\Pointer: arg_pOutputSamples
+        @BridgeAbi\Pointer: arg_pInputSamples0 arg_pInputSamples1 arg_pOutputSamples
         return: @BridgeAbi\NativeValue
     d_263b30af9556bf83cc6c:
-        @BridgeAbi\Pointer: arg_ppFile
-        @BridgeAbi\Pointer: arg_pFilePath
-        @BridgeAbi\Pointer: arg_pOpenMode
+        @BridgeAbi\Pointer: arg_ppFile arg_pFilePath arg_pOpenMode
         return: int
     d_272ecfc5e3c952807235:
-        @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\Pointer: arg_pSubframe
+        @BridgeAbi\Pointer: arg_bs arg_pSubframe
         return: unsigned
     d_2914f91c4d3e3c42e3dc:
         @BridgeAbi\Pointer: arg_bs
-        unsigned: arg_blockSize
-        unsigned: arg_bitsPerSample
+        unsigned: arg_blockSize arg_bitsPerSample
         uchar: arg_lpcOrder
-        @BridgeAbi\Pointer: arg_pDecodedSamplesS32
-        @BridgeAbi\Pointer: arg_pDecodedSamplesS64
+        @BridgeAbi\Pointer: arg_pDecodedSamplesS32 arg_pDecodedSamplesS64
         return: unsigned
     d_2b44f4efa5ec540d549c:
         @BridgeAbi\Pointer: arg_p
-        size_t: arg_szNew
-        size_t: arg_szOld
+        size_t: arg_szNew arg_szOld
         @BridgeAbi\Pointer: arg_pAllocationCallbacks
         return: @BridgeAbi\Pointer
     d_2c18651df12ccb622a4b:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pCursor
+        @BridgeAbi\Pointer: arg_pUserData arg_pCursor
         return: unsigned
     d_2d87afc42b1f876195f4:
-        unsigned: arg_crc32
-        unsigned: arg_data
+        unsigned: arg_crc32 arg_data
         return: @BridgeAbi\NativeValue
     d_2e17f171e1f32d6ad489:
         @BridgeAbi\Pointer: arg_oggbs
         return: unsigned
     d_306cd4c50bff2b7c71c8:
         unsigned: arg_blockHeader
-        @BridgeAbi\Pointer: arg_isLastBlock
-        @BridgeAbi\Pointer: arg_blockType
-        @BridgeAbi\Pointer: arg_blockSize
+        @BridgeAbi\Pointer: arg_isLastBlock arg_blockType arg_blockSize
         return: @BridgeAbi\NativeValue
     d_30a64c453766534aac60:
         @BridgeAbi\Pointer: arg_pFlac
@@ -99,24 +79,20 @@ C99SignatureData_media_dr_flac:
         return: unsigned
     d_3109c49c7f645ece019a:
         @BridgeAbi\Pointer: arg_bs
-        unsigned: arg_bitsPerSample
-        unsigned: arg_count
+        unsigned: arg_bitsPerSample arg_count
         uchar: arg_riceParam
         unsigned: arg_order
         int: arg_shift
-        @BridgeAbi\Pointer: arg_coefficients
-        @BridgeAbi\Pointer: arg_pSamplesOut
+        @BridgeAbi\Pointer: arg_coefficients arg_pSamplesOut
         return: unsigned
     d_3157c57741de3903fd37:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pBufferOut
+        @BridgeAbi\Pointer: arg_pUserData arg_pBufferOut
         size_t: arg_bytesToRead
         return: size_t
     d_3389ddb9d1f4ba5bb7bf:
         @BridgeAbi\NativeValue: arg_frameCount
         unsigned: arg_shift
-        @BridgeAbi\Pointer: arg_pInputSamples
-        @BridgeAbi\Pointer: arg_pOutputSamples
+        @BridgeAbi\Pointer: arg_pInputSamples arg_pOutputSamples
         return: @BridgeAbi\NativeValue
     d_3427689468bc1034399a:
         @BridgeAbi\Pointer: arg_bs
@@ -124,29 +100,18 @@ C99SignatureData_media_dr_flac:
         @BridgeAbi\Pointer: arg_pResult
         return: unsigned
     d_392a5c2157713bf468a0:
-        @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Callback: arg_onSeek
-        @BridgeAbi\Callback: arg_onTell
-        @BridgeAbi\Callback: arg_onMeta
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pUserDataMD
-        @BridgeAbi\Pointer: arg_pFirstFramePos
-        @BridgeAbi\Pointer: arg_pSeektablePos
-        @BridgeAbi\Pointer: arg_pSeekpointCount
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Callback: arg_onRead arg_onSeek arg_onTell arg_onMeta
+        @BridgeAbi\Pointer: arg_pUserData arg_pUserDataMD arg_pFirstFramePos arg_pSeektablePos arg_pSeekpointCount arg_pAllocationCallbacks
         return: int
     d_3b8a83277d0025dec4a3:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Pointer: arg_p arg_pAllocationCallbacks
     d_3eac69016087df23ee79:
         @BridgeAbi\Pointer: arg_bs
-        unsigned: arg_bitsPerSample
-        unsigned: arg_count
+        unsigned: arg_bitsPerSample arg_count
         uchar: arg_riceParam
         unsigned: arg_lpcOrder
         int: arg_lpcShift
-        @BridgeAbi\Pointer: arg_coefficients
-        @BridgeAbi\Pointer: arg_pSamplesOut
+        @BridgeAbi\Pointer: arg_coefficients arg_pSamplesOut
         return: unsigned
     d_3fc79b50af16c112ac92:
         @BridgeAbi\NativeValue: arg_x
@@ -159,27 +124,19 @@ C99SignatureData_media_dr_flac:
     d_42f968198ec290392c37:
         unsigned: arg_order
         int: arg_shift
-        @BridgeAbi\Pointer: arg_coefficients
-        @BridgeAbi\Pointer: arg_pDecodedSamples
+        @BridgeAbi\Pointer: arg_coefficients arg_pDecodedSamples
         return: @BridgeAbi\NativeValue
     d_436dc7ea8a3d935d8e47:
-        @BridgeAbi\Pointer: arg_pInit
-        @BridgeAbi\Pointer: arg_pInitialData
+        @BridgeAbi\Pointer: arg_pInit arg_pInitialData
         @BridgeAbi\NativeValue: arg_firstFrameSearchPos
         return: unsigned
     d_48a966ca584af45cda5d:
-        @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Callback: arg_onSeek
-        @BridgeAbi\Callback: arg_onTell
-        @BridgeAbi\Callback: arg_onMeta
+        @BridgeAbi\Callback: arg_onRead arg_onSeek arg_onTell arg_onMeta
         @BridgeAbi\NativeValue: arg_container
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pUserDataMD
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Pointer: arg_pUserData arg_pUserDataMD arg_pAllocationCallbacks
         return: @BridgeAbi\Pointer
     d_5518a1f4aa606c7794f2:
-        @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\Pointer: arg_pOffsetOut
+        @BridgeAbi\Pointer: arg_bs arg_pOffsetOut
         return: @BridgeAbi\NativeValue
     d_55b570ce89ecb2dfbd75:
         @BridgeAbi\Pointer: arg_pFlac
@@ -190,8 +147,7 @@ C99SignatureData_media_dr_flac:
         uchar: arg_riceParam
         unsigned: arg_order
         int: arg_shift
-        @BridgeAbi\Pointer: arg_coefficients
-        @BridgeAbi\Pointer: arg_pSamplesOut
+        @BridgeAbi\Pointer: arg_coefficients arg_pSamplesOut
         return: unsigned
     d_5a340ad877ae63da8453:
         @BridgeAbi\Pointer: arg_pHeader
@@ -201,8 +157,7 @@ C99SignatureData_media_dr_flac:
         @BridgeAbi\NativeValue: arg_data
         return: @BridgeAbi\NativeValue
     d_615307bee6083f24bc3c:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pMetadata
+        @BridgeAbi\Pointer: arg_pUserData arg_pMetadata
     d_619f964c07293eea3bda:
         @BridgeAbi\Pointer: arg_bs
         @BridgeAbi\NativeValue: arg_offsetFromStart
@@ -213,14 +168,10 @@ C99SignatureData_media_dr_flac:
         return: @BridgeAbi\NativeValue
     d_655b15b217fa4637fb9e:
         @BridgeAbi\Pointer: arg_bs
-        unsigned: arg_bitsPerSample
-        unsigned: arg_blockSize
-        unsigned: arg_lpcOrder
+        unsigned: arg_bitsPerSample arg_blockSize arg_lpcOrder
         int: arg_lpcShift
         unsigned: arg_lpcPrecision
-        @BridgeAbi\Pointer: arg_coefficients
-        @BridgeAbi\Pointer: arg_pDecodedSamplesS32
-        @BridgeAbi\Pointer: arg_pDecodedSamplesS64
+        @BridgeAbi\Pointer: arg_coefficients arg_pDecodedSamplesS32 arg_pDecodedSamplesS64
         return: unsigned
     d_67fb7768c6662bf54f6c:
         ushort: arg_n
@@ -235,8 +186,7 @@ C99SignatureData_media_dr_flac:
         return: @BridgeAbi\NativeValue
     d_6e290f44ec0b443c9eaa:
         @BridgeAbi\Pointer: arg_oggbs
-        @BridgeAbi\NativeValue: arg_offset
-        @BridgeAbi\NativeValue: arg_origin
+        @BridgeAbi\NativeValue: arg_offset arg_origin
         return: unsigned
     d_6ec5ded23cae5210776a:
         ushort: arg_crc
@@ -245,19 +195,15 @@ C99SignatureData_media_dr_flac:
         return: @BridgeAbi\NativeValue
     d_6ef5b488cc43a0bec296:
         @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pStreamInfo
+        @BridgeAbi\Pointer: arg_pUserData arg_pStreamInfo
         return: unsigned
     d_71c08e7de98b45fba3d0:
         @BridgeAbi\Pointer: arg_pFlac
-        @BridgeAbi\NativeValue: arg_targetByte
-        @BridgeAbi\NativeValue: arg_rangeLo
-        @BridgeAbi\NativeValue: arg_rangeHi
+        @BridgeAbi\NativeValue: arg_targetByte arg_rangeLo arg_rangeHi
         @BridgeAbi\Pointer: arg_pLastSuccessfulSeekOffset
         return: unsigned
     d_73327402bc4bee339c67:
-        @BridgeAbi\Pointer: arg_oggbs
-        @BridgeAbi\Pointer: arg_bufferOut
+        @BridgeAbi\Pointer: arg_oggbs arg_bufferOut
         size_t: arg_bytesToRead
         return: size_t
     d_743a09759f38d6264eac:
@@ -277,28 +223,20 @@ C99SignatureData_media_dr_flac:
         size_t: arg_bitsToSeek
         return: unsigned
     d_7a9ba6a4d8735807b210:
-        @BridgeAbi\Pointer: arg_oggbs
-        @BridgeAbi\Pointer: arg_pBytesRemainingInSeg
+        @BridgeAbi\Pointer: arg_oggbs arg_pBytesRemainingInSeg
         return: uchar
     d_81581cc753ae6b7e3536:
-        @BridgeAbi\Pointer: arg_pFlac
-        @BridgeAbi\Pointer: arg_pFirstPCMFrame
-        @BridgeAbi\Pointer: arg_pLastPCMFrame
+        @BridgeAbi\Pointer: arg_pFlac arg_pFirstPCMFrame arg_pLastPCMFrame
     d_81a3062d2b55069df8c5:
         @BridgeAbi\Pointer: arg_pFlac
-        @BridgeAbi\NativeValue: arg_frameCount
-        @BridgeAbi\NativeValue: arg_iFirstPCMFrame
+        @BridgeAbi\NativeValue: arg_frameCount arg_iFirstPCMFrame
         @BridgeAbi\Pointer: arg_pOutputSamples
         return: @BridgeAbi\NativeValue
     d_84c6c48c929d8aeb7a41:
         @BridgeAbi\Pointer: arg_pInit
-        @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Callback: arg_onSeek
-        @BridgeAbi\Callback: arg_onTell
-        @BridgeAbi\Callback: arg_onMeta
+        @BridgeAbi\Callback: arg_onRead arg_onSeek arg_onTell arg_onMeta
         @BridgeAbi\NativeValue: arg_container
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pUserDataMD
+        @BridgeAbi\Pointer: arg_pUserData arg_pUserDataMD
         return: unsigned
     d_88a000ac831a124d9582:
         @BridgeAbi\NativeValue: arg_a
@@ -308,14 +246,12 @@ C99SignatureData_media_dr_flac:
         return: @BridgeAbi\NativeValue
     d_91b6eab5e141d6d92aa5:
         @BridgeAbi\Pointer: arg_bs
-        unsigned: arg_blockSize
-        unsigned: arg_order
+        unsigned: arg_blockSize arg_order
         return: unsigned
     d_92cc7f2bc946783d5223:
         @BridgeAbi\Pointer: arg_bs
         uchar: arg_riceParam
-        @BridgeAbi\Pointer: arg_pZeroCounterOut
-        @BridgeAbi\Pointer: arg_pRiceParamPartOut
+        @BridgeAbi\Pointer: arg_pZeroCounterOut arg_pRiceParamPartOut
         return: unsigned
     d_9589925a446eb648d66c:
         ushort: arg_crc
@@ -332,37 +268,29 @@ C99SignatureData_media_dr_flac:
         return: @BridgeAbi\NativeValue
     d_98b7d983860737450aa1:
         @BridgeAbi\Pointer: arg_bs
-        unsigned: arg_bitsPerSample
-        unsigned: arg_count
+        unsigned: arg_bitsPerSample arg_count
         uchar: arg_riceParam
         unsigned: arg_lpcOrder
         int: arg_lpcShift
         unsigned: arg_lpcPrecision
-        @BridgeAbi\Pointer: arg_coefficients
-        @BridgeAbi\Pointer: arg_pSamplesOut
+        @BridgeAbi\Pointer: arg_coefficients arg_pSamplesOut
         return: unsigned
     d_99d23af2d56eb96d1400:
-        uchar: arg_crc
-        uchar: arg_data
+        uchar: arg_crc arg_data
         return: @BridgeAbi\NativeValue
     d_9f4498bc2be76c8df98c:
-        @BridgeAbi\NativeValue: arg_a
-        @BridgeAbi\NativeValue: arg_b
+        @BridgeAbi\NativeValue: arg_a arg_b
         return: @BridgeAbi\NativeValue
     d_a0bd55f979d83f31260b:
         @BridgeAbi\Pointer: arg_bs
-        unsigned: arg_blockSize
-        unsigned: arg_subframeBitsPerSample
+        unsigned: arg_blockSize arg_subframeBitsPerSample
         uchar: arg_lpcOrder
-        @BridgeAbi\Pointer: arg_pDecodedSamplesS32
-        @BridgeAbi\Pointer: arg_pDecodedSamplesS64
+        @BridgeAbi\Pointer: arg_pDecodedSamplesS32 arg_pDecodedSamplesS64
         return: unsigned
     d_a62906c7991b84db0ead:
-        @BridgeAbi\Pointer: arg_pFlac
-        @BridgeAbi\Pointer: arg_pInit
+        @BridgeAbi\Pointer: arg_pFlac arg_pInit
     d_ae017e69ba1380bc8944:
-        @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\Pointer: arg_frame
+        @BridgeAbi\Pointer: arg_bs arg_frame
         int: arg_subframeIndex
         return: unsigned
     d_b1278500fe51801a7579:
@@ -376,11 +304,8 @@ C99SignatureData_media_dr_flac:
         return: @BridgeAbi\NativeValue
     d_b51928041c423fef18f6:
         @BridgeAbi\Pointer: arg_pInit
-        @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Callback: arg_onSeek
-        @BridgeAbi\Callback: arg_onMeta
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pUserDataMD
+        @BridgeAbi\Callback: arg_onRead arg_onSeek arg_onMeta
+        @BridgeAbi\Pointer: arg_pUserData arg_pUserDataMD
         unsigned: arg_relaxed
         return: unsigned
     d_b72642006a050f892291:
@@ -395,13 +320,11 @@ C99SignatureData_media_dr_flac:
         return: @BridgeAbi\Pointer
     d_bd09ed23a6259aa7e48b:
         @BridgeAbi\Pointer: arg_bs
-        unsigned: arg_bitsPerSample
-        unsigned: arg_count
+        unsigned: arg_bitsPerSample arg_count
         uchar: arg_unencodedBitsPerSample
         unsigned: arg_lpcOrder
         int: arg_lpcShift
-        @BridgeAbi\Pointer: arg_coefficients
-        @BridgeAbi\Pointer: arg_pSamplesOut
+        @BridgeAbi\Pointer: arg_coefficients arg_pSamplesOut
         return: unsigned
     d_bff624c8b19a73da4d4b:
         @BridgeAbi\Pointer: arg_bs
@@ -410,32 +333,23 @@ C99SignatureData_media_dr_flac:
         return: @BridgeAbi\NativeValue
     d_c3e21306a323c4d9a1b8:
         @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pHeader
-        @BridgeAbi\Pointer: arg_pBytesRead
-        @BridgeAbi\Pointer: arg_pCRC32
+        @BridgeAbi\Pointer: arg_pUserData arg_pHeader arg_pBytesRead arg_pCRC32
         return: int
     d_c4259b9faeef02a40cbf:
         @BridgeAbi\Pointer: arg_bs
-        unsigned: arg_bitsPerSample
-        unsigned: arg_count
+        unsigned: arg_bitsPerSample arg_count
         uchar: arg_unencodedBitsPerSample
         unsigned: arg_lpcOrder
         int: arg_lpcShift
         unsigned: arg_lpcPrecision
-        @BridgeAbi\Pointer: arg_coefficients
-        @BridgeAbi\Pointer: arg_pSamplesOut
+        @BridgeAbi\Pointer: arg_coefficients arg_pSamplesOut
         return: @BridgeAbi\NativeValue
     d_c80eb19cf92ad4651800:
-        int: arg_x3
-        int: arg_x2
-        int: arg_x1
-        int: arg_x0
+        int: arg_x3 arg_x2 arg_x1 arg_x0
         return: @BridgeAbi\NativeValue
     d_c96debc7eccc34411b2f:
         uchar: arg_crc
-        unsigned: arg_data
-        unsigned: arg_count
+        unsigned: arg_data arg_count
         return: @BridgeAbi\NativeValue
     d_d0b491e478fc30c8bf51:
         @BridgeAbi\Pointer: arg_p
@@ -446,8 +360,7 @@ C99SignatureData_media_dr_flac:
         return: @BridgeAbi\NativeValue
     d_d5b0cd3ead1c031f8ff4:
         ushort: arg_crc
-        unsigned: arg_data
-        unsigned: arg_count
+        unsigned: arg_data arg_count
         return: @BridgeAbi\NativeValue
     d_d962e40dd6e8c60dd5c2:
         int: arg_e
@@ -456,15 +369,13 @@ C99SignatureData_media_dr_flac:
         @BridgeAbi\Pointer: arg_bs
         return: unsigned
     d_dc5f2997e694f7e7df17:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_bufferOut
+        @BridgeAbi\Pointer: arg_pUserData arg_bufferOut
         size_t: arg_bytesToRead
         return: size_t
     d_e73aa40e3a70f6096806:
         @BridgeAbi\Pointer: arg_pFrame
         @BridgeAbi\NativeValue: arg_iPCMFrame
-        @BridgeAbi\Pointer: arg_pLeft
-        @BridgeAbi\Pointer: arg_pRight
+        @BridgeAbi\Pointer: arg_pLeft arg_pRight
         return: @BridgeAbi\NativeValue
     d_e7bb72309f4930739b11:
         @BridgeAbi\Pointer: arg_bs
@@ -487,28 +398,20 @@ C99SignatureData_media_dr_flac:
         @BridgeAbi\NativeValue: arg_n
         return: @BridgeAbi\NativeValue
     d_f0bbf012fdc56320499e:
-        unsigned: arg_bitsPerSample
-        unsigned: arg_order
-        unsigned: arg_precision
+        unsigned: arg_bitsPerSample arg_order arg_precision
         return: @BridgeAbi\NativeValue
     d_f1f16f8872a7f7ee75a8:
-        @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\Pointer: arg_frame
+        @BridgeAbi\Pointer: arg_bs arg_frame
         int: arg_subframeIndex
-        @BridgeAbi\Pointer: arg_pDecodedSamplesOutS32
-        @BridgeAbi\Pointer: arg_pDecodedSamplesOutS64
+        @BridgeAbi\Pointer: arg_pDecodedSamplesOutS32 arg_pDecodedSamplesOutS64
         return: unsigned
     d_f44d92be8f48b24c9a90:
         @BridgeAbi\Pointer: arg_pFlac
         return: int
     d_f7a58e2ea58566f77711:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_pUserData
+        @BridgeAbi\Pointer: arg_p arg_pUserData
     d_f825059e3d98268ad07e:
-        @BridgeAbi\Pointer: arg_ppFile
-        @BridgeAbi\Pointer: arg_pFilePath
-        @BridgeAbi\Pointer: arg_pOpenMode
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Pointer: arg_ppFile arg_pFilePath arg_pOpenMode arg_pAllocationCallbacks
         return: int
     d_f981eadde1967fbfd6af:
         @BridgeAbi\Pointer: arg_pFlac
@@ -516,17 +419,14 @@ C99SignatureData_media_dr_flac:
     d_f9faf158dcb3bda48de0:
         @BridgeAbi\Pointer: arg_bs
         uchar: arg_riceParam
-        @BridgeAbi\Pointer: arg_pZeroCounterOut
-        @BridgeAbi\Pointer: arg_pRiceParamPartOut
+        @BridgeAbi\Pointer: arg_pZeroCounterOut arg_pRiceParamPartOut
         return: @BridgeAbi\NativeValue
     d_fdfc28cc5493a0ea67c1:
         @BridgeAbi\Pointer: arg_pData
         return: @BridgeAbi\NativeValue
     d_ff25c01553fe446203d5:
         @BridgeAbi\Pointer: arg_pFlac
-        @BridgeAbi\NativeValue: arg_pcmFrameIndex
-        @BridgeAbi\NativeValue: arg_byteRangeLo
-        @BridgeAbi\NativeValue: arg_byteRangeHi
+        @BridgeAbi\NativeValue: arg_pcmFrameIndex arg_byteRangeLo arg_byteRangeHi
         return: unsigned
 
 C99Signatures_media_dr_flac:

@@ -23,37 +23,37 @@ FxAllOfState:
     @: predicates := 0
 
 FxAllOfEngine:
-    @: state
-    @: frame
+    @: state frame
     return: @
     run:
         throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex
-        @: activeState := state
-        @: activeFrame := frame
+        @: activeState := state, activeFrame := frame
         int: i := 0
         while: i < length(activeState\@\predicates)
-            @: predicate := \activeState\predicates[i]
-            @: flag := FxApplyPlaces\apply(predicate activeFrame)
+            @:
+                predicate := \activeState\@\predicates[i]
+                flag := FxApplyPlaces\apply(predicate activeFrame)
             if: FxSeqPredicate\truth(flag) = 0
                 return: (0 FxRecordOperands\record)
             i += 1
         return: (1 FxRecordOperands\record)
 
 FxAllOf:
-    @: predicates
-    @: contract := 0
+    @:
+        predicates
+        contract := 0
     return: @
     allOf:
         throws: copy(@FxThrows\adapter)
-        @: values := FxSeqRecords\make(source := predicates)
-        @: selected := contract
-        @: integerType := FxKernel\normalizeType(FxAllOfTypeToken\integer[0])
-        @: policy := 0
+        @:
+            values := FxSeqRecords\make(source := predicates)
+            selected := contract
+            integerType := FxKernel\normalizeType(FxAllOfTypeToken\integer[0])
+            policy := 0
         if: selected = 0
             if: length(values) = 0
                 throw: FxArity()
-            @: first := \values[0]
-            @: info := FxKernel\signature(first)
+            @: first := \values[0], info := FxKernel\signature(first)
             selected := FxSignatures\make(info\inputTypes integerType)
             policy := FxFullPolicy\make(first)
         else:
@@ -66,8 +66,7 @@ FxAllOf:
         @: failures := (copy(()))
         int: i := 0
         while: i < length(values)
-            @: operation := \values[i]
-            @: info := FxKernel\signature(operation)
+            @: operation := \values[i], info := FxKernel\signature(operation)
             if: info\hasResult = 0 || length(info\inputTypes) != length(shape\inputTypes)
                 throw: FxTypeToken()
             if: \info\resultType != \integerType
@@ -79,7 +78,7 @@ FxAllOf:
                 position += 1
             failures := FxFailures\union(failures info\throws)
             i += 1
-        @: state := (@: predicates := 0)
+        @: state := (merge(@FxAllOfState, ()))
         state\@\predicates := values
         return: FxWrap\make(selected, @FxAllOfEngine\run, state, failures, policy)
 ```
@@ -130,7 +129,7 @@ LMX explicitly constructs a retained graph and selects its owner; Python closure
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 1558 | 64 |
+| LMX | 1599 | 63 |
 | Python | 83 | 4 |
 | C# | 176 | 8 |
 

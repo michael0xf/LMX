@@ -14,8 +14,9 @@
 
 ```lmx
 Account:
-    int: balance := 100
-    int: amount
+    int:
+        balance := 100
+        amount
     return: int
     debit:
         throws: Funds
@@ -66,7 +67,7 @@ public sealed class Account(int balance=100) {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 144 | 10 |
+| LMX | 154 | 11 |
 | Python | 179 | 6 |
 | C# | 224 | 9 |
 

@@ -1,2 +1,1 @@
-int: observed number\real\libbf\resize(r len)
-int: matches observed = expected
+int: observed := number\real\libbf\resize(r len), matches := observed = expected

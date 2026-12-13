@@ -2,170 +2,194 @@
 # Current documentation takes precedence over historical selfbuild.
 CoreValues:
     entry0001:
-        []char: name := "emptyPattern"
-        []char: target := "emptyPattern"
-        []char: role := "ready_pattern"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "emptyPattern"
+            target := "emptyPattern"
+            role := "ready_pattern"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0002:
-        []char: name := "neverPattern"
-        []char: target := "neverPattern"
-        []char: role := "ready_pattern"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "neverPattern"
+            target := "neverPattern"
+            role := "ready_pattern"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0003:
-        []char: name := "anyElement"
-        []char: target := "anyElement"
-        []char: role := "ready_pattern"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "anyElement"
+            target := "anyElement"
+            role := "ready_pattern"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0004:
-        []char: name := "lineChar"
-        []char: target := "lineChar"
-        []char: role := "ready_pattern"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "lineChar"
+            target := "lineChar"
+            role := "ready_pattern"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0005:
-        []char: name := "lineBreak"
-        []char: target := "lineBreak"
-        []char: role := "ready_pattern"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "lineBreak"
+            target := "lineBreak"
+            role := "ready_pattern"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0006:
-        []char: name := "start"
-        []char: target := "start"
-        []char: role := "ready_pattern"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "start"
+            target := "start"
+            role := "ready_pattern"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0007:
-        []char: name := "end"
-        []char: target := "end"
-        []char: role := "ready_pattern"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "end"
+            target := "end"
+            role := "ready_pattern"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0008:
-        []char: name := "lineStart"
-        []char: target := "lineStart"
-        []char: role := "ready_pattern"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "lineStart"
+            target := "lineStart"
+            role := "ready_pattern"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0009:
-        []char: name := "lineEnd"
-        []char: target := "lineEnd"
-        []char: role := "ready_pattern"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "lineEnd"
+            target := "lineEnd"
+            role := "ready_pattern"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0010:
-        []char: name := "asciiDigit"
-        []char: target := "asciiDigit"
-        []char: role := "ready_pattern"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "asciiDigit"
+            target := "asciiDigit"
+            role := "ready_pattern"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0011:
-        []char: name := "asciiLetter"
-        []char: target := "asciiLetter"
-        []char: role := "ready_pattern"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "asciiLetter"
+            target := "asciiLetter"
+            role := "ready_pattern"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0012:
-        []char: name := "asciiWord"
-        []char: target := "asciiWord"
-        []char: role := "ready_pattern"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "asciiWord"
+            target := "asciiWord"
+            role := "ready_pattern"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0013:
-        []char: name := "asciiSpace"
-        []char: target := "asciiSpace"
-        []char: role := "ready_pattern"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "asciiSpace"
+            target := "asciiSpace"
+            role := "ready_pattern"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0014:
-        []char: name := "wordBoundary"
-        []char: target := "wordBoundary"
-        []char: role := "ready_pattern"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "wordBoundary"
+            target := "wordBoundary"
+            role := "ready_pattern"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/values.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0015:
-        []char: name := "extendFirst"
-        []char: target := "extendFirst"
-        []char: role := "configuration_value"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/support.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "extendFirst"
+            target := "extendFirst"
+            role := "configuration_value"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/support.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0016:
-        []char: name := "stopFirst"
-        []char: target := "stopFirst"
-        []char: role := "configuration_value"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/support.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "stopFirst"
+            target := "stopFirst"
+            role := "configuration_value"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/support.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0017:
-        []char: name := "unbounded"
-        []char: target := "unbounded"
-        []char: role := "configuration_value"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/support.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "unbounded"
+            target := "unbounded"
+            role := "configuration_value"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/support.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0018:
-        []char: name := "Pattern"
-        []char: target := "Pattern"
-        []char: role := "ordinary_structural_requirement"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/support.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "Pattern"
+            target := "Pattern"
+            role := "ordinary_structural_requirement"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/support.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0019:
-        []char: name := "TextView"
-        []char: target := "TextView"
-        []char: role := "ordinary_structural_requirement"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/support.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "TextView"
+            target := "TextView"
+            role := "ordinary_structural_requirement"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/support.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0020:
-        []char: name := "Match"
-        []char: target := "Match"
-        []char: role := "ordinary_structural_requirement"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/support.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "Match"
+            target := "Match"
+            role := "ordinary_structural_requirement"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/support.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0021:
-        []char: name := "Span"
-        []char: target := "Span"
-        []char: role := "ordinary_structural_requirement"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/support.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "Span"
+            target := "Span"
+            role := "ordinary_structural_requirement"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/support.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0022:
-        []char: name := "PatternArgument"
-        []char: target := "PatternArgument"
-        []char: role := "declared_failure"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/support.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "PatternArgument"
+            target := "PatternArgument"
+            role := "declared_failure"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/support.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0023:
-        []char: name := "PatternEncoding"
-        []char: target := "PatternEncoding"
-        []char: role := "declared_failure"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/support.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "PatternEncoding"
+            target := "PatternEncoding"
+            role := "declared_failure"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/support.lmx"
+            package := "pattern"
         int: bareNameCalls := 0
     entry0024:
-        []char: name := "PatternPosition"
-        []char: target := "PatternPosition"
-        []char: role := "declared_failure"
-        []char: source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/support.lmx"
-        []char: package := "pattern"
+        []char:
+            name := "PatternPosition"
+            target := "PatternPosition"
+            role := "declared_failure"
+            source := "docs/spec/patterns/LMX_Fn_Receivers/src/regex/support.lmx"
+            package := "pattern"
         int: bareNameCalls := 0

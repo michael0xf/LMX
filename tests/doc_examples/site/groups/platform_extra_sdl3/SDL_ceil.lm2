@@ -1,5 +1,5 @@
 ParcelBoxes:
     return: double
     run:
-        double: boxes 4.2
+        double: boxes := 4.2
         return: math\sdl\ceil(boxes)

@@ -12,8 +12,7 @@ LastPixel:
     image\olive\Olivec_Canvas: canvas
     return: native_bool
     run:
-        int: column := 1
-        int: row := 2
+        int: column := 1, row := 2
         return: image\olive\olivec_in_bounds(canvas column row)
 ```
 
@@ -68,7 +67,7 @@ static inline bool olivec_barycentric ( int x1 , int y1 , int x2 , int y2 , int 
 
 **Native result:** `bool`.
 
-**Call shape [`olivec_barycentric`](../image.lm2#L73016):**
+**Call shape [`olivec_barycentric`](../image.lm2#L72330):**
 
 ```lm2
 image\olive\olivec_barycentric(input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_xp input_yp input_u1 input_u2 input_det)
@@ -132,7 +131,7 @@ static inline void olivec_blend_color ( uint32_t * c1 , uint32_t c2 )
 
 Use an interactive terminal supporting ANSI escape sequences. Example license — MIT.
 
-**Call shape [`olivec_blend_color`](../image.lm2#L73068):**
+**Call shape [`olivec_blend_color`](../image.lm2#L72376):**
 
 ```lm2
 image\olive\olivec_blend_color(input_c1 input_c2)
@@ -198,7 +197,7 @@ Olivec_Canvas vc_render(float dt)
 
 Use an interactive terminal supporting ANSI escape sequences. Example license — MIT.
 
-**Call shape [`olivec_canvas`](../image.lm2#L73056):**
+**Call shape [`olivec_canvas`](../image.lm2#L72364):**
 
 ```lm2
 image\olive\olivec_canvas(input_pixels input_width input_height input_stride)
@@ -284,7 +283,7 @@ olivec_text(oc, "aboba", ABOBA_PADDING, HEIGHT - ABOBA_PADDING - olivec_default_
 
 Use an interactive terminal supporting ANSI escape sequences. Example license — MIT.
 
-**Call shape [`olivec_circle`](../image.lm2#L72974):**
+**Call shape [`olivec_circle`](../image.lm2#L72297):**
 
 ```lm2
 image\olive\olivec_circle(input_oc input_cx input_cy input_r input_color)
@@ -317,7 +316,7 @@ static inline void olivec_ellipse ( Olivec_Canvas oc , int cx , int cy , int rx 
 
 **Native result:** `void`.
 
-**Call shape [`olivec_ellipse`](../image.lm2#L72920):**
+**Call shape [`olivec_ellipse`](../image.lm2#L72251):**
 
 ```lm2
 image\olive\olivec_ellipse(input_oc input_cx input_cy input_rx input_ry input_color)
@@ -366,7 +365,7 @@ static inline void olivec_fill ( Olivec_Canvas oc , uint32_t color )
 
 Use an interactive terminal supporting ANSI escape sequences. Example license — MIT.
 
-**Call shape [`olivec_fill`](../image.lm2#L72985):**
+**Call shape [`olivec_fill`](../image.lm2#L72308):**
 
 ```lm2
 image\olive\olivec_fill(input_oc input_color)
@@ -400,7 +399,7 @@ static inline void olivec_frame ( Olivec_Canvas oc , int x , int y , int w , int
 
 **Native result:** `void`.
 
-**Call shape [`olivec_frame`](../image.lm2#L72901):**
+**Call shape [`olivec_frame`](../image.lm2#L72235):**
 
 ```lm2
 image\olive\olivec_frame(input_oc input_x input_y input_w input_h input_thiccness input_color)
@@ -445,7 +444,7 @@ static inline bool olivec_in_bounds ( Olivec_Canvas oc , int x , int y )
 
 **Native result:** `bool`.
 
-**Call shape [`olivec_in_bounds`](../image.lm2#L72664):**
+**Call shape [`olivec_in_bounds`](../image.lm2#L72042):**
 
 ```lm2
 image\olive\olivec_in_bounds(input_oc input_x input_y)
@@ -480,7 +479,7 @@ static inline void olivec_line ( Olivec_Canvas oc , int x1 , int y1 , int x2 , i
 
 **Native result:** `void`.
 
-**Call shape [`olivec_line`](../image.lm2#L72939):**
+**Call shape [`olivec_line`](../image.lm2#L72267):**
 
 ```lm2
 image\olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color)
@@ -525,7 +524,7 @@ static inline bool olivec_normalize_rect ( int x , int y , int w , int h , size_
 
 **Native result:** `bool`.
 
-**Call shape [`olivec_normalize_rect`](../image.lm2#L73040):**
+**Call shape [`olivec_normalize_rect`](../image.lm2#L72350):**
 
 ```lm2
 image\olive\olivec_normalize_rect(input_x input_y input_w input_h input_canvas_width input_canvas_height input_nr)
@@ -582,7 +581,7 @@ static inline bool olivec_normalize_triangle ( size_t width , size_t height , in
 
 **Native result:** `bool`.
 
-**Call shape [`olivec_normalize_triangle`](../image.lm2#L73100):**
+**Call shape [`olivec_normalize_triangle`](../image.lm2#L72399):**
 
 ```lm2
 image\olive\olivec_normalize_triangle(input_width input_height input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_lx input_hx input_ly input_hy)
@@ -618,7 +617,7 @@ static inline uint32_t olivec_pixel_bilinear ( Olivec_Canvas sprite , int nx , i
 
 **Native result:** `uint32_t`.
 
-**Call shape [`olivec_pixel_bilinear`](../image.lm2#L72701):**
+**Call shape [`olivec_pixel_bilinear`](../image.lm2#L72073):**
 
 ```lm2
 image\olive\olivec_pixel_bilinear(input_sprite input_nx input_ny input_w input_h)
@@ -663,7 +662,7 @@ static inline void olivec_rect ( Olivec_Canvas oc , int x , int y , int w , int 
 
 **Native result:** `void`.
 
-**Call shape [`olivec_rect`](../image.lm2#L72957):**
+**Call shape [`olivec_rect`](../image.lm2#L72282):**
 
 ```lm2
 image\olive\olivec_rect(input_oc input_x input_y input_w input_h input_color)
@@ -696,7 +695,7 @@ static inline void olivec_sprite_blend ( Olivec_Canvas oc , int x , int y , int 
 
 **Native result:** `void`.
 
-**Call shape [`olivec_sprite_blend`](../image.lm2#L72720):**
+**Call shape [`olivec_sprite_blend`](../image.lm2#L72089):**
 
 ```lm2
 image\olive\olivec_sprite_blend(input_oc input_x input_y input_w input_h input_sprite)
@@ -742,7 +741,7 @@ static inline void olivec_sprite_copy ( Olivec_Canvas oc , int x , int y , int w
 
 **Native result:** `void`.
 
-**Call shape [`olivec_sprite_copy`](../image.lm2#L72730):**
+**Call shape [`olivec_sprite_copy`](../image.lm2#L72099):**
 
 ```lm2
 image\olive\olivec_sprite_copy(input_oc input_x input_y input_w input_h input_sprite)
@@ -775,7 +774,7 @@ static inline void olivec_sprite_copy_bilinear ( Olivec_Canvas oc , int x , int 
 
 **Native result:** `void`.
 
-**Call shape [`olivec_sprite_copy_bilinear`](../image.lm2#L72740):**
+**Call shape [`olivec_sprite_copy_bilinear`](../image.lm2#L72109):**
 
 ```lm2
 image\olive\olivec_sprite_copy_bilinear(input_oc input_x input_y input_w input_h input_sprite)
@@ -829,7 +828,7 @@ for (size_t y = 0; y < vc_term_scaled_down_height; ++y) {
 
 Example license — MIT.
 
-**Call shape [`olivec_subcanvas`](../image.lm2#L72682):**
+**Call shape [`olivec_subcanvas`](../image.lm2#L72057):**
 
 ```lm2
 image\olive\olivec_subcanvas(input_oc input_x input_y input_w input_h)
@@ -879,7 +878,7 @@ static inline void olivec_text ( Olivec_Canvas oc , const char * text , int x , 
 
 Use an interactive terminal supporting ANSI escape sequences. Example license — MIT.
 
-**Call shape [`olivec_text`](../image.lm2#L72650):**
+**Call shape [`olivec_text`](../image.lm2#L72029):**
 
 ```lm2
 image\olive\olivec_text(input_oc input_text input_x input_y input_font input_size input_color)
@@ -916,7 +915,7 @@ static inline void olivec_triangle ( Olivec_Canvas oc , int x1 , int y1 , int x2
 
 **Native result:** `void`.
 
-**Call shape [`olivec_triangle`](../image.lm2#L72853):**
+**Call shape [`olivec_triangle`](../image.lm2#L72197):**
 
 ```lm2
 image\olive\olivec_triangle(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_color)
@@ -973,7 +972,7 @@ static inline void olivec_triangle3c ( Olivec_Canvas oc , int x1 , int y1 , int 
 
 Use an interactive terminal supporting ANSI escape sequences. Example license — MIT.
 
-**Call shape [`olivec_triangle3c`](../image.lm2#L72880):**
+**Call shape [`olivec_triangle3c`](../image.lm2#L72217):**
 
 ```lm2
 image\olive\olivec_triangle3c(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_c1 input_c2 input_c3)
@@ -1017,7 +1016,7 @@ static inline void olivec_triangle3uv ( Olivec_Canvas oc , int x1 , int y1 , int
 
 **Native result:** `void`.
 
-**Call shape [`olivec_triangle3uv`](../image.lm2#L72808):**
+**Call shape [`olivec_triangle3uv`](../image.lm2#L72157):**
 
 ```lm2
 image\olive\olivec_triangle3uv(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
@@ -1061,7 +1060,7 @@ static inline void olivec_triangle3uv_bilinear ( Olivec_Canvas oc , int x1 , int
 
 **Native result:** `void`.
 
-**Call shape [`olivec_triangle3uv_bilinear`](../image.lm2#L72829):**
+**Call shape [`olivec_triangle3uv_bilinear`](../image.lm2#L72178):**
 
 ```lm2
 image\olive\olivec_triangle3uv_bilinear(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
@@ -1118,7 +1117,7 @@ olivec_fill(zb2, 0);
 
 Use an interactive terminal supporting ANSI escape sequences. Example license — MIT.
 
-**Call shape [`olivec_triangle3z`](../image.lm2#L72767):**
+**Call shape [`olivec_triangle3z`](../image.lm2#L72129):**
 
 ```lm2
 image\olive\olivec_triangle3z(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_z1 input_z2 input_z3)

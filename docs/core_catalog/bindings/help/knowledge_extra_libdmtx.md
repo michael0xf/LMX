@@ -59,7 +59,7 @@ extern DmtxByteList dmtxByteListBuild ( DmtxByte * storage , int capacity )
 
 **Native result:** `DmtxByteList`.
 
-**Call shape [`dmtxByteListBuild`](../image.lm2#L503):**
+**Call shape [`dmtxByteListBuild`](../image.lm2#L519):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListBuild(input_storage input_capacity)
@@ -67,9 +67,9 @@ image\barcode\libdmtx\dmtxByteListBuild(input_storage input_capacity)
 
 **C implementation:** [dmtxbytelist.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=en#line-21)
 
-Source: [dmtx.h:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-647) · [LMX adapter: image.lm2:495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-495) · [dmtx.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-648) · [LMX adapter: image.lm2:495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-495) · [dmtx.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-648) · [LMX adapter: image.lm2:495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-495)
+Source: [dmtx.h:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-647) · [LMX adapter: image.lm2:511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-511) · [dmtx.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-648) · [LMX adapter: image.lm2:511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-511) · [dmtx.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-648) · [LMX adapter: image.lm2:511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-511)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:648 (libdmtx: dmtxByteListBuild)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-648) · [LMX adapter: image.lm2:495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-495)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:648 (libdmtx: dmtxByteListBuild)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-648) · [LMX adapter: image.lm2:511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-511)
 
 
 <a id="method-capi_3e15c70ff2d76e68"></a>
@@ -87,7 +87,7 @@ extern void dmtxByteListClear ( DmtxByteList * list )
 
 **Native result:** `void`.
 
-**Call shape [`dmtxByteListClear`](../image.lm2#L1126):**
+**Call shape [`dmtxByteListClear`](../image.lm2#L1114):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListClear(input_list)
@@ -95,9 +95,9 @@ image\barcode\libdmtx\dmtxByteListClear(input_list)
 
 **C implementation:** [dmtxbytelist.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=en#line-56)
 
-Source: [dmtx.h:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-650) · [LMX adapter: image.lm2:1122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1122) · [dmtx.h:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-650) · [LMX adapter: image.lm2:1122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1122)
+Source: [dmtx.h:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-650) · [LMX adapter: image.lm2:1110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1110) · [dmtx.h:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-650) · [LMX adapter: image.lm2:1110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1110)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:650 (libdmtx: dmtxByteListClear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-650) · [LMX adapter: image.lm2:1122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1122)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:650 (libdmtx: dmtxByteListClear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-650) · [LMX adapter: image.lm2:1110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1110)
 
 
 <a id="method-capi_1ed4ffd5c707fce5"></a>
@@ -117,7 +117,7 @@ extern void dmtxByteListCopy ( DmtxByteList * dst , const DmtxByteList * src , D
 
 **Native result:** `void`.
 
-**Call shape [`dmtxByteListCopy`](../image.lm2#L490):**
+**Call shape [`dmtxByteListCopy`](../image.lm2#L506):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListCopy(input_dst input_src input_passFail)
@@ -125,9 +125,9 @@ image\barcode\libdmtx\dmtxByteListCopy(input_dst input_src input_passFail)
 
 **C implementation:** [dmtxbytelist.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=en#line-77)
 
-Source: [dmtx.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-652) · [LMX adapter: image.lm2:482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-482) · [dmtx.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-652) · [LMX adapter: image.lm2:482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-482)
+Source: [dmtx.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-652) · [LMX adapter: image.lm2:498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-498) · [dmtx.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-652) · [LMX adapter: image.lm2:498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-498)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:652 (libdmtx: dmtxByteListCopy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-652) · [LMX adapter: image.lm2:482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-482)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:652 (libdmtx: dmtxByteListCopy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-652) · [LMX adapter: image.lm2:498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-498)
 
 
 <a id="method-capi_be0ed761f58da80f"></a>
@@ -147,7 +147,7 @@ extern DmtxBoolean dmtxByteListHasCapacity ( DmtxByteList * list )
 
 **Native result:** `DmtxBoolean`.
 
-**Call shape [`dmtxByteListHasCapacity`](../image.lm2#L1118):**
+**Call shape [`dmtxByteListHasCapacity`](../image.lm2#L1106):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListHasCapacity(input_list)
@@ -170,9 +170,9 @@ Calling `run` yields a `DmtxBoolean` value that another method of the same input
 
 **C implementation:** [dmtxbytelist.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=en#line-67)
 
-Source: [dmtx.h:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-651) · [LMX adapter: image.lm2:1113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1113) · [dmtx.h:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-651) · [LMX adapter: image.lm2:1113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1113)
+Source: [dmtx.h:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-651) · [LMX adapter: image.lm2:1101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1101) · [dmtx.h:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-651) · [LMX adapter: image.lm2:1101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1101)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:651 (libdmtx: dmtxByteListHasCapacity)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-651) · [LMX adapter: image.lm2:1113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1113)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:651 (libdmtx: dmtxByteListHasCapacity)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-651) · [LMX adapter: image.lm2:1101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1101)
 
 
 <a id="method-capi_3e7ebe8bdf05fd6e"></a>
@@ -193,7 +193,7 @@ extern void dmtxByteListInit ( DmtxByteList * list , int length , DmtxByte value
 
 **Native result:** `void`.
 
-**Call shape [`dmtxByteListInit`](../image.lm2#L454):**
+**Call shape [`dmtxByteListInit`](../image.lm2#L470):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListInit(input_list input_length input_value input_passFail)
@@ -201,9 +201,9 @@ image\barcode\libdmtx\dmtxByteListInit(input_list input_length input_value input
 
 **C implementation:** [dmtxbytelist.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=en#line-37)
 
-Source: [dmtx.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-649) · [LMX adapter: image.lm2:444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-444) · [dmtx.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-649) · [LMX adapter: image.lm2:444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-444)
+Source: [dmtx.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-649) · [LMX adapter: image.lm2:460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-460) · [dmtx.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-649) · [LMX adapter: image.lm2:460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-460)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:649 (libdmtx: dmtxByteListInit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-649) · [LMX adapter: image.lm2:444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-444)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:649 (libdmtx: dmtxByteListInit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-649) · [LMX adapter: image.lm2:460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-460)
 
 
 <a id="method-capi_a6566c49f31763b6"></a>
@@ -224,7 +224,7 @@ extern DmtxByte dmtxByteListPop ( DmtxByteList * list , DmtxPassFail * passFail 
 
 **Native result:** `DmtxByte`.
 
-**Call shape [`dmtxByteListPop`](../image.lm2#L466):**
+**Call shape [`dmtxByteListPop`](../image.lm2#L482):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListPop(input_list input_passFail)
@@ -232,9 +232,9 @@ image\barcode\libdmtx\dmtxByteListPop(input_list input_passFail)
 
 **C implementation:** [dmtxbytelist.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=en#line-119)
 
-Source: [dmtx.h:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-654) · [LMX adapter: image.lm2:459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-459) · [dmtx.h:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-654) · [LMX adapter: image.lm2:459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-459)
+Source: [dmtx.h:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-654) · [LMX adapter: image.lm2:475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-475) · [dmtx.h:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-654) · [LMX adapter: image.lm2:475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-475)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:654 (libdmtx: dmtxByteListPop)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-654) · [LMX adapter: image.lm2:459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-459)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:654 (libdmtx: dmtxByteListPop)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-654) · [LMX adapter: image.lm2:475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-475)
 
 
 <a id="method-capi_ae9ccc1d5c893b30"></a>
@@ -253,7 +253,7 @@ extern void dmtxByteListPrint ( DmtxByteList * list , char * prefix )
 
 **Native result:** `void`.
 
-**Call shape [`dmtxByteListPrint`](../image.lm2#L477):**
+**Call shape [`dmtxByteListPrint`](../image.lm2#L493):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListPrint(input_list input_prefix)
@@ -261,9 +261,9 @@ image\barcode\libdmtx\dmtxByteListPrint(input_list input_prefix)
 
 **C implementation:** [dmtxbytelist.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=en#line-131)
 
-Source: [dmtx.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-655) · [LMX adapter: image.lm2:471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-471) · [dmtx.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-655) · [LMX adapter: image.lm2:471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-471)
+Source: [dmtx.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-655) · [LMX adapter: image.lm2:487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-487) · [dmtx.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-655) · [LMX adapter: image.lm2:487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-487)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:655 (libdmtx: dmtxByteListPrint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-655) · [LMX adapter: image.lm2:471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-471)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:655 (libdmtx: dmtxByteListPrint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-655) · [LMX adapter: image.lm2:487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-487)
 
 
 <a id="method-capi_92b20e13cda773b7"></a>
@@ -283,7 +283,7 @@ extern void dmtxByteListPush ( DmtxByteList * list , DmtxByte value , DmtxPassFa
 
 **Native result:** `void`.
 
-**Call shape [`dmtxByteListPush`](../image.lm2#L439):**
+**Call shape [`dmtxByteListPush`](../image.lm2#L455):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListPush(input_list input_value input_passFail)
@@ -291,9 +291,9 @@ image\barcode\libdmtx\dmtxByteListPush(input_list input_value input_passFail)
 
 **C implementation:** [dmtxbytelist.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=en#line-101)
 
-Source: [dmtx.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-653) · [LMX adapter: image.lm2:431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-431) · [dmtx.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-653) · [LMX adapter: image.lm2:431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-431)
+Source: [dmtx.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-653) · [LMX adapter: image.lm2:447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-447) · [dmtx.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-653) · [LMX adapter: image.lm2:447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-447)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:653 (libdmtx: dmtxByteListPush)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-653) · [LMX adapter: image.lm2:431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-431)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:653 (libdmtx: dmtxByteListPush)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-653) · [LMX adapter: image.lm2:447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-447)
 
 
 <a id="method-capi_a7225e271e8875c8"></a>
@@ -316,7 +316,7 @@ extern DmtxDecode * dmtxDecodeCreate ( DmtxImage * img , int scale )
 
 **Result:** Initialized DmtxDecode struct
 
-**Call shape [`dmtxDecodeCreate`](../image.lm2#L793):**
+**Call shape [`dmtxDecodeCreate`](../image.lm2#L798):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeCreate(input_img input_scale)
@@ -331,9 +331,9 @@ Initialize decode struct with default values
 
 **C implementation:** [dmtxdecode.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-28)
 
-Source: [dmtxdecode.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-19) · [dmtx.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-570) · [LMX adapter: image.lm2:784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-784) · [dmtx.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-571) · [LMX adapter: image.lm2:784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-784) · [dmtx.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-571) · [LMX adapter: image.lm2:784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-784)
+Source: [dmtxdecode.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-19) · [dmtx.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-570) · [LMX adapter: image.lm2:789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-789) · [dmtx.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-571) · [LMX adapter: image.lm2:789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-789) · [dmtx.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-571) · [LMX adapter: image.lm2:789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-789)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:571 (libdmtx: dmtxDecodeCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-571) · [LMX adapter: image.lm2:784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-784)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:571 (libdmtx: dmtxDecodeCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-571) · [LMX adapter: image.lm2:789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-789)
 
 
 <a id="method-capi_237c9a7a3cd8cfe4"></a>
@@ -356,7 +356,7 @@ extern unsigned char * dmtxDecodeCreateDiagnostic ( DmtxDecode * dec , int * tot
 
 **Native result:** `unsigned char *`.
 
-**Call shape [`dmtxDecodeCreateDiagnostic`](../image.lm2#L688):**
+**Call shape [`dmtxDecodeCreateDiagnostic`](../image.lm2#L695):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeCreateDiagnostic(input_dec input_totalBytes input_headerBytes input_style)
@@ -364,9 +364,9 @@ image\barcode\libdmtx\dmtxDecodeCreateDiagnostic(input_dec input_totalBytes inpu
 
 **C implementation:** [dmtxdecode.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-492)
 
-Source: [dmtx.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-580) · [LMX adapter: image.lm2:676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-676) · [dmtx.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-580) · [LMX adapter: image.lm2:676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-676)
+Source: [dmtx.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-580) · [LMX adapter: image.lm2:684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-684) · [dmtx.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-580) · [LMX adapter: image.lm2:684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-684)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:580 (libdmtx: dmtxDecodeCreateDiagnostic)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-580) · [LMX adapter: image.lm2:676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-676)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:580 (libdmtx: dmtxDecodeCreateDiagnostic)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-580) · [LMX adapter: image.lm2:684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-684)
 
 
 <a id="method-capi_d1c1dbd849b3b6ff"></a>
@@ -388,7 +388,7 @@ extern DmtxPassFail dmtxDecodeDestroy ( DmtxDecode * * dec )
 
 **Result:** void
 
-**Call shape [`dmtxDecodeDestroy`](../image.lm2#L1187):**
+**Call shape [`dmtxDecodeDestroy`](../image.lm2#L1174):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeDestroy(input_dec)
@@ -396,9 +396,9 @@ image\barcode\libdmtx\dmtxDecodeDestroy(input_dec)
 
 **C implementation:** [dmtxdecode.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-73)
 
-Source: [dmtxdecode.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-67) · [dmtx.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-572) · [LMX adapter: image.lm2:1180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1180) · [dmtx.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-572) · [LMX adapter: image.lm2:1180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1180)
+Source: [dmtxdecode.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-67) · [dmtx.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-572) · [LMX adapter: image.lm2:1167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1167) · [dmtx.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-572) · [LMX adapter: image.lm2:1167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1167)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:572 (libdmtx: dmtxDecodeDestroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-572) · [LMX adapter: image.lm2:1180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1180)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:572 (libdmtx: dmtxDecodeDestroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-572) · [LMX adapter: image.lm2:1167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1167)
 
 
 <a id="method-capi_34ad71dea0863802"></a>
@@ -422,7 +422,7 @@ extern unsigned char * dmtxDecodeGetCache ( DmtxDecode * dec , int x , int y )
 
 **Result:** Scaled pixel offset
 
-**Call shape [`dmtxDecodeGetCache`](../image.lm2#L563):**
+**Call shape [`dmtxDecodeGetCache`](../image.lm2#L576):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeGetCache(input_dec input_x input_y)
@@ -430,9 +430,9 @@ image\barcode\libdmtx\dmtxDecodeGetCache(input_dec input_x input_y)
 
 **C implementation:** [dmtxdecode.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-205)
 
-Source: [dmtxdecode.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-197) · [dmtx.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-575) · [LMX adapter: image.lm2:552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-552) · [dmtx.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-575) · [LMX adapter: image.lm2:552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-552)
+Source: [dmtxdecode.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-197) · [dmtx.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-575) · [LMX adapter: image.lm2:566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-566) · [dmtx.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-575) · [LMX adapter: image.lm2:566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-566)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:575 (libdmtx: dmtxDecodeGetCache)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-575) · [LMX adapter: image.lm2:552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-552)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:575 (libdmtx: dmtxDecodeGetCache)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-575) · [LMX adapter: image.lm2:566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-566)
 
 
 <a id="method-capi_68c8e11bf2195c81"></a>
@@ -456,7 +456,7 @@ extern DmtxPassFail dmtxDecodeGetPixelValue ( DmtxDecode * dec , int x , int y ,
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape [`dmtxDecodeGetPixelValue`](../image.lm2#L581):**
+**Call shape [`dmtxDecodeGetPixelValue`](../image.lm2#L592):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeGetPixelValue(input_dec input_x input_y input_channel input_value)
@@ -464,9 +464,9 @@ image\barcode\libdmtx\dmtxDecodeGetPixelValue(input_dec input_x input_y input_ch
 
 **C implementation:** [dmtxdecode.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-228)
 
-Source: [dmtx.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-576) · [LMX adapter: image.lm2:568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-568) · [dmtx.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-576) · [LMX adapter: image.lm2:568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-568)
+Source: [dmtx.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-576) · [LMX adapter: image.lm2:581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-581) · [dmtx.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-576) · [LMX adapter: image.lm2:581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-581)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:576 (libdmtx: dmtxDecodeGetPixelValue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-576) · [LMX adapter: image.lm2:568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-568)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:576 (libdmtx: dmtxDecodeGetPixelValue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-576) · [LMX adapter: image.lm2:581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-581)
 
 
 <a id="method-capi_13f85e5700306751"></a>
@@ -489,7 +489,7 @@ extern int dmtxDecodeGetProp ( DmtxDecode * dec , int prop )
 
 **Result:** value
 
-**Call shape [`dmtxDecodeGetProp`](../image.lm2#L517):**
+**Call shape [`dmtxDecodeGetProp`](../image.lm2#L533):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeGetProp(input_dec input_prop)
@@ -501,17 +501,18 @@ image\barcode\libdmtx\dmtxDecodeGetProp(input_dec input_prop)
 Compare the result of `dmtxDecodeGetProp` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := image\barcode\libdmtx\dmtxDecodeGetProp(dec prop)
-int: matches := observed = expected
+int:
+    observed := image\barcode\libdmtx\dmtxDecodeGetProp(dec prop)
+    matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
 **C implementation:** [dmtxdecode.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-159)
 
-Source: [dmtxdecode.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-152) · [dmtx.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-574) · [LMX adapter: image.lm2:508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-508) · [dmtx.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-574) · [LMX adapter: image.lm2:508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-508)
+Source: [dmtxdecode.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-152) · [dmtx.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-574) · [LMX adapter: image.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-524) · [dmtx.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-574) · [LMX adapter: image.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-524)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:574 (libdmtx: dmtxDecodeGetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-574) · [LMX adapter: image.lm2:508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-508)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:574 (libdmtx: dmtxDecodeGetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-574) · [LMX adapter: image.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-524)
 
 
 <a id="method-capi_eda68b000bd64755"></a>
@@ -535,7 +536,7 @@ extern DmtxMessage * dmtxDecodeMatrixRegion ( DmtxDecode * dec , DmtxRegion * re
 
 **Result:** Decoded message
 
-**Call shape [`dmtxDecodeMatrixRegion`](../image.lm2#L630):**
+**Call shape [`dmtxDecodeMatrixRegion`](../image.lm2#L638):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeMatrixRegion(input_dec input_reg input_fix)
@@ -543,9 +544,9 @@ image\barcode\libdmtx\dmtxDecodeMatrixRegion(input_dec input_reg input_fix)
 
 **C implementation:** [dmtxdecode.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-331)
 
-Source: [dmtxdecode.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-323) · [dmtx.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-577) · [LMX adapter: image.lm2:618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-618) · [dmtx.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-577) · [LMX adapter: image.lm2:618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-618)
+Source: [dmtxdecode.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-323) · [dmtx.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-577) · [LMX adapter: image.lm2:626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-626) · [dmtx.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-577) · [LMX adapter: image.lm2:626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-626)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:577 (libdmtx: dmtxDecodeMatrixRegion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-577) · [LMX adapter: image.lm2:618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-618)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:577 (libdmtx: dmtxDecodeMatrixRegion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-577) · [LMX adapter: image.lm2:626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-626)
 
 
 <a id="method-capi_1773d0f0bb1828b5"></a>
@@ -569,7 +570,7 @@ extern DmtxMessage * dmtxDecodeMosaicRegion ( DmtxDecode * dec , DmtxRegion * re
 
 **Result:** Decoded message
 
-**Call shape [`dmtxDecodeMosaicRegion`](../image.lm2#L640):**
+**Call shape [`dmtxDecodeMosaicRegion`](../image.lm2#L648):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeMosaicRegion(input_dec input_reg input_fix)
@@ -577,9 +578,9 @@ image\barcode\libdmtx\dmtxDecodeMosaicRegion(input_dec input_reg input_fix)
 
 **C implementation:** [dmtxdecode.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-428)
 
-Source: [dmtxdecode.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-420) · [dmtx.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-579) · [LMX adapter: image.lm2:618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-618) · [dmtx.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-579) · [LMX adapter: image.lm2:618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-618)
+Source: [dmtxdecode.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-420) · [dmtx.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-579) · [LMX adapter: image.lm2:626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-626) · [dmtx.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-579) · [LMX adapter: image.lm2:626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-626)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:579 (libdmtx: dmtxDecodeMosaicRegion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-579) · [LMX adapter: image.lm2:618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-618)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:579 (libdmtx: dmtxDecodeMosaicRegion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-579) · [LMX adapter: image.lm2:626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-626)
 
 
 <a id="method-capi_50075891edf00b90"></a>
@@ -603,7 +604,7 @@ extern DmtxMessage * dmtxDecodePopulatedArray ( int sizeIdx , DmtxMessage * msg 
 
 **Result:** Decoded message (msg pointer) or NULL in case of failure.
 
-**Call shape [`dmtxDecodePopulatedArray`](../image.lm2#L426):**
+**Call shape [`dmtxDecodePopulatedArray`](../image.lm2#L442):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodePopulatedArray(input_sizeIdx input_msg input_fix)
@@ -620,9 +621,9 @@ ex: msg = dmtxDecodePopulatedArray(sizeidx, msg, fix);
 
 **C implementation:** [dmtxdecode.c:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-382)
 
-Source: [dmtxdecode.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-371) · [dmtx.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-578) · [LMX adapter: image.lm2:414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-414) · [dmtx.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-578) · [LMX adapter: image.lm2:414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-414)
+Source: [dmtxdecode.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-371) · [dmtx.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-578) · [LMX adapter: image.lm2:430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-430) · [dmtx.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-578) · [LMX adapter: image.lm2:430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-430)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:578 (libdmtx: dmtxDecodePopulatedArray)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-578) · [LMX adapter: image.lm2:414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-414)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:578 (libdmtx: dmtxDecodePopulatedArray)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-578) · [LMX adapter: image.lm2:430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-430)
 
 
 <a id="method-capi_4f66f7892ad1395e"></a>
@@ -646,7 +647,7 @@ extern DmtxPassFail dmtxDecodeSetProp ( DmtxDecode * dec , int prop , int value 
 
 **Result:** DmtxPass | DmtxFail
 
-**Call shape [`dmtxDecodeSetProp`](../image.lm2#L533):**
+**Call shape [`dmtxDecodeSetProp`](../image.lm2#L548):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeSetProp(input_dec input_prop input_value)
@@ -654,9 +655,9 @@ image\barcode\libdmtx\dmtxDecodeSetProp(input_dec input_prop input_value)
 
 **C implementation:** [dmtxdecode.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-96)
 
-Source: [dmtxdecode.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-88) · [dmtx.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-573) · [LMX adapter: image.lm2:522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-522) · [dmtx.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-573) · [LMX adapter: image.lm2:522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-522)
+Source: [dmtxdecode.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-88) · [dmtx.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-573) · [LMX adapter: image.lm2:538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-538) · [dmtx.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-573) · [LMX adapter: image.lm2:538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-538)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:573 (libdmtx: dmtxDecodeSetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-573) · [LMX adapter: image.lm2:522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-522)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:573 (libdmtx: dmtxDecodeSetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-573) · [LMX adapter: image.lm2:538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-538)
 
 
 <a id="method-capi_61cb6c7fffd4bddf"></a>
@@ -677,7 +678,7 @@ extern double dmtxDistanceAlongRay2 ( const DmtxRay2 * r , const DmtxVector2 * q
 
 **Native result:** `double`.
 
-**Call shape [`dmtxDistanceAlongRay2`](../image.lm2#L1044):**
+**Call shape [`dmtxDistanceAlongRay2`](../image.lm2#L1034):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDistanceAlongRay2(input_r input_q)
@@ -685,9 +686,9 @@ image\barcode\libdmtx\dmtxDistanceAlongRay2(input_r input_q)
 
 **C implementation:** [dmtxvector2.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-161)
 
-Source: [dmtx.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-620) · [LMX adapter: image.lm2:1037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1037) · [dmtx.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-620) · [LMX adapter: image.lm2:1037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1037)
+Source: [dmtx.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-620) · [LMX adapter: image.lm2:1027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1027) · [dmtx.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-620) · [LMX adapter: image.lm2:1027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1027)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:620 (libdmtx: dmtxDistanceAlongRay2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-620) · [LMX adapter: image.lm2:1037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1037)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:620 (libdmtx: dmtxDistanceAlongRay2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-620) · [LMX adapter: image.lm2:1027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1027)
 
 
 <a id="method-capi_9bf6be919f125d2d"></a>
@@ -708,7 +709,7 @@ extern double dmtxDistanceFromRay2 ( const DmtxRay2 * r , const DmtxVector2 * q 
 
 **Native result:** `double`.
 
-**Call shape [`dmtxDistanceFromRay2`](../image.lm2#L1050):**
+**Call shape [`dmtxDistanceFromRay2`](../image.lm2#L1040):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDistanceFromRay2(input_r input_q)
@@ -720,17 +721,18 @@ image\barcode\libdmtx\dmtxDistanceFromRay2(input_r input_q)
 Measure how far the result of `dmtxDistanceFromRay2` lies from `reference`.
 
 ```lm2
-double: observed := image\barcode\libdmtx\dmtxDistanceFromRay2(r q)
-double: difference := observed - reference
+double:
+    observed := image\barcode\libdmtx\dmtxDistanceFromRay2(r q)
+    difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
 **C implementation:** [dmtxvector2.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-146)
 
-Source: [dmtx.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-619) · [LMX adapter: image.lm2:1037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1037) · [dmtx.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-619) · [LMX adapter: image.lm2:1037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1037)
+Source: [dmtx.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-619) · [LMX adapter: image.lm2:1027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1027) · [dmtx.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-619) · [LMX adapter: image.lm2:1027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1027)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:619 (libdmtx: dmtxDistanceFromRay2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-619) · [LMX adapter: image.lm2:1037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1037)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:619 (libdmtx: dmtxDistanceFromRay2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-619) · [LMX adapter: image.lm2:1027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1027)
 
 
 <a id="method-capi_45263ec6cfa2e18e"></a>
@@ -750,7 +752,7 @@ extern DmtxEncode * dmtxEncodeCreate ( void )
 
 **Result:** Initialized DmtxEncode struct
 
-**Call shape [`dmtxEncodeCreate`](../image.lm2#L1096):**
+**Call shape [`dmtxEncodeCreate`](../image.lm2#L1084):**
 
 ```lm2
 image\barcode\libdmtx\dmtxEncodeCreate()
@@ -765,9 +767,9 @@ Initialize encode struct with default values
 
 **C implementation:** [dmtxencode.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=en#line-29)
 
-Source: [dmtxencode.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=en#line-24) · [dmtx.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-558) · [LMX adapter: image.lm2:1089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1089) · [dmtx.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-559) · [LMX adapter: image.lm2:1089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1089)
+Source: [dmtxencode.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=en#line-24) · [dmtx.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-558) · [LMX adapter: image.lm2:1077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1077) · [dmtx.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-559) · [LMX adapter: image.lm2:1077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1077)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:559 (libdmtx: dmtxEncodeCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-559) · [LMX adapter: image.lm2:1089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1089)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:559 (libdmtx: dmtxEncodeCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-559) · [LMX adapter: image.lm2:1077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1077)
 
 
 <a id="method-capi_15a8f4fbedf8fb5c"></a>
@@ -790,15 +792,15 @@ extern DmtxPassFail dmtxEncodeDataMatrix ( DmtxEncode * enc , int n , unsigned c
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape [`dmtxEncodeDataMatrix`](../image.lm2#L750):**
+**Call shape [`dmtxEncodeDataMatrix`](../image.lm2#L756):**
 
 ```lm2
 image\barcode\libdmtx\dmtxEncodeDataMatrix(input_enc input_n input_s input_bReaderProgramming)
 ```
 
-Source: [dmtx.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-564) · [LMX adapter: image.lm2:739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-739) · [dmtx.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-564) · [LMX adapter: image.lm2:739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-739)
+Source: [dmtx.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-564) · [LMX adapter: image.lm2:745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-745) · [dmtx.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-564) · [LMX adapter: image.lm2:745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-745)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:564 (libdmtx: dmtxEncodeDataMatrix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-564) · [LMX adapter: image.lm2:739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-739)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:564 (libdmtx: dmtxEncodeDataMatrix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-564) · [LMX adapter: image.lm2:745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-745)
 
 <a id="scenario-more_data_dmtx_roundtrip"></a>
 **Recover data from a Data Matrix barcode**
@@ -858,7 +860,7 @@ extern DmtxPassFail dmtxEncodeDataMosaic ( DmtxEncode * enc , int n , unsigned c
 
 **Result:** DmtxPass | DmtxFail
 
-**Call shape [`dmtxEncodeDataMosaic`](../image.lm2#L734):**
+**Call shape [`dmtxEncodeDataMosaic`](../image.lm2#L740):**
 
 ```lm2
 image\barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
@@ -880,9 +882,9 @@ to 3 and try with next larger size
 
 **C implementation:** [dmtxencode.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=en#line-282)
 
-Source: [dmtxencode.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=en#line-263) · [dmtx.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-568) · [LMX adapter: image.lm2:723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-723) · [dmtx.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-568) · [LMX adapter: image.lm2:723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-723)
+Source: [dmtxencode.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=en#line-263) · [dmtx.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-568) · [LMX adapter: image.lm2:729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-729) · [dmtx.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-568) · [LMX adapter: image.lm2:729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-729)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:568 (libdmtx: dmtxEncodeDataMosaic)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-568) · [LMX adapter: image.lm2:723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-723)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:568 (libdmtx: dmtxEncodeDataMosaic)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-568) · [LMX adapter: image.lm2:729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-729)
 
 
 <a id="method-capi_4aa440bacc989740"></a>
@@ -904,7 +906,7 @@ extern DmtxPassFail dmtxEncodeDestroy ( DmtxEncode * * enc )
 
 **Result:** void
 
-**Call shape [`dmtxEncodeDestroy`](../image.lm2#L1199):**
+**Call shape [`dmtxEncodeDestroy`](../image.lm2#L1186):**
 
 ```lm2
 image\barcode\libdmtx\dmtxEncodeDestroy(input_enc)
@@ -912,9 +914,9 @@ image\barcode\libdmtx\dmtxEncodeDestroy(input_enc)
 
 **C implementation:** [dmtxencode.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=en#line-67)
 
-Source: [dmtxencode.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=en#line-61) · [dmtx.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-560) · [LMX adapter: image.lm2:1192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1192) · [dmtx.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-560) · [LMX adapter: image.lm2:1192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1192)
+Source: [dmtxencode.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=en#line-61) · [dmtx.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-560) · [LMX adapter: image.lm2:1179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1179) · [dmtx.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-560) · [LMX adapter: image.lm2:1179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1179)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:560 (libdmtx: dmtxEncodeDestroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-560) · [LMX adapter: image.lm2:1192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1192)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:560 (libdmtx: dmtxEncodeDestroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-560) · [LMX adapter: image.lm2:1179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1179)
 
 
 <a id="method-capi_95e595b61076b3d5"></a>
@@ -937,7 +939,7 @@ extern int dmtxEncodeGetProp ( DmtxEncode * enc , int prop )
 
 **Result:** value
 
-**Call shape [`dmtxEncodeGetProp`](../image.lm2#L702):**
+**Call shape [`dmtxEncodeGetProp`](../image.lm2#L709):**
 
 ```lm2
 image\barcode\libdmtx\dmtxEncodeGetProp(input_enc input_prop)
@@ -949,17 +951,18 @@ image\barcode\libdmtx\dmtxEncodeGetProp(input_enc input_prop)
 Compare the result of `dmtxEncodeGetProp` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := image\barcode\libdmtx\dmtxEncodeGetProp(enc prop)
-int: matches := observed = expected
+int:
+    observed := image\barcode\libdmtx\dmtxEncodeGetProp(enc prop)
+    matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
 **C implementation:** [dmtxencode.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=en#line-144)
 
-Source: [dmtxencode.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=en#line-137) · [dmtx.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-562) · [LMX adapter: image.lm2:693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-693) · [dmtx.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-562) · [LMX adapter: image.lm2:693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-693)
+Source: [dmtxencode.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=en#line-137) · [dmtx.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-562) · [LMX adapter: image.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-700) · [dmtx.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-562) · [LMX adapter: image.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-700)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:562 (libdmtx: dmtxEncodeGetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-562) · [LMX adapter: image.lm2:693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-693)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:562 (libdmtx: dmtxEncodeGetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-562) · [LMX adapter: image.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-700)
 
 
 <a id="method-capi_488b76f6bd9ac52d"></a>
@@ -983,7 +986,7 @@ extern DmtxPassFail dmtxEncodeSetProp ( DmtxEncode * enc , int prop , int value 
 
 **Result:** DmtxPass | DmtxFail
 
-**Call shape [`dmtxEncodeSetProp`](../image.lm2#L718):**
+**Call shape [`dmtxEncodeSetProp`](../image.lm2#L724):**
 
 ```lm2
 image\barcode\libdmtx\dmtxEncodeSetProp(input_enc input_prop input_value)
@@ -991,9 +994,9 @@ image\barcode\libdmtx\dmtxEncodeSetProp(input_enc input_prop input_value)
 
 **C implementation:** [dmtxencode.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=en#line-96)
 
-Source: [dmtxencode.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=en#line-88) · [dmtx.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-561) · [LMX adapter: image.lm2:707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-707) · [dmtx.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-561) · [LMX adapter: image.lm2:707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-707)
+Source: [dmtxencode.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=en#line-88) · [dmtx.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-561) · [LMX adapter: image.lm2:714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-714) · [dmtx.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-561) · [LMX adapter: image.lm2:714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-714)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:561 (libdmtx: dmtxEncodeSetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-561) · [LMX adapter: image.lm2:707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-707)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:561 (libdmtx: dmtxEncodeSetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-561) · [LMX adapter: image.lm2:714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-714)
 
 
 <a id="method-capi_1ae0e69ff7a5d2c0"></a>
@@ -1016,7 +1019,7 @@ extern int dmtxGetBlockDataSize ( int sizeIdx , int blockIdx )
 
 **Result:** Attribute value
 
-**Call shape [`dmtxGetBlockDataSize`](../image.lm2#L274):**
+**Call shape [`dmtxGetBlockDataSize`](../image.lm2#L296):**
 
 ```lm2
 image\barcode\libdmtx\dmtxGetBlockDataSize(input_sizeIdx input_blockIdx)
@@ -1028,17 +1031,18 @@ image\barcode\libdmtx\dmtxGetBlockDataSize(input_sizeIdx input_blockIdx)
 Compare the result of `dmtxGetBlockDataSize` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := image\barcode\libdmtx\dmtxGetBlockDataSize(sizeIdx blockIdx)
-int: atLeast16 := measured >= 16
+int:
+    measured := image\barcode\libdmtx\dmtxGetBlockDataSize(sizeIdx blockIdx)
+    atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [dmtxsymbol.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=en#line-148)
 
-Source: [dmtxsymbol.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=en#line-141) · [dmtx.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-644) · [LMX adapter: image.lm2:265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-265) · [dmtx.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-644) · [LMX adapter: image.lm2:265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-265)
+Source: [dmtxsymbol.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=en#line-141) · [dmtx.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-644) · [LMX adapter: image.lm2:288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-288) · [dmtx.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-644) · [LMX adapter: image.lm2:288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-288)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:644 (libdmtx: dmtxGetBlockDataSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-644) · [LMX adapter: image.lm2:265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-265)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:644 (libdmtx: dmtxGetBlockDataSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-644) · [LMX adapter: image.lm2:288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-288)
 
 
 <a id="method-capi_331e3a548b20198f"></a>
@@ -1061,7 +1065,7 @@ extern int dmtxGetSymbolAttribute ( int attribute , int sizeIdx )
 
 **Result:** Attribute value
 
-**Call shape [`dmtxGetSymbolAttribute`](../image.lm2#L248):**
+**Call shape [`dmtxGetSymbolAttribute`](../image.lm2#L272):**
 
 ```lm2
 image\barcode\libdmtx\dmtxGetSymbolAttribute(input_attribute input_sizeIdx)
@@ -1069,9 +1073,9 @@ image\barcode\libdmtx\dmtxGetSymbolAttribute(input_attribute input_sizeIdx)
 
 **C implementation:** [dmtxsymbol.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=en#line-47)
 
-Source: [dmtxsymbol.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=en#line-40) · [dmtx.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-643) · [LMX adapter: image.lm2:239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-239) · [dmtx.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-643) · [LMX adapter: image.lm2:239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-239)
+Source: [dmtxsymbol.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=en#line-40) · [dmtx.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-643) · [LMX adapter: image.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-264) · [dmtx.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-643) · [LMX adapter: image.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-264)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:643 (libdmtx: dmtxGetSymbolAttribute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-643) · [LMX adapter: image.lm2:239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-239)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:643 (libdmtx: dmtxGetSymbolAttribute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-643) · [LMX adapter: image.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-264)
 
 
 <a id="method-capi_42365e4ea50f203a"></a>
@@ -1089,7 +1093,7 @@ extern DmtxBoolean dmtxHasReaderProgramming ( void )
 
 **Native result:** `DmtxBoolean`.
 
-**Call shape [`dmtxHasReaderProgramming`](../image.lm2#L1077):**
+**Call shape [`dmtxHasReaderProgramming`](../image.lm2#L1065):**
 
 ```lm2
 image\barcode\libdmtx\dmtxHasReaderProgramming()
@@ -1097,9 +1101,9 @@ image\barcode\libdmtx\dmtxHasReaderProgramming()
 
 **C implementation:** [dmtx.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.c&lang=en#line-95)
 
-Source: [dmtx.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-658) · [LMX adapter: image.lm2:1072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1072)
+Source: [dmtx.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-658) · [LMX adapter: image.lm2:1060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1060)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:658 (libdmtx: dmtxHasReaderProgramming)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-658) · [LMX adapter: image.lm2:1072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1072)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:658 (libdmtx: dmtxHasReaderProgramming)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-658) · [LMX adapter: image.lm2:1060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1060)
 
 
 <a id="method-capi_c4f56e7c95ae3a32"></a>
@@ -1123,7 +1127,7 @@ extern DmtxBoolean dmtxImageContainsFloat ( DmtxImage * img , double x , double 
 
 **Result:** DmtxTrue | DmtxFalse
 
-**Call shape [`dmtxImageContainsFloat`](../image.lm2#L766):**
+**Call shape [`dmtxImageContainsFloat`](../image.lm2#L771):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageContainsFloat(input_img input_x input_y)
@@ -1131,9 +1135,9 @@ image\barcode\libdmtx\dmtxImageContainsFloat(input_img input_x input_y)
 
 **C implementation:** [dmtximage.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-387)
 
-Source: [dmtximage.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-379) · [dmtx.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-606) · [LMX adapter: image.lm2:755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-755) · [dmtx.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-606) · [LMX adapter: image.lm2:755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-755)
+Source: [dmtximage.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-379) · [dmtx.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-606) · [LMX adapter: image.lm2:761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-761) · [dmtx.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-606) · [LMX adapter: image.lm2:761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-761)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:606 (libdmtx: dmtxImageContainsFloat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-606) · [LMX adapter: image.lm2:755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-755)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:606 (libdmtx: dmtxImageContainsFloat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-606) · [LMX adapter: image.lm2:761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-761)
 
 
 <a id="method-capi_d4821525b82c4228"></a>
@@ -1166,9 +1170,9 @@ image\barcode\libdmtx\dmtxImageContainsInt(input_img input_margin input_x input_
 
 **C implementation:** [dmtximage.c:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-368)
 
-Source: [dmtximage.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-359) · [dmtx.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-605) · [LMX adapter: image.lm2:842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-842) · [dmtx.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-605) · [LMX adapter: image.lm2:842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-842)
+Source: [dmtximage.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-359) · [dmtx.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-605) · [LMX adapter: image.lm2:844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-844) · [dmtx.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-605) · [LMX adapter: image.lm2:844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-844)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:605 (libdmtx: dmtxImageContainsInt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-605) · [LMX adapter: image.lm2:842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-842)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:605 (libdmtx: dmtxImageContainsInt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-605) · [LMX adapter: image.lm2:844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-844)
 
 
 <a id="method-capi_947bfe090bc035c0"></a>
@@ -1193,7 +1197,7 @@ extern DmtxImage * dmtxImageCreate ( unsigned char * pxl , int width , int heigh
 
 **Result:** XXX
 
-**Call shape [`dmtxImageCreate`](../image.lm2#L1068):**
+**Call shape [`dmtxImageCreate`](../image.lm2#L1056):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageCreate(input_pxl input_width input_height input_pack)
@@ -1208,9 +1212,9 @@ XXX
 
 **C implementation:** [dmtximage.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-63)
 
-Source: [dmtximage.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-57) · [dmtx.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-596) · [LMX adapter: image.lm2:1055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1055) · [dmtx.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-597) · [LMX adapter: image.lm2:1055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1055) · [dmtx.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-597) · [LMX adapter: image.lm2:1055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1055)
+Source: [dmtximage.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-57) · [dmtx.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-596) · [LMX adapter: image.lm2:1045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1045) · [dmtx.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-597) · [LMX adapter: image.lm2:1045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1045) · [dmtx.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-597) · [LMX adapter: image.lm2:1045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1045)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:597 (libdmtx: dmtxImageCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-597) · [LMX adapter: image.lm2:1055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1055)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:597 (libdmtx: dmtxImageCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-597) · [LMX adapter: image.lm2:1045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1045)
 
 
 <a id="method-capi_b4b66f24e900201d"></a>
@@ -1232,7 +1236,7 @@ extern DmtxPassFail dmtxImageDestroy ( DmtxImage * * img )
 
 **Result:** DmtxFail | DmtxPass
 
-**Call shape [`dmtxImageDestroy`](../image.lm2#L1211):**
+**Call shape [`dmtxImageDestroy`](../image.lm2#L1198):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageDestroy(input_img)
@@ -1240,9 +1244,9 @@ image\barcode\libdmtx\dmtxImageDestroy(input_img)
 
 **C implementation:** [dmtximage.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-151)
 
-Source: [dmtximage.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-145) · [dmtx.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-598) · [LMX adapter: image.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1204)
+Source: [dmtximage.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-145) · [dmtx.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-598) · [LMX adapter: image.lm2:1191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1191)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:598 (libdmtx: dmtxImageDestroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-598) · [LMX adapter: image.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1204)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:598 (libdmtx: dmtxImageDestroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-598) · [LMX adapter: image.lm2:1191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1191)
 
 
 <a id="method-capi_a5d2a99909236144"></a>
@@ -1266,7 +1270,7 @@ extern int dmtxImageGetByteOffset ( DmtxImage * img , int x , int y )
 
 **Result:** pixel byte offset
 
-**Call shape [`dmtxImageGetByteOffset`](../image.lm2#L837):**
+**Call shape [`dmtxImageGetByteOffset`](../image.lm2#L839):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageGetByteOffset(input_img input_x input_y)
@@ -1274,9 +1278,9 @@ image\barcode\libdmtx\dmtxImageGetByteOffset(input_img input_x input_y)
 
 **C implementation:** [dmtximage.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-255)
 
-Source: [dmtximage.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-247) · [dmtx.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-602) · [LMX adapter: image.lm2:826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-826) · [dmtx.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-602) · [LMX adapter: image.lm2:826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-826)
+Source: [dmtximage.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-247) · [dmtx.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-602) · [LMX adapter: image.lm2:829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-829) · [dmtx.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-602) · [LMX adapter: image.lm2:829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-829)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:602 (libdmtx: dmtxImageGetByteOffset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-602) · [LMX adapter: image.lm2:826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-826)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:602 (libdmtx: dmtxImageGetByteOffset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-602) · [LMX adapter: image.lm2:829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-829)
 
 
 <a id="method-capi_d9b8083b7747732c"></a>
@@ -1300,7 +1304,7 @@ extern DmtxPassFail dmtxImageGetPixelValue ( DmtxImage * img , int x , int y , i
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape [`dmtxImageGetPixelValue`](../image.lm2#L891):**
+**Call shape [`dmtxImageGetPixelValue`](../image.lm2#L886):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageGetPixelValue(input_img input_x input_y input_channel input_value)
@@ -1308,9 +1312,9 @@ image\barcode\libdmtx\dmtxImageGetPixelValue(input_img input_x input_y input_cha
 
 **C implementation:** [dmtximage.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-274)
 
-Source: [dmtx.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-603) · [LMX adapter: image.lm2:878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-878) · [dmtx.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-603) · [LMX adapter: image.lm2:878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-878)
+Source: [dmtx.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-603) · [LMX adapter: image.lm2:875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-875) · [dmtx.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-603) · [LMX adapter: image.lm2:875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-875)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:603 (libdmtx: dmtxImageGetPixelValue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-603) · [LMX adapter: image.lm2:878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-878)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:603 (libdmtx: dmtxImageGetPixelValue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-603) · [LMX adapter: image.lm2:875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-875)
 
 
 <a id="method-capi_dbf5a3fce9eee00e"></a>
@@ -1333,7 +1337,7 @@ extern int dmtxImageGetProp ( DmtxImage * img , int prop )
 
 **Result:** image width
 
-**Call shape [`dmtxImageGetProp`](../image.lm2#L780):**
+**Call shape [`dmtxImageGetProp`](../image.lm2#L785):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageGetProp(input_img input_prop)
@@ -1345,17 +1349,18 @@ image\barcode\libdmtx\dmtxImageGetProp(input_img input_prop)
 Compare the result of `dmtxImageGetProp` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := image\barcode\libdmtx\dmtxImageGetProp(img prop)
-int: matches := observed = expected
+int:
+    observed := image\barcode\libdmtx\dmtxImageGetProp(img prop)
+    matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
 **C implementation:** [dmtximage.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-216)
 
-Source: [dmtximage.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-210) · [dmtx.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-601) · [LMX adapter: image.lm2:771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-771) · [dmtx.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-601) · [LMX adapter: image.lm2:771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-771)
+Source: [dmtximage.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-210) · [dmtx.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-601) · [LMX adapter: image.lm2:776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-776) · [dmtx.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-601) · [LMX adapter: image.lm2:776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-776)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:601 (libdmtx: dmtxImageGetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-601) · [LMX adapter: image.lm2:771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-771)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:601 (libdmtx: dmtxImageGetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-601) · [LMX adapter: image.lm2:776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-776)
 
 
 <a id="method-capi_9bc446ebcad97666"></a>
@@ -1377,7 +1382,7 @@ extern DmtxPassFail dmtxImageSetChannel ( DmtxImage * img , int channelStart , i
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape [`dmtxImageSetChannel`](../image.lm2#L807):**
+**Call shape [`dmtxImageSetChannel`](../image.lm2#L811):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageSetChannel(input_img input_channelStart input_bitsPerChannel)
@@ -1385,9 +1390,9 @@ image\barcode\libdmtx\dmtxImageSetChannel(input_img input_channelStart input_bit
 
 **C implementation:** [dmtximage.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-168)
 
-Source: [dmtx.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-599) · [LMX adapter: image.lm2:798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-798) · [dmtx.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-599) · [LMX adapter: image.lm2:798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-798)
+Source: [dmtx.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-599) · [LMX adapter: image.lm2:803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-803) · [dmtx.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-599) · [LMX adapter: image.lm2:803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-803)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:599 (libdmtx: dmtxImageSetChannel)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-599) · [LMX adapter: image.lm2:798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-798)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:599 (libdmtx: dmtxImageSetChannel)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-599) · [LMX adapter: image.lm2:803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-803)
 
 
 <a id="method-capi_f573d7f515c0e254"></a>
@@ -1411,7 +1416,7 @@ extern DmtxPassFail dmtxImageSetPixelValue ( DmtxImage * img , int x , int y , i
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape [`dmtxImageSetPixelValue`](../image.lm2#L873):**
+**Call shape [`dmtxImageSetPixelValue`](../image.lm2#L870):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageSetPixelValue(input_img input_x input_y input_channel input_value)
@@ -1445,7 +1450,7 @@ extern DmtxPassFail dmtxImageSetProp ( DmtxImage * img , int prop , int value )
 
 **Result:** image width
 
-**Call shape [`dmtxImageSetProp`](../image.lm2#L822):**
+**Call shape [`dmtxImageSetProp`](../image.lm2#L825):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageSetProp(input_img input_prop input_value)
@@ -1453,9 +1458,9 @@ image\barcode\libdmtx\dmtxImageSetProp(input_img input_prop input_value)
 
 **C implementation:** [dmtximage.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-190)
 
-Source: [dmtximage.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-184) · [dmtx.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-600) · [LMX adapter: image.lm2:811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-811) · [dmtx.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-600) · [LMX adapter: image.lm2:811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-811)
+Source: [dmtximage.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-184) · [dmtx.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-600) · [LMX adapter: image.lm2:815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-815) · [dmtx.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-600) · [LMX adapter: image.lm2:815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-815)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:600 (libdmtx: dmtxImageSetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-600) · [LMX adapter: image.lm2:811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-811)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:600 (libdmtx: dmtxImageSetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-600) · [LMX adapter: image.lm2:815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-815)
 
 
 <a id="method-capi_c03cec2705390606"></a>
@@ -1476,7 +1481,7 @@ extern void dmtxMatrix3Copy ( DmtxMatrix3 m0 , DmtxMatrix3 m1 )
 
 **Result:** void
 
-**Call shape [`dmtxMatrix3Copy`](../image.lm2#L112):**
+**Call shape [`dmtxMatrix3Copy`](../image.lm2#L125):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Copy(input_m0 input_m1)
@@ -1491,9 +1496,9 @@ Copy matrix contents
 
 **C implementation:** [dmtxmatrix3.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-24)
 
-Source: [dmtxmatrix3.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-17) · [dmtx.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-624) · [LMX adapter: image.lm2:104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-104) · [dmtx.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-625) · [LMX adapter: image.lm2:104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-104)
+Source: [dmtxmatrix3.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-17) · [dmtx.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-624) · [LMX adapter: image.lm2:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-118) · [dmtx.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-625) · [LMX adapter: image.lm2:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-118)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:625 (libdmtx: dmtxMatrix3Copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-625) · [LMX adapter: image.lm2:104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-104)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:625 (libdmtx: dmtxMatrix3Copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-625) · [LMX adapter: image.lm2:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-118)
 
 
 <a id="method-capi_63649bda649e8012"></a>
@@ -1526,7 +1531,7 @@ Transform "m"
 +----*     +--+ /           +----*
 (0,0)     (1,0)      |/     (0,0)     (1,0)
 
-**Call shape [`dmtxMatrix3Identity`](../image.lm2#L145):**
+**Call shape [`dmtxMatrix3Identity`](../image.lm2#L156):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Identity(input_m)
@@ -1534,9 +1539,9 @@ image\barcode\libdmtx\dmtxMatrix3Identity(input_m)
 
 **C implementation:** [dmtxmatrix3.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-49)
 
-Source: [dmtxmatrix3.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-29) · [dmtx.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-626) · [LMX adapter: image.lm2:138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-138)
+Source: [dmtxmatrix3.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-29) · [dmtx.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-626) · [LMX adapter: image.lm2:149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-149)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:626 (libdmtx: dmtxMatrix3Identity)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-626) · [LMX adapter: image.lm2:138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-138)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:626 (libdmtx: dmtxMatrix3Identity)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-626) · [LMX adapter: image.lm2:149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-149)
 
 
 <a id="method-capi_15ca52e08d9342b7"></a>
@@ -1559,7 +1564,7 @@ extern void dmtxMatrix3LineSkewSide ( DmtxMatrix3 m , double b0 , double b1 , do
 
 **Result:** void
 
-**Call shape [`dmtxMatrix3LineSkewSide`](../image.lm2#L363):**
+**Call shape [`dmtxMatrix3LineSkewSide`](../image.lm2#L379):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3LineSkewSide(input_m input_b0 input_b1 input_sz)
@@ -1567,9 +1572,9 @@ image\barcode\libdmtx\dmtxMatrix3LineSkewSide(input_m input_b0 input_b1 input_sz
 
 **C implementation:** [dmtxmatrix3.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-232)
 
-Source: [dmtxmatrix3.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-223) · [dmtx.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-633) · [LMX adapter: image.lm2:351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-351) · [dmtx.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-633) · [LMX adapter: image.lm2:351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-351)
+Source: [dmtxmatrix3.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-223) · [dmtx.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-633) · [LMX adapter: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-369) · [dmtx.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-633) · [LMX adapter: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-369)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:633 (libdmtx: dmtxMatrix3LineSkewSide)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-633) · [LMX adapter: image.lm2:351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-351)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:633 (libdmtx: dmtxMatrix3LineSkewSide)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-633) · [LMX adapter: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-369)
 
 
 <a id="method-capi_f0facdc64d9636b2"></a>
@@ -1592,7 +1597,7 @@ extern void dmtxMatrix3LineSkewSideInv ( DmtxMatrix3 m , double b0 , double b1 ,
 
 **Result:** void
 
-**Call shape [`dmtxMatrix3LineSkewSideInv`](../image.lm2#L373):**
+**Call shape [`dmtxMatrix3LineSkewSideInv`](../image.lm2#L389):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3LineSkewSideInv(input_m input_b0 input_b1 input_sz)
@@ -1600,9 +1605,9 @@ image\barcode\libdmtx\dmtxMatrix3LineSkewSideInv(input_m input_b0 input_b1 input
 
 **C implementation:** [dmtxmatrix3.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-251)
 
-Source: [dmtxmatrix3.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-242) · [dmtx.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-634) · [LMX adapter: image.lm2:351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-351) · [dmtx.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-634) · [LMX adapter: image.lm2:351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-351)
+Source: [dmtxmatrix3.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-242) · [dmtx.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-634) · [LMX adapter: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-369) · [dmtx.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-634) · [LMX adapter: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-369)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:634 (libdmtx: dmtxMatrix3LineSkewSideInv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-634) · [LMX adapter: image.lm2:351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-351)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:634 (libdmtx: dmtxMatrix3LineSkewSideInv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-634) · [LMX adapter: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-369)
 
 
 <a id="method-capi_d513c255d4a820c9"></a>
@@ -1642,7 +1647,7 @@ m = |   0    sz/b0         0        |
 +----+                         +----+
 (0,0)    (sz,0)                (0,0)    (sz,0)
 
-**Call shape [`dmtxMatrix3LineSkewTop`](../image.lm2#L385):**
+**Call shape [`dmtxMatrix3LineSkewTop`](../image.lm2#L401):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3LineSkewTop(input_m input_b0 input_b1 input_sz)
@@ -1650,9 +1655,9 @@ image\barcode\libdmtx\dmtxMatrix3LineSkewTop(input_m input_b0 input_b1 input_sz)
 
 **C implementation:** [dmtxmatrix3.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-194)
 
-Source: [dmtxmatrix3.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-167) · [dmtx.h:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-631) · [LMX adapter: image.lm2:351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-351) · [dmtx.h:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-631) · [LMX adapter: image.lm2:351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-351)
+Source: [dmtxmatrix3.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-167) · [dmtx.h:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-631) · [LMX adapter: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-369) · [dmtx.h:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-631) · [LMX adapter: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-369)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:631 (libdmtx: dmtxMatrix3LineSkewTop)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-631) · [LMX adapter: image.lm2:351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-351)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:631 (libdmtx: dmtxMatrix3LineSkewTop)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-631) · [LMX adapter: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-369)
 
 
 <a id="method-capi_dfe68026b2ed4295"></a>
@@ -1675,7 +1680,7 @@ extern void dmtxMatrix3LineSkewTopInv ( DmtxMatrix3 m , double b0 , double b1 , 
 
 **Result:** void
 
-**Call shape [`dmtxMatrix3LineSkewTopInv`](../image.lm2#L395):**
+**Call shape [`dmtxMatrix3LineSkewTopInv`](../image.lm2#L411):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3LineSkewTopInv(input_m input_b0 input_b1 input_sz)
@@ -1683,9 +1688,9 @@ image\barcode\libdmtx\dmtxMatrix3LineSkewTopInv(input_m input_b0 input_b1 input_
 
 **C implementation:** [dmtxmatrix3.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-213)
 
-Source: [dmtxmatrix3.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-204) · [dmtx.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-632) · [LMX adapter: image.lm2:351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-351) · [dmtx.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-632) · [LMX adapter: image.lm2:351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-351)
+Source: [dmtxmatrix3.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-204) · [dmtx.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-632) · [LMX adapter: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-369) · [dmtx.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-632) · [LMX adapter: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-369)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:632 (libdmtx: dmtxMatrix3LineSkewTopInv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-632) · [LMX adapter: image.lm2:351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-351)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:632 (libdmtx: dmtxMatrix3LineSkewTopInv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-632) · [LMX adapter: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-369)
 
 
 <a id="method-capi_3af9503dcb229e93"></a>
@@ -1707,7 +1712,7 @@ extern void dmtxMatrix3Multiply ( DmtxMatrix3 mOut , DmtxMatrix3 m0 , DmtxMatrix
 
 **Result:** void
 
-**Call shape [`dmtxMatrix3Multiply`](../image.lm2#L134):**
+**Call shape [`dmtxMatrix3Multiply`](../image.lm2#L145):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Multiply(input_mOut input_m0 input_m1)
@@ -1715,9 +1720,9 @@ image\barcode\libdmtx\dmtxMatrix3Multiply(input_mOut input_m0 input_m1)
 
 **C implementation:** [dmtxmatrix3.c:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-269)
 
-Source: [dmtxmatrix3.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-261) · [dmtx.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-635) · [LMX adapter: image.lm2:124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-124) · [dmtx.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-635) · [LMX adapter: image.lm2:124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-124)
+Source: [dmtxmatrix3.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-261) · [dmtx.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-635) · [LMX adapter: image.lm2:137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-137) · [dmtx.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-635) · [LMX adapter: image.lm2:137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-137)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:635 (libdmtx: dmtxMatrix3Multiply)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-635) · [LMX adapter: image.lm2:124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-124)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:635 (libdmtx: dmtxMatrix3Multiply)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-635) · [LMX adapter: image.lm2:137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-137)
 
 
 <a id="method-capi_ee11bca1f4f5cc1b"></a>
@@ -1738,7 +1743,7 @@ extern void dmtxMatrix3MultiplyBy ( DmtxMatrix3 m0 , DmtxMatrix3 m1 )
 
 **Result:** void
 
-**Call shape [`dmtxMatrix3MultiplyBy`](../image.lm2#L120):**
+**Call shape [`dmtxMatrix3MultiplyBy`](../image.lm2#L133):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3MultiplyBy(input_m0 input_m1)
@@ -1746,9 +1751,9 @@ image\barcode\libdmtx\dmtxMatrix3MultiplyBy(input_m0 input_m1)
 
 **C implementation:** [dmtxmatrix3.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-292)
 
-Source: [dmtxmatrix3.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-285) · [dmtx.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-636) · [LMX adapter: image.lm2:104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-104) · [dmtx.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-636) · [LMX adapter: image.lm2:104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-104)
+Source: [dmtxmatrix3.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-285) · [dmtx.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-636) · [LMX adapter: image.lm2:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-118) · [dmtx.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-636) · [LMX adapter: image.lm2:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-118)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:636 (libdmtx: dmtxMatrix3MultiplyBy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-636) · [LMX adapter: image.lm2:104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-104)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:636 (libdmtx: dmtxMatrix3MultiplyBy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-636) · [LMX adapter: image.lm2:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-118)
 
 
 <a id="method-capi_a127f70923637aac"></a>
@@ -1768,7 +1773,7 @@ extern void dmtxMatrix3Print ( DmtxMatrix3 m )
 
 **Result:** void
 
-**Call shape [`dmtxMatrix3Print`](../image.lm2#L152):**
+**Call shape [`dmtxMatrix3Print`](../image.lm2#L163):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Print(input_m)
@@ -1789,9 +1794,9 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 **C implementation:** [dmtxmatrix3.c:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-349)
 
-Source: [dmtxmatrix3.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-343) · [dmtx.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-639) · [LMX adapter: image.lm2:138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-138) · [dmtx.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-639) · [LMX adapter: image.lm2:138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-138)
+Source: [dmtxmatrix3.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-343) · [dmtx.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-639) · [LMX adapter: image.lm2:149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-149) · [dmtx.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-639) · [LMX adapter: image.lm2:149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-149)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:639 (libdmtx: dmtxMatrix3Print)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-639) · [LMX adapter: image.lm2:138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-138)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:639 (libdmtx: dmtxMatrix3Print)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-639) · [LMX adapter: image.lm2:149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-149)
 
 
 <a id="method-capi_75bcf077e25771d9"></a>
@@ -1824,7 +1829,7 @@ ___         /       `
 +----*                        `+  - - - - - -
 (0,0)     (1,0)                     (0,0)
 
-**Call shape [`dmtxMatrix3Rotate`](../image.lm2#L301):**
+**Call shape [`dmtxMatrix3Rotate`](../image.lm2#L322):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Rotate(input_m input_angle)
@@ -1832,9 +1837,9 @@ image\barcode\libdmtx\dmtxMatrix3Rotate(input_m input_angle)
 
 **C implementation:** [dmtxmatrix3.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-105)
 
-Source: [dmtxmatrix3.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-85) · [dmtx.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-628) · [LMX adapter: image.lm2:292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-292) · [dmtx.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-628) · [LMX adapter: image.lm2:292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-292)
+Source: [dmtxmatrix3.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-85) · [dmtx.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-628) · [LMX adapter: image.lm2:313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-313) · [dmtx.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-628) · [LMX adapter: image.lm2:313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-313)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:628 (libdmtx: dmtxMatrix3Rotate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-628) · [LMX adapter: image.lm2:292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-292)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:628 (libdmtx: dmtxMatrix3Rotate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-628) · [LMX adapter: image.lm2:313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-313)
 
 
 <a id="method-capi_43c2b81dd4cc312e"></a>
@@ -1869,7 +1874,7 @@ _____     (0,sy)  x-------o (sx,sy)
 +----*       `                 +----+--*
 (0,0)     (1,0)                (0,0)            (sx,0)
 
-**Call shape [`dmtxMatrix3Scale`](../image.lm2#L331):**
+**Call shape [`dmtxMatrix3Scale`](../image.lm2#L350):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Scale(input_m input_sx input_sy)
@@ -1877,9 +1882,9 @@ image\barcode\libdmtx\dmtxMatrix3Scale(input_m input_sx input_sy)
 
 **C implementation:** [dmtxmatrix3.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-141)
 
-Source: [dmtxmatrix3.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-119) · [dmtx.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-629) · [LMX adapter: image.lm2:320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-320) · [dmtx.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-629) · [LMX adapter: image.lm2:320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-320)
+Source: [dmtxmatrix3.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-119) · [dmtx.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-629) · [LMX adapter: image.lm2:340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-340) · [dmtx.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-629) · [LMX adapter: image.lm2:340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-340)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:629 (libdmtx: dmtxMatrix3Scale)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-629) · [LMX adapter: image.lm2:320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-320)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:629 (libdmtx: dmtxMatrix3Scale)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-629) · [LMX adapter: image.lm2:340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-340)
 
 
 <a id="method-capi_68ed74521f21ea13"></a>
@@ -1905,7 +1910,7 @@ extern void dmtxMatrix3Shear ( DmtxMatrix3 m , double shx , double shy )
 m = | shx  0    0 |
 | 0    0    1 |
 
-**Call shape [`dmtxMatrix3Shear`](../image.lm2#L316):**
+**Call shape [`dmtxMatrix3Shear`](../image.lm2#L336):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Shear(input_m input_shx input_shy)
@@ -1913,9 +1918,9 @@ image\barcode\libdmtx\dmtxMatrix3Shear(input_m input_shx input_shy)
 
 **C implementation:** [dmtxmatrix3.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-160)
 
-Source: [dmtxmatrix3.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-148) · [dmtx.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-630) · [LMX adapter: image.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-306) · [dmtx.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-630) · [LMX adapter: image.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-306)
+Source: [dmtxmatrix3.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-148) · [dmtx.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-630) · [LMX adapter: image.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-327) · [dmtx.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-630) · [LMX adapter: image.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-327)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:630 (libdmtx: dmtxMatrix3Shear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-630) · [LMX adapter: image.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-306)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:630 (libdmtx: dmtxMatrix3Shear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-630) · [LMX adapter: image.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-327)
 
 
 <a id="method-capi_36d1c3c63166b090"></a>
@@ -1950,7 +1955,7 @@ _____    (tx,1+ty)  x----o  (1+tx,1+ty)
 +----*       `                 +----+
 (0,0)     (1,0)                (0,0)     (1,0)
 
-**Call shape [`dmtxMatrix3Translate`](../image.lm2#L346):**
+**Call shape [`dmtxMatrix3Translate`](../image.lm2#L364):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Translate(input_m input_tx input_ty)
@@ -1958,9 +1963,9 @@ image\barcode\libdmtx\dmtxMatrix3Translate(input_m input_tx input_ty)
 
 **C implementation:** [dmtxmatrix3.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-78)
 
-Source: [dmtxmatrix3.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-57) · [dmtx.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-627) · [LMX adapter: image.lm2:335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-335) · [dmtx.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-627) · [LMX adapter: image.lm2:335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-335)
+Source: [dmtxmatrix3.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-57) · [dmtx.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-627) · [LMX adapter: image.lm2:354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-354) · [dmtx.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-627) · [LMX adapter: image.lm2:354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-354)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:627 (libdmtx: dmtxMatrix3Translate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-627) · [LMX adapter: image.lm2:335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-335)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:627 (libdmtx: dmtxMatrix3Translate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-627) · [LMX adapter: image.lm2:354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-354)
 
 
 <a id="method-capi_74bde690f89d3b5b"></a>
@@ -1984,7 +1989,7 @@ extern int dmtxMatrix3VMultiply ( DmtxVector2 * vOut , DmtxVector2 * vIn , DmtxM
 
 **Result:** DmtxPass | DmtxFail
 
-**Call shape [`dmtxMatrix3VMultiply`](../image.lm2#L950):**
+**Call shape [`dmtxMatrix3VMultiply`](../image.lm2#L942):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3VMultiply(input_vOut input_vIn input_m)
@@ -1992,9 +1997,9 @@ image\barcode\libdmtx\dmtxMatrix3VMultiply(input_vOut input_vIn input_m)
 
 **C implementation:** [dmtxmatrix3.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-308)
 
-Source: [dmtxmatrix3.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-300) · [dmtx.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-637) · [LMX adapter: image.lm2:939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-939)
+Source: [dmtxmatrix3.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-300) · [dmtx.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-637) · [LMX adapter: image.lm2:932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-932)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:637 (libdmtx: dmtxMatrix3VMultiply)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-637) · [LMX adapter: image.lm2:939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-939)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:637 (libdmtx: dmtxMatrix3VMultiply)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-637) · [LMX adapter: image.lm2:932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-932)
 
 
 <a id="method-capi_f8603487c9610a5b"></a>
@@ -2017,7 +2022,7 @@ extern int dmtxMatrix3VMultiplyBy ( DmtxVector2 * v , DmtxMatrix3 m )
 
 **Result:** DmtxPass | DmtxFail
 
-**Call shape [`dmtxMatrix3VMultiplyBy`](../image.lm2#L922):**
+**Call shape [`dmtxMatrix3VMultiplyBy`](../image.lm2#L915):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3VMultiplyBy(input_v input_m)
@@ -2025,9 +2030,9 @@ image\barcode\libdmtx\dmtxMatrix3VMultiplyBy(input_v input_m)
 
 **C implementation:** [dmtxmatrix3.c:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-332)
 
-Source: [dmtxmatrix3.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-325) · [dmtx.h:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-638) · [LMX adapter: image.lm2:913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-913)
+Source: [dmtxmatrix3.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-325) · [dmtx.h:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-638) · [LMX adapter: image.lm2:906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-906)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:638 (libdmtx: dmtxMatrix3VMultiplyBy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-638) · [LMX adapter: image.lm2:913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-913)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:638 (libdmtx: dmtxMatrix3VMultiplyBy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-638) · [LMX adapter: image.lm2:906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-906)
 
 
 <a id="method-capi_c93e7f2e99869a44"></a>
@@ -2050,7 +2055,7 @@ extern DmtxMessage * dmtxMessageCreate ( int sizeIdx , int symbolFormat )
 
 **Result:** Address of allocated memory
 
-**Call shape [`dmtxMessageCreate`](../image.lm2#L287):**
+**Call shape [`dmtxMessageCreate`](../image.lm2#L308):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMessageCreate(input_sizeIdx input_symbolFormat)
@@ -2065,9 +2070,9 @@ Allocate memory for message
 
 **C implementation:** [dmtxmessage.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=en#line-24)
 
-Source: [dmtxmessage.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=en#line-17) · [dmtx.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-592) · [LMX adapter: image.lm2:278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-278) · [dmtx.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-593) · [LMX adapter: image.lm2:278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-278) · [dmtx.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-593) · [LMX adapter: image.lm2:278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-278)
+Source: [dmtxmessage.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=en#line-17) · [dmtx.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-592) · [LMX adapter: image.lm2:300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-300) · [dmtx.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-593) · [LMX adapter: image.lm2:300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-300) · [dmtx.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-593) · [LMX adapter: image.lm2:300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-300)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:593 (libdmtx: dmtxMessageCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-593) · [LMX adapter: image.lm2:278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-278)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:593 (libdmtx: dmtxMessageCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-593) · [LMX adapter: image.lm2:300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-300)
 
 
 <a id="method-capi_927a26ee470651e3"></a>
@@ -2089,7 +2094,7 @@ extern DmtxPassFail dmtxMessageDestroy ( DmtxMessage * * msg )
 
 **Result:** void
 
-**Call shape [`dmtxMessageDestroy`](../image.lm2#L1223):**
+**Call shape [`dmtxMessageDestroy`](../image.lm2#L1210):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMessageDestroy(input_msg)
@@ -2097,9 +2102,9 @@ image\barcode\libdmtx\dmtxMessageDestroy(input_msg)
 
 **C implementation:** [dmtxmessage.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=en#line-81)
 
-Source: [dmtxmessage.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=en#line-75) · [dmtx.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-594) · [LMX adapter: image.lm2:1216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1216) · [dmtx.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-594) · [LMX adapter: image.lm2:1216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1216)
+Source: [dmtxmessage.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=en#line-75) · [dmtx.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-594) · [LMX adapter: image.lm2:1203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1203) · [dmtx.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-594) · [LMX adapter: image.lm2:1203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1203)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:594 (libdmtx: dmtxMessageDestroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-594) · [LMX adapter: image.lm2:1216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1216)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:594 (libdmtx: dmtxMessageDestroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-594) · [LMX adapter: image.lm2:1203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1203)
 
 
 <a id="method-capi_9606d7e6aba6cb83"></a>
@@ -2121,7 +2126,7 @@ extern DmtxPassFail dmtxPointAlongRay2 ( DmtxVector2 * point , const DmtxRay2 * 
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape [`dmtxPointAlongRay2`](../image.lm2#L964):**
+**Call shape [`dmtxPointAlongRay2`](../image.lm2#L956):**
 
 ```lm2
 image\barcode\libdmtx\dmtxPointAlongRay2(input_point input_r input_t)
@@ -2129,9 +2134,9 @@ image\barcode\libdmtx\dmtxPointAlongRay2(input_point input_r input_t)
 
 **C implementation:** [dmtxvector2.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-200)
 
-Source: [dmtx.h:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-622) · [LMX adapter: image.lm2:955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-955) · [dmtx.h:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-622) · [LMX adapter: image.lm2:955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-955)
+Source: [dmtx.h:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-622) · [LMX adapter: image.lm2:947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-947) · [dmtx.h:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-622) · [LMX adapter: image.lm2:947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-947)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:622 (libdmtx: dmtxPointAlongRay2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-622) · [LMX adapter: image.lm2:955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-955)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:622 (libdmtx: dmtxPointAlongRay2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-622) · [LMX adapter: image.lm2:947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-947)
 
 
 <a id="method-capi_d4a228293a0a310b"></a>
@@ -2153,7 +2158,7 @@ extern DmtxPassFail dmtxRay2Intersect ( DmtxVector2 * point , const DmtxRay2 * p
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape [`dmtxRay2Intersect`](../image.lm2#L978):**
+**Call shape [`dmtxRay2Intersect`](../image.lm2#L969):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRay2Intersect(input_point input_p0 input_p1)
@@ -2161,9 +2166,9 @@ image\barcode\libdmtx\dmtxRay2Intersect(input_point input_p0 input_p1)
 
 **C implementation:** [dmtxvector2.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-180)
 
-Source: [dmtx.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-621) · [LMX adapter: image.lm2:969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-969) · [dmtx.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-621) · [LMX adapter: image.lm2:969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-969)
+Source: [dmtx.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-621) · [LMX adapter: image.lm2:961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-961) · [dmtx.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-621) · [LMX adapter: image.lm2:961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-961)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:621 (libdmtx: dmtxRay2Intersect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-621) · [LMX adapter: image.lm2:969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-969)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:621 (libdmtx: dmtxRay2Intersect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-621) · [LMX adapter: image.lm2:961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-961)
 
 
 <a id="method-capi_d4855e518f2adc86"></a>
@@ -2185,7 +2190,7 @@ extern DmtxRegion * dmtxRegionCreate ( DmtxRegion * reg )
 
 **Result:** Initialized DmtxRegion struct
 
-**Call shape [`dmtxRegionCreate`](../image.lm2#L1138):**
+**Call shape [`dmtxRegionCreate`](../image.lm2#L1126):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRegionCreate(input_reg)
@@ -2200,9 +2205,9 @@ Create copy of existing region struct
 
 **C implementation:** [dmtxregion.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-26)
 
-Source: [dmtxregion.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-20) · [dmtx.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-582) · [LMX adapter: image.lm2:1131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1131) · [dmtx.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-583) · [LMX adapter: image.lm2:1131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1131) · [dmtx.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-583) · [LMX adapter: image.lm2:1131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1131)
+Source: [dmtxregion.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-20) · [dmtx.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-582) · [LMX adapter: image.lm2:1119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1119) · [dmtx.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-583) · [LMX adapter: image.lm2:1119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1119) · [dmtx.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-583) · [LMX adapter: image.lm2:1119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1119)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:583 (libdmtx: dmtxRegionCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-583) · [LMX adapter: image.lm2:1131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1131)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:583 (libdmtx: dmtxRegionCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-583) · [LMX adapter: image.lm2:1119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1119)
 
 
 <a id="method-capi_447baded7695bb22"></a>
@@ -2224,7 +2229,7 @@ extern DmtxPassFail dmtxRegionDestroy ( DmtxRegion * * reg )
 
 **Result:** void
 
-**Call shape [`dmtxRegionDestroy`](../image.lm2#L1235):**
+**Call shape [`dmtxRegionDestroy`](../image.lm2#L1222):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRegionDestroy(input_reg)
@@ -2247,9 +2252,9 @@ Calling `run` yields a `DmtxPassFail` value that another method of the same inpu
 
 **C implementation:** [dmtxregion.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-45)
 
-Source: [dmtxregion.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-39) · [dmtx.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-584) · [LMX adapter: image.lm2:1228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1228) · [dmtx.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-584) · [LMX adapter: image.lm2:1228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1228)
+Source: [dmtxregion.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-39) · [dmtx.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-584) · [LMX adapter: image.lm2:1215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1215) · [dmtx.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-584) · [LMX adapter: image.lm2:1215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1215)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:584 (libdmtx: dmtxRegionDestroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-584) · [LMX adapter: image.lm2:1228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1228)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:584 (libdmtx: dmtxRegionDestroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-584) · [LMX adapter: image.lm2:1215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1215)
 
 
 <a id="method-capi_ef01c140b85f1eb8"></a>
@@ -2272,7 +2277,7 @@ extern DmtxRegion * dmtxRegionFindNext ( DmtxDecode * dec , DmtxTime * timeout )
 
 **Result:** Detected region (if found)
 
-**Call shape [`dmtxRegionFindNext`](../image.lm2#L671):**
+**Call shape [`dmtxRegionFindNext`](../image.lm2#L679):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRegionFindNext(input_dec input_timeout)
@@ -2280,9 +2285,9 @@ image\barcode\libdmtx\dmtxRegionFindNext(input_dec input_timeout)
 
 **C implementation:** [dmtxregion.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-64)
 
-Source: [dmtxregion.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-57) · [dmtx.h:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-585) · [LMX adapter: image.lm2:662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-662)
+Source: [dmtxregion.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-57) · [dmtx.h:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-585) · [LMX adapter: image.lm2:670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-670)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:585 (libdmtx: dmtxRegionFindNext)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-585) · [LMX adapter: image.lm2:662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-662)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:585 (libdmtx: dmtxRegionFindNext)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-585) · [LMX adapter: image.lm2:670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-670)
 
 
 <a id="method-capi_259cd10453e5291b"></a>
@@ -2305,7 +2310,7 @@ extern DmtxRegion * dmtxRegionFindNextDeterministic ( DmtxDecode * dec , DmtxSca
 
 **Result:** Detected region (if found)
 
-**Call shape [`dmtxRegionFindNextDeterministic`](../image.lm2#L657):**
+**Call shape [`dmtxRegionFindNextDeterministic`](../image.lm2#L665):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRegionFindNextDeterministic(input_dec input_constraint)
@@ -2313,9 +2318,9 @@ image\barcode\libdmtx\dmtxRegionFindNextDeterministic(input_dec input_constraint
 
 **C implementation:** [dmtxregion.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-94)
 
-Source: [dmtxregion.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-81) · [dmtx.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-586) · [LMX adapter: image.lm2:645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-645)
+Source: [dmtxregion.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-81) · [dmtx.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-586) · [LMX adapter: image.lm2:653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-653)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:586 (libdmtx: dmtxRegionFindNextDeterministic)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-586) · [LMX adapter: image.lm2:645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-645)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:586 (libdmtx: dmtxRegionFindNextDeterministic)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-586) · [LMX adapter: image.lm2:653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-653)
 
 
 <a id="method-capi_a9b465d6566b0973"></a>
@@ -2339,7 +2344,7 @@ extern DmtxRegion * dmtxRegionScanPixel ( DmtxDecode * dec , int x , int y )
 
 **Result:** Detected region (if any)
 
-**Call shape [`dmtxRegionScanPixel`](../image.lm2#L548):**
+**Call shape [`dmtxRegionScanPixel`](../image.lm2#L562):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRegionScanPixel(input_dec input_x input_y)
@@ -2347,9 +2352,9 @@ image\barcode\libdmtx\dmtxRegionScanPixel(input_dec input_x input_y)
 
 **C implementation:** [dmtxregion.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-147)
 
-Source: [dmtxregion.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-140) · [dmtx.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-587) · [LMX adapter: image.lm2:537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-537) · [dmtx.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-587) · [LMX adapter: image.lm2:537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-537)
+Source: [dmtxregion.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-140) · [dmtx.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-587) · [LMX adapter: image.lm2:552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-552) · [dmtx.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-587) · [LMX adapter: image.lm2:552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-552)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:587 (libdmtx: dmtxRegionScanPixel)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-587) · [LMX adapter: image.lm2:537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-537)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:587 (libdmtx: dmtxRegionScanPixel)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-587) · [LMX adapter: image.lm2:552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-552)
 
 
 <a id="method-capi_a703e3047da0d579"></a>
@@ -2374,7 +2379,7 @@ extern DmtxPassFail dmtxRegionUpdateCorners ( DmtxDecode * dec , DmtxRegion * re
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape [`dmtxRegionUpdateCorners`](../image.lm2#L613):**
+**Call shape [`dmtxRegionUpdateCorners`](../image.lm2#L621):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRegionUpdateCorners(input_dec input_reg input_p00 input_p10 input_p11 input_p01)
@@ -2382,9 +2387,9 @@ image\barcode\libdmtx\dmtxRegionUpdateCorners(input_dec input_reg input_p00 inpu
 
 **C implementation:** [dmtxregion.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-427)
 
-Source: [dmtx.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-588) · [LMX adapter: image.lm2:598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-598) · [dmtx.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-588) · [LMX adapter: image.lm2:598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-598)
+Source: [dmtx.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-588) · [LMX adapter: image.lm2:609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-609) · [dmtx.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-588) · [LMX adapter: image.lm2:609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-609)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:588 (libdmtx: dmtxRegionUpdateCorners)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-588) · [LMX adapter: image.lm2:598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-598)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:588 (libdmtx: dmtxRegionUpdateCorners)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-588) · [LMX adapter: image.lm2:609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-609)
 
 
 <a id="method-capi_e00a28cafb3bb6ef"></a>
@@ -2405,7 +2410,7 @@ extern DmtxPassFail dmtxRegionUpdateXfrms ( DmtxDecode * dec , DmtxRegion * reg 
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape [`dmtxRegionUpdateXfrms`](../image.lm2#L593):**
+**Call shape [`dmtxRegionUpdateXfrms`](../image.lm2#L604):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRegionUpdateXfrms(input_dec input_reg)
@@ -2413,9 +2418,9 @@ image\barcode\libdmtx\dmtxRegionUpdateXfrms(input_dec input_reg)
 
 **C implementation:** [dmtxregion.c:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-530)
 
-Source: [dmtx.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-590) · [LMX adapter: image.lm2:586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-586) · [dmtx.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-590) · [LMX adapter: image.lm2:586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-586)
+Source: [dmtx.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-590) · [LMX adapter: image.lm2:597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-597) · [dmtx.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-590) · [LMX adapter: image.lm2:597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-597)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:590 (libdmtx: dmtxRegionUpdateXfrms)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-590) · [LMX adapter: image.lm2:586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-586)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:590 (libdmtx: dmtxRegionUpdateXfrms)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-590) · [LMX adapter: image.lm2:597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-597)
 
 
 <a id="method-capi_c04bec1efa55465d"></a>
@@ -2440,7 +2445,7 @@ extern int dmtxSymbolModuleStatus ( DmtxMessage * mapping , int sizeIdx , int ro
 
 **Native result:** `int`.
 
-**Call shape [`dmtxSymbolModuleStatus`](../image.lm2#L908):**
+**Call shape [`dmtxSymbolModuleStatus`](../image.lm2#L901):**
 
 ```lm2
 image\barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_row input_col)
@@ -2460,9 +2465,9 @@ row and col are expressed in symbol coordinates, so (0,0) is the intersection of
 
 **C implementation:** [dmtxplacemod.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxplacemod.c&lang=en#line-26)
 
-Source: [dmtxplacemod.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxplacemod.c&lang=en#line-17) · [dmtx.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-641) · [LMX adapter: image.lm2:896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-896) · [dmtx.h:642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-642) · [LMX adapter: image.lm2:896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-896) · [dmtx.h:642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-642) · [LMX adapter: image.lm2:896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-896)
+Source: [dmtxplacemod.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxplacemod.c&lang=en#line-17) · [dmtx.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-641) · [LMX adapter: image.lm2:891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-891) · [dmtx.h:642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-642) · [LMX adapter: image.lm2:891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-891) · [dmtx.h:642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-642) · [LMX adapter: image.lm2:891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-891)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:642 (libdmtx: dmtxSymbolModuleStatus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-642) · [LMX adapter: image.lm2:896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-896)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:642 (libdmtx: dmtxSymbolModuleStatus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-642) · [LMX adapter: image.lm2:891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-891)
 
 
 <a id="method-capi_47222952ff8675e3"></a>
@@ -2485,7 +2490,7 @@ extern DmtxTime dmtxTimeAdd ( DmtxTime t , long msec )
 
 **Result:** Adjusted time
 
-**Call shape [`dmtxTimeAdd`](../image.lm2#L409):**
+**Call shape [`dmtxTimeAdd`](../image.lm2#L425):**
 
 ```lm2
 image\barcode\libdmtx\dmtxTimeAdd(input_t input_msec)
@@ -2493,9 +2498,9 @@ image\barcode\libdmtx\dmtxTimeAdd(input_t input_msec)
 
 **C implementation:** [dmtxtime.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=en#line-109)
 
-Source: [dmtxtime.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=en#line-102) · [dmtx.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-555) · [LMX adapter: image.lm2:400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-400) · [dmtx.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-555) · [LMX adapter: image.lm2:400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-400)
+Source: [dmtxtime.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=en#line-102) · [dmtx.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-555) · [LMX adapter: image.lm2:416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-416) · [dmtx.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-555) · [LMX adapter: image.lm2:416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-416)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:555 (libdmtx: dmtxTimeAdd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-555) · [LMX adapter: image.lm2:400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-400)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:555 (libdmtx: dmtxTimeAdd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-555) · [LMX adapter: image.lm2:416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-416)
 
 
 <a id="method-capi_349fde8f40c73756"></a>
@@ -2517,7 +2522,7 @@ extern int dmtxTimeExceeded ( DmtxTime timeout )
 
 **Result:** 1 (true) | 0 (false)
 
-**Call shape [`dmtxTimeExceeded`](../image.lm2#L224):**
+**Call shape [`dmtxTimeExceeded`](../image.lm2#L247):**
 
 ```lm2
 image\barcode\libdmtx\dmtxTimeExceeded(input_timeout)
@@ -2529,17 +2534,18 @@ image\barcode\libdmtx\dmtxTimeExceeded(input_timeout)
 Compare the result of `dmtxTimeExceeded` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := image\barcode\libdmtx\dmtxTimeExceeded(timeout)
-int: matches := observed = expected
+int:
+    observed := image\barcode\libdmtx\dmtxTimeExceeded(timeout)
+    matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
 **C implementation:** [dmtxtime.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=en#line-138)
 
-Source: [dmtxtime.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=en#line-132) · [dmtx.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-556) · [LMX adapter: image.lm2:217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-217) · [dmtx.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-556) · [LMX adapter: image.lm2:217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-217)
+Source: [dmtxtime.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=en#line-132) · [dmtx.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-556) · [LMX adapter: image.lm2:240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-240) · [dmtx.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-556) · [LMX adapter: image.lm2:240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-240)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:556 (libdmtx: dmtxTimeExceeded)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-556) · [LMX adapter: image.lm2:217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-217)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:556 (libdmtx: dmtxTimeExceeded)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-556) · [LMX adapter: image.lm2:240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-240)
 
 
 <a id="method-capi_df5e28a86cfddacc"></a>
@@ -2559,7 +2565,7 @@ extern DmtxTime dmtxTimeNow ( void )
 
 **Native result:** `DmtxTime`.
 
-**Call shape [`dmtxTimeNow`](../image.lm2#L1086):**
+**Call shape [`dmtxTimeNow`](../image.lm2#L1074):**
 
 ```lm2
 image\barcode\libdmtx\dmtxTimeNow()
@@ -2567,9 +2573,9 @@ image\barcode\libdmtx\dmtxTimeNow()
 
 **C implementation — source variants:** [dmtxtime.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=en#line-30) · [dmtxtime.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=en#line-56) · [dmtxtime.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=en#line-85)
 
-Source: [dmtx.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-553) · [LMX adapter: image.lm2:1080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1080) · [dmtx.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-554) · [LMX adapter: image.lm2:1080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1080)
+Source: [dmtx.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-553) · [LMX adapter: image.lm2:1068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1068) · [dmtx.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-554) · [LMX adapter: image.lm2:1068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1068)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:554 (libdmtx: dmtxTimeNow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-554) · [LMX adapter: image.lm2:1080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1080)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:554 (libdmtx: dmtxTimeNow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-554) · [LMX adapter: image.lm2:1068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1068)
 
 
 <a id="method-capi_452f2bfc5acdc409"></a>
@@ -2591,7 +2597,7 @@ extern DmtxVector2 * dmtxVector2Add ( DmtxVector2 * vOut , const DmtxVector2 * v
 
 **Native result:** `DmtxVector2 *`.
 
-**Call shape [`dmtxVector2Add`](../image.lm2#L1025):**
+**Call shape [`dmtxVector2Add`](../image.lm2#L1015):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2Add(input_vOut input_v1 input_v2)
@@ -2599,9 +2605,9 @@ image\barcode\libdmtx\dmtxVector2Add(input_vOut input_v1 input_v2)
 
 **C implementation:** [dmtxvector2.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-35)
 
-Source: [dmtx.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-610) · [LMX adapter: image.lm2:1016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1016) · [dmtx.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-610) · [LMX adapter: image.lm2:1016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1016)
+Source: [dmtx.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-610) · [LMX adapter: image.lm2:1007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1007) · [dmtx.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-610) · [LMX adapter: image.lm2:1007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1007)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:610 (libdmtx: dmtxVector2Add)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-610) · [LMX adapter: image.lm2:1016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1016)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:610 (libdmtx: dmtxVector2Add)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-610) · [LMX adapter: image.lm2:1007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1007)
 
 
 <a id="method-capi_91c7ef2a7ef6cfcf"></a>
@@ -2624,7 +2630,7 @@ extern DmtxVector2 * dmtxVector2AddTo ( DmtxVector2 * v1 , const DmtxVector2 * v
 
 **Native result:** `DmtxVector2 *`.
 
-**Call shape [`dmtxVector2AddTo`](../image.lm2#L991):**
+**Call shape [`dmtxVector2AddTo`](../image.lm2#L982):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2AddTo(input_v1 input_v2)
@@ -2632,9 +2638,9 @@ image\barcode\libdmtx\dmtxVector2AddTo(input_v1 input_v2)
 
 **C implementation:** [dmtxvector2.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-22)
 
-Source: [dmtx.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-608) · [LMX adapter: image.lm2:983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-983) · [dmtx.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-609) · [LMX adapter: image.lm2:983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-983) · [dmtx.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-609) · [LMX adapter: image.lm2:983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-983)
+Source: [dmtx.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-608) · [LMX adapter: image.lm2:974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-974) · [dmtx.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-609) · [LMX adapter: image.lm2:974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-974) · [dmtx.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-609) · [LMX adapter: image.lm2:974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-974)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:609 (libdmtx: dmtxVector2AddTo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-609) · [LMX adapter: image.lm2:983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-983)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:609 (libdmtx: dmtxVector2AddTo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-609) · [LMX adapter: image.lm2:974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-974)
 
 
 <a id="method-capi_c7c79190f6c24956"></a>
@@ -2655,7 +2661,7 @@ extern double dmtxVector2Cross ( const DmtxVector2 * v1 , const DmtxVector2 * v2
 
 **Native result:** `double`.
 
-**Call shape [`dmtxVector2Cross`](../image.lm2#L1160):**
+**Call shape [`dmtxVector2Cross`](../image.lm2#L1147):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2Cross(input_v1 input_v2)
@@ -2663,9 +2669,9 @@ image\barcode\libdmtx\dmtxVector2Cross(input_v1 input_v2)
 
 **C implementation:** [dmtxvector2.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-97)
 
-Source: [dmtx.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-615) · [LMX adapter: image.lm2:1153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1153) · [dmtx.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-615) · [LMX adapter: image.lm2:1153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1153)
+Source: [dmtx.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-615) · [LMX adapter: image.lm2:1141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1141) · [dmtx.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-615) · [LMX adapter: image.lm2:1141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1141)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:615 (libdmtx: dmtxVector2Cross)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-615) · [LMX adapter: image.lm2:1153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1153)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:615 (libdmtx: dmtxVector2Cross)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-615) · [LMX adapter: image.lm2:1141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1141)
 
 
 <a id="method-capi_0bf5c967c78049b2"></a>
@@ -2686,7 +2692,7 @@ extern double dmtxVector2Dot ( const DmtxVector2 * v1 , const DmtxVector2 * v2 )
 
 **Native result:** `double`.
 
-**Call shape [`dmtxVector2Dot`](../image.lm2#L1166):**
+**Call shape [`dmtxVector2Dot`](../image.lm2#L1153):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2Dot(input_v1 input_v2)
@@ -2694,9 +2700,9 @@ image\barcode\libdmtx\dmtxVector2Dot(input_v1 input_v2)
 
 **C implementation:** [dmtxvector2.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-126)
 
-Source: [dmtx.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-617) · [LMX adapter: image.lm2:1153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1153) · [dmtx.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-617) · [LMX adapter: image.lm2:1153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1153)
+Source: [dmtx.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-617) · [LMX adapter: image.lm2:1141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1141) · [dmtx.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-617) · [LMX adapter: image.lm2:1141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1141)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:617 (libdmtx: dmtxVector2Dot)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-617) · [LMX adapter: image.lm2:1153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1153)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:617 (libdmtx: dmtxVector2Dot)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-617) · [LMX adapter: image.lm2:1141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1141)
 
 
 <a id="method-capi_8ce0865f63ab68ef"></a>
@@ -2716,7 +2722,7 @@ extern double dmtxVector2Mag ( const DmtxVector2 * v )
 
 **Native result:** `double`.
 
-**Call shape [`dmtxVector2Mag`](../image.lm2#L1175):**
+**Call shape [`dmtxVector2Mag`](../image.lm2#L1162):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2Mag(input_v)
@@ -2724,9 +2730,9 @@ image\barcode\libdmtx\dmtxVector2Mag(input_v)
 
 **C implementation:** [dmtxvector2.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-136)
 
-Source: [dmtx.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-618) · [LMX adapter: image.lm2:1170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1170) · [dmtx.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-618) · [LMX adapter: image.lm2:1170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1170)
+Source: [dmtx.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-618) · [LMX adapter: image.lm2:1157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1157) · [dmtx.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-618) · [LMX adapter: image.lm2:1157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1157)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:618 (libdmtx: dmtxVector2Mag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-618) · [LMX adapter: image.lm2:1170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1170)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:618 (libdmtx: dmtxVector2Mag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-618) · [LMX adapter: image.lm2:1157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1157)
 
 
 <a id="method-capi_9dba7c51be2d0216"></a>
@@ -2746,7 +2752,7 @@ extern double dmtxVector2Norm ( DmtxVector2 * v )
 
 **Native result:** `double`.
 
-**Call shape [`dmtxVector2Norm`](../image.lm2#L1148):**
+**Call shape [`dmtxVector2Norm`](../image.lm2#L1136):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2Norm(input_v)
@@ -2766,9 +2772,9 @@ The function returns the original length of 5. The vector now holds 0.6 and 0.8.
 
 **C implementation:** [dmtxvector2.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-107)
 
-Source: [dmtx.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-616) · [LMX adapter: image.lm2:1143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1143) · [dmtx.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-616) · [LMX adapter: image.lm2:1143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1143)
+Source: [dmtx.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-616) · [LMX adapter: image.lm2:1131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1131) · [dmtx.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-616) · [LMX adapter: image.lm2:1131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1131)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:616 (libdmtx: dmtxVector2Norm)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-616) · [LMX adapter: image.lm2:1143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1143)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:616 (libdmtx: dmtxVector2Norm)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-616) · [LMX adapter: image.lm2:1131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1131)
 
 
 <a id="method-capi_665ebd17ac428e67"></a>
@@ -2790,7 +2796,7 @@ extern DmtxVector2 * dmtxVector2Scale ( DmtxVector2 * vOut , const DmtxVector2 *
 
 **Native result:** `DmtxVector2 *`.
 
-**Call shape [`dmtxVector2Scale`](../image.lm2#L1011):**
+**Call shape [`dmtxVector2Scale`](../image.lm2#L1002):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2Scale(input_vOut input_v input_s)
@@ -2798,9 +2804,9 @@ image\barcode\libdmtx\dmtxVector2Scale(input_vOut input_v input_s)
 
 **C implementation:** [dmtxvector2.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-85)
 
-Source: [dmtx.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-614) · [LMX adapter: image.lm2:1002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1002) · [dmtx.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-614) · [LMX adapter: image.lm2:1002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1002)
+Source: [dmtx.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-614) · [LMX adapter: image.lm2:993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-993) · [dmtx.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-614) · [LMX adapter: image.lm2:993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-993)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:614 (libdmtx: dmtxVector2Scale)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-614) · [LMX adapter: image.lm2:1002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1002)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:614 (libdmtx: dmtxVector2Scale)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-614) · [LMX adapter: image.lm2:993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-993)
 
 
 <a id="method-capi_11042d47fc00b341"></a>
@@ -2821,7 +2827,7 @@ extern DmtxVector2 * dmtxVector2ScaleBy ( DmtxVector2 * v , double s )
 
 **Native result:** `DmtxVector2 *`.
 
-**Call shape [`dmtxVector2ScaleBy`](../image.lm2#L934):**
+**Call shape [`dmtxVector2ScaleBy`](../image.lm2#L927):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2ScaleBy(input_v input_s)
@@ -2829,9 +2835,9 @@ image\barcode\libdmtx\dmtxVector2ScaleBy(input_v input_s)
 
 **C implementation:** [dmtxvector2.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-72)
 
-Source: [dmtx.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-613) · [LMX adapter: image.lm2:927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-927) · [dmtx.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-613) · [LMX adapter: image.lm2:927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-927)
+Source: [dmtx.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-613) · [LMX adapter: image.lm2:920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-920) · [dmtx.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-613) · [LMX adapter: image.lm2:920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-920)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:613 (libdmtx: dmtxVector2ScaleBy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-613) · [LMX adapter: image.lm2:927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-927)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:613 (libdmtx: dmtxVector2ScaleBy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-613) · [LMX adapter: image.lm2:920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-920)
 
 
 <a id="method-capi_695b6186a4d543bb"></a>
@@ -2853,7 +2859,7 @@ extern DmtxVector2 * dmtxVector2Sub ( DmtxVector2 * vOut , const DmtxVector2 * v
 
 **Native result:** `DmtxVector2 *`.
 
-**Call shape [`dmtxVector2Sub`](../image.lm2#L1032):**
+**Call shape [`dmtxVector2Sub`](../image.lm2#L1022):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2Sub(input_vOut input_v1 input_v2)
@@ -2861,9 +2867,9 @@ image\barcode\libdmtx\dmtxVector2Sub(input_vOut input_v1 input_v2)
 
 **C implementation:** [dmtxvector2.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-60)
 
-Source: [dmtx.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-612) · [LMX adapter: image.lm2:1016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1016) · [dmtx.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-612) · [LMX adapter: image.lm2:1016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1016)
+Source: [dmtx.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-612) · [LMX adapter: image.lm2:1007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1007) · [dmtx.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-612) · [LMX adapter: image.lm2:1007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1007)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:612 (libdmtx: dmtxVector2Sub)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-612) · [LMX adapter: image.lm2:1016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1016)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:612 (libdmtx: dmtxVector2Sub)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-612) · [LMX adapter: image.lm2:1007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1007)
 
 
 <a id="method-capi_f50f96545e23eaa0"></a>
@@ -2884,7 +2890,7 @@ extern DmtxVector2 * dmtxVector2SubFrom ( DmtxVector2 * v1 , const DmtxVector2 *
 
 **Native result:** `DmtxVector2 *`.
 
-**Call shape [`dmtxVector2SubFrom`](../image.lm2#L997):**
+**Call shape [`dmtxVector2SubFrom`](../image.lm2#L988):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2SubFrom(input_v1 input_v2)
@@ -2892,9 +2898,9 @@ image\barcode\libdmtx\dmtxVector2SubFrom(input_v1 input_v2)
 
 **C implementation:** [dmtxvector2.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-47)
 
-Source: [dmtx.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-611) · [LMX adapter: image.lm2:983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-983) · [dmtx.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-611) · [LMX adapter: image.lm2:983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-983)
+Source: [dmtx.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-611) · [LMX adapter: image.lm2:974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-974) · [dmtx.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-611) · [LMX adapter: image.lm2:974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-974)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:611 (libdmtx: dmtxVector2SubFrom)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-611) · [LMX adapter: image.lm2:983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-983)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:611 (libdmtx: dmtxVector2SubFrom)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-611) · [LMX adapter: image.lm2:974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-974)
 
 
 <a id="method-capi_55b1ffb777e83f32"></a>
@@ -2914,7 +2920,7 @@ extern char * dmtxVersion ( void )
 
 **Native result:** `char *`.
 
-**Call shape [`dmtxVersion`](../image.lm2#L1108):**
+**Call shape [`dmtxVersion`](../image.lm2#L1096):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVersion()
@@ -2934,9 +2940,9 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [dmtx.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.c&lang=en#line-89)
 
-Source: [dmtx.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.c&lang=en#line-55) · [dmtx.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-657) · [LMX adapter: image.lm2:1099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1099)
+Source: [dmtx.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.c&lang=en#line-55) · [dmtx.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-657) · [LMX adapter: image.lm2:1087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1087)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:657 (libdmtx: dmtxVersion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-657) · [LMX adapter: image.lm2:1099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1099)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:657 (libdmtx: dmtxVersion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-657) · [LMX adapter: image.lm2:1087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1087)
 
 
 <a id="method-capi_b51ca44463021d88"></a>
@@ -2959,7 +2965,7 @@ extern int getSizeIdxFromSymbolDimension ( int rows , int cols )
 
 **Result:** sizeIdx value
 
-**Call shape [`getSizeIdxFromSymbolDimension`](../image.lm2#L261):**
+**Call shape [`getSizeIdxFromSymbolDimension`](../image.lm2#L284):**
 
 ```lm2
 image\barcode\libdmtx\getSizeIdxFromSymbolDimension(input_rows input_cols)
@@ -2967,6 +2973,6 @@ image\barcode\libdmtx\getSizeIdxFromSymbolDimension(input_rows input_cols)
 
 **C implementation:** [dmtxsymbol.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=en#line-26)
 
-Source: [dmtxsymbol.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=en#line-19) · [dmtx.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-645) · [LMX adapter: image.lm2:252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-252) · [dmtx.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-645) · [LMX adapter: image.lm2:252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-252)
+Source: [dmtxsymbol.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=en#line-19) · [dmtx.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-645) · [LMX adapter: image.lm2:276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-276) · [dmtx.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-645) · [LMX adapter: image.lm2:276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-276)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:645 (libdmtx: getSizeIdxFromSymbolDimension)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-645) · [LMX adapter: image.lm2:252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-252)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [C source: dmtx.h:645 (libdmtx: getSizeIdxFromSymbolDimension)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-645) · [LMX adapter: image.lm2:276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-276)

@@ -7,15 +7,16 @@ Plugins:
         return: value * 3
 
 Kernel:
-    @: extension := @Plugins\twice
-    @: implementation
+    @:
+        extension := @Plugins\twice
+        implementation
     int: value
     return: int
     install:
         node\@\extension := implementation
         return: 1
     execute:
-        return: node\extension(value := value)
+        return: node\@\extension(value)
     demo:
         install(implementation := @Plugins\twice)
         int: first := execute(value := 5)

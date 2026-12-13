@@ -8,18 +8,14 @@ C99SignatureData_knowledge_extra_libtiff:
         int: arg_arg3
         return: u64
     d_17046ed7ddafbefa46b5:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_user_data
-        @BridgeAbi\Pointer: arg_arg3
-        @BridgeAbi\Pointer: arg_arg4
+        @BridgeAbi\Pointer: arg_arg1 arg_user_data arg_arg3 arg_arg4
         @BridgeAbi\VaList: arg_arg5
         return: int
     d_198958e6fd474ce5c9cc:
         @BridgeAbi\NativeValue: arg_s
         return: @BridgeAbi\Pointer
     d_2002d31c2caa36182375:
-        @BridgeAbi\Pointer: arg_p1
-        @BridgeAbi\Pointer: arg_p2
+        @BridgeAbi\Pointer: arg_p1 arg_p2
         @BridgeAbi\NativeValue: arg_c
         return: int
     d_247afc7cb0834dfacea0:
@@ -28,23 +24,19 @@ C99SignatureData_knowledge_extra_libtiff:
         @BridgeAbi\NativeValue: arg_arg3
         return: @BridgeAbi\NativeValue
     d_25826daf435ac081a80f:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
         @BridgeAbi\VaList: arg_arg3
     d_2ff710decc2b3e2bf3c7:
         @BridgeAbi\NativeValue: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
+        @BridgeAbi\Pointer: arg_arg2 arg_arg3
         @BridgeAbi\VaList: arg_arg4
     d_3791c58be99249929466:
         @BridgeAbi\NativeValue: arg_arg1
         @BridgeAbi\Pointer: arg_base
         u64: arg_size
     d_39d9a64205bbd3c6359b:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        u32: arg_arg3
-        u32: arg_arg4
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
+        u32: arg_arg3 arg_arg4
         return: int
     d_4a421d231e5af3cefd5e:
         @BridgeAbi\Pointer: arg_p
@@ -57,39 +49,24 @@ C99SignatureData_knowledge_extra_libtiff:
     d_8a58e86b3523fc2561cb:
         @BridgeAbi\Pointer: arg_p
     d_8df4e8526f87d24029c7:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        u32: arg_arg3
-        u32: arg_arg4
-        u32: arg_arg5
-        u32: arg_arg6
-        i32: arg_arg7
-        i32: arg_arg8
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
+        u32: arg_arg3 arg_arg4 arg_arg5 arg_arg6
+        i32: arg_arg7 arg_arg8
         @BridgeAbi\Pointer: arg_arg9
     d_aadc73b54411c846d2ae:
         @BridgeAbi\NativeValue: arg_arg1
-        @BridgeAbi\Pointer: arg_base
-        @BridgeAbi\Pointer: arg_size
+        @BridgeAbi\Pointer: arg_base arg_size
         return: int
     d_ab8d20df0797e43a3db0:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        u32: arg_arg3
-        u32: arg_arg4
-        u32: arg_arg5
-        u32: arg_arg6
-        i32: arg_arg7
-        i32: arg_arg8
-        @BridgeAbi\Pointer: arg_arg9
-        @BridgeAbi\Pointer: arg_arg10
-        @BridgeAbi\Pointer: arg_arg11
-        @BridgeAbi\Pointer: arg_arg12
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
+        u32: arg_arg3 arg_arg4 arg_arg5 arg_arg6
+        i32: arg_arg7 arg_arg8
+        @BridgeAbi\Pointer: arg_arg9 arg_arg10 arg_arg11 arg_arg12
     d_b51de61bfbbe14634c4f:
         @BridgeAbi\NativeValue: arg_arg1
         return: u64
     d_c46f3c1d599defd34c63:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
         long: arg_arg3
     d_cd62d4d410b3710b9eb0:
         @BridgeAbi\NativeValue: arg_arg1
@@ -100,12 +77,10 @@ C99SignatureData_knowledge_extra_libtiff:
         @BridgeAbi\VaList: arg_arg3
         return: int
     d_d5778846f67157909106:
-        @BridgeAbi\NativeValue: arg_nmemb
-        @BridgeAbi\NativeValue: arg_siz
+        @BridgeAbi\NativeValue: arg_nmemb arg_siz
         return: @BridgeAbi\Pointer
     d_d94d65da03ba05b29412:
-        @BridgeAbi\Pointer: arg_d
-        @BridgeAbi\Pointer: arg_s
+        @BridgeAbi\Pointer: arg_d arg_s
         @BridgeAbi\NativeValue: arg_c
     d_f1918f3cd396ae6a6f1f:
         @BridgeAbi\Pointer: arg_arg1

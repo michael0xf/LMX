@@ -1,0 +1,20 @@
+Order:
+    @: first second
+    return: int
+    compare:
+        return: (first\int\priority > second\int\priority) - (first\int\priority < second\int\priority)
+
+Width:
+    @: item
+    return: int
+    get:
+        return: item\int\width
+
+Example:
+    @: items
+    int: limit
+    return: @
+    run:
+        throws: copy(@sort\throws) copy(@take\throws) copy(@map\throws) copy(@sum\throws)
+        @: selected := take(sort(items, @Order\compare), limit)
+        return: (selected; \sum(map(selected, @Width\get)))

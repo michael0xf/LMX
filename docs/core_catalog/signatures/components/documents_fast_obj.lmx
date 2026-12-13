@@ -3,77 +3,58 @@
 
 C99SignatureData_documents_fast_obj:
     d_0745fc33e97ecec60ee6:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_v
+        @BridgeAbi\Pointer: arg_p arg_v
         return: @BridgeAbi\Pointer
     d_08896be2c6da41363a8c:
         return: @BridgeAbi\NativeValue
     d_106141522c5dc80b34cf:
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_ptr
-        @BridgeAbi\Pointer: arg_end
-        @BridgeAbi\Pointer: arg_callbacks
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_data arg_ptr arg_end arg_callbacks arg_user_data
     d_140313b5c6235295f475:
-        @BridgeAbi\Pointer: arg_s
-        @BridgeAbi\Pointer: arg_e
+        @BridgeAbi\Pointer: arg_s arg_e
         return: @BridgeAbi\Pointer
     d_1704f99b81d9323fafdf:
-        @BridgeAbi\Pointer: arg_file
-        @BridgeAbi\Pointer: arg_dst
+        @BridgeAbi\Pointer: arg_file arg_dst
         size_t: arg_bytes
         @BridgeAbi\Pointer: arg_user_data
         return: size_t
     d_23c57f5bdd8f8f6f49a2:
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_ptr
-        @BridgeAbi\Pointer: arg_idx
+        @BridgeAbi\Pointer: arg_data arg_ptr arg_idx
         return: @BridgeAbi\Pointer
     d_48dea05bcb086da16e18:
         @BridgeAbi\Pointer: arg_ptr
         size_t: arg_bytes
         return: @BridgeAbi\Pointer
     d_5306f64f9dddcfe1c510:
-        @BridgeAbi\Pointer: arg_path
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_path arg_user_data
         return: @BridgeAbi\Pointer
     d_54da7da34d659267af2e:
         @BridgeAbi\Pointer: arg_object
     d_585961ddcb65de5f3811:
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_file
-        @BridgeAbi\Pointer: arg_callbacks
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_data arg_file arg_callbacks arg_user_data
         return: int
     d_5eff8f804936ee00c342:
         @BridgeAbi\Pointer: arg_mtl
     d_71149852450e15536261:
         @BridgeAbi\Pointer: arg_s
-        size_t: arg_a
-        size_t: arg_b
+        size_t: arg_a arg_b
         return: @BridgeAbi\Pointer
     d_71838f459ec492c07fe6:
         @BridgeAbi\Pointer: arg_group
     d_760c32a2eaf43e53db86:
         @BridgeAbi\Pointer: arg_s
     d_78d010fe0fc1d46e665f:
-        @BridgeAbi\Pointer: arg_a
-        @BridgeAbi\Pointer: arg_s
-        @BridgeAbi\Pointer: arg_e
+        @BridgeAbi\Pointer: arg_a arg_s arg_e
         return: int
     d_7d73d45827f6e2c015be:
-        @BridgeAbi\Pointer: arg_file
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_file arg_user_data
     d_83750ce3a4caca0d9dbe:
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_ptr
+        @BridgeAbi\Pointer: arg_data arg_ptr
         return: @BridgeAbi\Pointer
     d_9e777b2432b1ec33adf5:
         @BridgeAbi\Pointer: arg_map
     d_a5b4854ec51aebe1980e:
         @BridgeAbi\Pointer: arg_ptr
-        @BridgeAbi\NativeValue: arg_n
-        @BridgeAbi\NativeValue: arg_b
+        @BridgeAbi\NativeValue: arg_n arg_b
         return: @BridgeAbi\Pointer
     d_c1e3df5911ea87f6dec5:
         @BridgeAbi\Pointer: arg_ptr
@@ -87,26 +68,19 @@ C99SignatureData_documents_fast_obj:
         @BridgeAbi\NativeArray: arg_v
         return: @BridgeAbi\Pointer
     d_db3d08128d107b828f60:
-        @BridgeAbi\Pointer: arg_ptr
-        @BridgeAbi\Pointer: arg_val
+        @BridgeAbi\Pointer: arg_ptr arg_val
         return: @BridgeAbi\Pointer
     d_e8cefc008b570a06f513:
-        @BridgeAbi\Pointer: arg_a
-        @BridgeAbi\Pointer: arg_s
-        @BridgeAbi\Pointer: arg_e
+        @BridgeAbi\Pointer: arg_a arg_s arg_e
         return: @BridgeAbi\Pointer
     d_fb349f042a9ee15621d2:
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_ptr
-        @BridgeAbi\Pointer: arg_callbacks
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_data arg_ptr arg_callbacks arg_user_data
         return: @BridgeAbi\Pointer
     d_fb95ef3d0f3dc70b7432:
         @BridgeAbi\Pointer: arg_ptr
         return: @BridgeAbi\Pointer
     d_fec705a2202c44be3612:
-        @BridgeAbi\Pointer: arg_file
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_file arg_user_data
         return: ulong
 
 C99Signatures_documents_fast_obj:

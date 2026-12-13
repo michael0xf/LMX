@@ -1,2 +1,1 @@
-int: observed math\linear\cglm\ivec3_norm(v)
-int: matches observed = expected
+int: observed := math\linear\cglm\ivec3_norm(v), matches := observed = expected

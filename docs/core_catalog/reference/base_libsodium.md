@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/base_libsodium.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [crypto](../bindings/crypto.lm2#L2136) · [random](../bindings/random.lm2#L465).
+Адаптеры: [crypto](../bindings/crypto.lm2#L2219) · [random](../bindings/random.lm2#L489).
 
 Версия: `1.0.22-stable`.
 Записей: **772**; кандидатов вызова: **750**; scalar prototypes: **346**.

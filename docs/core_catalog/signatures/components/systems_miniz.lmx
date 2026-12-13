@@ -3,8 +3,7 @@
 
 C99SignatureData_systems_miniz:
     d_46d49a5f8d4cce6e71cd:
-        @BridgeAbi\Pointer: arg_opaque
-        @BridgeAbi\Pointer: arg_address
+        @BridgeAbi\Pointer: arg_opaque arg_address
     d_8619602df3ed6f358525:
         @BridgeAbi\Pointer: arg_pBuf
         int: arg_len
@@ -15,10 +14,8 @@ C99SignatureData_systems_miniz:
         @BridgeAbi\NativeValue: arg_pState
         return: int
     d_8eed40741a1032303555:
-        @BridgeAbi\Pointer: arg_opaque
-        @BridgeAbi\Pointer: arg_address
-        size_t: arg_items
-        size_t: arg_size
+        @BridgeAbi\Pointer: arg_opaque arg_address
+        size_t: arg_items arg_size
         return: @BridgeAbi\Pointer
     d_cf5dbbf6f4ab2243ec7d:
         @BridgeAbi\Pointer: arg_pZip
@@ -40,13 +37,11 @@ C99SignatureData_systems_miniz:
         return: int
     d_e4a8da0d9001f5d5b76d:
         @BridgeAbi\Pointer: arg_opaque
-        size_t: arg_items
-        size_t: arg_size
+        size_t: arg_items arg_size
         return: @BridgeAbi\Pointer
     d_ebdddf1bad35e925f25f:
         @BridgeAbi\Pointer: arg_pZip
-        u32: arg_file_index
-        u32: arg_flags
+        u32: arg_file_index arg_flags
         return: @BridgeAbi\NativeValue
     d_f89bbf7fa9f4006ef7eb:
         @BridgeAbi\Pointer: arg_pZip

@@ -14,18 +14,16 @@
 
 ```lmx
 FxAround:
-    @: acquire
-    @: release
-    @: action
-    @: arguments := ()
+    @: acquire release action arguments := ()
     return: @
     around:
         throws: copy(@FxThrows\traversal)
-        @: openResource := acquire
-        @: closeResource := release
-        @: useResource := action
-        @: callArguments := arguments
-        @: resourceArgs := (copy(()))
+        @:
+            openResource := acquire
+            closeResource := release
+            useResource := action
+            callArguments := arguments
+            resourceArgs := (copy(()))
         sys\resize(resourceArgs 1)
         resourceArgs[0] := FxApply\apply(openResource, ())
         finally:
@@ -106,7 +104,7 @@ object Around {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — общая реализация | 401 | 18 |
+| LMX — общая реализация | 399 | 16 |
 | Haskell | <span style="color:#176233"><u>390</u></span> | 11 |
 | Scala | 836 | 36 |
 

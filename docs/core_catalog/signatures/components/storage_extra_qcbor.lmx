@@ -3,13 +3,11 @@
 
 C99SignatureData_storage_extra_qcbor:
     d_2d665fc2f5893e89a245:
-        @BridgeAbi\Pointer: arg_pAllocateCxt
-        @BridgeAbi\Pointer: arg_pOldMem
+        @BridgeAbi\Pointer: arg_pAllocateCxt arg_pOldMem
         size_t: arg_uNewSize
         return: @BridgeAbi\NativeValue
     d_9b3df3526e285d04384a:
-        @BridgeAbi\Pointer: arg_pCallbackCtx
-        @BridgeAbi\Pointer: arg_pItem
+        @BridgeAbi\Pointer: arg_pCallbackCtx arg_pItem
         return: @BridgeAbi\NativeValue
 
 C99Signatures_storage_extra_qcbor:

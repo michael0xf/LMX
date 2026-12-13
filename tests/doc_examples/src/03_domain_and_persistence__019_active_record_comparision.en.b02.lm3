@@ -1,0 +1,13 @@
+Account:
+    int:
+        id := 7
+        cents := 100
+    @: db
+    int: amount
+    debit:
+        throws: Funds
+        if: amount < 0 || amount > node\int\cents
+            throw: Funds()
+        node\int\cents -= amount
+    save:
+        node\@\db\upsert(node\int\id node\int\cents)

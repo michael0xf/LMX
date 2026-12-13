@@ -41,7 +41,7 @@ Each library reference opens with a worked example and continues with individual
 
 One libcurl function, `curl_easy_getinfo`, answers several questions. Its second argument determines the answer type. To query the server response code, pass the address of a `long` as the third argument. Elapsed time requires the address of a `double`.
 
-LMX provides a separate method for each question. The [HTTP example](bindings/help/base_curl.md#worked-capi_cf6f10ba3fefb776) passes a handle and the address of `response`. The body of [`net\curl\curl_easy_getinfo_response_code`](bindings/typed/curl.lm2#L449) inserts `CURLINFO_RESPONSE_CODE` between them, fixing the output type before the call.
+LMX provides a separate method for each question. The [HTTP example](bindings/help/base_curl.md#worked-capi_cf6f10ba3fefb776) passes a handle and the address of `response`. The body of [`net\curl\curl_easy_getinfo_response_code`](bindings/typed/curl.lm2#L488) inserts `CURLINFO_RESPONSE_CODE` between them, fixing the output type before the call.
 
 These methods in `bindings/typed/` share the [LMX type registry](types/README.en.md#type-registry). For instance, `@long` is the address of a long integer. Look up library-specific types such as `CURLcode` at the beginning of the library’s adapter file.
 

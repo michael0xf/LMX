@@ -15,8 +15,7 @@ An in-memory queue does not survive a crash. Capacity, persistence, retry, and a
 ```lmx
 BufferMessage:
     int: job
-    @: queue
-    @: process
+    @: queue process
     accept:
         queue\push(job)
     tick:
@@ -70,7 +69,7 @@ The LMX inbox serves delivery, while the application buffer and service rate are
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 113 | 10 |
+| LMX | 113 | 9 |
 | Go | 189 | 6 |
 | C# | 202 | 7 |
 

@@ -171,8 +171,7 @@ Example:
     return: @
     run:
         []int: arr2 := [10 20]
-        @: wrapper := [arr2]
-        @: empty := []
+        @: wrapper := [arr2], empty := []
         arr2[1] := 21
         return: (length(wrapper) wrapper[0]\[1] length(empty))
 ```
@@ -196,8 +195,9 @@ Example:
     return: @
     run:
         @: named := @struct\struct2\field\int
-        @[]@: indexed := @struct[0]\[0]\[0]
-        @[]@: replacement := @Replacement\int
+        @[]@:
+            indexed := @struct[0]\[0]\[0]
+            replacement := @Replacement\int
         indexed[1] := replacement[0]
         return: (named\second struct\struct2\field\int\second indexed\second)
 ```
@@ -222,36 +222,39 @@ Example:
 
 ```lmx
 Example:
-    int: a := 1
-    int: b := 2
-    int: c := 3
-    int: d := 4
+    int:
+        a := 1
+        b := 2
+        c := 3
+        d := 4
     return: @
     run:
-        @: semicolon := ([][]int: [a b c; a b d; a b c])
-        @: grouped := ([][]int: [[a b c] [a b d] [a b c]])
-        @: numericSemicolon := ([][]int: [1 2; 3 4; 5 6])
-        @: numericGrouped := ([][]int: [[1 2] [3 4] [5 6]])
+        @:
+            semicolon := ([][]int: [a b c; a b d; a b c])
+            grouped := ([][]int: [[a b c] [a b d] [a b c]])
+            numericSemicolon := ([][]int: [1 2; 3 4; 5 6])
+            numericGrouped := ([][]int: [[1 2] [3 4] [5 6]])
         return: (semicolon grouped numericSemicolon numericGrouped)
 ```
 
 ### 009_data_structure_groups.lm3
 
-Положительная форма: В DATA квадратные и круглые формы дают те же три обычные безымянные Structure с независимыми длинами 3/3/4.
+Положительная форма: В DATA обе формы дают три безымянные группы длины 3, 3 и 4. В `Square\Struct[2]\[3]` индекс 2 выбирает третью группу, а следующий шаг — её четвёртое значение. В `Round` оно также равно 4.
 
 ```lmx
 Example:
-    int: a := 1
-    int: b := 2
-    int: c := 3
-    int: d := 4
+    int:
+        a := 1
+        b := 2
+        c := 3
+        d := 4
     Square:
         Struct: [a b c] [a b d] [a b c d]
     Round:
         Struct: (a b c) (a b d) (a b c d)
     return: @
     run:
-        return: (length(@Square\Struct) length(@[0]Square\Struct) length(@[1]Square\Struct) length(@[2]Square\Struct) [2]Square\Struct\[3] [2]Round\Struct\[3])
+        return: (length(@Square\Struct) length(@Square\Struct[0]) length(@Square\Struct[1]) length(@Square\Struct[2]) Square\Struct[2]\[3] Round\Struct[2]\[3])
 ```
 
 ### 012_flatten_rank1.lm3
@@ -309,8 +312,7 @@ Example:
     return: @
     run:
         []int: empty
-        [2]int: destination
-        [2]int: source := [8 13]
+        [2]int: destination source := [8 13]
         @[]int: alias := @destination
         destination := source
         source[0] := 21
@@ -325,8 +327,7 @@ Example:
 Example:
     return: @
     run:
-        [2]int: first := [1 2]
-        [2]int: second := [8 13]
+        [2]int: first := [1 2], second := [8 13]
         @[]int: p := @first
         p := second
         int: copied := first[0]
@@ -357,11 +358,12 @@ Example:
 
 ```lmx
 Example:
-    int: a := 1
-    int: b := 2
-    int: c := 3
-    int: d := 4
-    int: e := 5
+    int:
+        a := 1
+        b := 2
+        c := 3
+        d := 4
+        e := 5
     return: @
     run:
         return: ([][]int: [a b c; a b c d; a b c d e])
@@ -373,11 +375,12 @@ Example:
 
 ```lmx
 Example:
-    int: a := 1
-    int: b := 2
-    int: c := 3
-    int: d := 4
-    int: e := 5
+    int:
+        a := 1
+        b := 2
+        c := 3
+        d := 4
+        e := 5
     return: @
     run:
         return: ([][]int: [[a b c] [a b c d] [a b c d e]])
@@ -389,10 +392,11 @@ Example:
 
 ```lmx
 Example:
-    int: a := 1
-    int: b := 2
-    int: c := 3
-    int: d := 4
+    int:
+        a := 1
+        b := 2
+        c := 3
+        d := 4
     return: @
     run:
         return: ([][]int: [[a b c] [a b d] [a b c d]])

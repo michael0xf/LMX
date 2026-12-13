@@ -55,7 +55,7 @@ mp_err mp_2expt ( mp_int * a , int b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_2expt`](../number.lm2#L2564):**
+**Call shape [`mp_2expt`](../number.lm2#L2532):**
 
 ```lm2
 number\bigint\libtommath\op_2expt(input_a input_b)
@@ -73,7 +73,7 @@ as required.
 
 **C implementation:** [bn_mp_2expt.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_2expt.c&lang=en#line-11)
 
-Source: [bn_mp_2expt.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_2expt.c&lang=en#line-6) · [tommath.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-417) · [LMX adapter: number.lm2:2548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2548) · [tommath.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-418) · [LMX adapter: number.lm2:2548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2548)
+Source: [bn_mp_2expt.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_2expt.c&lang=en#line-6) · [tommath.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-417) · [LMX adapter: number.lm2:2516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2516) · [tommath.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-418) · [LMX adapter: number.lm2:2516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2516)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -125,7 +125,7 @@ mp_err mp_abs ( const mp_int * a , mp_int * b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_abs`](../number.lm2#L2355):**
+**Call shape [`mp_abs`](../number.lm2#L2324):**
 
 ```lm2
 number\bigint\libtommath\abs(input_a input_b)
@@ -142,7 +142,7 @@ Simple function copies the input and fixes the sign to positive
 
 **C implementation:** [bn_mp_abs.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_abs.c&lang=en#line-10)
 
-Source: [bn_mp_abs.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_abs.c&lang=en#line-6) · [tommath.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-474) · [LMX adapter: number.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2347) · [tommath.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-475) · [LMX adapter: number.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2347)
+Source: [bn_mp_abs.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_abs.c&lang=en#line-6) · [tommath.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-474) · [LMX adapter: number.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2316) · [tommath.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-475) · [LMX adapter: number.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2316)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -168,7 +168,7 @@ mp_err mp_add ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_add`](../number.lm2#L2135):**
+**Call shape [`mp_add`](../number.lm2#L2110):**
 
 ```lm2
 number\bigint\libtommath\add(input_a input_b input_c)
@@ -183,7 +183,7 @@ high level addition (handles signs)
 
 **C implementation:** [bn_mp_add.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_add.c&lang=en#line-7)
 
-Source: [bn_mp_add.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_add.c&lang=en#line-6) · [tommath.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-483) · [LMX adapter: number.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2125) · [tommath.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-484) · [LMX adapter: number.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2125)
+Source: [bn_mp_add.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_add.c&lang=en#line-6) · [tommath.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-483) · [LMX adapter: number.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2101) · [tommath.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-484) · [LMX adapter: number.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2101)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -209,7 +209,7 @@ mp_err mp_add_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_add_d`](../number.lm2#L1979):**
+**Call shape [`mp_add_d`](../number.lm2#L1961):**
 
 ```lm2
 number\bigint\libtommath\add_d(input_a input_b input_c)
@@ -224,7 +224,7 @@ single digit addition
 
 **C implementation:** [bn_mp_add_d.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_add_d.c&lang=en#line-7)
 
-Source: [bn_mp_add_d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_add_d.c&lang=en#line-6) · [tommath.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-512) · [LMX adapter: number.lm2:1969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1969) · [tommath.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-513) · [LMX adapter: number.lm2:1969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1969)
+Source: [bn_mp_add_d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_add_d.c&lang=en#line-6) · [tommath.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-512) · [LMX adapter: number.lm2:1951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1951) · [tommath.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-513) · [LMX adapter: number.lm2:1951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1951)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -251,7 +251,7 @@ mp_err mp_addmod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_i
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_addmod`](../number.lm2#L2064):**
+**Call shape [`mp_addmod`](../number.lm2#L2042):**
 
 ```lm2
 number\bigint\libtommath\addmod(input_a input_b input_c input_d)
@@ -259,7 +259,7 @@ number\bigint\libtommath\addmod(input_a input_b input_c input_d)
 
 **C implementation:** [bn_mp_addmod.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_addmod.c&lang=en#line-7)
 
-Source: [bn_mp_addmod.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_addmod.c&lang=en#line-6) · [tommath.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-529) · [LMX adapter: number.lm2:2052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2052) · [tommath.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-530) · [LMX adapter: number.lm2:2052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2052)
+Source: [bn_mp_addmod.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_addmod.c&lang=en#line-6) · [tommath.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-529) · [LMX adapter: number.lm2:2032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2032) · [tommath.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-530) · [LMX adapter: number.lm2:2032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2032)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -285,7 +285,7 @@ mp_err mp_and ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_and`](../number.lm2#L2143):**
+**Call shape [`mp_and`](../number.lm2#L2118):**
 
 ```lm2
 number\bigint\libtommath\and(input_a input_b input_c)
@@ -293,7 +293,7 @@ number\bigint\libtommath\and(input_a input_b input_c)
 
 **C implementation:** [bn_mp_and.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_and.c&lang=en#line-7)
 
-Source: [bn_mp_and.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_and.c&lang=en#line-6) · [tommath.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-460) · [LMX adapter: number.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2125)
+Source: [bn_mp_and.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_and.c&lang=en#line-6) · [tommath.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-460) · [LMX adapter: number.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2101)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Bitwise operation](https://en.wikipedia.org/wiki/Bitwise_operation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -315,7 +315,7 @@ void mp_clamp ( mp_int * a )
 
 **Native result:** `void`.
 
-**Call shape [`mp_clamp`](../number.lm2#L3206):**
+**Call shape [`mp_clamp`](../number.lm2#L3186):**
 
 ```lm2
 number\bigint\libtommath\clamp(input_a)
@@ -335,7 +335,7 @@ are no more leading digits
 
 **C implementation:** [bn_mp_clamp.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_clamp.c&lang=en#line-13)
 
-Source: [bn_mp_clamp.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_clamp.c&lang=en#line-6) · [tommath.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-369) · [LMX adapter: number.lm2:3201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3201) · [tommath.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-370) · [LMX adapter: number.lm2:3201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3201)
+Source: [bn_mp_clamp.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_clamp.c&lang=en#line-6) · [tommath.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-369) · [LMX adapter: number.lm2:3181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3181) · [tommath.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-370) · [LMX adapter: number.lm2:3181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3181)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -357,7 +357,7 @@ void mp_clear ( mp_int * a )
 
 **Native result:** `void`.
 
-**Call shape [`mp_clear`](../number.lm2#L3212):**
+**Call shape [`mp_clear`](../number.lm2#L3192):**
 
 ```lm2
 number\bigint\libtommath\clear(input_a)
@@ -372,7 +372,7 @@ clear one (frees)
 
 **C implementation:** [bn_mp_clear.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_clear.c&lang=en#line-7)
 
-Source: [bn_mp_clear.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_clear.c&lang=en#line-6) · [tommath.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-270) · [LMX adapter: number.lm2:3201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3201) · [tommath.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-271) · [LMX adapter: number.lm2:3201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3201)
+Source: [bn_mp_clear.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_clear.c&lang=en#line-6) · [tommath.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-270) · [LMX adapter: number.lm2:3181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3181) · [tommath.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-271) · [LMX adapter: number.lm2:3181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3181)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -426,7 +426,7 @@ mp_ord mp_cmp ( const mp_int * a , const mp_int * b ) MP_WUR
 
 **Native result:** `mp_ord`.
 
-**Call shape [`mp_cmp`](../number.lm2#L3161):**
+**Call shape [`mp_cmp`](../number.lm2#L3141):**
 
 ```lm2
 number\bigint\libtommath\cmp(input_a input_b)
@@ -441,7 +441,7 @@ compare two ints (signed)
 
 **C implementation:** [bn_mp_cmp.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cmp.c&lang=en#line-7)
 
-Source: [bn_mp_cmp.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cmp.c&lang=en#line-6) · [tommath.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-477) · [LMX adapter: number.lm2:3153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3153) · [tommath.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-478) · [LMX adapter: number.lm2:3153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3153)
+Source: [bn_mp_cmp.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cmp.c&lang=en#line-6) · [tommath.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-477) · [LMX adapter: number.lm2:3134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3134) · [tommath.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-478) · [LMX adapter: number.lm2:3134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3134)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -466,7 +466,7 @@ mp_ord mp_cmp_d ( const mp_int * a , mp_digit b ) MP_WUR
 
 **Native result:** `mp_ord`.
 
-**Call shape [`mp_cmp_d`](../number.lm2#L1949):**
+**Call shape [`mp_cmp_d`](../number.lm2#L1931):**
 
 ```lm2
 number\bigint\libtommath\cmp_d(input_a input_b)
@@ -481,7 +481,7 @@ compare a digit
 
 **C implementation:** [bn_mp_cmp_d.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cmp_d.c&lang=en#line-7)
 
-Source: [bn_mp_cmp_d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cmp_d.c&lang=en#line-6) · [tommath.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-509) · [LMX adapter: number.lm2:1941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1941) · [tommath.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-510) · [LMX adapter: number.lm2:1941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1941)
+Source: [bn_mp_cmp_d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cmp_d.c&lang=en#line-6) · [tommath.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-509) · [LMX adapter: number.lm2:1923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1923) · [tommath.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-510) · [LMX adapter: number.lm2:1923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1923)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -506,7 +506,7 @@ mp_ord mp_cmp_mag ( const mp_int * a , const mp_int * b ) MP_WUR
 
 **Native result:** `mp_ord`.
 
-**Call shape [`mp_cmp_mag`](../number.lm2#L3168):**
+**Call shape [`mp_cmp_mag`](../number.lm2#L3148):**
 
 ```lm2
 number\bigint\libtommath\cmp_mag(input_a input_b)
@@ -521,7 +521,7 @@ compare maginitude of two ints (unsigned)
 
 **C implementation:** [bn_mp_cmp_mag.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cmp_mag.c&lang=en#line-7)
 
-Source: [bn_mp_cmp_mag.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cmp_mag.c&lang=en#line-6) · [tommath.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-480) · [LMX adapter: number.lm2:3153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3153) · [tommath.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-481) · [LMX adapter: number.lm2:3153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3153)
+Source: [bn_mp_cmp_mag.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cmp_mag.c&lang=en#line-6) · [tommath.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-480) · [LMX adapter: number.lm2:3134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3134) · [tommath.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-481) · [LMX adapter: number.lm2:3134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3134)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -545,7 +545,7 @@ int mp_cnt_lsb ( const mp_int * a ) MP_WUR
 
 **Native result:** `int`.
 
-**Call shape [`mp_cnt_lsb`](../number.lm2#L3036):**
+**Call shape [`mp_cnt_lsb`](../number.lm2#L3017):**
 
 ```lm2
 number\bigint\libtommath\cnt_lsb(input_a)
@@ -553,7 +553,7 @@ number\bigint\libtommath\cnt_lsb(input_a)
 
 **C implementation:** [bn_mp_cnt_lsb.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cnt_lsb.c&lang=en#line-11)
 
-Source: [bn_mp_cnt_lsb.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cnt_lsb.c&lang=en#line-10) · [tommath.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-420) · [LMX adapter: number.lm2:3030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3030) · [tommath.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-421) · [LMX adapter: number.lm2:3030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3030)
+Source: [bn_mp_cnt_lsb.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cnt_lsb.c&lang=en#line-10) · [tommath.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-420) · [LMX adapter: number.lm2:3011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3011) · [tommath.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-421) · [LMX adapter: number.lm2:3011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3011)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -578,7 +578,7 @@ mp_err mp_complement ( const mp_int * a , mp_int * b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_complement`](../number.lm2#L2362):**
+**Call shape [`mp_complement`](../number.lm2#L2331):**
 
 ```lm2
 number\bigint\libtommath\complement(input_a input_b)
@@ -593,7 +593,7 @@ b = ~a
 
 **C implementation:** [bn_mp_complement.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_complement.c&lang=en#line-7)
 
-Source: [bn_mp_complement.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_complement.c&lang=en#line-6) · [tommath.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-462) · [LMX adapter: number.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2347) · [tommath.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-463) · [LMX adapter: number.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2347)
+Source: [bn_mp_complement.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_complement.c&lang=en#line-6) · [tommath.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-462) · [LMX adapter: number.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2316) · [tommath.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-463) · [LMX adapter: number.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2316)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -618,7 +618,7 @@ mp_err mp_copy ( const mp_int * a , mp_int * b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_copy`](../number.lm2#L2369):**
+**Call shape [`mp_copy`](../number.lm2#L2338):**
 
 ```lm2
 number\bigint\libtommath\copy(input_a input_b)
@@ -626,7 +626,7 @@ number\bigint\libtommath\copy(input_a input_b)
 
 **C implementation:** [bn_mp_copy.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_copy.c&lang=en#line-7)
 
-Source: [bn_mp_copy.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_copy.c&lang=en#line-6) · [tommath.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-363) · [LMX adapter: number.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2347) · [tommath.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-364) · [LMX adapter: number.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2347)
+Source: [bn_mp_copy.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_copy.c&lang=en#line-6) · [tommath.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-363) · [LMX adapter: number.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2316) · [tommath.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-364) · [LMX adapter: number.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2316)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -650,7 +650,7 @@ int mp_count_bits ( const mp_int * a ) MP_WUR
 
 **Native result:** `int`.
 
-**Call shape [`mp_count_bits`](../number.lm2#L3042):**
+**Call shape [`mp_count_bits`](../number.lm2#L3023):**
 
 ```lm2
 number\bigint\libtommath\count_bits(input_a)
@@ -665,7 +665,7 @@ returns the number of bits in an int
 
 **C implementation:** [bn_mp_count_bits.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_count_bits.c&lang=en#line-7)
 
-Source: [bn_mp_count_bits.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_count_bits.c&lang=en#line-6) · [tommath.h:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-730) · [LMX adapter: number.lm2:3030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3030) · [tommath.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-731) · [LMX adapter: number.lm2:3030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3030)
+Source: [bn_mp_count_bits.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_count_bits.c&lang=en#line-6) · [tommath.h:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-730) · [LMX adapter: number.lm2:3011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3011) · [tommath.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-731) · [LMX adapter: number.lm2:3011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3011)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -689,7 +689,7 @@ mp_err mp_decr ( mp_int * a ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_decr`](../number.lm2#L3179):**
+**Call shape [`mp_decr`](../number.lm2#L3159):**
 
 ```lm2
 number\bigint\libtommath\decr(input_a)
@@ -712,7 +712,7 @@ Calling `run` yields a `mp_err` value that another method of the same input type
 
 **C implementation:** [bn_mp_decr.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_decr.c&lang=en#line-7)
 
-Source: [bn_mp_decr.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_decr.c&lang=en#line-6) · [tommath.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-504) · [LMX adapter: number.lm2:3173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3173) · [tommath.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-505) · [LMX adapter: number.lm2:3173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3173)
+Source: [bn_mp_decr.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_decr.c&lang=en#line-6) · [tommath.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-504) · [LMX adapter: number.lm2:3153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3153) · [tommath.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-505) · [LMX adapter: number.lm2:3153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3153)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -739,7 +739,7 @@ mp_err mp_div ( const mp_int * a , const mp_int * b , mp_int * c , mp_int * d ) 
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_div`](../number.lm2#L2246):**
+**Call shape [`mp_div`](../number.lm2#L2218):**
 
 ```lm2
 number\bigint\libtommath\div(input_a input_b input_c input_d)
@@ -747,7 +747,7 @@ number\bigint\libtommath\div(input_a input_b input_c input_d)
 
 **C implementation — source variants:** [bn_mp_div.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div.c&lang=en#line-9) · [bn_mp_div.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div.c&lang=en#line-86)
 
-Source: [tommath.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-495) · [LMX adapter: number.lm2:2234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2234) · [tommath.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-496) · [LMX adapter: number.lm2:2234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2234)
+Source: [tommath.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-495) · [LMX adapter: number.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2208) · [tommath.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-496) · [LMX adapter: number.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2208)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -772,7 +772,7 @@ mp_err mp_div_2 ( const mp_int * a , mp_int * b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_div_2`](../number.lm2#L2376):**
+**Call shape [`mp_div_2`](../number.lm2#L2345):**
 
 ```lm2
 number\bigint\libtommath\div_2(input_a input_b)
@@ -780,7 +780,7 @@ number\bigint\libtommath\div_2(input_a input_b)
 
 **C implementation:** [bn_mp_div_2.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div_2.c&lang=en#line-7)
 
-Source: [bn_mp_div_2.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div_2.c&lang=en#line-6) · [tommath.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-402) · [LMX adapter: number.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2347) · [tommath.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-403) · [LMX adapter: number.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2347)
+Source: [bn_mp_div_2.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div_2.c&lang=en#line-6) · [tommath.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-402) · [LMX adapter: number.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2316) · [tommath.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-403) · [LMX adapter: number.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2316)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -807,7 +807,7 @@ mp_err mp_div_2d ( const mp_int * a , int b , mp_int * c , mp_int * d ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_div_2d`](../number.lm2#L1936):**
+**Call shape [`mp_div_2d`](../number.lm2#L1918):**
 
 ```lm2
 number\bigint\libtommath\div_2d(input_a input_b input_c input_d)
@@ -822,7 +822,7 @@ shift right by a certain bit count (store quotient in c, optional remainder in d
 
 **C implementation:** [bn_mp_div_2d.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div_2d.c&lang=en#line-7)
 
-Source: [bn_mp_div_2d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div_2d.c&lang=en#line-6) · [tommath.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-399) · [LMX adapter: number.lm2:1924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1924) · [tommath.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-400) · [LMX adapter: number.lm2:1924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1924)
+Source: [bn_mp_div_2d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div_2d.c&lang=en#line-6) · [tommath.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-399) · [LMX adapter: number.lm2:1907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1907) · [tommath.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-400) · [LMX adapter: number.lm2:1907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1907)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -877,7 +877,7 @@ mp_err mp_div_d ( const mp_int * a , mp_digit b , mp_int * c , mp_digit * d ) MP
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_div_d`](../number.lm2#L2012):**
+**Call shape [`mp_div_d`](../number.lm2#L1994):**
 
 ```lm2
 number\bigint\libtommath\div_d(input_a input_b input_c input_d)
@@ -892,7 +892,7 @@ single digit division (based on routine from MPI)
 
 **C implementation:** [bn_mp_div_d.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div_d.c&lang=en#line-7)
 
-Source: [bn_mp_div_d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div_d.c&lang=en#line-6) · [tommath.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-521) · [LMX adapter: number.lm2:2000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2000) · [tommath.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-522) · [LMX adapter: number.lm2:2000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2000)
+Source: [bn_mp_div_d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div_d.c&lang=en#line-6) · [tommath.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-521) · [LMX adapter: number.lm2:1982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1982) · [tommath.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-522) · [LMX adapter: number.lm2:1982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1982)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -916,7 +916,7 @@ mp_bool mp_dr_is_modulus ( const mp_int * a ) MP_WUR
 
 **Native result:** `mp_bool`.
 
-**Call shape [`mp_dr_is_modulus`](../number.lm2#L3082):**
+**Call shape [`mp_dr_is_modulus`](../number.lm2#L3063):**
 
 ```lm2
 number\bigint\libtommath\dr_is_modulus(input_a)
@@ -931,7 +931,7 @@ determines if a number is a valid DR modulus
 
 **C implementation:** [bn_mp_dr_is_modulus.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_dr_is_modulus.c&lang=en#line-7)
 
-Source: [bn_mp_dr_is_modulus.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_dr_is_modulus.c&lang=en#line-6) · [tommath.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-608) · [LMX adapter: number.lm2:3076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3076) · [tommath.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-609) · [LMX adapter: number.lm2:3076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3076)
+Source: [bn_mp_dr_is_modulus.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_dr_is_modulus.c&lang=en#line-6) · [tommath.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-608) · [LMX adapter: number.lm2:3057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3057) · [tommath.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-609) · [LMX adapter: number.lm2:3057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3057)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -957,7 +957,7 @@ mp_err mp_dr_reduce ( mp_int * x , const mp_int * n , mp_digit k ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_dr_reduce`](../number.lm2#L2782):**
+**Call shape [`mp_dr_reduce`](../number.lm2#L2747):**
 
 ```lm2
 number\bigint\libtommath\dr_reduce(input_x input_n input_k)
@@ -984,7 +984,7 @@ Input x must be in the range 0 <= x <= (n-1)**2
 
 **C implementation:** [bn_mp_dr_reduce.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_dr_reduce.c&lang=en#line-20)
 
-Source: [bn_mp_dr_reduce.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_dr_reduce.c&lang=en#line-6) · [tommath.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-614) · [LMX adapter: number.lm2:2772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2772) · [tommath.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-615) · [LMX adapter: number.lm2:2772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2772)
+Source: [bn_mp_dr_reduce.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_dr_reduce.c&lang=en#line-6) · [tommath.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-614) · [LMX adapter: number.lm2:2737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2737) · [tommath.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-615) · [LMX adapter: number.lm2:2737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2737)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -1007,7 +1007,7 @@ void mp_dr_setup ( const mp_int * a , mp_digit * d )
 
 **Native result:** `void`.
 
-**Call shape [`mp_dr_setup`](../number.lm2#L2329):**
+**Call shape [`mp_dr_setup`](../number.lm2#L2298):**
 
 ```lm2
 number\bigint\libtommath\dr_setup(input_a input_d)
@@ -1022,7 +1022,7 @@ determines the setup value
 
 **C implementation:** [bn_mp_dr_setup.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_dr_setup.c&lang=en#line-7)
 
-Source: [bn_mp_dr_setup.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_dr_setup.c&lang=en#line-6) · [tommath.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-611) · [LMX adapter: number.lm2:2321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2321) · [tommath.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-612) · [LMX adapter: number.lm2:2321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2321)
+Source: [bn_mp_dr_setup.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_dr_setup.c&lang=en#line-6) · [tommath.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-611) · [LMX adapter: number.lm2:2290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2290) · [tommath.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-612) · [LMX adapter: number.lm2:2290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2290)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -1046,7 +1046,7 @@ const char * mp_error_to_string ( mp_err code ) MP_WUR
 
 **Native result:** `const char *`.
 
-**Call shape [`mp_error_to_string`](../number.lm2#L2954):**
+**Call shape [`mp_error_to_string`](../number.lm2#L2925):**
 
 ```lm2
 number\bigint\libtommath\error_to_string(input_code)
@@ -1061,7 +1061,7 @@ return a char * string for a given code
 
 **C implementation:** [bn_mp_error_to_string.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_error_to_string.c&lang=en#line-7)
 
-Source: [bn_mp_error_to_string.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_error_to_string.c&lang=en#line-6) · [tommath.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-263) · [LMX adapter: number.lm2:2948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2948) · [tommath.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-264) · [LMX adapter: number.lm2:2948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2948)
+Source: [bn_mp_error_to_string.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_error_to_string.c&lang=en#line-6) · [tommath.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-263) · [LMX adapter: number.lm2:2919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2919) · [tommath.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-264) · [LMX adapter: number.lm2:2919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2919)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -1084,7 +1084,7 @@ void mp_exch ( mp_int * a , mp_int * b )
 
 **Native result:** `void`.
 
-**Call shape [`mp_exch`](../number.lm2#L3229):**
+**Call shape [`mp_exch`](../number.lm2#L3208):**
 
 ```lm2
 number\bigint\libtommath\exch(input_a input_b)
@@ -1100,7 +1100,7 @@ mp_int pointers around
 
 **C implementation:** [bn_mp_exch.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_exch.c&lang=en#line-9)
 
-Source: [bn_mp_exch.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_exch.c&lang=en#line-6) · [tommath.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-279) · [LMX adapter: number.lm2:3222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3222) · [tommath.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-280) · [LMX adapter: number.lm2:3222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3222)
+Source: [bn_mp_exch.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_exch.c&lang=en#line-6) · [tommath.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-279) · [LMX adapter: number.lm2:3202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3202) · [tommath.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-280) · [LMX adapter: number.lm2:3202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3202)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -1211,7 +1211,7 @@ mp_err mp_expt_n ( const mp_int * a , int b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_expt_n`](../number.lm2#L1887):**
+**Call shape [`mp_expt_n`](../number.lm2#L1870):**
 
 ```lm2
 number\bigint\libtommath\expt_n(input_a input_b input_c)
@@ -1226,7 +1226,7 @@ calculate c = a**b  using a square-multiply algorithm
 
 **C implementation:** [bn_mp_expt_n.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_expt_n.c&lang=en#line-7)
 
-Source: [bn_mp_expt_n.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_expt_n.c&lang=en#line-6) · [tommath.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-557) · [LMX adapter: number.lm2:1876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1876) · [tommath.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-558) · [LMX adapter: number.lm2:1876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1876)
+Source: [bn_mp_expt_n.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_expt_n.c&lang=en#line-6) · [tommath.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-557) · [LMX adapter: number.lm2:1859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1859) · [tommath.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-558) · [LMX adapter: number.lm2:1859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1859)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -1279,7 +1279,7 @@ mp_err mp_exptmod ( const mp_int * G , const mp_int * X , const mp_int * P , mp_
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_exptmod`](../number.lm2#L2048):**
+**Call shape [`mp_exptmod`](../number.lm2#L2028):**
 
 ```lm2
 number\bigint\libtommath\exptmod(input_G input_X input_P input_Y)
@@ -1297,7 +1297,7 @@ for nothing (since 99% of the time the Montgomery code would be called)
 
 **C implementation:** [bn_mp_exptmod.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_exptmod.c&lang=en#line-11)
 
-Source: [bn_mp_exptmod.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_exptmod.c&lang=en#line-6) · [tommath.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-635) · [LMX adapter: number.lm2:2036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2036) · [tommath.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-636) · [LMX adapter: number.lm2:2036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2036)
+Source: [bn_mp_exptmod.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_exptmod.c&lang=en#line-6) · [tommath.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-635) · [LMX adapter: number.lm2:2018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2018) · [tommath.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-636) · [LMX adapter: number.lm2:2018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2018)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -1325,7 +1325,7 @@ mp_err mp_exteuclid ( const mp_int * a , const mp_int * b , mp_int * U1 , mp_int
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_exteuclid`](../number.lm2#L2265):**
+**Call shape [`mp_exteuclid`](../number.lm2#L2234):**
 
 ```lm2
 number\bigint\libtommath\exteuclid(input_a input_b input_U1 input_U2 input_U3)
@@ -1341,7 +1341,7 @@ a*u1 + b*u2 = u3
 
 **C implementation:** [bn_mp_exteuclid.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_exteuclid.c&lang=en#line-9)
 
-Source: [bn_mp_exteuclid.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_exteuclid.c&lang=en#line-6) · [tommath.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-547) · [LMX adapter: number.lm2:2251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2251) · [tommath.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-548) · [LMX adapter: number.lm2:2251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2251)
+Source: [bn_mp_exteuclid.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_exteuclid.c&lang=en#line-6) · [tommath.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-547) · [LMX adapter: number.lm2:2223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2223) · [tommath.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-548) · [LMX adapter: number.lm2:2223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2223)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -1367,7 +1367,7 @@ mp_err mp_fread ( mp_int * a , int radix , FILE * stream ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_fread`](../number.lm2#L2665):**
+**Call shape [`mp_fread`](../number.lm2#L2630):**
 
 ```lm2
 number\bigint\libtommath\fread(input_a input_radix input_stream)
@@ -1375,7 +1375,7 @@ number\bigint\libtommath\fread(input_a input_radix input_stream)
 
 **C implementation:** [bn_mp_fread.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_fread.c&lang=en#line-8)
 
-Source: [bn_mp_fread.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_fread.c&lang=en#line-7) · [tommath.h:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-759) · [LMX adapter: number.lm2:2655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2655)
+Source: [bn_mp_fread.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_fread.c&lang=en#line-7) · [tommath.h:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-759) · [LMX adapter: number.lm2:2620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2620)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -1401,7 +1401,7 @@ mp_err mp_from_sbin ( mp_int * a , const unsigned char * buf , size_t size ) MP_
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_from_sbin`](../number.lm2#L2492):**
+**Call shape [`mp_from_sbin`](../number.lm2#L2460):**
 
 ```lm2
 number\bigint\libtommath\from_sbin(input_a input_buf input_size)
@@ -1409,7 +1409,7 @@ number\bigint\libtommath\from_sbin(input_a input_buf input_size)
 
 **C implementation:** [bn_mp_from_sbin.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_from_sbin.c&lang=en#line-7)
 
-Source: [bn_mp_from_sbin.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_from_sbin.c&lang=en#line-6) · [tommath.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-749) · [LMX adapter: number.lm2:2482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2482)
+Source: [bn_mp_from_sbin.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_from_sbin.c&lang=en#line-6) · [tommath.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-749) · [LMX adapter: number.lm2:2450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2450)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -1435,7 +1435,7 @@ mp_err mp_from_ubin ( mp_int * a , const unsigned char * buf , size_t size ) MP_
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_from_ubin`](../number.lm2#L2500):**
+**Call shape [`mp_from_ubin`](../number.lm2#L2468):**
 
 ```lm2
 number\bigint\libtommath\from_ubin(input_a input_buf input_size)
@@ -1443,7 +1443,7 @@ number\bigint\libtommath\from_ubin(input_a input_buf input_size)
 
 **C implementation:** [bn_mp_from_ubin.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_from_ubin.c&lang=en#line-7)
 
-Source: [bn_mp_from_ubin.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_from_ubin.c&lang=en#line-6) · [tommath.h:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-745) · [LMX adapter: number.lm2:2482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2482)
+Source: [bn_mp_from_ubin.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_from_ubin.c&lang=en#line-6) · [tommath.h:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-745) · [LMX adapter: number.lm2:2450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2450)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -1467,7 +1467,7 @@ mp_err mp_fwrite ( const mp_int * a , int radix , FILE * stream ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_fwrite`](../number.lm2#L1825):**
+**Call shape [`mp_fwrite`](../number.lm2#L1808):**
 
 ```lm2
 number\bigint\libtommath\fwrite(input_a input_radix input_stream)
@@ -1475,7 +1475,7 @@ number\bigint\libtommath\fwrite(input_a input_radix input_stream)
 
 **C implementation:** [bn_mp_fwrite.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_fwrite.c&lang=en#line-7)
 
-Source: [tommath.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-760) · [LMX adapter: number.lm2:1816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1816)
+Source: [tommath.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-760) · [LMX adapter: number.lm2:1799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1799)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -1501,7 +1501,7 @@ mp_err mp_gcd ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_gcd`](../number.lm2#L2151):**
+**Call shape [`mp_gcd`](../number.lm2#L2126):**
 
 ```lm2
 number\bigint\libtommath\gcd(input_a input_b input_c)
@@ -1516,7 +1516,7 @@ Greatest Common Divisor using the binary method
 
 **C implementation:** [bn_mp_gcd.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_gcd.c&lang=en#line-7)
 
-Source: [bn_mp_gcd.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_gcd.c&lang=en#line-6) · [tommath.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-544) · [LMX adapter: number.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2125) · [tommath.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-545) · [LMX adapter: number.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2125)
+Source: [bn_mp_gcd.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_gcd.c&lang=en#line-6) · [tommath.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-544) · [LMX adapter: number.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2101) · [tommath.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-545) · [LMX adapter: number.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2101)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Greatest common divisor](https://en.wikipedia.org/wiki/Greatest_common_divisor) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -1567,7 +1567,7 @@ double mp_get_double ( const mp_int * a ) MP_WUR
 
 **Native result:** `double`.
 
-**Call shape [`mp_get_double`](../number.lm2#L3026):**
+**Call shape [`mp_get_double`](../number.lm2#L3007):**
 
 ```lm2
 number\bigint\libtommath\get_double(input_a)
@@ -1575,7 +1575,7 @@ number\bigint\libtommath\get_double(input_a)
 
 **C implementation:** [bn_mp_get_double.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_double.c&lang=en#line-6)
 
-Source: [tommath.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-300) · [LMX adapter: number.lm2:3020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3020) · [tommath.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-301) · [LMX adapter: number.lm2:3020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3020)
+Source: [tommath.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-300) · [LMX adapter: number.lm2:3001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3001) · [tommath.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-301) · [LMX adapter: number.lm2:3001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3001)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -1599,15 +1599,15 @@ int32_t mp_get_i32 ( const mp_int * a ) MP_WUR
 
 **Native result:** `int32_t`.
 
-**Call shape [`mp_get_i32`](../number.lm2#L3052):**
+**Call shape [`mp_get_i32`](../number.lm2#L3033):**
 
 ```lm2
 number\bigint\libtommath\get_i32(input_a)
 ```
 
-**Macro-generated implementation:** [bn_mp_get_i32.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_i32.c&lang=en#line-6) · [macro body: tommath_private.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-302) · [LMX adapter: number.lm2:3046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3046)
+**Macro-generated implementation:** [bn_mp_get_i32.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_i32.c&lang=en#line-6) · [macro body: tommath_private.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-302) · [LMX adapter: number.lm2:3027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3027)
 
-Source: [tommath.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-304) · [LMX adapter: number.lm2:3046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3046) · [tommath.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-305) · [LMX adapter: number.lm2:3046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3046)
+Source: [tommath.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-304) · [LMX adapter: number.lm2:3027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3027) · [tommath.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-305) · [LMX adapter: number.lm2:3027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3027)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -1631,15 +1631,15 @@ int64_t mp_get_i64 ( const mp_int * a ) MP_WUR
 
 **Native result:** `int64_t`.
 
-**Call shape [`mp_get_i64`](../number.lm2#L3062):**
+**Call shape [`mp_get_i64`](../number.lm2#L3043):**
 
 ```lm2
 number\bigint\libtommath\get_i64(input_a)
 ```
 
-**Macro-generated implementation:** [bn_mp_get_i64.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_i64.c&lang=en#line-6) · [macro body: tommath_private.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-302) · [LMX adapter: number.lm2:3056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3056)
+**Macro-generated implementation:** [bn_mp_get_i64.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_i64.c&lang=en#line-6) · [macro body: tommath_private.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-302) · [LMX adapter: number.lm2:3037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3037)
 
-Source: [tommath.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-314) · [LMX adapter: number.lm2:3056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3056) · [tommath.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-315) · [LMX adapter: number.lm2:3056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3056)
+Source: [tommath.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-314) · [LMX adapter: number.lm2:3037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3037) · [tommath.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-315) · [LMX adapter: number.lm2:3037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3037)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -1689,15 +1689,15 @@ long mp_get_l ( const mp_int * a ) MP_WUR
 
 **Native result:** `long`.
 
-**Call shape [`mp_get_l`](../number.lm2#L3072):**
+**Call shape [`mp_get_l`](../number.lm2#L3053):**
 
 ```lm2
 number\bigint\libtommath\get_l(input_a)
 ```
 
-**Macro-generated implementation:** [bn_mp_get_l.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_l.c&lang=en#line-6) · [macro body: tommath_private.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-302) · [LMX adapter: number.lm2:3066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3066)
+**Macro-generated implementation:** [bn_mp_get_l.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_l.c&lang=en#line-6) · [macro body: tommath_private.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-302) · [LMX adapter: number.lm2:3047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3047)
 
-Source: [tommath.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-330) · [LMX adapter: number.lm2:3066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3066) · [tommath.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-331) · [LMX adapter: number.lm2:3066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3066)
+Source: [tommath.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-330) · [LMX adapter: number.lm2:3047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3047) · [tommath.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-331) · [LMX adapter: number.lm2:3047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3047)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -1795,15 +1795,15 @@ uint32_t mp_get_mag_u32 ( const mp_int * a ) MP_WUR
 
 **Native result:** `uint32_t`.
 
-**Call shape [`mp_get_mag_u32`](../number.lm2#L3131):**
+**Call shape [`mp_get_mag_u32`](../number.lm2#L3112):**
 
 ```lm2
 number\bigint\libtommath\get_mag_u32(input_a)
 ```
 
-**Macro-generated implementation:** [bn_mp_get_mag_u32.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_mag_u32.c&lang=en#line-6) · [macro body: tommath_private.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-289) · [LMX adapter: number.lm2:3125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3125)
+**Macro-generated implementation:** [bn_mp_get_mag_u32.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_mag_u32.c&lang=en#line-6) · [macro body: tommath_private.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-289) · [LMX adapter: number.lm2:3106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3106)
 
-Source: [tommath.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-324) · [LMX adapter: number.lm2:3125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3125) · [tommath.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-325) · [LMX adapter: number.lm2:3125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3125)
+Source: [tommath.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-324) · [LMX adapter: number.lm2:3106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3106) · [tommath.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-325) · [LMX adapter: number.lm2:3106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3106)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -1825,15 +1825,15 @@ uint64_t mp_get_mag_u64 ( const mp_int * a ) MP_WUR
 
 **Native result:** `uint64_t`.
 
-**Call shape [`mp_get_mag_u64`](../number.lm2#L3140):**
+**Call shape [`mp_get_mag_u64`](../number.lm2#L3121):**
 
 ```lm2
 number\bigint\libtommath\get_mag_u64(input_a)
 ```
 
-**Macro-generated implementation:** [bn_mp_get_mag_u64.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_mag_u64.c&lang=en#line-6) · [macro body: tommath_private.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-289) · [LMX adapter: number.lm2:3135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3135)
+**Macro-generated implementation:** [bn_mp_get_mag_u64.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_mag_u64.c&lang=en#line-6) · [macro body: tommath_private.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-289) · [LMX adapter: number.lm2:3116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3116)
 
-Source: [tommath.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-326) · [LMX adapter: number.lm2:3135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3135)
+Source: [tommath.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-326) · [LMX adapter: number.lm2:3116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3116)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -1855,15 +1855,15 @@ unsigned long mp_get_mag_ul ( const mp_int * a ) MP_WUR
 
 **Native result:** `unsigned long`.
 
-**Call shape [`mp_get_mag_ul`](../number.lm2#L3149):**
+**Call shape [`mp_get_mag_ul`](../number.lm2#L3130):**
 
 ```lm2
 number\bigint\libtommath\get_mag_ul(input_a)
 ```
 
-**Macro-generated implementation:** [bn_mp_get_mag_ul.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_mag_ul.c&lang=en#line-6) · [macro body: tommath_private.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-289) · [LMX adapter: number.lm2:3144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3144)
+**Macro-generated implementation:** [bn_mp_get_mag_ul.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_mag_ul.c&lang=en#line-6) · [macro body: tommath_private.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-289) · [LMX adapter: number.lm2:3125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3125)
 
-Source: [tommath.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-327) · [LMX adapter: number.lm2:3144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3144)
+Source: [tommath.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-327) · [LMX adapter: number.lm2:3125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3125)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -1912,7 +1912,7 @@ mp_err mp_grow ( mp_int * a , int size ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_grow`](../number.lm2#L2537):**
+**Call shape [`mp_grow`](../number.lm2#L2505):**
 
 ```lm2
 number\bigint\libtommath\grow(input_a input_size)
@@ -1927,7 +1927,7 @@ grow as required
 
 **C implementation:** [bn_mp_grow.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_grow.c&lang=en#line-7)
 
-Source: [bn_mp_grow.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_grow.c&lang=en#line-6) · [tommath.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-285) · [LMX adapter: number.lm2:2529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2529) · [tommath.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-286) · [LMX adapter: number.lm2:2529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2529)
+Source: [bn_mp_grow.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_grow.c&lang=en#line-6) · [tommath.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-285) · [LMX adapter: number.lm2:2497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2497) · [tommath.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-286) · [LMX adapter: number.lm2:2497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2497)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -1983,7 +1983,7 @@ mp_err mp_incr ( mp_int * a ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_incr`](../number.lm2#L3185):**
+**Call shape [`mp_incr`](../number.lm2#L3165):**
 
 ```lm2
 number\bigint\libtommath\incr(input_a)
@@ -1991,7 +1991,7 @@ number\bigint\libtommath\incr(input_a)
 
 **C implementation:** [bn_mp_incr.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_incr.c&lang=en#line-7)
 
-Source: [bn_mp_incr.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_incr.c&lang=en#line-6) · [tommath.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-501) · [LMX adapter: number.lm2:3173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3173) · [tommath.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-502) · [LMX adapter: number.lm2:3173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3173)
+Source: [bn_mp_incr.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_incr.c&lang=en#line-6) · [tommath.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-501) · [LMX adapter: number.lm2:3153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3153) · [tommath.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-502) · [LMX adapter: number.lm2:3153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3153)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2015,7 +2015,7 @@ mp_err mp_init ( mp_int * a ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_init`](../number.lm2#L3191):**
+**Call shape [`mp_init`](../number.lm2#L3171):**
 
 ```lm2
 number\bigint\libtommath\init(input_a)
@@ -2030,7 +2030,7 @@ init a new mp_int
 
 **C implementation:** [bn_mp_init.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init.c&lang=en#line-7)
 
-Source: [bn_mp_init.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init.c&lang=en#line-6) · [tommath.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-267) · [LMX adapter: number.lm2:3173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3173) · [tommath.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-268) · [LMX adapter: number.lm2:3173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3173)
+Source: [bn_mp_init.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init.c&lang=en#line-6) · [tommath.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-267) · [LMX adapter: number.lm2:3153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3153) · [tommath.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-268) · [LMX adapter: number.lm2:3153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3153)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2055,7 +2055,7 @@ mp_err mp_init_copy ( mp_int * a , const mp_int * b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_init_copy`](../number.lm2#L2724):**
+**Call shape [`mp_init_copy`](../number.lm2#L2689):**
 
 ```lm2
 number\bigint\libtommath\init_copy(input_a input_b)
@@ -2070,7 +2070,7 @@ creates "a" then copies b into it
 
 **C implementation:** [bn_mp_init_copy.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_copy.c&lang=en#line-7)
 
-Source: [bn_mp_init_copy.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_copy.c&lang=en#line-6) · [tommath.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-366) · [LMX adapter: number.lm2:2716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2716) · [tommath.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-367) · [LMX adapter: number.lm2:2716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2716)
+Source: [bn_mp_init_copy.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_copy.c&lang=en#line-6) · [tommath.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-366) · [LMX adapter: number.lm2:2681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2681) · [tommath.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-367) · [LMX adapter: number.lm2:2681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2681)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2093,15 +2093,15 @@ mp_err mp_init_i32 ( mp_int * a , int32_t b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_init_i32`](../number.lm2#L2587):**
+**Call shape [`mp_init_i32`](../number.lm2#L2555):**
 
 ```lm2
 number\bigint\libtommath\init_i32(input_a input_b)
 ```
 
-**Macro-generated implementation:** [bn_mp_init_i32.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_i32.c&lang=en#line-6) · [macro body: tommath_private.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2580)
+**Macro-generated implementation:** [bn_mp_init_i32.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_i32.c&lang=en#line-6) · [macro body: tommath_private.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2548)
 
-Source: [tommath.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-307) · [LMX adapter: number.lm2:2580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2580)
+Source: [tommath.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-307) · [LMX adapter: number.lm2:2548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2548)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2124,15 +2124,15 @@ mp_err mp_init_i64 ( mp_int * a , int64_t b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_init_i64`](../number.lm2#L2609):**
+**Call shape [`mp_init_i64`](../number.lm2#L2577):**
 
 ```lm2
 number\bigint\libtommath\init_i64(input_a input_b)
 ```
 
-**Macro-generated implementation:** [bn_mp_init_i64.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_i64.c&lang=en#line-6) · [macro body: tommath_private.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2602)
+**Macro-generated implementation:** [bn_mp_init_i64.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_i64.c&lang=en#line-6) · [macro body: tommath_private.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2570)
 
-Source: [tommath.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-317) · [LMX adapter: number.lm2:2602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2602)
+Source: [tommath.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-317) · [LMX adapter: number.lm2:2570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2570)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2155,15 +2155,15 @@ mp_err mp_init_l ( mp_int * a , long b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_init_l`](../number.lm2#L2677):**
+**Call shape [`mp_init_l`](../number.lm2#L2642):**
 
 ```lm2
 number\bigint\libtommath\init_l(input_a input_b)
 ```
 
-**Macro-generated implementation:** [bn_mp_init_l.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_l.c&lang=en#line-6) · [macro body: tommath_private.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2670)
+**Macro-generated implementation:** [bn_mp_init_l.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_l.c&lang=en#line-6) · [macro body: tommath_private.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2635)
 
-Source: [tommath.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-333) · [LMX adapter: number.lm2:2670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2670)
+Source: [tommath.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-333) · [LMX adapter: number.lm2:2635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2635)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2244,7 +2244,7 @@ mp_err mp_init_set ( mp_int * a , mp_digit b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_init_set`](../number.lm2#L2700):**
+**Call shape [`mp_init_set`](../number.lm2#L2665):**
 
 ```lm2
 number\bigint\libtommath\init_set(input_a input_b)
@@ -2252,7 +2252,7 @@ number\bigint\libtommath\init_set(input_a input_b)
 
 **C implementation:** [bn_mp_init_set.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_set.c&lang=en#line-7)
 
-Source: [bn_mp_init_set.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_set.c&lang=en#line-6) · [tommath.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-352) · [LMX adapter: number.lm2:2692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2692)
+Source: [bn_mp_init_set.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_set.c&lang=en#line-6) · [tommath.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-352) · [LMX adapter: number.lm2:2657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2657)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2302,7 +2302,7 @@ mp_err mp_init_size ( mp_int * a , int size ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_init_size`](../number.lm2#L2544):**
+**Call shape [`mp_init_size`](../number.lm2#L2512):**
 
 ```lm2
 number\bigint\libtommath\init_size(input_a input_size)
@@ -2317,7 +2317,7 @@ init an mp_init for a given size
 
 **C implementation:** [bn_mp_init_size.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_size.c&lang=en#line-7)
 
-Source: [bn_mp_init_size.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_size.c&lang=en#line-6) · [tommath.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-288) · [LMX adapter: number.lm2:2529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2529) · [tommath.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-289) · [LMX adapter: number.lm2:2529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2529)
+Source: [bn_mp_init_size.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_size.c&lang=en#line-6) · [tommath.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-288) · [LMX adapter: number.lm2:2497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2497) · [tommath.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-289) · [LMX adapter: number.lm2:2497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2497)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2340,15 +2340,15 @@ mp_err mp_init_u32 ( mp_int * a , uint32_t b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_init_u32`](../number.lm2#L2846):**
+**Call shape [`mp_init_u32`](../number.lm2#L2809):**
 
 ```lm2
 number\bigint\libtommath\init_u32(input_a input_b)
 ```
 
-**Macro-generated implementation:** [bn_mp_init_u32.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_u32.c&lang=en#line-6) · [macro body: tommath_private.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2839)
+**Macro-generated implementation:** [bn_mp_init_u32.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_u32.c&lang=en#line-6) · [macro body: tommath_private.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2802)
 
-Source: [tommath.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-312) · [LMX adapter: number.lm2:2839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2839)
+Source: [tommath.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-312) · [LMX adapter: number.lm2:2802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2802)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2371,15 +2371,15 @@ mp_err mp_init_u64 ( mp_int * a , uint64_t b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_init_u64`](../number.lm2#L2869):**
+**Call shape [`mp_init_u64`](../number.lm2#L2832):**
 
 ```lm2
 number\bigint\libtommath\init_u64(input_a input_b)
 ```
 
-**Macro-generated implementation:** [bn_mp_init_u64.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_u64.c&lang=en#line-6) · [macro body: tommath_private.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2862)
+**Macro-generated implementation:** [bn_mp_init_u64.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_u64.c&lang=en#line-6) · [macro body: tommath_private.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2825)
 
-Source: [tommath.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-322) · [LMX adapter: number.lm2:2862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2862)
+Source: [tommath.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-322) · [LMX adapter: number.lm2:2825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2825)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2402,15 +2402,15 @@ mp_err mp_init_ul ( mp_int * a , unsigned long b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_init_ul`](../number.lm2#L2892):**
+**Call shape [`mp_init_ul`](../number.lm2#L2855):**
 
 ```lm2
 number\bigint\libtommath\init_ul(input_a input_b)
 ```
 
-**Macro-generated implementation:** [bn_mp_init_ul.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_ul.c&lang=en#line-6) · [macro body: tommath_private.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2885)
+**Macro-generated implementation:** [bn_mp_init_ul.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_ul.c&lang=en#line-6) · [macro body: tommath_private.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2848)
 
-Source: [tommath.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-338) · [LMX adapter: number.lm2:2885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2885)
+Source: [tommath.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-338) · [LMX adapter: number.lm2:2848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2848)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2461,7 +2461,7 @@ mp_err mp_invmod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_invmod`](../number.lm2#L2159):**
+**Call shape [`mp_invmod`](../number.lm2#L2134):**
 
 ```lm2
 number\bigint\libtommath\invmod(input_a input_b input_c)
@@ -2476,7 +2476,7 @@ hac 14.61, pp608
 
 **C implementation:** [bn_mp_invmod.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_invmod.c&lang=en#line-7)
 
-Source: [bn_mp_invmod.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_invmod.c&lang=en#line-6) · [tommath.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-541) · [LMX adapter: number.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2125) · [tommath.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-542) · [LMX adapter: number.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2125)
+Source: [bn_mp_invmod.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_invmod.c&lang=en#line-6) · [tommath.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-541) · [LMX adapter: number.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2101) · [tommath.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-542) · [LMX adapter: number.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2101)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular multiplicative inverse](https://en.wikipedia.org/wiki/Modular_multiplicative_inverse) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2501,7 +2501,7 @@ mp_err mp_is_square ( const mp_int * arg , mp_bool * ret ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_is_square`](../number.lm2#L2303):**
+**Call shape [`mp_is_square`](../number.lm2#L2272):**
 
 ```lm2
 number\bigint\libtommath\is_square(input_arg input_ret)
@@ -2516,7 +2516,7 @@ Store non-zero to ret if arg is square, and zero if not
 
 **C implementation:** [bn_mp_is_square.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_is_square.c&lang=en#line-29)
 
-Source: [bn_mp_is_square.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_is_square.c&lang=en#line-28) · [tommath.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-578) · [LMX adapter: number.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2295) · [tommath.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-579) · [LMX adapter: number.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2295)
+Source: [bn_mp_is_square.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_is_square.c&lang=en#line-28) · [tommath.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-578) · [LMX adapter: number.lm2:2264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2264) · [tommath.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-579) · [LMX adapter: number.lm2:2264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2264)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2540,7 +2540,7 @@ mp_bool mp_iseven ( const mp_int * a ) MP_WUR
 
 **Native result:** `mp_bool`.
 
-**Call shape [`mp_iseven`](../number.lm2#L3088):**
+**Call shape [`mp_iseven`](../number.lm2#L3069):**
 
 ```lm2
 number\bigint\libtommath\iseven(input_a)
@@ -2548,7 +2548,7 @@ number\bigint\libtommath\iseven(input_a)
 
 **C implementation:** [bn_mp_iseven.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_iseven.c&lang=en#line-6)
 
-Source: [tommath.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-291) · [LMX adapter: number.lm2:3076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3076) · [tommath.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-293) · [LMX adapter: number.lm2:3076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3076)
+Source: [tommath.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-291) · [LMX adapter: number.lm2:3057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3057) · [tommath.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-293) · [LMX adapter: number.lm2:3057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3057)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2570,7 +2570,7 @@ mp_bool mp_isodd ( const mp_int * a ) MP_WUR
 
 **Native result:** `mp_bool`.
 
-**Call shape [`mp_isodd`](../number.lm2#L3093):**
+**Call shape [`mp_isodd`](../number.lm2#L3074):**
 
 ```lm2
 number\bigint\libtommath\isodd(input_a)
@@ -2578,7 +2578,7 @@ number\bigint\libtommath\isodd(input_a)
 
 **C implementation:** [bn_mp_isodd.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_isodd.c&lang=en#line-6)
 
-Source: [tommath.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-294) · [LMX adapter: number.lm2:3076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3076)
+Source: [tommath.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-294) · [LMX adapter: number.lm2:3057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3057)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2632,7 +2632,7 @@ mp_err mp_kronecker ( const mp_int * a , const mp_int * p , int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_kronecker`](../number.lm2#L2097):**
+**Call shape [`mp_kronecker`](../number.lm2#L2074):**
 
 ```lm2
 number\bigint\libtommath\kronecker(input_a input_p input_c)
@@ -2657,7 +2657,7 @@ publisher={Springer Science \& Business Media}
 
 **C implementation:** [bn_mp_kronecker.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_kronecker.c&lang=en#line-20)
 
-Source: [bn_mp_kronecker.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_kronecker.c&lang=en#line-7) · [tommath.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-584) · [LMX adapter: number.lm2:2087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2087) · [tommath.h:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-585) · [LMX adapter: number.lm2:2087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2087)
+Source: [bn_mp_kronecker.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_kronecker.c&lang=en#line-7) · [tommath.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-584) · [LMX adapter: number.lm2:2065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2065) · [tommath.h:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-585) · [LMX adapter: number.lm2:2065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2065)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2683,7 +2683,7 @@ mp_err mp_lcm ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_lcm`](../number.lm2#L2167):**
+**Call shape [`mp_lcm`](../number.lm2#L2142):**
 
 ```lm2
 number\bigint\libtommath\lcm(input_a input_b input_c)
@@ -2698,7 +2698,7 @@ computes least common multiple as |a*b|/(a, b)
 
 **C implementation:** [bn_mp_lcm.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_lcm.c&lang=en#line-7)
 
-Source: [bn_mp_lcm.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_lcm.c&lang=en#line-6) · [tommath.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-550) · [LMX adapter: number.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2125) · [tommath.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-551) · [LMX adapter: number.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2125)
+Source: [bn_mp_lcm.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_lcm.c&lang=en#line-6) · [tommath.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-550) · [LMX adapter: number.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2101) · [tommath.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-551) · [LMX adapter: number.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2101)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Least common multiple](https://en.wikipedia.org/wiki/Least_common_multiple) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2724,7 +2724,7 @@ mp_err mp_log_n ( const mp_int * a , int base , int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_log_n`](../number.lm2#L1840):**
+**Call shape [`mp_log_n`](../number.lm2#L1823):**
 
 ```lm2
 number\bigint\libtommath\log_n(input_a input_base input_c)
@@ -2732,7 +2732,7 @@ number\bigint\libtommath\log_n(input_a input_base input_c)
 
 **C implementation:** [bn_mp_log_n.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_log_n.c&lang=en#line-6)
 
-Source: [tommath.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-553) · [LMX adapter: number.lm2:1830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1830) · [tommath.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-554) · [LMX adapter: number.lm2:1830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1830)
+Source: [tommath.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-553) · [LMX adapter: number.lm2:1813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1813) · [tommath.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-554) · [LMX adapter: number.lm2:1813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1813)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2783,7 +2783,7 @@ mp_err mp_lshd ( mp_int * a , int b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_lshd`](../number.lm2#L2556):**
+**Call shape [`mp_lshd`](../number.lm2#L2524):**
 
 ```lm2
 number\bigint\libtommath\lshd(input_a input_b)
@@ -2798,7 +2798,7 @@ shift left a certain amount of digits
 
 **C implementation:** [bn_mp_lshd.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_lshd.c&lang=en#line-7)
 
-Source: [bn_mp_lshd.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_lshd.c&lang=en#line-6) · [tommath.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-396) · [LMX adapter: number.lm2:2548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2548) · [tommath.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-397) · [LMX adapter: number.lm2:2548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2548)
+Source: [bn_mp_lshd.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_lshd.c&lang=en#line-6) · [tommath.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-396) · [LMX adapter: number.lm2:2516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2516) · [tommath.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-397) · [LMX adapter: number.lm2:2516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2516)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2824,7 +2824,7 @@ mp_err mp_mod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_mod`](../number.lm2#L2175):**
+**Call shape [`mp_mod`](../number.lm2#L2150):**
 
 ```lm2
 number\bigint\libtommath\mod(input_a input_b input_c)
@@ -2839,7 +2839,7 @@ c = a mod b, 0 <= c < b if b > 0, b < c <= 0 if b < 0
 
 **C implementation:** [bn_mp_mod.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mod.c&lang=en#line-7)
 
-Source: [bn_mp_mod.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mod.c&lang=en#line-6) · [tommath.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-498) · [LMX adapter: number.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2125) · [tommath.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-499) · [LMX adapter: number.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2125)
+Source: [bn_mp_mod.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mod.c&lang=en#line-6) · [tommath.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-498) · [LMX adapter: number.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2101) · [tommath.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-499) · [LMX adapter: number.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2101)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2865,7 +2865,7 @@ mp_err mp_mod_2d ( const mp_int * a , int b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_mod_2d`](../number.lm2#L1895):**
+**Call shape [`mp_mod_2d`](../number.lm2#L1878):**
 
 ```lm2
 number\bigint\libtommath\mod_2d(input_a input_b input_c)
@@ -2880,7 +2880,7 @@ calc a value mod 2**b
 
 **C implementation:** [bn_mp_mod_2d.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mod_2d.c&lang=en#line-7)
 
-Source: [bn_mp_mod_2d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mod_2d.c&lang=en#line-6) · [tommath.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-414) · [LMX adapter: number.lm2:1876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1876) · [tommath.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-415) · [LMX adapter: number.lm2:1876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1876)
+Source: [bn_mp_mod_2d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mod_2d.c&lang=en#line-6) · [tommath.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-414) · [LMX adapter: number.lm2:1859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1859) · [tommath.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-415) · [LMX adapter: number.lm2:1859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1859)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2906,7 +2906,7 @@ mp_err mp_mod_d ( const mp_int * a , mp_digit b , mp_digit * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_mod_d`](../number.lm2#L1964):**
+**Call shape [`mp_mod_d`](../number.lm2#L1946):**
 
 ```lm2
 number\bigint\libtommath\mod_d(input_a input_b input_c)
@@ -2914,7 +2914,7 @@ number\bigint\libtommath\mod_d(input_a input_b input_c)
 
 **C implementation:** [bn_mp_mod_d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mod_d.c&lang=en#line-6)
 
-Source: [tommath.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-524) · [LMX adapter: number.lm2:1954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1954) · [tommath.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-525) · [LMX adapter: number.lm2:1954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1954)
+Source: [tommath.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-524) · [LMX adapter: number.lm2:1936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1936) · [tommath.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-525) · [LMX adapter: number.lm2:1936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1936)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2939,7 +2939,7 @@ mp_err mp_montgomery_calc_normalization ( mp_int * a , const mp_int * b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_montgomery_calc_normalization`](../number.lm2#L2732):**
+**Call shape [`mp_montgomery_calc_normalization`](../number.lm2#L2697):**
 
 ```lm2
 number\bigint\libtommath\montgomery_calc_normalization(input_a input_b)
@@ -2957,7 +2957,7 @@ the leading bit of b.  This saves alot of multiple precision shifting.
 
 **C implementation:** [bn_mp_montgomery_calc_normalization.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_montgomery_calc_normalization.c&lang=en#line-12)
 
-Source: [bn_mp_montgomery_calc_normalization.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_montgomery_calc_normalization.c&lang=en#line-6) · [tommath.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-600) · [LMX adapter: number.lm2:2716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2716) · [tommath.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-603) · [LMX adapter: number.lm2:2716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2716)
+Source: [bn_mp_montgomery_calc_normalization.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_montgomery_calc_normalization.c&lang=en#line-6) · [tommath.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-600) · [LMX adapter: number.lm2:2681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2681) · [tommath.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-603) · [LMX adapter: number.lm2:2681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2681)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -2983,7 +2983,7 @@ mp_err mp_montgomery_reduce ( mp_int * x , const mp_int * n , mp_digit rho ) MP_
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_montgomery_reduce`](../number.lm2#L2768):**
+**Call shape [`mp_montgomery_reduce`](../number.lm2#L2733):**
 
 ```lm2
 number\bigint\libtommath\montgomery_reduce(input_x input_n input_rho)
@@ -2998,7 +2998,7 @@ computes xR**-1 == x (mod N) via Montgomery Reduction
 
 **C implementation:** [bn_mp_montgomery_reduce.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_montgomery_reduce.c&lang=en#line-7)
 
-Source: [bn_mp_montgomery_reduce.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_montgomery_reduce.c&lang=en#line-6) · [tommath.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-605) · [LMX adapter: number.lm2:2758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2758) · [tommath.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-606) · [LMX adapter: number.lm2:2758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2758)
+Source: [bn_mp_montgomery_reduce.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_montgomery_reduce.c&lang=en#line-6) · [tommath.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-605) · [LMX adapter: number.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2723) · [tommath.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-606) · [LMX adapter: number.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2723)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3023,7 +3023,7 @@ mp_err mp_montgomery_setup ( const mp_int * n , mp_digit * rho ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_montgomery_setup`](../number.lm2#L2342):**
+**Call shape [`mp_montgomery_setup`](../number.lm2#L2311):**
 
 ```lm2
 number\bigint\libtommath\montgomery_setup(input_n input_rho)
@@ -3038,7 +3038,7 @@ setups the montgomery reduction stuff
 
 **C implementation:** [bn_mp_montgomery_setup.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_montgomery_setup.c&lang=en#line-7)
 
-Source: [bn_mp_montgomery_setup.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_montgomery_setup.c&lang=en#line-6) · [tommath.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-597) · [LMX adapter: number.lm2:2333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2333) · [tommath.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-598) · [LMX adapter: number.lm2:2333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2333)
+Source: [bn_mp_montgomery_setup.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_montgomery_setup.c&lang=en#line-6) · [tommath.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-597) · [LMX adapter: number.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2302) · [tommath.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-598) · [LMX adapter: number.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2302)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3064,7 +3064,7 @@ mp_err mp_mul ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_mul`](../number.lm2#L2183):**
+**Call shape [`mp_mul`](../number.lm2#L2158):**
 
 ```lm2
 number\bigint\libtommath\mul(input_a input_b input_c)
@@ -3079,7 +3079,7 @@ high level multiplication (handles sign)
 
 **C implementation:** [bn_mp_mul.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul.c&lang=en#line-7)
 
-Source: [bn_mp_mul.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul.c&lang=en#line-6) · [tommath.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-489) · [LMX adapter: number.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2125) · [tommath.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-490) · [LMX adapter: number.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2125)
+Source: [bn_mp_mul.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul.c&lang=en#line-6) · [tommath.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-489) · [LMX adapter: number.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2101) · [tommath.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-490) · [LMX adapter: number.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2101)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3104,7 +3104,7 @@ mp_err mp_mul_2 ( const mp_int * a , mp_int * b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_mul_2`](../number.lm2#L2383):**
+**Call shape [`mp_mul_2`](../number.lm2#L2352):**
 
 ```lm2
 number\bigint\libtommath\mul_2(input_a input_b)
@@ -3112,7 +3112,7 @@ number\bigint\libtommath\mul_2(input_a input_b)
 
 **C implementation:** [bn_mp_mul_2.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul_2.c&lang=en#line-7)
 
-Source: [bn_mp_mul_2.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul_2.c&lang=en#line-6) · [tommath.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-411) · [LMX adapter: number.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2347) · [tommath.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-412) · [LMX adapter: number.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2347)
+Source: [bn_mp_mul_2.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul_2.c&lang=en#line-6) · [tommath.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-411) · [LMX adapter: number.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2316) · [tommath.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-412) · [LMX adapter: number.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2316)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3138,7 +3138,7 @@ mp_err mp_mul_2d ( const mp_int * a , int b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_mul_2d`](../number.lm2#L1903):**
+**Call shape [`mp_mul_2d`](../number.lm2#L1886):**
 
 ```lm2
 number\bigint\libtommath\mul_2d(input_a input_b input_c)
@@ -3153,7 +3153,7 @@ shift left by a certain bit count
 
 **C implementation:** [bn_mp_mul_2d.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul_2d.c&lang=en#line-7)
 
-Source: [bn_mp_mul_2d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul_2d.c&lang=en#line-6) · [tommath.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-408) · [LMX adapter: number.lm2:1876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1876) · [tommath.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-409) · [LMX adapter: number.lm2:1876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1876)
+Source: [bn_mp_mul_2d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul_2d.c&lang=en#line-6) · [tommath.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-408) · [LMX adapter: number.lm2:1859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1859) · [tommath.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-409) · [LMX adapter: number.lm2:1859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1859)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3179,7 +3179,7 @@ mp_err mp_mul_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_mul_d`](../number.lm2#L1987):**
+**Call shape [`mp_mul_d`](../number.lm2#L1969):**
 
 ```lm2
 number\bigint\libtommath\mul_d(input_a input_b input_c)
@@ -3194,7 +3194,7 @@ multiply by a digit
 
 **C implementation:** [bn_mp_mul_d.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul_d.c&lang=en#line-7)
 
-Source: [bn_mp_mul_d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul_d.c&lang=en#line-6) · [tommath.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-518) · [LMX adapter: number.lm2:1969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1969) · [tommath.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-519) · [LMX adapter: number.lm2:1969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1969)
+Source: [bn_mp_mul_d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul_d.c&lang=en#line-6) · [tommath.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-518) · [LMX adapter: number.lm2:1951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1951) · [tommath.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-519) · [LMX adapter: number.lm2:1951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1951)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3221,7 +3221,7 @@ mp_err mp_mulmod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_i
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_mulmod`](../number.lm2#L2073):**
+**Call shape [`mp_mulmod`](../number.lm2#L2051):**
 
 ```lm2
 number\bigint\libtommath\mulmod(input_a input_b input_c input_d)
@@ -3229,7 +3229,7 @@ number\bigint\libtommath\mulmod(input_a input_b input_c input_d)
 
 **C implementation:** [bn_mp_mulmod.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mulmod.c&lang=en#line-7)
 
-Source: [bn_mp_mulmod.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mulmod.c&lang=en#line-6) · [tommath.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-535) · [LMX adapter: number.lm2:2052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2052) · [tommath.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-536) · [LMX adapter: number.lm2:2052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2052)
+Source: [bn_mp_mulmod.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mulmod.c&lang=en#line-6) · [tommath.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-535) · [LMX adapter: number.lm2:2032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2032) · [tommath.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-536) · [LMX adapter: number.lm2:2032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2032)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3307,7 +3307,7 @@ mp_err mp_neg ( const mp_int * a , mp_int * b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_neg`](../number.lm2#L2390):**
+**Call shape [`mp_neg`](../number.lm2#L2359):**
 
 ```lm2
 number\bigint\libtommath\neg(input_a input_b)
@@ -3315,7 +3315,7 @@ number\bigint\libtommath\neg(input_a input_b)
 
 **C implementation:** [bn_mp_neg.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_neg.c&lang=en#line-7)
 
-Source: [bn_mp_neg.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_neg.c&lang=en#line-6) · [tommath.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-471) · [LMX adapter: number.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2347) · [tommath.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-472) · [LMX adapter: number.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2347)
+Source: [bn_mp_neg.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_neg.c&lang=en#line-6) · [tommath.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-471) · [LMX adapter: number.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2316) · [tommath.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-472) · [LMX adapter: number.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2316)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3341,7 +3341,7 @@ mp_err mp_or ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_or`](../number.lm2#L2191):**
+**Call shape [`mp_or`](../number.lm2#L2166):**
 
 ```lm2
 number\bigint\libtommath\or(input_a input_b input_c)
@@ -3349,7 +3349,7 @@ number\bigint\libtommath\or(input_a input_b input_c)
 
 **C implementation:** [bn_mp_or.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_or.c&lang=en#line-7)
 
-Source: [bn_mp_or.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_or.c&lang=en#line-6) · [tommath.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-456) · [LMX adapter: number.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2125)
+Source: [bn_mp_or.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_or.c&lang=en#line-6) · [tommath.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-456) · [LMX adapter: number.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2101)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Bitwise operation](https://en.wikipedia.org/wiki/Bitwise_operation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3380,7 +3380,7 @@ mp_err mp_pack ( void * rop , size_t maxcount , size_t * written , mp_order orde
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_pack`](../number.lm2#L1811):**
+**Call shape [`mp_pack`](../number.lm2#L1794):**
 
 ```lm2
 number\bigint\libtommath\pack(input_rop input_maxcount input_written input_order input_size input_endian input_nails input_op)
@@ -3388,7 +3388,7 @@ number\bigint\libtommath\pack(input_rop input_maxcount input_written input_order
 
 **C implementation:** [bn_mp_pack.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_pack.c&lang=en#line-9)
 
-Source: [bn_mp_pack.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_pack.c&lang=en#line-6) · [tommath.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-388) · [LMX adapter: number.lm2:1791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1791)
+Source: [bn_mp_pack.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_pack.c&lang=en#line-6) · [tommath.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-388) · [LMX adapter: number.lm2:1774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1774)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3414,7 +3414,7 @@ size_t mp_pack_count ( const mp_int * a , size_t nails , size_t size ) MP_WUR
 
 **Native result:** `size_t`.
 
-**Call shape [`mp_pack_count`](../number.lm2#L2462):**
+**Call shape [`mp_pack_count`](../number.lm2#L2430):**
 
 ```lm2
 number\bigint\libtommath\pack_count(input_a input_nails input_size)
@@ -3422,7 +3422,7 @@ number\bigint\libtommath\pack_count(input_a input_nails input_size)
 
 **C implementation:** [bn_mp_pack_count.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_pack_count.c&lang=en#line-6)
 
-Source: [tommath.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-386) · [LMX adapter: number.lm2:2452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2452) · [tommath.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-387) · [LMX adapter: number.lm2:2452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2452)
+Source: [tommath.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-386) · [LMX adapter: number.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2421) · [tommath.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-387) · [LMX adapter: number.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2421)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3448,7 +3448,7 @@ mp_err mp_prime_fermat ( const mp_int * a , const mp_int * b , mp_bool * result 
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_prime_fermat`](../number.lm2#L2112):**
+**Call shape [`mp_prime_fermat`](../number.lm2#L2088):**
 
 ```lm2
 number\bigint\libtommath\prime_fermat(input_a input_b input_result)
@@ -3469,7 +3469,7 @@ Sets result to 1 if the congruence holds, or zero otherwise.
 
 **C implementation:** [bn_mp_prime_fermat.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_fermat.c&lang=en#line-14)
 
-Source: [bn_mp_prime_fermat.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_fermat.c&lang=en#line-6) · [tommath.h:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-654) · [LMX adapter: number.lm2:2102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2102) · [tommath.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-657) · [LMX adapter: number.lm2:2102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2102)
+Source: [bn_mp_prime_fermat.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_fermat.c&lang=en#line-6) · [tommath.h:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-654) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079) · [tommath.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-657) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3494,7 +3494,7 @@ mp_err mp_prime_frobenius_underwood ( const mp_int * N , mp_bool * result ) MP_W
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_prime_frobenius_underwood`](../number.lm2#L2279):**
+**Call shape [`mp_prime_frobenius_underwood`](../number.lm2#L2248):**
 
 ```lm2
 number\bigint\libtommath\prime_frobenius_underwood(input_N input_result)
@@ -3515,7 +3515,7 @@ which makes this implementation less secure if used stand-alone.
 
 **C implementation:** [bn_mp_prime_frobenius_underwood.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_frobenius_underwood.c&lang=en#line-26)
 
-Source: [bn_mp_prime_frobenius_underwood.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_frobenius_underwood.c&lang=en#line-13) · [tommath.h:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-674) · [LMX adapter: number.lm2:2270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2270) · [tommath.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-677) · [LMX adapter: number.lm2:2270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2270)
+Source: [bn_mp_prime_frobenius_underwood.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_frobenius_underwood.c&lang=en#line-13) · [tommath.h:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-674) · [LMX adapter: number.lm2:2239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2239) · [tommath.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-677) · [LMX adapter: number.lm2:2239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2239)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3568,7 +3568,7 @@ mp_err mp_prime_is_prime ( const mp_int * a , int t , mp_bool * result ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_prime_is_prime`](../number.lm2#L1871):**
+**Call shape [`mp_prime_is_prime`](../number.lm2#L1854):**
 
 ```lm2
 number\bigint\libtommath\prime_is_prime(input_a input_t input_result)
@@ -3583,7 +3583,7 @@ Sets result to 1 if probably prime, 0 otherwise
 
 **C implementation:** [bn_mp_prime_is_prime.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_is_prime.c&lang=en#line-17)
 
-Source: [tommath.h:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-679) · [LMX adapter: number.lm2:1859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1859) · [tommath.h:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-693) · [LMX adapter: number.lm2:1859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1859)
+Source: [tommath.h:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-679) · [LMX adapter: number.lm2:1842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1842) · [tommath.h:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-693) · [LMX adapter: number.lm2:1842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1842)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3609,7 +3609,7 @@ mp_err mp_prime_miller_rabin ( const mp_int * a , const mp_int * b , mp_bool * r
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_prime_miller_rabin`](../number.lm2#L2120):**
+**Call shape [`mp_prime_miller_rabin`](../number.lm2#L2096):**
 
 ```lm2
 number\bigint\libtommath\prime_miller_rabin(input_a input_b input_result)
@@ -3629,7 +3629,7 @@ very much lower.
 
 **C implementation:** [bn_mp_prime_miller_rabin.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_miller_rabin.c&lang=en#line-13)
 
-Source: [bn_mp_prime_miller_rabin.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_miller_rabin.c&lang=en#line-6) · [tommath.h:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-659) · [LMX adapter: number.lm2:2102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2102) · [tommath.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-662) · [LMX adapter: number.lm2:2102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2102)
+Source: [bn_mp_prime_miller_rabin.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_miller_rabin.c&lang=en#line-6) · [tommath.h:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-659) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079) · [tommath.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-662) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3655,7 +3655,7 @@ mp_err mp_prime_next_prime ( mp_int * a , int t , int bbs_style ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_prime_next_prime`](../number.lm2#L2634):**
+**Call shape [`mp_prime_next_prime`](../number.lm2#L2601):**
 
 ```lm2
 number\bigint\libtommath\prime_next_prime(input_a input_t input_bbs_style)
@@ -3670,7 +3670,7 @@ bbs_style = 1 means the prime must be congruent to 3 mod 4
 
 **C implementation:** [bn_mp_prime_next_prime.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_next_prime.c&lang=en#line-11)
 
-Source: [bn_mp_prime_next_prime.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_next_prime.c&lang=en#line-6) · [tommath.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-695) · [LMX adapter: number.lm2:2624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2624) · [tommath.h:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-700) · [LMX adapter: number.lm2:2624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2624)
+Source: [bn_mp_prime_next_prime.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_next_prime.c&lang=en#line-6) · [tommath.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-695) · [LMX adapter: number.lm2:2592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2592) · [tommath.h:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-700) · [LMX adapter: number.lm2:2592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2592)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3702,7 +3702,7 @@ number\bigint\libtommath\prime_rabin_miller_trials(2048)
 
 Expected result — `6`.
 
-**Call shape [`mp_prime_rabin_miller_trials`](../number.lm2#L1786):**
+**Call shape [`mp_prime_rabin_miller_trials`](../number.lm2#L1769):**
 
 ```lm2
 number\bigint\libtommath\prime_rabin_miller_trials(input_size)
@@ -3717,7 +3717,7 @@ returns # of RM trials required for a given bit size
 
 **C implementation:** [bn_mp_prime_rabin_miller_trials.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_rabin_miller_trials.c&lang=en#line-32)
 
-Source: [bn_mp_prime_rabin_miller_trials.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_rabin_miller_trials.c&lang=en#line-31) · [tommath.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-664) · [LMX adapter: number.lm2:1779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1779) · [tommath.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-667) · [LMX adapter: number.lm2:1779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1779)
+Source: [bn_mp_prime_rabin_miller_trials.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_rabin_miller_trials.c&lang=en#line-31) · [tommath.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-664) · [LMX adapter: number.lm2:1762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1762) · [tommath.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-667) · [LMX adapter: number.lm2:1762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1762)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3742,7 +3742,7 @@ mp_err mp_prime_rand ( mp_int * a , int t , int size , int flags ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_prime_rand`](../number.lm2#L2650):**
+**Call shape [`mp_prime_rand`](../number.lm2#L2615):**
 
 ```lm2
 number\bigint\libtommath\prime_rand(input_a input_t input_size input_flags)
@@ -3750,7 +3750,7 @@ number\bigint\libtommath\prime_rand(input_a input_t input_size input_flags)
 
 **C implementation:** [bn_mp_prime_rand.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_rand.c&lang=en#line-139)
 
-Source: [tommath.h:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-728) · [LMX adapter: number.lm2:2639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2639)
+Source: [tommath.h:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-728) · [LMX adapter: number.lm2:2606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2606)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3821,7 +3821,7 @@ mp_err mp_prime_strong_lucas_selfridge ( const mp_int * a , mp_bool * result ) M
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_prime_strong_lucas_selfridge`](../number.lm2#L2291):**
+**Call shape [`mp_prime_strong_lucas_selfridge`](../number.lm2#L2260):**
 
 ```lm2
 number\bigint\libtommath\prime_strong_lucas_selfridge(input_a input_result)
@@ -3829,7 +3829,7 @@ number\bigint\libtommath\prime_strong_lucas_selfridge(input_a input_result)
 
 **C implementation:** [bn_mp_prime_strong_lucas_selfridge.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_strong_lucas_selfridge.c&lang=en#line-57)
 
-Source: [tommath.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-669) · [LMX adapter: number.lm2:2283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2283) · [tommath.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-672) · [LMX adapter: number.lm2:2283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2283)
+Source: [tommath.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-669) · [LMX adapter: number.lm2:2252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2252) · [tommath.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-672) · [LMX adapter: number.lm2:2252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2252)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3855,7 +3855,7 @@ mp_err mp_radix_size ( const mp_int * a , int radix , int * size ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_radix_size`](../number.lm2#L1854):**
+**Call shape [`mp_radix_size`](../number.lm2#L1837):**
 
 ```lm2
 number\bigint\libtommath\radix_size(input_a input_radix input_size)
@@ -3863,7 +3863,7 @@ number\bigint\libtommath\radix_size(input_a input_radix input_size)
 
 **C implementation:** [bn_mp_radix_size.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_radix_size.c&lang=en#line-7)
 
-Source: [bn_mp_radix_size.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_radix_size.c&lang=en#line-6) · [tommath.h:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-756) · [LMX adapter: number.lm2:1844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1844)
+Source: [bn_mp_radix_size.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_radix_size.c&lang=en#line-6) · [tommath.h:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-756) · [LMX adapter: number.lm2:1827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1827)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3888,7 +3888,7 @@ mp_err mp_rand ( mp_int * a , int digits ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_rand`](../number.lm2#L2525):**
+**Call shape [`mp_rand`](../number.lm2#L2493):**
 
 ```lm2
 number\bigint\libtommath\rand(input_a input_digits)
@@ -3896,7 +3896,7 @@ number\bigint\libtommath\rand(input_a input_digits)
 
 **C implementation:** [bn_mp_rand.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_rand.c&lang=en#line-13)
 
-Source: [tommath.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-425) · [LMX adapter: number.lm2:2517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2517) · [tommath.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-426) · [LMX adapter: number.lm2:2517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2517)
+Source: [tommath.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-425) · [LMX adapter: number.lm2:2485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2485) · [tommath.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-426) · [LMX adapter: number.lm2:2485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2485)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3944,7 +3944,7 @@ void mp_rand_source ( mp_err ( * source ) ( void * out , size_t size ) )
 
 **Native result:** `void`.
 
-**Call shape [`mp_rand_source`](../number.lm2#L3005):**
+**Call shape [`mp_rand_source`](../number.lm2#L2984):**
 
 ```lm2
 number\bigint\libtommath\rand_source(input_source)
@@ -3965,7 +3965,7 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 **C implementation:** [bn_mp_rand.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_rand.c&lang=en#line-8)
 
-Source: [tommath.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-429) · [LMX adapter: number.lm2:2999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2999) · [tommath.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-430) · [LMX adapter: number.lm2:2999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2999)
+Source: [tommath.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-429) · [LMX adapter: number.lm2:2978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2978) · [tommath.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-430) · [LMX adapter: number.lm2:2978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2978)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -3991,7 +3991,7 @@ mp_err mp_read_radix ( mp_int * a , const char * str , int radix ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_read_radix`](../number.lm2#L2477):**
+**Call shape [`mp_read_radix`](../number.lm2#L2445):**
 
 ```lm2
 number\bigint\libtommath\read_radix(input_a input_str input_radix)
@@ -3999,7 +3999,7 @@ number\bigint\libtommath\read_radix(input_a input_str input_radix)
 
 **C implementation:** [bn_mp_read_radix.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_read_radix.c&lang=en#line-9)
 
-Source: [bn_mp_read_radix.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_read_radix.c&lang=en#line-8) · [tommath.h:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-752) · [LMX adapter: number.lm2:2467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2467)
+Source: [bn_mp_read_radix.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_read_radix.c&lang=en#line-8) · [tommath.h:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-752) · [LMX adapter: number.lm2:2435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2435)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -4077,7 +4077,7 @@ mp_err mp_reduce ( mp_int * x , const mp_int * m , const mp_int * mu ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_reduce`](../number.lm2#L2811):**
+**Call shape [`mp_reduce`](../number.lm2#L2774):**
 
 ```lm2
 number\bigint\libtommath\reduce(input_x input_m input_mu)
@@ -4097,7 +4097,7 @@ From HAC pp.604 Algorithm 14.42
 
 **C implementation:** [bn_mp_reduce.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce.c&lang=en#line-10)
 
-Source: [bn_mp_reduce.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce.c&lang=en#line-6) · [tommath.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-590) · [LMX adapter: number.lm2:2801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2801) · [tommath.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-595) · [LMX adapter: number.lm2:2801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2801)
+Source: [bn_mp_reduce.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce.c&lang=en#line-6) · [tommath.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-590) · [LMX adapter: number.lm2:2765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2765) · [tommath.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-595) · [LMX adapter: number.lm2:2765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2765)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -4123,7 +4123,7 @@ mp_err mp_reduce_2k ( mp_int * a , const mp_int * n , mp_digit d ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_reduce_2k`](../number.lm2#L2754):**
+**Call shape [`mp_reduce_2k`](../number.lm2#L2719):**
 
 ```lm2
 number\bigint\libtommath\reduce_2k(input_a input_n input_d)
@@ -4138,7 +4138,7 @@ reduces a modulo n where n is of the form 2**p - d
 
 **C implementation:** [bn_mp_reduce_2k.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k.c&lang=en#line-7)
 
-Source: [bn_mp_reduce_2k.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k.c&lang=en#line-6) · [tommath.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-623) · [LMX adapter: number.lm2:2744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2744) · [tommath.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-624) · [LMX adapter: number.lm2:2744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2744)
+Source: [bn_mp_reduce_2k.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k.c&lang=en#line-6) · [tommath.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-623) · [LMX adapter: number.lm2:2709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2709) · [tommath.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-624) · [LMX adapter: number.lm2:2709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2709)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -4164,7 +4164,7 @@ mp_err mp_reduce_2k_l ( mp_int * a , const mp_int * n , const mp_int * d ) MP_WU
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_reduce_2k_l`](../number.lm2#L2797):**
+**Call shape [`mp_reduce_2k_l`](../number.lm2#L2761):**
 
 ```lm2
 number\bigint\libtommath\reduce_2k_l(input_a input_n input_d)
@@ -4181,7 +4181,7 @@ than a single digit.
 
 **C implementation:** [bn_mp_reduce_2k_l.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k_l.c&lang=en#line-10)
 
-Source: [bn_mp_reduce_2k_l.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k_l.c&lang=en#line-6) · [tommath.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-632) · [LMX adapter: number.lm2:2787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2787) · [tommath.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-633) · [LMX adapter: number.lm2:2787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2787)
+Source: [bn_mp_reduce_2k_l.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k_l.c&lang=en#line-6) · [tommath.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-632) · [LMX adapter: number.lm2:2752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2752) · [tommath.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-633) · [LMX adapter: number.lm2:2752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2752)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -4206,7 +4206,7 @@ mp_err mp_reduce_2k_setup ( const mp_int * a , mp_digit * d ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_reduce_2k_setup`](../number.lm2#L2317):**
+**Call shape [`mp_reduce_2k_setup`](../number.lm2#L2286):**
 
 ```lm2
 number\bigint\libtommath\reduce_2k_setup(input_a input_d)
@@ -4221,7 +4221,7 @@ determines the setup value
 
 **C implementation:** [bn_mp_reduce_2k_setup.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k_setup.c&lang=en#line-7)
 
-Source: [bn_mp_reduce_2k_setup.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k_setup.c&lang=en#line-6) · [tommath.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-620) · [LMX adapter: number.lm2:2308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2308) · [tommath.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-621) · [LMX adapter: number.lm2:2308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2308)
+Source: [bn_mp_reduce_2k_setup.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k_setup.c&lang=en#line-6) · [tommath.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-620) · [LMX adapter: number.lm2:2277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2277) · [tommath.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-621) · [LMX adapter: number.lm2:2277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2277)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -4246,7 +4246,7 @@ mp_err mp_reduce_2k_setup_l ( const mp_int * a , mp_int * d ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_reduce_2k_setup_l`](../number.lm2#L2409):**
+**Call shape [`mp_reduce_2k_setup_l`](../number.lm2#L2378):**
 
 ```lm2
 number\bigint\libtommath\reduce_2k_setup_l(input_a input_d)
@@ -4261,7 +4261,7 @@ determines the setup value
 
 **C implementation:** [bn_mp_reduce_2k_setup_l.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k_setup_l.c&lang=en#line-7)
 
-Source: [bn_mp_reduce_2k_setup_l.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k_setup_l.c&lang=en#line-6) · [tommath.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-629) · [LMX adapter: number.lm2:2401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2401) · [tommath.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-630) · [LMX adapter: number.lm2:2401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2401)
+Source: [bn_mp_reduce_2k_setup_l.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k_setup_l.c&lang=en#line-6) · [tommath.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-629) · [LMX adapter: number.lm2:2370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2370) · [tommath.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-630) · [LMX adapter: number.lm2:2370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2370)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -4285,7 +4285,7 @@ mp_bool mp_reduce_is_2k ( const mp_int * a ) MP_WUR
 
 **Native result:** `mp_bool`.
 
-**Call shape [`mp_reduce_is_2k`](../number.lm2#L3099):**
+**Call shape [`mp_reduce_is_2k`](../number.lm2#L3080):**
 
 ```lm2
 number\bigint\libtommath\reduce_is_2k(input_a)
@@ -4300,7 +4300,7 @@ determines if mp_reduce_2k can be used
 
 **C implementation:** [bn_mp_reduce_is_2k.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_is_2k.c&lang=en#line-7)
 
-Source: [bn_mp_reduce_is_2k.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_is_2k.c&lang=en#line-6) · [tommath.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-617) · [LMX adapter: number.lm2:3076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3076) · [tommath.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-618) · [LMX adapter: number.lm2:3076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3076)
+Source: [bn_mp_reduce_is_2k.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_is_2k.c&lang=en#line-6) · [tommath.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-617) · [LMX adapter: number.lm2:3057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3057) · [tommath.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-618) · [LMX adapter: number.lm2:3057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3057)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -4324,7 +4324,7 @@ mp_bool mp_reduce_is_2k_l ( const mp_int * a ) MP_WUR
 
 **Native result:** `mp_bool`.
 
-**Call shape [`mp_reduce_is_2k_l`](../number.lm2#L3105):**
+**Call shape [`mp_reduce_is_2k_l`](../number.lm2#L3086):**
 
 ```lm2
 number\bigint\libtommath\reduce_is_2k_l(input_a)
@@ -4339,7 +4339,7 @@ determines if reduce_2k_l can be used
 
 **C implementation:** [bn_mp_reduce_is_2k_l.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_is_2k_l.c&lang=en#line-7)
 
-Source: [bn_mp_reduce_is_2k_l.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_is_2k_l.c&lang=en#line-6) · [tommath.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-626) · [LMX adapter: number.lm2:3076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3076) · [tommath.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-627) · [LMX adapter: number.lm2:3076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3076)
+Source: [bn_mp_reduce_is_2k_l.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_is_2k_l.c&lang=en#line-6) · [tommath.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-626) · [LMX adapter: number.lm2:3057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3057) · [tommath.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-627) · [LMX adapter: number.lm2:3057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3057)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -4364,7 +4364,7 @@ mp_err mp_reduce_setup ( mp_int * a , const mp_int * b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_reduce_setup`](../number.lm2#L2739):**
+**Call shape [`mp_reduce_setup`](../number.lm2#L2704):**
 
 ```lm2
 number\bigint\libtommath\reduce_setup(input_a input_b)
@@ -4380,7 +4380,7 @@ For a given modulus "b" it calulates the value required in "a"
 
 **C implementation:** [bn_mp_reduce_setup.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_setup.c&lang=en#line-9)
 
-Source: [bn_mp_reduce_setup.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_setup.c&lang=en#line-6) · [tommath.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-587) · [LMX adapter: number.lm2:2716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2716) · [tommath.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-588) · [LMX adapter: number.lm2:2716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2716)
+Source: [bn_mp_reduce_setup.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_setup.c&lang=en#line-6) · [tommath.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-587) · [LMX adapter: number.lm2:2681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2681) · [tommath.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-588) · [LMX adapter: number.lm2:2681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2681)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -4406,7 +4406,7 @@ mp_err mp_root_n ( const mp_int * a , int b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_root_n`](../number.lm2#L1911):**
+**Call shape [`mp_root_n`](../number.lm2#L1894):**
 
 ```lm2
 number\bigint\libtommath\root_n(input_a input_b input_c)
@@ -4430,7 +4430,7 @@ each step involves a fair bit.
 
 **C implementation:** [bn_mp_root_n.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_root_n.c&lang=en#line-15)
 
-Source: [bn_mp_root_n.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_root_n.c&lang=en#line-6) · [tommath.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-563) · [LMX adapter: number.lm2:1876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1876) · [tommath.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-567) · [LMX adapter: number.lm2:1876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1876)
+Source: [bn_mp_root_n.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_root_n.c&lang=en#line-6) · [tommath.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-563) · [LMX adapter: number.lm2:1859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1859) · [tommath.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-567) · [LMX adapter: number.lm2:1859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1859)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -4479,7 +4479,7 @@ void mp_rshd ( mp_int * a , int b )
 
 **Native result:** `void`.
 
-**Call shape [`mp_rshd`](../number.lm2#L2575):**
+**Call shape [`mp_rshd`](../number.lm2#L2543):**
 
 ```lm2
 number\bigint\libtommath\rshd(input_a input_b)
@@ -4494,7 +4494,7 @@ shift right a certain amount of digits
 
 **C implementation:** [bn_mp_rshd.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_rshd.c&lang=en#line-7)
 
-Source: [bn_mp_rshd.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_rshd.c&lang=en#line-6) · [tommath.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-393) · [LMX adapter: number.lm2:2568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2568) · [tommath.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-394) · [LMX adapter: number.lm2:2568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2568)
+Source: [bn_mp_rshd.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_rshd.c&lang=en#line-6) · [tommath.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-393) · [LMX adapter: number.lm2:2536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2536) · [tommath.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-394) · [LMX adapter: number.lm2:2536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2536)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -4518,7 +4518,7 @@ size_t mp_sbin_size ( const mp_int * a ) MP_WUR
 
 **Native result:** `size_t`.
 
-**Call shape [`mp_sbin_size`](../number.lm2#L3115):**
+**Call shape [`mp_sbin_size`](../number.lm2#L3096):**
 
 ```lm2
 number\bigint\libtommath\sbin_size(input_a)
@@ -4538,7 +4538,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [bn_mp_sbin_size.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sbin_size.c&lang=en#line-7)
 
-Source: [bn_mp_sbin_size.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sbin_size.c&lang=en#line-6) · [tommath.h:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-748) · [LMX adapter: number.lm2:3109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3109)
+Source: [bn_mp_sbin_size.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sbin_size.c&lang=en#line-6) · [tommath.h:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-748) · [LMX adapter: number.lm2:3090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3090)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -4561,7 +4561,7 @@ void mp_set ( mp_int * a , mp_digit b )
 
 **Native result:** `void`.
 
-**Call shape [`mp_set`](../number.lm2#L2711):**
+**Call shape [`mp_set`](../number.lm2#L2676):**
 
 ```lm2
 number\bigint\libtommath\set(input_a input_b)
@@ -4576,7 +4576,7 @@ set to a digit
 
 **C implementation:** [bn_mp_set.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set.c&lang=en#line-7)
 
-Source: [bn_mp_set.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set.c&lang=en#line-6) · [tommath.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-350) · [LMX adapter: number.lm2:2704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2704) · [tommath.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-351) · [LMX adapter: number.lm2:2704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2704)
+Source: [bn_mp_set.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set.c&lang=en#line-6) · [tommath.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-350) · [LMX adapter: number.lm2:2669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2669) · [tommath.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-351) · [LMX adapter: number.lm2:2669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2669)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -4599,7 +4599,7 @@ mp_err mp_set_double ( mp_int * a , double b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_set_double`](../number.lm2#L2512):**
+**Call shape [`mp_set_double`](../number.lm2#L2480):**
 
 ```lm2
 number\bigint\libtommath\set_double(input_a input_b)
@@ -4607,7 +4607,7 @@ number\bigint\libtommath\set_double(input_a input_b)
 
 **C implementation:** [bn_mp_set_double.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_double.c&lang=en#line-7)
 
-Source: [tommath.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-302) · [LMX adapter: number.lm2:2505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2505)
+Source: [tommath.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-302) · [LMX adapter: number.lm2:2473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2473)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -4628,15 +4628,15 @@ void mp_set_i32 ( mp_int * a , int32_t b )
 
 **Native result:** `void`.
 
-**Call shape [`mp_set_i32`](../number.lm2#L2597):**
+**Call shape [`mp_set_i32`](../number.lm2#L2565):**
 
 ```lm2
 number\bigint\libtommath\set_i32(input_a input_b)
 ```
 
-**Macro-generated implementation:** [bn_mp_set_i32.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_i32.c&lang=en#line-6) · [macro body: tommath_private.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-271) · [LMX adapter: number.lm2:2591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2591)
+**Macro-generated implementation:** [bn_mp_set_i32.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_i32.c&lang=en#line-6) · [macro body: tommath_private.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-271) · [LMX adapter: number.lm2:2559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2559)
 
-Source: [tommath.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-306) · [LMX adapter: number.lm2:2591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2591)
+Source: [tommath.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-306) · [LMX adapter: number.lm2:2559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2559)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -4657,15 +4657,15 @@ void mp_set_i64 ( mp_int * a , int64_t b )
 
 **Native result:** `void`.
 
-**Call shape [`mp_set_i64`](../number.lm2#L2619):**
+**Call shape [`mp_set_i64`](../number.lm2#L2587):**
 
 ```lm2
 number\bigint\libtommath\set_i64(input_a input_b)
 ```
 
-**Macro-generated implementation:** [bn_mp_set_i64.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_i64.c&lang=en#line-6) · [macro body: tommath_private.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-271) · [LMX adapter: number.lm2:2613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2613)
+**Macro-generated implementation:** [bn_mp_set_i64.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_i64.c&lang=en#line-6) · [macro body: tommath_private.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-271) · [LMX adapter: number.lm2:2581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2581)
 
-Source: [tommath.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-316) · [LMX adapter: number.lm2:2613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2613)
+Source: [tommath.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-316) · [LMX adapter: number.lm2:2581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2581)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -4711,15 +4711,15 @@ void mp_set_l ( mp_int * a , long b )
 
 **Native result:** `void`.
 
-**Call shape [`mp_set_l`](../number.lm2#L2687):**
+**Call shape [`mp_set_l`](../number.lm2#L2652):**
 
 ```lm2
 number\bigint\libtommath\set_l(input_a input_b)
 ```
 
-**Macro-generated implementation:** [bn_mp_set_l.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_l.c&lang=en#line-6) · [macro body: tommath_private.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-271) · [LMX adapter: number.lm2:2681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2681)
+**Macro-generated implementation:** [bn_mp_set_l.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_l.c&lang=en#line-6) · [macro body: tommath_private.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-271) · [LMX adapter: number.lm2:2646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2646)
 
-Source: [tommath.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-332) · [LMX adapter: number.lm2:2681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2681)
+Source: [tommath.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-332) · [LMX adapter: number.lm2:2646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2646)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -4817,15 +4817,15 @@ void mp_set_u32 ( mp_int * a , uint32_t b )
 
 **Native result:** `void`.
 
-**Call shape [`mp_set_u32`](../number.lm2#L2857):**
+**Call shape [`mp_set_u32`](../number.lm2#L2820):**
 
 ```lm2
 number\bigint\libtommath\set_u32(input_a input_b)
 ```
 
-**Macro-generated implementation:** [bn_mp_set_u32.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_u32.c&lang=en#line-6) · [macro body: tommath_private.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-257) · [LMX adapter: number.lm2:2850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2850)
+**Macro-generated implementation:** [bn_mp_set_u32.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_u32.c&lang=en#line-6) · [macro body: tommath_private.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-257) · [LMX adapter: number.lm2:2813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2813)
 
-Source: [tommath.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-309) · [LMX adapter: number.lm2:2850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2850) · [tommath.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-311) · [LMX adapter: number.lm2:2850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2850)
+Source: [tommath.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-309) · [LMX adapter: number.lm2:2813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2813) · [tommath.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-311) · [LMX adapter: number.lm2:2813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2813)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -4848,15 +4848,15 @@ void mp_set_u64 ( mp_int * a , uint64_t b )
 
 **Native result:** `void`.
 
-**Call shape [`mp_set_u64`](../number.lm2#L2880):**
+**Call shape [`mp_set_u64`](../number.lm2#L2843):**
 
 ```lm2
 number\bigint\libtommath\set_u64(input_a input_b)
 ```
 
-**Macro-generated implementation:** [bn_mp_set_u64.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_u64.c&lang=en#line-6) · [macro body: tommath_private.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-257) · [LMX adapter: number.lm2:2873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2873)
+**Macro-generated implementation:** [bn_mp_set_u64.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_u64.c&lang=en#line-6) · [macro body: tommath_private.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-257) · [LMX adapter: number.lm2:2836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2836)
 
-Source: [tommath.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-319) · [LMX adapter: number.lm2:2873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2873) · [tommath.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-321) · [LMX adapter: number.lm2:2873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2873)
+Source: [tommath.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-319) · [LMX adapter: number.lm2:2836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2836) · [tommath.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-321) · [LMX adapter: number.lm2:2836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2836)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -4879,15 +4879,15 @@ void mp_set_ul ( mp_int * a , unsigned long b )
 
 **Native result:** `void`.
 
-**Call shape [`mp_set_ul`](../number.lm2#L2903):**
+**Call shape [`mp_set_ul`](../number.lm2#L2866):**
 
 ```lm2
 number\bigint\libtommath\set_ul(input_a input_b)
 ```
 
-**Macro-generated implementation:** [bn_mp_set_ul.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_ul.c&lang=en#line-6) · [macro body: tommath_private.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-257) · [LMX adapter: number.lm2:2896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2896)
+**Macro-generated implementation:** [bn_mp_set_ul.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_ul.c&lang=en#line-6) · [macro body: tommath_private.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-257) · [LMX adapter: number.lm2:2859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2859)
 
-Source: [tommath.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-335) · [LMX adapter: number.lm2:2896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2896) · [tommath.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-337) · [LMX adapter: number.lm2:2896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2896)
+Source: [tommath.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-335) · [LMX adapter: number.lm2:2859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2859) · [tommath.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-337) · [LMX adapter: number.lm2:2859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2859)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -4938,7 +4938,7 @@ mp_err mp_shrink ( mp_int * a ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_shrink`](../number.lm2#L3197):**
+**Call shape [`mp_shrink`](../number.lm2#L3177):**
 
 ```lm2
 number\bigint\libtommath\shrink(input_a)
@@ -4953,7 +4953,7 @@ shrink a bignum
 
 **C implementation:** [bn_mp_shrink.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_shrink.c&lang=en#line-7)
 
-Source: [bn_mp_shrink.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_shrink.c&lang=en#line-6) · [tommath.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-282) · [LMX adapter: number.lm2:3173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3173) · [tommath.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-283) · [LMX adapter: number.lm2:3173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3173)
+Source: [bn_mp_shrink.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_shrink.c&lang=en#line-6) · [tommath.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-282) · [LMX adapter: number.lm2:3153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3153) · [tommath.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-283) · [LMX adapter: number.lm2:3153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3153)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -5003,7 +5003,7 @@ mp_err mp_signed_rsh ( const mp_int * a , int b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_signed_rsh`](../number.lm2#L1919):**
+**Call shape [`mp_signed_rsh`](../number.lm2#L1902):**
 
 ```lm2
 number\bigint\libtommath\signed_rsh(input_a input_b input_c)
@@ -5011,7 +5011,7 @@ number\bigint\libtommath\signed_rsh(input_a input_b input_c)
 
 **C implementation:** [bn_mp_signed_rsh.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_signed_rsh.c&lang=en#line-7)
 
-Source: [bn_mp_signed_rsh.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_signed_rsh.c&lang=en#line-6) · [tommath.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-467) · [LMX adapter: number.lm2:1876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1876)
+Source: [bn_mp_signed_rsh.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_signed_rsh.c&lang=en#line-6) · [tommath.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-467) · [LMX adapter: number.lm2:1859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1859)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -5036,7 +5036,7 @@ mp_err mp_sqr ( const mp_int * a , mp_int * b ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_sqr`](../number.lm2#L2397):**
+**Call shape [`mp_sqr`](../number.lm2#L2366):**
 
 ```lm2
 number\bigint\libtommath\sqr(input_a input_b)
@@ -5051,7 +5051,7 @@ computes b = a*a
 
 **C implementation:** [bn_mp_sqr.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqr.c&lang=en#line-7)
 
-Source: [bn_mp_sqr.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqr.c&lang=en#line-6) · [tommath.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-492) · [LMX adapter: number.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2347) · [tommath.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-493) · [LMX adapter: number.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2347)
+Source: [bn_mp_sqr.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqr.c&lang=en#line-6) · [tommath.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-492) · [LMX adapter: number.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2316) · [tommath.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-493) · [LMX adapter: number.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2316)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -5077,7 +5077,7 @@ mp_err mp_sqrmod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_sqrmod`](../number.lm2#L2199):**
+**Call shape [`mp_sqrmod`](../number.lm2#L2174):**
 
 ```lm2
 number\bigint\libtommath\sqrmod(input_a input_b input_c)
@@ -5085,7 +5085,7 @@ number\bigint\libtommath\sqrmod(input_a input_b input_c)
 
 **C implementation:** [bn_mp_sqrmod.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqrmod.c&lang=en#line-7)
 
-Source: [bn_mp_sqrmod.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqrmod.c&lang=en#line-6) · [tommath.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-538) · [LMX adapter: number.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2125) · [tommath.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-539) · [LMX adapter: number.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2125)
+Source: [bn_mp_sqrmod.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqrmod.c&lang=en#line-6) · [tommath.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-538) · [LMX adapter: number.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2101) · [tommath.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-539) · [LMX adapter: number.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2101)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -5110,7 +5110,7 @@ mp_err mp_sqrt ( const mp_int * arg , mp_int * ret ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_sqrt`](../number.lm2#L2421):**
+**Call shape [`mp_sqrt`](../number.lm2#L2390):**
 
 ```lm2
 number\bigint\libtommath\sqrt(input_arg input_ret)
@@ -5125,7 +5125,7 @@ this function is less generic than mp_n_root, simpler and faster
 
 **C implementation:** [bn_mp_sqrt.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqrt.c&lang=en#line-7)
 
-Source: [bn_mp_sqrt.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqrt.c&lang=en#line-6) · [tommath.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-572) · [LMX adapter: number.lm2:2413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2413) · [tommath.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-573) · [LMX adapter: number.lm2:2413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2413)
+Source: [bn_mp_sqrt.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqrt.c&lang=en#line-6) · [tommath.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-572) · [LMX adapter: number.lm2:2382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2382) · [tommath.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-573) · [LMX adapter: number.lm2:2382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2382)
 
 **Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -5151,7 +5151,7 @@ mp_err mp_sqrtmod_prime ( const mp_int * n , const mp_int * prime , mp_int * ret
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_sqrtmod_prime`](../number.lm2#L2229):**
+**Call shape [`mp_sqrtmod_prime`](../number.lm2#L2203):**
 
 ```lm2
 number\bigint\libtommath\sqrtmod_prime(input_n input_prime input_ret)
@@ -5168,7 +5168,7 @@ https://gmplib.org/list-archives/gmp-discuss/2013-April/005300.html
 
 **C implementation:** [bn_mp_sqrtmod_prime.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqrtmod_prime.c&lang=en#line-12)
 
-Source: [bn_mp_sqrtmod_prime.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqrtmod_prime.c&lang=en#line-6) · [tommath.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-575) · [LMX adapter: number.lm2:2219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2219) · [tommath.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-576) · [LMX adapter: number.lm2:2219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2219)
+Source: [bn_mp_sqrtmod_prime.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqrtmod_prime.c&lang=en#line-6) · [tommath.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-575) · [LMX adapter: number.lm2:2194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2194) · [tommath.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-576) · [LMX adapter: number.lm2:2194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2194)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -5194,7 +5194,7 @@ mp_err mp_sub ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_sub`](../number.lm2#L2207):**
+**Call shape [`mp_sub`](../number.lm2#L2182):**
 
 ```lm2
 number\bigint\libtommath\sub(input_a input_b input_c)
@@ -5209,7 +5209,7 @@ high level subtraction (handles signs)
 
 **C implementation:** [bn_mp_sub.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sub.c&lang=en#line-7)
 
-Source: [bn_mp_sub.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sub.c&lang=en#line-6) · [tommath.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-486) · [LMX adapter: number.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2125) · [tommath.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-487) · [LMX adapter: number.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2125)
+Source: [bn_mp_sub.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sub.c&lang=en#line-6) · [tommath.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-486) · [LMX adapter: number.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2101) · [tommath.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-487) · [LMX adapter: number.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2101)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -5235,7 +5235,7 @@ mp_err mp_sub_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_sub_d`](../number.lm2#L1995):**
+**Call shape [`mp_sub_d`](../number.lm2#L1977):**
 
 ```lm2
 number\bigint\libtommath\sub_d(input_a input_b input_c)
@@ -5250,7 +5250,7 @@ single digit subtraction
 
 **C implementation:** [bn_mp_sub_d.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sub_d.c&lang=en#line-7)
 
-Source: [bn_mp_sub_d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sub_d.c&lang=en#line-6) · [tommath.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-515) · [LMX adapter: number.lm2:1969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1969) · [tommath.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-516) · [LMX adapter: number.lm2:1969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1969)
+Source: [bn_mp_sub_d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sub_d.c&lang=en#line-6) · [tommath.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-515) · [LMX adapter: number.lm2:1951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1951) · [tommath.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-516) · [LMX adapter: number.lm2:1951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1951)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -5277,7 +5277,7 @@ mp_err mp_submod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_i
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_submod`](../number.lm2#L2082):**
+**Call shape [`mp_submod`](../number.lm2#L2060):**
 
 ```lm2
 number\bigint\libtommath\submod(input_a input_b input_c input_d)
@@ -5285,7 +5285,7 @@ number\bigint\libtommath\submod(input_a input_b input_c input_d)
 
 **C implementation:** [bn_mp_submod.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_submod.c&lang=en#line-7)
 
-Source: [bn_mp_submod.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_submod.c&lang=en#line-6) · [tommath.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-532) · [LMX adapter: number.lm2:2052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2052) · [tommath.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-533) · [LMX adapter: number.lm2:2052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2052)
+Source: [bn_mp_submod.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_submod.c&lang=en#line-6) · [tommath.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-532) · [LMX adapter: number.lm2:2032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2032) · [tommath.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-533) · [LMX adapter: number.lm2:2032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2032)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -5425,7 +5425,7 @@ mp_err mp_to_radix ( const mp_int * a , char * str , size_t maxlen , size_t * wr
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_to_radix`](../number.lm2#L2031):**
+**Call shape [`mp_to_radix`](../number.lm2#L2013):**
 
 ```lm2
 number\bigint\libtommath\to_radix(input_a input_str input_maxlen input_written input_radix)
@@ -5441,7 +5441,7 @@ written, including the '\0', in "written".
 
 **C implementation:** [bn_mp_to_radix.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_to_radix.c&lang=en#line-11)
 
-Source: [bn_mp_to_radix.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_to_radix.c&lang=en#line-6) · [tommath.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-755) · [LMX adapter: number.lm2:2017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2017)
+Source: [bn_mp_to_radix.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_to_radix.c&lang=en#line-6) · [tommath.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-755) · [LMX adapter: number.lm2:1999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1999)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -5468,7 +5468,7 @@ mp_err mp_to_sbin ( const mp_int * a , unsigned char * buf , size_t maxlen , siz
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_to_sbin`](../number.lm2#L2438):**
+**Call shape [`mp_to_sbin`](../number.lm2#L2407):**
 
 ```lm2
 number\bigint\libtommath\to_sbin(input_a input_buf input_maxlen input_written)
@@ -5476,7 +5476,7 @@ number\bigint\libtommath\to_sbin(input_a input_buf input_maxlen input_written)
 
 **C implementation:** [bn_mp_to_sbin.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_to_sbin.c&lang=en#line-7)
 
-Source: [bn_mp_to_sbin.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_to_sbin.c&lang=en#line-6) · [tommath.h:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-750) · [LMX adapter: number.lm2:2426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2426)
+Source: [bn_mp_to_sbin.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_to_sbin.c&lang=en#line-6) · [tommath.h:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-750) · [LMX adapter: number.lm2:2395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2395)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -5554,7 +5554,7 @@ mp_err mp_to_ubin ( const mp_int * a , unsigned char * buf , size_t maxlen , siz
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_to_ubin`](../number.lm2#L2447):**
+**Call shape [`mp_to_ubin`](../number.lm2#L2416):**
 
 ```lm2
 number\bigint\libtommath\to_ubin(input_a input_buf input_maxlen input_written)
@@ -5562,7 +5562,7 @@ number\bigint\libtommath\to_ubin(input_a input_buf input_maxlen input_written)
 
 **C implementation:** [bn_mp_to_ubin.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_to_ubin.c&lang=en#line-7)
 
-Source: [bn_mp_to_ubin.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_to_ubin.c&lang=en#line-6) · [tommath.h:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-746) · [LMX adapter: number.lm2:2426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2426)
+Source: [bn_mp_to_ubin.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_to_ubin.c&lang=en#line-6) · [tommath.h:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-746) · [LMX adapter: number.lm2:2395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2395)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -5690,7 +5690,7 @@ size_t mp_ubin_size ( const mp_int * a ) MP_WUR
 
 **Native result:** `size_t`.
 
-**Call shape [`mp_ubin_size`](../number.lm2#L3121):**
+**Call shape [`mp_ubin_size`](../number.lm2#L3102):**
 
 ```lm2
 number\bigint\libtommath\ubin_size(input_a)
@@ -5698,7 +5698,7 @@ number\bigint\libtommath\ubin_size(input_a)
 
 **C implementation:** [bn_mp_ubin_size.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_ubin_size.c&lang=en#line-7)
 
-Source: [bn_mp_ubin_size.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_ubin_size.c&lang=en#line-6) · [tommath.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-744) · [LMX adapter: number.lm2:3109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3109)
+Source: [bn_mp_ubin_size.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_ubin_size.c&lang=en#line-6) · [tommath.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-744) · [LMX adapter: number.lm2:3090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3090)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -5728,7 +5728,7 @@ mp_err mp_unpack ( mp_int * rop , size_t count , mp_order order , size_t size , 
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_unpack`](../number.lm2#L2834):**
+**Call shape [`mp_unpack`](../number.lm2#L2797):**
 
 ```lm2
 number\bigint\libtommath\unpack(input_rop input_count input_order input_size input_endian input_nails input_op)
@@ -5744,7 +5744,7 @@ see http://gmplib.org/manual/Integer-Import-and-Export.html
 
 **C implementation:** [bn_mp_unpack.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_unpack.c&lang=en#line-9)
 
-Source: [bn_mp_unpack.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_unpack.c&lang=en#line-6) · [tommath.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-382) · [LMX adapter: number.lm2:2816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2816) · [tommath.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-383) · [LMX adapter: number.lm2:2816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2816)
+Source: [bn_mp_unpack.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_unpack.c&lang=en#line-6) · [tommath.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-382) · [LMX adapter: number.lm2:2779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2779) · [tommath.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-383) · [LMX adapter: number.lm2:2779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2779)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -5794,7 +5794,7 @@ mp_err mp_xor ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 **Native result:** `mp_err`.
 
-**Call shape [`mp_xor`](../number.lm2#L2215):**
+**Call shape [`mp_xor`](../number.lm2#L2190):**
 
 ```lm2
 number\bigint\libtommath\xor(input_a input_b input_c)
@@ -5802,7 +5802,7 @@ number\bigint\libtommath\xor(input_a input_b input_c)
 
 **C implementation:** [bn_mp_xor.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_xor.c&lang=en#line-7)
 
-Source: [bn_mp_xor.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_xor.c&lang=en#line-6) · [tommath.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-452) · [LMX adapter: number.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2125)
+Source: [bn_mp_xor.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_xor.c&lang=en#line-6) · [tommath.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-452) · [LMX adapter: number.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2101)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Bitwise operation](https://en.wikipedia.org/wiki/Bitwise_operation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
 
@@ -5824,7 +5824,7 @@ void mp_zero ( mp_int * a )
 
 **Native result:** `void`.
 
-**Call shape [`mp_zero`](../number.lm2#L3218):**
+**Call shape [`mp_zero`](../number.lm2#L3198):**
 
 ```lm2
 number\bigint\libtommath\zero(input_a)
@@ -5832,6 +5832,6 @@ number\bigint\libtommath\zero(input_a)
 
 **C implementation:** [bn_mp_zero.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_zero.c&lang=en#line-7)
 
-Source: [bn_mp_zero.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_zero.c&lang=en#line-6) · [tommath.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-297) · [LMX adapter: number.lm2:3201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3201) · [tommath.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-298) · [LMX adapter: number.lm2:3201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3201)
+Source: [bn_mp_zero.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_zero.c&lang=en#line-6) · [tommath.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-297) · [LMX adapter: number.lm2:3181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3181) · [tommath.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-298) · [LMX adapter: number.lm2:3181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3181)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)

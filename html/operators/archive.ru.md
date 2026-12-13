@@ -25,7 +25,7 @@
 
 ```lmx
 CompressionCapacity:
-    int: inputSize 10
+    int: inputSize := 10
     return: int
     run:
         return: archive\compressBound(inputSize := inputSize)

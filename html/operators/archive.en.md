@@ -25,7 +25,7 @@ For a ten-byte input block, `LZ4_compressBound` returns `26`, a sufficient capac
 
 ```lmx
 CompressionCapacity:
-    int: inputSize 10
+    int: inputSize := 10
     return: int
     run:
         return: archive\compressBound(inputSize := inputSize)

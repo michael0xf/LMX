@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_stb.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L76410) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
-| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2282) | Работа с PNG и распаковка DEFLATE. |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_stb.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L75765) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
+| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2304) | Работа с PNG и распаковка DEFLATE. |
 
 <a id="purpose-tiles"></a>
 ## Плитки, воксели и связность
@@ -29,11 +29,11 @@
 | `pngs`, `png_count` | Массив исходных изображений и число изображений. |
 | `imgs_out` | Выходной массив описаний размещённых изображений; подготовьте запись на каждый вход. |
 
-- [`image\cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2452)
+- [`image\cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2478)
 
   Создает изображение атласа в memory. Пиксели атласа сохраняются в возвращенном изображении. освободите пиксели, когда закончите с ними. Пользователь должен предоставить array cp_atlas_image_t для параметра `imgs`. `imgs` содержит информацию об ультрафиолетовых координатах связанного изображения в array `pngs`. Выходное изображение имеет buffer пикселей NULL на случай ошибок.
 
-  **Форма вызова [`cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2452):**
+  **Форма вызова [`cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2478):**
 
   ```lm2
   image\cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input_png_count input_imgs_out)
@@ -46,8 +46,7 @@
 
   ```lm2
   ReadCpMakeAtlas:
-      int: atlasWidth
-      int: atlasHeight
+      int: atlasWidth atlasHeight
       const: @image\cute_png\cp_image_t: pngs
       int: png_count
       @image\cute_png\cp_atlas_image_t: imgs_out
@@ -58,9 +57,9 @@
 
   При вызове `run` получим значение типа `cp_image_t`. Его можно передать следующему методу с таким же типом входа.
 
-  **Реализация в заголовке:** [cute_png.h:1706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1706) · [Адаптер LMX: image.lm2:2434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2434)
+  **Реализация в заголовке:** [cute_png.h:1706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1706) · [Адаптер LMX: image.lm2:2461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2461)
 
-  Источник: [cute_png.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-157) · [Адаптер LMX: image.lm2:2434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2434) · [cute_png.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-161) · [Адаптер LMX: image.lm2:2434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2434)
+  Источник: [cute_png.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-157) · [Адаптер LMX: image.lm2:2461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2461) · [cute_png.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-161) · [Адаптер LMX: image.lm2:2461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2461)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#method-capi_51dcaf983d581812).
 
@@ -77,29 +76,29 @@
 | `x`, `y`, `x1`, `y1`, `x2`, `y2` | Координаты клетки или двух проверяемых клеток. |
 | `solid` | Признак занятой клетки при обновлении карты. |
 
-- [`image\stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L77689)
+- [`image\stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L76991)
 
   получить уникальный идентификатор подключенного компонента, в котором он находится; он не обязательно маленький, вам понадобится hash table или что-то еще, чтобы переназначить его (или просто используйте
 
-  **Форма вызова [`stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L77689):**
+  **Форма вызова [`stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L76991):**
 
   ```lm2
   image\stb\stbcc_get_unique_id(input_g input_x input_y)
   ```
 
-  **Реализация в заголовке:** [stb_connected_components.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-297) · [Адаптер LMX: image.lm2:77678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77678)
+  **Реализация в заголовке:** [stb_connected_components.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-297) · [Адаптер LMX: image.lm2:76981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76981)
 
-  Источник: [stb_connected_components.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-133) · [Адаптер LMX: image.lm2:77678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77678) · [stb_connected_components.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-135) · [Адаптер LMX: image.lm2:77678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77678)
+  Источник: [stb_connected_components.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-133) · [Адаптер LMX: image.lm2:76981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76981) · [stb_connected_components.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-135) · [Адаптер LMX: image.lm2:76981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76981)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_9c40e5826bd2e1d6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L78848)
+- [`image\stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L78066)
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
-  **Форма вызова [`stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L78848):**
+  **Форма вызова [`stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L78066):**
 
   ```lm2
   image\stb\stbcc_grid_sizeof()
@@ -126,55 +125,55 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_connected_components.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-583) · [Адаптер LMX: image.lm2:78842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78842)
+  **Реализация в заголовке:** [stb_connected_components.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-583) · [Адаптер LMX: image.lm2:78060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78060)
 
-  Источник: [stb_connected_components.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-95) · [Адаптер LMX: image.lm2:78842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78842) · [stb_connected_components.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-101) · [Адаптер LMX: image.lm2:78842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78842)
+  Источник: [stb_connected_components.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-95) · [Адаптер LMX: image.lm2:78060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78060) · [stb_connected_components.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-101) · [Адаптер LMX: image.lm2:78060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78060)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_f4f68748e9e2c5b4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L77740)
+- [`image\stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L77036)
 
   инициализировать сетку, значение карты [] равно 0 = проходимо, не-0 является сплошным
 
-  **Форма вызова [`stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L77740):**
+  **Форма вызова [`stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L77036):**
 
   ```lm2
   image\stb\stbcc_init_grid(input_g input_map input_w input_h)
   ```
 
-  **Реализация в заголовке:** [stb_connected_components.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-588) · [Адаптер LMX: image.lm2:77729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77729)
+  **Реализация в заголовке:** [stb_connected_components.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-588) · [Адаптер LMX: image.lm2:77026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77026)
 
-  Источник: [stb_connected_components.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-103) · [Адаптер LMX: image.lm2:77729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77729) · [stb_connected_components.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-104) · [Адаптер LMX: image.lm2:77729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77729)
+  Источник: [stb_connected_components.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-103) · [Адаптер LMX: image.lm2:77026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77026) · [stb_connected_components.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-104) · [Адаптер LMX: image.lm2:77026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77026)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_467a2d02c0bdd49f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L77724)
+- [`image\stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L77021)
 
   запрос, достижимы ли два квадрата сетки друг от друга
 
-  **Форма вызова [`stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L77724):**
+  **Форма вызова [`stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L77021):**
 
   ```lm2
   image\stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 input_y2)
   ```
 
-  **Реализация в заголовке:** [stb_connected_components.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-273) · [Адаптер LMX: image.lm2:77710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77710)
+  **Реализация в заголовке:** [stb_connected_components.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-273) · [Адаптер LMX: image.lm2:77010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77010)
 
-  Источник: [stb_connected_components.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-116) · [Адаптер LMX: image.lm2:77710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77710) · [stb_connected_components.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-117) · [Адаптер LMX: image.lm2:77710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77710)
+  Источник: [stb_connected_components.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-116) · [Адаптер LMX: image.lm2:77010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77010) · [stb_connected_components.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-117) · [Адаптер LMX: image.lm2:77010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77010)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_10bfab31d13a94a6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L78969)
+- [`image\stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L78187)
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
-  **Форма вызова [`stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L78969):**
+  **Форма вызова [`stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L78187):**
 
   ```lm2
   image\stb\stbcc_update_batch_begin(input_g)
@@ -189,35 +188,35 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_connected_components.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-570) · [Адаптер LMX: image.lm2:78964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78964)
+  **Реализация в заголовке:** [stb_connected_components.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-570) · [Адаптер LMX: image.lm2:78182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78182)
 
-  Источник: [stb_connected_components.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-120) · [Адаптер LMX: image.lm2:78964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78964) · [stb_connected_components.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-127) · [Адаптер LMX: image.lm2:78964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78964)
+  Источник: [stb_connected_components.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-120) · [Адаптер LMX: image.lm2:78182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78182) · [stb_connected_components.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-127) · [Адаптер LMX: image.lm2:78182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78182)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_487151b028e10e0b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L78974)
+- [`image\stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L78192)
 
-  **Форма вызова [`stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L78974):**
+  **Форма вызова [`stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L78192):**
 
   ```lm2
   image\stb\stbcc_update_batch_end(input_g)
   ```
 
-  **Реализация в заголовке:** [stb_connected_components.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-576) · [Адаптер LMX: image.lm2:78964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78964)
+  **Реализация в заголовке:** [stb_connected_components.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-576) · [Адаптер LMX: image.lm2:78182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78182)
 
-  Источник: [stb_connected_components.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-128) · [Адаптер LMX: image.lm2:78964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78964) · [stb_connected_components.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-128) · [Адаптер LMX: image.lm2:78964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78964)
+  Источник: [stb_connected_components.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-128) · [Адаптер LMX: image.lm2:78182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78182) · [stb_connected_components.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-128) · [Адаптер LMX: image.lm2:78182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78182)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_bec6d8d551a229a3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L77705)
+- [`image\stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L77005)
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
-  **Форма вызова [`stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L77705):**
+  **Форма вызова [`stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L77005):**
 
   ```lm2
   image\stb\stbcc_update_grid(input_g input_x input_y input_solid)
@@ -232,27 +231,27 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_connected_components.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-529) · [Адаптер LMX: image.lm2:77694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77694)
+  **Реализация в заголовке:** [stb_connected_components.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-529) · [Адаптер LMX: image.lm2:76996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76996)
 
-  Источник: [stb_connected_components.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-107) · [Адаптер LMX: image.lm2:77694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77694) · [stb_connected_components.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-114) · [Адаптер LMX: image.lm2:77694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77694)
+  Источник: [stb_connected_components.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-107) · [Адаптер LMX: image.lm2:76996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76996) · [stb_connected_components.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-114) · [Адаптер LMX: image.lm2:76996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76996)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_becf28a738447ad2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L77674)
+- [`image\stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L76977)
 
   запросить structure данных сетки, является ли данный квадрат открытым или нет
 
-  **Форма вызова [`stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L77674):**
+  **Форма вызова [`stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L76977):**
 
   ```lm2
   image\stb\stbcc_query_grid_open(input_g input_x input_y)
   ```
 
-  **Реализация в заголовке:** [stb_connected_components.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-292) · [Адаптер LMX: image.lm2:77664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77664)
+  **Реализация в заголовке:** [stb_connected_components.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-292) · [Адаптер LMX: image.lm2:76968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76968)
 
-  Источник: [stb_connected_components.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-130) · [Адаптер LMX: image.lm2:77664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77664) · [stb_connected_components.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-131) · [Адаптер LMX: image.lm2:77664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77664)
+  Источник: [stb_connected_components.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-130) · [Адаптер LMX: image.lm2:76968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76968) · [stb_connected_components.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-131) · [Адаптер LMX: image.lm2:76968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76968)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_f782f266dbbe23e2).
 
@@ -269,83 +268,83 @@
 | `data`, `pixels`, `w`, `h`, `stride_in_bytes` | Пиксельные данные, размеры изображения и шаг строки в байтах. |
 | `weighting` | Весовые коэффициенты выбора вариантов плиток. |
 
-- [`image\stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L77817)
+- [`image\stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L77106)
 
   создайте набор плиток из изображения, соответствующего шаблону, созданному этой библиотекой. (вы выделяете memory для stbhw_tileset, и function заполняет ее; memory для отдельных плиток — malloc()ed). возвращает ненулевое значение в случае успеха, 0 в случае ошибки.
 
-  **Форма вызова [`stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L77817):**
+  **Форма вызова [`stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L77106):**
 
   ```lm2
   image\stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_bytes input_w input_h)
   ```
 
-  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-882) · [Адаптер LMX: image.lm2:77801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77801)
+  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-882) · [Адаптер LMX: image.lm2:77092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77092)
 
-  Источник: [stb_herringbone_wang_tile.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-179) · [Адаптер LMX: image.lm2:77801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77801) · [stb_herringbone_wang_tile.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-183) · [Адаптер LMX: image.lm2:77801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77801)
+  Источник: [stb_herringbone_wang_tile.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-179) · [Адаптер LMX: image.lm2:77092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77092) · [stb_herringbone_wang_tile.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-183) · [Адаптер LMX: image.lm2:77092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77092)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1a428404bb9918e3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L78984)
+- [`image\stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L78202)
 
   бесплатно набор тайлов, созданный stbhw_build_tileset_from_image
 
-  **Форма вызова [`stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L78984):**
+  **Форма вызова [`stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L78202):**
 
   ```lm2
   image\stb\stbhw_free_tileset(input_ts)
   ```
 
-  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-950) · [Адаптер LMX: image.lm2:78979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78979)
+  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-950) · [Адаптер LMX: image.lm2:78197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78197)
 
-  Источник: [stb_herringbone_wang_tile.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-186) · [Адаптер LMX: image.lm2:78979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78979) · [stb_herringbone_wang_tile.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-187) · [Адаптер LMX: image.lm2:78979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78979)
+  Источник: [stb_herringbone_wang_tile.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-186) · [Адаптер LMX: image.lm2:78197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78197) · [stb_herringbone_wang_tile.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-187) · [Адаптер LMX: image.lm2:78197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78197)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_88cde5c564e536f0).
 
   **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L77796)
+- [`image\stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L77087)
 
   создать карту размером w * h пикселей (3-byte каждый) возвращает ненулевое значение в случае успеха, 0 в случае ошибки не является thread-safe (использует глобальную structure данных, чтобы избежать управления memory) взвешивание должно быть NULL, поскольку взвешивание, отличное от NULL, в настоящее время не проверено
 
-  **Форма вызова [`stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L77796):**
+  **Форма вызова [`stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L77087):**
 
   ```lm2
   image\stb\stbhw_generate_image(input_ts input_weighting input_pixels input_stride_in_bytes input_w input_h)
   ```
 
-  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-702) · [Адаптер LMX: image.lm2:77778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77778)
+  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-702) · [Адаптер LMX: image.lm2:77071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77071)
 
-  Источник: [stb_herringbone_wang_tile.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-189) · [Адаптер LMX: image.lm2:77778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77778) · [stb_herringbone_wang_tile.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-193) · [Адаптер LMX: image.lm2:77778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77778)
+  Источник: [stb_herringbone_wang_tile.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-189) · [Адаптер LMX: image.lm2:77071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77071) · [stb_herringbone_wang_tile.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-193) · [Адаптер LMX: image.lm2:77071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77071)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8db19f06df79f425).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L78811)
+- [`image\stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L78029)
 
   возвращает описание последней ошибки, вызванной любой function (не thread-safe)
 
-  **Форма вызова [`stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L78811):**
+  **Форма вызова [`stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L78029):**
 
   ```lm2
   image\stb\stbhw_get_last_error()
   ```
 
-  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-357) · [Адаптер LMX: image.lm2:78805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78805)
+  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-357) · [Адаптер LMX: image.lm2:78023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78023)
 
-  Источник: [stb_herringbone_wang_tile.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-176) · [Адаптер LMX: image.lm2:78805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78805) · [stb_herringbone_wang_tile.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:78805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78805)
+  Источник: [stb_herringbone_wang_tile.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-176) · [Адаптер LMX: image.lm2:78023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78023) · [stb_herringbone_wang_tile.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:78023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78023)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_cacd7946fdd106cd).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L77754)
+- [`image\stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L77049)
 
   вычисляет размер, необходимый для изображения шаблона
 
-  **Форма вызова [`stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L77754):**
+  **Форма вызова [`stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L77049):**
 
   ```lm2
   image\stb\stbhw_get_template_size(input_c input_w input_h)
@@ -364,27 +363,27 @@
 
   Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
-  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-487) · [Адаптер LMX: image.lm2:77745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77745)
+  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-487) · [Адаптер LMX: image.lm2:77041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77041)
 
-  Источник: [stb_herringbone_wang_tile.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-247) · [Адаптер LMX: image.lm2:77745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77745) · [stb_herringbone_wang_tile.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-248) · [Адаптер LMX: image.lm2:77745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77745)
+  Источник: [stb_herringbone_wang_tile.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-247) · [Адаптер LMX: image.lm2:77041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77041) · [stb_herringbone_wang_tile.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-248) · [Адаптер LMX: image.lm2:77041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77041)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_0853a51ca9ccf512).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L77773)
+- [`image\stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L77066)
 
   генерирует изображение шаблона, предполагая, что данные имеют длину 3*w*h byte, format RGB
 
-  **Форма вызова [`stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L77773):**
+  **Форма вызова [`stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L77066):**
 
   ```lm2
   image\stb\stbhw_make_template(input_c input_data input_w input_h input_stride_in_bytes)
   ```
 
-  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:1184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-1184) · [Адаптер LMX: image.lm2:77759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77759)
+  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:1184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-1184) · [Адаптер LMX: image.lm2:77054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77054)
 
-  Источник: [stb_herringbone_wang_tile.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-250) · [Адаптер LMX: image.lm2:77759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77759) · [stb_herringbone_wang_tile.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-251) · [Адаптер LMX: image.lm2:77759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77759)
+  Источник: [stb_herringbone_wang_tile.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-250) · [Адаптер LMX: image.lm2:77054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77054) · [stb_herringbone_wang_tile.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-251) · [Адаптер LMX: image.lm2:77054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77054)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_d6e525df10f9f125).
 
@@ -404,11 +403,11 @@
 | `x_stride_in_elements`, `y_stride_in_elements` | Шаги входной сетки по осям в элементах. |
 | `transform` | Выходное преобразование mesh и описание требуемого uniform. |
 
-- [`image\stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L79013)
+- [`image\stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L78231)
 
   Вызовите это, чтобы установить buffer, в который stbvox будет записывать созданную им сетку. Он может строить более одной сетки параллельно (отличается parameter 'mesh'), и каждая сетка может состоять из более чем одного buffer (отличается parameter 'slot').
 
-  **Форма вызова [`stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L79013):**
+  **Форма вызова [`stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L78231):**
 
   ```lm2
   image\stb\stbvox_get_buffer_count(input_mm)
@@ -429,19 +428,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3532) · [Адаптер LMX: image.lm2:79005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79005)
+  **Реализация в заголовке:** [stb_voxel_render.h:3532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3532) · [Адаптер LMX: image.lm2:78223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78223)
 
-  Источник: [stb_voxel_render.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-364) · [Адаптер LMX: image.lm2:79005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79005) · [stb_voxel_render.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-388) · [Адаптер LMX: image.lm2:79005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79005)
+  Источник: [stb_voxel_render.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-364) · [Адаптер LMX: image.lm2:78223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78223) · [stb_voxel_render.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-388) · [Адаптер LMX: image.lm2:78223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78223)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_c23a3aa620f90f15).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L78637)
+- [`image\stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L77866)
 
   Возвращает количество buffer, необходимых для каждой сетки, как описано выше.
 
-  **Форма вызова [`stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L78637):**
+  **Форма вызова [`stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L77866):**
 
   ```lm2
   image\stb\stbvox_get_buffer_size_per_quad(input_mm input_slot)
@@ -463,55 +462,55 @@
 
   При вызове `run` получим значение типа `STBVXDEC_int`. Его можно передать следующему методу с таким же типом входа.
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3538) · [Адаптер LMX: image.lm2:78629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78629)
+  **Реализация в заголовке:** [stb_voxel_render.h:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3538) · [Адаптер LMX: image.lm2:77858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77858)
 
-  Источник: [stb_voxel_render.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-389) · [Адаптер LMX: image.lm2:78629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78629) · [stb_voxel_render.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-391) · [Адаптер LMX: image.lm2:78629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78629)
+  Источник: [stb_voxel_render.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-389) · [Адаптер LMX: image.lm2:77858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77858) · [stb_voxel_render.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-391) · [Адаптер LMX: image.lm2:77858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77858)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_cad5b81aac518059).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L78825)
+- [`image\stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L78043)
 
   Возвращает вершинный shader (в настоящее время только для GLSL).
 
-  **Форма вызова [`stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L78825):**
+  **Форма вызова [`stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L78043):**
 
   ```lm2
   image\stb\stbvox_get_fragment_shader()
   ```
 
-  **Реализация в заголовке:** [stb_voxel_render.h:1976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-1976) · [Адаптер LMX: image.lm2:78819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78819)
+  **Реализация в заголовке:** [stb_voxel_render.h:1976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-1976) · [Адаптер LMX: image.lm2:78037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78037)
 
-  Источник: [stb_voxel_render.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-517) · [Адаптер LMX: image.lm2:78819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78819) · [stb_voxel_render.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-519) · [Адаптер LMX: image.lm2:78819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78819)
+  Источник: [stb_voxel_render.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-517) · [Адаптер LMX: image.lm2:78037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78037) · [stb_voxel_render.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-519) · [Адаптер LMX: image.lm2:78037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78037)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_9323da8a4d91dc5f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L79051)
+- [`image\stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L78269)
 
   Выбирает, в какую сетку будет выводить сетка (см. предыдущую function), если на входе не указан селектор для каждого воксела. (Сомневаюсь, что это полезно, но на всякий случай это здесь.)
 
-  **Форма вызова [`stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L79051):**
+  **Форма вызова [`stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L78269):**
 
   ```lm2
   image\stb\stbvox_get_input_description(input_mm)
   ```
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3577) · [Адаптер LMX: image.lm2:79044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79044)
+  **Реализация в заголовке:** [stb_voxel_render.h:3577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3577) · [Адаптер LMX: image.lm2:78262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78262)
 
-  Источник: [stb_voxel_render.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-398) · [Адаптер LMX: image.lm2:79044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79044) · [stb_voxel_render.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-402) · [Адаптер LMX: image.lm2:79044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79044)
+  Источник: [stb_voxel_render.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-398) · [Адаптер LMX: image.lm2:78262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78262) · [stb_voxel_render.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-402) · [Адаптер LMX: image.lm2:78262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78262)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_47a5add2bf4f4318).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L78611)
+- [`image\stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L77840)
 
   Вызовите эту function, чтобы создать данные сетки для текущего настроенного набора входных данных. Это добавляется к текущему настроенному output buffer сетки. В случае успеха возвращает 1. Если в buffer недостаточно места, он выводит столько, сколько может, и возвращает 0; вам необходимо переключить output buffer (либо вызвав stbvox_set_buffer для установки новых buffer, либо скопировав данные и вызвав stbvox_reset_buffers), а затем снова вызвать эту function, не меняя никаких входных parameter.
 
-  **Форма вызова [`stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L78611):**
+  **Форма вызова [`stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L77840):**
 
   ```lm2
   image\stb\stbvox_get_quad_count(input_mm input_mesh)
@@ -526,53 +525,53 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3572) · [Адаптер LMX: image.lm2:78600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78600)
+  **Реализация в заголовке:** [stb_voxel_render.h:3572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3572) · [Адаптер LMX: image.lm2:77829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77829)
 
-  Источник: [stb_voxel_render.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-447) · [Адаптер LMX: image.lm2:78600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78600) · [stb_voxel_render.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-464) · [Адаптер LMX: image.lm2:78600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78600)
+  Источник: [stb_voxel_render.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-447) · [Адаптер LMX: image.lm2:77829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77829) · [stb_voxel_render.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-464) · [Адаптер LMX: image.lm2:77829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77829)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_894c56fd76f583d9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L78595)
+- [`image\stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L77824)
 
   Возвращает границы сетки в глобальных координатах. Используйте это, например. усеченная пирамида, отбраковывающая сетку. @BUG: здесь просто используются значения из stbvox_set_input_range(), поэтому, если вы строите путем добавления нескольких значений, это будет неправильно, и вам нужно установить stbvox_set_input_range() в полный размер. Однако когда-нибудь это переключится на отслеживание фактических границ *меша*.
 
-  **Форма вызова [`stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L78595):**
+  **Форма вызова [`stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L77824):**
 
   ```lm2
   image\stb\stbvox_get_transform(input_mm input_transform)
   ```
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3599) · [Адаптер LMX: image.lm2:78584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78584)
+  **Реализация в заголовке:** [stb_voxel_render.h:3599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3599) · [Адаптер LMX: image.lm2:77813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77813)
 
-  Источник: [stb_voxel_render.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-485) · [Адаптер LMX: image.lm2:78584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78584) · [stb_voxel_render.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-492) · [Адаптер LMX: image.lm2:78584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78584)
+  Источник: [stb_voxel_render.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-485) · [Адаптер LMX: image.lm2:77813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77813) · [stb_voxel_render.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-492) · [Адаптер LMX: image.lm2:77813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77813)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_33173954bd4faaad).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L78729)
+- [`image\stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L77949)
 
-  **Форма вызова [`stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L78729):**
+  **Форма вызова [`stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L77949):**
 
   ```lm2
   image\stb\stbvox_get_uniform_info(input_info input_uniform)
   ```
 
-  **Реализация в заголовке:** [stb_voxel_render.h:2007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-2007) · [Адаптер LMX: image.lm2:78722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78722)
+  **Реализация в заголовке:** [stb_voxel_render.h:2007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-2007) · [Адаптер LMX: image.lm2:77942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77942)
 
-  Источник: [stb_voxel_render.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-532) · [Адаптер LMX: image.lm2:78722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78722) · [stb_voxel_render.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-532) · [Адаптер LMX: image.lm2:78722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78722)
+  Источник: [stb_voxel_render.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-532) · [Адаптер LMX: image.lm2:77942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77942) · [stb_voxel_render.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-532) · [Адаптер LMX: image.lm2:77942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77942)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4e6ed1e86da81520).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L78839)
+- [`image\stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L78057)
 
   Вызовите эту function, если вы закончили работу с текущим output buffer, но хотите использовать его повторно (например, вы закончили добавление с помощью stbvox_make_mesh и скопировали данные в графический API, поэтому можете повторно использовать buffer).
 
-  **Форма вызова [`stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L78839):**
+  **Форма вызова [`stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L78057):**
 
   ```lm2
   image\stb\stbvox_get_vertex_shader()
@@ -587,19 +586,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_voxel_render.h:1971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-1971) · [Адаптер LMX: image.lm2:78819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78819)
+  **Реализация в заголовке:** [stb_voxel_render.h:1971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-1971) · [Адаптер LMX: image.lm2:78037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78037)
 
-  Источник: [stb_voxel_render.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-506) · [Адаптер LMX: image.lm2:78819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78819) · [stb_voxel_render.h:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-516) · [Адаптер LMX: image.lm2:78819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78819)
+  Источник: [stb_voxel_render.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-506) · [Адаптер LMX: image.lm2:78037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78037) · [stb_voxel_render.h:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-516) · [Адаптер LMX: image.lm2:78037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78037)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_f74867018c1588ee).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L79031)
+- [`image\stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L78249)
 
   ///////////////////////////////////////////////////////////////////////////
 
-  **Форма вызова [`stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L79031):**
+  **Форма вызова [`stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L78249):**
 
   ```lm2
   image\stb\stbvox_init_mesh_maker(input_mm)
@@ -673,19 +672,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3523) · [Адаптер LMX: image.lm2:79025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79025)
+  **Реализация в заголовке:** [stb_voxel_render.h:3523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3523) · [Адаптер LMX: image.lm2:78243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78243)
 
-  Источник: [stb_voxel_render.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-247) · [Адаптер LMX: image.lm2:79025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79025) · [stb_voxel_render.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-358) · [Адаптер LMX: image.lm2:79025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79025)
+  Источник: [stb_voxel_render.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-247) · [Адаптер LMX: image.lm2:78243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78243) · [stb_voxel_render.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-358) · [Адаптер LMX: image.lm2:78243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78243)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_96928e739589ca31).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L79021)
+- [`image\stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L78239)
 
   Это устанавливает диапазон значений в 3D-array для вокселей, которые преобразует генератор сетки. Нижние значения являются включенными, более высокие значения являются исключительными, поэтому (0,0,0) to (16,16,16)  генерирует данные сетки, связанные с вокселами, до (15,15,15) , но не выше.
 
-  **Форма вызова [`stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L79021):**
+  **Форма вызова [`stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L78239):**
 
   ```lm2
   image\stb\stbvox_make_mesh(input_mm)
@@ -708,19 +707,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3492) · [Адаптер LMX: image.lm2:79005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79005)
+  **Реализация в заголовке:** [stb_voxel_render.h:3492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3492) · [Адаптер LMX: image.lm2:78223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78223)
 
-  Источник: [stb_voxel_render.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-416) · [Адаптер LMX: image.lm2:79005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79005) · [stb_voxel_render.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-446) · [Адаптер LMX: image.lm2:79005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79005)
+  Источник: [stb_voxel_render.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-416) · [Адаптер LMX: image.lm2:78223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78223) · [stb_voxel_render.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-446) · [Адаптер LMX: image.lm2:78223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78223)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_48c07bffc0480c33).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L79040)
+- [`image\stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L78258)
 
   Возвращает данные 'transform' для форм shader. Ваша задача — установить это значение в shader перед рисованием сетки. Это единственная униформа, которую необходимо менять для каждой сетки.
 
-  **Форма вызова [`stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L79040):**
+  **Форма вызова [`stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L78258):**
 
   ```lm2
   image\stb\stbvox_reset_buffers(input_mm)
@@ -737,73 +736,73 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3543) · [Адаптер LMX: image.lm2:79025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79025)
+  **Реализация в заголовке:** [stb_voxel_render.h:3543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3543) · [Адаптер LMX: image.lm2:78243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78243)
 
-  Источник: [stb_voxel_render.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-493) · [Адаптер LMX: image.lm2:79025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79025) · [stb_voxel_render.h:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-505) · [Адаптер LMX: image.lm2:79025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79025)
+  Источник: [stb_voxel_render.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-493) · [Адаптер LMX: image.lm2:78243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78243) · [stb_voxel_render.h:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-505) · [Адаптер LMX: image.lm2:78243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78243)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_352cb68408eab05c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L78717)
+- [`image\stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L77937)
 
   Вызовите эту function, чтобы инициализировать контекстную structure создателя сетки, используемую для построения сеток. У вас должен быть один context для каждого thread, создающего сетки.
 
-  **Форма вызова [`stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L78717):**
+  **Форма вызова [`stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L77937):**
 
   ```lm2
   image\stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_len)
   ```
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3552) · [Адаптер LMX: image.lm2:78702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78702)
+  **Реализация в заголовке:** [stb_voxel_render.h:3552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3552) · [Адаптер LMX: image.lm2:77923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77923)
 
-  Источник: [stb_voxel_render.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-359) · [Адаптер LMX: image.lm2:78702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78702) · [stb_voxel_render.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-363) · [Адаптер LMX: image.lm2:78702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78702)
+  Источник: [stb_voxel_render.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-359) · [Адаптер LMX: image.lm2:77923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77923) · [stb_voxel_render.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-363) · [Адаптер LMX: image.lm2:77923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77923)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1ff5891f545ded51).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L78625)
+- [`image\stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L77854)
 
   Возвращает, какая часть заданного buffer будет использована для каждого квадрата. Это позволяет вам выбирать правильные относительные размеры для каждого buffer, хотя значения фиксированы в зависимости от конфигурации, выбранной вами во время компиляции, а подробности описаны в stbvox_set_buffer.
 
-  **Форма вызова [`stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L78625):**
+  **Форма вызова [`stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L77854):**
 
   ```lm2
   image\stb\stbvox_set_default_mesh(input_mm input_mesh)
   ```
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3567) · [Адаптер LMX: image.lm2:78615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78615)
+  **Реализация в заголовке:** [stb_voxel_render.h:3567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3567) · [Адаптер LMX: image.lm2:77844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77844)
 
-  Источник: [stb_voxel_render.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-392) · [Адаптер LMX: image.lm2:78615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78615) · [stb_voxel_render.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-397) · [Адаптер LMX: image.lm2:78615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78615)
+  Источник: [stb_voxel_render.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-392) · [Адаптер LMX: image.lm2:77844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77844) · [stb_voxel_render.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-397) · [Адаптер LMX: image.lm2:77844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77844)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_e807f3f0c7e7629b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L78697)
+- [`image\stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L77918)
 
   Это устанавливает stride между последовательными элементами 3D-array в stbvox_input_description. Значения Z всегда сохраняются последовательно. (Предпочтительная система координат для stbvox — X вправо, Y вперед, Z вверх.)
 
-  **Форма вызова [`stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L78697):**
+  **Форма вызова [`stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L77918):**
 
   ```lm2
   image\stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 input_y1 input_z1)
   ```
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3582) · [Адаптер LMX: image.lm2:78678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78678)
+  **Реализация в заголовке:** [stb_voxel_render.h:3582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3582) · [Адаптер LMX: image.lm2:77904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77904)
 
-  Источник: [stb_voxel_render.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-411) · [Адаптер LMX: image.lm2:78678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78678) · [stb_voxel_render.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-415) · [Адаптер LMX: image.lm2:78678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78678)
+  Источник: [stb_voxel_render.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-411) · [Адаптер LMX: image.lm2:77904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77904) · [stb_voxel_render.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-415) · [Адаптер LMX: image.lm2:77904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77904)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8bb6498540afc200).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L78654)
+- [`image\stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L77882)
 
   Этот вызов function возвращает pointer на часть stbvox_input_description stbvox_mesh_maker (которую в противном случае следует рассматривать как непрозрачную). Вы обнуляете эту structure, затем заполняете соответствующие pointer на данные, описывающие ваш воксельный object/мир.
 
-  **Форма вызова [`stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L78654):**
+  **Форма вызова [`stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L77882):**
 
   ```lm2
   image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_stride_in_elements)
@@ -816,19 +815,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3636) · [Адаптер LMX: image.lm2:78642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78642)
+  **Реализация в заголовке:** [stb_voxel_render.h:3636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3636) · [Адаптер LMX: image.lm2:77871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77871)
 
-  Источник: [stb_voxel_render.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-403) · [Адаптер LMX: image.lm2:78642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78642) · [stb_voxel_render.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-410) · [Адаптер LMX: image.lm2:78642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78642)
+  Источник: [stb_voxel_render.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-403) · [Адаптер LMX: image.lm2:77871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77871) · [stb_voxel_render.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-410) · [Адаптер LMX: image.lm2:77871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77871)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_5f1ff31e3abe52cd).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L78673)
+- [`image\stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L77899)
 
   Возвращает количество квадратов в сетке, сгенерированной в данный момент, в мм. Это сумма всех последовательных запусков stbvox_make_mesh, добавляющихся в один и тот же buffer. 'mesh' различает несколько пользовательских сеток, доступных через 'selector' или stbvox_set_default_mesh.
 
-  **Форма вызова [`stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L78673):**
+  **Форма вызова [`stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L77899):**
 
   ```lm2
   image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
@@ -844,9 +843,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3629) · [Адаптер LMX: image.lm2:78659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78659)
+  **Реализация в заголовке:** [stb_voxel_render.h:3629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3629) · [Адаптер LMX: image.lm2:77887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77887)
 
-  Источник: [stb_voxel_render.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-465) · [Адаптер LMX: image.lm2:78659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78659) · [stb_voxel_render.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-480) · [Адаптер LMX: image.lm2:78659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78659)
+  Источник: [stb_voxel_render.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-465) · [Адаптер LMX: image.lm2:77887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77887) · [stb_voxel_render.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-480) · [Адаптер LMX: image.lm2:77887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77887)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_7a680001d3816fa5).
 
@@ -865,45 +864,45 @@
 | `x0`, `y0`, `x1`, `y1`, `xoffset`, `yoffset`, `xscale`, `yscale`, `spacing_x`, `spacing_y`, `palette_spacing_x`, `palette_spacing_y` | Область вывода, смещения, масштаб и расстояния между плитками карты и палитры. |
 | `time_in_seconds_since_last_frame` | Время после предыдущего кадра в секундах. |
 
-- [`image\stbte_action`](../../docs/core_catalog/bindings/image.lm2#L78306)
+- [`image\stbte_action`](../../docs/core_catalog/bindings/image.lm2#L77561)
 
-  **Форма вызова [`stbte_action`](../../docs/core_catalog/bindings/image.lm2#L78306):**
+  **Форма вызова [`stbte_action`](../../docs/core_catalog/bindings/image.lm2#L77561):**
 
   ```lm2
   image\stb\stbte_action(input_tm input_act)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:4083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4083) · [Адаптер LMX: image.lm2:78300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78300)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:4083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4083) · [Адаптер LMX: image.lm2:77555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77555)
 
-  Источник: [stb_tilemap_editor.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-438) · [Адаптер LMX: image.lm2:78300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78300) · [stb_tilemap_editor.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-438) · [Адаптер LMX: image.lm2:78300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78300)
+  Источник: [stb_tilemap_editor.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-438) · [Адаптер LMX: image.lm2:77555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77555) · [stb_tilemap_editor.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-438) · [Адаптер LMX: image.lm2:77555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77555)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_715d3351c35f2904).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L78994)
+- [`image\stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L78212)
 
   устанавливает размеры уровня, переопределяет предыдущие значения stbte_create_map() или все, что изменил пользователь
 
-  **Форма вызова [`stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L78994):**
+  **Форма вызова [`stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L78212):**
 
   ```lm2
   image\stb\stbte_clear_map(input_tm)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1213) · [Адаптер LMX: image.lm2:78989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78989)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1213) · [Адаптер LMX: image.lm2:78207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78207)
 
-  Источник: [stb_tilemap_editor.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-467) · [Адаптер LMX: image.lm2:78989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78989) · [stb_tilemap_editor.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-470) · [Адаптер LMX: image.lm2:78989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78989)
+  Источник: [stb_tilemap_editor.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-467) · [Адаптер LMX: image.lm2:78207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78207) · [stb_tilemap_editor.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-470) · [Адаптер LMX: image.lm2:78207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78207)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_dabac9fe3dccbdce).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L76647)
+- [`image\stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L76016)
 
   /////
 
-  **Форма вызова [`stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L76647):**
+  **Форма вызова [`stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L76016):**
 
   ```lm2
   image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacing_x input_spacing_y input_max_tiles)
@@ -916,19 +915,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1007) · [Адаптер LMX: image.lm2:76631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76631)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1007) · [Адаптер LMX: image.lm2:76005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76005)
 
-  Источник: [stb_tilemap_editor.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-362) · [Адаптер LMX: image.lm2:76631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76631) · [stb_tilemap_editor.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-367) · [Адаптер LMX: image.lm2:76631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76631)
+  Источник: [stb_tilemap_editor.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-362) · [Адаптер LMX: image.lm2:76005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76005) · [stb_tilemap_editor.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-367) · [Адаптер LMX: image.lm2:76005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76005)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_511292a4e83e5d18).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L78565)
+- [`image\stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L77794)
 
   создать редактируемую тайловую карту map_x : размеры карты по горизонтали (пользователь может изменить это в редакторе), <= STBTE_MAX_TILEMAP_X map_y : размеры карты по вертикали (пользователь может изменить это в редакторе) <= STBTE_MAX_TILEMAP_Y map_layers : количество слоев для использования (фиксированное), <= STBTE_MAX_LAYERS spacing_x : начальное горизонтальное расстояние между левыми краями фрагментов карты в stb_tilemap_editor пикселей spacing_y : начальное вертикальное расстояние между верхними краями фрагментов карты в пикселях stb_tilemap_editor max_tiles : максимальное количество фрагментов, которые можно определить
 
-  **Форма вызова [`stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L78565):**
+  **Форма вызова [`stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L77794):**
 
   ```lm2
   image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
@@ -943,19 +942,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1102) · [Адаптер LMX: image.lm2:78551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78551)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1102) · [Адаптер LMX: image.lm2:77780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77780)
 
-  Источник: [stb_tilemap_editor.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-368) · [Адаптер LMX: image.lm2:78551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78551) · [stb_tilemap_editor.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-378) · [Адаптер LMX: image.lm2:78551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78551)
+  Источник: [stb_tilemap_editor.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-368) · [Адаптер LMX: image.lm2:77780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77780) · [stb_tilemap_editor.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-378) · [Адаптер LMX: image.lm2:77780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77780)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4fb3a4259d2c5406).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L79000)
+- [`image\stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L78218)
 
   вызовите это один раз, чтобы установить размер; если вы измените размер, вызовите его снова
 
-  **Форма вызова [`stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L79000):**
+  **Форма вызова [`stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L78218):**
 
   ```lm2
   image\stb\stbte_draw(input_tm)
@@ -970,19 +969,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:4053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4053) · [Адаптер LMX: image.lm2:78989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78989)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:4053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4053) · [Адаптер LMX: image.lm2:78207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78207)
 
-  Источник: [stb_tilemap_editor.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-388) · [Адаптер LMX: image.lm2:78989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78989) · [stb_tilemap_editor.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-396) · [Адаптер LMX: image.lm2:78989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78989)
+  Источник: [stb_tilemap_editor.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-388) · [Адаптер LMX: image.lm2:78207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78207) · [stb_tilemap_editor.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-396) · [Адаптер LMX: image.lm2:78207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78207)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_806236b1268dae8d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L78534)
+- [`image\stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L77763)
 
   /////////////
 
-  **Форма вызова [`stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L78534):**
+  **Форма вызова [`stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L77763):**
 
   ```lm2
   image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
@@ -997,107 +996,107 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1135) · [Адаптер LMX: image.lm2:78525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78525)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1135) · [Адаптер LMX: image.lm2:77755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77755)
 
-  Источник: [stb_tilemap_editor.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-440) · [Адаптер LMX: image.lm2:78525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78525) · [stb_tilemap_editor.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-451) · [Адаптер LMX: image.lm2:78525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78525)
+  Источник: [stb_tilemap_editor.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-440) · [Адаптер LMX: image.lm2:77755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77755) · [stb_tilemap_editor.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-451) · [Адаптер LMX: image.lm2:77755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77755)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_a7605ed409c7cf0d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L78520)
+- [`image\stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L77750)
 
   получить array свойств, связанный с плиткой по координатам x,y. это array чисел с плавающей запятой длиной STBTE_MAX_PROPERTIES; вам нужно интерпретировать слоты в соответствии с выбранной вами семантикой
 
-  **Форма вызова [`stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L78520):**
+  **Форма вызова [`stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L77750):**
 
   ```lm2
   image\stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1157) · [Адаптер LMX: image.lm2:78506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78506)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1157) · [Адаптер LMX: image.lm2:77738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77738)
 
-  Источник: [stb_tilemap_editor.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-459) · [Адаптер LMX: image.lm2:78506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78506) · [stb_tilemap_editor.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-463) · [Адаптер LMX: image.lm2:78506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78506)
+  Источник: [stb_tilemap_editor.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-459) · [Адаптер LMX: image.lm2:77738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77738) · [stb_tilemap_editor.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-463) · [Адаптер LMX: image.lm2:77738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77738)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_af3317934b98a7f6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L78362)
+- [`image\stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L77615)
 
   возвращает array коротких фрагментов длиной 'map_layers'. каждое короткое замыкание представляет собой одно из значений tile_id из define_tile или STBTE_EMPTY.
 
-  **Форма вызова [`stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L78362):**
+  **Форма вызова [`stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L77615):**
 
   ```lm2
   image\stb\stbte_get_properties(input_tm input_x input_y)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1149) · [Адаптер LMX: image.lm2:78351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78351)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1149) · [Адаптер LMX: image.lm2:77605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77605)
 
-  Источник: [stb_tilemap_editor.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-455) · [Адаптер LMX: image.lm2:78351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78351) · [stb_tilemap_editor.h:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-458) · [Адаптер LMX: image.lm2:78351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78351)
+  Источник: [stb_tilemap_editor.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-455) · [Адаптер LMX: image.lm2:77605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77605) · [stb_tilemap_editor.h:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-458) · [Адаптер LMX: image.lm2:77605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77605)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4a0d48d8520c0ff9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L78376)
+- [`image\stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L77628)
 
   получить размеры уровня, так как пользователь может их менять
 
-  **Форма вызова [`stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L78376):**
+  **Форма вызова [`stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L77628):**
 
   ```lm2
   image\stb\stbte_get_tile(input_tm input_x input_y)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1141) · [Адаптер LMX: image.lm2:78366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78366)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1141) · [Адаптер LMX: image.lm2:77619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77619)
 
-  Источник: [stb_tilemap_editor.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-452) · [Адаптер LMX: image.lm2:78366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78366) · [stb_tilemap_editor.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-454) · [Адаптер LMX: image.lm2:78366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78366)
+  Источник: [stb_tilemap_editor.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-452) · [Адаптер LMX: image.lm2:77619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77619) · [stb_tilemap_editor.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-454) · [Адаптер LMX: image.lm2:77619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77619)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_2c4cadb7c10b5f9c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L78482)
+- [`image\stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L77716)
 
-  **Форма вызова [`stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L78482):**
+  **Форма вызова [`stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L77716):**
 
   ```lm2
   image\stb\stbte_mouse_button(input_tm input_x input_y input_right input_down input_shifted input_scrollkey)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:4067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4067) · [Адаптер LMX: image.lm2:78466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78466)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:4067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4067) · [Адаптер LMX: image.lm2:77705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77705)
 
-  Источник: [stb_tilemap_editor.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-411) · [Адаптер LMX: image.lm2:78466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78466) · [stb_tilemap_editor.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-411) · [Адаптер LMX: image.lm2:78466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78466)
+  Источник: [stb_tilemap_editor.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-411) · [Адаптер LMX: image.lm2:77705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77705) · [stb_tilemap_editor.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-411) · [Адаптер LMX: image.lm2:77705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77705)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_5fc3b37f804d5b6f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L78461)
+- [`image\stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L77700)
 
   в противном случае подключите их явно:
 
-  **Форма вызова [`stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L78461):**
+  **Форма вызова [`stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L77700):**
 
   ```lm2
   image\stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollkey)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:4059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4059) · [Адаптер LMX: image.lm2:78448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78448)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:4059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4059) · [Адаптер LMX: image.lm2:77690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77690)
 
-  Источник: [stb_tilemap_editor.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-409) · [Адаптер LMX: image.lm2:78448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78448) · [stb_tilemap_editor.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-410) · [Адаптер LMX: image.lm2:78448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78448)
+  Источник: [stb_tilemap_editor.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-409) · [Адаптер LMX: image.lm2:77690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77690) · [stb_tilemap_editor.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-410) · [Адаптер LMX: image.lm2:77690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77690)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4d8c6aeb7b46cccf).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L78295)
+- [`image\stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L77550)
 
   /////////
 
-  **Форма вызова [`stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L78295):**
+  **Форма вызова [`stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L77550):**
 
   ```lm2
   image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale input_xoffset input_yoffset)
@@ -1113,35 +1112,35 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:4114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4114) · [Адаптер LMX: image.lm2:78280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78280)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:4114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4114) · [Адаптер LMX: image.lm2:77537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77537)
 
-  Источник: [stb_tilemap_editor.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-400) · [Адаптер LMX: image.lm2:78280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78280) · [stb_tilemap_editor.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-407) · [Адаптер LMX: image.lm2:78280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78280)
+  Источник: [stb_tilemap_editor.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-400) · [Адаптер LMX: image.lm2:77537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77537) · [stb_tilemap_editor.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-407) · [Адаптер LMX: image.lm2:77537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77537)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_f6f9ee0790aaa186).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L78391)
+- [`image\stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L77641)
 
-  **Форма вызова [`stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L78391):**
+  **Форма вызова [`stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L77641):**
 
   ```lm2
   image\stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:4078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4078) · [Адаптер LMX: image.lm2:78381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78381)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:4078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4078) · [Адаптер LMX: image.lm2:77633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77633)
 
-  Источник: [stb_tilemap_editor.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-412) · [Адаптер LMX: image.lm2:78381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78381) · [stb_tilemap_editor.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-412) · [Адаптер LMX: image.lm2:78381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78381)
+  Источник: [stb_tilemap_editor.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-412) · [Адаптер LMX: image.lm2:77633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77633) · [stb_tilemap_editor.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-412) · [Адаптер LMX: image.lm2:77633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77633)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_6d06964fb6fff5d4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L78546)
+- [`image\stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L77775)
 
   установить ссылку, идущую от x,y к destx,desty. чтобы принудительно отключить ссылку, используйте destx=desty=-1
 
-  **Форма вызова [`stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L78546):**
+  **Форма вызова [`stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L77775):**
 
   ```lm2
   image\stb\stbte_set_background_tile(input_tm input_id)
@@ -1156,109 +1155,109 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1067) · [Адаптер LMX: image.lm2:78539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78539)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1067) · [Адаптер LMX: image.lm2:77768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77768)
 
-  Источник: [stb_tilemap_editor.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-481) · [Адаптер LMX: image.lm2:78539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78539) · [stb_tilemap_editor.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-489) · [Адаптер LMX: image.lm2:78539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78539)
+  Источник: [stb_tilemap_editor.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-481) · [Адаптер LMX: image.lm2:77768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77768) · [stb_tilemap_editor.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-489) · [Адаптер LMX: image.lm2:77768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77768)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_9588c99fd0c14ae8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L78347)
+- [`image\stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L77601)
 
   возвращает array шорт map_layers. каждое короткое замыкание представляет собой одно из значений tile_id из define_tile или STBTE_EMPTY.
 
-  **Форма вызова [`stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L78347):**
+  **Форма вызова [`stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L77601):**
 
   ```lm2
   image\stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1203) · [Адаптер LMX: image.lm2:78337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78337)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1203) · [Адаптер LMX: image.lm2:77592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77592)
 
-  Источник: [stb_tilemap_editor.h:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1200) · [Адаптер LMX: image.lm2:78337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78337) · [stb_tilemap_editor.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-466) · [Адаптер LMX: image.lm2:78337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78337)
+  Источник: [stb_tilemap_editor.h:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1200) · [Адаптер LMX: image.lm2:77592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77592) · [stb_tilemap_editor.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-466) · [Адаптер LMX: image.lm2:77592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77592)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_ec07c5eec417aa7c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L76715)
+- [`image\stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L76080)
 
   вызовите это несколько раз для каждого тайла, чтобы установить определения тайла в редактируемую карту тайлов tm : карта тайлов, созданная stbte_create_map id : уникальный идентификатор для каждого тайла, 0 <= id < 32768 Layermask : bitmask, на каких слоях разрешена плитка: 1 = слой 0, 255 = Слои 0..7 (Обратите внимание, что на экране редактор нумерует слои от 1, а не от 0) слой 0 — самый дальний назад, слой 1 — прямо перед слоем 0 и т. д. Категория: к какой категории относится эта плитка сгруппированы в
 
-  **Форма вызова [`stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L76715):**
+  **Форма вызова [`stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L76080):**
 
   ```lm2
   image\stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1094) · [Адаптер LMX: image.lm2:76701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76701)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1094) · [Адаптер LMX: image.lm2:76069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76069)
 
-  Источник: [stb_tilemap_editor.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-379) · [Адаптер LMX: image.lm2:76701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76701) · [stb_tilemap_editor.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-387) · [Адаптер LMX: image.lm2:76701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76701)
+  Источник: [stb_tilemap_editor.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-379) · [Адаптер LMX: image.lm2:76069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76069) · [stb_tilemap_editor.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-387) · [Адаптер LMX: image.lm2:76069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76069)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4df59943f9f126f7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L78332)
+- [`image\stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L77587)
 
   вызовите это, чтобы установить интервал между фрагментами карты и интервал между фрагментами палитры. если вы измените масштаб отображения, вызовите его еще раз (например, вы можете реализовать масштабирование карты самостоятельно)
 
-  **Форма вызова [`stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L78332):**
+  **Форма вызова [`stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L77587):**
 
   ```lm2
   image\stb\stbte_set_layername(input_tm input_layer input_layername)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1123) · [Адаптер LMX: image.lm2:78322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78322)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1123) · [Адаптер LMX: image.lm2:77577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77577)
 
-  Источник: [stb_tilemap_editor.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-498) · [Адаптер LMX: image.lm2:78322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78322) · [stb_tilemap_editor.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-501) · [Адаптер LMX: image.lm2:78322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78322)
+  Источник: [stb_tilemap_editor.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-498) · [Адаптер LMX: image.lm2:77577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77577) · [stb_tilemap_editor.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-501) · [Адаптер LMX: image.lm2:77577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77577)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_d7c89bc5cab91b33).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L78444)
+- [`image\stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L77686)
 
   установите значение n-го слота плитки в координатах x,y
 
-  **Форма вызова [`stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L78444):**
+  **Форма вызова [`stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L77686):**
 
   ```lm2
   image\stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1190) · [Адаптер LMX: image.lm2:78431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78431)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1190) · [Адаптер LMX: image.lm2:77676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77676)
 
-  Источник: [stb_tilemap_editor.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-478) · [Адаптер LMX: image.lm2:78431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78431) · [stb_tilemap_editor.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-480) · [Адаптер LMX: image.lm2:78431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78431)
+  Источник: [stb_tilemap_editor.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-478) · [Адаптер LMX: image.lm2:77676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77676) · [stb_tilemap_editor.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-480) · [Адаптер LMX: image.lm2:77676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77676)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1191b307ec9adde5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L78409)
+- [`image\stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L77657)
 
   плитка — это ваш tile_id из define_tile или STBTE_EMPTY
 
-  **Форма вызова [`stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L78409):**
+  **Форма вызова [`stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L77657):**
 
   ```lm2
   image\stb\stbte_set_property(input_tm input_x input_y input_n input_val)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1174) · [Адаптер LMX: image.lm2:78396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78396)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1174) · [Адаптер LMX: image.lm2:77646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77646)
 
-  Источник: [stb_tilemap_editor.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-475) · [Адаптер LMX: image.lm2:78396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78396) · [stb_tilemap_editor.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-477) · [Адаптер LMX: image.lm2:78396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78396)
+  Источник: [stb_tilemap_editor.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-475) · [Адаптер LMX: image.lm2:77646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77646) · [stb_tilemap_editor.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-477) · [Адаптер LMX: image.lm2:77646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77646)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_e09398c2769cea36).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L76627)
+- [`image\stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L76001)
 
   выбирает плитку для заполнения нижнего слоя и используется для очистки нижних плиток; должен быть таким же ID, что и
 
-  **Форма вызова [`stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L76627):**
+  **Форма вызова [`stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L76001):**
 
   ```lm2
   image\stb\stbte_set_sidewidths(input_left input_right)
@@ -1277,61 +1276,61 @@
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1088) · [Адаптер LMX: image.lm2:76620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76620)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1088) · [Адаптер LMX: image.lm2:75995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75995)
 
-  Источник: [stb_tilemap_editor.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-490) · [Адаптер LMX: image.lm2:76620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76620) · [stb_tilemap_editor.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-493) · [Адаптер LMX: image.lm2:76620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76620)
+  Источник: [stb_tilemap_editor.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-490) · [Адаптер LMX: image.lm2:75995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75995) · [stb_tilemap_editor.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-493) · [Адаптер LMX: image.lm2:75995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75995)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_eeac7db476c9d225).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L78427)
+- [`image\stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L77672)
 
   вызовите это один раз, чтобы установить ширину левой и правой стороны. не вызывайте его снова, поскольку пользователь может его изменить
 
-  **Форма вызова [`stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L78427):**
+  **Форма вызова [`stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L77672):**
 
   ```lm2
   image\stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palette_spacing_x input_palette_spacing_y)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1080) · [Адаптер LMX: image.lm2:78414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78414)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1080) · [Адаптер LMX: image.lm2:77662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77662)
 
-  Источник: [stb_tilemap_editor.h:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-494) · [Адаптер LMX: image.lm2:78414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78414) · [stb_tilemap_editor.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-497) · [Адаптер LMX: image.lm2:78414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78414)
+  Источник: [stb_tilemap_editor.h:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-494) · [Адаптер LMX: image.lm2:77662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77662) · [stb_tilemap_editor.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-497) · [Адаптер LMX: image.lm2:77662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77662)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_05f69fb1070ac321).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L78501)
+- [`image\stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L77733)
 
   очищает карту, включая регион за пределами определенного региона, поэтому, если пользователь развернет карту, он не увидит там мусора
 
-  **Форма вызова [`stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L78501):**
+  **Форма вызова [`stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L77733):**
 
   ```lm2
   image\stb\stbte_set_tile(input_tm input_x input_y input_layer input_tile)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1230) · [Адаптер LMX: image.lm2:78487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78487)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1230) · [Адаптер LMX: image.lm2:77721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77721)
 
-  Источник: [stb_tilemap_editor.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-471) · [Адаптер LMX: image.lm2:78487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78487) · [stb_tilemap_editor.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-474) · [Адаптер LMX: image.lm2:78487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78487)
+  Источник: [stb_tilemap_editor.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-471) · [Адаптер LMX: image.lm2:77721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77721) · [stb_tilemap_editor.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-474) · [Адаптер LMX: image.lm2:77721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77721)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8b7857ec52df51c1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L78317)
+- [`image\stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L77572)
 
-  **Форма вызова [`stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L78317):**
+  **Форма вызова [`stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L77572):**
 
   ```lm2
   image\stb\stbte_tick(input_tm input_time_in_seconds_since_last_frame)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:4106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4106) · [Адаптер LMX: image.lm2:78311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78311)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:4106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4106) · [Адаптер LMX: image.lm2:77566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77566)
 
-  Источник: [stb_tilemap_editor.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-398) · [Адаптер LMX: image.lm2:78311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78311) · [stb_tilemap_editor.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-398) · [Адаптер LMX: image.lm2:78311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78311)
+  Источник: [stb_tilemap_editor.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-398) · [Адаптер LMX: image.lm2:77566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77566) · [stb_tilemap_editor.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-398) · [Адаптер LMX: image.lm2:77566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77566)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_a6f92922be9c6daf).
 

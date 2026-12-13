@@ -34,13 +34,13 @@
           "language": "LMX",
           "variant": "functional",
           "source": "examples/lmx/100_lower_bound.lm3",
-          "code": "LowerBoundStep:\n    @: items\n    @: needle\n    @: less\n    int: low\n    int: high\n    return: int\n    search:\n        throws: copy(@FxSeqRead\\read\\throws) copy(@FxApply\\apply\\throws) copy(@FxSeqPredicate\\truth\\throws)\n        int: begin := low\n        int: finish := high\n        if: begin >= finish\n            return: begin\n        @: sourceItems := items\n        @: searchKey := needle\n        @: comparator := less\n        int: middle := begin + (finish - begin) / 2\n        @: item := FxSeqRead\\read(sourceItems middle)\n        @: flag := FxApply\\apply(comparator, FxTwo\\make(item searchKey))\n        if: FxSeqPredicate\\truth(flag) != 0\n            return: search(sourceItems, searchKey, comparator, middle + 1, finish)\n        return: search(sourceItems searchKey comparator begin middle)\n\nLowerBound:\n    @: items\n    @: needle\n    @: less\n    return: int\n    run:\n        throws: copy(@FxSeqInfo\\get\\throws) copy(@LowerBoundStep\\search\\throws)\n        @: sourceItems := items\n        FxSeqInfo\\get(sourceItems)\n        int: count := length(sourceItems)\n        if: count = 0\n            return: 0\n        return: LowerBoundStep\\search(sourceItems needle less 0 count)\n",
+          "code": "LowerBoundStep:\n    @: items needle less\n    int: low high\n    return: int\n    search:\n        throws: copy(@FxSeqRead\\read\\throws) copy(@FxApply\\apply\\throws) copy(@FxSeqPredicate\\truth\\throws)\n        int: begin := low, finish := high\n        if: begin >= finish\n            return: begin\n        @:\n            sourceItems := items\n            searchKey := needle\n            comparator := less\n        int: middle := begin + (finish - begin) / 2\n        @:\n            item := FxSeqRead\\read(sourceItems middle)\n            flag := FxApply\\apply(comparator, FxTwo\\make(item searchKey))\n        if: FxSeqPredicate\\truth(flag) != 0\n            return: search(sourceItems, searchKey, comparator, middle + 1, finish)\n        return: search(sourceItems searchKey comparator begin middle)\n\nLowerBound:\n    @: items needle less\n    return: int\n    run:\n        throws: copy(@FxSeqInfo\\get\\throws) copy(@LowerBoundStep\\search\\throws)\n        @: sourceItems := items\n        FxSeqInfo\\get(sourceItems)\n        int: count := length(sourceItems)\n        if: count = 0\n            return: 0\n        return: LowerBoundStep\\search(sourceItems needle less 0 count)\n",
           "publication_role": "compatibility_mirror_not_separate_comparison",
           "metrics": {
-            "characters": 830,
-            "nonblank_lines": 35,
-            "utf8_bytes": 1176,
-            "sha256": "85b874fffa7afd25dc3d5bbb14dad700bbb3aa195b2f72872128e3e1d16013c2"
+            "characters": 809,
+            "nonblank_lines": 31,
+            "utf8_bytes": 1154,
+            "sha256": "40d48482adb0f2cf37bef95acd5c81ffd9e8703fdc4a2e30e826db2e75da2e3f"
           },
           "metrics_status": "CURRENT_FULL_SOURCE",
           "source_file": "examples/lmx/100_lower_bound.lm3",
@@ -86,25 +86,25 @@
         "procedural": {
           "contract_id": "algorithm-100",
           "source": "examples/lmx/procedural/100_lower_bound.lm3",
-          "code": "FxLowerBound:\n    @: items\n    @: needle\n    @: less\n    return: int\n    lowerBound:\n        throws: copy(@FxSeqInfo\\get\\throws) copy(@FxSeqRead\\read\\throws) copy(@FxApply\\apply\\throws) copy(@FxSeqPredicate\\truth\\throws)\n        @: sourceItems := items\n        FxSeqInfo\\get(sourceItems)\n        int: low := 0\n        int: high := length(sourceItems)\n        if: high = 0\n            return: 0\n        @: sought := needle\n        @: compare := less\n        while: low < high\n            int: middle := low + (high - low) / 2\n            @: item := FxSeqRead\\read(sourceItems middle)\n            @: flag := FxApply\\apply(compare, FxTwo\\make(item sought))\n            if: FxSeqPredicate\\truth(flag) != 0\n                low := middle + 1\n            else:\n                high := middle\n        ---\n        return: low\n",
+          "code": "FxLowerBound:\n    @: items needle less\n    return: int\n    lowerBound:\n        throws: copy(@FxSeqInfo\\get\\throws) copy(@FxSeqRead\\read\\throws) copy(@FxApply\\apply\\throws) copy(@FxSeqPredicate\\truth\\throws)\n        @: sourceItems := items\n        FxSeqInfo\\get(sourceItems)\n        int: low := 0, high := length(sourceItems)\n        if: high = 0\n            return: 0\n        @: sought := needle, compare := less\n        while: low < high\n            int: middle := low + (high - low) / 2\n            @:\n                item := FxSeqRead\\read(sourceItems middle)\n                flag := FxApply\\apply(compare, FxTwo\\make(item sought))\n            if: FxSeqPredicate\\truth(flag) != 0\n                low := middle + 1\n            else:\n                high := middle\n        ---\n        return: low\n",
           "common_sources": [],
           "closure_sources": [
             "../LMX_Fn_Receivers/src/lowerBound.lmx"
           ],
           "entry": "FxLowerBound\\lowerBound(items needleRecord less)",
           "metrics": {
-            "characters": 224,
-            "characters_with_whitespace": 253,
-            "nonblank_lines": 4,
-            "utf8_bytes": 253,
-            "sha256": "04d46391f460daca66cad9c6e2cfc35ca65efee8242ea1d51666e4cda34e8e1e"
+            "characters": 512,
+            "characters_with_whitespace": 798,
+            "nonblank_lines": 22,
+            "utf8_bytes": 798,
+            "sha256": "de381aa682538fb80057d5fee4cd8cd1adb9fd8fc72deddb5c848e2b2193eeb4"
           },
           "metrics_status": "CURRENT_FULL_SOURCE",
           "p0_status": "NOT_RUN",
           "runtime_status": "NOT_RUN",
           "source_file": "../LMX_Fn_Receivers/src/lowerBound.lmx",
           "entry_source_file": "examples/lmx/procedural/100_lower_bound.lm3",
-          "fragment_code": "# The complete procedural implementation is the single core definition\n# FxLowerBound in ../../../../LMX_Fn_Receivers/src/lowerBound.lmx.\n# The comparison includes that complete definition, not this alias alone.\n@: lowerBound := FxLowerBound\\lowerBound\n",
+          "fragment_code": "FxLowerBound:\n    @: items needle less\n    return: int\n    lowerBound:\n        throws: copy(@FxSeqInfo\\get\\throws) copy(@FxSeqRead\\read\\throws) copy(@FxApply\\apply\\throws) copy(@FxSeqPredicate\\truth\\throws)\n        @: sourceItems := items\n        FxSeqInfo\\get(sourceItems)\n        int: low := 0, high := length(sourceItems)\n        if: high = 0\n            return: 0\n        @: sought := needle, compare := less\n        while: low < high\n            int: middle := low + (high - low) / 2\n            @:\n                item := FxSeqRead\\read(sourceItems middle)\n                flag := FxApply\\apply(compare, FxTwo\\make(item sought))\n            if: FxSeqPredicate\\truth(flag) != 0\n                low := middle + 1\n            else:\n                high := middle\n        ---\n        return: low\n",
           "source_files": [
             "../LMX_Fn_Receivers/src/lowerBound.lmx"
           ],
@@ -114,25 +114,25 @@
         "functional": {
           "contract_id": "algorithm-100",
           "source": "examples/lmx/100_lower_bound.lm3",
-          "code": "LowerBoundStep:\n    @: items\n    @: needle\n    @: less\n    int: low\n    int: high\n    return: int\n    search:\n        throws: copy(@FxSeqRead\\read\\throws) copy(@FxApply\\apply\\throws) copy(@FxSeqPredicate\\truth\\throws)\n        int: begin := low\n        int: finish := high\n        if: begin >= finish\n            return: begin\n        @: sourceItems := items\n        @: searchKey := needle\n        @: comparator := less\n        int: middle := begin + (finish - begin) / 2\n        @: item := FxSeqRead\\read(sourceItems middle)\n        @: flag := FxApply\\apply(comparator, FxTwo\\make(item searchKey))\n        if: FxSeqPredicate\\truth(flag) != 0\n            return: search(sourceItems, searchKey, comparator, middle + 1, finish)\n        return: search(sourceItems searchKey comparator begin middle)\n\nLowerBound:\n    @: items\n    @: needle\n    @: less\n    return: int\n    run:\n        throws: copy(@FxSeqInfo\\get\\throws) copy(@LowerBoundStep\\search\\throws)\n        @: sourceItems := items\n        FxSeqInfo\\get(sourceItems)\n        int: count := length(sourceItems)\n        if: count = 0\n            return: 0\n        return: LowerBoundStep\\search(sourceItems needle less 0 count)\n",
+          "code": "LowerBoundStep:\n    @: items needle less\n    int: low high\n    return: int\n    search:\n        throws: copy(@FxSeqRead\\read\\throws) copy(@FxApply\\apply\\throws) copy(@FxSeqPredicate\\truth\\throws)\n        int: begin := low, finish := high\n        if: begin >= finish\n            return: begin\n        @:\n            sourceItems := items\n            searchKey := needle\n            comparator := less\n        int: middle := begin + (finish - begin) / 2\n        @:\n            item := FxSeqRead\\read(sourceItems middle)\n            flag := FxApply\\apply(comparator, FxTwo\\make(item searchKey))\n        if: FxSeqPredicate\\truth(flag) != 0\n            return: search(sourceItems, searchKey, comparator, middle + 1, finish)\n        return: search(sourceItems searchKey comparator begin middle)\n\nLowerBound:\n    @: items needle less\n    return: int\n    run:\n        throws: copy(@FxSeqInfo\\get\\throws) copy(@LowerBoundStep\\search\\throws)\n        @: sourceItems := items\n        FxSeqInfo\\get(sourceItems)\n        int: count := length(sourceItems)\n        if: count = 0\n            return: 0\n        return: LowerBoundStep\\search(sourceItems needle less 0 count)\n",
           "common_sources": [],
           "closure_sources": [
             "examples/lmx/100_lower_bound.lm3"
           ],
           "entry": "LowerBound\\run(items needleRecord less)",
           "metrics": {
-            "characters": 830,
-            "characters_with_whitespace": 1176,
-            "nonblank_lines": 35,
-            "utf8_bytes": 1176,
-            "sha256": "85b874fffa7afd25dc3d5bbb14dad700bbb3aa195b2f72872128e3e1d16013c2"
+            "characters": 809,
+            "characters_with_whitespace": 1154,
+            "nonblank_lines": 31,
+            "utf8_bytes": 1154,
+            "sha256": "40d48482adb0f2cf37bef95acd5c81ffd9e8703fdc4a2e30e826db2e75da2e3f"
           },
           "metrics_status": "CURRENT_FULL_SOURCE",
           "p0_status": "NOT_RUN",
           "runtime_status": "NOT_RUN",
           "source_file": "examples/lmx/100_lower_bound.lm3",
           "entry_source_file": "examples/lmx/100_lower_bound.lm3",
-          "fragment_code": "LowerBoundStep:\n    @: items\n    @: needle\n    @: less\n    int: low\n    int: high\n    return: int\n    search:\n        throws: copy(@FxSeqRead\\read\\throws) copy(@FxApply\\apply\\throws) copy(@FxSeqPredicate\\truth\\throws)\n        int: begin := low\n        int: finish := high\n        if: begin >= finish\n            return: begin\n        @: sourceItems := items\n        @: searchKey := needle\n        @: comparator := less\n        int: middle := begin + (finish - begin) / 2\n        @: item := FxSeqRead\\read(sourceItems middle)\n        @: flag := FxApply\\apply(comparator, FxTwo\\make(item searchKey))\n        if: FxSeqPredicate\\truth(flag) != 0\n            return: search(sourceItems, searchKey, comparator, middle + 1, finish)\n        return: search(sourceItems searchKey comparator begin middle)\n\nLowerBound:\n    @: items\n    @: needle\n    @: less\n    return: int\n    run:\n        throws: copy(@FxSeqInfo\\get\\throws) copy(@LowerBoundStep\\search\\throws)\n        @: sourceItems := items\n        FxSeqInfo\\get(sourceItems)\n        int: count := length(sourceItems)\n        if: count = 0\n            return: 0\n        return: LowerBoundStep\\search(sourceItems needle less 0 count)\n",
+          "fragment_code": "LowerBoundStep:\n    @: items needle less\n    int: low high\n    return: int\n    search:\n        throws: copy(@FxSeqRead\\read\\throws) copy(@FxApply\\apply\\throws) copy(@FxSeqPredicate\\truth\\throws)\n        int: begin := low, finish := high\n        if: begin >= finish\n            return: begin\n        @:\n            sourceItems := items\n            searchKey := needle\n            comparator := less\n        int: middle := begin + (finish - begin) / 2\n        @:\n            item := FxSeqRead\\read(sourceItems middle)\n            flag := FxApply\\apply(comparator, FxTwo\\make(item searchKey))\n        if: FxSeqPredicate\\truth(flag) != 0\n            return: search(sourceItems, searchKey, comparator, middle + 1, finish)\n        return: search(sourceItems searchKey comparator begin middle)\n\nLowerBound:\n    @: items needle less\n    return: int\n    run:\n        throws: copy(@FxSeqInfo\\get\\throws) copy(@LowerBoundStep\\search\\throws)\n        @: sourceItems := items\n        FxSeqInfo\\get(sourceItems)\n        int: count := length(sourceItems)\n        if: count = 0\n            return: 0\n        return: LowerBoundStep\\search(sourceItems needle less 0 count)\n",
           "source_files": [
             "examples/lmx/100_lower_bound.lm3"
           ],
@@ -194,7 +194,7 @@
       "summary_ru": "Вычислить минимальное число рёбер от стартовой вершины ко всем вершинам графа.",
       "scenario_ru": "graph — конечный ориентированный граф в виде массива строк соседей; вершины имеют индексы 0..V-1. Каждая строка содержит допустимые int-индексы, порядок сохраняется. Петли и повторные рёбра разрешены. При V>0 start — допустимая вершина; при V=0 используется start=-1 и возвращается пустой массив. Результат содержит V целых расстояний: start имеет 0, недостижимые вершины — -1. Исходные строки не меняются. Посещение отмечается при постановке в очередь, поэтому каждая вершина ставится не более одного раза.",
       "expected_ru": "Вычислить минимальное число рёбер от стартовой вершины ко всем вершинам графа.",
-      "lmx_notes_ru": "Подготовка distance/queue и единственный шаг обнаружения BfsDiscover общие. Процедурный driver содержит два while; функциональный заменяет поток вершин на collect и обход соседей на foldl. distance, queue, head, tail и nextDistance входят в BfsState, создаваемый на один обход. Оба driver получают state явно; функциональные callbacks связывают его через partial. Форма использует функциональные комбинаторы над отдельным изменяемым рабочим состоянием и не выдаётся за persistent-очередь.",
+      "lmx_notes_ru": "Как и в Python, процедура хранит расстояния и очередь в локальных переменных. Вершина попадает в очередь один раз, когда её расстояние меняется с −1 на вычисленное значение. В функциональной версии `collect` получает вершины, а `foldl` обходит соседей.",
       "comparison_ru": "Python показывает компактную обработку списков соседей, Java — явные массивы расстояний и FIFO-очередь ограниченной ёмкости V. Это типичные реализации обхода графа с одинаковым наблюдаемым результатом.",
       "limits_ru": "O(V+E) времени в худшем случае, O(V) дополнительного рабочего состояния; недостижимые рёбра не обходятся. Функциональная collect дополнительно создаёт конечную последовательность посещённых вершин размера не больше V. Оценка размера живых значений не обещает конкретную политику освобождения арены runtime.",
       "source": "101_breadth_first_search_comparision.md",
@@ -203,13 +203,13 @@
           "language": "LMX",
           "variant": "functional",
           "source": "examples/lmx/101_breadth_first_search.lm3",
-          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nBfsState:\n    @: graph := 0\n    @: distance := 0\n    @: queue := 0\n    int: head := 0\n    int: tail := 1\n    int: nextDistance := 0\n\nBreadthFirst:\n    @: graph\n    int: start\n    @: traverse\n    return: @\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxApply\\apply\\throws) ReceiverIndex\n        int: n := length(graph)\n        @: state := (@: graph := 0; @: distance := 0; @: queue := 0; int: head := 0; int: tail := 1; int: nextDistance := 0)\n        state\\@\\graph := graph\n        state\\@\\distance := AlgorithmArray\\make([]int, n, (-1 record))\n        if: n = 0\n            return: state\\@\\distance\n        state\\@\\queue := FxSeqAllocate\\make([]int, n)\n        state\\@\\queue[0] := start\n        state\\@\\distance[start] := 0\n        FxApply\\apply(traverse, FxOne\\make(state))\n        return: state\\@\\distance\n\nBfsDiscover:\n    @: state\n    int: tail\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        if: state\\@\\distance[vertex] = -1\n            state\\@\\distance[vertex] := state\\int\\nextDistance\n            state\\@\\queue[tail] := vertex\n            tail += 1\n        return: tail\n\nBfsVisit:\n    @: state\n    return: int\n    next:\n        throws: copy(@foldl\\throws) copy(@partial\\throws) Stop ReceiverIndex\n        if: state\\int\\head = state\\int\\tail\n            throw: Stop()\n        int: vertex := state\\@\\queue[state\\int\\head]\n        state\\int\\head += 1\n        state\\int\\nextDistance := state\\@\\distance[vertex] + 1\n        state\\int\\tail := \\foldl(state\\@\\graph[vertex], (state\\int\\tail record), partial(@BfsDiscover\\run, (state)))\n        return: vertex\n\nBfsFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@collect\\throws) copy(@partial\\throws)\n        collect(partial(@BfsVisit\\next, (state)))\n        return: 0\n",
+          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nBfsState:\n    @:\n        graph := 0\n        distance := 0\n        queue := 0\n    int:\n        head := 0\n        tail := 1\n        nextDistance := 0\n\nBreadthFirst:\n    @: graph\n    int: start\n    @: traverse\n    return: @\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxApply\\apply\\throws) ReceiverIndex\n        int: n := length(graph)\n        @: state := (merge(@BfsState, ()))\n        state\\@\\graph := graph\n        state\\@\\distance := AlgorithmArray\\make([]int, n, (-1 record))\n        if: n = 0\n            return: state\\@\\distance\n        state\\@\\queue := FxSeqAllocate\\make([]int, n)\n        state\\@\\queue[0] := start\n        state\\@\\distance[start] := 0\n        FxApply\\apply(traverse, FxOne\\make(state))\n        return: state\\@\\distance\n\nBfsDiscover:\n    @: state\n    int: tail vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        if: state\\@\\distance[vertex] = -1\n            state\\@\\distance[vertex] := state\\int\\nextDistance\n            state\\@\\queue[tail] := vertex\n            tail += 1\n        return: tail\n\nBfsVisit:\n    @: state\n    return: int\n    next:\n        throws: copy(@foldl\\throws) copy(@partial\\throws) Stop ReceiverIndex\n        if: state\\int\\head = state\\int\\tail\n            throw: Stop()\n        int: vertex := state\\@\\queue[state\\int\\head]\n        state\\int\\head += 1\n        state\\int\\nextDistance := state\\@\\distance[vertex] + 1\n        state\\int\\tail := \\foldl(state\\@\\graph[vertex], (state\\int\\tail record), partial(@BfsDiscover\\run, (state)))\n        return: vertex\n\nBfsFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@collect\\throws) copy(@partial\\throws)\n        collect(partial(@BfsVisit\\next, (state)))\n        return: 0\n",
           "publication_role": "compatibility_mirror_not_separate_comparison",
           "metrics": {
-            "characters": 1501,
-            "nonblank_lines": 65,
-            "utf8_bytes": 2089,
-            "sha256": "8623b49cfe80e73427aa3e61d1e817b2e9e52688c16fe8a61ca4f09b125698c2"
+            "characters": 1425,
+            "nonblank_lines": 66,
+            "utf8_bytes": 2014,
+            "sha256": "d001785962a8745f7e2b2ae59a940ed107dcc8158a449718987c99f348833714"
           },
           "metrics_status": "CURRENT_FULL_SOURCE",
           "source_file": "examples/lmx/101_breadth_first_search.lm3",
@@ -257,32 +257,28 @@
         "procedural": {
           "contract_id": "algorithm-101",
           "source": "examples/lmx/procedural/101_breadth_first_search.lm3",
-          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nBfsState:\n    @: graph := 0\n    @: distance := 0\n    @: queue := 0\n    int: head := 0\n    int: tail := 1\n    int: nextDistance := 0\n\nBreadthFirst:\n    @: graph\n    int: start\n    @: traverse\n    return: @\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxApply\\apply\\throws) ReceiverIndex\n        int: n := length(graph)\n        @: state := (@: graph := 0; @: distance := 0; @: queue := 0; int: head := 0; int: tail := 1; int: nextDistance := 0)\n        state\\@\\graph := graph\n        state\\@\\distance := AlgorithmArray\\make([]int, n, (-1 record))\n        if: n = 0\n            return: state\\@\\distance\n        state\\@\\queue := FxSeqAllocate\\make([]int, n)\n        state\\@\\queue[0] := start\n        state\\@\\distance[start] := 0\n        FxApply\\apply(traverse, FxOne\\make(state))\n        return: state\\@\\distance\n\nBfsDiscover:\n    @: state\n    int: tail\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        if: state\\@\\distance[vertex] = -1\n            state\\@\\distance[vertex] := state\\int\\nextDistance\n            state\\@\\queue[tail] := vertex\n            tail += 1\n        return: tail\n\nBfsProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(@BfsDiscover\\run\\throws)\n        while: state\\int\\head < state\\int\\tail\n            int: vertex := state\\@\\queue[state\\int\\head]\n            state\\int\\head += 1\n            state\\int\\nextDistance := state\\@\\distance[vertex] + 1\n            @: row := state\\@\\graph[vertex]\n            int: i := 0\n            while: i < length(row)\n                state\\int\\tail := BfsDiscover\\run(state, state\\int\\tail, row[i])\n                i += 1\n        ---\n        return: 0\n",
-          "common_sources": [
-            "examples/lmx/common/101_breadth_first_search.lm3"
-          ],
+          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nBfsProcedural:\n    @: graph\n    int: start\n    return: @\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxSeqAllocate\\make\\throws) ReceiverIndex\n        int: n := length(graph)\n        @: distance := AlgorithmArray\\make([]int, n, (-1 record))\n        if: n = 0\n            return: distance\n        @: queue := FxSeqAllocate\\make([]int n)\n        queue[0] := start\n        distance[start] := 0\n        int: head := 0, tail := 1\n        while: head < tail\n            int: vertex := queue[head]\n            head += 1\n            @: row := graph[vertex]\n            int: i := 0\n            while: i < length(row)\n                int: neighbor := row[i]\n                if: distance[neighbor] = -1\n                    distance[neighbor] := distance[vertex] + 1\n                    queue[tail] := neighbor\n                    tail += 1\n                i += 1\n        return: distance\n",
+          "common_sources": [],
           "closure_sources": [
             "examples/lmx/common/array.lm3",
-            "examples/lmx/common/101_breadth_first_search.lm3",
             "examples/lmx/procedural/101_breadth_first_search.lm3"
           ],
-          "entry": "BreadthFirst\\run(graph start BfsProcedural\\run)",
+          "entry": "BfsProcedural\\run(graph start)",
           "metrics": {
-            "characters": 310,
-            "characters_with_whitespace": 505,
-            "nonblank_lines": 16,
-            "utf8_bytes": 505,
-            "sha256": "ebefd6acf1b1a8e16890c1f6eaf5d8a7a6a6a81243705b7972fc52286c48b556"
+            "characters": 723,
+            "characters_with_whitespace": 1159,
+            "nonblank_lines": 36,
+            "utf8_bytes": 1159,
+            "sha256": "05dc655a0cea4d692cc1e561d738a02ec53ae8c5d618bacb57620651254e0c67"
           },
           "metrics_status": "CURRENT_FULL_SOURCE",
           "p0_status": "NOT_RUN",
           "runtime_status": "NOT_RUN",
           "source_file": "examples/lmx/procedural/101_breadth_first_search.lm3",
           "entry_source_file": "examples/lmx/procedural/101_breadth_first_search.lm3",
-          "fragment_code": "BfsProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(@BfsDiscover\\run\\throws)\n        while: state\\head < state\\tail\n            int: vertex := state\\queue[state\\head]\n            state\\head += 1\n            state\\nextDistance := state\\distance[vertex] + 1\n            @: row := state\\graph[vertex]\n            int: i := 0\n            while: i < length(row)\n                state\\tail := BfsDiscover\\run(state, state\\tail, row[i])\n                i += 1\n        ---\n        return: 0\n",
+          "fragment_code": "BfsProcedural:\n    @: graph\n    int: start\n    return: @\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxSeqAllocate\\make\\throws) ReceiverIndex\n        int: n := length(graph)\n        @: distance := AlgorithmArray\\make([]int, n, (-1 record))\n        if: n = 0\n            return: distance\n        @: queue := FxSeqAllocate\\make([]int n)\n        queue[0] := start\n        distance[start] := 0\n        int: head := 0, tail := 1\n        while: head < tail\n            int: vertex := queue[head]\n            head += 1\n            @: row := graph[vertex]\n            int: i := 0\n            while: i < length(row)\n                int: neighbor := row[i]\n                if: distance[neighbor] = -1\n                    distance[neighbor] := distance[vertex] + 1\n                    queue[tail] := neighbor\n                    tail += 1\n                i += 1\n        return: distance\n",
           "source_files": [
             "examples/lmx/common/array.lm3",
-            "examples/lmx/common/101_breadth_first_search.lm3",
             "examples/lmx/procedural/101_breadth_first_search.lm3"
           ],
           "source_file_is_fragment": true,
@@ -291,7 +287,7 @@
         "functional": {
           "contract_id": "algorithm-101",
           "source": "examples/lmx/101_breadth_first_search.lm3",
-          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nBfsState:\n    @: graph := 0\n    @: distance := 0\n    @: queue := 0\n    int: head := 0\n    int: tail := 1\n    int: nextDistance := 0\n\nBreadthFirst:\n    @: graph\n    int: start\n    @: traverse\n    return: @\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxApply\\apply\\throws) ReceiverIndex\n        int: n := length(graph)\n        @: state := (@: graph := 0; @: distance := 0; @: queue := 0; int: head := 0; int: tail := 1; int: nextDistance := 0)\n        state\\@\\graph := graph\n        state\\@\\distance := AlgorithmArray\\make([]int, n, (-1 record))\n        if: n = 0\n            return: state\\@\\distance\n        state\\@\\queue := FxSeqAllocate\\make([]int, n)\n        state\\@\\queue[0] := start\n        state\\@\\distance[start] := 0\n        FxApply\\apply(traverse, FxOne\\make(state))\n        return: state\\@\\distance\n\nBfsDiscover:\n    @: state\n    int: tail\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        if: state\\@\\distance[vertex] = -1\n            state\\@\\distance[vertex] := state\\int\\nextDistance\n            state\\@\\queue[tail] := vertex\n            tail += 1\n        return: tail\n\nBfsVisit:\n    @: state\n    return: int\n    next:\n        throws: copy(@foldl\\throws) copy(@partial\\throws) Stop ReceiverIndex\n        if: state\\int\\head = state\\int\\tail\n            throw: Stop()\n        int: vertex := state\\@\\queue[state\\int\\head]\n        state\\int\\head += 1\n        state\\int\\nextDistance := state\\@\\distance[vertex] + 1\n        state\\int\\tail := \\foldl(state\\@\\graph[vertex], (state\\int\\tail record), partial(@BfsDiscover\\run, (state)))\n        return: vertex\n\nBfsFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@collect\\throws) copy(@partial\\throws)\n        collect(partial(@BfsVisit\\next, (state)))\n        return: 0\n",
+          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nBfsState:\n    @:\n        graph := 0\n        distance := 0\n        queue := 0\n    int:\n        head := 0\n        tail := 1\n        nextDistance := 0\n\nBreadthFirst:\n    @: graph\n    int: start\n    @: traverse\n    return: @\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxApply\\apply\\throws) ReceiverIndex\n        int: n := length(graph)\n        @: state := (merge(@BfsState, ()))\n        state\\@\\graph := graph\n        state\\@\\distance := AlgorithmArray\\make([]int, n, (-1 record))\n        if: n = 0\n            return: state\\@\\distance\n        state\\@\\queue := FxSeqAllocate\\make([]int, n)\n        state\\@\\queue[0] := start\n        state\\@\\distance[start] := 0\n        FxApply\\apply(traverse, FxOne\\make(state))\n        return: state\\@\\distance\n\nBfsDiscover:\n    @: state\n    int: tail vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        if: state\\@\\distance[vertex] = -1\n            state\\@\\distance[vertex] := state\\int\\nextDistance\n            state\\@\\queue[tail] := vertex\n            tail += 1\n        return: tail\n\nBfsVisit:\n    @: state\n    return: int\n    next:\n        throws: copy(@foldl\\throws) copy(@partial\\throws) Stop ReceiverIndex\n        if: state\\int\\head = state\\int\\tail\n            throw: Stop()\n        int: vertex := state\\@\\queue[state\\int\\head]\n        state\\int\\head += 1\n        state\\int\\nextDistance := state\\@\\distance[vertex] + 1\n        state\\int\\tail := \\foldl(state\\@\\graph[vertex], (state\\int\\tail record), partial(@BfsDiscover\\run, (state)))\n        return: vertex\n\nBfsFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@collect\\throws) copy(@partial\\throws)\n        collect(partial(@BfsVisit\\next, (state)))\n        return: 0\n",
           "common_sources": [
             "examples/lmx/common/101_breadth_first_search.lm3"
           ],
@@ -302,18 +298,18 @@
           ],
           "entry": "BreadthFirst\\run(graph start BfsFunctional\\run)",
           "metrics": {
-            "characters": 460,
-            "characters_with_whitespace": 628,
-            "nonblank_lines": 19,
-            "utf8_bytes": 628,
-            "sha256": "dcf8d558e75f22791038678f991f4a82d2f7a9fd41bb1f3ff4db9f60e5587c5c"
+            "characters": 1425,
+            "characters_with_whitespace": 2014,
+            "nonblank_lines": 66,
+            "utf8_bytes": 2014,
+            "sha256": "d001785962a8745f7e2b2ae59a940ed107dcc8158a449718987c99f348833714"
           },
           "metrics_status": "CURRENT_FULL_SOURCE",
           "p0_status": "NOT_RUN",
           "runtime_status": "NOT_RUN",
           "source_file": "examples/lmx/101_breadth_first_search.lm3",
           "entry_source_file": "examples/lmx/101_breadth_first_search.lm3",
-          "fragment_code": "BfsVisit:\n    @: state\n    return: int\n    next:\n        throws: copy(@foldl\\throws) copy(@partial\\throws) Stop ReceiverIndex\n        if: state\\head = state\\tail\n            throw: Stop()\n        int: vertex := state\\queue[state\\head]\n        state\\head += 1\n        state\\nextDistance := state\\distance[vertex] + 1\n        state\\tail := \\foldl(state\\graph[vertex], (state\\tail record), partial(@BfsDiscover\\run, (state)))\n        return: vertex\n\nBfsFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@collect\\throws) copy(@partial\\throws)\n        collect(partial(@BfsVisit\\next, (state)))\n        return: 0\n",
+          "fragment_code": "BfsVisit:\n    @: state\n    return: int\n    next:\n        throws: copy(@foldl\\throws) copy(@partial\\throws) Stop ReceiverIndex\n        if: state\\int\\head = state\\int\\tail\n            throw: Stop()\n        int: vertex := state\\@\\queue[state\\int\\head]\n        state\\int\\head += 1\n        state\\int\\nextDistance := state\\@\\distance[vertex] + 1\n        state\\int\\tail := \\foldl(state\\@\\graph[vertex], (state\\int\\tail record), partial(@BfsDiscover\\run, (state)))\n        return: vertex\n\nBfsFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@collect\\throws) copy(@partial\\throws)\n        collect(partial(@BfsVisit\\next, (state)))\n        return: 0\n",
           "source_files": [
             "examples/lmx/common/array.lm3",
             "examples/lmx/common/101_breadth_first_search.lm3",
@@ -342,8 +338,7 @@
       "metrics_status": "CURRENT_FULL_SOURCE",
       "lmx_operation_phase": "after_root_startup",
       "shared_dependencies_in_measurement": [
-        "examples/lmx/common/array.lm3",
-        "examples/lmx/common/101_breadth_first_search.lm3"
+        "examples/lmx/common/array.lm3"
       ],
       "standard_library_dependencies": [
         "FxApply",
@@ -362,9 +357,10 @@
       ],
       "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
       "style_relation": "distinct",
-      "style_note": "Общие определения включаются в полную границу каждого варианта ровно один раз; различаются явный процедурный обход и функциональная организация того же алгоритма.",
+      "style_note": "Учитываются все файлы, нужные каждой форме. Подготовка данных и функции обратного вызова для свёрток входят в функциональную версию.",
       "comparison_file": "101_breadth_first_search_comparision.md",
-      "kind": "algorithm"
+      "kind": "algorithm",
+      "lmx_notes_en": "As in Python, the procedure keeps distances and the queue in local variables. It enqueues a vertex once, when that distance changes from −1. The functional version obtains vertices through `collect` and traverses neighbors with `foldl`."
     },
     {
       "id": 102,
@@ -379,7 +375,7 @@
       "summary_ru": "Выдать детерминированный порядок выполнения зависимостей либо сообщить о цикле.",
       "scenario_ru": "graph задаётся списками исходящих рёбер с допустимыми индексами 0..V-1; разрешены кратные рёбра и петли. Результат — присутствующий массив всех вершин, либо отсутствие при любом цикле, включая цикл в отдельной компоненте. Пустой граф даёт присутствующий пустой массив. Начальные вершины с нулевой входящей степенью ставятся в очередь по возрастанию индекса; затем действует FIFO, а соседи рассматриваются в порядке строки graph. Это определяет точный порядок при нескольких допустимых сортировках. Каждое кратное ребро отдельно увеличивает и уменьшает степень. Частичный порядок при цикле наружу не возвращается.",
       "expected_ru": "Выдать детерминированный порядок выполнения зависимостей либо сообщить о цикле.",
-      "lmx_notes_ru": "TopoCount, TopoEnqueue и TopoRemove записаны один раз. Процедурная форма явно обходит строки и очередь. Функциональная использует map для строк и начальных вершин, foldl для каждого ряда рёбер и collect до исчерпания очереди. Обе формы вызывают один общий Topological\\run, который различает none и some(empty array). Python None и Java null в fixture означают отсутствие, а не пустой успешный результат.",
+      "lmx_notes_ru": "Процедура повторяет три прохода Python. Сначала подсчитываются входящие рёбра, затем в очередь в порядке индексов попадают свободные вершины. Каждый снятый элемент освобождает своих соседей. Та же очередь хранит результат. В функциональной версии эти шаги используют `map`, `foldl` и `collect`.",
       "comparison_ru": "Python удобен для обработки зависимостей и DAG; Java показывает ту же работу на массивах с явной очередью. Оба листинга реализуют именно зафиксированный FIFO-порядок, а не произвольную топологическую перестановку.",
       "limits_ru": "O(V+E) времени, O(V) основной дополнительной памяти. Функциональные map/collect создают дополнительные временные результаты суммарного логического размера O(V), а foldl обрабатывает каждое ребро один раз при подсчёте и не более одного раза при снятии.",
       "source": "102_topological_sort_comparision.md",
@@ -388,13 +384,13 @@
           "language": "LMX",
           "variant": "functional",
           "source": "examples/lmx/102_topological_sort.lm3",
-          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nTopoState:\n    @: graph := 0\n    int: n := 0\n    @: degree := 0\n    @: queue := 0\n    int: head := 0\n    int: tail := 0\n\nTopological:\n    @: graph\n    @: traverse\n    return: @FxMaybe\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxApply\\apply\\throws) FxRecordArity\n        @: state := (@: graph := 0; int: n := 0; @: degree := 0; @: queue := 0; int: head := 0; int: tail := 0)\n        state\\@\\graph := graph\n        state\\int\\n := length(graph)\n        state\\@\\degree := AlgorithmArray\\make([]int, state\\int\\n, (0 record))\n        state\\@\\queue := FxSeqAllocate\\make([]int, state\\int\\n)\n        FxApply\\apply(traverse, FxOne\\make(state))\n        if: state\\int\\tail != state\\int\\n\n            return: none()\n        return: some(state\\@\\queue)\n\nTopoCount:\n    @: state\n    int: ignored\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        state\\@\\degree[vertex] += 1\n        return: 0\n\nTopoEnqueue:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        if: state\\@\\degree[vertex] = 0\n            state\\@\\queue[state\\int\\tail] := vertex\n            state\\int\\tail += 1\n        return: vertex\n\nTopoRemove:\n    @: state\n    int: tail\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        state\\@\\degree[vertex] -= 1\n        if: state\\@\\degree[vertex] = 0\n            state\\@\\queue[tail] := vertex\n            tail += 1\n        return: tail\n\nTopoRow:\n    @: state\n    @: row\n    return: int\n    count:\n        throws: copy(@foldl\\throws) copy(@partial\\throws)\n        return: \\foldl(row, (0 record), partial(@TopoCount\\run, (state)))\n\nTopoVisit:\n    @: state\n    return: int\n    next:\n        throws: copy(@foldl\\throws) copy(@partial\\throws) Stop ReceiverIndex\n        if: state\\int\\head = state\\int\\tail\n            throw: Stop()\n        int: vertex := state\\@\\queue[state\\int\\head]\n        state\\int\\head += 1\n        state\\int\\tail := \\foldl(state\\@\\graph[vertex], (state\\int\\tail record), partial(@TopoRemove\\run, (state)))\n        return: vertex\n\nTopoFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@map\\throws) copy(@range\\throws) copy(@collect\\throws) copy(@partial\\throws)\n        map(state\\@\\graph, partial(@TopoRow\\count, (state)))\n        map(range(0 state\\int\\n), partial(@TopoEnqueue\\run, (state)))\n        collect(partial(@TopoVisit\\next, (state)))\n        return: 0\n",
+          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nTopoState:\n    @:\n        graph := 0\n        degree := 0\n        queue := 0\n    int:\n        n := 0\n        head := 0\n        tail := 0\n\nTopological:\n    @: graph traverse\n    return: @FxMaybe\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxApply\\apply\\throws) FxRecordArity\n        @: state := (merge(@TopoState, ()))\n        state\\@\\graph := graph\n        state\\int\\n := length(graph)\n        state\\@\\degree := AlgorithmArray\\make([]int, state\\int\\n, (0 record))\n        state\\@\\queue := FxSeqAllocate\\make([]int, state\\int\\n)\n        FxApply\\apply(traverse, FxOne\\make(state))\n        if: state\\int\\tail != state\\int\\n\n            return: none()\n        return: some(state\\@\\queue)\n\nTopoCount:\n    @: state\n    int: ignored vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        state\\@\\degree[vertex] += 1\n        return: 0\n\nTopoEnqueue:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        if: state\\@\\degree[vertex] = 0\n            state\\@\\queue[state\\int\\tail] := vertex\n            state\\int\\tail += 1\n        return: vertex\n\nTopoRemove:\n    @: state\n    int: tail vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        state\\@\\degree[vertex] -= 1\n        if: state\\@\\degree[vertex] = 0\n            state\\@\\queue[tail] := vertex\n            tail += 1\n        return: tail\n\nTopoRow:\n    @: state row\n    return: int\n    count:\n        throws: copy(@foldl\\throws) copy(@partial\\throws)\n        return: \\foldl(row, (0 record), partial(@TopoCount\\run, (state)))\n\nTopoVisit:\n    @: state\n    return: int\n    next:\n        throws: copy(@foldl\\throws) copy(@partial\\throws) Stop ReceiverIndex\n        if: state\\int\\head = state\\int\\tail\n            throw: Stop()\n        int: vertex := state\\@\\queue[state\\int\\head]\n        state\\int\\head += 1\n        state\\int\\tail := \\foldl(state\\@\\graph[vertex], (state\\int\\tail record), partial(@TopoRemove\\run, (state)))\n        return: vertex\n\nTopoFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@map\\throws) copy(@range\\throws) copy(@collect\\throws) copy(@partial\\throws)\n        map(state\\@\\graph, partial(@TopoRow\\count, (state)))\n        map(range(0 state\\int\\n), partial(@TopoEnqueue\\run, (state)))\n        collect(partial(@TopoVisit\\next, (state)))\n        return: 0\n",
           "publication_role": "compatibility_mirror_not_separate_comparison",
           "metrics": {
-            "characters": 1938,
-            "nonblank_lines": 89,
-            "utf8_bytes": 2704,
-            "sha256": "4322337c4aec9b50c075ded2847a474f1462031fd80d16664a06db6f55f64ca4"
+            "characters": 1868,
+            "nonblank_lines": 87,
+            "utf8_bytes": 2620,
+            "sha256": "24aeab9b51163fc2bd15aed79af6aed3796f7e62e1d9817d4537f952de0c580d"
           },
           "metrics_status": "CURRENT_FULL_SOURCE",
           "source_file": "examples/lmx/102_topological_sort.lm3",
@@ -442,32 +438,28 @@
         "procedural": {
           "contract_id": "algorithm-102",
           "source": "examples/lmx/procedural/102_topological_sort.lm3",
-          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nTopoState:\n    @: graph := 0\n    int: n := 0\n    @: degree := 0\n    @: queue := 0\n    int: head := 0\n    int: tail := 0\n\nTopological:\n    @: graph\n    @: traverse\n    return: @FxMaybe\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxApply\\apply\\throws) FxRecordArity\n        @: state := (@: graph := 0; int: n := 0; @: degree := 0; @: queue := 0; int: head := 0; int: tail := 0)\n        state\\@\\graph := graph\n        state\\int\\n := length(graph)\n        state\\@\\degree := AlgorithmArray\\make([]int, state\\int\\n, (0 record))\n        state\\@\\queue := FxSeqAllocate\\make([]int, state\\int\\n)\n        FxApply\\apply(traverse, FxOne\\make(state))\n        if: state\\int\\tail != state\\int\\n\n            return: none()\n        return: some(state\\@\\queue)\n\nTopoCount:\n    @: state\n    int: ignored\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        state\\@\\degree[vertex] += 1\n        return: 0\n\nTopoEnqueue:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        if: state\\@\\degree[vertex] = 0\n            state\\@\\queue[state\\int\\tail] := vertex\n            state\\int\\tail += 1\n        return: vertex\n\nTopoRemove:\n    @: state\n    int: tail\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        state\\@\\degree[vertex] -= 1\n        if: state\\@\\degree[vertex] = 0\n            state\\@\\queue[tail] := vertex\n            tail += 1\n        return: tail\n\nTopoProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(@TopoCount\\run\\throws) copy(@TopoEnqueue\\run\\throws) copy(@TopoRemove\\run\\throws)\n        int: i := 0\n        while: i < state\\int\\n\n            @: row := state\\@\\graph[i]\n            int: j := 0\n            while: j < length(row)\n                TopoCount\\run(state, 0, row[j])\n                j += 1\n            i += 1\n        i := 0\n        while: i < state\\int\\n\n            TopoEnqueue\\run(state i)\n            i += 1\n        while: state\\int\\head < state\\int\\tail\n            @: row := state\\@\\graph[state\\@\\queue[state\\int\\head]]\n            state\\int\\head += 1\n            int: j := 0\n            while: j < length(row)\n                state\\int\\tail := TopoRemove\\run(state, state\\int\\tail, row[j])\n                j += 1\n        ---\n        return: 0\n",
-          "common_sources": [
-            "examples/lmx/common/102_topological_sort.lm3"
-          ],
+          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nTopoProcedural:\n    @: graph\n    return: @FxMaybe\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxSeqAllocate\\make\\throws) ReceiverIndex FxRecordArity\n        int: n := length(graph)\n        @:\n            degree := AlgorithmArray\\make([]int, n, (0 record))\n            order := FxSeqAllocate\\make([]int n)\n        int: i := 0, j := 0\n        @: row\n        while: i < n\n            row := graph[i]\n            j := 0\n            while: j < length(row)\n                degree[row[j]] += 1\n                j += 1\n            i += 1\n        int: tail := 0\n        i := 0\n        while: i < n\n            if: degree[i] = 0\n                order[tail] := i\n                tail += 1\n            i += 1\n        int: head := 0\n        while: head < tail\n            row := graph[order[head]]\n            head += 1\n            j := 0\n            while: j < length(row)\n                int: vertex := row[j]\n                degree[vertex] -= 1\n                if: degree[vertex] = 0\n                    order[tail] := vertex\n                    tail += 1\n                j += 1\n        if: tail != n\n            return: none()\n        return: some(order)\n",
+          "common_sources": [],
           "closure_sources": [
             "examples/lmx/common/array.lm3",
-            "examples/lmx/common/102_topological_sort.lm3",
             "examples/lmx/procedural/102_topological_sort.lm3"
           ],
-          "entry": "Topological\\run(graph TopoProcedural\\run)",
+          "entry": "TopoProcedural\\run(graph)",
           "metrics": {
-            "characters": 457,
-            "characters_with_whitespace": 798,
-            "nonblank_lines": 26,
-            "utf8_bytes": 798,
-            "sha256": "c888c1e5c14820faad3ad66ed529002f5f2dfd9493a8043bc2297c2313ee44d2"
+            "characters": 791,
+            "characters_with_whitespace": 1428,
+            "nonblank_lines": 49,
+            "utf8_bytes": 1428,
+            "sha256": "964e1e0df534fb818e0f4dbe6fc16e84b9f8df6a8c1f9fa9e1f6ca6ced3cedd0"
           },
           "metrics_status": "CURRENT_FULL_SOURCE",
           "p0_status": "NOT_RUN",
           "runtime_status": "NOT_RUN",
           "source_file": "examples/lmx/procedural/102_topological_sort.lm3",
           "entry_source_file": "examples/lmx/procedural/102_topological_sort.lm3",
-          "fragment_code": "TopoProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(@TopoCount\\run\\throws) copy(@TopoEnqueue\\run\\throws) copy(@TopoRemove\\run\\throws)\n        int: i := 0\n        while: i < state\\n\n            @: row := state\\graph[i]\n            int: j := 0\n            while: j < length(row)\n                TopoCount\\run(state, 0, row[j])\n                j += 1\n            i += 1\n        i := 0\n        while: i < state\\n\n            TopoEnqueue\\run(state i)\n            i += 1\n        while: state\\head < state\\tail\n            @: row := state\\graph[state\\queue[state\\head]]\n            state\\head += 1\n            int: j := 0\n            while: j < length(row)\n                state\\tail := TopoRemove\\run(state, state\\tail, row[j])\n                j += 1\n        ---\n        return: 0\n",
+          "fragment_code": "TopoProcedural:\n    @: graph\n    return: @FxMaybe\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxSeqAllocate\\make\\throws) ReceiverIndex FxRecordArity\n        int: n := length(graph)\n        @:\n            degree := AlgorithmArray\\make([]int, n, (0 record))\n            order := FxSeqAllocate\\make([]int n)\n        int: i := 0, j := 0\n        @: row\n        while: i < n\n            row := graph[i]\n            j := 0\n            while: j < length(row)\n                degree[row[j]] += 1\n                j += 1\n            i += 1\n        int: tail := 0\n        i := 0\n        while: i < n\n            if: degree[i] = 0\n                order[tail] := i\n                tail += 1\n            i += 1\n        int: head := 0\n        while: head < tail\n            row := graph[order[head]]\n            head += 1\n            j := 0\n            while: j < length(row)\n                int: vertex := row[j]\n                degree[vertex] -= 1\n                if: degree[vertex] = 0\n                    order[tail] := vertex\n                    tail += 1\n                j += 1\n        if: tail != n\n            return: none()\n        return: some(order)\n",
           "source_files": [
             "examples/lmx/common/array.lm3",
-            "examples/lmx/common/102_topological_sort.lm3",
             "examples/lmx/procedural/102_topological_sort.lm3"
           ],
           "source_file_is_fragment": true,
@@ -476,7 +468,7 @@
         "functional": {
           "contract_id": "algorithm-102",
           "source": "examples/lmx/102_topological_sort.lm3",
-          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nTopoState:\n    @: graph := 0\n    int: n := 0\n    @: degree := 0\n    @: queue := 0\n    int: head := 0\n    int: tail := 0\n\nTopological:\n    @: graph\n    @: traverse\n    return: @FxMaybe\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxApply\\apply\\throws) FxRecordArity\n        @: state := (@: graph := 0; int: n := 0; @: degree := 0; @: queue := 0; int: head := 0; int: tail := 0)\n        state\\@\\graph := graph\n        state\\int\\n := length(graph)\n        state\\@\\degree := AlgorithmArray\\make([]int, state\\int\\n, (0 record))\n        state\\@\\queue := FxSeqAllocate\\make([]int, state\\int\\n)\n        FxApply\\apply(traverse, FxOne\\make(state))\n        if: state\\int\\tail != state\\int\\n\n            return: none()\n        return: some(state\\@\\queue)\n\nTopoCount:\n    @: state\n    int: ignored\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        state\\@\\degree[vertex] += 1\n        return: 0\n\nTopoEnqueue:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        if: state\\@\\degree[vertex] = 0\n            state\\@\\queue[state\\int\\tail] := vertex\n            state\\int\\tail += 1\n        return: vertex\n\nTopoRemove:\n    @: state\n    int: tail\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        state\\@\\degree[vertex] -= 1\n        if: state\\@\\degree[vertex] = 0\n            state\\@\\queue[tail] := vertex\n            tail += 1\n        return: tail\n\nTopoRow:\n    @: state\n    @: row\n    return: int\n    count:\n        throws: copy(@foldl\\throws) copy(@partial\\throws)\n        return: \\foldl(row, (0 record), partial(@TopoCount\\run, (state)))\n\nTopoVisit:\n    @: state\n    return: int\n    next:\n        throws: copy(@foldl\\throws) copy(@partial\\throws) Stop ReceiverIndex\n        if: state\\int\\head = state\\int\\tail\n            throw: Stop()\n        int: vertex := state\\@\\queue[state\\int\\head]\n        state\\int\\head += 1\n        state\\int\\tail := \\foldl(state\\@\\graph[vertex], (state\\int\\tail record), partial(@TopoRemove\\run, (state)))\n        return: vertex\n\nTopoFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@map\\throws) copy(@range\\throws) copy(@collect\\throws) copy(@partial\\throws)\n        map(state\\@\\graph, partial(@TopoRow\\count, (state)))\n        map(range(0 state\\int\\n), partial(@TopoEnqueue\\run, (state)))\n        collect(partial(@TopoVisit\\next, (state)))\n        return: 0\n",
+          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nTopoState:\n    @:\n        graph := 0\n        degree := 0\n        queue := 0\n    int:\n        n := 0\n        head := 0\n        tail := 0\n\nTopological:\n    @: graph traverse\n    return: @FxMaybe\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxApply\\apply\\throws) FxRecordArity\n        @: state := (merge(@TopoState, ()))\n        state\\@\\graph := graph\n        state\\int\\n := length(graph)\n        state\\@\\degree := AlgorithmArray\\make([]int, state\\int\\n, (0 record))\n        state\\@\\queue := FxSeqAllocate\\make([]int, state\\int\\n)\n        FxApply\\apply(traverse, FxOne\\make(state))\n        if: state\\int\\tail != state\\int\\n\n            return: none()\n        return: some(state\\@\\queue)\n\nTopoCount:\n    @: state\n    int: ignored vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        state\\@\\degree[vertex] += 1\n        return: 0\n\nTopoEnqueue:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        if: state\\@\\degree[vertex] = 0\n            state\\@\\queue[state\\int\\tail] := vertex\n            state\\int\\tail += 1\n        return: vertex\n\nTopoRemove:\n    @: state\n    int: tail vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        state\\@\\degree[vertex] -= 1\n        if: state\\@\\degree[vertex] = 0\n            state\\@\\queue[tail] := vertex\n            tail += 1\n        return: tail\n\nTopoRow:\n    @: state row\n    return: int\n    count:\n        throws: copy(@foldl\\throws) copy(@partial\\throws)\n        return: \\foldl(row, (0 record), partial(@TopoCount\\run, (state)))\n\nTopoVisit:\n    @: state\n    return: int\n    next:\n        throws: copy(@foldl\\throws) copy(@partial\\throws) Stop ReceiverIndex\n        if: state\\int\\head = state\\int\\tail\n            throw: Stop()\n        int: vertex := state\\@\\queue[state\\int\\head]\n        state\\int\\head += 1\n        state\\int\\tail := \\foldl(state\\@\\graph[vertex], (state\\int\\tail record), partial(@TopoRemove\\run, (state)))\n        return: vertex\n\nTopoFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@map\\throws) copy(@range\\throws) copy(@collect\\throws) copy(@partial\\throws)\n        map(state\\@\\graph, partial(@TopoRow\\count, (state)))\n        map(range(0 state\\int\\n), partial(@TopoEnqueue\\run, (state)))\n        collect(partial(@TopoVisit\\next, (state)))\n        return: 0\n",
           "common_sources": [
             "examples/lmx/common/102_topological_sort.lm3"
           ],
@@ -487,18 +479,18 @@
           ],
           "entry": "Topological\\run(graph TopoFunctional\\run)",
           "metrics": {
-            "characters": 699,
-            "characters_with_whitespace": 929,
-            "nonblank_lines": 27,
-            "utf8_bytes": 929,
-            "sha256": "2f55048fd227814d348cc791a4201703e55a7e0d872204abca9e0370fa4f5a94"
+            "characters": 1868,
+            "characters_with_whitespace": 2620,
+            "nonblank_lines": 87,
+            "utf8_bytes": 2620,
+            "sha256": "24aeab9b51163fc2bd15aed79af6aed3796f7e62e1d9817d4537f952de0c580d"
           },
           "metrics_status": "CURRENT_FULL_SOURCE",
           "p0_status": "NOT_RUN",
           "runtime_status": "NOT_RUN",
           "source_file": "examples/lmx/102_topological_sort.lm3",
           "entry_source_file": "examples/lmx/102_topological_sort.lm3",
-          "fragment_code": "TopoRow:\n    @: state\n    @: row\n    return: int\n    count:\n        throws: copy(@foldl\\throws) copy(@partial\\throws)\n        return: \\foldl(row, (0 record), partial(@TopoCount\\run, (state)))\n\nTopoVisit:\n    @: state\n    return: int\n    next:\n        throws: copy(@foldl\\throws) copy(@partial\\throws) Stop ReceiverIndex\n        if: state\\head = state\\tail\n            throw: Stop()\n        int: vertex := state\\queue[state\\head]\n        state\\head += 1\n        state\\tail := \\foldl(state\\graph[vertex], (state\\tail record), partial(@TopoRemove\\run, (state)))\n        return: vertex\n\nTopoFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@map\\throws) copy(@range\\throws) copy(@collect\\throws) copy(@partial\\throws)\n        map(state\\graph, partial(@TopoRow\\count, (state)))\n        map(range(0 state\\n), partial(@TopoEnqueue\\run, (state)))\n        collect(partial(@TopoVisit\\next, (state)))\n        return: 0\n",
+          "fragment_code": "TopoRow:\n    @: state row\n    return: int\n    count:\n        throws: copy(@foldl\\throws) copy(@partial\\throws)\n        return: \\foldl(row, (0 record), partial(@TopoCount\\run, (state)))\n\nTopoVisit:\n    @: state\n    return: int\n    next:\n        throws: copy(@foldl\\throws) copy(@partial\\throws) Stop ReceiverIndex\n        if: state\\int\\head = state\\int\\tail\n            throw: Stop()\n        int: vertex := state\\@\\queue[state\\int\\head]\n        state\\int\\head += 1\n        state\\int\\tail := \\foldl(state\\@\\graph[vertex], (state\\int\\tail record), partial(@TopoRemove\\run, (state)))\n        return: vertex\n\nTopoFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@map\\throws) copy(@range\\throws) copy(@collect\\throws) copy(@partial\\throws)\n        map(state\\@\\graph, partial(@TopoRow\\count, (state)))\n        map(range(0 state\\int\\n), partial(@TopoEnqueue\\run, (state)))\n        collect(partial(@TopoVisit\\next, (state)))\n        return: 0\n",
           "source_files": [
             "examples/lmx/common/array.lm3",
             "examples/lmx/common/102_topological_sort.lm3",
@@ -528,8 +520,7 @@
       "metrics_status": "CURRENT_FULL_SOURCE",
       "lmx_operation_phase": "after_root_startup",
       "shared_dependencies_in_measurement": [
-        "examples/lmx/common/array.lm3",
-        "examples/lmx/common/102_topological_sort.lm3"
+        "examples/lmx/common/array.lm3"
       ],
       "standard_library_dependencies": [
         "FxApply",
@@ -548,9 +539,10 @@
       ],
       "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
       "style_relation": "distinct",
-      "style_note": "Общие определения включаются в полную границу каждого варианта ровно один раз; различаются явный процедурный обход и функциональная организация того же алгоритма.",
+      "style_note": "Учитываются все файлы, нужные каждой форме. Подготовка данных и функции обратного вызова для свёрток входят в функциональную версию.",
       "comparison_file": "102_topological_sort_comparision.md",
-      "kind": "algorithm"
+      "kind": "algorithm",
+      "lmx_notes_en": "The procedure follows the three passes in Python. It counts incoming edges, queues the initially available vertices in index order and releases neighbors as vertices leave the queue. The queue also holds the result. The functional version uses `map`, `foldl` and `collect` for these steps."
     },
     {
       "id": 103,
@@ -574,13 +566,13 @@
           "language": "LMX",
           "variant": "functional",
           "source": "examples/lmx/103_union_find.lm3",
-          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nDsuState:\n    int: n := 0\n    @: pairs := 0\n    @: parent := 0\n    @: size := 0\n    @: labels := 0\n\nUnionFind:\n    int: n\n    @: pairs\n    @: traverse\n    return: @\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxApply\\apply\\throws)\n        @: state := (int: n := 0; @: pairs := 0; @: parent := 0; @: size := 0; @: labels := 0)\n        state\\int\\n := n\n        state\\@\\pairs := pairs\n        state\\@\\parent := FxSeqAllocate\\make([]int, n)\n        state\\size := AlgorithmArray\\make([]int, n, (1 record))\n        state\\@\\labels := FxSeqAllocate\\make([]int, n)\n        FxApply\\apply(traverse, FxOne\\make(state))\n        return: state\\@\\labels\n\nDsuInitialize:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        state\\@\\parent[vertex] := vertex\n        return: vertex\n\nDsuRoot:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        while: state\\@\\parent[vertex] != vertex\n            state\\@\\parent[vertex] := state\\@\\parent[state\\@\\parent[vertex]]\n            vertex := state\\@\\parent[vertex]\n        return: vertex\n\nDsuJoin:\n    @: state\n    int: count\n    @: pair\n    return: int\n    run:\n        throws: copy(@DsuRoot\\run\\throws)\n        int: a := DsuRoot\\run(state, pair[0])\n        int: b := DsuRoot\\run(state, pair[1])\n        if: a = b\n            return: count\n        if: state\\size[a] < state\\size[b]\n            (a b) := (b a)\n        state\\@\\parent[b] := a\n        state\\size[a] += state\\size[b]\n        return: count - 1\n\nDsuEmit:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: copy(@DsuRoot\\run\\throws)\n        state\\@\\labels[vertex] := DsuRoot\\run(state vertex)\n        return: state\\@\\labels[vertex]\n\nDsuFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@range\\throws) copy(@map\\throws) copy(@foldl\\throws) copy(@partial\\throws)\n        @: vertices := range(0 state\\int\\n)\n        map(vertices, partial(@DsuInitialize\\run, (state)))\n        int: count := \\foldl(state\\@\\pairs, (state\\int\\n record), partial(@DsuJoin\\run, (state)))\n        map(vertices, partial(@DsuEmit\\run, (state)))\n        return: count\n",
+          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nDsuState:\n    int: n := 0\n    @:\n        pairs := 0\n        parent := 0\n        size := 0\n        labels := 0\n\nUnionFind:\n    int: n\n    @: pairs traverse\n    return: @\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxApply\\apply\\throws)\n        @: state := (merge(@DsuState, ()))\n        state\\int\\n := n\n        state\\@\\pairs := pairs\n        state\\@\\parent := FxSeqAllocate\\make([]int, n)\n        state\\@\\size := AlgorithmArray\\make([]int, n, (1 record))\n        state\\@\\labels := FxSeqAllocate\\make([]int, n)\n        FxApply\\apply(traverse, FxOne\\make(state))\n        return: state\\@\\labels\n\nDsuInitialize:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        state\\@\\parent[vertex] := vertex\n        return: vertex\n\nDsuRoot:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        while: state\\@\\parent[vertex] != vertex\n            state\\@\\parent[vertex] := state\\@\\parent[state\\@\\parent[vertex]]\n            vertex := state\\@\\parent[vertex]\n        return: vertex\n\nDsuJoin:\n    @: state\n    int: count\n    @: pair\n    return: int\n    run:\n        throws: copy(@DsuRoot\\run\\throws)\n        int: a := DsuRoot\\run(state, pair[0]), b := DsuRoot\\run(state, pair[1])\n        if: a = b\n            return: count\n        if: state\\@\\size[a] < state\\@\\size[b]\n            (a b) := (b a)\n        state\\@\\parent[b] := a\n        state\\@\\size[a] += state\\@\\size[b]\n        return: count - 1\n\nDsuEmit:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: copy(@DsuRoot\\run\\throws)\n        state\\@\\labels[vertex] := DsuRoot\\run(state vertex)\n        return: state\\@\\labels[vertex]\n\nDsuFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@range\\throws) copy(@map\\throws) copy(@foldl\\throws) copy(@partial\\throws)\n        @: vertices := range(0 state\\int\\n)\n        map(vertices, partial(@DsuInitialize\\run, (state)))\n        int: count := \\foldl(state\\@\\pairs, (state\\int\\n record), partial(@DsuJoin\\run, (state)))\n        map(vertices, partial(@DsuEmit\\run, (state)))\n        return: count\n",
           "publication_role": "compatibility_mirror_not_separate_comparison",
           "metrics": {
-            "characters": 1746,
-            "nonblank_lines": 82,
-            "utf8_bytes": 2456,
-            "sha256": "d302c55f26ee47b5839f2dbcd2ff1274f39e58fe26dbab5d604a00f17856b179"
+            "characters": 1711,
+            "nonblank_lines": 81,
+            "utf8_bytes": 2406,
+            "sha256": "d4d572209ea1c3b9e94449f49c9f80b22d582fa08da8f635da98c7ad5f93eb64"
           },
           "metrics_status": "CURRENT_FULL_SOURCE",
           "source_file": "examples/lmx/103_union_find.lm3",
@@ -628,7 +620,7 @@
         "procedural": {
           "contract_id": "algorithm-103",
           "source": "examples/lmx/procedural/103_union_find.lm3",
-          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nDsuState:\n    int: n := 0\n    @: pairs := 0\n    @: parent := 0\n    @: size := 0\n    @: labels := 0\n\nUnionFind:\n    int: n\n    @: pairs\n    @: traverse\n    return: @\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxApply\\apply\\throws)\n        @: state := (int: n := 0; @: pairs := 0; @: parent := 0; @: size := 0; @: labels := 0)\n        state\\int\\n := n\n        state\\@\\pairs := pairs\n        state\\@\\parent := FxSeqAllocate\\make([]int, n)\n        state\\size := AlgorithmArray\\make([]int, n, (1 record))\n        state\\@\\labels := FxSeqAllocate\\make([]int, n)\n        FxApply\\apply(traverse, FxOne\\make(state))\n        return: state\\@\\labels\n\nDsuInitialize:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        state\\@\\parent[vertex] := vertex\n        return: vertex\n\nDsuRoot:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        while: state\\@\\parent[vertex] != vertex\n            state\\@\\parent[vertex] := state\\@\\parent[state\\@\\parent[vertex]]\n            vertex := state\\@\\parent[vertex]\n        return: vertex\n\nDsuJoin:\n    @: state\n    int: count\n    @: pair\n    return: int\n    run:\n        throws: copy(@DsuRoot\\run\\throws)\n        int: a := DsuRoot\\run(state, pair[0])\n        int: b := DsuRoot\\run(state, pair[1])\n        if: a = b\n            return: count\n        if: state\\size[a] < state\\size[b]\n            (a b) := (b a)\n        state\\@\\parent[b] := a\n        state\\size[a] += state\\size[b]\n        return: count - 1\n\nDsuEmit:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: copy(@DsuRoot\\run\\throws)\n        state\\@\\labels[vertex] := DsuRoot\\run(state vertex)\n        return: state\\@\\labels[vertex]\n\nDsuProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(@DsuInitialize\\run\\throws) copy(@DsuJoin\\run\\throws) copy(@DsuEmit\\run\\throws)\n        int: vertex := 0\n        while: vertex < state\\int\\n\n            DsuInitialize\\run(state vertex)\n            vertex += 1\n        int: count := state\\int\\n\n        int: i := 0\n        while: i < length(state\\@\\pairs)\n            count := DsuJoin\\run(state, count, state\\@\\pairs[i])\n            i += 1\n        vertex := 0\n        while: vertex < state\\int\\n\n            DsuEmit\\run(state vertex)\n            vertex += 1\n        return: count\n",
+          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nDsuState:\n    int: n := 0\n    @:\n        pairs := 0\n        parent := 0\n        size := 0\n        labels := 0\n\nUnionFind:\n    int: n\n    @: pairs traverse\n    return: @\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxApply\\apply\\throws)\n        @: state := (merge(@DsuState, ()))\n        state\\int\\n := n\n        state\\@\\pairs := pairs\n        state\\@\\parent := FxSeqAllocate\\make([]int, n)\n        state\\@\\size := AlgorithmArray\\make([]int, n, (1 record))\n        state\\@\\labels := FxSeqAllocate\\make([]int, n)\n        FxApply\\apply(traverse, FxOne\\make(state))\n        return: state\\@\\labels\n\nDsuInitialize:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        state\\@\\parent[vertex] := vertex\n        return: vertex\n\nDsuRoot:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        while: state\\@\\parent[vertex] != vertex\n            state\\@\\parent[vertex] := state\\@\\parent[state\\@\\parent[vertex]]\n            vertex := state\\@\\parent[vertex]\n        return: vertex\n\nDsuJoin:\n    @: state\n    int: count\n    @: pair\n    return: int\n    run:\n        throws: copy(@DsuRoot\\run\\throws)\n        int: a := DsuRoot\\run(state, pair[0]), b := DsuRoot\\run(state, pair[1])\n        if: a = b\n            return: count\n        if: state\\@\\size[a] < state\\@\\size[b]\n            (a b) := (b a)\n        state\\@\\parent[b] := a\n        state\\@\\size[a] += state\\@\\size[b]\n        return: count - 1\n\nDsuEmit:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: copy(@DsuRoot\\run\\throws)\n        state\\@\\labels[vertex] := DsuRoot\\run(state vertex)\n        return: state\\@\\labels[vertex]\n\nDsuProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(@DsuInitialize\\run\\throws) copy(@DsuJoin\\run\\throws) copy(@DsuEmit\\run\\throws)\n        int: vertex := 0\n        while: vertex < state\\int\\n\n            DsuInitialize\\run(state vertex)\n            vertex += 1\n        int: count := state\\int\\n, i := 0\n        while: i < length(state\\@\\pairs)\n            count := DsuJoin\\run(state, count, state\\@\\pairs[i])\n            i += 1\n        vertex := 0\n        while: vertex < state\\int\\n\n            DsuEmit\\run(state vertex)\n            vertex += 1\n        return: count\n",
           "common_sources": [
             "examples/lmx/common/103_union_find.lm3"
           ],
@@ -639,18 +631,18 @@
           ],
           "entry": "UnionFind\\run(n pairs DsuProcedural\\run)",
           "metrics": {
-            "characters": 372,
-            "characters_with_whitespace": 585,
-            "nonblank_lines": 19,
-            "utf8_bytes": 585,
-            "sha256": "2f956d81004f38b247a1a18d5932782e45bfb22e7050e1d0da13bc34e630082f"
+            "characters": 1761,
+            "characters_with_whitespace": 2568,
+            "nonblank_lines": 89,
+            "utf8_bytes": 2568,
+            "sha256": "2a4d5f7d4e0762a6b96577caf49d6d48922cb7e1c986b5586a19779a73e5f2e2"
           },
           "metrics_status": "CURRENT_FULL_SOURCE",
           "p0_status": "NOT_RUN",
           "runtime_status": "NOT_RUN",
           "source_file": "examples/lmx/procedural/103_union_find.lm3",
           "entry_source_file": "examples/lmx/procedural/103_union_find.lm3",
-          "fragment_code": "DsuProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(@DsuInitialize\\run\\throws) copy(@DsuJoin\\run\\throws) copy(@DsuEmit\\run\\throws)\n        int: vertex := 0\n        while: vertex < state\\n\n            DsuInitialize\\run(state vertex)\n            vertex += 1\n        int: count := state\\n\n        int: i := 0\n        while: i < length(state\\pairs)\n            count := DsuJoin\\run(state, count, state\\pairs[i])\n            i += 1\n        vertex := 0\n        while: vertex < state\\n\n            DsuEmit\\run(state vertex)\n            vertex += 1\n        return: count\n",
+          "fragment_code": "DsuProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(@DsuInitialize\\run\\throws) copy(@DsuJoin\\run\\throws) copy(@DsuEmit\\run\\throws)\n        int: vertex := 0\n        while: vertex < state\\int\\n\n            DsuInitialize\\run(state vertex)\n            vertex += 1\n        int: count := state\\int\\n, i := 0\n        while: i < length(state\\@\\pairs)\n            count := DsuJoin\\run(state, count, state\\@\\pairs[i])\n            i += 1\n        vertex := 0\n        while: vertex < state\\int\\n\n            DsuEmit\\run(state vertex)\n            vertex += 1\n        return: count\n",
           "source_files": [
             "examples/lmx/common/array.lm3",
             "examples/lmx/common/103_union_find.lm3",
@@ -662,7 +654,7 @@
         "functional": {
           "contract_id": "algorithm-103",
           "source": "examples/lmx/103_union_find.lm3",
-          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nDsuState:\n    int: n := 0\n    @: pairs := 0\n    @: parent := 0\n    @: size := 0\n    @: labels := 0\n\nUnionFind:\n    int: n\n    @: pairs\n    @: traverse\n    return: @\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxApply\\apply\\throws)\n        @: state := (int: n := 0; @: pairs := 0; @: parent := 0; @: size := 0; @: labels := 0)\n        state\\int\\n := n\n        state\\@\\pairs := pairs\n        state\\@\\parent := FxSeqAllocate\\make([]int, n)\n        state\\size := AlgorithmArray\\make([]int, n, (1 record))\n        state\\@\\labels := FxSeqAllocate\\make([]int, n)\n        FxApply\\apply(traverse, FxOne\\make(state))\n        return: state\\@\\labels\n\nDsuInitialize:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        state\\@\\parent[vertex] := vertex\n        return: vertex\n\nDsuRoot:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        while: state\\@\\parent[vertex] != vertex\n            state\\@\\parent[vertex] := state\\@\\parent[state\\@\\parent[vertex]]\n            vertex := state\\@\\parent[vertex]\n        return: vertex\n\nDsuJoin:\n    @: state\n    int: count\n    @: pair\n    return: int\n    run:\n        throws: copy(@DsuRoot\\run\\throws)\n        int: a := DsuRoot\\run(state, pair[0])\n        int: b := DsuRoot\\run(state, pair[1])\n        if: a = b\n            return: count\n        if: state\\size[a] < state\\size[b]\n            (a b) := (b a)\n        state\\@\\parent[b] := a\n        state\\size[a] += state\\size[b]\n        return: count - 1\n\nDsuEmit:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: copy(@DsuRoot\\run\\throws)\n        state\\@\\labels[vertex] := DsuRoot\\run(state vertex)\n        return: state\\@\\labels[vertex]\n\nDsuFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@range\\throws) copy(@map\\throws) copy(@foldl\\throws) copy(@partial\\throws)\n        @: vertices := range(0 state\\int\\n)\n        map(vertices, partial(@DsuInitialize\\run, (state)))\n        int: count := \\foldl(state\\@\\pairs, (state\\int\\n record), partial(@DsuJoin\\run, (state)))\n        map(vertices, partial(@DsuEmit\\run, (state)))\n        return: count\n",
+          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nDsuState:\n    int: n := 0\n    @:\n        pairs := 0\n        parent := 0\n        size := 0\n        labels := 0\n\nUnionFind:\n    int: n\n    @: pairs traverse\n    return: @\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxApply\\apply\\throws)\n        @: state := (merge(@DsuState, ()))\n        state\\int\\n := n\n        state\\@\\pairs := pairs\n        state\\@\\parent := FxSeqAllocate\\make([]int, n)\n        state\\@\\size := AlgorithmArray\\make([]int, n, (1 record))\n        state\\@\\labels := FxSeqAllocate\\make([]int, n)\n        FxApply\\apply(traverse, FxOne\\make(state))\n        return: state\\@\\labels\n\nDsuInitialize:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        state\\@\\parent[vertex] := vertex\n        return: vertex\n\nDsuRoot:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        while: state\\@\\parent[vertex] != vertex\n            state\\@\\parent[vertex] := state\\@\\parent[state\\@\\parent[vertex]]\n            vertex := state\\@\\parent[vertex]\n        return: vertex\n\nDsuJoin:\n    @: state\n    int: count\n    @: pair\n    return: int\n    run:\n        throws: copy(@DsuRoot\\run\\throws)\n        int: a := DsuRoot\\run(state, pair[0]), b := DsuRoot\\run(state, pair[1])\n        if: a = b\n            return: count\n        if: state\\@\\size[a] < state\\@\\size[b]\n            (a b) := (b a)\n        state\\@\\parent[b] := a\n        state\\@\\size[a] += state\\@\\size[b]\n        return: count - 1\n\nDsuEmit:\n    @: state\n    int: vertex\n    return: int\n    run:\n        throws: copy(@DsuRoot\\run\\throws)\n        state\\@\\labels[vertex] := DsuRoot\\run(state vertex)\n        return: state\\@\\labels[vertex]\n\nDsuFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@range\\throws) copy(@map\\throws) copy(@foldl\\throws) copy(@partial\\throws)\n        @: vertices := range(0 state\\int\\n)\n        map(vertices, partial(@DsuInitialize\\run, (state)))\n        int: count := \\foldl(state\\@\\pairs, (state\\int\\n record), partial(@DsuJoin\\run, (state)))\n        map(vertices, partial(@DsuEmit\\run, (state)))\n        return: count\n",
           "common_sources": [
             "examples/lmx/common/103_union_find.lm3"
           ],
@@ -673,18 +665,18 @@
           ],
           "entry": "UnionFind\\run(n pairs DsuFunctional\\run)",
           "metrics": {
-            "characters": 325,
-            "characters_with_whitespace": 417,
-            "nonblank_lines": 10,
-            "utf8_bytes": 417,
-            "sha256": "c89f5179d8bf94c6779d3ad8915c7a3d8a67d2f35e858f54e3ae5b3725e8de02"
+            "characters": 1711,
+            "characters_with_whitespace": 2406,
+            "nonblank_lines": 81,
+            "utf8_bytes": 2406,
+            "sha256": "d4d572209ea1c3b9e94449f49c9f80b22d582fa08da8f635da98c7ad5f93eb64"
           },
           "metrics_status": "CURRENT_FULL_SOURCE",
           "p0_status": "NOT_RUN",
           "runtime_status": "NOT_RUN",
           "source_file": "examples/lmx/103_union_find.lm3",
           "entry_source_file": "examples/lmx/103_union_find.lm3",
-          "fragment_code": "DsuFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@range\\throws) copy(@map\\throws) copy(@foldl\\throws) copy(@partial\\throws)\n        @: vertices := range(0 state\\n)\n        map(vertices, partial(@DsuInitialize\\run, (state)))\n        int: count := \\foldl(state\\pairs, (state\\n record), partial(@DsuJoin\\run, (state)))\n        map(vertices, partial(@DsuEmit\\run, (state)))\n        return: count\n",
+          "fragment_code": "DsuFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@range\\throws) copy(@map\\throws) copy(@foldl\\throws) copy(@partial\\throws)\n        @: vertices := range(0 state\\int\\n)\n        map(vertices, partial(@DsuInitialize\\run, (state)))\n        int: count := \\foldl(state\\@\\pairs, (state\\int\\n record), partial(@DsuJoin\\run, (state)))\n        map(vertices, partial(@DsuEmit\\run, (state)))\n        return: count\n",
           "source_files": [
             "examples/lmx/common/array.lm3",
             "examples/lmx/common/103_union_find.lm3",
@@ -745,7 +737,7 @@
       "summary_ru": "Найти минимальное число вставок, удалений и замен между двумя последовательностями произвольных токенов.",
       "scenario_ru": "left и right — конечные random-access последовательности; same(a,b) — заданный стабильный полный предикат равенства без изменения inputs. Любые фактические типы, в том числе записи, поддерживаются через существующий допуск callback. Вставка, удаление и замена имеют стоимость 1; совпадение — 0. Возвращается одно неотрицательное целое, edit script не строится. same вызывается ровно n*m раз, сначала по left, внутри по right; при пустой стороне не вызывается. Текст предварительно представлен одинаковыми токенами: пример с emoji работает над явно заданными токенами и не предполагает равенство UTF-16 code units, байтов, Unicode scalar values или графем. Нормализация текста не выполняется.",
       "expected_ru": "Найти минимальное число вставок, удалений и замен между двумя последовательностями произвольных токенов.",
-      "lmx_notes_ru": "Общий EditCell вычисляет единственную клетку. Процедурная форма использует два while и явное заполнение начальной строки; функциональная — вложенные foldl по range. Последняя сохраняет приватную текущую строку и записывает результат клетки, чтобы не копировать растущий префикс при каждом шаге. В коде нет ограничения токенов типом int и нет встроенного сравнения строк вместо переданного same.",
+      "lmx_notes_ru": "Процедура хранит предыдущую и текущую строки в локальных переменных. Как и в Python, для каждой клетки она сравнивает стоимость удаления, вставки и замены. Предикат `same` получает пару токенов. В функциональной версии строки и клетки вычисляют две вложенные свёртки.",
       "comparison_ru": "Python — естественный контроль для последовательностей и NLP; JavaScript — для обработки пользовательского текста и токенов на клиенте. Оба примера принимают массивы и явный comparator, поэтому строковая кодировка не подменяет задачу.",
       "limits_ru": "Ровно n*m вызовов same, O(n*m+n+m) всех шагов с учётом пустых сторон и начальной строки; O(m) одновременно нужных элементов строк DP. Каждая строка создаётся заново, поэтому совокупный объём выделений — O(n*m); освобождение завершённых строк зависит от runtime. Функциональный внешний fold также создаёт range длины n, внутренний — range длины m: логическая дополнительная память функциональной формы O(n+m), а не безусловно O(m).",
       "source": "104_edit_distance_comparision.md",
@@ -754,13 +746,13 @@
           "language": "LMX",
           "variant": "functional",
           "source": "examples/lmx/104_edit_distance.lm3",
-          "code": "EditState:\n    @: left := 0\n    @: right := 0\n    @: same := 0\n    @: previous := 0\n    @: current := 0\n    int: i := 0\n\nEditPrepare:\n    @: left\n    @: right\n    @: same\n    return: @\n    make:\n        @: state := (@: left := 0; @: right := 0; @: same := 0; @: previous := 0; @: current := 0; int: i := 0)\n        state\\@\\left := left\n        state\\@\\right := right\n        state\\@\\same := same\n        return: state\n\nEditCell:\n    @: state\n    int: west\n    int: j\n    return: int\n    value:\n        throws: copy(@FxSeqRead\\read\\throws) copy(@FxApply\\apply\\throws) copy(@FxSeqPredicate\\truth\\throws) ReceiverIndex\n        @: first := FxSeqRead\\read(state\\@\\left, state\\int\\i - 1)\n        @: second := FxSeqRead\\read(state\\@\\right, j - 1)\n        @: flag := FxApply\\apply(state\\@\\same, FxTwo\\make(first second))\n        int: cost := 1\n        if: FxSeqPredicate\\truth(flag) != 0\n            cost := 0\n        int: best := state\\@\\previous[j] + 1\n        if: west + 1 < best\n            best := west + 1\n        if: state\\@\\previous[j - 1] + cost < best\n            best := state\\@\\previous[j - 1] + cost\n        return: best\n\nEditWrite:\n    @: state\n    int: west\n    int: j\n    return: int\n    cell:\n        throws: copy(@EditCell\\value\\throws)\n        state\\@\\current[j] := EditCell\\value(state west j)\n        return: state\\@\\current[j]\n\nEditRow:\n    @: state\n    @: previous\n    int: i\n    return: @\n    build:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex\n        state\\@\\previous := previous\n        state\\int\\i := i\n        state\\@\\current := FxSeqAllocate\\make([]int, length(state\\@\\right) + 1)\n        state\\@\\current[0] := i\n        foldl(range(1, length(state\\@\\right) + 1), (i record), partial(@EditWrite\\cell, (state)))\n        return: state\\@\\current\n\nEditDistance:\n    @: left\n    @: right\n    @: same\n    return: int\n    run:\n        throws: copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex\n        @: state := EditPrepare\\make(left right same)\n        @: initial := range(0, length(right) + 1)\n        @: previous := \\foldl(range(1, length(left) + 1), (initial record), partial(@EditRow\\build, (state)))\n        return: previous[length(right)]\n",
+          "code": "EditState:\n    @:\n        left := 0\n        right := 0\n        same := 0\n        previous := 0\n        current := 0\n    int: i := 0\n\nEditPrepare:\n    @: left right same\n    return: @\n    make:\n        @: state := (merge(@EditState, ()))\n        state\\@\\left := left\n        state\\@\\right := right\n        state\\@\\same := same\n        return: state\n\nEditCell:\n    @: state\n    int: west j\n    return: int\n    value:\n        throws: copy(@FxSeqRead\\read\\throws) copy(@FxApply\\apply\\throws) copy(@FxSeqPredicate\\truth\\throws) ReceiverIndex\n        @:\n            first := FxSeqRead\\read(state\\@\\left, state\\int\\i - 1)\n            second := FxSeqRead\\read(state\\@\\right, j - 1)\n            flag := FxApply\\apply(state\\@\\same, FxTwo\\make(first second))\n        int: cost := 1\n        if: FxSeqPredicate\\truth(flag) != 0\n            cost := 0\n        int: best := state\\@\\previous[j] + 1\n        if: west + 1 < best\n            best := west + 1\n        if: state\\@\\previous[j - 1] + cost < best\n            best := state\\@\\previous[j - 1] + cost\n        return: best\n\nEditWrite:\n    @: state\n    int: west j\n    return: int\n    cell:\n        throws: copy(@EditCell\\value\\throws)\n        state\\@\\current[j] := EditCell\\value(state west j)\n        return: state\\@\\current[j]\n\nEditRow:\n    @: state previous\n    int: i\n    return: @\n    build:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex\n        state\\@\\previous := previous\n        state\\int\\i := i\n        state\\@\\current := FxSeqAllocate\\make([]int, length(state\\@\\right) + 1)\n        state\\@\\current[0] := i\n        foldl(range(1, length(state\\@\\right) + 1), (i record), partial(@EditWrite\\cell, (state)))\n        return: state\\@\\current\n\nEditDistance:\n    @: left right same\n    return: int\n    run:\n        throws: copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex\n        @:\n            state := EditPrepare\\make(left right same)\n            initial := range(0, length(right) + 1)\n            previous := \\foldl(range(1, length(left) + 1), (initial record), partial(@EditRow\\build, (state)))\n        return: previous[length(right)]\n",
           "publication_role": "compatibility_mirror_not_separate_comparison",
           "metrics": {
-            "characters": 1609,
-            "nonblank_lines": 70,
-            "utf8_bytes": 2268,
-            "sha256": "38e3b340c6d1e0a355780f776ebcab2286334641ad3c2f4f82ab57fb16d0a1ce"
+            "characters": 1529,
+            "nonblank_lines": 66,
+            "utf8_bytes": 2187,
+            "sha256": "cc0019f748735b18fa8a214d2984071b82942b9bf66276abc8487d2fdec51e09"
           },
           "metrics_status": "CURRENT_FULL_SOURCE",
           "source_file": "examples/lmx/104_edit_distance.lm3",
@@ -807,39 +799,35 @@
         "procedural": {
           "contract_id": "algorithm-104",
           "source": "examples/lmx/procedural/104_edit_distance.lm3",
-          "code": "EditState:\n    @: left := 0\n    @: right := 0\n    @: same := 0\n    @: previous := 0\n    @: current := 0\n    int: i := 0\n\nEditPrepare:\n    @: left\n    @: right\n    @: same\n    return: @\n    make:\n        @: state := (@: left := 0; @: right := 0; @: same := 0; @: previous := 0; @: current := 0; int: i := 0)\n        state\\@\\left := left\n        state\\@\\right := right\n        state\\@\\same := same\n        return: state\n\nEditCell:\n    @: state\n    int: west\n    int: j\n    return: int\n    value:\n        throws: copy(@FxSeqRead\\read\\throws) copy(@FxApply\\apply\\throws) copy(@FxSeqPredicate\\truth\\throws) ReceiverIndex\n        @: first := FxSeqRead\\read(state\\@\\left, state\\int\\i - 1)\n        @: second := FxSeqRead\\read(state\\@\\right, j - 1)\n        @: flag := FxApply\\apply(state\\@\\same, FxTwo\\make(first second))\n        int: cost := 1\n        if: FxSeqPredicate\\truth(flag) != 0\n            cost := 0\n        int: best := state\\@\\previous[j] + 1\n        if: west + 1 < best\n            best := west + 1\n        if: state\\@\\previous[j - 1] + cost < best\n            best := state\\@\\previous[j - 1] + cost\n        return: best\n\nEditDistance:\n    @: left\n    @: right\n    @: same\n    return: int\n    run:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@EditCell\\value\\throws)\n        @: state := EditPrepare\\make(left right same)\n        int: m := length(right)\n        state\\@\\previous := FxSeqAllocate\\make([]int, m + 1)\n        int: j := 0\n        while: j <= m\n            state\\@\\previous[j] := j\n            j += 1\n        state\\int\\i := 1\n        while: state\\int\\i <= length(left)\n            state\\@\\current := FxSeqAllocate\\make([]int, m + 1)\n            state\\@\\current[0] := state\\int\\i\n            j := 1\n            while: j <= m\n                state\\@\\current[j] := EditCell\\value(state, state\\@\\current[j - 1], j)\n                j += 1\n            state\\@\\previous := state\\@\\current\n            state\\int\\i += 1\n        return: state\\@\\previous[m]\n",
-          "common_sources": [
-            "examples/lmx/common/104_edit_distance.lm3"
-          ],
+          "code": "EditDistance:\n    @: left right same\n    return: int\n    run:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxSeqRead\\read\\throws) copy(@FxApply\\apply\\throws) copy(@FxSeqPredicate\\truth\\throws) ReceiverIndex\n        int: m := length(right)\n        @: previous := FxSeqAllocate\\make([]int, m + 1)\n        int: j := 0\n        while: j <= m\n            previous[j] := j\n            j += 1\n        int: i := 1\n        while: i <= length(left)\n            @: current := FxSeqAllocate\\make([]int, m + 1)\n            current[0] := i\n            @: first := FxSeqRead\\read(left, i - 1)\n            j := 1\n            while: j <= m\n                @:\n                    second := FxSeqRead\\read(right, j - 1)\n                    flag := FxApply\\apply(same, FxTwo\\make(first second))\n                int: cost := 1\n                if: FxSeqPredicate\\truth(flag)\n                    cost := 0\n                int: best := previous[j] + 1\n                if: current[j - 1] + 1 < best\n                    best := current[j - 1] + 1\n                if: previous[j - 1] + cost < best\n                    best := previous[j - 1] + cost\n                current[j] := best\n                j += 1\n            previous := current\n            i += 1\n        return: previous[m]\n",
+          "common_sources": [],
           "closure_sources": [
-            "examples/lmx/common/104_edit_distance.lm3",
             "examples/lmx/procedural/104_edit_distance.lm3"
           ],
           "entry": "EditDistance\\run(left right same)",
           "metrics": {
-            "characters": 507,
-            "characters_with_whitespace": 811,
-            "nonblank_lines": 25,
-            "utf8_bytes": 811,
-            "sha256": "1c5c9ef77aa24b99eb278a5170a8eab66dacf38a48fd3076eeb39c1b2c420fe9"
+            "characters": 714,
+            "characters_with_whitespace": 1268,
+            "nonblank_lines": 34,
+            "utf8_bytes": 1268,
+            "sha256": "1868c053c3f44f19325e85b9ebb3a941ad310fab93d9721db4cf1968af95966c"
           },
           "metrics_status": "CURRENT_FULL_SOURCE",
           "p0_status": "NOT_RUN",
           "runtime_status": "NOT_RUN",
           "source_file": "examples/lmx/procedural/104_edit_distance.lm3",
           "entry_source_file": "examples/lmx/procedural/104_edit_distance.lm3",
-          "fragment_code": "EditDistance:\n    @: left\n    @: right\n    @: same\n    return: int\n    run:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@EditCell\\value\\throws)\n        @: state := EditPrepare\\make(left right same)\n        int: m := length(right)\n        state\\previous := FxSeqAllocate\\make([]int, m + 1)\n        int: j := 0\n        while: j <= m\n            state\\previous[j] := j\n            j += 1\n        state\\i := 1\n        while: state\\i <= length(left)\n            state\\current := FxSeqAllocate\\make([]int, m + 1)\n            state\\current[0] := state\\i\n            j := 1\n            while: j <= m\n                state\\current[j] := EditCell\\value(state, state\\current[j - 1], j)\n                j += 1\n            state\\previous := state\\current\n            state\\i += 1\n        return: state\\previous[m]\n",
+          "fragment_code": "EditDistance:\n    @: left right same\n    return: int\n    run:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxSeqRead\\read\\throws) copy(@FxApply\\apply\\throws) copy(@FxSeqPredicate\\truth\\throws) ReceiverIndex\n        int: m := length(right)\n        @: previous := FxSeqAllocate\\make([]int, m + 1)\n        int: j := 0\n        while: j <= m\n            previous[j] := j\n            j += 1\n        int: i := 1\n        while: i <= length(left)\n            @: current := FxSeqAllocate\\make([]int, m + 1)\n            current[0] := i\n            @: first := FxSeqRead\\read(left, i - 1)\n            j := 1\n            while: j <= m\n                @:\n                    second := FxSeqRead\\read(right, j - 1)\n                    flag := FxApply\\apply(same, FxTwo\\make(first second))\n                int: cost := 1\n                if: FxSeqPredicate\\truth(flag)\n                    cost := 0\n                int: best := previous[j] + 1\n                if: current[j - 1] + 1 < best\n                    best := current[j - 1] + 1\n                if: previous[j - 1] + cost < best\n                    best := previous[j - 1] + cost\n                current[j] := best\n                j += 1\n            previous := current\n            i += 1\n        return: previous[m]\n",
           "source_files": [
-            "examples/lmx/common/104_edit_distance.lm3",
             "examples/lmx/procedural/104_edit_distance.lm3"
           ],
-          "source_file_is_fragment": true,
+          "source_file_is_fragment": false,
           "runtime_execution": "NOT_RUN"
         },
         "functional": {
           "contract_id": "algorithm-104",
           "source": "examples/lmx/104_edit_distance.lm3",
-          "code": "EditState:\n    @: left := 0\n    @: right := 0\n    @: same := 0\n    @: previous := 0\n    @: current := 0\n    int: i := 0\n\nEditPrepare:\n    @: left\n    @: right\n    @: same\n    return: @\n    make:\n        @: state := (@: left := 0; @: right := 0; @: same := 0; @: previous := 0; @: current := 0; int: i := 0)\n        state\\@\\left := left\n        state\\@\\right := right\n        state\\@\\same := same\n        return: state\n\nEditCell:\n    @: state\n    int: west\n    int: j\n    return: int\n    value:\n        throws: copy(@FxSeqRead\\read\\throws) copy(@FxApply\\apply\\throws) copy(@FxSeqPredicate\\truth\\throws) ReceiverIndex\n        @: first := FxSeqRead\\read(state\\@\\left, state\\int\\i - 1)\n        @: second := FxSeqRead\\read(state\\@\\right, j - 1)\n        @: flag := FxApply\\apply(state\\@\\same, FxTwo\\make(first second))\n        int: cost := 1\n        if: FxSeqPredicate\\truth(flag) != 0\n            cost := 0\n        int: best := state\\@\\previous[j] + 1\n        if: west + 1 < best\n            best := west + 1\n        if: state\\@\\previous[j - 1] + cost < best\n            best := state\\@\\previous[j - 1] + cost\n        return: best\n\nEditWrite:\n    @: state\n    int: west\n    int: j\n    return: int\n    cell:\n        throws: copy(@EditCell\\value\\throws)\n        state\\@\\current[j] := EditCell\\value(state west j)\n        return: state\\@\\current[j]\n\nEditRow:\n    @: state\n    @: previous\n    int: i\n    return: @\n    build:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex\n        state\\@\\previous := previous\n        state\\int\\i := i\n        state\\@\\current := FxSeqAllocate\\make([]int, length(state\\@\\right) + 1)\n        state\\@\\current[0] := i\n        foldl(range(1, length(state\\@\\right) + 1), (i record), partial(@EditWrite\\cell, (state)))\n        return: state\\@\\current\n\nEditDistance:\n    @: left\n    @: right\n    @: same\n    return: int\n    run:\n        throws: copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex\n        @: state := EditPrepare\\make(left right same)\n        @: initial := range(0, length(right) + 1)\n        @: previous := \\foldl(range(1, length(left) + 1), (initial record), partial(@EditRow\\build, (state)))\n        return: previous[length(right)]\n",
+          "code": "EditState:\n    @:\n        left := 0\n        right := 0\n        same := 0\n        previous := 0\n        current := 0\n    int: i := 0\n\nEditPrepare:\n    @: left right same\n    return: @\n    make:\n        @: state := (merge(@EditState, ()))\n        state\\@\\left := left\n        state\\@\\right := right\n        state\\@\\same := same\n        return: state\n\nEditCell:\n    @: state\n    int: west j\n    return: int\n    value:\n        throws: copy(@FxSeqRead\\read\\throws) copy(@FxApply\\apply\\throws) copy(@FxSeqPredicate\\truth\\throws) ReceiverIndex\n        @:\n            first := FxSeqRead\\read(state\\@\\left, state\\int\\i - 1)\n            second := FxSeqRead\\read(state\\@\\right, j - 1)\n            flag := FxApply\\apply(state\\@\\same, FxTwo\\make(first second))\n        int: cost := 1\n        if: FxSeqPredicate\\truth(flag) != 0\n            cost := 0\n        int: best := state\\@\\previous[j] + 1\n        if: west + 1 < best\n            best := west + 1\n        if: state\\@\\previous[j - 1] + cost < best\n            best := state\\@\\previous[j - 1] + cost\n        return: best\n\nEditWrite:\n    @: state\n    int: west j\n    return: int\n    cell:\n        throws: copy(@EditCell\\value\\throws)\n        state\\@\\current[j] := EditCell\\value(state west j)\n        return: state\\@\\current[j]\n\nEditRow:\n    @: state previous\n    int: i\n    return: @\n    build:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex\n        state\\@\\previous := previous\n        state\\int\\i := i\n        state\\@\\current := FxSeqAllocate\\make([]int, length(state\\@\\right) + 1)\n        state\\@\\current[0] := i\n        foldl(range(1, length(state\\@\\right) + 1), (i record), partial(@EditWrite\\cell, (state)))\n        return: state\\@\\current\n\nEditDistance:\n    @: left right same\n    return: int\n    run:\n        throws: copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex\n        @:\n            state := EditPrepare\\make(left right same)\n            initial := range(0, length(right) + 1)\n            previous := \\foldl(range(1, length(left) + 1), (initial record), partial(@EditRow\\build, (state)))\n        return: previous[length(right)]\n",
           "common_sources": [
             "examples/lmx/common/104_edit_distance.lm3"
           ],
@@ -849,18 +837,18 @@
           ],
           "entry": "EditDistance\\run(left right same)",
           "metrics": {
-            "characters": 848,
-            "characters_with_whitespace": 1131,
-            "nonblank_lines": 33,
-            "utf8_bytes": 1131,
-            "sha256": "0ca2c68430d2d9e8f3754e7aaa8a2c174103d65d2671f0da38590408719d53d4"
+            "characters": 1529,
+            "characters_with_whitespace": 2187,
+            "nonblank_lines": 66,
+            "utf8_bytes": 2187,
+            "sha256": "cc0019f748735b18fa8a214d2984071b82942b9bf66276abc8487d2fdec51e09"
           },
           "metrics_status": "CURRENT_FULL_SOURCE",
           "p0_status": "NOT_RUN",
           "runtime_status": "NOT_RUN",
           "source_file": "examples/lmx/104_edit_distance.lm3",
           "entry_source_file": "examples/lmx/104_edit_distance.lm3",
-          "fragment_code": "EditWrite:\n    @: state\n    int: west\n    int: j\n    return: int\n    cell:\n        throws: copy(@EditCell\\value\\throws)\n        state\\current[j] := EditCell\\value(state west j)\n        return: state\\current[j]\n\nEditRow:\n    @: state\n    @: previous\n    int: i\n    return: @\n    build:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex\n        state\\@\\previous := previous\n        state\\int\\i := i\n        state\\current := FxSeqAllocate\\make([]int, length(state\\@\\right) + 1)\n        state\\current[0] := i\n        foldl(range(1, length(state\\@\\right) + 1), (i record), partial(@EditWrite\\cell, (state)))\n        return: state\\current\n\nEditDistance:\n    @: left\n    @: right\n    @: same\n    return: int\n    run:\n        throws: copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex\n        @: state := EditPrepare\\make(left right same)\n        @: initial := range(0, length(right) + 1)\n        @: previous := \\foldl(range(1, length(left) + 1), (initial record), partial(@EditRow\\build, (state)))\n        return: previous[length(right)]\n",
+          "fragment_code": "EditWrite:\n    @: state\n    int: west j\n    return: int\n    cell:\n        throws: copy(@EditCell\\value\\throws)\n        state\\@\\current[j] := EditCell\\value(state west j)\n        return: state\\@\\current[j]\n\nEditRow:\n    @: state previous\n    int: i\n    return: @\n    build:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex\n        state\\@\\previous := previous\n        state\\int\\i := i\n        state\\@\\current := FxSeqAllocate\\make([]int, length(state\\@\\right) + 1)\n        state\\@\\current[0] := i\n        foldl(range(1, length(state\\@\\right) + 1), (i record), partial(@EditWrite\\cell, (state)))\n        return: state\\@\\current\n\nEditDistance:\n    @: left right same\n    return: int\n    run:\n        throws: copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex\n        @:\n            state := EditPrepare\\make(left right same)\n            initial := range(0, length(right) + 1)\n            previous := \\foldl(range(1, length(left) + 1), (initial record), partial(@EditRow\\build, (state)))\n        return: previous[length(right)]\n",
           "source_files": [
             "examples/lmx/common/104_edit_distance.lm3",
             "examples/lmx/104_edit_distance.lm3"
@@ -884,9 +872,7 @@
       ],
       "metrics_status": "CURRENT_FULL_SOURCE",
       "lmx_operation_phase": "after_root_startup",
-      "shared_dependencies_in_measurement": [
-        "examples/lmx/common/104_edit_distance.lm3"
-      ],
+      "shared_dependencies_in_measurement": [],
       "standard_library_dependencies": [
         "FxApply",
         "FxSeqRead",
@@ -904,9 +890,10 @@
       ],
       "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
       "style_relation": "distinct",
-      "style_note": "Общие определения включаются в полную границу каждого варианта ровно один раз; различаются явный процедурный обход и функциональная организация того же алгоритма.",
+      "style_note": "Учитываются все файлы, нужные каждой форме. Подготовка данных и функции обратного вызова для свёрток входят в функциональную версию.",
       "comparison_file": "104_edit_distance_comparision.md",
-      "kind": "algorithm"
+      "kind": "algorithm",
+      "lmx_notes_en": "The procedure keeps the previous and current rows in local variables. Like Python, it compares the deletion, insertion and substitution costs for each cell. The `same` predicate receives a pair of tokens. The functional version uses nested folds for rows and cells."
     },
     {
       "id": 105,
@@ -921,7 +908,7 @@
       "summary_ru": "Вычислить кратчайшие расстояния в ориентированном графе с неотрицательными весами.",
       "scenario_ru": "graph — массив строк рёбер [vertex, weight]; вершины 0..V-1, веса — точные неотрицательные целые. Самопетли, нулевые веса и кратные рёбра разрешены. При V>0 start допустим; при V=0 используется start=-1. Результат содержит V точных расстояний, -1 обозначает недостижимую вершину. Общая область сравнения требует, чтобы все рассматриваемые суммы distance[u]+weight помещались в signed 64-bit; LMX сохраняет их в []bigint, Python — в int, C++ — в int64_t. Это явная общая граница машинной C++-реализации, не свойство bigint LMX. При равном расстоянии первой выбирается меньшая вершина; исходный graph не меняется. Отрицательные веса не входят в договор и не проверяются скрытым дополнительным проходом.",
       "expected_ru": "Вычислить кратчайшие расстояния в ориентированном графе с неотрицательными весами.",
-      "lmx_notes_ru": "DijkstraPick и DijkstraRelax общие. Процедурная форма содержит явные проходы по шагам, вершинам и рёбрам. Функциональная использует foldl для выбора и релаксации, collect — для последовательности settled-вершин до Stop. Sentinel -1 не смешивается с достижимым нулевым расстоянием. bigint в LMX исключает искусственное сужение его арифметики ради контрольного C++-типа.",
+      "lmx_notes_ru": "Как и в Python, каждый шаг процедуры выбирает достижимую вершину с минимальным расстоянием и обновляет расстояния до её соседей. Массивы и индекс выбранной вершины локальны. В функциональной версии `foldl` выполняет выбор и обновление, а `collect` завершает обход по `Stop`.",
       "comparison_ru": "C++ естественен для численных графовых алгоритмов с явной стоимостью памяти, Python — для компактной проверяемой реализации. Во всех языках используется одна версия с линейным поиском минимальной unsettled-вершины; heap отсутствует на обеих сторонах.",
       "limits_ru": "Именно для приведённых тел: O(V²+E) времени и O(V) основного рабочего состояния. Эта оценка следует из не более V выборов минимума по V вершинам и одного рассмотрения каждого достижимого ребра. Функциональные range/collect добавляют временные последовательности O(V) живого размера, а не меняют алгоритм на heap-вариант.",
       "source": "105_dijkstra_comparision.md",
@@ -930,13 +917,13 @@
           "language": "LMX",
           "variant": "functional",
           "source": "examples/lmx/105_dijkstra.lm3",
-          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nDijkstraState:\n    @: graph := 0\n    int: n := 0\n    @: distance := 0\n    @: settled := 0\n    int: best := -1\n\nDijkstra:\n    @: graph\n    int: start\n    @: traverse\n    return: @\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxApply\\apply\\throws) ReceiverIndex\n        @: state := (@: graph := 0; int: n := 0; @: distance := 0; @: settled := 0; int: best := -1)\n        state\\@\\graph := graph\n        state\\int\\n := length(graph)\n        state\\@\\distance := AlgorithmArray\\make([]bigint, state\\int\\n, (-1 record))\n        state\\@\\settled := AlgorithmArray\\make([]int, state\\int\\n, (0 record))\n        if: state\\int\\n = 0\n            return: state\\@\\distance\n        state\\@\\distance[start] := 0\n        FxApply\\apply(traverse, FxOne\\make(state))\n        return: state\\@\\distance\n\nDijkstraPick:\n    @: state\n    int: chosen\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        if: state\\@\\settled[vertex] = 0 && state\\@\\distance[vertex] >= 0\n            if: chosen = -1\n                return: vertex\n            if: state\\@\\distance[vertex] < state\\@\\distance[chosen]\n                return: vertex\n        ---\n        return: chosen\n\nDijkstraRelax:\n    @: state\n    int: ignored\n    @: edge\n    return: int\n    run:\n        throws: ReceiverIndex\n        int: vertex := edge[0]\n        bigint: candidate := state\\@\\distance[state\\int\\best] + edge[1]\n        if: state\\@\\distance[vertex] = -1 || candidate < state\\@\\distance[vertex]\n            state\\@\\distance[vertex] := candidate\n        return: 0\n\nDijkstraStep:\n    @: state\n    return: int\n    next:\n        throws: copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex Stop\n        state\\int\\best := \\foldl(range(0 state\\int\\n), (-1 record), partial(@DijkstraPick\\run, (state)))\n        if: state\\int\\best = -1\n            throw: Stop()\n        state\\@\\settled[state\\int\\best] := 1\n        foldl(state\\@\\graph[state\\int\\best], (0 record), partial(@DijkstraRelax\\run, (state)))\n        return: state\\int\\best\n\nDijkstraFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@collect\\throws) copy(@partial\\throws)\n        collect(partial(@DijkstraStep\\next, (state)))\n        return: 0\n",
+          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nDijkstraState:\n    @:\n        graph := 0\n        distance := 0\n        settled := 0\n    int:\n        n := 0\n        best := -1\n\nDijkstra:\n    @: graph\n    int: start\n    @: traverse\n    return: @\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxApply\\apply\\throws) ReceiverIndex\n        @: state := (merge(@DijkstraState, ()))\n        state\\@\\graph := graph\n        state\\int\\n := length(graph)\n        state\\@\\distance := AlgorithmArray\\make([]bigint, state\\int\\n, (-1 record))\n        state\\@\\settled := AlgorithmArray\\make([]int, state\\int\\n, (0 record))\n        if: state\\int\\n = 0\n            return: state\\@\\distance\n        state\\@\\distance[start] := 0\n        FxApply\\apply(traverse, FxOne\\make(state))\n        return: state\\@\\distance\n\nDijkstraPick:\n    @: state\n    int: chosen vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        if: state\\@\\settled[vertex] = 0 && state\\@\\distance[vertex] >= 0\n            if: chosen = -1\n                return: vertex\n            if: state\\@\\distance[vertex] < state\\@\\distance[chosen]\n                return: vertex\n        ---\n        return: chosen\n\nDijkstraRelax:\n    @: state\n    int: ignored\n    @: edge\n    return: int\n    run:\n        throws: ReceiverIndex\n        int: vertex := edge[0]\n        bigint: candidate := state\\@\\distance[state\\int\\best] + edge[1]\n        if: state\\@\\distance[vertex] = -1 || candidate < state\\@\\distance[vertex]\n            state\\@\\distance[vertex] := candidate\n        return: 0\n\nDijkstraStep:\n    @: state\n    return: int\n    next:\n        throws: copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex Stop\n        state\\int\\best := \\foldl(range(0 state\\int\\n), (-1 record), partial(@DijkstraPick\\run, (state)))\n        if: state\\int\\best = -1\n            throw: Stop()\n        state\\@\\settled[state\\int\\best] := 1\n        foldl(state\\@\\graph[state\\int\\best], (0 record), partial(@DijkstraRelax\\run, (state)))\n        return: state\\int\\best\n\nDijkstraFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@collect\\throws) copy(@partial\\throws)\n        collect(partial(@DijkstraStep\\next, (state)))\n        return: 0\n",
           "publication_role": "compatibility_mirror_not_separate_comparison",
           "metrics": {
-            "characters": 1784,
-            "nonblank_lines": 76,
-            "utf8_bytes": 2483,
-            "sha256": "fa7e85f8c10e1b34d010717e5c6fea51a49d7dd4965e705365e7e36af8b233bd"
+            "characters": 1737,
+            "nonblank_lines": 77,
+            "utf8_bytes": 2438,
+            "sha256": "0f233a6170dc0a2e05cfed4fb38f03badb56748322c16c6d34d5e27d6178ae07"
           },
           "metrics_status": "CURRENT_FULL_SOURCE",
           "source_file": "examples/lmx/105_dijkstra.lm3",
@@ -984,32 +971,28 @@
         "procedural": {
           "contract_id": "algorithm-105",
           "source": "examples/lmx/procedural/105_dijkstra.lm3",
-          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nDijkstraState:\n    @: graph := 0\n    int: n := 0\n    @: distance := 0\n    @: settled := 0\n    int: best := -1\n\nDijkstra:\n    @: graph\n    int: start\n    @: traverse\n    return: @\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxApply\\apply\\throws) ReceiverIndex\n        @: state := (@: graph := 0; int: n := 0; @: distance := 0; @: settled := 0; int: best := -1)\n        state\\@\\graph := graph\n        state\\int\\n := length(graph)\n        state\\@\\distance := AlgorithmArray\\make([]bigint, state\\int\\n, (-1 record))\n        state\\@\\settled := AlgorithmArray\\make([]int, state\\int\\n, (0 record))\n        if: state\\int\\n = 0\n            return: state\\@\\distance\n        state\\@\\distance[start] := 0\n        FxApply\\apply(traverse, FxOne\\make(state))\n        return: state\\@\\distance\n\nDijkstraPick:\n    @: state\n    int: chosen\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        if: state\\@\\settled[vertex] = 0 && state\\@\\distance[vertex] >= 0\n            if: chosen = -1\n                return: vertex\n            if: state\\@\\distance[vertex] < state\\@\\distance[chosen]\n                return: vertex\n        ---\n        return: chosen\n\nDijkstraRelax:\n    @: state\n    int: ignored\n    @: edge\n    return: int\n    run:\n        throws: ReceiverIndex\n        int: vertex := edge[0]\n        bigint: candidate := state\\@\\distance[state\\int\\best] + edge[1]\n        if: state\\@\\distance[vertex] = -1 || candidate < state\\@\\distance[vertex]\n            state\\@\\distance[vertex] := candidate\n        return: 0\n\nDijkstraProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(@DijkstraPick\\run\\throws) copy(@DijkstraRelax\\run\\throws)\n        int: step := 0\n        while: step < state\\int\\n\n            state\\int\\best := -1\n            int: vertex := 0\n            while: vertex < state\\int\\n\n                state\\int\\best := DijkstraPick\\run(state state\\int\\best vertex)\n                vertex += 1\n            if: state\\int\\best = -1\n                return: 0\n            state\\@\\settled[state\\int\\best] := 1\n            @: row := state\\@\\graph[state\\int\\best]\n            int: i := 0\n            while: i < length(row)\n                DijkstraRelax\\run(state, 0, row[i])\n                i += 1\n            step += 1\n        return: 0\n",
-          "common_sources": [
-            "examples/lmx/common/105_dijkstra.lm3"
-          ],
+          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nDijkstraProcedural:\n    @: graph\n    int: start\n    return: @\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) ReceiverIndex\n        int: n := length(graph)\n        @: distance := AlgorithmArray\\make([]bigint, n, (-1 record))\n        if: n = 0\n            return: distance\n        @: settled := AlgorithmArray\\make([]int, n, (0 record))\n        distance[start] := 0\n        int: step := 0\n        while: step < n\n            int: best := -1, vertex := 0\n            while: vertex < n\n                if: !settled[vertex] && distance[vertex] >= 0\n                    if: best = -1\n                        best := vertex\n                    else:\n                        if: distance[vertex] < distance[best]\n                            best := vertex\n                vertex += 1\n            if: best = -1\n                return: distance\n            settled[best] := 1\n            @: row := graph[best]\n            int: i := 0\n            while: i < length(row)\n                @: edge := row[i]\n                int: neighbor := edge[0]\n                bigint: candidate := distance[best] + edge[1]\n                if: distance[neighbor] = -1 || candidate < distance[neighbor]\n                    distance[neighbor] := candidate\n                i += 1\n            step += 1\n        return: distance\n",
+          "common_sources": [],
           "closure_sources": [
             "examples/lmx/common/array.lm3",
-            "examples/lmx/common/105_dijkstra.lm3",
             "examples/lmx/procedural/105_dijkstra.lm3"
           ],
-          "entry": "Dijkstra\\run(graph start DijkstraProcedural\\run)",
+          "entry": "DijkstraProcedural\\run(graph start)",
           "metrics": {
-            "characters": 405,
-            "characters_with_whitespace": 705,
-            "nonblank_lines": 22,
-            "utf8_bytes": 705,
-            "sha256": "a9b22c3ddb9bd3f65bc2180fae7a07ad06ae8095093a847b54779584cde3922a"
+            "characters": 909,
+            "characters_with_whitespace": 1570,
+            "nonblank_lines": 46,
+            "utf8_bytes": 1570,
+            "sha256": "bc5597291c1994aa4ffb2c0a80eacb1124e916af2630c2b2ef4c5b7898f32c55"
           },
           "metrics_status": "CURRENT_FULL_SOURCE",
           "p0_status": "NOT_RUN",
           "runtime_status": "NOT_RUN",
           "source_file": "examples/lmx/procedural/105_dijkstra.lm3",
           "entry_source_file": "examples/lmx/procedural/105_dijkstra.lm3",
-          "fragment_code": "DijkstraProcedural:\n    @: state\n    return: int\n    run:\n        throws: copy(@DijkstraPick\\run\\throws) copy(@DijkstraRelax\\run\\throws)\n        int: step := 0\n        while: step < state\\n\n            state\\best := -1\n            int: vertex := 0\n            while: vertex < state\\n\n                state\\best := DijkstraPick\\run(state state\\best vertex)\n                vertex += 1\n            if: state\\best = -1\n                return: 0\n            state\\settled[state\\best] := 1\n            @: row := state\\graph[state\\best]\n            int: i := 0\n            while: i < length(row)\n                DijkstraRelax\\run(state, 0, row[i])\n                i += 1\n            step += 1\n        return: 0\n",
+          "fragment_code": "DijkstraProcedural:\n    @: graph\n    int: start\n    return: @\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) ReceiverIndex\n        int: n := length(graph)\n        @: distance := AlgorithmArray\\make([]bigint, n, (-1 record))\n        if: n = 0\n            return: distance\n        @: settled := AlgorithmArray\\make([]int, n, (0 record))\n        distance[start] := 0\n        int: step := 0\n        while: step < n\n            int: best := -1, vertex := 0\n            while: vertex < n\n                if: !settled[vertex] && distance[vertex] >= 0\n                    if: best = -1\n                        best := vertex\n                    else:\n                        if: distance[vertex] < distance[best]\n                            best := vertex\n                vertex += 1\n            if: best = -1\n                return: distance\n            settled[best] := 1\n            @: row := graph[best]\n            int: i := 0\n            while: i < length(row)\n                @: edge := row[i]\n                int: neighbor := edge[0]\n                bigint: candidate := distance[best] + edge[1]\n                if: distance[neighbor] = -1 || candidate < distance[neighbor]\n                    distance[neighbor] := candidate\n                i += 1\n            step += 1\n        return: distance\n",
           "source_files": [
             "examples/lmx/common/array.lm3",
-            "examples/lmx/common/105_dijkstra.lm3",
             "examples/lmx/procedural/105_dijkstra.lm3"
           ],
           "source_file_is_fragment": true,
@@ -1018,7 +1001,7 @@
         "functional": {
           "contract_id": "algorithm-105",
           "source": "examples/lmx/105_dijkstra.lm3",
-          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nDijkstraState:\n    @: graph := 0\n    int: n := 0\n    @: distance := 0\n    @: settled := 0\n    int: best := -1\n\nDijkstra:\n    @: graph\n    int: start\n    @: traverse\n    return: @\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxApply\\apply\\throws) ReceiverIndex\n        @: state := (@: graph := 0; int: n := 0; @: distance := 0; @: settled := 0; int: best := -1)\n        state\\@\\graph := graph\n        state\\int\\n := length(graph)\n        state\\@\\distance := AlgorithmArray\\make([]bigint, state\\int\\n, (-1 record))\n        state\\@\\settled := AlgorithmArray\\make([]int, state\\int\\n, (0 record))\n        if: state\\int\\n = 0\n            return: state\\@\\distance\n        state\\@\\distance[start] := 0\n        FxApply\\apply(traverse, FxOne\\make(state))\n        return: state\\@\\distance\n\nDijkstraPick:\n    @: state\n    int: chosen\n    int: vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        if: state\\@\\settled[vertex] = 0 && state\\@\\distance[vertex] >= 0\n            if: chosen = -1\n                return: vertex\n            if: state\\@\\distance[vertex] < state\\@\\distance[chosen]\n                return: vertex\n        ---\n        return: chosen\n\nDijkstraRelax:\n    @: state\n    int: ignored\n    @: edge\n    return: int\n    run:\n        throws: ReceiverIndex\n        int: vertex := edge[0]\n        bigint: candidate := state\\@\\distance[state\\int\\best] + edge[1]\n        if: state\\@\\distance[vertex] = -1 || candidate < state\\@\\distance[vertex]\n            state\\@\\distance[vertex] := candidate\n        return: 0\n\nDijkstraStep:\n    @: state\n    return: int\n    next:\n        throws: copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex Stop\n        state\\int\\best := \\foldl(range(0 state\\int\\n), (-1 record), partial(@DijkstraPick\\run, (state)))\n        if: state\\int\\best = -1\n            throw: Stop()\n        state\\@\\settled[state\\int\\best] := 1\n        foldl(state\\@\\graph[state\\int\\best], (0 record), partial(@DijkstraRelax\\run, (state)))\n        return: state\\int\\best\n\nDijkstraFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@collect\\throws) copy(@partial\\throws)\n        collect(partial(@DijkstraStep\\next, (state)))\n        return: 0\n",
+          "code": "AlgorithmArray:\n    @: arrayType\n    int: size\n    @: value\n    return: @\n    make:\n        throws: copy(@FxSeqAllocate\\make\\throws) copy(@FxArrayFill\\fill\\throws)\n        @: out := FxSeqAllocate\\make(arrayType size)\n        return: FxArrayFill\\fill(out value)\n\nDijkstraState:\n    @:\n        graph := 0\n        distance := 0\n        settled := 0\n    int:\n        n := 0\n        best := -1\n\nDijkstra:\n    @: graph\n    int: start\n    @: traverse\n    return: @\n    run:\n        throws: copy(@AlgorithmArray\\make\\throws) copy(@FxApply\\apply\\throws) ReceiverIndex\n        @: state := (merge(@DijkstraState, ()))\n        state\\@\\graph := graph\n        state\\int\\n := length(graph)\n        state\\@\\distance := AlgorithmArray\\make([]bigint, state\\int\\n, (-1 record))\n        state\\@\\settled := AlgorithmArray\\make([]int, state\\int\\n, (0 record))\n        if: state\\int\\n = 0\n            return: state\\@\\distance\n        state\\@\\distance[start] := 0\n        FxApply\\apply(traverse, FxOne\\make(state))\n        return: state\\@\\distance\n\nDijkstraPick:\n    @: state\n    int: chosen vertex\n    return: int\n    run:\n        throws: ReceiverIndex\n        if: state\\@\\settled[vertex] = 0 && state\\@\\distance[vertex] >= 0\n            if: chosen = -1\n                return: vertex\n            if: state\\@\\distance[vertex] < state\\@\\distance[chosen]\n                return: vertex\n        ---\n        return: chosen\n\nDijkstraRelax:\n    @: state\n    int: ignored\n    @: edge\n    return: int\n    run:\n        throws: ReceiverIndex\n        int: vertex := edge[0]\n        bigint: candidate := state\\@\\distance[state\\int\\best] + edge[1]\n        if: state\\@\\distance[vertex] = -1 || candidate < state\\@\\distance[vertex]\n            state\\@\\distance[vertex] := candidate\n        return: 0\n\nDijkstraStep:\n    @: state\n    return: int\n    next:\n        throws: copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex Stop\n        state\\int\\best := \\foldl(range(0 state\\int\\n), (-1 record), partial(@DijkstraPick\\run, (state)))\n        if: state\\int\\best = -1\n            throw: Stop()\n        state\\@\\settled[state\\int\\best] := 1\n        foldl(state\\@\\graph[state\\int\\best], (0 record), partial(@DijkstraRelax\\run, (state)))\n        return: state\\int\\best\n\nDijkstraFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@collect\\throws) copy(@partial\\throws)\n        collect(partial(@DijkstraStep\\next, (state)))\n        return: 0\n",
           "common_sources": [
             "examples/lmx/common/105_dijkstra.lm3"
           ],
@@ -1029,18 +1012,18 @@
           ],
           "entry": "Dijkstra\\run(graph start DijkstraFunctional\\run)",
           "metrics": {
-            "characters": 1784,
-            "characters_with_whitespace": 2483,
-            "nonblank_lines": 76,
-            "utf8_bytes": 2483,
-            "sha256": "fa7e85f8c10e1b34d010717e5c6fea51a49d7dd4965e705365e7e36af8b233bd"
+            "characters": 1737,
+            "characters_with_whitespace": 2438,
+            "nonblank_lines": 77,
+            "utf8_bytes": 2438,
+            "sha256": "0f233a6170dc0a2e05cfed4fb38f03badb56748322c16c6d34d5e27d6178ae07"
           },
           "metrics_status": "CURRENT_FULL_SOURCE",
           "p0_status": "NOT_RUN",
           "runtime_status": "NOT_RUN",
           "source_file": "examples/lmx/105_dijkstra.lm3",
           "entry_source_file": "examples/lmx/105_dijkstra.lm3",
-          "fragment_code": "DijkstraStep:\n    @: state\n    return: int\n    next:\n        throws: copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex Stop\n        state\\best := \\foldl(range(0 state\\n), (-1 record), partial(@DijkstraPick\\run, (state)))\n        if: state\\best = -1\n            throw: Stop()\n        state\\settled[state\\best] := 1\n        foldl(state\\graph[state\\best], (0 record), partial(@DijkstraRelax\\run, (state)))\n        return: state\\best\n\nDijkstraFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@collect\\throws) copy(@partial\\throws)\n        collect(partial(@DijkstraStep\\next, (state)))\n        return: 0\n",
+          "fragment_code": "DijkstraStep:\n    @: state\n    return: int\n    next:\n        throws: copy(@range\\throws) copy(@foldl\\throws) copy(@partial\\throws) ReceiverIndex Stop\n        state\\int\\best := \\foldl(range(0 state\\int\\n), (-1 record), partial(@DijkstraPick\\run, (state)))\n        if: state\\int\\best = -1\n            throw: Stop()\n        state\\@\\settled[state\\int\\best] := 1\n        foldl(state\\@\\graph[state\\int\\best], (0 record), partial(@DijkstraRelax\\run, (state)))\n        return: state\\int\\best\n\nDijkstraFunctional:\n    @: state\n    return: int\n    run:\n        throws: copy(@collect\\throws) copy(@partial\\throws)\n        collect(partial(@DijkstraStep\\next, (state)))\n        return: 0\n",
           "source_files": [
             "examples/lmx/common/array.lm3",
             "examples/lmx/common/105_dijkstra.lm3",
@@ -1065,8 +1048,7 @@
       "metrics_status": "CURRENT_FULL_SOURCE",
       "lmx_operation_phase": "after_root_startup",
       "shared_dependencies_in_measurement": [
-        "examples/lmx/common/array.lm3",
-        "examples/lmx/common/105_dijkstra.lm3"
+        "examples/lmx/common/array.lm3"
       ],
       "standard_library_dependencies": [
         "FxApply",
@@ -1085,9 +1067,10 @@
       ],
       "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
       "style_relation": "distinct",
-      "style_note": "Общие определения включаются в полную границу каждого варианта ровно один раз; различаются явный процедурный обход и функциональная организация того же алгоритма.",
+      "style_note": "Учитываются все файлы, нужные каждой форме. Подготовка данных и функции обратного вызова для свёрток входят в функциональную версию.",
       "comparison_file": "105_dijkstra_comparision.md",
-      "kind": "algorithm"
+      "kind": "algorithm",
+      "lmx_notes_en": "As in Python, each step selects the nearest reachable unsettled vertex and updates its neighbors. The procedure keeps the arrays and the chosen index local. The functional version uses `foldl` for selection and relaxation, and `collect` stops on `Stop`."
     }
   ],
   "display_order": [

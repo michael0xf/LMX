@@ -71,8 +71,7 @@ TypedInput:
 RunTypedOwn:
     return: int
     run:
-        int: x := 5
-        int: received := TypedInput\write()
+        int: x := 5, received := TypedInput\write()
         return: received * 10 + x
 ```
 
@@ -117,8 +116,7 @@ LocalReader:
 RunComputedLocal:
     return: int
     run:
-        int: x := 5
-        int: received := LocalReader\read()
+        int: x := 5, received := LocalReader\read()
         return: received * 10 + x
 ```
 
@@ -250,8 +248,9 @@ FrameValueCaller:
     return: int
     run:
         value := 7
-        int: bound := FrameValueReader\read()
-        int: direct := FrameValueReader\read(value := value)
+        int:
+            bound := FrameValueReader\read()
+            direct := FrameValueReader\read(value := value)
         return: bound * 10 + direct
 
 LexicalFrameValue:

@@ -71,8 +71,8 @@
         "binding_path": "document\\json\\jansson\\int\\major_minor_micro\\jansson_version_cmp",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 64853,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 65496,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -198,8 +198,8 @@
         "binding_path": "audio\\dsp\\liquid_dsp\\none\\empty_to_int\\liquid_libversion_number",
         "binding_source": {
           "path": "docs/core_catalog/bindings/audio.lm2",
-          "line": 29341,
-          "sha256": "25617f6fec11e642d7120262afa5e27e8b2133b43728c285a9b8b05140cbbacd"
+          "line": 29131,
+          "sha256": "3441c66aa361fae92fa671c404766ff9d0a1d0785aaa8f7b1b746e0d43126703"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -292,8 +292,8 @@
         "binding_path": "audio\\modem\\quiet\\ref_const_quiet_encoder\\e_to_size_t\\quiet_encoder_get_frame_len",
         "binding_source": {
           "path": "docs/core_catalog/bindings/audio.lm2",
-          "line": 57654,
-          "sha256": "25617f6fec11e642d7120262afa5e27e8b2133b43728c285a9b8b05140cbbacd"
+          "line": 58245,
+          "sha256": "3441c66aa361fae92fa671c404766ff9d0a1d0785aaa8f7b1b746e0d43126703"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -397,8 +397,8 @@
         "binding_path": "document\\binary\\cmp\\none\\empty_to_uint32_t\\cmp_mp_version",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 2338,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 2356,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -491,8 +491,8 @@
         "binding_path": "archive\\kuba_zip\\ref_struct_zip_t\\zip_to_ulonglong\\zip_entry_size",
         "binding_source": {
           "path": "docs/core_catalog/bindings/archive.lm2",
-          "line": 824,
-          "sha256": "6c460ff8727e50c650e3a53e39bc090091b8a45b6aa3432dd957546819a0c474"
+          "line": 836,
+          "sha256": "db7cb4f7eda82ed0e3327f4e1a74fa24cac0abad9280fd02249f908b32a45689"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -610,8 +610,8 @@
         "binding_path": "archive\\lzma_sdk\\mixed_const_void_ptr_size_t\\data_size_to_UInt32_Z7_FASTCALL\\CrcCalc",
         "binding_source": {
           "path": "docs/core_catalog/bindings/archive.lm2",
-          "line": 4843,
-          "sha256": "6c460ff8727e50c650e3a53e39bc090091b8a45b6aa3432dd957546819a0c474"
+          "line": 5073,
+          "sha256": "db7cb4f7eda82ed0e3327f4e1a74fa24cac0abad9280fd02249f908b32a45689"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -726,8 +726,8 @@
         "binding_path": "document\\binary\\mpack\\ref_mpack_tag_t\\tag_to_uint32_t\\mpack_tag_array_count",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 6784,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 6848,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -843,8 +843,8 @@
         "binding_path": "document\\binary\\nanopb\\mixed_ref_pb_ostream_t_uint64_t\\stream_value_to_native_bool\\pb_encode_varint",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 8310,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 8416,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -997,8 +997,8 @@
         "binding_path": "archive\\zstd\\none\\empty_to_uint\\versionNumber",
         "binding_source": {
           "path": "docs/core_catalog/bindings/archive.lm2",
-          "line": 15932,
-          "sha256": "6c460ff8727e50c650e3a53e39bc090091b8a45b6aa3432dd957546819a0c474"
+          "line": 16285,
+          "sha256": "db7cb4f7eda82ed0e3327f4e1a74fa24cac0abad9280fd02249f908b32a45689"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -1099,8 +1099,8 @@
         "binding_path": "math\\cephes\\double\\x\\erf",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 318,
-          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
+          "line": 300,
+          "sha256": "c50410b154a5fc9e9c1f3a5cc610a7cc12b9f22202da497b782d0f854f342ac1"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -1263,8 +1263,8 @@
         "binding_path": "math\\fit\\cmpfit\\mixed_mp_func_int_int_ref_double_ref_mp_par_ref_mp_config_ref__ref_mp_result\\funct_m_npar_xall_pars_config_private_data_result_to_int\\mpfit",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 2910,
-          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
+          "line": 2846,
+          "sha256": "c50410b154a5fc9e9c1f3a5cc610a7cc12b9f22202da497b782d0f854f342ac1"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -1444,8 +1444,8 @@
         "binding_path": "math\\integrate\\cquadpack\\mixed_double_double_double_double_double_int\\x_c_p2_p3_p4_kp\\lmx_quadpack_dqwgtc",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 3171,
-          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
+          "line": 3101,
+          "sha256": "c50410b154a5fc9e9c1f3a5cc610a7cc12b9f22202da497b782d0f854f342ac1"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -1629,8 +1629,8 @@
         "binding_path": "net\\curl\\const_char_ptr\\s1_s2_to_int\\curl_strequal",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 2171,
-          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
+          "line": 2256,
+          "sha256": "e4d31a3f62a824adff06dbbbcbdf14d9e9d6ce9e4701a99d3d0a5e807f4a7fe5"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -1753,8 +1753,8 @@
         "binding_path": "number\\decimal\\decnumber\\uint32_t\\arg1_arg2\\decContextTestSavedStatus",
         "binding_source": {
           "path": "docs/core_catalog/bindings/number.lm2",
-          "line": 6528,
-          "sha256": "a0d367e12b6e71e14fc1b52ecac8b230c28f997a494bec3eb78d8e0530ceb689"
+          "line": 6533,
+          "sha256": "971b4a853d2d6bf236d318d78d19d393662d7e04e714466c403d0705a96e4b9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -1875,8 +1875,8 @@
         "binding_path": "math\\transform\\kissfft\\int\\n\\kiss_fft_next_fast_size",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 39886,
-          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
+          "line": 40008,
+          "sha256": "c50410b154a5fc9e9c1f3a5cc610a7cc12b9f22202da497b782d0f854f342ac1"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -1981,8 +1981,8 @@
         "binding_path": "seq\\klib\\double\\x\\kf_erfc",
         "binding_source": {
           "path": "docs/core_catalog/bindings/seq.lm2",
-          "line": 2624,
-          "sha256": "529a59d65cbd3cddb37cc394a4ff46894a74f116dea8687deb9881c81de82915"
+          "line": 2683,
+          "sha256": "da4d7ebcf0beb6f06a4f23d1a391468651a4baf82c8a50bc194642ddf3a07d8f"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -2092,8 +2092,8 @@
         "binding_path": "crypto\\libsodium\\none\\empty_to_size_t\\crypto_aead_aegis128l_abytes",
         "binding_source": {
           "path": "docs/core_catalog/bindings/crypto.lm2",
-          "line": 6759,
-          "sha256": "a67945684b13262b429228615d7abc63cbb9e716fd173f2d7a3cfab2dbf74332"
+          "line": 6794,
+          "sha256": "bfd0468e17d144f51ffd429d6550fe3efdb639b70345007d3478df444f01c642"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -2210,8 +2210,8 @@
         "binding_path": "number\\bigint\\libtommath\\int\\size\\prime_rabin_miller_trials",
         "binding_source": {
           "path": "docs/core_catalog/bindings/number.lm2",
-          "line": 1786,
-          "sha256": "a0d367e12b6e71e14fc1b52ecac8b230c28f997a494bec3eb78d8e0530ceb689"
+          "line": 1769,
+          "sha256": "971b4a853d2d6bf236d318d78d19d393662d7e04e714466c403d0705a96e4b9c"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -2322,8 +2322,8 @@
         "binding_path": "math\\linear\\linmath\\vec2_const_arguments\\v_to_float\\vec2_len",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 34566,
-          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
+          "line": 34395,
+          "sha256": "c50410b154a5fc9e9c1f3a5cc610a7cc12b9f22202da497b782d0f854f342ac1"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -2437,8 +2437,8 @@
         "binding_path": "crypto\\mbedtls\\none\\empty_to_uint\\mbedtls_version_get_number",
         "binding_source": {
           "path": "docs/core_catalog/bindings/crypto.lm2",
-          "line": 22089,
-          "sha256": "a67945684b13262b429228615d7abc63cbb9e716fd173f2d7a3cfab2dbf74332"
+          "line": 22348,
+          "sha256": "bfd0468e17d144f51ffd429d6550fe3efdb639b70345007d3478df444f01c642"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -2549,8 +2549,8 @@
         "binding_path": "number\\decimal\\mpdecimal\\none\\empty_to_long\\radix",
         "binding_source": {
           "path": "docs/core_catalog/bindings/number.lm2",
-          "line": 10790,
-          "sha256": "a0d367e12b6e71e14fc1b52ecac8b230c28f997a494bec3eb78d8e0530ceb689"
+          "line": 10816,
+          "sha256": "971b4a853d2d6bf236d318d78d19d393662d7e04e714466c403d0705a96e4b9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -2662,8 +2662,8 @@
         "binding_path": "code\\jit\\sljit\\ref_struct_sljit_compiler\\compiler_to_sljit_s32\\sljit_get_compiler_error",
         "binding_source": {
           "path": "docs/core_catalog/bindings/code.lm2",
-          "line": 2080,
-          "sha256": "a048fbcdbaf96bb04017eff8e0ecadaae0822de511136b5792d3bbcb766f3065"
+          "line": 2050,
+          "sha256": "79897910ff572f6f0d8b4b7c748ef60026b3b43fbbcac6fa93df777b3c56ebad"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -2770,8 +2770,8 @@
         "binding_path": "random\\sobol\\int\\n\\lmx_sobol_i4_bit_hi1",
         "binding_source": {
           "path": "docs/core_catalog/bindings/random.lm2",
-          "line": 3273,
-          "sha256": "09c041c8935a3ad97124b3a65478da36afb3966f08b0534ca5a155e9a53f42fc"
+          "line": 3308,
+          "sha256": "8252308697db43d62d6b823ab793f344950aeb69f4354c79af16c99b83193e80"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -2890,8 +2890,8 @@
         "binding_path": "math\\integrate\\sparse_grid_hw\\int\\l\\lmx_sparse_cce_order",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 4003,
-          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
+          "line": 3850,
+          "sha256": "c50410b154a5fc9e9c1f3a5cc610a7cc12b9f22202da497b782d0f854f342ac1"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -3019,8 +3019,8 @@
         "binding_path": "db\\sql\\sqlite3\\none\\empty_to_int\\libversion_number",
         "binding_source": {
           "path": "docs/core_catalog/bindings/db.lm2",
-          "line": 28378,
-          "sha256": "0a311f3bbac95cb58f93608b6423caaad5d936a8dc308c261dfc7cdb9fccf780"
+          "line": 28923,
+          "sha256": "5a2760ea02691d0ad4533bc2a16eedd07de314173b7d3d24c4023b350f5784b8"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -3129,8 +3129,8 @@
         "binding_path": "image\\stb\\int\\value_to_be_divided_value_to_divide_by\\stb_div_eucl",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 76667,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 76035,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -3253,8 +3253,8 @@
         "binding_path": "seq\\stc\\ref_const_cregex\\re_to_int\\cregex_captures",
         "binding_source": {
           "path": "docs/core_catalog/bindings/seq.lm2",
-          "line": 7020,
-          "sha256": "529a59d65cbd3cddb37cc394a4ff46894a74f116dea8687deb9881c81de82915"
+          "line": 7139,
+          "sha256": "da4d7ebcf0beb6f06a4f23d1a391468651a4baf82c8a50bc194642ddf3a07d8f"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -3357,8 +3357,8 @@
         "binding_path": "math\\integrate\\stroud_rule\\none\\empty_to_double\\lmx_stroud_ball_unit_volume_3d",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 8156,
-          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
+          "line": 7945,
+          "sha256": "c50410b154a5fc9e9c1f3a5cc610a7cc12b9f22202da497b782d0f854f342ac1"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -3461,8 +3461,8 @@
         "binding_path": "math\\spline\\tinyspline\\ref_const_tsBSpline\\spline_to_size_t\\ts_bspline_degree",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 39180,
-          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
+          "line": 39310,
+          "sha256": "c50410b154a5fc9e9c1f3a5cc610a7cc12b9f22202da497b782d0f854f342ac1"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -3567,8 +3567,8 @@
         "binding_path": "math\\transform\\wavelib\\int\\N\\getCWTScaleLength",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 41012,
-          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
+          "line": 41157,
+          "sha256": "c50410b154a5fc9e9c1f3a5cc610a7cc12b9f22202da497b782d0f854f342ac1"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -3673,8 +3673,8 @@
         "binding_path": "random\\xoshiro\\ref_lmx_rng\\rng_to_uint64_t\\lmx_rng_next",
         "binding_source": {
           "path": "docs/core_catalog/bindings/random.lm2",
-          "line": 3518,
-          "sha256": "09c041c8935a3ad97124b3a65478da36afb3966f08b0534ca5a155e9a53f42fc"
+          "line": 3554,
+          "sha256": "8252308697db43d62d6b823ab793f344950aeb69f4354c79af16c99b83193e80"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -3790,8 +3790,8 @@
         "binding_path": "archive\\zlib\\uLong_arguments\\sourceLen\\compressBound",
         "binding_source": {
           "path": "docs/core_catalog/bindings/archive.lm2",
-          "line": 13206,
-          "sha256": "6c460ff8727e50c650e3a53e39bc090091b8a45b6aa3432dd957546819a0c474"
+          "line": 13476,
+          "sha256": "db7cb4f7eda82ed0e3327f4e1a74fa24cac0abad9280fd02249f908b32a45689"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -3906,8 +3906,8 @@
         "binding_path": "image\\sprite\\cute_aseprite\\mixed_const_char_ptr_ref_\\path_mem_ctx_to_ref_ase_t\\cute_aseprite_load_from_file",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 76045,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 75380,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -4024,8 +4024,8 @@
         "binding_path": "geo\\collision\\cute_c2\\c2Circle_arguments\\AB_to_int\\c2CircletoCircle",
         "binding_source": {
           "path": "docs/core_catalog/bindings/geo.lm2",
-          "line": 90,
-          "sha256": "1c46f739bc7c22c969806be41642421328edfca609f4387e2cbe7988b312d30d"
+          "line": 95,
+          "sha256": "a7f1558e967490954911c20019b57c7a51ae96357cc662fbc850cee5deba9c1d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -4142,8 +4142,8 @@
         "binding_path": "net\\cute_net\\cn_endpoint_t_arguments\\ab_to_int\\cn_endpoint_equals",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 3742,
-          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
+          "line": 3882,
+          "sha256": "e4d31a3f62a824adff06dbbbcbdf14d9e9d6ce9e4701a99d3d0a5e807f4a7fe5"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -4278,8 +4278,8 @@
         "binding_path": "image\\cute_png\\mixed_ref__int_ref__int\\in_in_bytes_out_out_bytes_to_int\\cp_inflate",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 2469,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 2495,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -4426,8 +4426,8 @@
         "binding_path": "audio\\cute_sound\\ref_const_cs_audio_source_t\\audio_to_int\\cs_get_channel_count",
         "binding_source": {
           "path": "docs/core_catalog/bindings/audio.lm2",
-          "line": 1387,
-          "sha256": "25617f6fec11e642d7120262afa5e27e8b2133b43728c285a9b8b05140cbbacd"
+          "line": 1413,
+          "sha256": "3441c66aa361fae92fa671c404766ff9d0a1d0785aaa8f7b1b746e0d43126703"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -4538,8 +4538,8 @@
         "binding_path": "image\\sprite\\cute_spritebatch\\ref_spritebatch_t\\sb_to_int\\spritebatch_flush",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 76284,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 75623,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -4663,8 +4663,8 @@
         "binding_path": "os\\thread\\cute_sync\\ref_cute_atomic_int_t\\atomic_to_int\\cute_atomic_get",
         "binding_source": {
           "path": "docs/core_catalog/bindings/os.lm2",
-          "line": 10867,
-          "sha256": "b47fb95b2443590a958475a04e3f17e1b2cd4748589a04e14d2e9a4c1ab347bd"
+          "line": 11262,
+          "sha256": "adf86813ff91d4c7bcf0bbd9e61bcb14354fbaab1f5bbc0763c8abc2bd4f5306"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -4775,9 +4775,9 @@
         },
         {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 66694,
+          "line": 67384,
           "note": "Authoritative grouped scalar adapter DATA and method body, including the scalar return type.",
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         }
       ],
       "selected_candidate": {
@@ -4787,8 +4787,8 @@
         "binding_path": "document\\map\\cute_tiled\\int\\tile_data_gid\\cute_tiled_unset_flags",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 66694,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 67384,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -4894,8 +4894,8 @@
         "binding_path": "math\\ea_libc\\int\\value\\lmx_ea_abs",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 1343,
-          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
+          "line": 1331,
+          "sha256": "c50410b154a5fc9e9c1f3a5cc610a7cc12b9f22202da497b782d0f854f342ac1"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -5001,8 +5001,8 @@
         "binding_path": "os\\gb\\char\\c\\char_to_lower",
         "binding_source": {
           "path": "docs/core_catalog/bindings/os.lm2",
-          "line": 2024,
-          "sha256": "b47fb95b2443590a958475a04e3f17e1b2cd4748589a04e14d2e9a4c1ab347bd"
+          "line": 2107,
+          "sha256": "adf86813ff91d4c7bcf0bbd9e61bcb14354fbaab1f5bbc0763c8abc2bd4f5306"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -5113,8 +5113,8 @@
         "binding_path": "code\\channel\\libcorrect\\uint\\x_to_int\\parity",
         "binding_source": {
           "path": "docs/core_catalog/bindings/code.lm2",
-          "line": 588,
-          "sha256": "a048fbcdbaf96bb04017eff8e0ecadaae0822de511136b5792d3bbcb766f3065"
+          "line": 590,
+          "sha256": "79897910ff572f6f0d8b4b7c748ef60026b3b43fbbcac6fa93df777b3c56ebad"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -5220,8 +5220,8 @@
         "binding_path": "net\\mqtt\\coremqtt\\ref_MQTTContext_t\\pContext_to_uint16_t\\MQTT_GetPacketId",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 29162,
-          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
+          "line": 29954,
+          "sha256": "e4d31a3f62a824adff06dbbbcbdf14d9e9d6ce9e4701a99d3d0a5e807f4a7fe5"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -5343,8 +5343,8 @@
         "binding_path": "math\\filter\\fixkalman\\ref_kalman16_t\\kf_to_ref_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16\\kalman_get_state_vector",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 1861,
-          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
+          "line": 1870,
+          "sha256": "c50410b154a5fc9e9c1f3a5cc610a7cc12b9f22202da497b782d0f854f342ac1"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -5486,9 +5486,9 @@
         },
         {
           "path": "docs/core_catalog/bindings/sensor.lm2",
-          "line": 462,
+          "line": 482,
           "note": "Authoritative grouped scalar adapter DATA and method body, including the scalar return type.",
-          "sha256": "7d7de325cc0ad3cfbe8521d2947c1a8383125e990e750d07c1f1799ba2e03034"
+          "sha256": "1cd1fb012c222038a8d7c92ac1d626f342ac6eda8c0eae0eb263cd4069a41ef6"
         }
       ],
       "selected_candidate": {
@@ -5498,8 +5498,8 @@
         "binding_path": "sensor\\fusion\\const_float\\degrees_to_float\\FusionDegreesToRadians",
         "binding_source": {
           "path": "docs/core_catalog/bindings/sensor.lm2",
-          "line": 462,
-          "sha256": "7d7de325cc0ad3cfbe8521d2947c1a8383125e990e750d07c1f1799ba2e03034"
+          "line": 482,
+          "sha256": "1cd1fb012c222038a8d7c92ac1d626f342ac6eda8c0eae0eb263cd4069a41ef6"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -5621,8 +5621,8 @@
         "binding_path": "net\\can\\libcanard\\const_uint64_t\\data_type_signature_to_uint16_t\\canard_v0_crc_seed_from_data_type_signature",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 1256,
-          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
+          "line": 1309,
+          "sha256": "e4d31a3f62a824adff06dbbbcbdf14d9e9d6ce9e4701a99d3d0a5e807f4a7fe5"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -5730,8 +5730,8 @@
         "binding_path": "net\\lwip\\u32_t_arguments\\netmask_to_u8_t\\ip4_addr_netmask_valid",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 25403,
-          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
+          "line": 26118,
+          "sha256": "e4d31a3f62a824adff06dbbbcbdf14d9e9d6ce9e4701a99d3d0a5e807f4a7fe5"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -5850,8 +5850,8 @@
         "binding_path": "net\\modbus\\nanomodbus\\mixed_const_uint8_t_ptr_uint32_t_ref_\\data_length_arg_to_uint16_t\\nmbs_crc_calc",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 26632,
-          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
+          "line": 27383,
+          "sha256": "e4d31a3f62a824adff06dbbbcbdf14d9e9d6ce9e4701a99d3d0a5e807f4a7fe5"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -5990,8 +5990,8 @@
         "binding_path": "control\\pid\\mixed_ref_PIDController_float_float\\pid_setpoint_measurement_to_float\\PIDController_Update",
         "binding_source": {
           "path": "docs/core_catalog/bindings/control.lm2",
-          "line": 27,
-          "sha256": "569ba352b94de60d637e4b82a1b82870638969ef2c8f1bb386c73fb1dac62222"
+          "line": 28,
+          "sha256": "f7aeed85b3c08bc9306f14d0ba6b0b98eb6099b73eb38e041b10303ebde2a7a8"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -6124,8 +6124,8 @@
         "binding_path": "text\\ryu\\mixed_double_ref_char\\f_result_to_int\\d2s_buffered_n",
         "binding_source": {
           "path": "docs/core_catalog/bindings/text.lm2",
-          "line": 8105,
-          "sha256": "d2c948d9d64e96cc2009df0ea63047cb96fc4df7fff9c5fbb04a7610558bdb7c"
+          "line": 8164,
+          "sha256": "1e88d12d91a9c4b75a8c0f5a0bb82df89df9d177af27f4b1684eadc262e8bdaa"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -6258,8 +6258,8 @@
         "binding_path": "os\\memory\\tlsf\\none\\empty_to_size_t\\tlsf_align_size",
         "binding_source": {
           "path": "docs/core_catalog/bindings/os.lm2",
-          "line": 5663,
-          "sha256": "b47fb95b2443590a958475a04e3f17e1b2cd4748589a04e14d2e9a4c1ab347bd"
+          "line": 5854,
+          "sha256": "adf86813ff91d4c7bcf0bbd9e61bcb14354fbaab1f5bbc0763c8abc2bd4f5306"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -6375,8 +6375,8 @@
         "binding_path": "db\\redis\\hiredis\\mixed_ref_sds_int_const_char_ptr_ptr_const_size_t_ptr\\target_argc_argv_argvlen_to_longlong\\redisFormatSdsCommandArgv",
         "binding_source": {
           "path": "docs/core_catalog/bindings/db.lm2",
-          "line": 18634,
-          "sha256": "0a311f3bbac95cb58f93608b6423caaad5d936a8dc308c261dfc7cdb9fccf780"
+          "line": 19052,
+          "sha256": "5a2760ea02691d0ad4533bc2a16eedd07de314173b7d3d24c4023b350f5784b8"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -6533,8 +6533,8 @@
         "binding_path": "document\\bson\\mongo_c_driver\\none\\empty_to_int\\bson_get_major_version",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 21084,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 21389,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -6626,8 +6626,8 @@
         "binding_path": "image\\scene\\cgltf\\cgltf_type_arguments\\type_to_cgltf_size\\cgltf_num_components",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 73529,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 72888,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -6739,8 +6739,8 @@
         "binding_path": "document\\markup\\ezxml\\mixed_ezxml_t_const_char_ptr\\xml_attr_to_const_char_ptr\\ezxml_attr",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 68295,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 69056,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -6860,8 +6860,8 @@
         "binding_path": "image\\scene\\fast_obj\\mixed_const_char_ptr_ref_const_fastObjCallbacks_ref_\\path_callbacks_user_data_to_ref_fastObjMesh\\fast_obj_read_with_callbacks",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 74178,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 73543,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -6992,8 +6992,8 @@
         "binding_path": "document\\markup\\gumbo\\ref_const_GumboStringPiece\\str1_str2_to_native_bool\\gumbo_string_equals",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 68659,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 69429,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -7114,8 +7114,8 @@
         "binding_path": "document\\config\\libyaml\\none\\empty_to_int\\yaml_get_max_nest_level",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 23419,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 23775,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -7232,8 +7232,8 @@
         "binding_path": "document\\markup\\md4c\\mixed_ref_const_MD_CHAR_MD_SIZE_ref_const_MD_PARSER_ref_\\text_size_parser_userdata_to_int\\md_parse",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 68786,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 69564,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -7401,8 +7401,8 @@
         "binding_path": "document\\pdf\\pdfgen\\ref_const_struct_pdf_doc\\pdf_to_float\\pdf_width",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 99941,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 99803,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -7511,8 +7511,8 @@
         "binding_path": "document\\config\\tomlc99\\ref_const_toml_array_t\\arr_to_int\\toml_array_nelem",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 24148,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 24534,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -7621,8 +7621,8 @@
         "binding_path": "document\\markup\\yxml\\mixed_ref_yxml_t_const_char_ptr\\xs_to_size_t\\yxml_symlen",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 68806,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 69584,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -7780,8 +7780,8 @@
         "binding_path": "ml\\embedding\\static_embeddings\\mixed_ref_const_lmx_embedding_table_const_uint32_t_ptr_size_t_int_ref_float_size_t\\table_ids_token_count_normalize_output_output_count_to_lmx_embedding_status\\lmx_static_embeddings_encode_ids",
         "binding_source": {
           "path": "docs/core_catalog/bindings/ml.lm2",
-          "line": 266,
-          "sha256": "bad0dba76f7f7617a6261d4196f1064d7c3d5f688d52fc626790c1bda1496bc7"
+          "line": 273,
+          "sha256": "34dd039f6a5c7a905fcbabfd88dcc7b186b19499c646b52f82aa4398a1472f2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -7950,8 +7950,8 @@
         "binding_path": "math\\linear\\cglm\\float\\t\\glmc_ease_quad_in",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 10099,
-          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
+          "line": 9889,
+          "sha256": "c50410b154a5fc9e9c1f3a5cc610a7cc12b9f22202da497b782d0f854f342ac1"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -8057,8 +8057,8 @@
         "binding_path": "image\\code\\qrcodegen\\const_char_ptr\\text_to_native_bool\\qrcodegen_isNumeric",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 1800,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 1811,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -8167,8 +8167,8 @@
         "binding_path": "image\\code\\quirc\\ref_const_struct_quirc\\q_to_int\\quirc_count",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 2179,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 2192,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -8295,8 +8295,8 @@
         "binding_path": "text\\tiny_regex_c\\mixed_const_char_ptr_const_char_ptr_ref_int\\pattern_text_matchlength_to_int\\re_match",
         "binding_source": {
           "path": "docs/core_catalog/bindings/text.lm2",
-          "line": 9515,
-          "sha256": "d2c948d9d64e96cc2009df0ea63047cb96fc4df7fff9c5fbb04a7610558bdb7c"
+          "line": 9598,
+          "sha256": "1e88d12d91a9c4b75a8c0f5a0bb82df89df9d177af27f4b1684eadc262e8bdaa"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -8418,8 +8418,8 @@
         "binding_path": "ui\\tinyfiledialogs\\const_char_ptr\\aIntVariableName_to_int\\tinyfd_getGlobalInt",
         "binding_source": {
           "path": "docs/core_catalog/bindings/ui.lm2",
-          "line": 13677,
-          "sha256": "b4dfc8519c1fdc4316603a97026f696f4632cb8875e6f26d244e9110124c06d6"
+          "line": 13738,
+          "sha256": "15a52c770da2dbd5d36b0911b083ce8424bc63e7db72c8796958c73a0175b0c8"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -8540,8 +8540,8 @@
         "binding_path": "os\\path\\whereami\\mixed_ref_char_int_ref_int\\out_capacity_dirname_length_to_int\\wai_getExecutablePath",
         "binding_source": {
           "path": "docs/core_catalog/bindings/os.lm2",
-          "line": 6603,
-          "sha256": "b47fb95b2443590a958475a04e3f17e1b2cd4748589a04e14d2e9a4c1ab347bd"
+          "line": 6821,
+          "sha256": "adf86813ff91d4c7bcf0bbd9e61bcb14354fbaab1f5bbc0763c8abc2bd4f5306"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -8679,8 +8679,8 @@
         "binding_path": "ml\\genann\\mixed_ref_const_genann_double\\ann_a_to_double\\genann_act_linear",
         "binding_source": {
           "path": "docs/core_catalog/bindings/ml.lm2",
-          "line": 312,
-          "sha256": "bad0dba76f7f7617a6261d4196f1064d7c3d5f688d52fc626790c1bda1496bc7"
+          "line": 318,
+          "sha256": "34dd039f6a5c7a905fcbabfd88dcc7b186b19499c646b52f82aa4398a1472f2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -8863,8 +8863,8 @@
         "binding_path": "geo\\geodesic\\mixed_ref_const_struct_geod_geodesic_double_double_double_double_ref_567f1db4c18e\\g_lat1_lon1_lat2_lon2_ps12_pazi1_pazi2_pm12_pM12_pM21_pS12_to_double_GEOD_DLL\\geod_geninverse",
         "binding_source": {
           "path": "docs/core_catalog/bindings/geo.lm2",
-          "line": 2154,
-          "sha256": "1c46f739bc7c22c969806be41642421328edfca609f4387e2cbe7988b312d30d"
+          "line": 2169,
+          "sha256": "a7f1558e967490954911c20019b57c7a51ae96357cc662fbc850cee5deba9c1d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -9078,7 +9078,7 @@
         "binding_source": {
           "path": "docs/core_catalog/bindings/geo.lm2",
           "line": 2805,
-          "sha256": "1c46f739bc7c22c969806be41642421328edfca609f4387e2cbe7988b312d30d"
+          "sha256": "a7f1558e967490954911c20019b57c7a51ae96357cc662fbc850cee5deba9c1d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -9181,8 +9181,8 @@
         "binding_path": "geo\\minmea\\ref_const_struct_minmea_float\\f_to_float\\minmea_tofloat",
         "binding_source": {
           "path": "docs/core_catalog/bindings/geo.lm2",
-          "line": 4020,
-          "sha256": "1c46f739bc7c22c969806be41642421328edfca609f4387e2cbe7988b312d30d"
+          "line": 4021,
+          "sha256": "a7f1558e967490954911c20019b57c7a51ae96357cc662fbc850cee5deba9c1d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -9300,8 +9300,8 @@
         "binding_path": "geo\\rtree\\ref_const_struct_rtree\\tr_to_size_t\\rtree_count",
         "binding_source": {
           "path": "docs/core_catalog/bindings/geo.lm2",
-          "line": 4346,
-          "sha256": "1c46f739bc7c22c969806be41642421328edfca609f4387e2cbe7988b312d30d"
+          "line": 4369,
+          "sha256": "a7f1558e967490954911c20019b57c7a51ae96357cc662fbc850cee5deba9c1d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -9406,8 +9406,8 @@
         "binding_path": "geo\\shapelib\\const_DBFHandle_arguments\\psDBF_to_int\\DBFGetFieldCount",
         "binding_source": {
           "path": "docs/core_catalog/bindings/geo.lm2",
-          "line": 4615,
-          "sha256": "1c46f739bc7c22c969806be41642421328edfca609f4387e2cbe7988b312d30d"
+          "line": 4670,
+          "sha256": "a7f1558e967490954911c20019b57c7a51ae96357cc662fbc850cee5deba9c1d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -9516,8 +9516,8 @@
         "binding_path": "image\\gifdec\\mixed_ref_gd_GIF_uint8_t_array_3_parameter\\gif_color_to_int\\gd_is_bgcolor",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 2594,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 2622,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -9661,8 +9661,8 @@
         "binding_path": "image\\libspng\\mixed_ref_spng_ctx_int_ref_size_t\\ctx_fmt_len_to_int\\spng_decoded_image_size",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 67232,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 66532,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -9790,8 +9790,8 @@
         "binding_path": "image\\lodepng\\ref_const_LodePNGColorMode\\info_to_uint\\lodepng_get_bpp",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 72145,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 71510,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -9905,8 +9905,8 @@
         "binding_path": "ui\\microui\\mixed_ref_mu_Context_mu_Rect\\ctx_r_to_int\\mu_check_clip",
         "binding_source": {
           "path": "docs/core_catalog/bindings/ui.lm2",
-          "line": 427,
-          "sha256": "b4dfc8519c1fdc4316603a97026f696f4632cb8875e6f26d244e9110124c06d6"
+          "line": 413,
+          "sha256": "15a52c770da2dbd5d36b0911b083ce8424bc63e7db72c8796958c73a0175b0c8"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -10066,8 +10066,8 @@
         "binding_path": "image\\msf_gif\\mixed_ref_MsfGifState_int_int\\handle_width_height_to_int\\msf_gif_begin",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 72407,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 71780,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -10197,8 +10197,8 @@
         "binding_path": "image\\nanojpeg\\none\\empty_to_int\\njGetWidth",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 72551,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 71924,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -10289,8 +10289,8 @@
         "binding_path": "ui\\nuklear\\const_char_ptr\\str_to_int\\nk_strlen",
         "binding_source": {
           "path": "docs/core_catalog/bindings/ui.lm2",
-          "line": 959,
-          "sha256": "b4dfc8519c1fdc4316603a97026f696f4632cb8875e6f26d244e9110124c06d6"
+          "line": 969,
+          "sha256": "15a52c770da2dbd5d36b0911b083ce8424bc63e7db72c8796958c73a0175b0c8"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -10407,8 +10407,8 @@
         "binding_path": "image\\olive\\mixed_Olivec_Canvas_int_int\\oc_x_y_to_native_bool\\olivec_in_bounds",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 72664,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 72042,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -10551,8 +10551,8 @@
         "binding_path": "image\\qoi\\mixed_const_void_ptr_int_ref_qoi_desc_int\\data_size_desc_channels_to_ref_\\qoi_decode",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 73193,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 72494,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -10695,8 +10695,8 @@
         "binding_path": "image\\gpu\\sokol\\none\\empty_to_int\\sargs_num_args",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 58175,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 56729,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -10818,8 +10818,8 @@
         "binding_path": "image\\tjpgdec\\mixed_ref_JDEC_jd_prepare_infunc_callback_ref__size_t_ref_\\jd_infunc_pool_sz_pool_dev_to_JRESULT\\jd_prepare",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 82596,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 81930,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -10985,8 +10985,8 @@
         "binding_path": "image\\tpng\\mixed_const_uint8_t_ptr_uint32_t_ref_uint32_t_ref_uint32_t\\rawData_rawSize_w_h_to_ref_uint8_t\\tpng_get_rgba",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 82618,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 81951,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -11124,8 +11124,8 @@
         "binding_path": "net\\http\\llhttp\\ref_llhttp_t\\parser_to_uint8_t\\llhttp_get_http_major",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 18539,
-          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
+          "line": 19134,
+          "sha256": "e4d31a3f62a824adff06dbbbcbdf14d9e9d6ce9e4701a99d3d0a5e807f4a7fe5"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -11251,8 +11251,8 @@
         "binding_path": "ml\\kann\\ref_const_kad_node_t\\p_to_int\\kad_len",
         "binding_source": {
           "path": "docs/core_catalog/bindings/ml.lm2",
-          "line": 1590,
-          "sha256": "bad0dba76f7f7617a6261d4196f1064d7c3d5f688d52fc626790c1bda1496bc7"
+          "line": 1558,
+          "sha256": "34dd039f6a5c7a905fcbabfd88dcc7b186b19499c646b52f82aa4398a1472f2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -11359,8 +11359,8 @@
         "binding_path": "image\\barcode\\libdmtx\\ref_const_DmtxVector2\\v_to_double\\dmtxVector2Mag",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 1175,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 1162,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -11512,8 +11512,8 @@
         "binding_path": "math\\optimize\\liblbfgs\\mixed_int_ref_lbfgsfloatval_t_ref_lbfgsfloatval_t_lbfgs_evaluate_t_l_c0b979e984c4\\n_x_ptr_fx_proc_evaluate_proc_progress_instance_param\\lbfgs",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 37410,
-          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
+          "line": 37566,
+          "sha256": "c50410b154a5fc9e9c1f3a5cc610a7cc12b9f22202da497b782d0f854f342ac1"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -11681,8 +11681,8 @@
         "binding_path": "image\\tiff\\libtiff\\int\\arg1_to_double\\LogL10toY",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 80054,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 79387,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -11794,8 +11794,8 @@
         "binding_path": "document\\sheet\\libxls\\mixed_const_WORD_WORD\\color_def_to_DWORD\\xls_getColor",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 105156,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 105126,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -11919,8 +11919,8 @@
         "binding_path": "document\\matrix\\matio\\mixed_int_const_int_ptr_const_int_ptr\\rank_dims_subs_to_EXTERN_int\\Mat_CalcSingleSubscript",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 69390,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 70212,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -12047,8 +12047,8 @@
         "binding_path": "text\\regex\\pcre2\\ref_pcre2_match_data_8\\arg1_to_uint32_t\\pcre2_get_ovector_count_8",
         "binding_source": {
           "path": "docs/core_catalog/bindings/text.lm2",
-          "line": 7296,
-          "sha256": "d2c948d9d64e96cc2009df0ea63047cb96fc4df7fff9c5fbb04a7610558bdb7c"
+          "line": 7341,
+          "sha256": "1e88d12d91a9c4b75a8c0f5a0bb82df89df9d177af27f4b1684eadc262e8bdaa"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -12161,8 +12161,8 @@
         "binding_path": "audio\\TinySoundFont\\mixed_const_void_ptr_int\\buffer_size_to_ref_TMLDEF_tml_message\\tml_load_memory",
         "binding_source": {
           "path": "docs/core_catalog/bindings/audio.lm2",
-          "line": 166,
-          "sha256": "25617f6fec11e642d7120262afa5e27e8b2133b43728c285a9b8b05140cbbacd"
+          "line": 190,
+          "sha256": "3441c66aa361fae92fa671c404766ff9d0a1d0785aaa8f7b1b746e0d43126703"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -12292,8 +12292,8 @@
         "binding_path": "audio\\dr_flac\\mixed_ref_drflac_drflac_uint64\\pFlac_pcmFrameIndex_to_drflac_bool32\\drflac_seek_to_pcm_frame",
         "binding_source": {
           "path": "docs/core_catalog/bindings/audio.lm2",
-          "line": 2090,
-          "sha256": "25617f6fec11e642d7120262afa5e27e8b2133b43728c285a9b8b05140cbbacd"
+          "line": 2142,
+          "sha256": "3441c66aa361fae92fa671c404766ff9d0a1d0785aaa8f7b1b746e0d43126703"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -12430,8 +12430,8 @@
         "binding_path": "audio\\dr_mp3\\mixed_ref_drmp3dec_ref_const_drmp3_uint8_int_ref__ref_drmp3dec_frame_info\\dec_mp3_mp3_bytes_pcm_info_to_int\\drmp3dec_decode_frame",
         "binding_source": {
           "path": "docs/core_catalog/bindings/audio.lm2",
-          "line": 2802,
-          "sha256": "25617f6fec11e642d7120262afa5e27e8b2133b43728c285a9b8b05140cbbacd"
+          "line": 2881,
+          "sha256": "3441c66aa361fae92fa671c404766ff9d0a1d0785aaa8f7b1b746e0d43126703"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -12573,8 +12573,8 @@
         "binding_path": "audio\\dr_wav\\ref_const_drwav_uint8\\data_to_drwav_int16\\drwav_bytes_to_s16",
         "binding_source": {
           "path": "docs/core_catalog/bindings/audio.lm2",
-          "line": 4504,
-          "sha256": "25617f6fec11e642d7120262afa5e27e8b2133b43728c285a9b8b05140cbbacd"
+          "line": 4606,
+          "sha256": "3441c66aa361fae92fa671c404766ff9d0a1d0785aaa8f7b1b746e0d43126703"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -12685,8 +12685,8 @@
         "binding_path": "video\\h264bsd\\u32_arguments\\value_length\\h264bsdCountLeadingZeros",
         "binding_source": {
           "path": "docs/core_catalog/bindings/video.lm2",
-          "line": 2068,
-          "sha256": "81cab5eaddd3eb8e475a6a50a753eeefd8f08544920850d281e9f1e28e190c8c"
+          "line": 2022,
+          "sha256": "c47a5e8ecf9b07a6f948f13f311ed46f1890f770f6be2b4259095563dc6bd65c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -12872,8 +12872,8 @@
         "binding_path": "image\\jo_gif\\mixed_const_char_ptr_short_short_short_int\\filename_width_height_repeat_palSize_to_jo_gif_t\\jo_gif_start",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 66551,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 65828,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -13050,8 +13050,8 @@
         "binding_path": "audio\\jo_mp1\\mixed_const_void_ptr_int_ref_ref_short_ref_int_ref_int_ref_int\\input_inputSize_output_outputSize_hz_channels_to_native_bool\\jo_read_mp1",
         "binding_source": {
           "path": "docs/core_catalog/bindings/audio.lm2",
-          "line": 40265,
-          "sha256": "25617f6fec11e642d7120262afa5e27e8b2133b43728c285a9b8b05140cbbacd"
+          "line": 40557,
+          "sha256": "3441c66aa361fae92fa671c404766ff9d0a1d0785aaa8f7b1b746e0d43126703"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -13259,8 +13259,8 @@
         "binding_path": "video\\jo_mpeg\\mixed_ref_FILE_const_uchar_ptr_int_int_int\\fp_rgbx_width_height_fps_to_void\\jo_write_mpeg",
         "binding_source": {
           "path": "docs/core_catalog/bindings/video.lm2",
-          "line": 2317,
-          "sha256": "81cab5eaddd3eb8e475a6a50a753eeefd8f08544920850d281e9f1e28e190c8c"
+          "line": 2279,
+          "sha256": "c47a5e8ecf9b07a6f948f13f311ed46f1890f770f6be2b4259095563dc6bd65c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -13410,8 +13410,8 @@
         "binding_path": "image\\libwebp\\none\\empty_to_int\\WebPGetDecoderVersion",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 70417,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 69777,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -13515,8 +13515,8 @@
         "binding_path": "audio\\miniaudio\\float\\gain\\ma_volume_db_to_linear",
         "binding_source": {
           "path": "docs/core_catalog/bindings/audio.lm2",
-          "line": 40289,
-          "sha256": "25617f6fec11e642d7120262afa5e27e8b2133b43728c285a9b8b05140cbbacd"
+          "line": 40581,
+          "sha256": "3441c66aa361fae92fa671c404766ff9d0a1d0785aaa8f7b1b746e0d43126703"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -13665,8 +13665,8 @@
         "binding_path": "video\\minih264\\mixed_ref_const_H264E_create_param_t_ref_int_ref_int\\param_sizeof_persist_sizeof_scratch_to_int\\H264E_sizeof",
         "binding_source": {
           "path": "docs/core_catalog/bindings/video.lm2",
-          "line": 2441,
-          "sha256": "81cab5eaddd3eb8e475a6a50a753eeefd8f08544920850d281e9f1e28e190c8c"
+          "line": 2411,
+          "sha256": "c47a5e8ecf9b07a6f948f13f311ed46f1890f770f6be2b4259095563dc6bd65c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -13805,8 +13805,8 @@
         "binding_path": "audio\\minimp3\\mixed_const_uint8_t_ptr_size_t\\buf_buf_size_to_int\\mp3dec_detect_buf",
         "binding_source": {
           "path": "docs/core_catalog/bindings/audio.lm2",
-          "line": 56304,
-          "sha256": "25617f6fec11e642d7120262afa5e27e8b2133b43728c285a9b8b05140cbbacd"
+          "line": 56854,
+          "sha256": "3441c66aa361fae92fa671c404766ff9d0a1d0785aaa8f7b1b746e0d43126703"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -13930,8 +13930,8 @@
         "binding_path": "video\\nestegg\\mixed_const_uchar_ptr_size_t\\buffer_length_to_int\\nestegg_sniff_webm",
         "binding_source": {
           "path": "docs/core_catalog/bindings/video.lm2",
-          "line": 2472,
-          "sha256": "81cab5eaddd3eb8e475a6a50a753eeefd8f08544920850d281e9f1e28e190c8c"
+          "line": 2442,
+          "sha256": "c47a5e8ecf9b07a6f948f13f311ed46f1890f770f6be2b4259095563dc6bd65c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -14052,8 +14052,8 @@
         "binding_path": "video\\pl_mpeg\\ref_plm_buffer_t\\self_to_size_t\\plm_buffer_get_remaining",
         "binding_source": {
           "path": "docs/core_catalog/bindings/video.lm2",
-          "line": 3824,
-          "sha256": "81cab5eaddd3eb8e475a6a50a753eeefd8f08544920850d281e9f1e28e190c8c"
+          "line": 3830,
+          "sha256": "c47a5e8ecf9b07a6f948f13f311ed46f1890f770f6be2b4259095563dc6bd65c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -14177,8 +14177,8 @@
         "binding_path": "ml\\afan_neural_network\\double\\output_expected_output\\compute_error",
         "binding_source": {
           "path": "docs/core_catalog/bindings/ml.lm2",
-          "line": 60,
-          "sha256": "bad0dba76f7f7617a6261d4196f1064d7c3d5f688d52fc626790c1bda1496bc7"
+          "line": 65,
+          "sha256": "34dd039f6a5c7a905fcbabfd88dcc7b186b19499c646b52f82aa4398a1472f2d"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -14333,8 +14333,8 @@
         "binding_path": "ml\\tinn\\mixed_Tinn_const_float_ptr_const_float_ptr_float\\arg1_in_tg_rate_to_float\\xttrain",
         "binding_source": {
           "path": "docs/core_catalog/bindings/ml.lm2",
-          "line": 7760,
-          "sha256": "bad0dba76f7f7617a6261d4196f1064d7c3d5f688d52fc626790c1bda1496bc7"
+          "line": 7723,
+          "sha256": "34dd039f6a5c7a905fcbabfd88dcc7b186b19499c646b52f82aa4398a1472f2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -14471,8 +14471,8 @@
         "binding_path": "document\\css\\libcss\\const_int\\a_to_css_fixed\\css_int_to_fixed",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 24493,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 24891,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -14573,8 +14573,8 @@
         "binding_path": "document\\dom\\libdom\\ref_const_dom_string\\str_to_size_t\\dom_string_byte_length",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 36621,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 37235,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -14707,8 +14707,8 @@
         "binding_path": "document\\html\\libhubbub\\ref_hubbub_parser\\parser_to_hubbub_error\\hubbub_parser_completed",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 62386,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 62991,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -14837,8 +14837,8 @@
         "binding_path": "image\\libnsbmp\\mixed_ref_ico_collection_uint16_t_uint16_t\\ico_width_height_to_ref_bmp_image\\ico_find",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 66717,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 66001,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -14979,8 +14979,8 @@
         "binding_path": "image\\libnsgif\\mixed_ref_const_nsgif_t_uint32_t_uint32_t_array_NSGIF_MAX_COLOURS_ref_size_t\\gif_frame_table_entries_to_native_bool\\nsgif_local_palette",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 66851,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 66137,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -15119,8 +15119,8 @@
         "binding_path": "text\\unicode\\libparserutils\\mixed_const_char_ptr_size_t\\alias_len_to_uint16_t\\parserutils_charset_mibenum_from_name",
         "binding_source": {
           "path": "docs/core_catalog/bindings/text.lm2",
-          "line": 10027,
-          "sha256": "d2c948d9d64e96cc2009df0ea63047cb96fc4df7fff9c5fbb04a7610558bdb7c"
+          "line": 10134,
+          "sha256": "1e88d12d91a9c4b75a8c0f5a0bb82df89df9d177af27f4b1684eadc262e8bdaa"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -15292,8 +15292,8 @@
         "binding_path": "image\\svg\\libsvgtiny\\mixed_ref_struct_svgtiny_diagram_const_char_ptr_size_t_const_char_ptr_int_int\\diagram_buffer_size_url_width_height_to_svgtiny_code\\svgtiny_parse",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 79689,
-          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
+          "line": 78973,
+          "sha256": "e2b7e54fdd673ca98814bb45af545f52eb0fcce0dd2d4343aa3587e77291403a"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -15484,8 +15484,8 @@
         "binding_path": "text\\libwapcaplet\\mixed_const_char_ptr_size_t_ref_ref_lwc_string\\s_slen_ret_to_lwc_error\\lwc_intern_string",
         "binding_source": {
           "path": "docs/core_catalog/bindings/text.lm2",
-          "line": 3900,
-          "sha256": "d2c948d9d64e96cc2009df0ea63047cb96fc4df7fff9c5fbb04a7610558bdb7c"
+          "line": 3846,
+          "sha256": "1e88d12d91a9c4b75a8c0f5a0bb82df89df9d177af27f4b1684eadc262e8bdaa"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -15645,8 +15645,8 @@
         "binding_path": "net\\dns\\cares\\mixed_int_const_char_ptr_ref_\\af_src_dst\\ares_inet_pton",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 6023,
-          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
+          "line": 6240,
+          "sha256": "e4d31a3f62a824adff06dbbbcbdf14d9e9d6ce9e4701a99d3d0a5e807f4a7fe5"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -15776,8 +15776,8 @@
         "binding_path": "net\\event\\libevent\\ref_const_struct_evbuffer\\buf_to_size_t\\evbuffer_get_length",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 15246,
-          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
+          "line": 15701,
+          "sha256": "e4d31a3f62a824adff06dbbbcbdf14d9e9d6ce9e4701a99d3d0a5e807f4a7fe5"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -15887,8 +15887,8 @@
         "binding_path": "net\\discovery\\mdns\\const_void_ptr\\data_to_uint16_t\\mdns_ntohs",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 4359,
-          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
+          "line": 4501,
+          "sha256": "e4d31a3f62a824adff06dbbbcbdf14d9e9d6ce9e4701a99d3d0a5e807f4a7fe5"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -16026,8 +16026,8 @@
         "binding_path": "ml\\nnabla\\nnabla_c_runtime\\none\\empty_to_const_int\\rt_nnb_version",
         "binding_source": {
           "path": "docs/core_catalog/bindings/ml.lm2",
-          "line": 2315,
-          "sha256": "bad0dba76f7f7617a6261d4196f1064d7c3d5f688d52fc626790c1bda1496bc7"
+          "line": 2305,
+          "sha256": "34dd039f6a5c7a905fcbabfd88dcc7b186b19499c646b52f82aa4398a1472f2d"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -16139,8 +16139,8 @@
         "binding_path": "ml\\nnom\\ref_nnom_3d_shape_t\\s_to_size_t\\shape_size",
         "binding_source": {
           "path": "docs/core_catalog/bindings/ml.lm2",
-          "line": 6737,
-          "sha256": "bad0dba76f7f7617a6261d4196f1064d7c3d5f688d52fc626790c1bda1496bc7"
+          "line": 6664,
+          "sha256": "34dd039f6a5c7a905fcbabfd88dcc7b186b19499c646b52f82aa4398a1472f2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -16262,8 +16262,8 @@
         "binding_path": "math\\fit\\cminpack\\mixed_int_const_double_ptr\\nx_to_double\\enorm",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 2565,
-          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
+          "line": 2529,
+          "sha256": "c50410b154a5fc9e9c1f3a5cc610a7cc12b9f22202da497b782d0f854f342ac1"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -16384,8 +16384,8 @@
         "binding_path": "number\\float\\fp16\\uint16_t\\encoded_to_float\\lmx_fp16_ieee_to_float",
         "binding_source": {
           "path": "docs/core_catalog/bindings/number.lm2",
-          "line": 13076,
-          "sha256": "a0d367e12b6e71e14fc1b52ecac8b230c28f997a494bec3eb78d8e0530ceb689"
+          "line": 13221,
+          "sha256": "971b4a853d2d6bf236d318d78d19d393662d7e04e714466c403d0705a96e4b9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -16491,8 +16491,8 @@
         "binding_path": "number\\bigint\\imath\\mp_int_arguments\\z_to_int\\mp_int_compare_zero",
         "binding_source": {
           "path": "docs/core_catalog/bindings/number.lm2",
-          "line": 1168,
-          "sha256": "a0d367e12b6e71e14fc1b52ecac8b230c28f997a494bec3eb78d8e0530ceb689"
+          "line": 1136,
+          "sha256": "971b4a853d2d6bf236d318d78d19d393662d7e04e714466c403d0705a96e4b9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -16609,8 +16609,8 @@
         "binding_path": "number\\real\\libbf\\ref_const_bf_t\\ab_to_int\\cmp",
         "binding_source": {
           "path": "docs/core_catalog/bindings/number.lm2",
-          "line": 17670,
-          "sha256": "a0d367e12b6e71e14fc1b52ecac8b230c28f997a494bec3eb78d8e0530ceb689"
+          "line": 17842,
+          "sha256": "971b4a853d2d6bf236d318d78d19d393662d7e04e714466c403d0705a96e4b9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -16734,8 +16734,8 @@
         "binding_path": "number\\fixed\\libfixmath\\fix16_t_arguments\\a_to_float\\fix16_to_float",
         "binding_source": {
           "path": "docs/core_catalog/bindings/number.lm2",
-          "line": 12486,
-          "sha256": "a0d367e12b6e71e14fc1b52ecac8b230c28f997a494bec3eb78d8e0530ceb689"
+          "line": 12631,
+          "sha256": "971b4a853d2d6bf236d318d78d19d393662d7e04e714466c403d0705a96e4b9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -16851,8 +16851,8 @@
         "binding_path": "math\\linear\\libfixmatrix\\ref_const_v2d\\ab_to_fix16_t\\v2d_dot",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 33738,
-          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
+          "line": 33585,
+          "sha256": "c50410b154a5fc9e9c1f3a5cc610a7cc12b9f22202da497b782d0f854f342ac1"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -16979,8 +16979,8 @@
         "binding_path": "number\\real\\libtomfloat\\ref_mp_float\\ab_to_int\\mpf_cmp",
         "binding_source": {
           "path": "docs/core_catalog/bindings/number.lm2",
-          "line": 18349,
-          "sha256": "a0d367e12b6e71e14fc1b52ecac8b230c28f997a494bec3eb78d8e0530ceb689"
+          "line": 18534,
+          "sha256": "971b4a853d2d6bf236d318d78d19d393662d7e04e714466c403d0705a96e4b9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -17095,8 +17095,8 @@
         "binding_path": "random\\pcg_c\\uint32_t\\state\\pcg_output_rxs_m_xs_32_32",
         "binding_source": {
           "path": "docs/core_catalog/bindings/random.lm2",
-          "line": 2591,
-          "sha256": "09c041c8935a3ad97124b3a65478da36afb3966f08b0534ca5a155e9a53f42fc"
+          "line": 2634,
+          "sha256": "8252308697db43d62d6b823ab793f344950aeb69f4354c79af16c99b83193e80"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -17209,8 +17209,8 @@
         "binding_path": "math\\transform\\pffft\\int\\N\\pffft_next_power_of_two",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 40241,
-          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
+          "line": 40378,
+          "sha256": "c50410b154a5fc9e9c1f3a5cc610a7cc12b9f22202da497b782d0f854f342ac1"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -17320,8 +17320,8 @@
         "binding_path": "number\\float\\softfloat\\float32_t_arguments\\arg1_arg2_to_native_bool\\f32_eq",
         "binding_source": {
           "path": "docs/core_catalog/bindings/number.lm2",
-          "line": 13656,
-          "sha256": "a0d367e12b6e71e14fc1b52ecac8b230c28f997a494bec3eb78d8e0530ceb689"
+          "line": 13795,
+          "sha256": "971b4a853d2d6bf236d318d78d19d393662d7e04e714466c403d0705a96e4b9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -17441,8 +17441,8 @@
         "binding_path": "orbit\\sgp4\\double\\jdut1\\gstime",
         "binding_source": {
           "path": "docs/core_catalog/bindings/orbit.lm2",
-          "line": 33,
-          "sha256": "49bbb2dc1fcea0360f40bcd12e5d4f228599f111182c00aa8f0922e3e0f4ee94"
+          "line": 37,
+          "sha256": "2ab5471d949ec3fb7a998d0ec371f52ddab4a6a50ec09a556daf452d39723068"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -17553,8 +17553,8 @@
         "binding_path": "document\\pdf\\pdfio\\ref_pdfio_array_t\\a_to_size_t\\pdfioArrayGetSize",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 102094,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 101951,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -17679,8 +17679,8 @@
         "binding_path": "seq\\apr\\ref_apr_hash_t\\ht_to_uint\\hash_count",
         "binding_source": {
           "path": "docs/core_catalog/bindings/seq.lm2",
-          "line": 659,
-          "sha256": "529a59d65cbd3cddb37cc394a4ff46894a74f116dea8687deb9881c81de82915"
+          "line": 673,
+          "sha256": "da4d7ebcf0beb6f06a4f23d1a391468651a4baf82c8a50bc194642ddf3a07d8f"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -17791,8 +17791,8 @@
         "binding_path": "document\\binary\\apr_util\\int\\len\\base64_encode_len",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 569,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 577,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -17909,8 +17909,8 @@
         "binding_path": "math\\sdl\\double\\x\\sqrt",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 37575,
-          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
+          "line": 37733,
+          "sha256": "c50410b154a5fc9e9c1f3a5cc610a7cc12b9f22202da497b782d0f854f342ac1"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -18041,8 +18041,8 @@
         "binding_path": "db\\sql\\postgresql_libpq\\mixed_const_char_ptr_int\\s_encoding_to_int\\PQmblen",
         "binding_source": {
           "path": "docs/core_catalog/bindings/db.lm2",
-          "line": 22075,
-          "sha256": "0a311f3bbac95cb58f93608b6423caaad5d936a8dc308c261dfc7cdb9fccf780"
+          "line": 22672,
+          "sha256": "5a2760ea02691d0ad4533bc2a16eedd07de314173b7d3d24c4023b350f5784b8"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -18166,7 +18166,7 @@
         "binding_source": {
           "path": "docs/core_catalog/bindings/astro.lm2",
           "line": 12,
-          "sha256": "e4869ce0d032264568ac8c4d2a14adef092a3d265bce4bf46d4dbb040aa9bd5a"
+          "sha256": "a200fcedcd0f042a5db258c144cd2c6d7490da8d08c24e0a3db1e4c4204a56fe"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -18297,8 +18297,8 @@
         "binding_path": "math\\ode\\liblsoda\\mixed_ref_struct_lsoda_context_t_ref_double_ref_double_double\\ctx_y_t_tout_to_int\\lsoda",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 37232,
-          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
+          "line": 37377,
+          "sha256": "c50410b154a5fc9e9c1f3a5cc610a7cc12b9f22202da497b782d0f854f342ac1"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -18453,8 +18453,8 @@
         "binding_path": "document\\hdf5\\hdf5\\hid_t_arguments\\space_id_to_hssize_t\\H5Sget_simple_extent_npoints",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 42796,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 43812,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -18566,8 +18566,8 @@
         "binding_path": "document\\xml\\libxml2\\ref_const_xmlChar\\str_to_int\\xmlStrlen",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 117800,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 117707,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -18696,8 +18696,8 @@
         "binding_path": "document\\netcdf\\netcdf\\mixed_int_const_char_ptr_ref_int\\ncid_name_varidp\\nc_inq_varid",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 71596,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 72379,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -18851,8 +18851,8 @@
         "binding_path": "document\\netcdf\\pnetcdf\\mixed_int_const_char_ptr_ref_int\\ncid_name_varidp\\ncmpi_inq_varid",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 80121,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 80522,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -18998,8 +18998,8 @@
         "binding_path": "db\\sql\\vector\\sqlite_vec\\mixed_ref_sqlite3_ref_ref_char_ref_const_sqlite3_api_routines\\db_pzErrMsg_pApi_to_int\\sqlite3_vec_init",
         "binding_source": {
           "path": "docs/core_catalog/bindings/db.lm2",
-          "line": 31300,
-          "sha256": "0a311f3bbac95cb58f93608b6423caaad5d936a8dc308c261dfc7cdb9fccf780"
+          "line": 32082,
+          "sha256": "5a2760ea02691d0ad4533bc2a16eedd07de314173b7d3d24c4023b350f5784b8"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -19161,8 +19161,8 @@
         "binding_path": "fs\\fatfs\\mixed_ref_FIL_ref__UINT_ref_UINT\\fp_buff_btr_br_to_FRESULT\\f_read",
         "binding_source": {
           "path": "docs/core_catalog/bindings/fs.lm2",
-          "line": 1675,
-          "sha256": "1320cfe4190f4f560d361f28b14aeb517991fcc7e5a0aa152b963862b5725ee9"
+          "line": 1733,
+          "sha256": "5389fba7a88ba506a2864288d6490a349b27b5f4e80c31e131b46167e0d831e3"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -19346,8 +19346,8 @@
         "binding_path": "db\\flash\\flashdb\\mixed_uint32_t_const_void_ptr_size_t\\crc_buf_size\\fdb_calc_crc32",
         "binding_source": {
           "path": "docs/core_catalog/bindings/db.lm2",
-          "line": 16188,
-          "sha256": "0a311f3bbac95cb58f93608b6423caaad5d936a8dc308c261dfc7cdb9fccf780"
+          "line": 16541,
+          "sha256": "5a2760ea02691d0ad4533bc2a16eedd07de314173b7d3d24c4023b350f5784b8"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -19489,8 +19489,8 @@
         "binding_path": "archive\\heatshrink\\ref_heatshrink_decoder\\hsd_to_HSD_finish_res\\heatshrink_decoder_finish",
         "binding_source": {
           "path": "docs/core_catalog/bindings/archive.lm2",
-          "line": 194,
-          "sha256": "6c460ff8727e50c650e3a53e39bc090091b8a45b6aa3432dd957546819a0c474"
+          "line": 209,
+          "sha256": "db7cb4f7eda82ed0e3327f4e1a74fa24cac0abad9280fd02249f908b32a45689"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -19631,8 +19631,8 @@
         "binding_path": "fs\\littlefs\\mixed_uint32_t_const_void_ptr_size_t\\crc_buffer_size\\lfs_crc",
         "binding_source": {
           "path": "docs/core_catalog/bindings/fs.lm2",
-          "line": 2987,
-          "sha256": "1320cfe4190f4f560d361f28b14aeb517991fcc7e5a0aa152b963862b5725ee9"
+          "line": 3084,
+          "sha256": "5389fba7a88ba506a2864288d6490a349b27b5f4e80c31e131b46167e0d831e3"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -19785,8 +19785,8 @@
         "binding_path": "document\\binary\\qcbor\\mixed_ref_QCBORDecodeContext_ref_const_QCBORItem_uint32_t\\pCtx_pItem_uIndex_to_uint64_t\\QCBORDecode_GetNthTag",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 10547,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 10692,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -19947,8 +19947,8 @@
         "binding_path": "fs\\spiffs\\mixed_ref_spiffs_spiffs_file_ref__s32_t\\fs_fh_buf_len_to_s32_t\\SPIFFS_read",
         "binding_source": {
           "path": "docs/core_catalog/bindings/fs.lm2",
-          "line": 4064,
-          "sha256": "1320cfe4190f4f560d361f28b14aeb517991fcc7e5a0aa152b963862b5725ee9"
+          "line": 4177,
+          "sha256": "5389fba7a88ba506a2864288d6490a349b27b5f4e80c31e131b46167e0d831e3"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -20109,8 +20109,8 @@
         "binding_path": "document\\binary\\tinycbor\\mixed_ref_const_CborEncoder_const_uint8_t_ptr\\encoder_buffer_to_size_t\\cbor_encoder_get_buffer_size",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 15815,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 15973,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -20263,8 +20263,8 @@
         "binding_path": "document\\json\\cjson\\ref_const_cJSON\\array_to_int\\GetArraySize",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 64603,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 65235,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -20385,8 +20385,8 @@
         "binding_path": "net\\dyad\\ref_dyad_Stream\\stream_to_int\\dyad_getBytesSent",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 8162,
-          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
+          "line": 8433,
+          "sha256": "e4d31a3f62a824adff06dbbbcbdf14d9e9d6ce9e4701a99d3d0a5e807f4a7fe5"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -20499,8 +20499,8 @@
         "binding_path": "net\\enet\\ref_ENetList\\arg1_to_size_t\\enet_list_size",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 9302,
-          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
+          "line": 9614,
+          "sha256": "e4d31a3f62a824adff06dbbbcbdf14d9e9d6ce9e4701a99d3d0a5e807f4a7fe5"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -20636,8 +20636,8 @@
         "binding_path": "document\\json\\jsmn\\mixed_ref_jsmn_parser_const_char_ptr_const_size_t_ref_jsmntok_t_const_uint\\parser_js_len_tokens_num_tokens_to_int\\jsmn_parse",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 66055,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 66720,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -20845,8 +20845,8 @@
         "binding_path": "net\\ssh\\libssh2\\ref_LIBSSH2_SESSION\\session_to_int\\session_get_blocking",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 31483,
-          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
+          "line": 32308,
+          "sha256": "e4d31a3f62a824adff06dbbbcbdf14d9e9d6ce9e4701a99d3d0a5e807f4a7fe5"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -20969,8 +20969,8 @@
         "binding_path": "ui\\terminal\\libvterm\\mixed_ref_VTerm_const_char_ptr_size_t\\vt_bytes_len_to_size_t\\vterm_input_write",
         "binding_source": {
           "path": "docs/core_catalog/bindings/ui.lm2",
-          "line": 12869,
-          "sha256": "b4dfc8519c1fdc4316603a97026f696f4632cb8875e6f26d244e9110124c06d6"
+          "line": 12914,
+          "sha256": "15a52c770da2dbd5d36b0911b083ce8424bc63e7db72c8796958c73a0175b0c8"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -21140,8 +21140,8 @@
         "binding_path": "archive\\lz4\\int\\inputSize\\compressBound",
         "binding_source": {
           "path": "docs/core_catalog/bindings/archive.lm2",
-          "line": 1244,
-          "sha256": "6c460ff8727e50c650e3a53e39bc090091b8a45b6aa3432dd957546819a0c474"
+          "line": 1313,
+          "sha256": "db7cb4f7eda82ed0e3327f4e1a74fa24cac0abad9280fd02249f908b32a45689"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -21269,8 +21269,8 @@
         "binding_path": "archive\\microtar\\mixed_ref_mtar_t_ref_mtar_header_t\\tar_h_to_int\\mtar_read_header",
         "binding_source": {
           "path": "docs/core_catalog/bindings/archive.lm2",
-          "line": 8227,
-          "sha256": "6c460ff8727e50c650e3a53e39bc090091b8a45b6aa3432dd957546819a0c474"
+          "line": 8467,
+          "sha256": "db7cb4f7eda82ed0e3327f4e1a74fa24cac0abad9280fd02249f908b32a45689"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -21402,8 +21402,8 @@
         "binding_path": "archive\\miniz\\mixed_mz_ulong_const_uchar_ptr_size_t\\crc_ptr_buf_len\\mz_crc32",
         "binding_source": {
           "path": "docs/core_catalog/bindings/archive.lm2",
-          "line": 8800,
-          "sha256": "6c460ff8727e50c650e3a53e39bc090091b8a45b6aa3432dd957546819a0c474"
+          "line": 9034,
+          "sha256": "db7cb4f7eda82ed0e3327f4e1a74fa24cac0abad9280fd02249f908b32a45689"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -21538,8 +21538,8 @@
         "binding_path": "crypto\\monocypher\\const_uint8_t_array_16_parameter\\ab_to_int\\crypto_verify16",
         "binding_source": {
           "path": "docs/core_catalog/bindings/crypto.lm2",
-          "line": 25784,
-          "sha256": "a67945684b13262b429228615d7abc63cbb9e716fd173f2d7a3cfab2dbf74332"
+          "line": 26174,
+          "sha256": "bfd0468e17d144f51ffd429d6550fe3efdb639b70345007d3478df444f01c642"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -21661,8 +21661,8 @@
         "binding_path": "os\\thread\\tinycthread\\thrd_t_arguments\\thr0_thr1_to_int\\thrd_equal",
         "binding_source": {
           "path": "docs/core_catalog/bindings/os.lm2",
-          "line": 13259,
-          "sha256": "b47fb95b2443590a958475a04e3f17e1b2cd4748589a04e14d2e9a4c1ab347bd"
+          "line": 13749,
+          "sha256": "adf86813ff91d4c7bcf0bbd9e61bcb14354fbaab1f5bbc0763c8abc2bd4f5306"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -21783,8 +21783,8 @@
         "binding_path": "os\\path\\tinydir\\mixed_ref_tinydir_dir_const_char_ptr\\dir_path_to_int\\tinydir_open",
         "binding_source": {
           "path": "docs/core_catalog/bindings/os.lm2",
-          "line": 6504,
-          "sha256": "b47fb95b2443590a958475a04e3f17e1b2cd4748589a04e14d2e9a4c1ab347bd"
+          "line": 6717,
+          "sha256": "adf86813ff91d4c7bcf0bbd9e61bcb14354fbaab1f5bbc0763c8abc2bd4f5306"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -21902,8 +21902,8 @@
         "binding_path": "tensor\\mint\\ref_mt_tensor\\t_to_int\\mt_tensor_count_element",
         "binding_source": {
           "path": "docs/core_catalog/bindings/tensor.lm2",
-          "line": 809,
-          "sha256": "a7924e2b6f04eab1a4d4607107c97cee35e4702ff23585a1617e6408b9e83b28"
+          "line": 804,
+          "sha256": "70ecce1802ecbf13220b9f440d688e4be68c581da7ce78d2686a78e11711ef30"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -22027,8 +22027,8 @@
         "binding_path": "tensor\\utensil\\ref_ut_tensor\\pred_target_grad_in_to_float\\ut_mse",
         "binding_source": {
           "path": "docs/core_catalog/bindings/tensor.lm2",
-          "line": 2652,
-          "sha256": "a7924e2b6f04eab1a4d4607107c97cee35e4702ff23585a1617e6408b9e83b28"
+          "line": 2570,
+          "sha256": "70ecce1802ecbf13220b9f440d688e4be68c581da7ce78d2686a78e11711ef30"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -22178,8 +22178,8 @@
         "binding_path": "document\\config\\inih\\mixed_const_char_ptr_ini_handler_ref_\\string_handler_user_to_int\\ini_parse_string",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 22895,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 23264,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -22315,8 +22315,8 @@
         "binding_path": "ui\\terminal\\isocline\\mixed_const_char_ptr_long\\s_len_to_native_bool\\ic_char_is_digit",
         "binding_source": {
           "path": "docs/core_catalog/bindings/ui.lm2",
-          "line": 11438,
-          "sha256": "b4dfc8519c1fdc4316603a97026f696f4632cb8875e6f26d244e9110124c06d6"
+          "line": 11443,
+          "sha256": "15a52c770da2dbd5d36b0911b083ce8424bc63e7db72c8796958c73a0175b0c8"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -22452,8 +22452,8 @@
         "binding_path": "geo\\collision\\libccd\\mixed_const_void_ptr_const_void_ptr_ref_const_ccd_t\\obj1_obj2_ccd_to_int\\ccdGJKIntersect",
         "binding_source": {
           "path": "docs/core_catalog/bindings/geo.lm2",
-          "line": 1443,
-          "sha256": "1c46f739bc7c22c969806be41642421328edfca609f4387e2cbe7988b312d30d"
+          "line": 1474,
+          "sha256": "a7f1558e967490954911c20019b57c7a51ae96357cc662fbc850cee5deba9c1d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -22617,8 +22617,8 @@
         "binding_path": "text\\search\\libdivsufsort\\mixed_ref_const_sauchar_t_saidx_t_ref_const_sauchar_t_saidx_t_ref_co_d69bb185cc82\\T_Tsize_P_Psize_SA_SAsize_left_to_saidx_t\\sa_search",
         "binding_source": {
           "path": "docs/core_catalog/bindings/text.lm2",
-          "line": 9303,
-          "sha256": "d2c948d9d64e96cc2009df0ea63047cb96fc4df7fff9c5fbb04a7610558bdb7c"
+          "line": 9376,
+          "sha256": "1e88d12d91a9c4b75a8c0f5a0bb82df89df9d177af27f4b1684eadc262e8bdaa"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -22803,8 +22803,8 @@
         "binding_path": "geo\\tessellation\\libtess2\\ref_TESStesselator\\tess_to_int\\tessGetElementCount",
         "binding_source": {
           "path": "docs/core_catalog/bindings/geo.lm2",
-          "line": 5572,
-          "sha256": "1c46f739bc7c22c969806be41642421328edfca609f4387e2cbe7988b312d30d"
+          "line": 5602,
+          "sha256": "a7f1558e967490954911c20019b57c7a51ae96357cc662fbc850cee5deba9c1d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -22930,8 +22930,8 @@
         "binding_path": "text\\unicode\\libunibreak\\mixed_utf32_t_utf32_t_const_char_ptr\\char1_char2_lang_to_int\\is_line_breakable",
         "binding_source": {
           "path": "docs/core_catalog/bindings/text.lm2",
-          "line": 11118,
-          "sha256": "d2c948d9d64e96cc2009df0ea63047cb96fc4df7fff9c5fbb04a7610558bdb7c"
+          "line": 11240,
+          "sha256": "1e88d12d91a9c4b75a8c0f5a0bb82df89df9d177af27f4b1684eadc262e8bdaa"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -23077,8 +23077,8 @@
         "binding_path": "hash\\xxhash_modern\\mixed_const_void_ptr_size_t_XXH32_hash_t\\input_length_seed_to_XXH_PUREF_XXH32_hash_t\\XXH32",
         "binding_source": {
           "path": "docs/core_catalog/bindings/hash.lm2",
-          "line": 1460,
-          "sha256": "186a2a16b7c46dc4d1899cb94716b41b280800a547fe3117645774884c657c2c"
+          "line": 1566,
+          "sha256": "40c64647618d472dc63da7ac07a05da7b4a652305f453722a32299da225b90f7"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -23237,7 +23237,7 @@
           "path": "docs/core_catalog/ADAPTER_DRAFTS_2026-11-29.ru.md",
           "line": 1,
           "note": "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above.",
-          "sha256": "fa7a32ece48b06e7d67931572cb30c3dfcf3e4da20f064fa19d0eace3287eba7"
+          "sha256": "29791666d35e6da17e82020275f1807d3a9cf509a0a7510fac133b7dbfa7896f"
         }
       ],
       "selected_candidate": {
@@ -23247,8 +23247,8 @@
         "binding_path": "os\\path\\cwalk\\mixed_const_char_ptr_ref_char_size_t\\path_buffer_buffer_size_to_size_t\\cwk_path_normalize",
         "binding_source": {
           "path": "docs/core_catalog/bindings/os.lm2",
-          "line": 6226,
-          "sha256": "b47fb95b2443590a958475a04e3f17e1b2cd4748589a04e14d2e9a4c1ab347bd"
+          "line": 6428,
+          "sha256": "adf86813ff91d4c7bcf0bbd9e61bcb14354fbaab1f5bbc0763c8abc2bd4f5306"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -23405,8 +23405,8 @@
         "binding_path": "text\\utf8\\utf8_int32_t_arguments\\chr_to_size_t\\utf8codepointsize",
         "binding_source": {
           "path": "docs/core_catalog/bindings/text.lm2",
-          "line": 12076,
-          "sha256": "d2c948d9d64e96cc2009df0ea63047cb96fc4df7fff9c5fbb04a7610558bdb7c"
+          "line": 12217,
+          "sha256": "1e88d12d91a9c4b75a8c0f5a0bb82df89df9d177af27f4b1684eadc262e8bdaa"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -23527,8 +23527,8 @@
         "binding_path": "document\\markup\\expat\\XML_Parser_arguments\\parser_to_uint64_t\\XML_GetCurrentLineNumber64",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 67104,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 67834,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -23651,8 +23651,8 @@
         "binding_path": "archive\\minizip\\mixed_const_char_ptr_const_char_ptr_int\\fileName1_fileName2_iCaseSensitivity_to_int\\unzStringFileNameCompare",
         "binding_source": {
           "path": "docs/core_catalog/bindings/archive.lm2",
-          "line": 10770,
-          "sha256": "6c460ff8727e50c650e3a53e39bc090091b8a45b6aa3432dd957546819a0c474"
+          "line": 11038,
+          "sha256": "db7cb4f7eda82ed0e3327f4e1a74fa24cac0abad9280fd02249f908b32a45689"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -23794,8 +23794,8 @@
         "binding_path": "document\\sheet\\xlsxio\\xlsxioreadersheet_arguments\\sheethandle_to_DLL_EXPORT_XLSXIO_size_t\\xlsxioread_sheet_last_column_index",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 106166,
-          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
+          "line": 106189,
+          "sha256": "ce31da039f91a87cfaa91f2bfefe0d54c0781accc0f428121a7268b180c99d18"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {

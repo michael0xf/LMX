@@ -1,0 +1,15 @@
+FxOperationForms:
+    @:
+        call := 0
+        operand := 0
+
+FxForms:
+    @: operation
+    int: priority
+    return: @
+    make:
+        throws: copy(@FxThrows\selection)
+        @: forms := (merge(@FxOperationForms, ()))
+        forms\@\call := operation
+        forms\@\operand := FxAsOperand\asOperand(operation priority)
+        return: forms

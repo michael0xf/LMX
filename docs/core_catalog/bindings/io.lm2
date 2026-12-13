@@ -4,45 +4,53 @@ io:
     device:
         sdl:
             SDL_PropertiesID:
-                []char: lmxType "SDL_PropertiesID"
-                []char: cType "SDL_PropertiesID"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_hidapi.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_PropertiesID"
+                    cType := "SDL_PropertiesID"
+                    cRole := "any"
+                    header := "SDL3/SDL_hidapi.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_hid_device:
-                []char: lmxType "SDL_hid_device"
-                []char: cType "SDL_hid_device"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_hidapi.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_hid_device"
+                    cType := "SDL_hid_device"
+                    cRole := "any"
+                    header := "SDL3/SDL_hidapi.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_hid_device_info:
-                []char: lmxType "SDL_hid_device_info"
-                []char: cType "SDL_hid_device_info"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_hidapi.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_hid_device_info"
+                    cType := "SDL_hid_device_info"
+                    cRole := "any"
+                    header := "SDL3/SDL_hidapi.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             Uint32:
-                []char: lmxType "Uint32"
-                []char: cType "Uint32"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_hidapi.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "Uint32"
+                    cType := "Uint32"
+                    cRole := "any"
+                    header := "SDL3/SDL_hidapi.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             const_char_ptr:
                 path_to_ref_SDL_hid_device:
                     const: @char: path
@@ -228,8 +236,7 @@ io:
             ---
             mixed_ushort_ushort_const_wchar_t_ptr:
                 vendor_id_product_id_serial_number_to_ref_SDL_hid_device:
-                    ushort: vendor_id
-                    ushort: product_id
+                    ushort: vendor_id product_id
                     const: @wchar_t: serial_number
                     return: @SDL_hid_device
                     # Arguments:
@@ -329,8 +336,7 @@ io:
             ---
             ushort:
                 vendor_id_product_id_to_ref_SDL_hid_device_info:
-                    ushort: vendor_id
-                    ushort: product_id
+                    ushort: vendor_id product_id
                     return: @SDL_hid_device_info
                     # Arguments:
                     #   vendor_id (unsigned short): the Vendor ID (VID) of the types of device to open, or 0 to match any vendor.
@@ -370,8 +376,9 @@ io:
             @SDL_mixed_ref_SDL_hid_device_ref_uchar_size_t_dev_data_length_to_int: hid_get_feature_report := io\device\sdl\mixed_ref_SDL_hid_device_ref_uchar_size_t\dev_data_length_to_int\hid_get_feature_report
             @SDL_mixed_ref_SDL_hid_device_int_ref_wchar_t_size_t_dev_string_index_76d13407366d: hid_get_indexed_string := io\device\sdl\mixed_ref_SDL_hid_device_int_ref_wchar_t_size_t\dev_string_index_string_maxlen_to_int\hid_get_indexed_string
             @SDL_mixed_ref_SDL_hid_device_ref_uchar_size_t_dev_data_length_to_int: hid_get_input_report := io\device\sdl\mixed_ref_SDL_hid_device_ref_uchar_size_t\dev_data_length_to_int\hid_get_input_report
-            @SDL_mixed_ref_SDL_hid_device_ref_wchar_t_size_t_dev_string_maxlen_to_int: hid_get_manufacturer_string := io\device\sdl\mixed_ref_SDL_hid_device_ref_wchar_t_size_t\dev_string_maxlen_to_int\hid_get_manufacturer_string
-            @SDL_mixed_ref_SDL_hid_device_ref_wchar_t_size_t_dev_string_maxlen_to_int: hid_get_product_string := io\device\sdl\mixed_ref_SDL_hid_device_ref_wchar_t_size_t\dev_string_maxlen_to_int\hid_get_product_string
+            @SDL_mixed_ref_SDL_hid_device_ref_wchar_t_size_t_dev_string_maxlen_to_int:
+                hid_get_manufacturer_string := io\device\sdl\mixed_ref_SDL_hid_device_ref_wchar_t_size_t\dev_string_maxlen_to_int\hid_get_manufacturer_string
+                hid_get_product_string := io\device\sdl\mixed_ref_SDL_hid_device_ref_wchar_t_size_t\dev_string_maxlen_to_int\hid_get_product_string
             @SDL_ref_SDL_hid_device_dev_to_SDL_PropertiesID: hid_get_properties := io\device\sdl\ref_SDL_hid_device\dev_to_SDL_PropertiesID\hid_get_properties
             @SDL_mixed_ref_SDL_hid_device_ref_uchar_size_t_dev_buf_buf_size_to_int: hid_get_report_descriptor := io\device\sdl\mixed_ref_SDL_hid_device_ref_uchar_size_t\dev_buf_buf_size_to_int\hid_get_report_descriptor
             @SDL_mixed_ref_SDL_hid_device_ref_wchar_t_size_t_dev_string_maxlen_to_int: hid_get_serial_number_string := io\device\sdl\mixed_ref_SDL_hid_device_ref_wchar_t_size_t\dev_string_maxlen_to_int\hid_get_serial_number_string
@@ -393,8 +400,9 @@ io:
         @io\device\sdl\SDL_mixed_ref_SDL_hid_device_ref_uchar_size_t_dev_data_length_to_int: hid_get_feature_report := io\device\sdl\mixed_ref_SDL_hid_device_ref_uchar_size_t\dev_data_length_to_int\hid_get_feature_report
         @io\device\sdl\SDL_mixed_ref_SDL_hid_device_int_ref_wchar_t_size_t_dev_string_index_76d13407366d: hid_get_indexed_string := io\device\sdl\mixed_ref_SDL_hid_device_int_ref_wchar_t_size_t\dev_string_index_string_maxlen_to_int\hid_get_indexed_string
         @io\device\sdl\SDL_mixed_ref_SDL_hid_device_ref_uchar_size_t_dev_data_length_to_int: hid_get_input_report := io\device\sdl\mixed_ref_SDL_hid_device_ref_uchar_size_t\dev_data_length_to_int\hid_get_input_report
-        @io\device\sdl\SDL_mixed_ref_SDL_hid_device_ref_wchar_t_size_t_dev_string_maxlen_to_int: hid_get_manufacturer_string := io\device\sdl\mixed_ref_SDL_hid_device_ref_wchar_t_size_t\dev_string_maxlen_to_int\hid_get_manufacturer_string
-        @io\device\sdl\SDL_mixed_ref_SDL_hid_device_ref_wchar_t_size_t_dev_string_maxlen_to_int: hid_get_product_string := io\device\sdl\mixed_ref_SDL_hid_device_ref_wchar_t_size_t\dev_string_maxlen_to_int\hid_get_product_string
+        @io\device\sdl\SDL_mixed_ref_SDL_hid_device_ref_wchar_t_size_t_dev_string_maxlen_to_int:
+            hid_get_manufacturer_string := io\device\sdl\mixed_ref_SDL_hid_device_ref_wchar_t_size_t\dev_string_maxlen_to_int\hid_get_manufacturer_string
+            hid_get_product_string := io\device\sdl\mixed_ref_SDL_hid_device_ref_wchar_t_size_t\dev_string_maxlen_to_int\hid_get_product_string
         @io\device\sdl\SDL_ref_SDL_hid_device_dev_to_SDL_PropertiesID: hid_get_properties := io\device\sdl\ref_SDL_hid_device\dev_to_SDL_PropertiesID\hid_get_properties
         @io\device\sdl\SDL_mixed_ref_SDL_hid_device_ref_uchar_size_t_dev_buf_buf_size_to_int: hid_get_report_descriptor := io\device\sdl\mixed_ref_SDL_hid_device_ref_uchar_size_t\dev_buf_buf_size_to_int\hid_get_report_descriptor
         @io\device\sdl\SDL_mixed_ref_SDL_hid_device_ref_wchar_t_size_t_dev_string_maxlen_to_int: hid_get_serial_number_string := io\device\sdl\mixed_ref_SDL_hid_device_ref_wchar_t_size_t\dev_string_maxlen_to_int\hid_get_serial_number_string
@@ -409,75 +417,89 @@ io:
     input:
         sdl:
             SDL_Cursor:
-                []char: lmxType "SDL_Cursor"
-                []char: cType "SDL_Cursor"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_mouse.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_Cursor"
+                    cType := "SDL_Cursor"
+                    cRole := "any"
+                    header := "SDL3/SDL_mouse.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_CursorFrameInfo:
-                []char: lmxType "SDL_CursorFrameInfo"
-                []char: cType "SDL_CursorFrameInfo"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_mouse.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_CursorFrameInfo"
+                    cType := "SDL_CursorFrameInfo"
+                    cRole := "any"
+                    header := "SDL3/SDL_mouse.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_Event:
-                []char: lmxType "SDL_Event"
-                []char: cType "SDL_Event"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_events.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_Event"
+                    cType := "SDL_Event"
+                    cRole := "any"
+                    header := "SDL3/SDL_events.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_EventAction:
-                []char: lmxType "SDL_EventAction"
-                []char: cType "SDL_EventAction"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_events.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_EventAction"
+                    cType := "SDL_EventAction"
+                    cRole := "any"
+                    header := "SDL3/SDL_events.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_EventFilter:
-                []char: lmxType "SDL_EventFilter"
-                []char: cType "SDL_EventFilter"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_events.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_EventFilter"
+                    cType := "SDL_EventFilter"
+                    cRole := "any"
+                    header := "SDL3/SDL_events.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_Finger:
-                []char: lmxType "SDL_Finger"
-                []char: cType "SDL_Finger"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_touch.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_Finger"
+                    cType := "SDL_Finger"
+                    cRole := "any"
+                    header := "SDL3/SDL_touch.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_GUID:
-                []char: lmxType "SDL_GUID"
-                []char: cType "SDL_GUID"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_gamepad.h|SDL3/SDL_joystick.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_GUID"
+                    cType := "SDL_GUID"
+                    cRole := "any"
+                    header := "SDL3/SDL_gamepad.h|SDL3/SDL_joystick.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_GUID_arguments:
                 guid_to_ref_char:
                     SDL_GUID: guid
@@ -492,25 +514,29 @@ io:
                         return: c.SDL_GetGamepadMappingForGUID(guid)
             ---
             SDL_Gamepad:
-                []char: lmxType "SDL_Gamepad"
-                []char: cType "SDL_Gamepad"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_gamepad.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_Gamepad"
+                    cType := "SDL_Gamepad"
+                    cRole := "any"
+                    header := "SDL3/SDL_gamepad.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_GamepadAxis:
-                []char: lmxType "SDL_GamepadAxis"
-                []char: cType "SDL_GamepadAxis"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_gamepad.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_GamepadAxis"
+                    cType := "SDL_GamepadAxis"
+                    cRole := "any"
+                    header := "SDL3/SDL_gamepad.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_GamepadAxis_arguments:
                 axis_to_const_char_ptr:
                     SDL_GamepadAxis: axis
@@ -525,35 +551,41 @@ io:
                         return: c.SDL_GetGamepadStringForAxis(axis)
             ---
             SDL_GamepadBinding:
-                []char: lmxType "SDL_GamepadBinding"
-                []char: cType "SDL_GamepadBinding"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_gamepad.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_GamepadBinding"
+                    cType := "SDL_GamepadBinding"
+                    cRole := "any"
+                    header := "SDL3/SDL_gamepad.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_GamepadButton:
-                []char: lmxType "SDL_GamepadButton"
-                []char: cType "SDL_GamepadButton"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_gamepad.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_GamepadButton"
+                    cType := "SDL_GamepadButton"
+                    cRole := "any"
+                    header := "SDL3/SDL_gamepad.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_GamepadButtonLabel:
-                []char: lmxType "SDL_GamepadButtonLabel"
-                []char: cType "SDL_GamepadButtonLabel"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_gamepad.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_GamepadButtonLabel"
+                    cType := "SDL_GamepadButtonLabel"
+                    cRole := "any"
+                    header := "SDL3/SDL_gamepad.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_GamepadButton_arguments:
                 button_to_const_char_ptr:
                     SDL_GamepadButton: button
@@ -568,15 +600,17 @@ io:
                         return: c.SDL_GetGamepadStringForButton(button)
             ---
             SDL_GamepadType:
-                []char: lmxType "SDL_GamepadType"
-                []char: cType "SDL_GamepadType"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_gamepad.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_GamepadType"
+                    cType := "SDL_GamepadType"
+                    cRole := "any"
+                    header := "SDL3/SDL_gamepad.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_GamepadType_arguments:
                 type_to_const_char_ptr:
                     SDL_GamepadType: type
@@ -591,45 +625,53 @@ io:
                         return: c.SDL_GetGamepadStringForType(type)
             ---
             SDL_Haptic:
-                []char: lmxType "SDL_Haptic"
-                []char: cType "SDL_Haptic"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_haptic.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_Haptic"
+                    cType := "SDL_Haptic"
+                    cRole := "any"
+                    header := "SDL3/SDL_haptic.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_HapticEffect:
-                []char: lmxType "SDL_HapticEffect"
-                []char: cType "SDL_HapticEffect"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_haptic.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_HapticEffect"
+                    cType := "SDL_HapticEffect"
+                    cRole := "any"
+                    header := "SDL3/SDL_haptic.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_HapticEffectID:
-                []char: lmxType "SDL_HapticEffectID"
-                []char: cType "SDL_HapticEffectID"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_haptic.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_HapticEffectID"
+                    cType := "SDL_HapticEffectID"
+                    cRole := "any"
+                    header := "SDL3/SDL_haptic.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_HapticID:
-                []char: lmxType "SDL_HapticID"
-                []char: cType "SDL_HapticID"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_haptic.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_HapticID"
+                    cType := "SDL_HapticID"
+                    cRole := "any"
+                    header := "SDL3/SDL_haptic.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_HapticID_arguments:
                 instance_id_to_const_char_ptr:
                     SDL_HapticID: instance_id
@@ -663,45 +705,53 @@ io:
                         return: c.SDL_OpenHaptic(instance_id)
             ---
             SDL_IOStream:
-                []char: lmxType "SDL_IOStream"
-                []char: cType "SDL_IOStream"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_gamepad.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_IOStream"
+                    cType := "SDL_IOStream"
+                    cRole := "any"
+                    header := "SDL3/SDL_gamepad.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_Joystick:
-                []char: lmxType "SDL_Joystick"
-                []char: cType "SDL_Joystick"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_gamepad.h|SDL3/SDL_haptic.h|SDL3/SDL_joystick.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_Joystick"
+                    cType := "SDL_Joystick"
+                    cRole := "any"
+                    header := "SDL3/SDL_gamepad.h|SDL3/SDL_haptic.h|SDL3/SDL_joystick.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_JoystickConnectionState:
-                []char: lmxType "SDL_JoystickConnectionState"
-                []char: cType "SDL_JoystickConnectionState"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_gamepad.h|SDL3/SDL_joystick.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_JoystickConnectionState"
+                    cType := "SDL_JoystickConnectionState"
+                    cRole := "any"
+                    header := "SDL3/SDL_gamepad.h|SDL3/SDL_joystick.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_JoystickID:
-                []char: lmxType "SDL_JoystickID"
-                []char: cType "SDL_JoystickID"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_gamepad.h|SDL3/SDL_joystick.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_JoystickID"
+                    cType := "SDL_JoystickID"
+                    cRole := "any"
+                    header := "SDL3/SDL_gamepad.h|SDL3/SDL_joystick.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_JoystickID_arguments:
                 instance_id_to_SDL_GUID:
                     SDL_JoystickID: instance_id
@@ -932,25 +982,29 @@ io:
                         return: c.SDL_GetGamepadMappingForID(instance_id)
             ---
             SDL_JoystickType:
-                []char: lmxType "SDL_JoystickType"
-                []char: cType "SDL_JoystickType"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_joystick.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_JoystickType"
+                    cType := "SDL_JoystickType"
+                    cRole := "any"
+                    header := "SDL3/SDL_joystick.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_KeyboardID:
-                []char: lmxType "SDL_KeyboardID"
-                []char: cType "SDL_KeyboardID"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_keyboard.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_KeyboardID"
+                    cType := "SDL_KeyboardID"
+                    cRole := "any"
+                    header := "SDL3/SDL_keyboard.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_KeyboardID_arguments:
                 instance_id_to_const_char_ptr:
                     SDL_KeyboardID: instance_id
@@ -964,15 +1018,17 @@ io:
                         return: c.SDL_GetKeyboardNameForID(instance_id)
             ---
             SDL_Keycode:
-                []char: lmxType "SDL_Keycode"
-                []char: cType "SDL_Keycode"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_keyboard.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_Keycode"
+                    cType := "SDL_Keycode"
+                    cRole := "any"
+                    header := "SDL3/SDL_keyboard.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_Keycode_arguments:
                 key_to_const_char_ptr:
                     SDL_Keycode: key
@@ -986,15 +1042,17 @@ io:
                         return: c.SDL_GetKeyName(key)
             ---
             SDL_Keymod:
-                []char: lmxType "SDL_Keymod"
-                []char: cType "SDL_Keymod"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_keyboard.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_Keymod"
+                    cType := "SDL_Keymod"
+                    cRole := "any"
+                    header := "SDL3/SDL_keyboard.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_Keymod_arguments:
                 modstate_to_void:
                     SDL_Keymod: modstate
@@ -1006,25 +1064,29 @@ io:
                         c.SDL_SetModState(modstate)
             ---
             SDL_MouseButtonFlags:
-                []char: lmxType "SDL_MouseButtonFlags"
-                []char: cType "SDL_MouseButtonFlags"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_mouse.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_MouseButtonFlags"
+                    cType := "SDL_MouseButtonFlags"
+                    cRole := "any"
+                    header := "SDL3/SDL_mouse.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_MouseID:
-                []char: lmxType "SDL_MouseID"
-                []char: cType "SDL_MouseID"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_mouse.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_MouseID"
+                    cType := "SDL_MouseID"
+                    cRole := "any"
+                    header := "SDL3/SDL_mouse.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_MouseID_arguments:
                 instance_id_to_const_char_ptr:
                     SDL_MouseID: instance_id
@@ -1038,35 +1100,41 @@ io:
                         return: c.SDL_GetMouseNameForID(instance_id)
             ---
             SDL_MouseMotionTransformCallback:
-                []char: lmxType "SDL_MouseMotionTransformCallback"
-                []char: cType "SDL_MouseMotionTransformCallback"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_mouse.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_MouseMotionTransformCallback"
+                    cType := "SDL_MouseMotionTransformCallback"
+                    cRole := "any"
+                    header := "SDL3/SDL_mouse.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_PenDeviceType:
-                []char: lmxType "SDL_PenDeviceType"
-                []char: cType "SDL_PenDeviceType"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_pen.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pen.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_PenDeviceType"
+                    cType := "SDL_PenDeviceType"
+                    cRole := "any"
+                    header := "SDL3/SDL_pen.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pen.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_PenID:
-                []char: lmxType "SDL_PenID"
-                []char: cType "SDL_PenID"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_pen.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pen.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_PenID"
+                    cType := "SDL_PenID"
+                    cRole := "any"
+                    header := "SDL3/SDL_pen.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pen.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_PenID_arguments:
                 instance_id_to_SDL_PenDeviceType:
                     SDL_PenID: instance_id
@@ -1081,45 +1149,53 @@ io:
                         return: c.SDL_GetPenDeviceType(instance_id)
             ---
             SDL_PowerState:
-                []char: lmxType "SDL_PowerState"
-                []char: cType "SDL_PowerState"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_gamepad.h|SDL3/SDL_joystick.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_PowerState"
+                    cType := "SDL_PowerState"
+                    cRole := "any"
+                    header := "SDL3/SDL_gamepad.h|SDL3/SDL_joystick.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_PropertiesID:
-                []char: lmxType "SDL_PropertiesID"
-                []char: cType "SDL_PropertiesID"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_gamepad.h|SDL3/SDL_joystick.h|SDL3/SDL_keyboard.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_PropertiesID"
+                    cType := "SDL_PropertiesID"
+                    cRole := "any"
+                    header := "SDL3/SDL_gamepad.h|SDL3/SDL_joystick.h|SDL3/SDL_keyboard.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_Rect:
-                []char: lmxType "SDL_Rect"
-                []char: cType "SDL_Rect"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_keyboard.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_Rect"
+                    cType := "SDL_Rect"
+                    cRole := "any"
+                    header := "SDL3/SDL_keyboard.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_Scancode:
-                []char: lmxType "SDL_Scancode"
-                []char: cType "SDL_Scancode"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_keyboard.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_Scancode"
+                    cType := "SDL_Scancode"
+                    cRole := "any"
+                    header := "SDL3/SDL_keyboard.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_Scancode_arguments:
                 scancode_to_const_char_ptr:
                     SDL_Scancode: scancode
@@ -1134,35 +1210,41 @@ io:
                         return: c.SDL_GetScancodeName(scancode)
             ---
             SDL_SensorType:
-                []char: lmxType "SDL_SensorType"
-                []char: cType "SDL_SensorType"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_gamepad.h|SDL3/SDL_joystick.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_SensorType"
+                    cType := "SDL_SensorType"
+                    cRole := "any"
+                    header := "SDL3/SDL_gamepad.h|SDL3/SDL_joystick.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_Surface:
-                []char: lmxType "SDL_Surface"
-                []char: cType "SDL_Surface"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_mouse.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_Surface"
+                    cType := "SDL_Surface"
+                    cRole := "any"
+                    header := "SDL3/SDL_mouse.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_SystemCursor:
-                []char: lmxType "SDL_SystemCursor"
-                []char: cType "SDL_SystemCursor"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_mouse.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_SystemCursor"
+                    cType := "SDL_SystemCursor"
+                    cRole := "any"
+                    header := "SDL3/SDL_mouse.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_SystemCursor_arguments:
                 id_to_ref_SDL_Cursor:
                     SDL_SystemCursor: id
@@ -1176,25 +1258,29 @@ io:
                         return: c.SDL_CreateSystemCursor(id)
             ---
             SDL_TouchDeviceType:
-                []char: lmxType "SDL_TouchDeviceType"
-                []char: cType "SDL_TouchDeviceType"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_touch.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_TouchDeviceType"
+                    cType := "SDL_TouchDeviceType"
+                    cRole := "any"
+                    header := "SDL3/SDL_touch.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_TouchID:
-                []char: lmxType "SDL_TouchID"
-                []char: cType "SDL_TouchID"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_touch.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_TouchID"
+                    cType := "SDL_TouchID"
+                    cRole := "any"
+                    header := "SDL3/SDL_touch.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_TouchID_arguments:
                 touchID_to_SDL_TouchDeviceType:
                     SDL_TouchID: touchID
@@ -1219,69 +1305,80 @@ io:
                         return: c.SDL_GetTouchDeviceName(touchID)
             ---
             SDL_VirtualJoystickDesc:
-                []char: lmxType "SDL_VirtualJoystickDesc"
-                []char: cType "SDL_VirtualJoystickDesc"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_joystick.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_VirtualJoystickDesc"
+                    cType := "SDL_VirtualJoystickDesc"
+                    cRole := "any"
+                    header := "SDL3/SDL_joystick.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             SDL_Window:
-                []char: lmxType "SDL_Window"
-                []char: cType "SDL_Window"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_events.h|SDL3/SDL_keyboard.h|SDL3/SDL_mouse.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "SDL_Window"
+                    cType := "SDL_Window"
+                    cRole := "any"
+                    header := "SDL3/SDL_events.h|SDL3/SDL_keyboard.h|SDL3/SDL_mouse.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             Sint16:
-                []char: lmxType "Sint16"
-                []char: cType "Sint16"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_gamepad.h|SDL3/SDL_joystick.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "Sint16"
+                    cType := "Sint16"
+                    cRole := "any"
+                    header := "SDL3/SDL_gamepad.h|SDL3/SDL_joystick.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             Sint32:
-                []char: lmxType "Sint32"
-                []char: cType "Sint32"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_events.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "Sint32"
+                    cType := "Sint32"
+                    cRole := "any"
+                    header := "SDL3/SDL_events.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             Uint16:
-                []char: lmxType "Uint16"
-                []char: cType "Uint16"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_gamepad.h|SDL3/SDL_joystick.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "Uint16"
+                    cType := "Uint16"
+                    cRole := "any"
+                    header := "SDL3/SDL_gamepad.h|SDL3/SDL_joystick.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             Uint32:
-                []char: lmxType "Uint32"
-                []char: cType "Uint32"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_events.h|SDL3/SDL_gamepad.h|SDL3/SDL_haptic.h|SDL3/SDL_joystick.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "Uint32"
+                    cType := "Uint32"
+                    cRole := "any"
+                    header := "SDL3/SDL_events.h|SDL3/SDL_gamepad.h|SDL3/SDL_haptic.h|SDL3/SDL_joystick.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             Uint32_arguments:
                 minType_maxType_to_native_bool:
-                    Uint32: minType
-                    Uint32: maxType
+                    Uint32: minType maxType
                     return: native_bool
                     # Arguments:
                     #   minType (Uint32): the low end of event type to be queried, inclusive; see SDL_EventType for details.
@@ -1293,8 +1390,7 @@ io:
                         return: c.SDL_HasEvents(minType maxType)
                 ---
                 minType_maxType_to_void:
-                    Uint32: minType
-                    Uint32: maxType
+                    Uint32: minType maxType
                     # Arguments:
                     #   minType (Uint32): the low end of event type to be cleared, inclusive; see SDL_EventType for details.
                     #   maxType (Uint32): the high end of event type to be cleared, inclusive; see SDL_EventType for details.
@@ -1331,25 +1427,29 @@ io:
                         c.SDL_FlushEvent(type)
             ---
             Uint64:
-                []char: lmxType "Uint64"
-                []char: cType "Uint64"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_gamepad.h|SDL3/SDL_joystick.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "Uint64"
+                    cType := "Uint64"
+                    cRole := "any"
+                    header := "SDL3/SDL_gamepad.h|SDL3/SDL_joystick.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             Uint8:
-                []char: lmxType "Uint8"
-                []char: cType "Uint8"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_gamepad.h|SDL3/SDL_joystick.h|SDL3/SDL_mouse.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "Uint8"
+                    cType := "Uint8"
+                    cRole := "any"
+                    header := "SDL3/SDL_gamepad.h|SDL3/SDL_joystick.h|SDL3/SDL_mouse.h"
+                    binding := "native_alias"
+                    component := "platform_extra:sdl3"
+                    target := "LMX::sdl3|SDL3::SDL3-static"
+                    source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             const_char_ptr:
                 file_to_int:
                     const: @char: file
@@ -1435,8 +1535,7 @@ io:
             ---
             float:
                 xy_to_native_bool:
-                    float: x
-                    float: y
+                    float: x y
                     return: native_bool
                     # Arguments:
                     #   x (float): the x coordinate.
@@ -1525,10 +1624,7 @@ io:
             mixed_SDL_GUID_ref_Uint16_ref_Uint16_ref_Uint16_ref_Uint16:
                 guid_vendor_product_version_crc16_to_void:
                     SDL_GUID: guid
-                    @Uint16: vendor
-                    @Uint16: product
-                    @Uint16: version
-                    @Uint16: crc16
+                    @Uint16: vendor product version crc16
                     # Arguments:
                     #   guid (SDL_GUID): the SDL_GUID you wish to get info about.
                     #   vendor (Uint16 *): a pointer filled in with the device VID, or 0 if not available.
@@ -1660,9 +1756,7 @@ io:
             mixed_ref_SDL_CursorFrameInfo_int_int_int:
                 frames_frame_count_hot_x_hot_y_to_ref_SDL_Cursor:
                     @SDL_CursorFrameInfo: frames
-                    int: frame_count
-                    int: hot_x
-                    int: hot_y
+                    int: frame_count hot_x hot_y
                     return: @SDL_Cursor
                     # Arguments:
                     #   frames (SDL_CursorFrameInfo *): an array of cursor images composing the animation.
@@ -1708,8 +1802,7 @@ io:
                     @SDL_Event: events
                     int: numevents
                     SDL_EventAction: action
-                    Uint32: minType
-                    Uint32: maxType
+                    Uint32: minType maxType
                     return: int
                     # Arguments:
                     #   events (SDL_Event *): destination buffer for the retrieved events, may be NULL to leave the events in the
@@ -1885,8 +1978,7 @@ io:
             mixed_ref_SDL_Gamepad_Uint16_Uint16_Uint32:
                 gamepad_left_rumble_right_rumble_duration_ms_to_native_bool:
                     @SDL_Gamepad: gamepad
-                    Uint16: left_rumble
-                    Uint16: right_rumble
+                    Uint16: left_rumble right_rumble
                     Uint32: duration_ms
                     return: native_bool
                     # Arguments:
@@ -1902,8 +1994,7 @@ io:
                 ---
                 gamepad_low_frequency_rumble_high_frequency_rumble_duration_ms_to_native_bool:
                     @SDL_Gamepad: gamepad
-                    Uint16: low_frequency_rumble
-                    Uint16: high_frequency_rumble
+                    Uint16: low_frequency_rumble high_frequency_rumble
                     Uint32: duration_ms
                     return: native_bool
                     # Arguments:
@@ -1920,9 +2011,7 @@ io:
             mixed_ref_SDL_Gamepad_Uint8_Uint8_Uint8:
                 gamepad_red_green_blue_to_native_bool:
                     @SDL_Gamepad: gamepad
-                    Uint8: red
-                    Uint8: green
-                    Uint8: blue
+                    Uint8: red green blue
                     return: native_bool
                     # Arguments:
                     #   gamepad (SDL_Gamepad *): the gamepad to update.
@@ -1982,12 +2071,9 @@ io:
             mixed_ref_SDL_Gamepad_int_int_ref_native_bool_ref_float_ref_float_ref_float:
                 gamepad_touchpad_finger_down_x_y_pressure_to_native_bool:
                     @SDL_Gamepad: gamepad
-                    int: touchpad
-                    int: finger
+                    int: touchpad finger
                     @native_bool: down
-                    @float: x
-                    @float: y
-                    @float: pressure
+                    @float: x y pressure
                     return: native_bool
                     # Arguments:
                     #   gamepad (SDL_Gamepad *): a gamepad.
@@ -2207,8 +2293,7 @@ io:
             mixed_ref_SDL_Joystick_Uint16_Uint16_Uint32:
                 joystick_left_rumble_right_rumble_duration_ms_to_native_bool:
                     @SDL_Joystick: joystick
-                    Uint16: left_rumble
-                    Uint16: right_rumble
+                    Uint16: left_rumble right_rumble
                     Uint32: duration_ms
                     return: native_bool
                     # Arguments:
@@ -2224,8 +2309,7 @@ io:
                 ---
                 joystick_low_frequency_rumble_high_frequency_rumble_duration_ms_to_native_bool:
                     @SDL_Joystick: joystick
-                    Uint16: low_frequency_rumble
-                    Uint16: high_frequency_rumble
+                    Uint16: low_frequency_rumble high_frequency_rumble
                     Uint32: duration_ms
                     return: native_bool
                     # Arguments:
@@ -2242,9 +2326,7 @@ io:
             mixed_ref_SDL_Joystick_Uint8_Uint8_Uint8:
                 joystick_red_green_blue_to_native_bool:
                     @SDL_Joystick: joystick
-                    Uint8: red
-                    Uint8: green
-                    Uint8: blue
+                    Uint8: red green blue
                     return: native_bool
                     # Arguments:
                     #   joystick (SDL_Joystick *): the joystick to update.
@@ -2348,8 +2430,7 @@ io:
                 joystick_ball_xrel_yrel_to_native_bool:
                     @SDL_Joystick: joystick
                     int: ball
-                    Sint16: xrel
-                    Sint16: yrel
+                    Sint16: xrel yrel
                     return: native_bool
                     # Arguments:
                     #   joystick (SDL_Joystick *): the virtual joystick on which to set state.
@@ -2381,12 +2462,9 @@ io:
             mixed_ref_SDL_Joystick_int_int_native_bool_float_float_float:
                 joystick_touchpad_finger_down_x_y_pressure_to_native_bool:
                     @SDL_Joystick: joystick
-                    int: touchpad
-                    int: finger
+                    int: touchpad finger
                     native_bool: down
-                    float: x
-                    float: y
-                    float: pressure
+                    float: x y pressure
                     return: native_bool
                     # Arguments:
                     #   joystick (SDL_Joystick *): the virtual joystick on which to set state.
@@ -2440,8 +2518,7 @@ io:
                 joystick_ball_dx_dy_to_native_bool:
                     @SDL_Joystick: joystick
                     int: ball
-                    @int: dx
-                    @int: dy
+                    @int: dx dy
                     return: native_bool
                     # Arguments:
                     #   joystick (SDL_Joystick *): the SDL_Joystick to query.
@@ -2473,8 +2550,7 @@ io:
             mixed_ref_SDL_Surface_int_int:
                 surface_hot_x_hot_y_to_ref_SDL_Cursor:
                     @SDL_Surface: surface
-                    int: hot_x
-                    int: hot_y
+                    int: hot_x hot_y
                     return: @SDL_Cursor
                     # Arguments:
                     #   surface (SDL_Surface *): an SDL_Surface structure representing the cursor image.
@@ -2503,8 +2579,7 @@ io:
             mixed_ref_SDL_Window_float_float:
                 window_x_y_to_void:
                     @SDL_Window: window
-                    float: x
-                    float: y
+                    float: x y
                     # Arguments:
                     #   window (SDL_Window *): the window to move the mouse into, or NULL for the current mouse focus.
                     #   x (float): the x coordinate within the window.
@@ -2579,12 +2654,8 @@ io:
             ---
             mixed_ref_const_Uint8_ref_const_Uint8_int_int_int_int:
                 data_mask_w_h_hot_x_hot_y_to_ref_SDL_Cursor:
-                    const: @Uint8: data
-                    const: @Uint8: mask
-                    int: w
-                    int: h
-                    int: hot_x
-                    int: hot_y
+                    const: @Uint8: data mask
+                    int: w h hot_x hot_y
                     return: @SDL_Cursor
                     # Arguments:
                     #   data (const Uint8 *): the color value for each pixel of the cursor.
@@ -3434,8 +3505,7 @@ io:
             ---
             ref_float:
                 xy_to_SDL_MouseButtonFlags:
-                    @float: x
-                    @float: y
+                    @float: x y
                     return: SDL_MouseButtonFlags
                     # Arguments:
                     #   x (float *): a pointer to receive the platform-cursor's x-position from the desktop's top left corner, can be
@@ -3745,10 +3815,12 @@ io:
             @SDL_none_empty_to_native_bool: GamepadEventsEnabled := io\input\sdl\none\empty_to_native_bool\GamepadEventsEnabled
             @SDL_mixed_ref_SDL_Gamepad_SDL_GamepadAxis_gamepad_axis_to_native_bool: GamepadHasAxis := io\input\sdl\mixed_ref_SDL_Gamepad_SDL_GamepadAxis\gamepad_axis_to_native_bool\GamepadHasAxis
             @SDL_mixed_ref_SDL_Gamepad_SDL_GamepadButton_gamepad_button_to_native_bool: GamepadHasButton := io\input\sdl\mixed_ref_SDL_Gamepad_SDL_GamepadButton\gamepad_button_to_native_bool\GamepadHasButton
-            @SDL_mixed_ref_SDL_Gamepad_SDL_SensorType_gamepad_type_to_native_bool: GamepadHasSensor := io\input\sdl\mixed_ref_SDL_Gamepad_SDL_SensorType\gamepad_type_to_native_bool\GamepadHasSensor
-            @SDL_mixed_ref_SDL_Gamepad_SDL_SensorType_gamepad_type_to_native_bool: GamepadSensorEnabled := io\input\sdl\mixed_ref_SDL_Gamepad_SDL_SensorType\gamepad_type_to_native_bool\GamepadSensorEnabled
-            @SDL_none_empty_to_ref_SDL_Cursor: GetCursor := io\input\sdl\none\empty_to_ref_SDL_Cursor\GetCursor
-            @SDL_none_empty_to_ref_SDL_Cursor: GetDefaultCursor := io\input\sdl\none\empty_to_ref_SDL_Cursor\GetDefaultCursor
+            @SDL_mixed_ref_SDL_Gamepad_SDL_SensorType_gamepad_type_to_native_bool:
+                GamepadHasSensor := io\input\sdl\mixed_ref_SDL_Gamepad_SDL_SensorType\gamepad_type_to_native_bool\GamepadHasSensor
+                GamepadSensorEnabled := io\input\sdl\mixed_ref_SDL_Gamepad_SDL_SensorType\gamepad_type_to_native_bool\GamepadSensorEnabled
+            @SDL_none_empty_to_ref_SDL_Cursor:
+                GetCursor := io\input\sdl\none\empty_to_ref_SDL_Cursor\GetCursor
+                GetDefaultCursor := io\input\sdl\none\empty_to_ref_SDL_Cursor\GetDefaultCursor
             @SDL_mixed_ref_const_SDL_Event_ref_char_int_event_buf_buflen_to_int: GetEventDescription := io\input\sdl\mixed_ref_const_SDL_Event_ref_char_int\event_buf_buflen_to_int\GetEventDescription
             @SDL_mixed_ref_SDL_EventFilter_ref_ref__filter_userdata_to_native_bool: GetEventFilter := io\input\sdl\mixed_ref_SDL_EventFilter_ref_ref_\filter_userdata_to_native_bool\GetEventFilter
             @SDL_mixed_ref_SDL_Gamepad_SDL_GamepadAxis_gamepad_axis_to_const_char_ptr: GetGamepadAppleSFSymbolsNameForAxis := io\input\sdl\mixed_ref_SDL_Gamepad_SDL_GamepadAxis\gamepad_axis_to_const_char_ptr\GetGamepadAppleSFSymbolsNameForAxis
@@ -3843,8 +3915,9 @@ io:
             @SDL_SDL_KeyboardID_arguments_instance_id_to_const_char_ptr: GetKeyboardNameForID := io\input\sdl\SDL_KeyboardID_arguments\instance_id_to_const_char_ptr\GetKeyboardNameForID
             @SDL_ref_int_numkeys_to_const_native_bool_ptr: GetKeyboardState := io\input\sdl\ref_int\numkeys_to_const_native_bool_ptr\GetKeyboardState
             @SDL_ref_int_count_to_ref_SDL_KeyboardID: GetKeyboards := io\input\sdl\ref_int\count_to_ref_SDL_KeyboardID\GetKeyboards
-            @SDL_ref_SDL_Haptic_haptic_to_int: GetMaxHapticEffects := io\input\sdl\ref_SDL_Haptic\haptic_to_int\GetMaxHapticEffects
-            @SDL_ref_SDL_Haptic_haptic_to_int: GetMaxHapticEffectsPlaying := io\input\sdl\ref_SDL_Haptic\haptic_to_int\GetMaxHapticEffectsPlaying
+            @SDL_ref_SDL_Haptic_haptic_to_int:
+                GetMaxHapticEffects := io\input\sdl\ref_SDL_Haptic\haptic_to_int\GetMaxHapticEffects
+                GetMaxHapticEffectsPlaying := io\input\sdl\ref_SDL_Haptic\haptic_to_int\GetMaxHapticEffectsPlaying
             @SDL_ref_int_count_to_ref_SDL_MouseID: GetMice := io\input\sdl\ref_int\count_to_ref_SDL_MouseID\GetMice
             @SDL_none_empty_to_SDL_Keymod: GetModState := io\input\sdl\none\empty_to_SDL_Keymod\GetModState
             @SDL_none_empty_to_ref_SDL_Window: GetMouseFocus := io\input\sdl\none\empty_to_ref_SDL_Window\GetMouseFocus
@@ -3853,10 +3926,11 @@ io:
             @SDL_mixed_ref_SDL_Gamepad_int_gamepad_touchpad_to_int: GetNumGamepadTouchpadFingers := io\input\sdl\mixed_ref_SDL_Gamepad_int\gamepad_touchpad_to_int\GetNumGamepadTouchpadFingers
             @SDL_ref_SDL_Gamepad_gamepad_to_int: GetNumGamepadTouchpads := io\input\sdl\ref_SDL_Gamepad\gamepad_to_int\GetNumGamepadTouchpads
             @SDL_ref_SDL_Haptic_haptic_to_int: GetNumHapticAxes := io\input\sdl\ref_SDL_Haptic\haptic_to_int\GetNumHapticAxes
-            @SDL_ref_SDL_Joystick_joystick_to_int: GetNumJoystickAxes := io\input\sdl\ref_SDL_Joystick\joystick_to_int\GetNumJoystickAxes
-            @SDL_ref_SDL_Joystick_joystick_to_int: GetNumJoystickBalls := io\input\sdl\ref_SDL_Joystick\joystick_to_int\GetNumJoystickBalls
-            @SDL_ref_SDL_Joystick_joystick_to_int: GetNumJoystickButtons := io\input\sdl\ref_SDL_Joystick\joystick_to_int\GetNumJoystickButtons
-            @SDL_ref_SDL_Joystick_joystick_to_int: GetNumJoystickHats := io\input\sdl\ref_SDL_Joystick\joystick_to_int\GetNumJoystickHats
+            @SDL_ref_SDL_Joystick_joystick_to_int:
+                GetNumJoystickAxes := io\input\sdl\ref_SDL_Joystick\joystick_to_int\GetNumJoystickAxes
+                GetNumJoystickBalls := io\input\sdl\ref_SDL_Joystick\joystick_to_int\GetNumJoystickBalls
+                GetNumJoystickButtons := io\input\sdl\ref_SDL_Joystick\joystick_to_int\GetNumJoystickButtons
+                GetNumJoystickHats := io\input\sdl\ref_SDL_Joystick\joystick_to_int\GetNumJoystickHats
             @SDL_SDL_PenID_arguments_instance_id_to_SDL_PenDeviceType: GetPenDeviceType := io\input\sdl\SDL_PenID_arguments\instance_id_to_SDL_PenDeviceType\GetPenDeviceType
             @SDL_ref_SDL_Gamepad_gamepad_to_SDL_GamepadType: GetRealGamepadType := io\input\sdl\ref_SDL_Gamepad\gamepad_to_SDL_GamepadType\GetRealGamepadType
             @SDL_SDL_JoystickID_arguments_instance_id_to_SDL_GamepadType: GetRealGamepadTypeForID := io\input\sdl\SDL_JoystickID_arguments\instance_id_to_SDL_GamepadType\GetRealGamepadTypeForID
@@ -3875,12 +3949,13 @@ io:
             @SDL_ref_SDL_Haptic_haptic_to_native_bool: HapticRumbleSupported := io\input\sdl\ref_SDL_Haptic\haptic_to_native_bool\HapticRumbleSupported
             @SDL_Uint32_arguments_type_to_native_bool: HasEvent := io\input\sdl\Uint32_arguments\type_to_native_bool\HasEvent
             @SDL_Uint32_arguments_minType_maxType_to_native_bool: HasEvents := io\input\sdl\Uint32_arguments\minType_maxType_to_native_bool\HasEvents
-            @SDL_none_empty_to_native_bool: HasGamepad := io\input\sdl\none\empty_to_native_bool\HasGamepad
-            @SDL_none_empty_to_native_bool: HasJoystick := io\input\sdl\none\empty_to_native_bool\HasJoystick
-            @SDL_none_empty_to_native_bool: HasKeyboard := io\input\sdl\none\empty_to_native_bool\HasKeyboard
-            @SDL_none_empty_to_native_bool: HasMouse := io\input\sdl\none\empty_to_native_bool\HasMouse
-            @SDL_none_empty_to_native_bool: HasScreenKeyboardSupport := io\input\sdl\none\empty_to_native_bool\HasScreenKeyboardSupport
-            @SDL_none_empty_to_native_bool: HideCursor := io\input\sdl\none\empty_to_native_bool\HideCursor
+            @SDL_none_empty_to_native_bool:
+                HasGamepad := io\input\sdl\none\empty_to_native_bool\HasGamepad
+                HasJoystick := io\input\sdl\none\empty_to_native_bool\HasJoystick
+                HasKeyboard := io\input\sdl\none\empty_to_native_bool\HasKeyboard
+                HasMouse := io\input\sdl\none\empty_to_native_bool\HasMouse
+                HasScreenKeyboardSupport := io\input\sdl\none\empty_to_native_bool\HasScreenKeyboardSupport
+                HideCursor := io\input\sdl\none\empty_to_native_bool\HideCursor
             @SDL_ref_SDL_Haptic_haptic_to_native_bool: InitHapticRumble := io\input\sdl\ref_SDL_Haptic\haptic_to_native_bool\InitHapticRumble
             @SDL_SDL_JoystickID_arguments_instance_id_to_native_bool: IsGamepad := io\input\sdl\SDL_JoystickID_arguments\instance_id_to_native_bool\IsGamepad
             @SDL_ref_SDL_Joystick_joystick_to_native_bool: IsJoystickHaptic := io\input\sdl\ref_SDL_Joystick\joystick_to_native_bool\IsJoystickHaptic
@@ -3941,12 +4016,15 @@ io:
             @SDL_ref_SDL_Window_window_to_native_bool: StartTextInput := io\input\sdl\ref_SDL_Window\window_to_native_bool\StartTextInput
             @SDL_mixed_ref_SDL_Window_SDL_PropertiesID_window_props_to_native_bool: StartTextInputWithProperties := io\input\sdl\mixed_ref_SDL_Window_SDL_PropertiesID\window_props_to_native_bool\StartTextInputWithProperties
             @SDL_mixed_ref_SDL_Haptic_SDL_HapticEffectID_haptic_effect_to_native_bool: StopHapticEffect := io\input\sdl\mixed_ref_SDL_Haptic_SDL_HapticEffectID\haptic_effect_to_native_bool\StopHapticEffect
-            @SDL_ref_SDL_Haptic_haptic_to_native_bool: StopHapticEffects := io\input\sdl\ref_SDL_Haptic\haptic_to_native_bool\StopHapticEffects
-            @SDL_ref_SDL_Haptic_haptic_to_native_bool: StopHapticRumble := io\input\sdl\ref_SDL_Haptic\haptic_to_native_bool\StopHapticRumble
-            @SDL_ref_SDL_Window_window_to_native_bool: StopTextInput := io\input\sdl\ref_SDL_Window\window_to_native_bool\StopTextInput
-            @SDL_ref_SDL_Window_window_to_native_bool: TextInputActive := io\input\sdl\ref_SDL_Window\window_to_native_bool\TextInputActive
-            @SDL_none_empty_to_void: UnlockJoysticks := io\input\sdl\none\empty_to_void\UnlockJoysticks
-            @SDL_none_empty_to_void: UpdateGamepads := io\input\sdl\none\empty_to_void\UpdateGamepads
+            @SDL_ref_SDL_Haptic_haptic_to_native_bool:
+                StopHapticEffects := io\input\sdl\ref_SDL_Haptic\haptic_to_native_bool\StopHapticEffects
+                StopHapticRumble := io\input\sdl\ref_SDL_Haptic\haptic_to_native_bool\StopHapticRumble
+            @SDL_ref_SDL_Window_window_to_native_bool:
+                StopTextInput := io\input\sdl\ref_SDL_Window\window_to_native_bool\StopTextInput
+                TextInputActive := io\input\sdl\ref_SDL_Window\window_to_native_bool\TextInputActive
+            @SDL_none_empty_to_void:
+                UnlockJoysticks := io\input\sdl\none\empty_to_void\UnlockJoysticks
+                UpdateGamepads := io\input\sdl\none\empty_to_void\UpdateGamepads
             @SDL_mixed_ref_SDL_Haptic_SDL_HapticEffectID_ref_const_SDL_HapticEffe_a6c5ba38f4ac: UpdateHapticEffect := io\input\sdl\mixed_ref_SDL_Haptic_SDL_HapticEffectID_ref_const_SDL_HapticEffect\haptic_effect_data_to_native_bool\UpdateHapticEffect
             @SDL_none_empty_to_void: UpdateJoysticks := io\input\sdl\none\empty_to_void\UpdateJoysticks
             @SDL_ref_SDL_Event_event_to_native_bool: WaitEvent := io\input\sdl\ref_SDL_Event\event_to_native_bool\WaitEvent
@@ -3980,10 +4058,12 @@ io:
         @io\input\sdl\SDL_none_empty_to_native_bool: GamepadEventsEnabled := io\input\sdl\none\empty_to_native_bool\GamepadEventsEnabled
         @io\input\sdl\SDL_mixed_ref_SDL_Gamepad_SDL_GamepadAxis_gamepad_axis_to_native_bool: GamepadHasAxis := io\input\sdl\mixed_ref_SDL_Gamepad_SDL_GamepadAxis\gamepad_axis_to_native_bool\GamepadHasAxis
         @io\input\sdl\SDL_mixed_ref_SDL_Gamepad_SDL_GamepadButton_gamepad_button_to_native_bool: GamepadHasButton := io\input\sdl\mixed_ref_SDL_Gamepad_SDL_GamepadButton\gamepad_button_to_native_bool\GamepadHasButton
-        @io\input\sdl\SDL_mixed_ref_SDL_Gamepad_SDL_SensorType_gamepad_type_to_native_bool: GamepadHasSensor := io\input\sdl\mixed_ref_SDL_Gamepad_SDL_SensorType\gamepad_type_to_native_bool\GamepadHasSensor
-        @io\input\sdl\SDL_mixed_ref_SDL_Gamepad_SDL_SensorType_gamepad_type_to_native_bool: GamepadSensorEnabled := io\input\sdl\mixed_ref_SDL_Gamepad_SDL_SensorType\gamepad_type_to_native_bool\GamepadSensorEnabled
-        @io\input\sdl\SDL_none_empty_to_ref_SDL_Cursor: GetCursor := io\input\sdl\none\empty_to_ref_SDL_Cursor\GetCursor
-        @io\input\sdl\SDL_none_empty_to_ref_SDL_Cursor: GetDefaultCursor := io\input\sdl\none\empty_to_ref_SDL_Cursor\GetDefaultCursor
+        @io\input\sdl\SDL_mixed_ref_SDL_Gamepad_SDL_SensorType_gamepad_type_to_native_bool:
+            GamepadHasSensor := io\input\sdl\mixed_ref_SDL_Gamepad_SDL_SensorType\gamepad_type_to_native_bool\GamepadHasSensor
+            GamepadSensorEnabled := io\input\sdl\mixed_ref_SDL_Gamepad_SDL_SensorType\gamepad_type_to_native_bool\GamepadSensorEnabled
+        @io\input\sdl\SDL_none_empty_to_ref_SDL_Cursor:
+            GetCursor := io\input\sdl\none\empty_to_ref_SDL_Cursor\GetCursor
+            GetDefaultCursor := io\input\sdl\none\empty_to_ref_SDL_Cursor\GetDefaultCursor
         @io\input\sdl\SDL_mixed_ref_const_SDL_Event_ref_char_int_event_buf_buflen_to_int: GetEventDescription := io\input\sdl\mixed_ref_const_SDL_Event_ref_char_int\event_buf_buflen_to_int\GetEventDescription
         @io\input\sdl\SDL_mixed_ref_SDL_EventFilter_ref_ref__filter_userdata_to_native_bool: GetEventFilter := io\input\sdl\mixed_ref_SDL_EventFilter_ref_ref_\filter_userdata_to_native_bool\GetEventFilter
         @io\input\sdl\SDL_mixed_ref_SDL_Gamepad_SDL_GamepadAxis_gamepad_axis_to_const_char_ptr: GetGamepadAppleSFSymbolsNameForAxis := io\input\sdl\mixed_ref_SDL_Gamepad_SDL_GamepadAxis\gamepad_axis_to_const_char_ptr\GetGamepadAppleSFSymbolsNameForAxis
@@ -4078,8 +4158,9 @@ io:
         @io\input\sdl\SDL_SDL_KeyboardID_arguments_instance_id_to_const_char_ptr: GetKeyboardNameForID := io\input\sdl\SDL_KeyboardID_arguments\instance_id_to_const_char_ptr\GetKeyboardNameForID
         @io\input\sdl\SDL_ref_int_numkeys_to_const_native_bool_ptr: GetKeyboardState := io\input\sdl\ref_int\numkeys_to_const_native_bool_ptr\GetKeyboardState
         @io\input\sdl\SDL_ref_int_count_to_ref_SDL_KeyboardID: GetKeyboards := io\input\sdl\ref_int\count_to_ref_SDL_KeyboardID\GetKeyboards
-        @io\input\sdl\SDL_ref_SDL_Haptic_haptic_to_int: GetMaxHapticEffects := io\input\sdl\ref_SDL_Haptic\haptic_to_int\GetMaxHapticEffects
-        @io\input\sdl\SDL_ref_SDL_Haptic_haptic_to_int: GetMaxHapticEffectsPlaying := io\input\sdl\ref_SDL_Haptic\haptic_to_int\GetMaxHapticEffectsPlaying
+        @io\input\sdl\SDL_ref_SDL_Haptic_haptic_to_int:
+            GetMaxHapticEffects := io\input\sdl\ref_SDL_Haptic\haptic_to_int\GetMaxHapticEffects
+            GetMaxHapticEffectsPlaying := io\input\sdl\ref_SDL_Haptic\haptic_to_int\GetMaxHapticEffectsPlaying
         @io\input\sdl\SDL_ref_int_count_to_ref_SDL_MouseID: GetMice := io\input\sdl\ref_int\count_to_ref_SDL_MouseID\GetMice
         @io\input\sdl\SDL_none_empty_to_SDL_Keymod: GetModState := io\input\sdl\none\empty_to_SDL_Keymod\GetModState
         @io\input\sdl\SDL_none_empty_to_ref_SDL_Window: GetMouseFocus := io\input\sdl\none\empty_to_ref_SDL_Window\GetMouseFocus
@@ -4088,10 +4169,11 @@ io:
         @io\input\sdl\SDL_mixed_ref_SDL_Gamepad_int_gamepad_touchpad_to_int: GetNumGamepadTouchpadFingers := io\input\sdl\mixed_ref_SDL_Gamepad_int\gamepad_touchpad_to_int\GetNumGamepadTouchpadFingers
         @io\input\sdl\SDL_ref_SDL_Gamepad_gamepad_to_int: GetNumGamepadTouchpads := io\input\sdl\ref_SDL_Gamepad\gamepad_to_int\GetNumGamepadTouchpads
         @io\input\sdl\SDL_ref_SDL_Haptic_haptic_to_int: GetNumHapticAxes := io\input\sdl\ref_SDL_Haptic\haptic_to_int\GetNumHapticAxes
-        @io\input\sdl\SDL_ref_SDL_Joystick_joystick_to_int: GetNumJoystickAxes := io\input\sdl\ref_SDL_Joystick\joystick_to_int\GetNumJoystickAxes
-        @io\input\sdl\SDL_ref_SDL_Joystick_joystick_to_int: GetNumJoystickBalls := io\input\sdl\ref_SDL_Joystick\joystick_to_int\GetNumJoystickBalls
-        @io\input\sdl\SDL_ref_SDL_Joystick_joystick_to_int: GetNumJoystickButtons := io\input\sdl\ref_SDL_Joystick\joystick_to_int\GetNumJoystickButtons
-        @io\input\sdl\SDL_ref_SDL_Joystick_joystick_to_int: GetNumJoystickHats := io\input\sdl\ref_SDL_Joystick\joystick_to_int\GetNumJoystickHats
+        @io\input\sdl\SDL_ref_SDL_Joystick_joystick_to_int:
+            GetNumJoystickAxes := io\input\sdl\ref_SDL_Joystick\joystick_to_int\GetNumJoystickAxes
+            GetNumJoystickBalls := io\input\sdl\ref_SDL_Joystick\joystick_to_int\GetNumJoystickBalls
+            GetNumJoystickButtons := io\input\sdl\ref_SDL_Joystick\joystick_to_int\GetNumJoystickButtons
+            GetNumJoystickHats := io\input\sdl\ref_SDL_Joystick\joystick_to_int\GetNumJoystickHats
         @io\input\sdl\SDL_SDL_PenID_arguments_instance_id_to_SDL_PenDeviceType: GetPenDeviceType := io\input\sdl\SDL_PenID_arguments\instance_id_to_SDL_PenDeviceType\GetPenDeviceType
         @io\input\sdl\SDL_ref_SDL_Gamepad_gamepad_to_SDL_GamepadType: GetRealGamepadType := io\input\sdl\ref_SDL_Gamepad\gamepad_to_SDL_GamepadType\GetRealGamepadType
         @io\input\sdl\SDL_SDL_JoystickID_arguments_instance_id_to_SDL_GamepadType: GetRealGamepadTypeForID := io\input\sdl\SDL_JoystickID_arguments\instance_id_to_SDL_GamepadType\GetRealGamepadTypeForID
@@ -4110,12 +4192,13 @@ io:
         @io\input\sdl\SDL_ref_SDL_Haptic_haptic_to_native_bool: HapticRumbleSupported := io\input\sdl\ref_SDL_Haptic\haptic_to_native_bool\HapticRumbleSupported
         @io\input\sdl\SDL_Uint32_arguments_type_to_native_bool: HasEvent := io\input\sdl\Uint32_arguments\type_to_native_bool\HasEvent
         @io\input\sdl\SDL_Uint32_arguments_minType_maxType_to_native_bool: HasEvents := io\input\sdl\Uint32_arguments\minType_maxType_to_native_bool\HasEvents
-        @io\input\sdl\SDL_none_empty_to_native_bool: HasGamepad := io\input\sdl\none\empty_to_native_bool\HasGamepad
-        @io\input\sdl\SDL_none_empty_to_native_bool: HasJoystick := io\input\sdl\none\empty_to_native_bool\HasJoystick
-        @io\input\sdl\SDL_none_empty_to_native_bool: HasKeyboard := io\input\sdl\none\empty_to_native_bool\HasKeyboard
-        @io\input\sdl\SDL_none_empty_to_native_bool: HasMouse := io\input\sdl\none\empty_to_native_bool\HasMouse
-        @io\input\sdl\SDL_none_empty_to_native_bool: HasScreenKeyboardSupport := io\input\sdl\none\empty_to_native_bool\HasScreenKeyboardSupport
-        @io\input\sdl\SDL_none_empty_to_native_bool: HideCursor := io\input\sdl\none\empty_to_native_bool\HideCursor
+        @io\input\sdl\SDL_none_empty_to_native_bool:
+            HasGamepad := io\input\sdl\none\empty_to_native_bool\HasGamepad
+            HasJoystick := io\input\sdl\none\empty_to_native_bool\HasJoystick
+            HasKeyboard := io\input\sdl\none\empty_to_native_bool\HasKeyboard
+            HasMouse := io\input\sdl\none\empty_to_native_bool\HasMouse
+            HasScreenKeyboardSupport := io\input\sdl\none\empty_to_native_bool\HasScreenKeyboardSupport
+            HideCursor := io\input\sdl\none\empty_to_native_bool\HideCursor
         @io\input\sdl\SDL_ref_SDL_Haptic_haptic_to_native_bool: InitHapticRumble := io\input\sdl\ref_SDL_Haptic\haptic_to_native_bool\InitHapticRumble
         @io\input\sdl\SDL_SDL_JoystickID_arguments_instance_id_to_native_bool: IsGamepad := io\input\sdl\SDL_JoystickID_arguments\instance_id_to_native_bool\IsGamepad
         @io\input\sdl\SDL_ref_SDL_Joystick_joystick_to_native_bool: IsJoystickHaptic := io\input\sdl\ref_SDL_Joystick\joystick_to_native_bool\IsJoystickHaptic
@@ -4176,12 +4259,15 @@ io:
         @io\input\sdl\SDL_ref_SDL_Window_window_to_native_bool: StartTextInput := io\input\sdl\ref_SDL_Window\window_to_native_bool\StartTextInput
         @io\input\sdl\SDL_mixed_ref_SDL_Window_SDL_PropertiesID_window_props_to_native_bool: StartTextInputWithProperties := io\input\sdl\mixed_ref_SDL_Window_SDL_PropertiesID\window_props_to_native_bool\StartTextInputWithProperties
         @io\input\sdl\SDL_mixed_ref_SDL_Haptic_SDL_HapticEffectID_haptic_effect_to_native_bool: StopHapticEffect := io\input\sdl\mixed_ref_SDL_Haptic_SDL_HapticEffectID\haptic_effect_to_native_bool\StopHapticEffect
-        @io\input\sdl\SDL_ref_SDL_Haptic_haptic_to_native_bool: StopHapticEffects := io\input\sdl\ref_SDL_Haptic\haptic_to_native_bool\StopHapticEffects
-        @io\input\sdl\SDL_ref_SDL_Haptic_haptic_to_native_bool: StopHapticRumble := io\input\sdl\ref_SDL_Haptic\haptic_to_native_bool\StopHapticRumble
-        @io\input\sdl\SDL_ref_SDL_Window_window_to_native_bool: StopTextInput := io\input\sdl\ref_SDL_Window\window_to_native_bool\StopTextInput
-        @io\input\sdl\SDL_ref_SDL_Window_window_to_native_bool: TextInputActive := io\input\sdl\ref_SDL_Window\window_to_native_bool\TextInputActive
-        @io\input\sdl\SDL_none_empty_to_void: UnlockJoysticks := io\input\sdl\none\empty_to_void\UnlockJoysticks
-        @io\input\sdl\SDL_none_empty_to_void: UpdateGamepads := io\input\sdl\none\empty_to_void\UpdateGamepads
+        @io\input\sdl\SDL_ref_SDL_Haptic_haptic_to_native_bool:
+            StopHapticEffects := io\input\sdl\ref_SDL_Haptic\haptic_to_native_bool\StopHapticEffects
+            StopHapticRumble := io\input\sdl\ref_SDL_Haptic\haptic_to_native_bool\StopHapticRumble
+        @io\input\sdl\SDL_ref_SDL_Window_window_to_native_bool:
+            StopTextInput := io\input\sdl\ref_SDL_Window\window_to_native_bool\StopTextInput
+            TextInputActive := io\input\sdl\ref_SDL_Window\window_to_native_bool\TextInputActive
+        @io\input\sdl\SDL_none_empty_to_void:
+            UnlockJoysticks := io\input\sdl\none\empty_to_void\UnlockJoysticks
+            UpdateGamepads := io\input\sdl\none\empty_to_void\UpdateGamepads
         @io\input\sdl\SDL_mixed_ref_SDL_Haptic_SDL_HapticEffectID_ref_const_SDL_HapticEffe_a6c5ba38f4ac: UpdateHapticEffect := io\input\sdl\mixed_ref_SDL_Haptic_SDL_HapticEffectID_ref_const_SDL_HapticEffect\haptic_effect_data_to_native_bool\UpdateHapticEffect
         @io\input\sdl\SDL_none_empty_to_void: UpdateJoysticks := io\input\sdl\none\empty_to_void\UpdateJoysticks
         @io\input\sdl\SDL_ref_SDL_Event_event_to_native_bool: WaitEvent := io\input\sdl\ref_SDL_Event\event_to_native_bool\WaitEvent
@@ -4190,179 +4276,212 @@ io:
         @io\input\sdl\SDL_mixed_ref_SDL_Window_float_float_window_x_y_to_void: WarpMouseInWindow := io\input\sdl\mixed_ref_SDL_Window_float_float\window_x_y_to_void\WarpMouseInWindow
     sdl:
         SDL_AsyncIO:
-            []char: lmxType "SDL_AsyncIO"
-            []char: cType "SDL_AsyncIO"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_asyncio.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SDL_AsyncIO"
+                cType := "SDL_AsyncIO"
+                cRole := "any"
+                header := "SDL3/SDL_asyncio.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SDL_AsyncIOOutcome:
-            []char: lmxType "SDL_AsyncIOOutcome"
-            []char: cType "SDL_AsyncIOOutcome"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_asyncio.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SDL_AsyncIOOutcome"
+                cType := "SDL_AsyncIOOutcome"
+                cRole := "any"
+                header := "SDL3/SDL_asyncio.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SDL_AsyncIOQueue:
-            []char: lmxType "SDL_AsyncIOQueue"
-            []char: cType "SDL_AsyncIOQueue"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_asyncio.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SDL_AsyncIOQueue"
+                cType := "SDL_AsyncIOQueue"
+                cRole := "any"
+                header := "SDL3/SDL_asyncio.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SDL_IOStatus:
-            []char: lmxType "SDL_IOStatus"
-            []char: cType "SDL_IOStatus"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_iostream.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SDL_IOStatus"
+                cType := "SDL_IOStatus"
+                cRole := "any"
+                header := "SDL3/SDL_iostream.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SDL_IOStream:
-            []char: lmxType "SDL_IOStream"
-            []char: cType "SDL_IOStream"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_iostream.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SDL_IOStream"
+                cType := "SDL_IOStream"
+                cRole := "any"
+                header := "SDL3/SDL_iostream.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SDL_IOStreamInterface:
-            []char: lmxType "SDL_IOStreamInterface"
-            []char: cType "SDL_IOStreamInterface"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_iostream.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SDL_IOStreamInterface"
+                cType := "SDL_IOStreamInterface"
+                cRole := "any"
+                header := "SDL3/SDL_iostream.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SDL_IOWhence:
-            []char: lmxType "SDL_IOWhence"
-            []char: cType "SDL_IOWhence"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_iostream.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SDL_IOWhence"
+                cType := "SDL_IOWhence"
+                cRole := "any"
+                header := "SDL3/SDL_iostream.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SDL_PRINTF_FORMAT_STRING_const_char:
-            []char: lmxType "SDL_PRINTF_FORMAT_STRING_const_char"
-            []char: cType "SDL_PRINTF_FORMAT_STRING const char"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_iostream.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SDL_PRINTF_FORMAT_STRING_const_char"
+                cType := "SDL_PRINTF_FORMAT_STRING const char"
+                cRole := "any"
+                header := "SDL3/SDL_iostream.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SDL_PropertiesID:
-            []char: lmxType "SDL_PropertiesID"
-            []char: cType "SDL_PropertiesID"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_iostream.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SDL_PropertiesID"
+                cType := "SDL_PropertiesID"
+                cRole := "any"
+                header := "SDL3/SDL_iostream.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         Sint16:
-            []char: lmxType "Sint16"
-            []char: cType "Sint16"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_iostream.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "Sint16"
+                cType := "Sint16"
+                cRole := "any"
+                header := "SDL3/SDL_iostream.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         Sint32:
-            []char: lmxType "Sint32"
-            []char: cType "Sint32"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_asyncio.h|SDL3/SDL_iostream.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "Sint32"
+                cType := "Sint32"
+                cRole := "any"
+                header := "SDL3/SDL_asyncio.h|SDL3/SDL_iostream.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         Sint64:
-            []char: lmxType "Sint64"
-            []char: cType "Sint64"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_asyncio.h|SDL3/SDL_iostream.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "Sint64"
+                cType := "Sint64"
+                cRole := "any"
+                header := "SDL3/SDL_asyncio.h|SDL3/SDL_iostream.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         Sint8:
-            []char: lmxType "Sint8"
-            []char: cType "Sint8"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_iostream.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "Sint8"
+                cType := "Sint8"
+                cRole := "any"
+                header := "SDL3/SDL_iostream.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         Uint16:
-            []char: lmxType "Uint16"
-            []char: cType "Uint16"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_iostream.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "Uint16"
+                cType := "Uint16"
+                cRole := "any"
+                header := "SDL3/SDL_iostream.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         Uint32:
-            []char: lmxType "Uint32"
-            []char: cType "Uint32"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_iostream.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "Uint32"
+                cType := "Uint32"
+                cRole := "any"
+                header := "SDL3/SDL_iostream.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         Uint64:
-            []char: lmxType "Uint64"
-            []char: cType "Uint64"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_asyncio.h|SDL3/SDL_iostream.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "Uint64"
+                cType := "Uint64"
+                cRole := "any"
+                header := "SDL3/SDL_asyncio.h|SDL3/SDL_iostream.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         Uint8:
-            []char: lmxType "Uint8"
-            []char: cType "Uint8"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_iostream.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "Uint8"
+                cType := "Uint8"
+                cRole := "any"
+                header := "SDL3/SDL_iostream.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         const_char_ptr:
             file_mode_to_ref_SDL_AsyncIO:
-                const: @char: file
-                const: @char: mode
+                const: @char: file mode
                 return: @SDL_AsyncIO
                 # Arguments:
                 #   file (const char *): a UTF-8 string representing the filename to open.
@@ -4375,8 +4494,7 @@ io:
                     return: c.SDL_AsyncIOFromFile(file mode)
             ---
             file_mode_to_ref_SDL_IOStream:
-                const: @char: file
-                const: @char: mode
+                const: @char: file mode
                 return: @SDL_IOStream
                 # Arguments:
                 #   file (const char *): a UTF-8 string representing the filename to open.
@@ -4500,8 +4618,7 @@ io:
             asyncio_ptr_offset_size_queue_userdata_to_native_bool:
                 @SDL_AsyncIO: asyncio
                 @: ptr
-                Uint64: offset
-                Uint64: size
+                Uint64: offset size
                 @SDL_AsyncIOQueue: queue
                 @: userdata
                 return: native_bool
@@ -5155,19 +5272,25 @@ io:
         @SDL_mixed_ref_const_SDL_IOStreamInterface_ref__iface_userdata_to_ref_SDL_IOStream: OpenIO := io\sdl\mixed_ref_const_SDL_IOStreamInterface_ref_\iface_userdata_to_ref_SDL_IOStream\OpenIO
         @SDL_mixed_ref_SDL_AsyncIO_ref__Uint64_Uint64_ref_SDL_AsyncIOQueue_re_80ff249dfc80: ReadAsyncIO := io\sdl\mixed_ref_SDL_AsyncIO_ref__Uint64_Uint64_ref_SDL_AsyncIOQueue_ref_\asyncio_ptr_offset_size_queue_userdata_to_native_bool\ReadAsyncIO
         @SDL_mixed_ref_SDL_IOStream_ref__size_t_context_ptr_size_to_size_t: ReadIO := io\sdl\mixed_ref_SDL_IOStream_ref__size_t\context_ptr_size_to_size_t\ReadIO
-        @SDL_mixed_ref_SDL_IOStream_ref_Sint16_src_value_to_native_bool: ReadS16BE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint16\src_value_to_native_bool\ReadS16BE
-        @SDL_mixed_ref_SDL_IOStream_ref_Sint16_src_value_to_native_bool: ReadS16LE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint16\src_value_to_native_bool\ReadS16LE
-        @SDL_mixed_ref_SDL_IOStream_ref_Sint32_src_value_to_native_bool: ReadS32BE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint32\src_value_to_native_bool\ReadS32BE
-        @SDL_mixed_ref_SDL_IOStream_ref_Sint32_src_value_to_native_bool: ReadS32LE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint32\src_value_to_native_bool\ReadS32LE
-        @SDL_mixed_ref_SDL_IOStream_ref_Sint64_src_value_to_native_bool: ReadS64BE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint64\src_value_to_native_bool\ReadS64BE
-        @SDL_mixed_ref_SDL_IOStream_ref_Sint64_src_value_to_native_bool: ReadS64LE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint64\src_value_to_native_bool\ReadS64LE
+        @SDL_mixed_ref_SDL_IOStream_ref_Sint16_src_value_to_native_bool:
+            ReadS16BE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint16\src_value_to_native_bool\ReadS16BE
+            ReadS16LE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint16\src_value_to_native_bool\ReadS16LE
+        @SDL_mixed_ref_SDL_IOStream_ref_Sint32_src_value_to_native_bool:
+            ReadS32BE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint32\src_value_to_native_bool\ReadS32BE
+            ReadS32LE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint32\src_value_to_native_bool\ReadS32LE
+        @SDL_mixed_ref_SDL_IOStream_ref_Sint64_src_value_to_native_bool:
+            ReadS64BE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint64\src_value_to_native_bool\ReadS64BE
+            ReadS64LE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint64\src_value_to_native_bool\ReadS64LE
         @SDL_mixed_ref_SDL_IOStream_ref_Sint8_src_value_to_native_bool: ReadS8 := io\sdl\mixed_ref_SDL_IOStream_ref_Sint8\src_value_to_native_bool\ReadS8
-        @SDL_mixed_ref_SDL_IOStream_ref_Uint16_src_value_to_native_bool: ReadU16BE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint16\src_value_to_native_bool\ReadU16BE
-        @SDL_mixed_ref_SDL_IOStream_ref_Uint16_src_value_to_native_bool: ReadU16LE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint16\src_value_to_native_bool\ReadU16LE
-        @SDL_mixed_ref_SDL_IOStream_ref_Uint32_src_value_to_native_bool: ReadU32BE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint32\src_value_to_native_bool\ReadU32BE
-        @SDL_mixed_ref_SDL_IOStream_ref_Uint32_src_value_to_native_bool: ReadU32LE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint32\src_value_to_native_bool\ReadU32LE
-        @SDL_mixed_ref_SDL_IOStream_ref_Uint64_src_value_to_native_bool: ReadU64BE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint64\src_value_to_native_bool\ReadU64BE
-        @SDL_mixed_ref_SDL_IOStream_ref_Uint64_src_value_to_native_bool: ReadU64LE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint64\src_value_to_native_bool\ReadU64LE
+        @SDL_mixed_ref_SDL_IOStream_ref_Uint16_src_value_to_native_bool:
+            ReadU16BE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint16\src_value_to_native_bool\ReadU16BE
+            ReadU16LE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint16\src_value_to_native_bool\ReadU16LE
+        @SDL_mixed_ref_SDL_IOStream_ref_Uint32_src_value_to_native_bool:
+            ReadU32BE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint32\src_value_to_native_bool\ReadU32BE
+            ReadU32LE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint32\src_value_to_native_bool\ReadU32LE
+        @SDL_mixed_ref_SDL_IOStream_ref_Uint64_src_value_to_native_bool:
+            ReadU64BE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint64\src_value_to_native_bool\ReadU64BE
+            ReadU64LE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint64\src_value_to_native_bool\ReadU64LE
         @SDL_mixed_ref_SDL_IOStream_ref_Uint8_src_value_to_native_bool: ReadU8 := io\sdl\mixed_ref_SDL_IOStream_ref_Uint8\src_value_to_native_bool\ReadU8
         @SDL_mixed_const_char_ptr_const_void_ptr_size_t_file_data_datasize_to_native_bool: SaveFile := io\sdl\mixed_const_char_ptr_const_void_ptr_size_t\file_data_datasize_to_native_bool\SaveFile
         @SDL_mixed_ref_SDL_IOStream_const_void_ptr_size_t_native_bool_src_dat_e64f7351c063: SaveFile_IO := io\sdl\mixed_ref_SDL_IOStream_const_void_ptr_size_t_native_bool\src_data_datasize_closeio_to_native_bool\SaveFile_IO
@@ -5177,19 +5300,25 @@ io:
         @SDL_mixed_ref_SDL_AsyncIOQueue_ref_SDL_AsyncIOOutcome_Sint32_queue_o_d91f0e644492: WaitAsyncIOResult := io\sdl\mixed_ref_SDL_AsyncIOQueue_ref_SDL_AsyncIOOutcome_Sint32\queue_outcome_timeoutMS_to_native_bool\WaitAsyncIOResult
         @SDL_mixed_ref_SDL_AsyncIO_ref__Uint64_Uint64_ref_SDL_AsyncIOQueue_re_80ff249dfc80: WriteAsyncIO := io\sdl\mixed_ref_SDL_AsyncIO_ref__Uint64_Uint64_ref_SDL_AsyncIOQueue_ref_\asyncio_ptr_offset_size_queue_userdata_to_native_bool\WriteAsyncIO
         @SDL_mixed_ref_SDL_IOStream_const_void_ptr_size_t_context_ptr_size_to_size_t: WriteIO := io\sdl\mixed_ref_SDL_IOStream_const_void_ptr_size_t\context_ptr_size_to_size_t\WriteIO
-        @SDL_mixed_ref_SDL_IOStream_Sint16_dst_value_to_native_bool: WriteS16BE := io\sdl\mixed_ref_SDL_IOStream_Sint16\dst_value_to_native_bool\WriteS16BE
-        @SDL_mixed_ref_SDL_IOStream_Sint16_dst_value_to_native_bool: WriteS16LE := io\sdl\mixed_ref_SDL_IOStream_Sint16\dst_value_to_native_bool\WriteS16LE
-        @SDL_mixed_ref_SDL_IOStream_Sint32_dst_value_to_native_bool: WriteS32BE := io\sdl\mixed_ref_SDL_IOStream_Sint32\dst_value_to_native_bool\WriteS32BE
-        @SDL_mixed_ref_SDL_IOStream_Sint32_dst_value_to_native_bool: WriteS32LE := io\sdl\mixed_ref_SDL_IOStream_Sint32\dst_value_to_native_bool\WriteS32LE
-        @SDL_mixed_ref_SDL_IOStream_Sint64_dst_value_to_native_bool: WriteS64BE := io\sdl\mixed_ref_SDL_IOStream_Sint64\dst_value_to_native_bool\WriteS64BE
-        @SDL_mixed_ref_SDL_IOStream_Sint64_dst_value_to_native_bool: WriteS64LE := io\sdl\mixed_ref_SDL_IOStream_Sint64\dst_value_to_native_bool\WriteS64LE
+        @SDL_mixed_ref_SDL_IOStream_Sint16_dst_value_to_native_bool:
+            WriteS16BE := io\sdl\mixed_ref_SDL_IOStream_Sint16\dst_value_to_native_bool\WriteS16BE
+            WriteS16LE := io\sdl\mixed_ref_SDL_IOStream_Sint16\dst_value_to_native_bool\WriteS16LE
+        @SDL_mixed_ref_SDL_IOStream_Sint32_dst_value_to_native_bool:
+            WriteS32BE := io\sdl\mixed_ref_SDL_IOStream_Sint32\dst_value_to_native_bool\WriteS32BE
+            WriteS32LE := io\sdl\mixed_ref_SDL_IOStream_Sint32\dst_value_to_native_bool\WriteS32LE
+        @SDL_mixed_ref_SDL_IOStream_Sint64_dst_value_to_native_bool:
+            WriteS64BE := io\sdl\mixed_ref_SDL_IOStream_Sint64\dst_value_to_native_bool\WriteS64BE
+            WriteS64LE := io\sdl\mixed_ref_SDL_IOStream_Sint64\dst_value_to_native_bool\WriteS64LE
         @SDL_mixed_ref_SDL_IOStream_Sint8_dst_value_to_native_bool: WriteS8 := io\sdl\mixed_ref_SDL_IOStream_Sint8\dst_value_to_native_bool\WriteS8
-        @SDL_mixed_ref_SDL_IOStream_Uint16_dst_value_to_native_bool: WriteU16BE := io\sdl\mixed_ref_SDL_IOStream_Uint16\dst_value_to_native_bool\WriteU16BE
-        @SDL_mixed_ref_SDL_IOStream_Uint16_dst_value_to_native_bool: WriteU16LE := io\sdl\mixed_ref_SDL_IOStream_Uint16\dst_value_to_native_bool\WriteU16LE
-        @SDL_mixed_ref_SDL_IOStream_Uint32_dst_value_to_native_bool: WriteU32BE := io\sdl\mixed_ref_SDL_IOStream_Uint32\dst_value_to_native_bool\WriteU32BE
-        @SDL_mixed_ref_SDL_IOStream_Uint32_dst_value_to_native_bool: WriteU32LE := io\sdl\mixed_ref_SDL_IOStream_Uint32\dst_value_to_native_bool\WriteU32LE
-        @SDL_mixed_ref_SDL_IOStream_Uint64_dst_value_to_native_bool: WriteU64BE := io\sdl\mixed_ref_SDL_IOStream_Uint64\dst_value_to_native_bool\WriteU64BE
-        @SDL_mixed_ref_SDL_IOStream_Uint64_dst_value_to_native_bool: WriteU64LE := io\sdl\mixed_ref_SDL_IOStream_Uint64\dst_value_to_native_bool\WriteU64LE
+        @SDL_mixed_ref_SDL_IOStream_Uint16_dst_value_to_native_bool:
+            WriteU16BE := io\sdl\mixed_ref_SDL_IOStream_Uint16\dst_value_to_native_bool\WriteU16BE
+            WriteU16LE := io\sdl\mixed_ref_SDL_IOStream_Uint16\dst_value_to_native_bool\WriteU16LE
+        @SDL_mixed_ref_SDL_IOStream_Uint32_dst_value_to_native_bool:
+            WriteU32BE := io\sdl\mixed_ref_SDL_IOStream_Uint32\dst_value_to_native_bool\WriteU32BE
+            WriteU32LE := io\sdl\mixed_ref_SDL_IOStream_Uint32\dst_value_to_native_bool\WriteU32LE
+        @SDL_mixed_ref_SDL_IOStream_Uint64_dst_value_to_native_bool:
+            WriteU64BE := io\sdl\mixed_ref_SDL_IOStream_Uint64\dst_value_to_native_bool\WriteU64BE
+            WriteU64LE := io\sdl\mixed_ref_SDL_IOStream_Uint64\dst_value_to_native_bool\WriteU64LE
         @SDL_mixed_ref_SDL_IOStream_Uint8_dst_value_to_native_bool: WriteU8 := io\sdl\mixed_ref_SDL_IOStream_Uint8\dst_value_to_native_bool\WriteU8
     @io\sdl\SDL_const_char_ptr_file_mode_to_ref_SDL_AsyncIO: AsyncIOFromFile := io\sdl\const_char_ptr\file_mode_to_ref_SDL_AsyncIO\AsyncIOFromFile
     @io\sdl\SDL_mixed_ref_SDL_AsyncIO_native_bool_ref_SDL_AsyncIOQueue_ref__asyn_5b5d8a8c05c8: CloseAsyncIO := io\sdl\mixed_ref_SDL_AsyncIO_native_bool_ref_SDL_AsyncIOQueue_ref_\asyncio_flush_queue_userdata_to_native_bool\CloseAsyncIO
@@ -5213,19 +5342,25 @@ io:
     @io\sdl\SDL_mixed_ref_const_SDL_IOStreamInterface_ref__iface_userdata_to_ref_SDL_IOStream: OpenIO := io\sdl\mixed_ref_const_SDL_IOStreamInterface_ref_\iface_userdata_to_ref_SDL_IOStream\OpenIO
     @io\sdl\SDL_mixed_ref_SDL_AsyncIO_ref__Uint64_Uint64_ref_SDL_AsyncIOQueue_re_80ff249dfc80: ReadAsyncIO := io\sdl\mixed_ref_SDL_AsyncIO_ref__Uint64_Uint64_ref_SDL_AsyncIOQueue_ref_\asyncio_ptr_offset_size_queue_userdata_to_native_bool\ReadAsyncIO
     @io\sdl\SDL_mixed_ref_SDL_IOStream_ref__size_t_context_ptr_size_to_size_t: ReadIO := io\sdl\mixed_ref_SDL_IOStream_ref__size_t\context_ptr_size_to_size_t\ReadIO
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_ref_Sint16_src_value_to_native_bool: ReadS16BE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint16\src_value_to_native_bool\ReadS16BE
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_ref_Sint16_src_value_to_native_bool: ReadS16LE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint16\src_value_to_native_bool\ReadS16LE
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_ref_Sint32_src_value_to_native_bool: ReadS32BE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint32\src_value_to_native_bool\ReadS32BE
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_ref_Sint32_src_value_to_native_bool: ReadS32LE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint32\src_value_to_native_bool\ReadS32LE
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_ref_Sint64_src_value_to_native_bool: ReadS64BE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint64\src_value_to_native_bool\ReadS64BE
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_ref_Sint64_src_value_to_native_bool: ReadS64LE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint64\src_value_to_native_bool\ReadS64LE
+    @io\sdl\SDL_mixed_ref_SDL_IOStream_ref_Sint16_src_value_to_native_bool:
+        ReadS16BE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint16\src_value_to_native_bool\ReadS16BE
+        ReadS16LE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint16\src_value_to_native_bool\ReadS16LE
+    @io\sdl\SDL_mixed_ref_SDL_IOStream_ref_Sint32_src_value_to_native_bool:
+        ReadS32BE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint32\src_value_to_native_bool\ReadS32BE
+        ReadS32LE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint32\src_value_to_native_bool\ReadS32LE
+    @io\sdl\SDL_mixed_ref_SDL_IOStream_ref_Sint64_src_value_to_native_bool:
+        ReadS64BE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint64\src_value_to_native_bool\ReadS64BE
+        ReadS64LE := io\sdl\mixed_ref_SDL_IOStream_ref_Sint64\src_value_to_native_bool\ReadS64LE
     @io\sdl\SDL_mixed_ref_SDL_IOStream_ref_Sint8_src_value_to_native_bool: ReadS8 := io\sdl\mixed_ref_SDL_IOStream_ref_Sint8\src_value_to_native_bool\ReadS8
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_ref_Uint16_src_value_to_native_bool: ReadU16BE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint16\src_value_to_native_bool\ReadU16BE
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_ref_Uint16_src_value_to_native_bool: ReadU16LE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint16\src_value_to_native_bool\ReadU16LE
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_ref_Uint32_src_value_to_native_bool: ReadU32BE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint32\src_value_to_native_bool\ReadU32BE
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_ref_Uint32_src_value_to_native_bool: ReadU32LE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint32\src_value_to_native_bool\ReadU32LE
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_ref_Uint64_src_value_to_native_bool: ReadU64BE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint64\src_value_to_native_bool\ReadU64BE
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_ref_Uint64_src_value_to_native_bool: ReadU64LE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint64\src_value_to_native_bool\ReadU64LE
+    @io\sdl\SDL_mixed_ref_SDL_IOStream_ref_Uint16_src_value_to_native_bool:
+        ReadU16BE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint16\src_value_to_native_bool\ReadU16BE
+        ReadU16LE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint16\src_value_to_native_bool\ReadU16LE
+    @io\sdl\SDL_mixed_ref_SDL_IOStream_ref_Uint32_src_value_to_native_bool:
+        ReadU32BE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint32\src_value_to_native_bool\ReadU32BE
+        ReadU32LE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint32\src_value_to_native_bool\ReadU32LE
+    @io\sdl\SDL_mixed_ref_SDL_IOStream_ref_Uint64_src_value_to_native_bool:
+        ReadU64BE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint64\src_value_to_native_bool\ReadU64BE
+        ReadU64LE := io\sdl\mixed_ref_SDL_IOStream_ref_Uint64\src_value_to_native_bool\ReadU64LE
     @io\sdl\SDL_mixed_ref_SDL_IOStream_ref_Uint8_src_value_to_native_bool: ReadU8 := io\sdl\mixed_ref_SDL_IOStream_ref_Uint8\src_value_to_native_bool\ReadU8
     @io\sdl\SDL_mixed_const_char_ptr_const_void_ptr_size_t_file_data_datasize_to_native_bool: SaveFile := io\sdl\mixed_const_char_ptr_const_void_ptr_size_t\file_data_datasize_to_native_bool\SaveFile
     @io\sdl\SDL_mixed_ref_SDL_IOStream_const_void_ptr_size_t_native_bool_src_dat_e64f7351c063: SaveFile_IO := io\sdl\mixed_ref_SDL_IOStream_const_void_ptr_size_t_native_bool\src_data_datasize_closeio_to_native_bool\SaveFile_IO
@@ -5235,17 +5370,23 @@ io:
     @io\sdl\SDL_mixed_ref_SDL_AsyncIOQueue_ref_SDL_AsyncIOOutcome_Sint32_queue_o_d91f0e644492: WaitAsyncIOResult := io\sdl\mixed_ref_SDL_AsyncIOQueue_ref_SDL_AsyncIOOutcome_Sint32\queue_outcome_timeoutMS_to_native_bool\WaitAsyncIOResult
     @io\sdl\SDL_mixed_ref_SDL_AsyncIO_ref__Uint64_Uint64_ref_SDL_AsyncIOQueue_re_80ff249dfc80: WriteAsyncIO := io\sdl\mixed_ref_SDL_AsyncIO_ref__Uint64_Uint64_ref_SDL_AsyncIOQueue_ref_\asyncio_ptr_offset_size_queue_userdata_to_native_bool\WriteAsyncIO
     @io\sdl\SDL_mixed_ref_SDL_IOStream_const_void_ptr_size_t_context_ptr_size_to_size_t: WriteIO := io\sdl\mixed_ref_SDL_IOStream_const_void_ptr_size_t\context_ptr_size_to_size_t\WriteIO
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_Sint16_dst_value_to_native_bool: WriteS16BE := io\sdl\mixed_ref_SDL_IOStream_Sint16\dst_value_to_native_bool\WriteS16BE
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_Sint16_dst_value_to_native_bool: WriteS16LE := io\sdl\mixed_ref_SDL_IOStream_Sint16\dst_value_to_native_bool\WriteS16LE
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_Sint32_dst_value_to_native_bool: WriteS32BE := io\sdl\mixed_ref_SDL_IOStream_Sint32\dst_value_to_native_bool\WriteS32BE
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_Sint32_dst_value_to_native_bool: WriteS32LE := io\sdl\mixed_ref_SDL_IOStream_Sint32\dst_value_to_native_bool\WriteS32LE
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_Sint64_dst_value_to_native_bool: WriteS64BE := io\sdl\mixed_ref_SDL_IOStream_Sint64\dst_value_to_native_bool\WriteS64BE
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_Sint64_dst_value_to_native_bool: WriteS64LE := io\sdl\mixed_ref_SDL_IOStream_Sint64\dst_value_to_native_bool\WriteS64LE
+    @io\sdl\SDL_mixed_ref_SDL_IOStream_Sint16_dst_value_to_native_bool:
+        WriteS16BE := io\sdl\mixed_ref_SDL_IOStream_Sint16\dst_value_to_native_bool\WriteS16BE
+        WriteS16LE := io\sdl\mixed_ref_SDL_IOStream_Sint16\dst_value_to_native_bool\WriteS16LE
+    @io\sdl\SDL_mixed_ref_SDL_IOStream_Sint32_dst_value_to_native_bool:
+        WriteS32BE := io\sdl\mixed_ref_SDL_IOStream_Sint32\dst_value_to_native_bool\WriteS32BE
+        WriteS32LE := io\sdl\mixed_ref_SDL_IOStream_Sint32\dst_value_to_native_bool\WriteS32LE
+    @io\sdl\SDL_mixed_ref_SDL_IOStream_Sint64_dst_value_to_native_bool:
+        WriteS64BE := io\sdl\mixed_ref_SDL_IOStream_Sint64\dst_value_to_native_bool\WriteS64BE
+        WriteS64LE := io\sdl\mixed_ref_SDL_IOStream_Sint64\dst_value_to_native_bool\WriteS64LE
     @io\sdl\SDL_mixed_ref_SDL_IOStream_Sint8_dst_value_to_native_bool: WriteS8 := io\sdl\mixed_ref_SDL_IOStream_Sint8\dst_value_to_native_bool\WriteS8
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_Uint16_dst_value_to_native_bool: WriteU16BE := io\sdl\mixed_ref_SDL_IOStream_Uint16\dst_value_to_native_bool\WriteU16BE
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_Uint16_dst_value_to_native_bool: WriteU16LE := io\sdl\mixed_ref_SDL_IOStream_Uint16\dst_value_to_native_bool\WriteU16LE
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_Uint32_dst_value_to_native_bool: WriteU32BE := io\sdl\mixed_ref_SDL_IOStream_Uint32\dst_value_to_native_bool\WriteU32BE
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_Uint32_dst_value_to_native_bool: WriteU32LE := io\sdl\mixed_ref_SDL_IOStream_Uint32\dst_value_to_native_bool\WriteU32LE
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_Uint64_dst_value_to_native_bool: WriteU64BE := io\sdl\mixed_ref_SDL_IOStream_Uint64\dst_value_to_native_bool\WriteU64BE
-    @io\sdl\SDL_mixed_ref_SDL_IOStream_Uint64_dst_value_to_native_bool: WriteU64LE := io\sdl\mixed_ref_SDL_IOStream_Uint64\dst_value_to_native_bool\WriteU64LE
+    @io\sdl\SDL_mixed_ref_SDL_IOStream_Uint16_dst_value_to_native_bool:
+        WriteU16BE := io\sdl\mixed_ref_SDL_IOStream_Uint16\dst_value_to_native_bool\WriteU16BE
+        WriteU16LE := io\sdl\mixed_ref_SDL_IOStream_Uint16\dst_value_to_native_bool\WriteU16LE
+    @io\sdl\SDL_mixed_ref_SDL_IOStream_Uint32_dst_value_to_native_bool:
+        WriteU32BE := io\sdl\mixed_ref_SDL_IOStream_Uint32\dst_value_to_native_bool\WriteU32BE
+        WriteU32LE := io\sdl\mixed_ref_SDL_IOStream_Uint32\dst_value_to_native_bool\WriteU32LE
+    @io\sdl\SDL_mixed_ref_SDL_IOStream_Uint64_dst_value_to_native_bool:
+        WriteU64BE := io\sdl\mixed_ref_SDL_IOStream_Uint64\dst_value_to_native_bool\WriteU64BE
+        WriteU64LE := io\sdl\mixed_ref_SDL_IOStream_Uint64\dst_value_to_native_bool\WriteU64LE
     @io\sdl\SDL_mixed_ref_SDL_IOStream_Uint8_dst_value_to_native_bool: WriteU8 := io\sdl\mixed_ref_SDL_IOStream_Uint8\dst_value_to_native_bool\WriteU8

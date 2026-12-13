@@ -8,4 +8,4 @@ MqttNative:
             return: c.MQTTSuccess
     ---
     MQTTSuccessCallSignature :: MQTTSuccessCall
-    @MQTTSuccessCallSignature: MQTTSuccess MQTTSuccessCall\run
+    @MQTTSuccessCallSignature: MQTTSuccess := MQTTSuccessCall\run

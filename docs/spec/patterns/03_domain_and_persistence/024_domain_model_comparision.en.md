@@ -14,8 +14,9 @@ Integer units eliminate rounding. Concurrent access requires a Message owner or 
 
 ```lmx
 Account:
-    int: balance := 100
-    int: amount
+    int:
+        balance := 100
+        amount
     return: int
     debit:
         throws: Funds
@@ -66,7 +67,7 @@ The data and the rule belong to one domain component in every language; there is
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 144 | 10 |
+| LMX | 154 | 11 |
 | Python | 179 | 6 |
 | C# | 224 | 9 |
 

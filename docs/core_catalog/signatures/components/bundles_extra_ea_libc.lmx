@@ -3,13 +3,10 @@
 
 C99SignatureData_bundles_extra_ea_libc:
     d_ca9f8a008723c9b588f2:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2 arg_arg3
         return: int
     d_caafa3b680e6d12f067a:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
         return: int
 
 C99Signatures_bundles_extra_ea_libc:

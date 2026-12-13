@@ -22,27 +22,29 @@ O(V+E) времени в худшем случае, O(V) дополнитель�
 
 ## LMX: общий договор двух форм
 
-Подготовка distance/queue и единственный шаг обнаружения BfsDiscover общие. Процедурный driver содержит два while; функциональный заменяет поток вершин на collect и обход соседей на foldl. distance, queue, head, tail и nextDistance входят в BfsState, создаваемый на один обход. Оба driver получают state явно; функциональные callbacks связывают его через partial. Форма использует функциональные комбинаторы над отдельным изменяемым рабочим состоянием и не выдаётся за persistent-очередь.
+Как и в Python, процедура хранит расстояния и очередь в локальных переменных. Вершина попадает в очередь один раз, когда её расстояние меняется с −1 на вычисленное значение. В функциональной версии `collect` получает вершины, а `foldl` обходит соседей.
 
 | Стиль | Вызов |
 | --- | --- |
-| Процедурный | `BreadthFirst\run(graph start BfsProcedural\run)` |
+| Процедурный | `BfsProcedural\run(graph start)` |
 | Функциональный | `BreadthFirst\run(graph start BfsFunctional\run)` |
 
 [Общий AlgorithmArray — полное тело](README.md#общая-подготовка-массива), [исходник](examples/lmx/common/array.lm3), выделяет массив и явно заполняет его через [ядровый fill](../LMX_Fn_Receivers/src/fill.lmx). Его тело входит в полную границу каждого стиля один раз. Оно не предполагает нулевого результата resize и не скрывает алгоритм задачи.
 
-### Общая реализация подготовки и шага
+### Вспомогательные методы функциональной версии
 
-[Исходник](examples/lmx/common/101_breadth_first_search.lm3). Это необходимая часть обоих полных листингов; её стоимость не исчезает при сравнении.
+[Исходник](examples/lmx/common/101_breadth_first_search.lm3). Эти определения нужны только функциональной версии и целиком входят в её размер.
 
 ```lmx
 BfsState:
-    @: graph := 0
-    @: distance := 0
-    @: queue := 0
-    int: head := 0
-    int: tail := 1
-    int: nextDistance := 0
+    @:
+        graph := 0
+        distance := 0
+        queue := 0
+    int:
+        head := 0
+        tail := 1
+        nextDistance := 0
 
 BreadthFirst:
     @: graph
@@ -52,7 +54,7 @@ BreadthFirst:
     run:
         throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) copy(@FxApply\apply\throws) ReceiverIndex
         int: n := length(graph)
-        @: state := (@: graph := 0; @: distance := 0; @: queue := 0; int: head := 0; int: tail := 1; int: nextDistance := 0)
+        @: state := (merge(@BfsState, ()))
         state\@\graph := graph
         state\@\distance := AlgorithmArray\make([]int, n, (-1 record))
         if: n = 0
@@ -65,8 +67,7 @@ BreadthFirst:
 
 BfsDiscover:
     @: state
-    int: tail
-    int: vertex
+    int: tail vertex
     return: int
     run:
         throws: ReceiverIndex
@@ -79,25 +80,36 @@ BfsDiscover:
 
 ## LMX — процедурный
 
-[Исходник](examples/lmx/procedural/101_breadth_first_search.lm3); требуется общая часть выше.
+[Исходник](examples/lmx/procedural/101_breadth_first_search.lm3). Листинг также использует `AlgorithmArray`.
 
 ```lmx
 BfsProcedural:
-    @: state
-    return: int
+    @: graph
+    int: start
+    return: @
     run:
-        throws: copy(@BfsDiscover\run\throws)
-        while: state\head < state\tail
-            int: vertex := state\queue[state\head]
-            state\head += 1
-            state\nextDistance := state\distance[vertex] + 1
-            @: row := state\graph[vertex]
+        throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) ReceiverIndex
+        int: n := length(graph)
+        @: distance := AlgorithmArray\make([]int, n, (-1 record))
+        if: n = 0
+            return: distance
+        @: queue := FxSeqAllocate\make([]int n)
+        queue[0] := start
+        distance[start] := 0
+        int: head := 0, tail := 1
+        while: head < tail
+            int: vertex := queue[head]
+            head += 1
+            @: row := graph[vertex]
             int: i := 0
             while: i < length(row)
-                state\tail := BfsDiscover\run(state, state\tail, row[i])
+                int: neighbor := row[i]
+                if: distance[neighbor] = -1
+                    distance[neighbor] := distance[vertex] + 1
+                    queue[tail] := neighbor
+                    tail += 1
                 i += 1
-        ---
-        return: 0
+        return: distance
 ```
 
 ## LMX — функциональный
@@ -110,12 +122,12 @@ BfsVisit:
     return: int
     next:
         throws: copy(@foldl\throws) copy(@partial\throws) Stop ReceiverIndex
-        if: state\head = state\tail
+        if: state\int\head = state\int\tail
             throw: Stop()
-        int: vertex := state\queue[state\head]
-        state\head += 1
-        state\nextDistance := state\distance[vertex] + 1
-        state\tail := \foldl(state\graph[vertex], (state\tail record), partial(@BfsDiscover\run, (state)))
+        int: vertex := state\@\queue[state\int\head]
+        state\int\head += 1
+        state\int\nextDistance := state\@\distance[vertex] + 1
+        state\int\tail := \foldl(state\@\graph[vertex], (state\int\tail record), partial(@BfsDiscover\run, (state)))
         return: vertex
 
 BfsFunctional:
@@ -194,9 +206,9 @@ final class BreadthFirstExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 1257 | 62 |
-| LMX — функциональный | 1411 | 65 |
+| LMX — процедурный | 723 | 36 |
+| LMX — функциональный | 1425 | 66 |
 | Python | <span style="color:#176233"><u>293</u></span> | 15 |
 | Java | 447 | 22 |
 
-Размер каждой версии включает общую часть, её собственный код и объявления возможных отказов. [Как считать размер](../COMPARISON_METHODOLOGY.ru.md).
+Для каждой версии учтены все используемые ею фрагменты кода, включая объявления возможных ошибок.

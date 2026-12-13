@@ -12,8 +12,7 @@ The call `numbers\demo()` returns **12**.
 
 ```lmx
 cycles:
-    @: iteration
-    @: body
+    @: iteration body
     iterate:
         while: 1
             iteration()
@@ -342,14 +341,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 287 | 561 | 28 | 1.00× |
-| Python | 363 | 579 | 33 | 1.26× |
-| Java | 524 | 858 | 36 | 1.83× |
-| C++ | 375 | 595 | 34 | 1.31× |
-| C# | 389 | 731 | 36 | 1.36× |
-| TypeScript | 413 | 687 | 35 | 1.44× |
-| Go | 391 | 592 | 33 | 1.36× |
-| Rust | 424 | 665 | 33 | 1.48× |
+| LMX | 307 | 579 | 27 | 1.00× |
+| Python | 363 | 579 | 33 | 1.18× |
+| Java | 524 | 858 | 36 | 1.71× |
+| C++ | 375 | 595 | 34 | 1.22× |
+| C# | 389 | 731 | 36 | 1.27× |
+| TypeScript | 413 | 687 | 35 | 1.35× |
+| Go | 391 | 592 | 33 | 1.27× |
+| Rust | 424 | 665 | 33 | 1.38× |
 
 ## Sources
 

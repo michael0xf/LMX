@@ -14,8 +14,7 @@ The internal election/lease library is excluded from the code metric. acquire mu
 
 ```lmx
 CandidateMessage:
-    @: coordinator
-    @: resource
+    @: coordinator resource
     int: id
     return: int
     attempt:
@@ -77,7 +76,7 @@ The listings compare the client protocol for using an elected leader, not Raft/P
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 197 | 12 |
+| LMX | 199 | 11 |
 | Java | 319 | 14 |
 | Go | 278 | 10 |
 

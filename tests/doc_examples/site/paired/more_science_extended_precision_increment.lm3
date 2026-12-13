@@ -4,10 +4,7 @@ include: "../bindings/extensions/numeric_extra_libtomfloat.lm2"
 ExtendedPrecisionIncrement:
     return: int
     run:
-        number\real\libtomfloat\mp_float: one
-        number\real\libtomfloat\mp_float: epsilon
-        number\real\libtomfloat\mp_float: sum
-        number\real\libtomfloat\mp_float: difference
+        number\real\libtomfloat\mp_float: one epsilon sum difference
         Standard\assert(number\real\mpf_init(@one 256) = LibTomFloatNative\okay() && number\real\mpf_init(@epsilon 256) = LibTomFloatNative\okay())
         Standard\assert(number\real\mpf_init(@sum 256) = LibTomFloatNative\okay() && number\real\mpf_init(@difference 256) = LibTomFloatNative\okay())
         Standard\assert(number\real\mpf_const_d(@one 1) = LibTomFloatNative\okay() && number\real\mpf_const_d(@epsilon 1) = LibTomFloatNative\okay())

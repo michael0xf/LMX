@@ -22,26 +22,28 @@ heapq и priority_queue не подключены и не заменены не�
 
 ## LMX: общий договор двух форм
 
-DijkstraPick и DijkstraRelax общие. Процедурная форма содержит явные проходы по шагам, вершинам и рёбрам. Функциональная использует foldl для выбора и релаксации, collect — для последовательности settled-вершин до Stop. Sentinel -1 не смешивается с достижимым нулевым расстоянием. bigint в LMX исключает искусственное сужение его арифметики ради контрольного C++-типа.
+Как и в Python, каждый шаг процедуры выбирает достижимую вершину с минимальным расстоянием и обновляет расстояния до её соседей. Массивы и индекс выбранной вершины локальны. В функциональной версии `foldl` выполняет выбор и обновление, а `collect` завершает обход по `Stop`.
 
 | Стиль | Вызов |
 | --- | --- |
-| Процедурный | `Dijkstra\run(graph start DijkstraProcedural\run)` |
+| Процедурный | `DijkstraProcedural\run(graph start)` |
 | Функциональный | `Dijkstra\run(graph start DijkstraFunctional\run)` |
 
 [Общий AlgorithmArray — полное тело](README.md#общая-подготовка-массива), [исходник](examples/lmx/common/array.lm3), выделяет массив и явно заполняет его через [ядровый fill](../LMX_Fn_Receivers/src/fill.lmx). Его тело входит в полную границу каждого стиля один раз. Оно не предполагает нулевого результата resize и не скрывает алгоритм задачи.
 
-### Общая реализация подготовки и шага
+### Вспомогательные методы функциональной версии
 
-[Исходник](examples/lmx/common/105_dijkstra.lm3). Это необходимая часть обоих полных листингов; её стоимость не исчезает при сравнении.
+[Исходник](examples/lmx/common/105_dijkstra.lm3). Эти определения нужны только функциональной версии и целиком входят в её размер.
 
 ```lmx
 DijkstraState:
-    @: graph := 0
-    int: n := 0
-    @: distance := 0
-    @: settled := 0
-    int: best := -1
+    @:
+        graph := 0
+        distance := 0
+        settled := 0
+    int:
+        n := 0
+        best := -1
 
 Dijkstra:
     @: graph
@@ -50,7 +52,7 @@ Dijkstra:
     return: @
     run:
         throws: copy(@AlgorithmArray\make\throws) copy(@FxApply\apply\throws) ReceiverIndex
-        @: state := (@: graph := 0; int: n := 0; @: distance := 0; @: settled := 0; int: best := -1)
+        @: state := (merge(@DijkstraState, ()))
         state\@\graph := graph
         state\int\n := length(graph)
         state\@\distance := AlgorithmArray\make([]bigint, state\int\n, (-1 record))
@@ -63,8 +65,7 @@ Dijkstra:
 
 DijkstraPick:
     @: state
-    int: chosen
-    int: vertex
+    int: chosen vertex
     return: int
     run:
         throws: ReceiverIndex
@@ -92,31 +93,46 @@ DijkstraRelax:
 
 ## LMX — процедурный
 
-[Исходник](examples/lmx/procedural/105_dijkstra.lm3); требуется общая часть выше.
+[Исходник](examples/lmx/procedural/105_dijkstra.lm3). Листинг также использует `AlgorithmArray`.
 
 ```lmx
 DijkstraProcedural:
-    @: state
-    return: int
+    @: graph
+    int: start
+    return: @
     run:
-        throws: copy(@DijkstraPick\run\throws) copy(@DijkstraRelax\run\throws)
+        throws: copy(@AlgorithmArray\make\throws) ReceiverIndex
+        int: n := length(graph)
+        @: distance := AlgorithmArray\make([]bigint, n, (-1 record))
+        if: n = 0
+            return: distance
+        @: settled := AlgorithmArray\make([]int, n, (0 record))
+        distance[start] := 0
         int: step := 0
-        while: step < state\n
-            state\best := -1
-            int: vertex := 0
-            while: vertex < state\n
-                state\best := DijkstraPick\run(state state\best vertex)
+        while: step < n
+            int: best := -1, vertex := 0
+            while: vertex < n
+                if: !settled[vertex] && distance[vertex] >= 0
+                    if: best = -1
+                        best := vertex
+                    else:
+                        if: distance[vertex] < distance[best]
+                            best := vertex
                 vertex += 1
-            if: state\best = -1
-                return: 0
-            state\settled[state\best] := 1
-            @: row := state\graph[state\best]
+            if: best = -1
+                return: distance
+            settled[best] := 1
+            @: row := graph[best]
             int: i := 0
             while: i < length(row)
-                DijkstraRelax\run(state, 0, row[i])
+                @: edge := row[i]
+                int: neighbor := edge[0]
+                bigint: candidate := distance[best] + edge[1]
+                if: distance[neighbor] = -1 || candidate < distance[neighbor]
+                    distance[neighbor] := candidate
                 i += 1
             step += 1
-        return: 0
+        return: distance
 ```
 
 ## LMX — функциональный
@@ -129,12 +145,12 @@ DijkstraStep:
     return: int
     next:
         throws: copy(@range\throws) copy(@foldl\throws) copy(@partial\throws) ReceiverIndex Stop
-        state\best := \foldl(range(0 state\n), (-1 record), partial(@DijkstraPick\run, (state)))
-        if: state\best = -1
+        state\int\best := \foldl(range(0 state\int\n), (-1 record), partial(@DijkstraPick\run, (state)))
+        if: state\int\best = -1
             throw: Stop()
-        state\settled[state\best] := 1
-        foldl(state\graph[state\best], (0 record), partial(@DijkstraRelax\run, (state)))
-        return: state\best
+        state\@\settled[state\int\best] := 1
+        foldl(state\@\graph[state\int\best], (0 record), partial(@DijkstraRelax\run, (state)))
+        return: state\int\best
 
 DijkstraFunctional:
     @: state
@@ -220,9 +236,9 @@ std::vector<std::int64_t> dijkstra(
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 1588 | 80 |
-| LMX — функциональный | 1680 | 76 |
+| LMX — процедурный | 909 | 46 |
+| LMX — функциональный | 1737 | 77 |
 | Python | <span style="color:#176233"><u>443</u></span> | 20 |
 | C++ | 753 | 25 |
 
-Размер каждой версии включает общую часть, её собственный код и объявления возможных отказов. [Как считать размер](../COMPARISON_METHODOLOGY.ru.md).
+Для каждой версии учтены все используемые ею фрагменты кода, включая объявления возможных ошибок.

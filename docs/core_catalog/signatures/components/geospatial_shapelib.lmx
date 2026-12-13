@@ -11,27 +11,21 @@ C99SignatureData_geospatial_shapelib:
         @BridgeAbi\NativeValue: arg_file
         return: @BridgeAbi\NativeValue
     d_7e424efea7947ed0f07c:
-        @BridgeAbi\NativeValue: arg_file
-        @BridgeAbi\NativeValue: arg_offset
+        @BridgeAbi\NativeValue: arg_file arg_offset
         int: arg_whence
         return: @BridgeAbi\NativeValue
     d_81694fa01003ffa66ada:
-        @BridgeAbi\Pointer: arg_filename
-        @BridgeAbi\Pointer: arg_access
-        @BridgeAbi\Pointer: arg_pvUserData
+        @BridgeAbi\Pointer: arg_filename arg_access arg_pvUserData
         return: @BridgeAbi\NativeValue
     d_85fa76260d46c5a52eba:
         @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\NativeValue: arg_size
-        @BridgeAbi\NativeValue: arg_nmemb
-        @BridgeAbi\NativeValue: arg_file
+        @BridgeAbi\NativeValue: arg_size arg_nmemb arg_file
         return: @BridgeAbi\NativeValue
     d_df49f943586f20ad6c87:
         @BridgeAbi\Pointer: arg_str
         return: double
     d_e980fef35c208e726e7a:
-        @BridgeAbi\Pointer: arg_filename
-        @BridgeAbi\Pointer: arg_pvUserData
+        @BridgeAbi\Pointer: arg_filename arg_pvUserData
         return: int
 
 C99Signatures_geospatial_shapelib:

@@ -13,29 +13,22 @@ kind is limited to 0 and 1; other kind values use the second variant in this fix
 ## LMX
 
 ```lmx
-Small:
-    int: cost := 5
-
-Large:
-    int: cost := 9
-
 Factory:
     int: kind
     return: @
     create:
         if: kind = 0
-            return: (merge(@Small, ()))
-        return: (merge(@Large, ()))
+            return: (int: cost := 5)
+        return: (int: cost := 9)
 
 Demo:
     return: int
     run:
-        @: a := Factory\create(kind := 0)
-        @: b := Factory\create(kind := 1)
+        @: a := Factory\create(0), b := Factory\create(1)
         return: a\int\cost + b\int\cost
 ```
 
-Call `Demo\run()`. An explicit group assembles the copy fields into one new product. The product has no method, so the grouping container's separate slots do not create ambiguity about state ownership.
+Each `create` call constructs a record with one `cost` field. `Demo\run()` adds the prices of the two products and returns 14.
 
 [Standalone listing](examples/lmx/076_simple_factory.lm3)
 
@@ -79,7 +72,7 @@ Product-type selection is encapsulated in a function. This is Simple Factory, wi
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 211 | 17 |
+| LMX | 170 | 12 |
 | Java | 155 | 5 |
 | Python | 141 | 7 |
 

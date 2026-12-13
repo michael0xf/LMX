@@ -15,7 +15,7 @@ export const primaryComparison = "docs/spec/patterns/01_iterator_comparison.en.m
 export const comparisonCases = [
   {
     "language": "bash",
-    "path": "docs/spec/patterns/examples/README.ru.md",
+    "path": "docs/spec/comparision/README.ru.md",
     "fenceIndex": 0,
     "label": "sh"
   },
@@ -73,25 +73,25 @@ export const comparisonCases = [
   },
   {
     "language": "json",
-    "path": "docs/spec/patterns/examples/SBCL_comparison/S04_comparision.md",
+    "path": "docs/spec/comparision/SBCL_comparison/S04_comparision.md",
     "fenceIndex": 0,
     "label": "json"
   },
   {
     "language": "julia",
-    "path": "docs/spec/patterns/examples/julia_comparison/J26_comparision.md",
+    "path": "docs/spec/comparision/julia_comparison/J26_comparision.md",
     "fenceIndex": 3,
     "label": "julia"
   },
   {
     "language": "lisp",
-    "path": "docs/spec/patterns/examples/SBCL_comparison/S22_comparision.md",
+    "path": "docs/spec/comparision/SBCL_comparison/S22_comparision.md",
     "fenceIndex": 3,
     "label": "common-lisp"
   },
   {
     "language": "perl",
-    "path": "docs/spec/patterns/examples/perl_comparison/library_comparisons/PI04_comparision.md",
+    "path": "docs/spec/comparision/perl_comparison/library_comparisons/PI04_comparision.md",
     "fenceIndex": 1,
     "label": "perl"
   },
@@ -123,7 +123,7 @@ export const comparisonCases = [
 export const aliasCases = [
   {
     "language": "lisp",
-    "path": "docs/spec/patterns/examples/SBCL_comparison/library_comparisons/SI01_comparision.md",
+    "path": "docs/spec/comparision/SBCL_comparison/library_comparisons/SI01_comparision.md",
     "fenceIndex": 1,
     "label": "lisp"
   },
@@ -149,7 +149,7 @@ export const rawLanguageCases = [
   },
   {
     "language": "julia",
-    "path": "docs/spec/patterns/examples/julia_comparison/source/julia/J01.jl"
+    "path": "docs/spec/comparision/julia_comparison/source/julia/J01.jl"
   }
 ];
 

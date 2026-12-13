@@ -4,8 +4,7 @@
 C99SignatureData_base_curl:
     d_064902151c7ab2274b05:
         @BridgeAbi\Pointer: arg_buffer
-        size_t: arg_size
-        size_t: arg_nitems
+        size_t: arg_size arg_nitems
         @BridgeAbi\Pointer: arg_outstream
         return: size_t
     d_08896be2c6da41363a8c:
@@ -16,16 +15,10 @@ C99SignatureData_base_curl:
         @BridgeAbi\Pointer: arg_arg3
         return: @BridgeAbi\NativeValue
     d_1522191fd7b0ba1c8bde:
-        @BridgeAbi\Pointer: arg_easy
-        @BridgeAbi\Pointer: arg_e
-        @BridgeAbi\Pointer: arg_i
-        @BridgeAbi\Pointer: arg_userp
+        @BridgeAbi\Pointer: arg_easy arg_e arg_i arg_userp
         return: @BridgeAbi\NativeValue
     d_22d247e1a312caa7b54a:
-        @BridgeAbi\Pointer: arg_curl
-        @BridgeAbi\Pointer: arg_userptr
-        @BridgeAbi\Pointer: arg_session_key
-        @BridgeAbi\Pointer: arg_shmac
+        @BridgeAbi\Pointer: arg_curl arg_userptr arg_session_key arg_shmac
         size_t: arg_shmac_len
         @BridgeAbi\Pointer: arg_sdata
         size_t: arg_sdata_len
@@ -35,9 +28,7 @@ C99SignatureData_base_curl:
         size_t: arg_earlydata_max
         return: @BridgeAbi\NativeValue
     d_31065e93c64436324749:
-        @BridgeAbi\Pointer: arg_easy
-        @BridgeAbi\Pointer: arg_knownkey
-        @BridgeAbi\Pointer: arg_foundkey
+        @BridgeAbi\Pointer: arg_easy arg_knownkey arg_foundkey
         @BridgeAbi\Enum: arg_arg4
         @BridgeAbi\Pointer: arg_clientp
         return: int
@@ -51,9 +42,7 @@ C99SignatureData_base_curl:
         size_t: arg_length
         return: @BridgeAbi\NativeValue
     d_390e8009977487beeccd:
-        @BridgeAbi\Pointer: arg_easy
-        @BridgeAbi\Pointer: arg_e
-        @BridgeAbi\Pointer: arg_userp
+        @BridgeAbi\Pointer: arg_easy arg_e arg_userp
         return: @BridgeAbi\NativeValue
     d_390f2ebdbfa415f8e837:
         @BridgeAbi\Pointer: arg_arg1
@@ -64,33 +53,24 @@ C99SignatureData_base_curl:
         @BridgeAbi\Pointer: arg_str
         return: @BridgeAbi\Pointer
     d_4be5cd791f6ca5144b42:
-        @BridgeAbi\Pointer: arg_curl
-        @BridgeAbi\Pointer: arg_ssl_ctx
-        @BridgeAbi\Pointer: arg_userptr
+        @BridgeAbi\Pointer: arg_curl arg_ssl_ctx arg_userptr
         return: @BridgeAbi\NativeValue
     d_5052e975f0196381c971:
         @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\NativeValue: arg_arg2
-        @BridgeAbi\NativeValue: arg_arg3
+        @BridgeAbi\NativeValue: arg_arg2 arg_arg3
         return: int
     d_5351e8fc78e31f142781:
         @BridgeAbi\Pointer: arg_clientp
-        double: arg_dltotal
-        double: arg_dlnow
-        double: arg_ultotal
-        double: arg_ulnow
+        double: arg_dltotal arg_dlnow arg_ultotal arg_ulnow
         return: int
     d_61bf2c8f896ca5add2ec:
         @BridgeAbi\Pointer: arg_easy
         @BridgeAbi\NativeValue: arg_s
         int: arg_what
-        @BridgeAbi\Pointer: arg_userp
-        @BridgeAbi\Pointer: arg_socketp
+        @BridgeAbi\Pointer: arg_userp arg_socketp
         return: int
     d_6c8ff5e24c18bc02251b:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2 arg_arg3
         return: @BridgeAbi\NativeValue
     d_6dc951fb4219ea2ca0c8:
         @BridgeAbi\Pointer: arg_clientp
@@ -99,18 +79,14 @@ C99SignatureData_base_curl:
         return: @BridgeAbi\NativeValue
     d_74236e09d8ef1942c0aa:
         @BridgeAbi\Pointer: arg_clientp
-        @BridgeAbi\NativeValue: arg_dltotal
-        @BridgeAbi\NativeValue: arg_dlnow
-        @BridgeAbi\NativeValue: arg_ultotal
-        @BridgeAbi\NativeValue: arg_ulnow
+        @BridgeAbi\NativeValue: arg_dltotal arg_dlnow arg_ultotal arg_ulnow
         return: int
     d_75acb6da4dc30a6e3ce4:
         @BridgeAbi\Pointer: arg_ptr
         return: long
     d_76dc2af91a1f9d6ded47:
         @BridgeAbi\Pointer: arg_buffer
-        size_t: arg_size
-        size_t: arg_nitems
+        size_t: arg_size arg_nitems
         @BridgeAbi\Pointer: arg_instream
         return: size_t
     d_7c68ec696e16421cf3b8:
@@ -119,9 +95,7 @@ C99SignatureData_base_curl:
         @BridgeAbi\Pointer: arg_clientp
         return: @BridgeAbi\NativeValue
     d_84b81b8d38f46169b410:
-        @BridgeAbi\Pointer: arg_resolver_state
-        @BridgeAbi\Pointer: arg_reserved
-        @BridgeAbi\Pointer: arg_userdata
+        @BridgeAbi\Pointer: arg_resolver_state arg_reserved arg_userdata
         return: int
     d_8779c092cb990fce5394:
         @BridgeAbi\Pointer: arg_clientp
@@ -134,26 +108,19 @@ C99SignatureData_base_curl:
         @BridgeAbi\NativeValue: arg_data
         @BridgeAbi\Pointer: arg_userptr
     d_881143928503f9234f4e:
-        @BridgeAbi\Pointer: arg_arg
-        @BridgeAbi\Pointer: arg_buf
+        @BridgeAbi\Pointer: arg_arg arg_buf
         size_t: arg_len
         return: size_t
     d_9906f3030821cb18d28d:
         @BridgeAbi\Pointer: arg_clientp
-        @BridgeAbi\NativeValue: arg_curlfd
-        @BridgeAbi\NativeValue: arg_purpose
+        @BridgeAbi\NativeValue: arg_curlfd arg_purpose
         return: int
     d_b03d616cf0b234a18017:
-        @BridgeAbi\Pointer: arg_clientp
-        @BridgeAbi\Pointer: arg_conn_primary_ip
-        @BridgeAbi\Pointer: arg_conn_local_ip
-        int: arg_conn_primary_port
-        int: arg_conn_local_port
+        @BridgeAbi\Pointer: arg_clientp arg_conn_primary_ip arg_conn_local_ip
+        int: arg_conn_primary_port arg_conn_local_port
         return: int
     d_b06b9375a349e3af18cb:
-        @BridgeAbi\Pointer: arg_ptr
-        @BridgeAbi\Pointer: arg_pattern
-        @BridgeAbi\Pointer: arg_string
+        @BridgeAbi\Pointer: arg_ptr arg_pattern arg_string
         return: int
     d_b417d65d42841a5808aa:
         @BridgeAbi\Pointer: arg_handle
@@ -163,15 +130,11 @@ C99SignatureData_base_curl:
         @BridgeAbi\Pointer: arg_userptr
         return: int
     d_b6a2f6a72ca228b61604:
-        size_t: arg_nmemb
-        size_t: arg_size
+        size_t: arg_nmemb arg_size
         return: @BridgeAbi\Pointer
     d_b8fdd6bc9b30667dfd65:
         @BridgeAbi\Pointer: arg_arg1
-        double: arg_arg2
-        double: arg_arg3
-        double: arg_arg4
-        double: arg_arg5
+        double: arg_arg2 arg_arg3 arg_arg4 arg_arg5
         return: int
     d_c1a83881906c5fb12598:
         @BridgeAbi\Pointer: arg_ptr
@@ -189,8 +152,7 @@ C99SignatureData_base_curl:
         size_t: arg_length
         return: @BridgeAbi\NativeValue
     d_d5c44a91a68d986b1f5c:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
         int: arg_arg3
         return: long
     d_d78721189e495c1b8189:
@@ -207,28 +169,23 @@ C99SignatureData_base_curl:
     d_d8c980739b8de1b7ceb3:
         @BridgeAbi\Pointer: arg_m
         unsigned: arg_notification
-        @BridgeAbi\Pointer: arg_easy
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_easy arg_user_data
     d_d960c76446c1ccd81bed:
         @BridgeAbi\Pointer: arg_arg1
         @BridgeAbi\NativeValue: arg_arg2
         int: arg_arg3
         return: @BridgeAbi\NativeValue
     d_dc89ebc31ca2f36849bb:
-        @BridgeAbi\Pointer: arg_parent
-        @BridgeAbi\Pointer: arg_easy
+        @BridgeAbi\Pointer: arg_parent arg_easy
         size_t: arg_num_headers
-        @BridgeAbi\Pointer: arg_headers
-        @BridgeAbi\Pointer: arg_userp
+        @BridgeAbi\Pointer: arg_headers arg_userp
         return: int
     d_dcc5fb66c4139c3681f1:
         @BridgeAbi\Pointer: arg_handle
-        @BridgeAbi\NativeValue: arg_data
-        @BridgeAbi\NativeValue: arg_locktype
+        @BridgeAbi\NativeValue: arg_data arg_locktype
         @BridgeAbi\Pointer: arg_userptr
     d_dd08bc9ec34b104af396:
-        @BridgeAbi\Pointer: arg_transfer_info
-        @BridgeAbi\Pointer: arg_ptr
+        @BridgeAbi\Pointer: arg_transfer_info arg_ptr
         int: arg_remains
         return: long
     d_e74799e42d4b63abe491:
@@ -236,18 +193,15 @@ C99SignatureData_base_curl:
         return: @BridgeAbi\Pointer
     d_ed5d5d54c10b9485def6:
         @BridgeAbi\Pointer: arg_arg1
-        size_t: arg_arg2
-        size_t: arg_arg3
+        size_t: arg_arg2 arg_arg3
         @BridgeAbi\Pointer: arg_arg4
         return: size_t
     d_f02d8798cabb9fb768db:
-        @BridgeAbi\Pointer: arg_list
-        @BridgeAbi\Pointer: arg_userdata
+        @BridgeAbi\Pointer: arg_list arg_userdata
         return: int
     d_ff5633ed2f152cc62563:
         @BridgeAbi\Pointer: arg_p
-        size_t: arg_s
-        size_t: arg_n
+        size_t: arg_s arg_n
         @BridgeAbi\Pointer: arg_u
         return: size_t
 

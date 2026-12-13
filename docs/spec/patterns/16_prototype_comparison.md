@@ -13,15 +13,17 @@
 <!-- counted-lmx: primary -->
 ```lmx
 Point:
-    int: x := 3
-    int: y := 4
+    int:
+        x := 3
+        y := 4
     return: int
     score:
         return: x * 10 + y
     demo:
         throws: ReceiverParent
-        @: original := bindFields(@Point\score, (int: x := 7))
-        @: replica := bindFields(original, (int: y := 9))
+        @:
+            original := bindFields(@Point\score, (int: x := 7))
+            replica := bindFields(original, (int: y := 9))
         return: original() + replica()
 ```
 
@@ -30,8 +32,9 @@ Point:
 <!-- uncounted-lmx: procedural -->
 ```lmx
 Point:
-    int: x := 3
-    int: y := 4
+    int:
+        x := 3
+        y := 4
     return: int
     score:
         return: x * 10 + y
@@ -52,8 +55,7 @@ Point:
 <!-- uncounted-lmx: library-implementation -->
 ```lmx
 RxComposeData:
-    @: code
-    @: overlay
+    @: code overlay
     return: @
     composeData:
         throws: ReceiverParent
@@ -65,8 +67,7 @@ RxComposeData:
         return: composed[bodyIndex]
 
 RxBindFields:
-    @: operation
-    @: bindings
+    @: operation bindings
     return: @
     bindFields:
         throws: ReceiverParent
@@ -260,14 +261,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 181 | 276 | 11 | 1.00× |
-| Python | 209 | 304 | 16 | 1.15× |
-| Java | 280 | 507 | 24 | 1.55× |
-| C++ | 165 | 249 | 15 | 0.91× |
-| C# | 273 | 457 | 21 | 1.51× |
-| TypeScript | 219 | 311 | 16 | 1.21× |
-| Go | 199 | 275 | 17 | 1.10× |
-| Rust | 225 | 327 | 19 | 1.24× |
+| LMX | 187 | 314 | 13 | 1.00× |
+| Python | 209 | 304 | 16 | 1.12× |
+| Java | 280 | 507 | 24 | 1.50× |
+| C++ | 165 | 249 | 15 | 0.88× |
+| C# | 273 | 457 | 21 | 1.46× |
+| TypeScript | 219 | 311 | 16 | 1.17× |
+| Go | 199 | 275 | 17 | 1.06× |
+| Rust | 225 | 327 | 19 | 1.20× |
 
 Общая таблица серии доступна в [Excel](LMX_Comparison_10-18.xlsx) и [PDF](LMX_Comparison_10-18.pdf).
 

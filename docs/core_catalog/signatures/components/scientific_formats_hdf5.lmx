@@ -7,13 +7,11 @@ C99SignatureData_scientific_formats_hdf5:
         return: @BridgeAbi\Pointer
     d_07e6b68aad67c9c7c6c6:
         unsigned: arg_n
-        @BridgeAbi\Pointer: arg_err_desc
-        @BridgeAbi\Pointer: arg_client_data
+        @BridgeAbi\Pointer: arg_err_desc arg_client_data
         return: int
     d_0b21d3cc6bf4fa290f1d:
         @BridgeData\Resource: arg_group
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_op_data
+        @BridgeAbi\Pointer: arg_name arg_op_data
         return: int
     d_0b2d856a8b6c9fdfe818:
         @BridgeAbi\Pointer: arg_file
@@ -55,25 +53,18 @@ C99SignatureData_scientific_formats_hdf5:
         @BridgeAbi\Pointer: arg_status
         return: int
     d_1d855303adb37cffbfea:
-        @BridgeAbi\Pointer: arg_parent_file_name
-        @BridgeAbi\Pointer: arg_parent_group_name
-        @BridgeAbi\Pointer: arg_child_file_name
-        @BridgeAbi\Pointer: arg_child_object_name
-        @BridgeAbi\Pointer: arg_acc_flags
+        @BridgeAbi\Pointer: arg_parent_file_name arg_parent_group_name arg_child_file_name arg_child_object_name arg_acc_flags
         @BridgeData\Resource: arg_fapl_id
         @BridgeAbi\Pointer: arg_op_data
         return: int
     d_23189bb7c378f5a70741:
-        @BridgeAbi\Pointer: arg_value
-        @BridgeAbi\Pointer: arg_buf
-        @BridgeAbi\Pointer: arg_size
+        @BridgeAbi\Pointer: arg_value arg_buf arg_size
         return: int
     d_2481df7ec2b99d686e81:
         @BridgeAbi\Pointer: arg_file
         @BridgeAbi\NativeValue: arg_type
         @BridgeData\Resource: arg_dxpl_id
-        u64: arg_addr
-        u64: arg_size
+        u64: arg_addr arg_size
         return: int
     d_29fb08067a7cefe82c6c:
         @BridgeData\Resource: arg_id
@@ -83,23 +74,15 @@ C99SignatureData_scientific_formats_hdf5:
         @BridgeAbi\Pointer: arg_fapl
         return: @BridgeAbi\Pointer
     d_3448847c6b50971e0490:
-        @BridgeAbi\Pointer: arg_info
-        @BridgeAbi\Pointer: arg_cap_flags
+        @BridgeAbi\Pointer: arg_info arg_cap_flags
         return: int
     d_34512b53cf7a06fddd6d:
         @BridgeData\Resource: arg_dataset_id
-        @BridgeAbi\Pointer: arg_cur_dims
-        @BridgeAbi\Pointer: arg_op_data
+        @BridgeAbi\Pointer: arg_cur_dims arg_op_data
         return: int
     d_3bf2c621faca855c12f5:
-        @BridgeAbi\Pointer: arg_obj
-        @BridgeAbi\Pointer: arg_loc_params
-        @BridgeAbi\Pointer: arg_name
-        @BridgeData\Resource: arg_type_id
-        @BridgeData\Resource: arg_lcpl_id
-        @BridgeData\Resource: arg_tcpl_id
-        @BridgeData\Resource: arg_tapl_id
-        @BridgeData\Resource: arg_dxpl_id
+        @BridgeAbi\Pointer: arg_obj arg_loc_params arg_name
+        @BridgeData\Resource: arg_type_id arg_lcpl_id arg_tcpl_id arg_tapl_id arg_dxpl_id
         @BridgeAbi\Pointer: arg_req
         return: @BridgeAbi\Pointer
     d_3cd6b504fa72f658c70f:
@@ -138,49 +121,39 @@ C99SignatureData_scientific_formats_hdf5:
         return: int
     d_4a658cdc394e18f1319b:
         @BridgeData\Resource: arg_map_id
-        @BridgeAbi\Pointer: arg_key
-        @BridgeAbi\Pointer: arg_op_data
+        @BridgeAbi\Pointer: arg_key arg_op_data
         return: int
     d_4f2af5df850c778b31b8:
-        @BridgeAbi\Pointer: arg_file
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_p
+        @BridgeAbi\Pointer: arg_file arg_name arg_p
         return: int
     d_51727edb12e2eac23367:
         int: arg_n
-        @BridgeAbi\Pointer: arg_err_desc
-        @BridgeAbi\Pointer: arg_client_data
+        @BridgeAbi\Pointer: arg_err_desc arg_client_data
         return: int
     d_51dc9d8ef933c774e1a5:
         return: int
     d_558f339aef3235813ded:
         @BridgeData\Resource: arg_id
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_iter_data
+        @BridgeAbi\Pointer: arg_name arg_iter_data
         return: int
     d_56fc0142425e745f8bd8:
         @BridgeAbi\Pointer: arg_file
         @BridgeAbi\NativeValue: arg_type
         return: u64
     d_5918629b70e23a6c9c61:
-        @BridgeAbi\Pointer: arg_f1
-        @BridgeAbi\Pointer: arg_f2
+        @BridgeAbi\Pointer: arg_f1 arg_f2
         return: int
     d_5baab3240745a1789604:
         @BridgeAbi\Pointer: arg_elem
         @BridgeData\Resource: arg_type_id
         unsigned: arg_ndim
-        @BridgeAbi\Pointer: arg_point
-        @BridgeAbi\Pointer: arg_operator_data
+        @BridgeAbi\Pointer: arg_point arg_operator_data
         return: int
     d_5bc324290f61ef49fb64:
         @BridgeAbi\Pointer: arg_file
         @BridgeData\Resource: arg_dxpl
         u32: arg_count
-        @BridgeAbi\NativeArray: arg_types
-        @BridgeAbi\NativeArray: arg_addrs
-        @BridgeAbi\NativeArray: arg_sizes
-        @BridgeAbi\NativeArray: arg_bufs
+        @BridgeAbi\NativeArray: arg_types arg_addrs arg_sizes arg_bufs
         return: int
     d_5e86b9b501f7d77ad290:
         @BridgeAbi\Pointer: arg_file
@@ -188,14 +161,11 @@ C99SignatureData_scientific_formats_hdf5:
     d_626bd31c008fc6f377ee:
         @BridgeAbi\Pointer: arg_ctx
     d_63ad8afa65f4a19dbde9:
-        @BridgeAbi\Pointer: arg_buf
-        @BridgeAbi\Pointer: arg_value
+        @BridgeAbi\Pointer: arg_buf arg_value
         return: int
     d_647adc7558b803960069:
         @BridgeData\Resource: arg_obj
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_info
-        @BridgeAbi\Pointer: arg_op_data
+        @BridgeAbi\Pointer: arg_name arg_info arg_op_data
         return: int
     d_696c9bd9dda0eb7a0c3e:
         @BridgeAbi\Pointer: arg_ptr
@@ -203,20 +173,17 @@ C99SignatureData_scientific_formats_hdf5:
         @BridgeAbi\Pointer: arg_udata
         return: int
     d_6ba129662d68a4a1a7bc:
-        @BridgeAbi\Pointer: arg_value1
-        @BridgeAbi\Pointer: arg_value2
+        @BridgeAbi\Pointer: arg_value1 arg_value2
         size_t: arg_size
         return: int
     d_6db3658449d6462f4329:
-        @BridgeAbi\Pointer: arg_dest
-        @BridgeAbi\Pointer: arg_src
+        @BridgeAbi\Pointer: arg_dest arg_src
         size_t: arg_size
         @BridgeAbi\NativeValue: arg_file_image_op
         @BridgeAbi\Pointer: arg_udata
         return: @BridgeAbi\Pointer
     d_6e5c60fd64f0dfae3086:
-        @BridgeData\Resource: arg_new_prop_id
-        @BridgeData\Resource: arg_old_prop_id
+        @BridgeData\Resource: arg_new_prop_id arg_old_prop_id
         @BridgeAbi\Pointer: arg_copy_data
         return: int
     d_704ee2c1ebe55d90c3e4:
@@ -246,25 +213,19 @@ C99SignatureData_scientific_formats_hdf5:
         @BridgeAbi\Pointer: arg_ctx
         return: int
     d_8bba6fe452759fb44607:
-        @BridgeAbi\Pointer: arg_src_buf
-        @BridgeAbi\Pointer: arg_src_buf_bytes_used
-        @BridgeAbi\Pointer: arg_op_data
+        @BridgeAbi\Pointer: arg_src_buf arg_src_buf_bytes_used arg_op_data
         return: int
     d_8d37b49cc1c99db96541:
         @BridgeAbi\NativeValue: arg_except_type
-        @BridgeData\Resource: arg_src_id
-        @BridgeData\Resource: arg_dst_id
-        @BridgeAbi\Pointer: arg_src_buf
-        @BridgeAbi\Pointer: arg_dst_buf
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeData\Resource: arg_src_id arg_dst_id
+        @BridgeAbi\Pointer: arg_src_buf arg_dst_buf arg_user_data
         return: @BridgeAbi\NativeValue
     d_8d5129110eb252a82d73:
         @BridgeAbi\Pointer: arg_link_name
         @BridgeData\Resource: arg_cur_group
         @BridgeAbi\Pointer: arg_lnkdata
         size_t: arg_lnkdata_size
-        @BridgeData\Resource: arg_lapl_id
-        @BridgeData\Resource: arg_dxpl_id
+        @BridgeData\Resource: arg_lapl_id arg_dxpl_id
         return: @BridgeData\Resource
     d_8e18b954d29c590fb9ca:
         @BridgeAbi\Pointer: arg_file
@@ -280,15 +241,12 @@ C99SignatureData_scientific_formats_hdf5:
         @BridgeAbi\Pointer: arg_conn_cls
         return: int
     d_966fd8ad2fbb53d0071d:
-        @BridgeAbi\Pointer: arg_req
-        @BridgeAbi\Pointer: arg_status
+        @BridgeAbi\Pointer: arg_req arg_status
         return: int
     d_98c91097b515bc207fb0:
         @BridgeAbi\Pointer: arg_file
-        u64: arg_op_code
-        u64: arg_flags
-        @BridgeAbi\Pointer: arg_input
-        @BridgeAbi\Pointer: arg_output
+        u64: arg_op_code arg_flags
+        @BridgeAbi\Pointer: arg_input arg_output
         return: int
     d_9a1a69bba2b75475abe0:
         @BridgeAbi\Pointer: arg_future_object
@@ -300,41 +258,27 @@ C99SignatureData_scientific_formats_hdf5:
         @BridgeAbi\Pointer: arg_wrap_ctx
         return: @BridgeAbi\Pointer
     d_9ae8b37a880c505755cd:
-        @BridgeData\Resource: arg_src_id
-        @BridgeData\Resource: arg_dst_id
+        @BridgeData\Resource: arg_src_id arg_dst_id
         @BridgeAbi\Pointer: arg_cdata
-        size_t: arg_nelmts
-        size_t: arg_buf_stride
-        size_t: arg_bkg_stride
-        @BridgeAbi\Pointer: arg_buf
-        @BridgeAbi\Pointer: arg_bkg
+        size_t: arg_nelmts arg_buf_stride arg_bkg_stride
+        @BridgeAbi\Pointer: arg_buf arg_bkg
         @BridgeData\Resource: arg_dset_xfer_plist
         return: int
     d_9d5ce4bf2a85720c2e50:
-        @BridgeAbi\Pointer: arg_src_obj
-        @BridgeAbi\Pointer: arg_loc_params1
-        @BridgeAbi\Pointer: arg_dst_obj
-        @BridgeAbi\Pointer: arg_loc_params2
-        @BridgeData\Resource: arg_lcpl_id
-        @BridgeData\Resource: arg_lapl_id
-        @BridgeData\Resource: arg_dxpl_id
+        @BridgeAbi\Pointer: arg_src_obj arg_loc_params1 arg_dst_obj arg_loc_params2
+        @BridgeData\Resource: arg_lcpl_id arg_lapl_id arg_dxpl_id
         @BridgeAbi\Pointer: arg_req
         return: int
     d_9f3a2c1ae21a29a2501c:
-        @BridgeAbi\Pointer: arg_obj
-        @BridgeAbi\Pointer: arg_buf
+        @BridgeAbi\Pointer: arg_obj arg_buf
         size_t: arg_size
-        @BridgeAbi\Pointer: arg_blob_id
-        @BridgeAbi\Pointer: arg_ctx
+        @BridgeAbi\Pointer: arg_blob_id arg_ctx
         return: int
     d_a4bd2eaedbde652dad38:
-        @BridgeData\Resource: arg_dcpl_id
-        @BridgeData\Resource: arg_type_id
-        @BridgeData\Resource: arg_space_id
+        @BridgeData\Resource: arg_dcpl_id arg_type_id arg_space_id
         return: int
     d_a6693da6f1ff2efac03f:
-        @BridgeAbi\Pointer: arg_obj
-        @BridgeAbi\Pointer: arg_wrap_ctx
+        @BridgeAbi\Pointer: arg_obj arg_wrap_ctx
         return: int
     d_a74b04fd5bb3cab8b8c9:
         @BridgeData\Resource: arg_estack
@@ -348,8 +292,7 @@ C99SignatureData_scientific_formats_hdf5:
         @BridgeData\Resource: arg_lapl_id
         return: @BridgeData\Resource
     d_afd294c12697cb801335:
-        @BridgeAbi\Pointer: arg_link_name
-        @BridgeAbi\Pointer: arg_lnkdata
+        @BridgeAbi\Pointer: arg_link_name arg_lnkdata
         size_t: arg_lnkdata_size
         @BridgeAbi\Pointer: arg_buf
         size_t: arg_buf_size
@@ -362,8 +305,7 @@ C99SignatureData_scientific_formats_hdf5:
     d_b5478de232004073d87e:
         @BridgeAbi\Pointer: arg_offset
         unsigned: arg_filter_mask
-        u64: arg_addr
-        u64: arg_size
+        u64: arg_addr arg_size
         @BridgeAbi\Pointer: arg_op_data
         return: int
     d_bb4739a02071519c32f1:
@@ -384,8 +326,7 @@ C99SignatureData_scientific_formats_hdf5:
         @BridgeAbi\Pointer: arg_close_data
         return: int
     d_c57465c8f1010afe934c:
-        @BridgeAbi\Pointer: arg_op_info
-        @BridgeAbi\Pointer: arg_ctx
+        @BridgeAbi\Pointer: arg_op_info arg_ctx
         return: int
     d_c63eacb2e370fd2e0a6b:
         @BridgeAbi\Pointer: arg_obj
@@ -397,43 +338,35 @@ C99SignatureData_scientific_formats_hdf5:
         @BridgeAbi\Pointer: arg_wrap_ctx
         return: int
     d_cc2841b575ebe4d798e6:
-        @BridgeAbi\Pointer: arg_f
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_p
+        @BridgeAbi\Pointer: arg_f arg_name arg_p
         return: int
     d_ce0c9ef6ac4220c58e40:
         @BridgeData\Resource: arg_location_id
-        @BridgeAbi\Pointer: arg_attr_name
-        @BridgeAbi\Pointer: arg_operator_data
+        @BridgeAbi\Pointer: arg_attr_name arg_operator_data
         return: int
     d_cf3a97c723af291b1071:
-        @BridgeAbi\Pointer: arg_f1
-        @BridgeAbi\Pointer: arg_flags
+        @BridgeAbi\Pointer: arg_f1 arg_flags
         return: int
     d_d22d397597cf7b948046:
         unsigned: arg_flags
         size_t: arg_cd_nelmts
         @BridgeAbi\NativeArray: arg_cd_values
         size_t: arg_nbytes
-        @BridgeAbi\Pointer: arg_buf_size
-        @BridgeAbi\Pointer: arg_buf
+        @BridgeAbi\Pointer: arg_buf_size arg_buf
         return: size_t
     d_d529119311e8705f31a8:
         @BridgeAbi\Pointer: arg_file
         return: int
     d_d5afbfd2e789a410ccaf:
         @BridgeData\Resource: arg_location_id
-        @BridgeAbi\Pointer: arg_attr_name
-        @BridgeAbi\Pointer: arg_ainfo
-        @BridgeAbi\Pointer: arg_op_data
+        @BridgeAbi\Pointer: arg_attr_name arg_ainfo arg_op_data
         return: int
     d_dc47b96809c1322b5ab1:
         size_t: arg_size
         @BridgeAbi\Pointer: arg_alloc_info
         return: @BridgeAbi\Pointer
     d_ddca20e7204577b8784e:
-        @BridgeAbi\Pointer: arg_obj
-        @BridgeAbi\Pointer: arg_request
+        @BridgeAbi\Pointer: arg_obj arg_request
         return: int
     d_ddd5088c817c5f899f8f:
         size_t: arg_size
@@ -450,21 +383,17 @@ C99SignatureData_scientific_formats_hdf5:
         @BridgeAbi\Pointer: arg_op_data
         return: @BridgeAbi\NativeValue
     d_e0e5d07800944d634687:
-        @BridgeAbi\Pointer: arg_file
-        @BridgeAbi\Pointer: arg_type_map
+        @BridgeAbi\Pointer: arg_file arg_type_map
         return: int
     d_e402a6a8436145fedd97:
-        @BridgeAbi\Pointer: arg_mem
-        @BridgeAbi\Pointer: arg_free_info
+        @BridgeAbi\Pointer: arg_mem arg_free_info
     d_e52cea76d4522647b884:
         @BridgeData\Resource: arg_object_id
         @BridgeAbi\Pointer: arg_udata
         return: int
     d_ea0c868d3e6fbb9c13c9:
         @BridgeData\Resource: arg_group
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_info
-        @BridgeAbi\Pointer: arg_op_data
+        @BridgeAbi\Pointer: arg_name arg_info arg_op_data
         return: int
     d_eb829226fc3f47ce9339:
         @BridgeData\Resource: arg_prop_id
@@ -502,11 +431,8 @@ C99SignatureData_scientific_formats_hdf5:
         @BridgeAbi\NativeValue: arg_type
         @BridgeData\Resource: arg_dxpl_id
         size_t: arg_count
-        @BridgeData\Resource: arg_mem_spaces
-        @BridgeData\Resource: arg_file_spaces
-        @BridgeAbi\NativeArray: arg_offsets
-        @BridgeAbi\NativeArray: arg_element_sizes
-        @BridgeAbi\NativeArray: arg_bufs
+        @BridgeData\Resource: arg_mem_spaces arg_file_spaces
+        @BridgeAbi\NativeArray: arg_offsets arg_element_sizes arg_bufs
         return: int
 
 C99Signatures_scientific_formats_hdf5:

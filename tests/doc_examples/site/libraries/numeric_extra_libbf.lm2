@@ -3,5 +3,5 @@ AscendingPair:
     const: @number\real\libbf\bf_t: second
     return: int
     run:
-        int: order number\real\libbf\cmp(first second)
+        int: order := number\real\libbf\cmp(first second)
         return: order < 0

@@ -1,2 +1,1 @@
-int: measured geo\h3\getBaseCellNumber(h)
-int: atLeast16 measured >= 16
+int: measured := geo\h3\getBaseCellNumber(h), atLeast16 := measured >= 16

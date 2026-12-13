@@ -3,22 +3,18 @@
 
 C99SignatureData_systems_enet:
     d_666604698de6962b99a0:
-        @BridgeAbi\Pointer: arg_host
-        @BridgeAbi\Pointer: arg_event
+        @BridgeAbi\Pointer: arg_host arg_event
         return: int
     d_7ecc70e353a023e57dcc:
         @BridgeAbi\Pointer: arg_context
     d_90bee4ab7762d9e52aac:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_inBuffers
-        size_t: arg_inBufferCount
-        size_t: arg_inLimit
+        @BridgeAbi\Pointer: arg_context arg_inBuffers
+        size_t: arg_inBufferCount arg_inLimit
         @BridgeAbi\Pointer: arg_outData
         size_t: arg_outLimit
         return: size_t
     d_9961ad05894f92baab2d:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_inData
+        @BridgeAbi\Pointer: arg_context arg_inData
         size_t: arg_inLimit
         @BridgeAbi\Pointer: arg_outData
         size_t: arg_outLimit

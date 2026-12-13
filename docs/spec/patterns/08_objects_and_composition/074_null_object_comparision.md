@@ -23,10 +23,10 @@ Client:
     @: log := @Silent\write
     return: int
     execute:
-        log(value := value)
+        log(value)
         return: value
     demo:
-        return: execute(value := 10)
+        return: execute(10)
 ```
 
 Вызов `Client\demo()`. Silent\write — существующий метод-процедура; initialized null-reference 0 или uninit вместо него не подставляются.
@@ -77,7 +77,7 @@ def demo():
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 139 | 13 |
+| LMX | 127 | 13 |
 | Java | 205 | 9 |
 | Python | 98 | 7 |
 

@@ -55,7 +55,7 @@ nj_result_t njDecode ( const void * jpeg , const int size )
 
 **Результат:** error code в случае неудачи или NJ_OK (ноль) в случае успеха.
 
-**Форма вызова [`njDecode`](../image.lm2#L72516):**
+**Форма вызова [`njDecode`](../image.lm2#L71887):**
 
 ```lm2
 image\nanojpeg\njDecode(input_jpeg input_size)
@@ -83,7 +83,7 @@ void njDone ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`njDone`](../image.lm2#L72579):**
+**Форма вызова [`njDone`](../image.lm2#L71952):**
 
 ```lm2
 image\nanojpeg\njDone()
@@ -113,7 +113,7 @@ int njGetHeight ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`njGetHeight`](../image.lm2#L72537):**
+**Форма вызова [`njGetHeight`](../image.lm2#L71910):**
 
 ```lm2
 image\nanojpeg\njGetHeight()
@@ -125,8 +125,7 @@ image\nanojpeg\njGetHeight()
 Сравним результат `njGetHeight` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := image\nanojpeg\njGetHeight()
-int: atLeast16 := measured >= 16
+int: measured := image\nanojpeg\njGetHeight(), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -155,7 +154,7 @@ unsigned char * njGetImage ( void )
 
 **Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`njGetImage`](../image.lm2#L72570):**
+**Форма вызова [`njGetImage`](../image.lm2#L71943):**
 
 ```lm2
 image\nanojpeg\njGetImage()
@@ -185,7 +184,7 @@ int njGetImageSize ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`njGetImageSize`](../image.lm2#L72544):**
+**Форма вызова [`njGetImageSize`](../image.lm2#L71917):**
 
 ```lm2
 image\nanojpeg\njGetImageSize()
@@ -215,7 +214,7 @@ int njGetWidth ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`njGetWidth`](../image.lm2#L72551):**
+**Форма вызова [`njGetWidth`](../image.lm2#L71924):**
 
 ```lm2
 image\nanojpeg\njGetWidth()
@@ -243,7 +242,7 @@ void njInit ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`njInit`](../image.lm2#L72586):**
+**Форма вызова [`njInit`](../image.lm2#L71959):**
 
 ```lm2
 image\nanojpeg\njInit()
@@ -306,7 +305,7 @@ int njIsColor ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`njIsColor`](../image.lm2#L72558):**
+**Форма вызова [`njIsColor`](../image.lm2#L71931):**
 
 ```lm2
 image\nanojpeg\njIsColor()

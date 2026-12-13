@@ -3,395 +3,434 @@ include: "curl/curl.h"
 net:
     curl:
         CURL:
-            []char: lmxType "CURL"
-            []char: cType "CURL"
-            []char: cRole "any"
-            []char: header "curl/curl.h|curl/easy.h|curl/header.h|curl/multi.h|curl/websockets.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h|third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h|third_party/lmx_c99_compact/vendor/curl/include/curl/header.h|third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h|third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "CURL"
+                cType := "CURL"
+                cRole := "any"
+                header := "curl/curl.h|curl/easy.h|curl/header.h|curl/multi.h|curl/websockets.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h|third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h|third_party/lmx_c99_compact/vendor/curl/include/curl/header.h|third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h|third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         CURLM:
-            []char: lmxType "CURLM"
-            []char: cType "CURLM"
-            []char: cRole "any"
-            []char: header "curl/multi.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "CURLM"
+                cType := "CURLM"
+                cRole := "any"
+                header := "curl/multi.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         CURLMcode:
-            []char: lmxType "CURLMcode"
-            []char: cType "CURLMcode"
-            []char: cRole "any"
-            []char: header "curl/multi.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "CURLMcode"
+                cType := "CURLMcode"
+                cRole := "any"
+                header := "curl/multi.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         CURLSH:
-            []char: lmxType "CURLSH"
-            []char: cType "CURLSH"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "CURLSH"
+                cType := "CURLSH"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         CURLU:
-            []char: lmxType "CURLU"
-            []char: cType "CURLU"
-            []char: cRole "any"
-            []char: header "curl/urlapi.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "CURLU"
+                cType := "CURLU"
+                cRole := "any"
+                header := "curl/urlapi.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         CURLcode:
-            []char: lmxType "CURLcode"
-            []char: cType "CURLcode"
-            []char: cRole "any"
-            []char: header "curl/curl.h|curl/easy.h|curl/websockets.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h|third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h|third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "CURLcode"
+                cType := "CURLcode"
+                cRole := "any"
+                header := "curl/curl.h|curl/easy.h|curl/websockets.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h|third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h|third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_mime:
-            []char: lmxType "curl_mime"
-            []char: cType "curl_mime"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_mime"
+                cType := "curl_mime"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_off_t:
-            []char: lmxType "curl_off_t"
-            []char: cType "curl_off_t"
-            []char: cRole "any"
-            []char: header "curl/curl.h|curl/multi.h|curl/websockets.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h|third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h|third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_off_t"
+                cType := "curl_off_t"
+                cRole := "any"
+                header := "curl/curl.h|curl/multi.h|curl/websockets.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h|third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h|third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_read_callback:
-            []char: lmxType "curl_read_callback"
-            []char: cType "curl_read_callback"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_read_callback"
+                cType := "curl_read_callback"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_seek_callback:
-            []char: lmxType "curl_seek_callback"
-            []char: cType "curl_seek_callback"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_seek_callback"
+                cType := "curl_seek_callback"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_socket_t:
-            []char: lmxType "curl_socket_t"
-            []char: cType "curl_socket_t"
-            []char: cRole "any"
-            []char: header "curl/multi.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_socket_t"
+                cType := "curl_socket_t"
+                cRole := "any"
+                header := "curl/multi.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         struct_curl_httppost:
-            []char: lmxType "struct_curl_httppost"
-            []char: cType "struct curl_httppost"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_curl_httppost"
+                cType := "struct curl_httppost"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         struct_curl_slist:
-            []char: lmxType "struct_curl_slist"
-            []char: cType "struct curl_slist"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_curl_slist"
+                cType := "struct curl_slist"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_chunk_bgn_callback:
-            []char: lmxType "curl_chunk_bgn_callback"
-            []char: cType "curl_chunk_bgn_callback"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_chunk_bgn_callback"
+                cType := "curl_chunk_bgn_callback"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_chunk_end_callback:
-            []char: lmxType "curl_chunk_end_callback"
-            []char: cType "curl_chunk_end_callback"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_chunk_end_callback"
+                cType := "curl_chunk_end_callback"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_closesocket_callback:
-            []char: lmxType "curl_closesocket_callback"
-            []char: cType "curl_closesocket_callback"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_closesocket_callback"
+                cType := "curl_closesocket_callback"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_conv_callback:
-            []char: lmxType "curl_conv_callback"
-            []char: cType "curl_conv_callback"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_conv_callback"
+                cType := "curl_conv_callback"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_debug_callback:
-            []char: lmxType "curl_debug_callback"
-            []char: cType "curl_debug_callback"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_debug_callback"
+                cType := "curl_debug_callback"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_fnmatch_callback:
-            []char: lmxType "curl_fnmatch_callback"
-            []char: cType "curl_fnmatch_callback"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_fnmatch_callback"
+                cType := "curl_fnmatch_callback"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_hstsread_callback:
-            []char: lmxType "curl_hstsread_callback"
-            []char: cType "curl_hstsread_callback"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_hstsread_callback"
+                cType := "curl_hstsread_callback"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_hstswrite_callback:
-            []char: lmxType "curl_hstswrite_callback"
-            []char: cType "curl_hstswrite_callback"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_hstswrite_callback"
+                cType := "curl_hstswrite_callback"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_ioctl_callback:
-            []char: lmxType "curl_ioctl_callback"
-            []char: cType "curl_ioctl_callback"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_ioctl_callback"
+                cType := "curl_ioctl_callback"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_multi_timer_callback:
-            []char: lmxType "curl_multi_timer_callback"
-            []char: cType "curl_multi_timer_callback"
-            []char: cRole "any"
-            []char: header "curl/multi.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_multi_timer_callback"
+                cType := "curl_multi_timer_callback"
+                cRole := "any"
+                header := "curl/multi.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_notify_callback:
-            []char: lmxType "curl_notify_callback"
-            []char: cType "curl_notify_callback"
-            []char: cRole "any"
-            []char: header "curl/multi.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_notify_callback"
+                cType := "curl_notify_callback"
+                cRole := "any"
+                header := "curl/multi.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_opensocket_callback:
-            []char: lmxType "curl_opensocket_callback"
-            []char: cType "curl_opensocket_callback"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_opensocket_callback"
+                cType := "curl_opensocket_callback"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_prereq_callback:
-            []char: lmxType "curl_prereq_callback"
-            []char: cType "curl_prereq_callback"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_prereq_callback"
+                cType := "curl_prereq_callback"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_progress_callback:
-            []char: lmxType "curl_progress_callback"
-            []char: cType "curl_progress_callback"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_progress_callback"
+                cType := "curl_progress_callback"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_push_callback:
-            []char: lmxType "curl_push_callback"
-            []char: cType "curl_push_callback"
-            []char: cRole "any"
-            []char: header "curl/multi.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_push_callback"
+                cType := "curl_push_callback"
+                cRole := "any"
+                header := "curl/multi.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_resolver_start_callback:
-            []char: lmxType "curl_resolver_start_callback"
-            []char: cType "curl_resolver_start_callback"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_resolver_start_callback"
+                cType := "curl_resolver_start_callback"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_socket_callback:
-            []char: lmxType "curl_socket_callback"
-            []char: cType "curl_socket_callback"
-            []char: cRole "any"
-            []char: header "curl/multi.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_socket_callback"
+                cType := "curl_socket_callback"
+                cRole := "any"
+                header := "curl/multi.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_sockopt_callback:
-            []char: lmxType "curl_sockopt_callback"
-            []char: cType "curl_sockopt_callback"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_sockopt_callback"
+                cType := "curl_sockopt_callback"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_sshhostkeycallback:
-            []char: lmxType "curl_sshhostkeycallback"
-            []char: cType "curl_sshhostkeycallback"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_sshhostkeycallback"
+                cType := "curl_sshhostkeycallback"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_sshkeycallback:
-            []char: lmxType "curl_sshkeycallback"
-            []char: cType "curl_sshkeycallback"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_sshkeycallback"
+                cType := "curl_sshkeycallback"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_ssl_ctx_callback:
-            []char: lmxType "curl_ssl_ctx_callback"
-            []char: cType "curl_ssl_ctx_callback"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_ssl_ctx_callback"
+                cType := "curl_ssl_ctx_callback"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_trailer_callback:
-            []char: lmxType "curl_trailer_callback"
-            []char: cType "curl_trailer_callback"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_trailer_callback"
+                cType := "curl_trailer_callback"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_write_callback:
-            []char: lmxType "curl_write_callback"
-            []char: cType "curl_write_callback"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_write_callback"
+                cType := "curl_write_callback"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         curl_xferinfo_callback:
-            []char: lmxType "curl_xferinfo_callback"
-            []char: cType "curl_xferinfo_callback"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "curl_xferinfo_callback"
+                cType := "curl_xferinfo_callback"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         struct_curl_certinfo:
-            []char: lmxType "struct_curl_certinfo"
-            []char: cType "struct curl_certinfo"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_curl_certinfo"
+                cType := "struct curl_certinfo"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         struct_curl_tlssessioninfo:
-            []char: lmxType "struct_curl_tlssessioninfo"
-            []char: cType "struct curl_tlssessioninfo"
-            []char: cRole "any"
-            []char: header "curl/curl.h"
-            []char: binding "native_alias"
-            []char: component "base:curl"
-            []char: target "LMX::curl"
-            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_curl_tlssessioninfo"
+                cType := "struct curl_tlssessioninfo"
+                cRole := "any"
+                header := "curl/curl.h"
+                binding := "native_alias"
+                component := "base:curl"
+                target := "LMX::curl"
+                source := "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         easy_getinfo_certinfo_args:
             @CURL: easy
             @@struct_curl_certinfo: certificates
@@ -513,8 +552,7 @@ net:
             curl_easy_setopt_conv_from_network_function:
                 return: c.curl_easy_setopt(easy c.CURLOPT_CONV_FROM_NETWORK_FUNCTION convert)
         easy_setopt_stream_depends_args:
-            @CURL: easy
-            @CURL: parentTransfer
+            @CURL: easy parentTransfer
             return: CURLcode
             # Passes the former dependency on another transfer. This version accepts the option without changing priorities.
             # Usage and sources: ../help/base_curl.md#method-capi_4abbf7a853f41760
@@ -860,55 +898,55 @@ net:
         curl_multi_setopt_pushfunction_args :: net\curl\multi_setopt_pushfunction_args
         curl_multi_setopt_socketfunction_args :: net\curl\multi_setopt_socketfunction_args
         curl_multi_setopt_timerfunction_args :: net\curl\multi_setopt_timerfunction_args
-        @curl_easy_getinfo_certinfo_args: curl_easy_getinfo_certinfo net\curl\easy_getinfo_certinfo_args\curl_easy_getinfo_certinfo
-        @curl_easy_getinfo_size_download_t_args: curl_easy_getinfo_size_download_t net\curl\easy_getinfo_size_download_t_args\curl_easy_getinfo_size_download_t
-        @curl_easy_getinfo_cookielist_args: curl_easy_getinfo_cookielist net\curl\easy_getinfo_cookielist_args\curl_easy_getinfo_cookielist
-        @curl_easy_getinfo_activesocket_args: curl_easy_getinfo_activesocket net\curl\easy_getinfo_activesocket_args\curl_easy_getinfo_activesocket
-        @curl_easy_getinfo_tls_ssl_ptr_args: curl_easy_getinfo_tls_ssl_ptr net\curl\easy_getinfo_tls_ssl_ptr_args\curl_easy_getinfo_tls_ssl_ptr
-        @curl_easy_getinfo_total_time_args: curl_easy_getinfo_total_time net\curl\easy_getinfo_total_time_args\curl_easy_getinfo_total_time
-        @curl_easy_getinfo_response_code_args: curl_easy_getinfo_response_code net\curl\easy_getinfo_response_code_args\curl_easy_getinfo_response_code
-        @curl_easy_getinfo_effective_url_args: curl_easy_getinfo_effective_url net\curl\easy_getinfo_effective_url_args\curl_easy_getinfo_effective_url
-        @curl_easy_setopt_share_args: curl_easy_setopt_share net\curl\easy_setopt_share_args\curl_easy_setopt_share
-        @curl_easy_setopt_stderr_args: curl_easy_setopt_stderr net\curl\easy_setopt_stderr_args\curl_easy_setopt_stderr
-        @curl_easy_setopt_writedata_args: curl_easy_setopt_writedata net\curl\easy_setopt_writedata_args\curl_easy_setopt_writedata
-        @curl_easy_setopt_chunk_bgn_function_args: curl_easy_setopt_chunk_bgn_function net\curl\easy_setopt_chunk_bgn_function_args\curl_easy_setopt_chunk_bgn_function
-        @curl_easy_setopt_chunk_end_function_args: curl_easy_setopt_chunk_end_function net\curl\easy_setopt_chunk_end_function_args\curl_easy_setopt_chunk_end_function
-        @curl_easy_setopt_closesocketfunction_args: curl_easy_setopt_closesocketfunction net\curl\easy_setopt_closesocketfunction_args\curl_easy_setopt_closesocketfunction
-        @curl_easy_setopt_conv_from_network_function_args: curl_easy_setopt_conv_from_network_function net\curl\easy_setopt_conv_from_network_function_args\curl_easy_setopt_conv_from_network_function
-        @curl_easy_setopt_stream_depends_args: curl_easy_setopt_stream_depends net\curl\easy_setopt_stream_depends_args\curl_easy_setopt_stream_depends
-        @curl_easy_setopt_httppost_args: curl_easy_setopt_httppost net\curl\easy_setopt_httppost_args\curl_easy_setopt_httppost
-        @curl_easy_setopt_mimepost_args: curl_easy_setopt_mimepost net\curl\easy_setopt_mimepost_args\curl_easy_setopt_mimepost
-        @curl_easy_setopt_infilesize_large_args: curl_easy_setopt_infilesize_large net\curl\easy_setopt_infilesize_large_args\curl_easy_setopt_infilesize_large
-        @curl_easy_setopt_httpheader_args: curl_easy_setopt_httpheader net\curl\easy_setopt_httpheader_args\curl_easy_setopt_httpheader
-        @curl_easy_setopt_curlu_args: curl_easy_setopt_curlu net\curl\easy_setopt_curlu_args\curl_easy_setopt_curlu
-        @curl_easy_setopt_debugfunction_args: curl_easy_setopt_debugfunction net\curl\easy_setopt_debugfunction_args\curl_easy_setopt_debugfunction
-        @curl_easy_setopt_errorbuffer_args: curl_easy_setopt_errorbuffer net\curl\easy_setopt_errorbuffer_args\curl_easy_setopt_errorbuffer
-        @curl_easy_setopt_fnmatch_function_args: curl_easy_setopt_fnmatch_function net\curl\easy_setopt_fnmatch_function_args\curl_easy_setopt_fnmatch_function
-        @curl_easy_setopt_hstsreadfunction_args: curl_easy_setopt_hstsreadfunction net\curl\easy_setopt_hstsreadfunction_args\curl_easy_setopt_hstsreadfunction
-        @curl_easy_setopt_hstswritefunction_args: curl_easy_setopt_hstswritefunction net\curl\easy_setopt_hstswritefunction_args\curl_easy_setopt_hstswritefunction
-        @curl_easy_setopt_interleavefunction_args: curl_easy_setopt_interleavefunction net\curl\easy_setopt_interleavefunction_args\curl_easy_setopt_interleavefunction
-        @curl_easy_setopt_ioctlfunction_args: curl_easy_setopt_ioctlfunction net\curl\easy_setopt_ioctlfunction_args\curl_easy_setopt_ioctlfunction
-        @curl_easy_setopt_timeout_ms_args: curl_easy_setopt_timeout_ms net\curl\easy_setopt_timeout_ms_args\curl_easy_setopt_timeout_ms
-        @curl_easy_setopt_opensocketfunction_args: curl_easy_setopt_opensocketfunction net\curl\easy_setopt_opensocketfunction_args\curl_easy_setopt_opensocketfunction
-        @curl_easy_setopt_postfields_args: curl_easy_setopt_postfields net\curl\easy_setopt_postfields_args\curl_easy_setopt_postfields
-        @curl_easy_setopt_prereqfunction_args: curl_easy_setopt_prereqfunction net\curl\easy_setopt_prereqfunction_args\curl_easy_setopt_prereqfunction
-        @curl_easy_setopt_progressfunction_args: curl_easy_setopt_progressfunction net\curl\easy_setopt_progressfunction_args\curl_easy_setopt_progressfunction
-        @curl_easy_setopt_readfunction_args: curl_easy_setopt_readfunction net\curl\easy_setopt_readfunction_args\curl_easy_setopt_readfunction
-        @curl_easy_setopt_resolver_start_function_args: curl_easy_setopt_resolver_start_function net\curl\easy_setopt_resolver_start_function_args\curl_easy_setopt_resolver_start_function
-        @curl_easy_setopt_seekfunction_args: curl_easy_setopt_seekfunction net\curl\easy_setopt_seekfunction_args\curl_easy_setopt_seekfunction
-        @curl_easy_setopt_sockoptfunction_args: curl_easy_setopt_sockoptfunction net\curl\easy_setopt_sockoptfunction_args\curl_easy_setopt_sockoptfunction
-        @curl_easy_setopt_ssh_hostkeyfunction_args: curl_easy_setopt_ssh_hostkeyfunction net\curl\easy_setopt_ssh_hostkeyfunction_args\curl_easy_setopt_ssh_hostkeyfunction
-        @curl_easy_setopt_ssh_keyfunction_args: curl_easy_setopt_ssh_keyfunction net\curl\easy_setopt_ssh_keyfunction_args\curl_easy_setopt_ssh_keyfunction
-        @curl_easy_setopt_ssl_ctx_function_args: curl_easy_setopt_ssl_ctx_function net\curl\easy_setopt_ssl_ctx_function_args\curl_easy_setopt_ssl_ctx_function
-        @curl_easy_setopt_url_args: curl_easy_setopt_url net\curl\easy_setopt_url_args\curl_easy_setopt_url
-        @curl_easy_setopt_trailerfunction_args: curl_easy_setopt_trailerfunction net\curl\easy_setopt_trailerfunction_args\curl_easy_setopt_trailerfunction
-        @curl_easy_setopt_writefunction_args: curl_easy_setopt_writefunction net\curl\easy_setopt_writefunction_args\curl_easy_setopt_writefunction
-        @curl_easy_setopt_xferinfofunction_args: curl_easy_setopt_xferinfofunction net\curl\easy_setopt_xferinfofunction_args\curl_easy_setopt_xferinfofunction
-        @curl_multi_setopt_socketdata_args: curl_multi_setopt_socketdata net\curl\multi_setopt_socketdata_args\curl_multi_setopt_socketdata
-        @curl_multi_setopt_pipelining_site_bl_args: curl_multi_setopt_pipelining_site_bl net\curl\multi_setopt_pipelining_site_bl_args\curl_multi_setopt_pipelining_site_bl
-        @curl_multi_setopt_content_length_penalty_size_args: curl_multi_setopt_content_length_penalty_size net\curl\multi_setopt_content_length_penalty_size_args\curl_multi_setopt_content_length_penalty_size
-        @curl_multi_setopt_max_total_connections_args: curl_multi_setopt_max_total_connections net\curl\multi_setopt_max_total_connections_args\curl_multi_setopt_max_total_connections
-        @curl_multi_setopt_notifyfunction_args: curl_multi_setopt_notifyfunction net\curl\multi_setopt_notifyfunction_args\curl_multi_setopt_notifyfunction
-        @curl_multi_setopt_pushfunction_args: curl_multi_setopt_pushfunction net\curl\multi_setopt_pushfunction_args\curl_multi_setopt_pushfunction
-        @curl_multi_setopt_socketfunction_args: curl_multi_setopt_socketfunction net\curl\multi_setopt_socketfunction_args\curl_multi_setopt_socketfunction
-        @curl_multi_setopt_timerfunction_args: curl_multi_setopt_timerfunction net\curl\multi_setopt_timerfunction_args\curl_multi_setopt_timerfunction
+        @curl_easy_getinfo_certinfo_args: curl_easy_getinfo_certinfo := net\curl\easy_getinfo_certinfo_args\curl_easy_getinfo_certinfo
+        @curl_easy_getinfo_size_download_t_args: curl_easy_getinfo_size_download_t := net\curl\easy_getinfo_size_download_t_args\curl_easy_getinfo_size_download_t
+        @curl_easy_getinfo_cookielist_args: curl_easy_getinfo_cookielist := net\curl\easy_getinfo_cookielist_args\curl_easy_getinfo_cookielist
+        @curl_easy_getinfo_activesocket_args: curl_easy_getinfo_activesocket := net\curl\easy_getinfo_activesocket_args\curl_easy_getinfo_activesocket
+        @curl_easy_getinfo_tls_ssl_ptr_args: curl_easy_getinfo_tls_ssl_ptr := net\curl\easy_getinfo_tls_ssl_ptr_args\curl_easy_getinfo_tls_ssl_ptr
+        @curl_easy_getinfo_total_time_args: curl_easy_getinfo_total_time := net\curl\easy_getinfo_total_time_args\curl_easy_getinfo_total_time
+        @curl_easy_getinfo_response_code_args: curl_easy_getinfo_response_code := net\curl\easy_getinfo_response_code_args\curl_easy_getinfo_response_code
+        @curl_easy_getinfo_effective_url_args: curl_easy_getinfo_effective_url := net\curl\easy_getinfo_effective_url_args\curl_easy_getinfo_effective_url
+        @curl_easy_setopt_share_args: curl_easy_setopt_share := net\curl\easy_setopt_share_args\curl_easy_setopt_share
+        @curl_easy_setopt_stderr_args: curl_easy_setopt_stderr := net\curl\easy_setopt_stderr_args\curl_easy_setopt_stderr
+        @curl_easy_setopt_writedata_args: curl_easy_setopt_writedata := net\curl\easy_setopt_writedata_args\curl_easy_setopt_writedata
+        @curl_easy_setopt_chunk_bgn_function_args: curl_easy_setopt_chunk_bgn_function := net\curl\easy_setopt_chunk_bgn_function_args\curl_easy_setopt_chunk_bgn_function
+        @curl_easy_setopt_chunk_end_function_args: curl_easy_setopt_chunk_end_function := net\curl\easy_setopt_chunk_end_function_args\curl_easy_setopt_chunk_end_function
+        @curl_easy_setopt_closesocketfunction_args: curl_easy_setopt_closesocketfunction := net\curl\easy_setopt_closesocketfunction_args\curl_easy_setopt_closesocketfunction
+        @curl_easy_setopt_conv_from_network_function_args: curl_easy_setopt_conv_from_network_function := net\curl\easy_setopt_conv_from_network_function_args\curl_easy_setopt_conv_from_network_function
+        @curl_easy_setopt_stream_depends_args: curl_easy_setopt_stream_depends := net\curl\easy_setopt_stream_depends_args\curl_easy_setopt_stream_depends
+        @curl_easy_setopt_httppost_args: curl_easy_setopt_httppost := net\curl\easy_setopt_httppost_args\curl_easy_setopt_httppost
+        @curl_easy_setopt_mimepost_args: curl_easy_setopt_mimepost := net\curl\easy_setopt_mimepost_args\curl_easy_setopt_mimepost
+        @curl_easy_setopt_infilesize_large_args: curl_easy_setopt_infilesize_large := net\curl\easy_setopt_infilesize_large_args\curl_easy_setopt_infilesize_large
+        @curl_easy_setopt_httpheader_args: curl_easy_setopt_httpheader := net\curl\easy_setopt_httpheader_args\curl_easy_setopt_httpheader
+        @curl_easy_setopt_curlu_args: curl_easy_setopt_curlu := net\curl\easy_setopt_curlu_args\curl_easy_setopt_curlu
+        @curl_easy_setopt_debugfunction_args: curl_easy_setopt_debugfunction := net\curl\easy_setopt_debugfunction_args\curl_easy_setopt_debugfunction
+        @curl_easy_setopt_errorbuffer_args: curl_easy_setopt_errorbuffer := net\curl\easy_setopt_errorbuffer_args\curl_easy_setopt_errorbuffer
+        @curl_easy_setopt_fnmatch_function_args: curl_easy_setopt_fnmatch_function := net\curl\easy_setopt_fnmatch_function_args\curl_easy_setopt_fnmatch_function
+        @curl_easy_setopt_hstsreadfunction_args: curl_easy_setopt_hstsreadfunction := net\curl\easy_setopt_hstsreadfunction_args\curl_easy_setopt_hstsreadfunction
+        @curl_easy_setopt_hstswritefunction_args: curl_easy_setopt_hstswritefunction := net\curl\easy_setopt_hstswritefunction_args\curl_easy_setopt_hstswritefunction
+        @curl_easy_setopt_interleavefunction_args: curl_easy_setopt_interleavefunction := net\curl\easy_setopt_interleavefunction_args\curl_easy_setopt_interleavefunction
+        @curl_easy_setopt_ioctlfunction_args: curl_easy_setopt_ioctlfunction := net\curl\easy_setopt_ioctlfunction_args\curl_easy_setopt_ioctlfunction
+        @curl_easy_setopt_timeout_ms_args: curl_easy_setopt_timeout_ms := net\curl\easy_setopt_timeout_ms_args\curl_easy_setopt_timeout_ms
+        @curl_easy_setopt_opensocketfunction_args: curl_easy_setopt_opensocketfunction := net\curl\easy_setopt_opensocketfunction_args\curl_easy_setopt_opensocketfunction
+        @curl_easy_setopt_postfields_args: curl_easy_setopt_postfields := net\curl\easy_setopt_postfields_args\curl_easy_setopt_postfields
+        @curl_easy_setopt_prereqfunction_args: curl_easy_setopt_prereqfunction := net\curl\easy_setopt_prereqfunction_args\curl_easy_setopt_prereqfunction
+        @curl_easy_setopt_progressfunction_args: curl_easy_setopt_progressfunction := net\curl\easy_setopt_progressfunction_args\curl_easy_setopt_progressfunction
+        @curl_easy_setopt_readfunction_args: curl_easy_setopt_readfunction := net\curl\easy_setopt_readfunction_args\curl_easy_setopt_readfunction
+        @curl_easy_setopt_resolver_start_function_args: curl_easy_setopt_resolver_start_function := net\curl\easy_setopt_resolver_start_function_args\curl_easy_setopt_resolver_start_function
+        @curl_easy_setopt_seekfunction_args: curl_easy_setopt_seekfunction := net\curl\easy_setopt_seekfunction_args\curl_easy_setopt_seekfunction
+        @curl_easy_setopt_sockoptfunction_args: curl_easy_setopt_sockoptfunction := net\curl\easy_setopt_sockoptfunction_args\curl_easy_setopt_sockoptfunction
+        @curl_easy_setopt_ssh_hostkeyfunction_args: curl_easy_setopt_ssh_hostkeyfunction := net\curl\easy_setopt_ssh_hostkeyfunction_args\curl_easy_setopt_ssh_hostkeyfunction
+        @curl_easy_setopt_ssh_keyfunction_args: curl_easy_setopt_ssh_keyfunction := net\curl\easy_setopt_ssh_keyfunction_args\curl_easy_setopt_ssh_keyfunction
+        @curl_easy_setopt_ssl_ctx_function_args: curl_easy_setopt_ssl_ctx_function := net\curl\easy_setopt_ssl_ctx_function_args\curl_easy_setopt_ssl_ctx_function
+        @curl_easy_setopt_url_args: curl_easy_setopt_url := net\curl\easy_setopt_url_args\curl_easy_setopt_url
+        @curl_easy_setopt_trailerfunction_args: curl_easy_setopt_trailerfunction := net\curl\easy_setopt_trailerfunction_args\curl_easy_setopt_trailerfunction
+        @curl_easy_setopt_writefunction_args: curl_easy_setopt_writefunction := net\curl\easy_setopt_writefunction_args\curl_easy_setopt_writefunction
+        @curl_easy_setopt_xferinfofunction_args: curl_easy_setopt_xferinfofunction := net\curl\easy_setopt_xferinfofunction_args\curl_easy_setopt_xferinfofunction
+        @curl_multi_setopt_socketdata_args: curl_multi_setopt_socketdata := net\curl\multi_setopt_socketdata_args\curl_multi_setopt_socketdata
+        @curl_multi_setopt_pipelining_site_bl_args: curl_multi_setopt_pipelining_site_bl := net\curl\multi_setopt_pipelining_site_bl_args\curl_multi_setopt_pipelining_site_bl
+        @curl_multi_setopt_content_length_penalty_size_args: curl_multi_setopt_content_length_penalty_size := net\curl\multi_setopt_content_length_penalty_size_args\curl_multi_setopt_content_length_penalty_size
+        @curl_multi_setopt_max_total_connections_args: curl_multi_setopt_max_total_connections := net\curl\multi_setopt_max_total_connections_args\curl_multi_setopt_max_total_connections
+        @curl_multi_setopt_notifyfunction_args: curl_multi_setopt_notifyfunction := net\curl\multi_setopt_notifyfunction_args\curl_multi_setopt_notifyfunction
+        @curl_multi_setopt_pushfunction_args: curl_multi_setopt_pushfunction := net\curl\multi_setopt_pushfunction_args\curl_multi_setopt_pushfunction
+        @curl_multi_setopt_socketfunction_args: curl_multi_setopt_socketfunction := net\curl\multi_setopt_socketfunction_args\curl_multi_setopt_socketfunction
+        @curl_multi_setopt_timerfunction_args: curl_multi_setopt_timerfunction := net\curl\multi_setopt_timerfunction_args\curl_multi_setopt_timerfunction

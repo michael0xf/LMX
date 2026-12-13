@@ -1,6 +1,6 @@
 {
   "schema": "lmx-catch-groups-pending-v1",
-  "revision": "2026-12-02",
+  "revision": "2026-12-13",
   "status": "CURRENT_PENDING",
   "scope": "Shared catch DATA; several named CODE handlers; ordinary direct/reference calls distinct from failure delivery.",
   "execution": {
@@ -23,14 +23,14 @@
       "section": "7"
     }
   ],
-  "execution_rule": "These are DATA fragments. An already running ordinary R0/test handler loads the chosen graph and makes the listed LMX call; metadata is not a host-selected entrypoint or a second executor. Each independent positive scenario uses a fresh caller context unless the case explicitly tests nested retained DATA. The delivery examples reset their graph observation and are serial.",
+  "execution_rule": "These are DATA fragments. An already running ordinary R0/test handler loads the chosen graph and makes the listed LMX call; metadata is not a host-selected entrypoint or a second executor. Each independent positive scenario uses a fresh caller context and may make nested calls with their own inputs. The delivery examples reset their graph observation and are serial.",
   "sources": [
     {
       "id": "shared_handlers",
       "source": "tests/catch_groups/src/catch_shared_handlers.lmx",
       "canonical_source": "docs/spec/examples/catch_shared_handlers.lmx",
-      "sha256": "7c7ece8f52d8a7df3c96dc2d6831789553d7c02c164502469831a9690a90e3e7",
-      "bytes": 2045,
+      "sha256": "8e9cd12a445d0d21dca22ecfa5e3e7829c343d30d6e5523b6a5d2f4aa3a558e0",
+      "bytes": 1981,
       "source_role": "DATA_FRAGMENT",
       "execution": {
         "production_parser": "NOT_RUN",
@@ -42,8 +42,8 @@
     {
       "id": "no_code_local_capture",
       "source": "tests/catch_groups/src/no_code_local_capture.lmx",
-      "sha256": "81e8e9b5c681c29ea6610afb58b0e3f96b62e094dc5b3043af122a3798e459c6",
-      "bytes": 367,
+      "sha256": "5d1b6fd3b37989cb26d3a9cfb1391fba9b8816253b2c18262a7995b7e24b0cef",
+      "bytes": 370,
       "source_role": "DATA_FRAGMENT_NEGATIVE",
       "execution": {
         "production_parser": "NOT_RUN",
@@ -72,7 +72,7 @@
       "data_anchors": [
         {
           "line": 7,
-          "text": "            int: value 0"
+          "text": "            int: value := 0"
         },
         {
           "line": 8,
@@ -110,7 +110,7 @@
       "source_id": "shared_handlers",
       "container": "CatchDelivery\\run\\catch",
       "container_anchor": {
-        "line": 44,
+        "line": 41,
         "text": "        catch:"
       },
       "shared_data": [
@@ -123,8 +123,8 @@
       "declared_return": null,
       "data_anchors": [
         {
-          "line": 45,
-          "text": "            int: value 9"
+          "line": 42,
+          "text": "            int: value := 9"
         }
       ],
       "handlers": [
@@ -132,7 +132,7 @@
           "entry": "CatchDelivery\\run\\catch\\First",
           "actual_data_parent": "CatchDelivery\\run\\catch",
           "code_anchor": {
-            "line": 46,
+            "line": 43,
             "text": "            First:"
           }
         },
@@ -140,7 +140,7 @@
           "entry": "CatchDelivery\\run\\catch\\Second",
           "actual_data_parent": "CatchDelivery\\run\\catch",
           "code_anchor": {
-            "line": 48,
+            "line": 45,
             "text": "            Second:"
           }
         },
@@ -148,7 +148,7 @@
           "entry": "CatchDelivery\\run\\catch\\Third",
           "actual_data_parent": "CatchDelivery\\run\\catch",
           "code_anchor": {
-            "line": 50,
+            "line": 47,
             "text": "            Third:"
           }
         }
@@ -162,12 +162,12 @@
       "status": "CURRENT_PENDING",
       "entry": "CatchExamples\\ordinary",
       "entry_anchor": {
-        "line": 58,
+        "line": 55,
         "text": "    ordinary:"
       },
       "ordinary_call": "CatchExamples\\ordinary()",
-      "expected_return": 23,
-      "intent": "Explicit path calls create ordinary CODE activations. Chain(3) retains its own saved=3; Double(4) has saved=4 and changes the active shared value to8; Read() sees8. Result12+8+3=23.",
+      "expected_return": 18,
+      "intent": "Chain(3) keeps value=3 and saved=3. Double(4) changes its own value to 8 and returns 12. Read() obtains 3 from the active Chain frame. The sum is 12 + 3 + 3 = 18.",
       "execution": {
         "production_parser": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -181,12 +181,12 @@
       "status": "CURRENT_PENDING",
       "entry": "CatchExamples\\omitted",
       "entry_anchor": {
-        "line": 60,
+        "line": 57,
         "text": "    omitted:"
       },
       "ordinary_call": "CatchExamples\\omitted()",
       "expected_return": 0,
-      "intent": "Run in a fresh ordinary test context without active SharedHandlers\\run\\catch DATA. Read() uses default0; the unmarked caller CODE-local value=100 is not an argument or dynamic binding. This is not a reset rule for retained DATA.",
+      "intent": "With no active SharedHandlers\\run\\catch frame, Read() obtains its default 0. The unrelated CODE local value=100 supplies no argument or dynamic binding.",
       "execution": {
         "production_parser": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -200,12 +200,12 @@
       "status": "CURRENT_PENDING",
       "entry": "CatchExamples\\reference",
       "entry_anchor": {
-        "line": 63,
+        "line": 60,
         "text": "    reference:"
       },
       "ordinary_call": "CatchExamples\\reference()",
       "expected_return": 12,
-      "intent": "An ordinary reference denotes Double itself, with the same real catch parent and return requirement. It receives4, computes saved4/value8 and returns12 without executing the containing run.",
+      "intent": "The reference to Double preserves its catch parent and return requirement. Double(4) saves 4, doubles its input to 8 and returns 12 without executing the containing run.",
       "execution": {
         "production_parser": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -219,12 +219,12 @@
       "status": "CURRENT_PENDING",
       "entry": "CatchExamples\\initialPass",
       "entry_anchor": {
-        "line": 66,
+        "line": 63,
         "text": "    initialPass:"
       },
       "ordinary_call": "CatchExamples\\initialPass()",
       "expected_return": 41,
-      "intent": "The ordinary call of SharedHandlers\\run skips every handler CODE on its initial pass and reaches its own return41; accidentally entering Read would return0 instead.",
+      "intent": "Entering SharedHandlers\\run directly skips the handler bodies and returns 41.",
       "execution": {
         "production_parser": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -238,7 +238,7 @@
       "status": "CURRENT_PENDING",
       "entry": "CatchExamples\\noFailure",
       "entry_anchor": {
-        "line": 68,
+        "line": 65,
         "text": "    noFailure:"
       },
       "ordinary_call": "CatchExamples\\noFailure()",
@@ -257,12 +257,12 @@
       "status": "CURRENT_PENDING",
       "entry": "CatchExamples\\firstFailure",
       "entry_anchor": {
-        "line": 70,
+        "line": 67,
         "text": "    firstFailure:"
       },
       "ordinary_call": "CatchExamples\\firstFailure()",
       "expected_return": 101,
-      "intent": "First(1) supplies the shared DATA value1 instead of default9; only First appends1 and execution continues after the whole catch.",
+      "intent": "First(1) receives the explicit payload 1. Only First appends 1 and execution continues after the whole catch.",
       "execution": {
         "production_parser": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -276,12 +276,12 @@
       "status": "CURRENT_PENDING",
       "entry": "CatchExamples\\secondFailure",
       "entry_anchor": {
-        "line": 72,
+        "line": 69,
         "text": "    secondFailure:"
       },
       "ordinary_call": "CatchExamples\\secondFailure()",
       "expected_return": 102,
-      "intent": "Second(1) supplies the shared DATA value1 instead of default9; only Second appends2 and execution continues after the whole catch.",
+      "intent": "Second(1) receives the explicit payload 1. Only Second appends 2 and execution continues after the whole catch.",
       "execution": {
         "production_parser": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -295,12 +295,12 @@
       "status": "CURRENT_PENDING",
       "entry": "CatchExamples\\thirdFailure",
       "entry_anchor": {
-        "line": 74,
+        "line": 71,
         "text": "    thirdFailure:"
       },
       "ordinary_call": "CatchExamples\\thirdFailure()",
       "expected_return": 103,
-      "intent": "Third(1) supplies the shared DATA value1 instead of default9; only Third appends3 and execution continues after the whole catch.",
+      "intent": "Third(1) receives the explicit payload 1. Only Third appends 3 and execution continues after the whole catch.",
       "execution": {
         "production_parser": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",

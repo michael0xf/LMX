@@ -3,42 +3,29 @@
 
 C99SignatureData_extras_cglm:
     d_0202ab97f9ae9126cf05:
-        float: arg_x
-        float: arg_y
-        float: arg_z
-        float: arg_w
+        float: arg_x arg_y arg_z arg_w
         return: @BridgeAbi\NativeValue
     d_0d6ab63a3551107c7b78:
-        @BridgeAbi\NativeValue: arg_m
-        @BridgeAbi\NativeValue: arg_dest
+        @BridgeAbi\NativeValue: arg_m arg_dest
     d_2a1ec3a4e3d423ecb4d2:
-        @BridgeAbi\NativeValue: arg_a
-        @BridgeAbi\NativeValue: arg_b
-        @BridgeAbi\NativeValue: arg_c
+        @BridgeAbi\NativeValue: arg_a arg_b arg_c
         return: @BridgeAbi\NativeValue
     d_3b55cb34ee2a719df19b:
         @BridgeAbi\NativeValue: arg_m
         float: arg_s
     d_91e4d0a1e451ea7811ef:
-        @BridgeAbi\NativeValue: arg_m
-        @BridgeAbi\NativeValue: arg_v
-        @BridgeAbi\NativeValue: arg_dest
+        @BridgeAbi\NativeValue: arg_m arg_v arg_dest
     d_96967cd24d41c5267a14:
-        @BridgeAbi\NativeValue: arg_p
-        @BridgeAbi\NativeValue: arg_q
-        @BridgeAbi\NativeValue: arg_dest
+        @BridgeAbi\NativeValue: arg_p arg_q arg_dest
     d_b7b28f44b8652efc2097:
         @BridgeAbi\NativeValue: arg_mat
     d_bcc7433cc4812849331d:
-        @BridgeAbi\NativeValue: arg_mat
-        @BridgeAbi\NativeValue: arg_dest
+        @BridgeAbi\NativeValue: arg_mat arg_dest
     d_e2c2e52585485622853e:
         @BridgeAbi\NativeValue: arg_mat
         return: float
     d_f452efdbbf1aa6ef3dad:
-        @BridgeAbi\NativeValue: arg_m1
-        @BridgeAbi\NativeValue: arg_m2
-        @BridgeAbi\NativeValue: arg_dest
+        @BridgeAbi\NativeValue: arg_m1 arg_m2 arg_dest
 
 C99Signatures_extras_cglm:
     Facades:

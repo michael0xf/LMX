@@ -56,7 +56,7 @@ SQLITE_VEC_API int sqlite3_vec_init ( sqlite3 * db , char * * pzErrMsg , const s
 
 **Native result:** `int`.
 
-**Call shape [`sqlite3_vec_init`](../db.lm2#L31300):**
+**Call shape [`sqlite3_vec_init`](../db.lm2#L32082):**
 
 ```lm2
 db\sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
@@ -64,7 +64,7 @@ db\sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
 
 **C implementation:** [sqlite-vec.c:10064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=en#line-10064)
 
-Source: [sqlite-vec.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.h&lang=en#line-34) · [LMX adapter: db.lm2:31291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-31291)
+Source: [sqlite-vec.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.h&lang=en#line-34) · [LMX adapter: db.lm2:32073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-32073)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Vector database](https://en.wikipedia.org/wiki/Vector_database) · [Wikipedia: Database](https://en.wikipedia.org/wiki/Database) · [Repository: sqlite_vec](https://github.com/asg017/sqlite-vec)
 
@@ -117,7 +117,7 @@ SQLITE_VEC_API int sqlite3_vec_numpy_init ( sqlite3 * db , char * * pzErrMsg , c
 
 **Native result:** `int`.
 
-**Call shape [`sqlite3_vec_numpy_init`](../db.lm2#L31307):**
+**Call shape [`sqlite3_vec_numpy_init`](../db.lm2#L32089):**
 
 ```lm2
 db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(input_db input_pzErrMsg input_pApi)
@@ -129,8 +129,9 @@ db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(input_db input_pzErrMsg input_pA
 Enable NumPy array support on an open SQLite connection. Pass pointers to the error message and SQLite API table.
 
 ```lm2
-int: status := db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(connection errorMessage api)
-int: ready := status = 0
+int:
+    status := db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(connection errorMessage api)
+    ready := status = 0
 ```
 
 A zero status means both the `vec_npy_file` function and the `vec_npy_each` module are registered on this connection.
@@ -161,7 +162,7 @@ SQLITE_VEC_API int sqlite3_vec_static_blobs_init ( sqlite3 * db , char * * pzErr
 
 **Native result:** `int`.
 
-**Call shape [`sqlite3_vec_static_blobs_init`](../db.lm2#L31314):**
+**Call shape [`sqlite3_vec_static_blobs_init`](../db.lm2#L32096):**
 
 ```lm2
 db\sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(input_db input_pzErrMsg input_pApi)

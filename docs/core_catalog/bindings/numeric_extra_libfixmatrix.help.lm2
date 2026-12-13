@@ -1,103 +1,115 @@
 C99Help_numeric_extra_libfixmatrix:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "numeric_extra:libfixmatrix"
-    []char: revision "2026-12-06"
-    []char: adapterFile "math.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/numeric_extra_libfixmatrix.lmx"
-    []char: methodGuide "help/numeric_extra_libfixmatrix.md#method-capi_0200870c1a405c7c"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "numeric_extra:libfixmatrix"
+        revision := "2026-12-06"
+        adapterFile := "math.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/numeric_extra_libfixmatrix.lmx"
+        methodGuide := "help/numeric_extra_libfixmatrix.md#method-capi_0200870c1a405c7c"
     Brief:
-        []char: title "libfixmatrix: fixed-point dot product"
-        []char: summary "Small matrices, vectors and quaternions built on libfixmath Q16.16 values."
-        []char: operation "Take the dot product of vectors (1,2) and (3,4), obtaining 11 in Q16.16 encoding."
-        []char: nativeSymbol "v2d_dot"
-        []char: cDeclaration "fix16_t v2d_dot ( const v2d * a , const v2d * b )"
-        []char: nativeResult "fix16_t"
-        []char: resultModel "fix16_t"
-        []char: adapterResult "fix16_t"
-        []char: version "snapshot a8d583e4fe1f"
-        []char: license "MIT"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "libfixmatrix: fixed-point dot product"
+            summary := "Small matrices, vectors and quaternions built on libfixmath Q16.16 values."
+            operation := "Take the dot product of vectors (1,2) and (3,4), obtaining 11 in Q16.16 encoding."
+            nativeSymbol := "v2d_dot"
+            cDeclaration := "fix16_t v2d_dot ( const v2d * a , const v2d * b )"
+            nativeResult := "fix16_t"
+            resultModel := "fix16_t"
+            adapterResult := "fix16_t"
+            version := "snapshot a8d583e4fe1f"
+            license := "MIT"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "libfixmatrix — скалярное произведение"
-            []char: summary "Небольшие матрицы, векторы и кватернионы на значениях libfixmath Q16.16."
-            []char: operation "Скалярное произведение векторов (1,2) и (3,4) даёт 11 в формате Q16.16."
+            []char:
+                title := "libfixmatrix — скалярное произведение"
+                summary := "Небольшие матрицы, векторы и кватернионы на значениях libfixmath Q16.16."
+                operation := "Скалярное произведение векторов (1,2) и (3,4) даёт 11 в формате Q16.16."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-        []char: condition00 "Both vectors are borrowed and are unchanged by v2d_dot."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+            condition00 := "Both vectors are borrowed and are unchanged by v2d_dot."
     ---
     Fixture:
-        []char: entry "capi_0200870c1a405c7c"
-        []char: adapter "math\\linear\\v2d_dot"
-        []char: call "math\\linear\\v2d_dot"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_0200870c1a405c7c"
+            adapter := "math\\linear\\v2d_dot"
+            call := "math\\linear\\v2d_dot"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "a"
-            []char: meaning "A live v2d with x=65536 and y=131072 in raw fix16_t units."
+            []char:
+                name := "a"
+                meaning := "A live v2d with x=65536 and y=131072 in raw fix16_t units."
         argument01:
-            []char: name "b"
-            []char: meaning "A live v2d with x=196608 and y=262144 in raw fix16_t units."
+            []char:
+                name := "b"
+                meaning := "A live v2d with x=196608 and y=262144 in raw fix16_t units."
     ---
     Examples:
         usage:
-            const: @math\linear\libfixmatrix\v2d: a
-            const: @math\linear\libfixmatrix\v2d: b
+            const: @math\linear\libfixmatrix\v2d: a b
             return: math\linear\libfixmatrix\fix16_t
             run:
                 return: math\linear\v2d_dot(a b)
     ---
     Tests:
-        []char: file "numeric_extra_libfixmatrix.help.lm2"
-        []char: entry "C99Help_numeric_extra_libfixmatrix\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_numeric_extra_libfixmatrix\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "Take the dot product of vectors (1,2) and (3,4), obtaining 11 in Q16.16 encoding."
+        []char:
+            file := "numeric_extra_libfixmatrix.help.lm2"
+            entry := "C99Help_numeric_extra_libfixmatrix\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_numeric_extra_libfixmatrix\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "Take the dot product of vectors (1,2) and (3,4), obtaining 11 in Q16.16 encoding."
         behavior:
-            const: @math\linear\libfixmatrix\v2d: a
-            const: @math\linear\libfixmatrix\v2d: b
+            const: @math\linear\libfixmatrix\v2d: a b
             return: int
             check:
-                const: @math\linear\libfixmatrix\v2d: input00_00 a
-                const: @math\linear\libfixmatrix\v2d: input00_01 b
-                math\linear\libfixmatrix\fix16_t: actual00 C99Help_numeric_extra_libfixmatrix\Examples\usage\run(input00_00 input00_01)
+                const: @math\linear\libfixmatrix\v2d:
+                    input00_00 := a
+                    input00_01 := b
+                math\linear\libfixmatrix\fix16_t: actual00 := C99Help_numeric_extra_libfixmatrix\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (720896)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector2d.h"
-            int: line 24
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Pinned declaration for v2d_dot."
-            []char: sha256 "4b1621ff2350a18582f1a48b05d34b7004726f9ead37ab7bac2c5924dd1d1103"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector2d.h"
+            int: line := 24
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Pinned declaration for v2d_dot."
+                sha256 := "4b1621ff2350a18582f1a48b05d34b7004726f9ead37ab7bac2c5924dd1d1103"
         local001:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector2d.c"
-            int: line 41
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Computes fix16_add(fix16_mul(a.x,b.x),fix16_mul(a.y,b.y))."
-            []char: sha256 "11528ece1384e4843365a327a1bbf96be46cd9b3fbcbbad69050152f3fb550f6"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector2d.c"
+            int: line := 41
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Computes fix16_add(fix16_mul(a.x,b.x),fix16_mul(a.y,b.y))."
+                sha256 := "11528ece1384e4843365a327a1bbf96be46cd9b3fbcbbad69050152f3fb550f6"
         local002:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
-            int: line 37
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Provides the exact underlying scalar type, not an opaque object cast."
-            []char: sha256 "748f34b1a2c690d39dbb607d44a67ef1be5280af0363504c9cac59b067d35ec1"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            int: line := 37
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Provides the exact underlying scalar type, not an opaque object cast."
+                sha256 := "748f34b1a2c690d39dbb607d44a67ef1be5280af0363504c9cac59b067d35ec1"
         upstream000:
-            []char: url "https://codeload.github.com/PetteriAimonen/libfixmatrix/tar.gz/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://codeload.github.com/PetteriAimonen/libfixmatrix/tar.gz/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector2d.c"
-            int: line 41
-            []char: kind "c_source"
-            []char: symbol "v2d_dot"
-            []char: sha256 "11528ece1384e4843365a327a1bbf96be46cd9b3fbcbbad69050152f3fb550f6"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=en#line-41"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-41"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector2d.c"
+            int: line := 41
+            []char:
+                kind := "c_source"
+                symbol := "v2d_dot"
+                sha256 := "11528ece1384e4843365a327a1bbf96be46cd9b3fbcbbad69050152f3fb550f6"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=en#line-41"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-41"

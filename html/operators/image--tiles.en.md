@@ -10,8 +10,8 @@ Group: `image`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_stb.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L76410) | Image loading and processing, fonts, geometry and utility containers. |
-| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2282) | PNG processing and DEFLATE decompression. |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_stb.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L75765) | Image loading and processing, fonts, geometry and utility containers. |
+| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2304) | PNG processing and DEFLATE decompression. |
 
 <a id="purpose-tiles"></a>
 ## Tiles, voxels and connectivity
@@ -29,11 +29,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 | `pngs`, `png_count` | Source-image array and image count. |
 | `imgs_out` | Output placement descriptions; provide one entry per input image. |
 
-- [`image\cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2452)
+- [`image\cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2478)
 
   Constructs an atlas image in-memory. The atlas pixels are stored in the returned image. free the pixels when done with them. The user must provide an array of cp_atlas_image_t for the `imgs` param. `imgs` holds information about uv coordinates for an associated image in the `pngs` array. Output image has NULL pixels buffer in the event of errors.
 
-  **Call shape [`cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2452):**
+  **Call shape [`cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2478):**
 
   ```lm2
   image\cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input_png_count input_imgs_out)
@@ -46,8 +46,7 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   ```lm2
   ReadCpMakeAtlas:
-      int: atlasWidth
-      int: atlasHeight
+      int: atlasWidth atlasHeight
       const: @image\cute_png\cp_image_t: pngs
       int: png_count
       @image\cute_png\cp_atlas_image_t: imgs_out
@@ -58,9 +57,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   Calling `run` yields a `cp_image_t` value that another method of the same input type can receive.
 
-  **Implementation in header:** [cute_png.h:1706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1706) · [LMX adapter: image.lm2:2434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2434)
+  **Implementation in header:** [cute_png.h:1706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1706) · [LMX adapter: image.lm2:2461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2461)
 
-  Source: [cute_png.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-157) · [LMX adapter: image.lm2:2434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2434) · [cute_png.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-161) · [LMX adapter: image.lm2:2434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2434)
+  Source: [cute_png.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-157) · [LMX adapter: image.lm2:2461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2461) · [cute_png.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-161) · [LMX adapter: image.lm2:2461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2461)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_51dcaf983d581812).
 
@@ -77,29 +76,29 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 | `x`, `y`, `x1`, `y1`, `x2`, `y2` | Coordinates of one cell or the two cells being tested. |
 | `solid` | Whether an updated cell is solid. |
 
-- [`image\stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L77689)
+- [`image\stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L76991)
 
   get a unique id for the connected component this is in; it's not necessarily small, you'll need a hash table or something to remap it (or just use
 
-  **Call shape [`stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L77689):**
+  **Call shape [`stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L76991):**
 
   ```lm2
   image\stb\stbcc_get_unique_id(input_g input_x input_y)
   ```
 
-  **Implementation in header:** [stb_connected_components.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-297) · [LMX adapter: image.lm2:77678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77678)
+  **Implementation in header:** [stb_connected_components.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-297) · [LMX adapter: image.lm2:76981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76981)
 
-  Source: [stb_connected_components.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-133) · [LMX adapter: image.lm2:77678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77678) · [stb_connected_components.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-135) · [LMX adapter: image.lm2:77678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77678)
+  Source: [stb_connected_components.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-133) · [LMX adapter: image.lm2:76981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76981) · [stb_connected_components.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-135) · [LMX adapter: image.lm2:76981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76981)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9c40e5826bd2e1d6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L78848)
+- [`image\stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L78066)
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
-  **Call shape [`stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L78848):**
+  **Call shape [`stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L78066):**
 
   ```lm2
   image\stb\stbcc_grid_sizeof()
@@ -126,55 +125,55 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   </details>
 
-  **Implementation in header:** [stb_connected_components.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-583) · [LMX adapter: image.lm2:78842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78842)
+  **Implementation in header:** [stb_connected_components.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-583) · [LMX adapter: image.lm2:78060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78060)
 
-  Source: [stb_connected_components.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-95) · [LMX adapter: image.lm2:78842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78842) · [stb_connected_components.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-101) · [LMX adapter: image.lm2:78842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78842)
+  Source: [stb_connected_components.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-95) · [LMX adapter: image.lm2:78060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78060) · [stb_connected_components.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-101) · [LMX adapter: image.lm2:78060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78060)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f4f68748e9e2c5b4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L77740)
+- [`image\stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L77036)
 
   initialize the grid, value of map[] is 0 = traversable, non-0 is solid
 
-  **Call shape [`stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L77740):**
+  **Call shape [`stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L77036):**
 
   ```lm2
   image\stb\stbcc_init_grid(input_g input_map input_w input_h)
   ```
 
-  **Implementation in header:** [stb_connected_components.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-588) · [LMX adapter: image.lm2:77729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77729)
+  **Implementation in header:** [stb_connected_components.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-588) · [LMX adapter: image.lm2:77026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77026)
 
-  Source: [stb_connected_components.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-103) · [LMX adapter: image.lm2:77729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77729) · [stb_connected_components.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-104) · [LMX adapter: image.lm2:77729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77729)
+  Source: [stb_connected_components.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-103) · [LMX adapter: image.lm2:77026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77026) · [stb_connected_components.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-104) · [LMX adapter: image.lm2:77026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77026)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_467a2d02c0bdd49f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L77724)
+- [`image\stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L77021)
 
   query if two grid squares are reachable from each other
 
-  **Call shape [`stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L77724):**
+  **Call shape [`stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L77021):**
 
   ```lm2
   image\stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 input_y2)
   ```
 
-  **Implementation in header:** [stb_connected_components.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-273) · [LMX adapter: image.lm2:77710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77710)
+  **Implementation in header:** [stb_connected_components.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-273) · [LMX adapter: image.lm2:77010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77010)
 
-  Source: [stb_connected_components.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-116) · [LMX adapter: image.lm2:77710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77710) · [stb_connected_components.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-117) · [LMX adapter: image.lm2:77710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77710)
+  Source: [stb_connected_components.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-116) · [LMX adapter: image.lm2:77010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77010) · [stb_connected_components.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-117) · [LMX adapter: image.lm2:77010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77010)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_10bfab31d13a94a6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L78969)
+- [`image\stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L78187)
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
-  **Call shape [`stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L78969):**
+  **Call shape [`stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L78187):**
 
   ```lm2
   image\stb\stbcc_update_batch_begin(input_g)
@@ -190,35 +189,35 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   </details>
 
-  **Implementation in header:** [stb_connected_components.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-570) · [LMX adapter: image.lm2:78964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78964)
+  **Implementation in header:** [stb_connected_components.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-570) · [LMX adapter: image.lm2:78182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78182)
 
-  Source: [stb_connected_components.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-120) · [LMX adapter: image.lm2:78964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78964) · [stb_connected_components.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-127) · [LMX adapter: image.lm2:78964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78964)
+  Source: [stb_connected_components.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-120) · [LMX adapter: image.lm2:78182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78182) · [stb_connected_components.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-127) · [LMX adapter: image.lm2:78182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78182)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_487151b028e10e0b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L78974)
+- [`image\stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L78192)
 
-  **Call shape [`stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L78974):**
+  **Call shape [`stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L78192):**
 
   ```lm2
   image\stb\stbcc_update_batch_end(input_g)
   ```
 
-  **Implementation in header:** [stb_connected_components.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-576) · [LMX adapter: image.lm2:78964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78964)
+  **Implementation in header:** [stb_connected_components.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-576) · [LMX adapter: image.lm2:78182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78182)
 
-  Source: [stb_connected_components.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-128) · [LMX adapter: image.lm2:78964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78964) · [stb_connected_components.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-128) · [LMX adapter: image.lm2:78964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78964)
+  Source: [stb_connected_components.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-128) · [LMX adapter: image.lm2:78182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78182) · [stb_connected_components.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-128) · [LMX adapter: image.lm2:78182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78182)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_bec6d8d551a229a3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L77705)
+- [`image\stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L77005)
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
-  **Call shape [`stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L77705):**
+  **Call shape [`stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L77005):**
 
   ```lm2
   image\stb\stbcc_update_grid(input_g input_x input_y input_solid)
@@ -234,27 +233,27 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   </details>
 
-  **Implementation in header:** [stb_connected_components.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-529) · [LMX adapter: image.lm2:77694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77694)
+  **Implementation in header:** [stb_connected_components.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-529) · [LMX adapter: image.lm2:76996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76996)
 
-  Source: [stb_connected_components.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-107) · [LMX adapter: image.lm2:77694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77694) · [stb_connected_components.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-114) · [LMX adapter: image.lm2:77694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77694)
+  Source: [stb_connected_components.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-107) · [LMX adapter: image.lm2:76996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76996) · [stb_connected_components.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-114) · [LMX adapter: image.lm2:76996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76996)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_becf28a738447ad2).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L77674)
+- [`image\stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L76977)
 
   query the grid data structure for whether a given square is open or not
 
-  **Call shape [`stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L77674):**
+  **Call shape [`stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L76977):**
 
   ```lm2
   image\stb\stbcc_query_grid_open(input_g input_x input_y)
   ```
 
-  **Implementation in header:** [stb_connected_components.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-292) · [LMX adapter: image.lm2:77664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77664)
+  **Implementation in header:** [stb_connected_components.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-292) · [LMX adapter: image.lm2:76968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76968)
 
-  Source: [stb_connected_components.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-130) · [LMX adapter: image.lm2:77664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77664) · [stb_connected_components.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-131) · [LMX adapter: image.lm2:77664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77664)
+  Source: [stb_connected_components.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-130) · [LMX adapter: image.lm2:76968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76968) · [stb_connected_components.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-131) · [LMX adapter: image.lm2:76968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76968)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f782f266dbbe23e2).
 
@@ -271,83 +270,83 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 | `data`, `pixels`, `w`, `h`, `stride_in_bytes` | Pixel data, image dimensions and byte row stride. |
 | `weighting` | Weights used to select tile variants. |
 
-- [`image\stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L77817)
+- [`image\stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L77106)
 
   build a tileset from an image that conforms to a template created by this library. (you allocate storage for stbhw_tileset and function fills it out; memory for individual tiles are malloc()ed). returns non-zero on success, 0 on error
 
-  **Call shape [`stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L77817):**
+  **Call shape [`stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L77106):**
 
   ```lm2
   image\stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_bytes input_w input_h)
   ```
 
-  **Implementation in header:** [stb_herringbone_wang_tile.h:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-882) · [LMX adapter: image.lm2:77801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77801)
+  **Implementation in header:** [stb_herringbone_wang_tile.h:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-882) · [LMX adapter: image.lm2:77092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77092)
 
-  Source: [stb_herringbone_wang_tile.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-179) · [LMX adapter: image.lm2:77801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77801) · [stb_herringbone_wang_tile.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-183) · [LMX adapter: image.lm2:77801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77801)
+  Source: [stb_herringbone_wang_tile.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-179) · [LMX adapter: image.lm2:77092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77092) · [stb_herringbone_wang_tile.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-183) · [LMX adapter: image.lm2:77092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77092)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1a428404bb9918e3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L78984)
+- [`image\stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L78202)
 
   free a tileset built by stbhw_build_tileset_from_image
 
-  **Call shape [`stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L78984):**
+  **Call shape [`stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L78202):**
 
   ```lm2
   image\stb\stbhw_free_tileset(input_ts)
   ```
 
-  **Implementation in header:** [stb_herringbone_wang_tile.h:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-950) · [LMX adapter: image.lm2:78979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78979)
+  **Implementation in header:** [stb_herringbone_wang_tile.h:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-950) · [LMX adapter: image.lm2:78197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78197)
 
-  Source: [stb_herringbone_wang_tile.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-186) · [LMX adapter: image.lm2:78979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78979) · [stb_herringbone_wang_tile.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-187) · [LMX adapter: image.lm2:78979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78979)
+  Source: [stb_herringbone_wang_tile.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-186) · [LMX adapter: image.lm2:78197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78197) · [stb_herringbone_wang_tile.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-187) · [LMX adapter: image.lm2:78197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78197)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_88cde5c564e536f0).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L77796)
+- [`image\stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L77087)
 
   generate a map that is w * h pixels (3-bytes each) returns non-zero on success, 0 on error not thread-safe (uses a global data structure to avoid memory management) weighting should be NULL, as non-NULL weighting is currently untested
 
-  **Call shape [`stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L77796):**
+  **Call shape [`stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L77087):**
 
   ```lm2
   image\stb\stbhw_generate_image(input_ts input_weighting input_pixels input_stride_in_bytes input_w input_h)
   ```
 
-  **Implementation in header:** [stb_herringbone_wang_tile.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-702) · [LMX adapter: image.lm2:77778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77778)
+  **Implementation in header:** [stb_herringbone_wang_tile.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-702) · [LMX adapter: image.lm2:77071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77071)
 
-  Source: [stb_herringbone_wang_tile.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-189) · [LMX adapter: image.lm2:77778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77778) · [stb_herringbone_wang_tile.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-193) · [LMX adapter: image.lm2:77778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77778)
+  Source: [stb_herringbone_wang_tile.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-189) · [LMX adapter: image.lm2:77071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77071) · [stb_herringbone_wang_tile.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-193) · [LMX adapter: image.lm2:77071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77071)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8db19f06df79f425).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L78811)
+- [`image\stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L78029)
 
   returns description of last error produced by any function (not thread-safe)
 
-  **Call shape [`stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L78811):**
+  **Call shape [`stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L78029):**
 
   ```lm2
   image\stb\stbhw_get_last_error()
   ```
 
-  **Implementation in header:** [stb_herringbone_wang_tile.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-357) · [LMX adapter: image.lm2:78805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78805)
+  **Implementation in header:** [stb_herringbone_wang_tile.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-357) · [LMX adapter: image.lm2:78023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78023)
 
-  Source: [stb_herringbone_wang_tile.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-176) · [LMX adapter: image.lm2:78805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78805) · [stb_herringbone_wang_tile.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-177) · [LMX adapter: image.lm2:78805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78805)
+  Source: [stb_herringbone_wang_tile.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-176) · [LMX adapter: image.lm2:78023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78023) · [stb_herringbone_wang_tile.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-177) · [LMX adapter: image.lm2:78023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78023)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_cacd7946fdd106cd).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L77754)
+- [`image\stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L77049)
 
   computes the size needed for the template image
 
-  **Call shape [`stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L77754):**
+  **Call shape [`stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L77049):**
 
   ```lm2
   image\stb\stbhw_get_template_size(input_c input_w input_h)
@@ -366,27 +365,27 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-  **Implementation in header:** [stb_herringbone_wang_tile.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-487) · [LMX adapter: image.lm2:77745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77745)
+  **Implementation in header:** [stb_herringbone_wang_tile.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-487) · [LMX adapter: image.lm2:77041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77041)
 
-  Source: [stb_herringbone_wang_tile.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-247) · [LMX adapter: image.lm2:77745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77745) · [stb_herringbone_wang_tile.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-248) · [LMX adapter: image.lm2:77745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77745)
+  Source: [stb_herringbone_wang_tile.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-247) · [LMX adapter: image.lm2:77041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77041) · [stb_herringbone_wang_tile.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-248) · [LMX adapter: image.lm2:77041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77041)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_0853a51ca9ccf512).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L77773)
+- [`image\stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L77066)
 
   generates a template image, assuming data is 3*w*h bytes long, RGB format
 
-  **Call shape [`stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L77773):**
+  **Call shape [`stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L77066):**
 
   ```lm2
   image\stb\stbhw_make_template(input_c input_data input_w input_h input_stride_in_bytes)
   ```
 
-  **Implementation in header:** [stb_herringbone_wang_tile.h:1184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-1184) · [LMX adapter: image.lm2:77759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77759)
+  **Implementation in header:** [stb_herringbone_wang_tile.h:1184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-1184) · [LMX adapter: image.lm2:77054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77054)
 
-  Source: [stb_herringbone_wang_tile.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-250) · [LMX adapter: image.lm2:77759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77759) · [stb_herringbone_wang_tile.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-251) · [LMX adapter: image.lm2:77759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77759)
+  Source: [stb_herringbone_wang_tile.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-250) · [LMX adapter: image.lm2:77054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77054) · [stb_herringbone_wang_tile.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=en#line-251) · [LMX adapter: image.lm2:77054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77054)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_d6e525df10f9f125).
 
@@ -406,11 +405,11 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 | `x_stride_in_elements`, `y_stride_in_elements` | Input-grid strides along the axes in elements. |
 | `transform` | Output mesh transform and required-uniform description. |
 
-- [`image\stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L79013)
+- [`image\stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L78231)
 
   Call this to set the buffer into which stbvox will write the mesh it creates. It can build more than one mesh in parallel (distinguished by the 'mesh' parameter), and each mesh can be made up of more than one buffer (distinguished by the 'slot' parameter).
 
-  **Call shape [`stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L79013):**
+  **Call shape [`stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L78231):**
 
   ```lm2
   image\stb\stbvox_get_buffer_count(input_mm)
@@ -440,19 +439,19 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   </details>
 
-  **Implementation in header:** [stb_voxel_render.h:3532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3532) · [LMX adapter: image.lm2:79005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79005)
+  **Implementation in header:** [stb_voxel_render.h:3532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3532) · [LMX adapter: image.lm2:78223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78223)
 
-  Source: [stb_voxel_render.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-364) · [LMX adapter: image.lm2:79005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79005) · [stb_voxel_render.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-388) · [LMX adapter: image.lm2:79005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79005)
+  Source: [stb_voxel_render.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-364) · [LMX adapter: image.lm2:78223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78223) · [stb_voxel_render.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-388) · [LMX adapter: image.lm2:78223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78223)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_c23a3aa620f90f15).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L78637)
+- [`image\stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L77866)
 
   Returns the number of buffers needed per mesh as described above.
 
-  **Call shape [`stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L78637):**
+  **Call shape [`stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L77866):**
 
   ```lm2
   image\stb\stbvox_get_buffer_size_per_quad(input_mm input_slot)
@@ -474,55 +473,55 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   Calling `run` yields a `STBVXDEC_int` value that another method of the same input type can receive.
 
-  **Implementation in header:** [stb_voxel_render.h:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3538) · [LMX adapter: image.lm2:78629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78629)
+  **Implementation in header:** [stb_voxel_render.h:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3538) · [LMX adapter: image.lm2:77858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77858)
 
-  Source: [stb_voxel_render.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-389) · [LMX adapter: image.lm2:78629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78629) · [stb_voxel_render.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-391) · [LMX adapter: image.lm2:78629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78629)
+  Source: [stb_voxel_render.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-389) · [LMX adapter: image.lm2:77858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77858) · [stb_voxel_render.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-391) · [LMX adapter: image.lm2:77858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77858)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_cad5b81aac518059).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L78825)
+- [`image\stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L78043)
 
   Returns the (currently GLSL-only) vertex shader.
 
-  **Call shape [`stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L78825):**
+  **Call shape [`stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L78043):**
 
   ```lm2
   image\stb\stbvox_get_fragment_shader()
   ```
 
-  **Implementation in header:** [stb_voxel_render.h:1976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-1976) · [LMX adapter: image.lm2:78819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78819)
+  **Implementation in header:** [stb_voxel_render.h:1976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-1976) · [LMX adapter: image.lm2:78037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78037)
 
-  Source: [stb_voxel_render.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-517) · [LMX adapter: image.lm2:78819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78819) · [stb_voxel_render.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-519) · [LMX adapter: image.lm2:78819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78819)
+  Source: [stb_voxel_render.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-517) · [LMX adapter: image.lm2:78037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78037) · [stb_voxel_render.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-519) · [LMX adapter: image.lm2:78037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78037)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9323da8a4d91dc5f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L79051)
+- [`image\stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L78269)
 
   Selects which mesh the mesher will output to (see previous function) if the input doesn't specify a per-voxel selector. (I doubt this is useful, but it's here just in case.)
 
-  **Call shape [`stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L79051):**
+  **Call shape [`stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L78269):**
 
   ```lm2
   image\stb\stbvox_get_input_description(input_mm)
   ```
 
-  **Implementation in header:** [stb_voxel_render.h:3577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3577) · [LMX adapter: image.lm2:79044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79044)
+  **Implementation in header:** [stb_voxel_render.h:3577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3577) · [LMX adapter: image.lm2:78262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78262)
 
-  Source: [stb_voxel_render.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-398) · [LMX adapter: image.lm2:79044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79044) · [stb_voxel_render.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-402) · [LMX adapter: image.lm2:79044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79044)
+  Source: [stb_voxel_render.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-398) · [LMX adapter: image.lm2:78262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78262) · [stb_voxel_render.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-402) · [LMX adapter: image.lm2:78262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_47a5add2bf4f4318).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L78611)
+- [`image\stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L77840)
 
   Call this function to create mesh data for the currently configured set of input data. This appends to the currently configured mesh output buffer. Returns 1 on success. If there is not enough room in the buffer, it outputs as much as it can, and returns 0; you need to switch output buffers (either by calling stbvox_set_buffer to set new buffers, or by copying the data out and calling stbvox_reset_buffers), and then call this function again without changing any of the input parameters.
 
-  **Call shape [`stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L78611):**
+  **Call shape [`stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L77840):**
 
   ```lm2
   image\stb\stbvox_get_quad_count(input_mm input_mesh)
@@ -542,53 +541,53 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   </details>
 
-  **Implementation in header:** [stb_voxel_render.h:3572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3572) · [LMX adapter: image.lm2:78600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78600)
+  **Implementation in header:** [stb_voxel_render.h:3572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3572) · [LMX adapter: image.lm2:77829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77829)
 
-  Source: [stb_voxel_render.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-447) · [LMX adapter: image.lm2:78600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78600) · [stb_voxel_render.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-464) · [LMX adapter: image.lm2:78600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78600)
+  Source: [stb_voxel_render.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-447) · [LMX adapter: image.lm2:77829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77829) · [stb_voxel_render.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-464) · [LMX adapter: image.lm2:77829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77829)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_894c56fd76f583d9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L78595)
+- [`image\stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L77824)
 
   Returns the bounds for the mesh in global coordinates. Use this for e.g. frustum culling the mesh. @BUG: this just uses the values from stbvox_set_input_range(), so if you build by appending multiple values, this will be wrong, and you need to set stbvox_set_input_range() to the full size. Someday this will switch to tracking the actual bounds of the *mesh*, though.
 
-  **Call shape [`stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L78595):**
+  **Call shape [`stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L77824):**
 
   ```lm2
   image\stb\stbvox_get_transform(input_mm input_transform)
   ```
 
-  **Implementation in header:** [stb_voxel_render.h:3599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3599) · [LMX adapter: image.lm2:78584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78584)
+  **Implementation in header:** [stb_voxel_render.h:3599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3599) · [LMX adapter: image.lm2:77813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77813)
 
-  Source: [stb_voxel_render.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-485) · [LMX adapter: image.lm2:78584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78584) · [stb_voxel_render.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-492) · [LMX adapter: image.lm2:78584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78584)
+  Source: [stb_voxel_render.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-485) · [LMX adapter: image.lm2:77813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77813) · [stb_voxel_render.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-492) · [LMX adapter: image.lm2:77813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77813)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_33173954bd4faaad).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L78729)
+- [`image\stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L77949)
 
-  **Call shape [`stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L78729):**
+  **Call shape [`stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L77949):**
 
   ```lm2
   image\stb\stbvox_get_uniform_info(input_info input_uniform)
   ```
 
-  **Implementation in header:** [stb_voxel_render.h:2007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-2007) · [LMX adapter: image.lm2:78722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78722)
+  **Implementation in header:** [stb_voxel_render.h:2007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-2007) · [LMX adapter: image.lm2:77942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77942)
 
-  Source: [stb_voxel_render.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-532) · [LMX adapter: image.lm2:78722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78722) · [stb_voxel_render.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-532) · [LMX adapter: image.lm2:78722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78722)
+  Source: [stb_voxel_render.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-532) · [LMX adapter: image.lm2:77942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77942) · [stb_voxel_render.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-532) · [LMX adapter: image.lm2:77942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77942)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4e6ed1e86da81520).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L78839)
+- [`image\stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L78057)
 
   Call this function if you're done with the current output buffer but want to reuse it (e.g. you're done appending with stbvox_make_mesh and you've copied the data out to your graphics API so can reuse the buffer).
 
-  **Call shape [`stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L78839):**
+  **Call shape [`stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L78057):**
 
   ```lm2
   image\stb\stbvox_get_vertex_shader()
@@ -603,19 +602,19 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   </details>
 
-  **Implementation in header:** [stb_voxel_render.h:1971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-1971) · [LMX adapter: image.lm2:78819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78819)
+  **Implementation in header:** [stb_voxel_render.h:1971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-1971) · [LMX adapter: image.lm2:78037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78037)
 
-  Source: [stb_voxel_render.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-506) · [LMX adapter: image.lm2:78819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78819) · [stb_voxel_render.h:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-516) · [LMX adapter: image.lm2:78819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78819)
+  Source: [stb_voxel_render.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-506) · [LMX adapter: image.lm2:78037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78037) · [stb_voxel_render.h:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-516) · [LMX adapter: image.lm2:78037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78037)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f74867018c1588ee).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L79031)
+- [`image\stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L78249)
 
   ///////////////////////////////////////////////////////////////////////////
 
-  **Call shape [`stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L79031):**
+  **Call shape [`stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L78249):**
 
   ```lm2
   image\stb\stbvox_init_mesh_maker(input_mm)
@@ -733,19 +732,19 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   </details>
 
-  **Implementation in header:** [stb_voxel_render.h:3523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3523) · [LMX adapter: image.lm2:79025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79025)
+  **Implementation in header:** [stb_voxel_render.h:3523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3523) · [LMX adapter: image.lm2:78243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78243)
 
-  Source: [stb_voxel_render.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-247) · [LMX adapter: image.lm2:79025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79025) · [stb_voxel_render.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-358) · [LMX adapter: image.lm2:79025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79025)
+  Source: [stb_voxel_render.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-247) · [LMX adapter: image.lm2:78243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78243) · [stb_voxel_render.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-358) · [LMX adapter: image.lm2:78243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78243)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_96928e739589ca31).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L79021)
+- [`image\stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L78239)
 
   This sets the range of values in the 3D array for the voxels that the mesh generator will convert. The lower values are inclusive, the higher values are exclusive, so (0,0,0) to (16,16,16) generates mesh data associated with voxels up to (15,15,15) but no higher.
 
-  **Call shape [`stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L79021):**
+  **Call shape [`stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L78239):**
 
   ```lm2
   image\stb\stbvox_make_mesh(input_mm)
@@ -781,19 +780,19 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   </details>
 
-  **Implementation in header:** [stb_voxel_render.h:3492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3492) · [LMX adapter: image.lm2:79005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79005)
+  **Implementation in header:** [stb_voxel_render.h:3492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3492) · [LMX adapter: image.lm2:78223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78223)
 
-  Source: [stb_voxel_render.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-416) · [LMX adapter: image.lm2:79005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79005) · [stb_voxel_render.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-446) · [LMX adapter: image.lm2:79005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79005)
+  Source: [stb_voxel_render.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-416) · [LMX adapter: image.lm2:78223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78223) · [stb_voxel_render.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-446) · [LMX adapter: image.lm2:78223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78223)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_48c07bffc0480c33).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L79040)
+- [`image\stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L78258)
 
   Returns the 'transform' data for the shader uniforms.
 
-  **Call shape [`stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L79040):**
+  **Call shape [`stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L78258):**
 
   ```lm2
   image\stb\stbvox_reset_buffers(input_mm)
@@ -806,73 +805,73 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   </details>
 
-  **Implementation in header:** [stb_voxel_render.h:3543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3543) · [LMX adapter: image.lm2:79025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79025)
+  **Implementation in header:** [stb_voxel_render.h:3543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3543) · [LMX adapter: image.lm2:78243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78243)
 
-  Source: [stb_voxel_render.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-493) · [LMX adapter: image.lm2:79025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79025) · [stb_voxel_render.h:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-505) · [LMX adapter: image.lm2:79025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79025)
+  Source: [stb_voxel_render.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-493) · [LMX adapter: image.lm2:78243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78243) · [stb_voxel_render.h:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-505) · [LMX adapter: image.lm2:78243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78243)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_352cb68408eab05c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L78717)
+- [`image\stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L77937)
 
   Call this function to initialize a mesh-maker context structure used to build meshes. You should have one context per thread that's building meshes.
 
-  **Call shape [`stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L78717):**
+  **Call shape [`stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L77937):**
 
   ```lm2
   image\stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_len)
   ```
 
-  **Implementation in header:** [stb_voxel_render.h:3552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3552) · [LMX adapter: image.lm2:78702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78702)
+  **Implementation in header:** [stb_voxel_render.h:3552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3552) · [LMX adapter: image.lm2:77923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77923)
 
-  Source: [stb_voxel_render.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-359) · [LMX adapter: image.lm2:78702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78702) · [stb_voxel_render.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-363) · [LMX adapter: image.lm2:78702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78702)
+  Source: [stb_voxel_render.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-359) · [LMX adapter: image.lm2:77923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77923) · [stb_voxel_render.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-363) · [LMX adapter: image.lm2:77923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77923)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1ff5891f545ded51).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L78625)
+- [`image\stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L77854)
 
   Returns how much of a given buffer will get used per quad. This allows you to choose correct relative sizes for each buffer, although the values are fixed based on the configuration you've selected at compile time, and the details are described in stbvox_set_buffer.
 
-  **Call shape [`stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L78625):**
+  **Call shape [`stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L77854):**
 
   ```lm2
   image\stb\stbvox_set_default_mesh(input_mm input_mesh)
   ```
 
-  **Implementation in header:** [stb_voxel_render.h:3567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3567) · [LMX adapter: image.lm2:78615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78615)
+  **Implementation in header:** [stb_voxel_render.h:3567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3567) · [LMX adapter: image.lm2:77844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77844)
 
-  Source: [stb_voxel_render.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-392) · [LMX adapter: image.lm2:78615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78615) · [stb_voxel_render.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-397) · [LMX adapter: image.lm2:78615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78615)
+  Source: [stb_voxel_render.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-392) · [LMX adapter: image.lm2:77844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77844) · [stb_voxel_render.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-397) · [LMX adapter: image.lm2:77844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77844)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_e807f3f0c7e7629b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L78697)
+- [`image\stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L77918)
 
   This sets the stride between successive elements of the 3D arrays in the stbvox_input_description. Z values are always stored consecutively. (The preferred coordinate system for stbvox is X right, Y forwards, Z up.)
 
-  **Call shape [`stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L78697):**
+  **Call shape [`stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L77918):**
 
   ```lm2
   image\stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 input_y1 input_z1)
   ```
 
-  **Implementation in header:** [stb_voxel_render.h:3582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3582) · [LMX adapter: image.lm2:78678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78678)
+  **Implementation in header:** [stb_voxel_render.h:3582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3582) · [LMX adapter: image.lm2:77904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77904)
 
-  Source: [stb_voxel_render.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-411) · [LMX adapter: image.lm2:78678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78678) · [stb_voxel_render.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-415) · [LMX adapter: image.lm2:78678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78678)
+  Source: [stb_voxel_render.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-411) · [LMX adapter: image.lm2:77904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77904) · [stb_voxel_render.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-415) · [LMX adapter: image.lm2:77904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77904)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8bb6498540afc200).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L78654)
+- [`image\stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L77882)
 
   This function call returns a pointer to the stbvox_input_description part of stbvox_mesh_maker (which you should otherwise treat as opaque). You zero this structure, then fill out the relevant pointers to the data describing your voxel object/world.
 
-  **Call shape [`stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L78654):**
+  **Call shape [`stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L77882):**
 
   ```lm2
   image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_stride_in_elements)
@@ -885,19 +884,19 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   </details>
 
-  **Implementation in header:** [stb_voxel_render.h:3636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3636) · [LMX adapter: image.lm2:78642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78642)
+  **Implementation in header:** [stb_voxel_render.h:3636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3636) · [LMX adapter: image.lm2:77871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77871)
 
-  Source: [stb_voxel_render.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-403) · [LMX adapter: image.lm2:78642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78642) · [stb_voxel_render.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-410) · [LMX adapter: image.lm2:78642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78642)
+  Source: [stb_voxel_render.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-403) · [LMX adapter: image.lm2:77871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77871) · [stb_voxel_render.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-410) · [LMX adapter: image.lm2:77871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77871)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_5f1ff31e3abe52cd).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L78673)
+- [`image\stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L77899)
 
   Returns the number of quads in the mesh currently generated by mm. This is the sum of all consecutive stbvox_make_mesh runs appending to the same buffer. 'mesh' distinguishes between the multiple user meshes available via 'selector' or stbvox_set_default_mesh.
 
-  **Call shape [`stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L78673):**
+  **Call shape [`stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L77899):**
 
   ```lm2
   image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
@@ -918,9 +917,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   </details>
 
-  **Implementation in header:** [stb_voxel_render.h:3629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3629) · [LMX adapter: image.lm2:78659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78659)
+  **Implementation in header:** [stb_voxel_render.h:3629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3629) · [LMX adapter: image.lm2:77887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77887)
 
-  Source: [stb_voxel_render.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-465) · [LMX adapter: image.lm2:78659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78659) · [stb_voxel_render.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-480) · [LMX adapter: image.lm2:78659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78659)
+  Source: [stb_voxel_render.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-465) · [LMX adapter: image.lm2:77887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77887) · [stb_voxel_render.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-480) · [LMX adapter: image.lm2:77887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77887)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_7a680001d3816fa5).
 
@@ -939,45 +938,45 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 | `x0`, `y0`, `x1`, `y1`, `xoffset`, `yoffset`, `xscale`, `yscale`, `spacing_x`, `spacing_y`, `palette_spacing_x`, `palette_spacing_y` | Display region, offsets, scale and tile spacing in the map and palette. |
 | `time_in_seconds_since_last_frame` | Elapsed seconds since the previous frame. |
 
-- [`image\stbte_action`](../../docs/core_catalog/bindings/image.lm2#L78306)
+- [`image\stbte_action`](../../docs/core_catalog/bindings/image.lm2#L77561)
 
-  **Call shape [`stbte_action`](../../docs/core_catalog/bindings/image.lm2#L78306):**
+  **Call shape [`stbte_action`](../../docs/core_catalog/bindings/image.lm2#L77561):**
 
   ```lm2
   image\stb\stbte_action(input_tm input_act)
   ```
 
-  **Implementation in header:** [stb_tilemap_editor.h:4083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4083) · [LMX adapter: image.lm2:78300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78300)
+  **Implementation in header:** [stb_tilemap_editor.h:4083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4083) · [LMX adapter: image.lm2:77555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77555)
 
-  Source: [stb_tilemap_editor.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-438) · [LMX adapter: image.lm2:78300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78300) · [stb_tilemap_editor.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-438) · [LMX adapter: image.lm2:78300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78300)
+  Source: [stb_tilemap_editor.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-438) · [LMX adapter: image.lm2:77555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77555) · [stb_tilemap_editor.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-438) · [LMX adapter: image.lm2:77555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77555)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_715d3351c35f2904).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L78994)
+- [`image\stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L78212)
 
   set the dimensions of the level, overrides previous stbte_create_map() values or anything the user has changed
 
-  **Call shape [`stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L78994):**
+  **Call shape [`stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L78212):**
 
   ```lm2
   image\stb\stbte_clear_map(input_tm)
   ```
 
-  **Implementation in header:** [stb_tilemap_editor.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1213) · [LMX adapter: image.lm2:78989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78989)
+  **Implementation in header:** [stb_tilemap_editor.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1213) · [LMX adapter: image.lm2:78207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78207)
 
-  Source: [stb_tilemap_editor.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-467) · [LMX adapter: image.lm2:78989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78989) · [stb_tilemap_editor.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-470) · [LMX adapter: image.lm2:78989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78989)
+  Source: [stb_tilemap_editor.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-467) · [LMX adapter: image.lm2:78207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78207) · [stb_tilemap_editor.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-470) · [LMX adapter: image.lm2:78207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78207)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_dabac9fe3dccbdce).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L76647)
+- [`image\stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L76016)
 
   /////
 
-  **Call shape [`stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L76647):**
+  **Call shape [`stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L76016):**
 
   ```lm2
   image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacing_x input_spacing_y input_max_tiles)
@@ -990,19 +989,19 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   </details>
 
-  **Implementation in header:** [stb_tilemap_editor.h:1007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1007) · [LMX adapter: image.lm2:76631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76631)
+  **Implementation in header:** [stb_tilemap_editor.h:1007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1007) · [LMX adapter: image.lm2:76005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76005)
 
-  Source: [stb_tilemap_editor.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-362) · [LMX adapter: image.lm2:76631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76631) · [stb_tilemap_editor.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-367) · [LMX adapter: image.lm2:76631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76631)
+  Source: [stb_tilemap_editor.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-362) · [LMX adapter: image.lm2:76005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76005) · [stb_tilemap_editor.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-367) · [LMX adapter: image.lm2:76005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76005)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_511292a4e83e5d18).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L78565)
+- [`image\stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L77794)
 
   create an editable tilemap map_x : dimensions of map horizontally (user can change this in editor), <= STBTE_MAX_TILEMAP_X map_y : dimensions of map vertically (user can change this in editor) <= STBTE_MAX_TILEMAP_Y map_layers : number of layers to use (fixed), <= STBTE_MAX_LAYERS spacing_x : initial horizontal distance between left edges of map tiles in stb_tilemap_editor pixels spacing_y : initial vertical distance between top edges of map tiles in stb_tilemap_editor pixels max_tiles : maximum number of tiles that can defined
 
-  **Call shape [`stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L78565):**
+  **Call shape [`stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L77794):**
 
   ```lm2
   image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
@@ -1015,19 +1014,19 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   </details>
 
-  **Implementation in header:** [stb_tilemap_editor.h:1102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1102) · [LMX adapter: image.lm2:78551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78551)
+  **Implementation in header:** [stb_tilemap_editor.h:1102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1102) · [LMX adapter: image.lm2:77780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77780)
 
-  Source: [stb_tilemap_editor.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-368) · [LMX adapter: image.lm2:78551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78551) · [stb_tilemap_editor.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-378) · [LMX adapter: image.lm2:78551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78551)
+  Source: [stb_tilemap_editor.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-368) · [LMX adapter: image.lm2:77780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77780) · [stb_tilemap_editor.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-378) · [LMX adapter: image.lm2:77780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77780)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4fb3a4259d2c5406).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L79000)
+- [`image\stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L78218)
 
   call this once to set the size; if you resize, call it again
 
-  **Call shape [`stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L79000):**
+  **Call shape [`stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L78218):**
 
   ```lm2
   image\stb\stbte_draw(input_tm)
@@ -1042,19 +1041,19 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   </details>
 
-  **Implementation in header:** [stb_tilemap_editor.h:4053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4053) · [LMX adapter: image.lm2:78989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78989)
+  **Implementation in header:** [stb_tilemap_editor.h:4053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4053) · [LMX adapter: image.lm2:78207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78207)
 
-  Source: [stb_tilemap_editor.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-388) · [LMX adapter: image.lm2:78989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78989) · [stb_tilemap_editor.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-396) · [LMX adapter: image.lm2:78989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78989)
+  Source: [stb_tilemap_editor.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-388) · [LMX adapter: image.lm2:78207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78207) · [stb_tilemap_editor.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-396) · [LMX adapter: image.lm2:78207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78207)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_806236b1268dae8d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L78534)
+- [`image\stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L77763)
 
   /////////////
 
-  **Call shape [`stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L78534):**
+  **Call shape [`stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L77763):**
 
   ```lm2
   image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
@@ -1072,107 +1071,107 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   </details>
 
-  **Implementation in header:** [stb_tilemap_editor.h:1135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1135) · [LMX adapter: image.lm2:78525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78525)
+  **Implementation in header:** [stb_tilemap_editor.h:1135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1135) · [LMX adapter: image.lm2:77755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77755)
 
-  Source: [stb_tilemap_editor.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-440) · [LMX adapter: image.lm2:78525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78525) · [stb_tilemap_editor.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-451) · [LMX adapter: image.lm2:78525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78525)
+  Source: [stb_tilemap_editor.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-440) · [LMX adapter: image.lm2:77755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77755) · [stb_tilemap_editor.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-451) · [LMX adapter: image.lm2:77755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77755)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a7605ed409c7cf0d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L78520)
+- [`image\stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L77750)
 
   get the property array associated with the tile at x,y. this is an array of floats that is STBTE_MAX_PROPERTIES in length; you have to interpret the slots according to the semantics you've chosen
 
-  **Call shape [`stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L78520):**
+  **Call shape [`stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L77750):**
 
   ```lm2
   image\stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
   ```
 
-  **Implementation in header:** [stb_tilemap_editor.h:1157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1157) · [LMX adapter: image.lm2:78506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78506)
+  **Implementation in header:** [stb_tilemap_editor.h:1157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1157) · [LMX adapter: image.lm2:77738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77738)
 
-  Source: [stb_tilemap_editor.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-459) · [LMX adapter: image.lm2:78506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78506) · [stb_tilemap_editor.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-463) · [LMX adapter: image.lm2:78506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78506)
+  Source: [stb_tilemap_editor.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-459) · [LMX adapter: image.lm2:77738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77738) · [stb_tilemap_editor.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-463) · [LMX adapter: image.lm2:77738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77738)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_af3317934b98a7f6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L78362)
+- [`image\stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L77615)
 
   returns an array of shorts that is 'map_layers' in length. each short is either one of the tile_id values from define_tile, or STBTE_EMPTY.
 
-  **Call shape [`stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L78362):**
+  **Call shape [`stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L77615):**
 
   ```lm2
   image\stb\stbte_get_properties(input_tm input_x input_y)
   ```
 
-  **Implementation in header:** [stb_tilemap_editor.h:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1149) · [LMX adapter: image.lm2:78351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78351)
+  **Implementation in header:** [stb_tilemap_editor.h:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1149) · [LMX adapter: image.lm2:77605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77605)
 
-  Source: [stb_tilemap_editor.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-455) · [LMX adapter: image.lm2:78351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78351) · [stb_tilemap_editor.h:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-458) · [LMX adapter: image.lm2:78351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78351)
+  Source: [stb_tilemap_editor.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-455) · [LMX adapter: image.lm2:77605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77605) · [stb_tilemap_editor.h:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-458) · [LMX adapter: image.lm2:77605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77605)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4a0d48d8520c0ff9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L78376)
+- [`image\stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L77628)
 
   get the dimensions of the level, since the user can change them
 
-  **Call shape [`stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L78376):**
+  **Call shape [`stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L77628):**
 
   ```lm2
   image\stb\stbte_get_tile(input_tm input_x input_y)
   ```
 
-  **Implementation in header:** [stb_tilemap_editor.h:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1141) · [LMX adapter: image.lm2:78366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78366)
+  **Implementation in header:** [stb_tilemap_editor.h:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1141) · [LMX adapter: image.lm2:77619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77619)
 
-  Source: [stb_tilemap_editor.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-452) · [LMX adapter: image.lm2:78366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78366) · [stb_tilemap_editor.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-454) · [LMX adapter: image.lm2:78366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78366)
+  Source: [stb_tilemap_editor.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-452) · [LMX adapter: image.lm2:77619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77619) · [stb_tilemap_editor.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-454) · [LMX adapter: image.lm2:77619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77619)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_2c4cadb7c10b5f9c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L78482)
+- [`image\stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L77716)
 
-  **Call shape [`stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L78482):**
+  **Call shape [`stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L77716):**
 
   ```lm2
   image\stb\stbte_mouse_button(input_tm input_x input_y input_right input_down input_shifted input_scrollkey)
   ```
 
-  **Implementation in header:** [stb_tilemap_editor.h:4067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4067) · [LMX adapter: image.lm2:78466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78466)
+  **Implementation in header:** [stb_tilemap_editor.h:4067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4067) · [LMX adapter: image.lm2:77705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77705)
 
-  Source: [stb_tilemap_editor.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-411) · [LMX adapter: image.lm2:78466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78466) · [stb_tilemap_editor.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-411) · [LMX adapter: image.lm2:78466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78466)
+  Source: [stb_tilemap_editor.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-411) · [LMX adapter: image.lm2:77705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77705) · [stb_tilemap_editor.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-411) · [LMX adapter: image.lm2:77705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77705)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_5fc3b37f804d5b6f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L78461)
+- [`image\stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L77700)
 
   otherwise, hook these up explicitly:
 
-  **Call shape [`stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L78461):**
+  **Call shape [`stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L77700):**
 
   ```lm2
   image\stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollkey)
   ```
 
-  **Implementation in header:** [stb_tilemap_editor.h:4059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4059) · [LMX adapter: image.lm2:78448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78448)
+  **Implementation in header:** [stb_tilemap_editor.h:4059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4059) · [LMX adapter: image.lm2:77690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77690)
 
-  Source: [stb_tilemap_editor.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-409) · [LMX adapter: image.lm2:78448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78448) · [stb_tilemap_editor.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-410) · [LMX adapter: image.lm2:78448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78448)
+  Source: [stb_tilemap_editor.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-409) · [LMX adapter: image.lm2:77690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77690) · [stb_tilemap_editor.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-410) · [LMX adapter: image.lm2:77690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77690)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4d8c6aeb7b46cccf).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L78295)
+- [`image\stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L77550)
 
   /////////
 
-  **Call shape [`stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L78295):**
+  **Call shape [`stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L77550):**
 
   ```lm2
   image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale input_xoffset input_yoffset)
@@ -1188,35 +1187,35 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   </details>
 
-  **Implementation in header:** [stb_tilemap_editor.h:4114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4114) · [LMX adapter: image.lm2:78280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78280)
+  **Implementation in header:** [stb_tilemap_editor.h:4114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4114) · [LMX adapter: image.lm2:77537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77537)
 
-  Source: [stb_tilemap_editor.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-400) · [LMX adapter: image.lm2:78280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78280) · [stb_tilemap_editor.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-407) · [LMX adapter: image.lm2:78280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78280)
+  Source: [stb_tilemap_editor.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-400) · [LMX adapter: image.lm2:77537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77537) · [stb_tilemap_editor.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-407) · [LMX adapter: image.lm2:77537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77537)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f6f9ee0790aaa186).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L78391)
+- [`image\stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L77641)
 
-  **Call shape [`stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L78391):**
+  **Call shape [`stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L77641):**
 
   ```lm2
   image\stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
   ```
 
-  **Implementation in header:** [stb_tilemap_editor.h:4078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4078) · [LMX adapter: image.lm2:78381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78381)
+  **Implementation in header:** [stb_tilemap_editor.h:4078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4078) · [LMX adapter: image.lm2:77633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77633)
 
-  Source: [stb_tilemap_editor.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-412) · [LMX adapter: image.lm2:78381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78381) · [stb_tilemap_editor.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-412) · [LMX adapter: image.lm2:78381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78381)
+  Source: [stb_tilemap_editor.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-412) · [LMX adapter: image.lm2:77633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77633) · [stb_tilemap_editor.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-412) · [LMX adapter: image.lm2:77633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77633)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_6d06964fb6fff5d4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L78546)
+- [`image\stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L77775)
 
   set a link going from x,y to destx,desty. to force no link, use destx=desty=-1
 
-  **Call shape [`stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L78546):**
+  **Call shape [`stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L77775):**
 
   ```lm2
   image\stb\stbte_set_background_tile(input_tm input_id)
@@ -1231,109 +1230,109 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   </details>
 
-  **Implementation in header:** [stb_tilemap_editor.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1067) · [LMX adapter: image.lm2:78539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78539)
+  **Implementation in header:** [stb_tilemap_editor.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1067) · [LMX adapter: image.lm2:77768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77768)
 
-  Source: [stb_tilemap_editor.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-481) · [LMX adapter: image.lm2:78539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78539) · [stb_tilemap_editor.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-489) · [LMX adapter: image.lm2:78539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78539)
+  Source: [stb_tilemap_editor.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-481) · [LMX adapter: image.lm2:77768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77768) · [stb_tilemap_editor.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-489) · [LMX adapter: image.lm2:77768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77768)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9588c99fd0c14ae8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L78347)
+- [`image\stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L77601)
 
   returns an array of map_layers shorts. each short is either one of the tile_id values from define_tile, or STBTE_EMPTY
 
-  **Call shape [`stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L78347):**
+  **Call shape [`stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L77601):**
 
   ```lm2
   image\stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
   ```
 
-  **Implementation in header:** [stb_tilemap_editor.h:1203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1203) · [LMX adapter: image.lm2:78337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78337)
+  **Implementation in header:** [stb_tilemap_editor.h:1203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1203) · [LMX adapter: image.lm2:77592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77592)
 
-  Source: [stb_tilemap_editor.h:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1200) · [LMX adapter: image.lm2:78337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78337) · [stb_tilemap_editor.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-466) · [LMX adapter: image.lm2:78337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78337)
+  Source: [stb_tilemap_editor.h:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1200) · [LMX adapter: image.lm2:77592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77592) · [stb_tilemap_editor.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-466) · [LMX adapter: image.lm2:77592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77592)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_ec07c5eec417aa7c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L76715)
+- [`image\stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L76080)
 
   call this repeatedly for each tile to install the tile definitions into the editable tilemap tm : tilemap created by stbte_create_map id : unique identifier for each tile, 0 <= id < 32768 layermask : bitmask of which layers tile is allowed on: 1 = layer 0, 255 = layers 0..7 (note that onscreen, the editor numbers the layers from 1 not 0) layer 0 is the furthest back, layer 1 is just in front of layer 0, etc category : which category this tile is grouped in
 
-  **Call shape [`stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L76715):**
+  **Call shape [`stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L76080):**
 
   ```lm2
   image\stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
   ```
 
-  **Implementation in header:** [stb_tilemap_editor.h:1094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1094) · [LMX adapter: image.lm2:76701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76701)
+  **Implementation in header:** [stb_tilemap_editor.h:1094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1094) · [LMX adapter: image.lm2:76069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76069)
 
-  Source: [stb_tilemap_editor.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-379) · [LMX adapter: image.lm2:76701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76701) · [stb_tilemap_editor.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-387) · [LMX adapter: image.lm2:76701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76701)
+  Source: [stb_tilemap_editor.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-379) · [LMX adapter: image.lm2:76069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76069) · [stb_tilemap_editor.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-387) · [LMX adapter: image.lm2:76069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76069)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4df59943f9f126f7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L78332)
+- [`image\stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L77587)
 
   call this to set the spacing of map tiles and the spacing of palette tiles. if you rescale your display, call it again (e.g. you can implement map zooming yourself)
 
-  **Call shape [`stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L78332):**
+  **Call shape [`stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L77587):**
 
   ```lm2
   image\stb\stbte_set_layername(input_tm input_layer input_layername)
   ```
 
-  **Implementation in header:** [stb_tilemap_editor.h:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1123) · [LMX adapter: image.lm2:78322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78322)
+  **Implementation in header:** [stb_tilemap_editor.h:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1123) · [LMX adapter: image.lm2:77577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77577)
 
-  Source: [stb_tilemap_editor.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-498) · [LMX adapter: image.lm2:78322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78322) · [stb_tilemap_editor.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-501) · [LMX adapter: image.lm2:78322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78322)
+  Source: [stb_tilemap_editor.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-498) · [LMX adapter: image.lm2:77577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77577) · [stb_tilemap_editor.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-501) · [LMX adapter: image.lm2:77577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77577)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_d7c89bc5cab91b33).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L78444)
+- [`image\stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L77686)
 
   set the value of the n'th slot of the tile at x,y
 
-  **Call shape [`stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L78444):**
+  **Call shape [`stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L77686):**
 
   ```lm2
   image\stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
   ```
 
-  **Implementation in header:** [stb_tilemap_editor.h:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1190) · [LMX adapter: image.lm2:78431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78431)
+  **Implementation in header:** [stb_tilemap_editor.h:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1190) · [LMX adapter: image.lm2:77676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77676)
 
-  Source: [stb_tilemap_editor.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-478) · [LMX adapter: image.lm2:78431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78431) · [stb_tilemap_editor.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-480) · [LMX adapter: image.lm2:78431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78431)
+  Source: [stb_tilemap_editor.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-478) · [LMX adapter: image.lm2:77676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77676) · [stb_tilemap_editor.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-480) · [LMX adapter: image.lm2:77676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77676)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1191b307ec9adde5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L78409)
+- [`image\stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L77657)
 
   tile is your tile_id from define_tile, or STBTE_EMPTY
 
-  **Call shape [`stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L78409):**
+  **Call shape [`stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L77657):**
 
   ```lm2
   image\stb\stbte_set_property(input_tm input_x input_y input_n input_val)
   ```
 
-  **Implementation in header:** [stb_tilemap_editor.h:1174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1174) · [LMX adapter: image.lm2:78396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78396)
+  **Implementation in header:** [stb_tilemap_editor.h:1174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1174) · [LMX adapter: image.lm2:77646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77646)
 
-  Source: [stb_tilemap_editor.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-475) · [LMX adapter: image.lm2:78396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78396) · [stb_tilemap_editor.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-477) · [LMX adapter: image.lm2:78396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78396)
+  Source: [stb_tilemap_editor.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-475) · [LMX adapter: image.lm2:77646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77646) · [stb_tilemap_editor.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-477) · [LMX adapter: image.lm2:77646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77646)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_e09398c2769cea36).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L76627)
+- [`image\stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L76001)
 
   selects the tile to fill the bottom layer with and used to clear bottom tiles to; should be same ID as
 
-  **Call shape [`stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L76627):**
+  **Call shape [`stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L76001):**
 
   ```lm2
   image\stb\stbte_set_sidewidths(input_left input_right)
@@ -1352,61 +1351,61 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   The next pass skips the call. Set the flag again when the settings change.
 
-  **Implementation in header:** [stb_tilemap_editor.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1088) · [LMX adapter: image.lm2:76620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76620)
+  **Implementation in header:** [stb_tilemap_editor.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1088) · [LMX adapter: image.lm2:75995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75995)
 
-  Source: [stb_tilemap_editor.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-490) · [LMX adapter: image.lm2:76620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76620) · [stb_tilemap_editor.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-493) · [LMX adapter: image.lm2:76620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76620)
+  Source: [stb_tilemap_editor.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-490) · [LMX adapter: image.lm2:75995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75995) · [stb_tilemap_editor.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-493) · [LMX adapter: image.lm2:75995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_eeac7db476c9d225).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L78427)
+- [`image\stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L77672)
 
   call this once to set the left & right side widths. don't call it again since the user can change it
 
-  **Call shape [`stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L78427):**
+  **Call shape [`stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L77672):**
 
   ```lm2
   image\stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palette_spacing_x input_palette_spacing_y)
   ```
 
-  **Implementation in header:** [stb_tilemap_editor.h:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1080) · [LMX adapter: image.lm2:78414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78414)
+  **Implementation in header:** [stb_tilemap_editor.h:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1080) · [LMX adapter: image.lm2:77662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77662)
 
-  Source: [stb_tilemap_editor.h:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-494) · [LMX adapter: image.lm2:78414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78414) · [stb_tilemap_editor.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-497) · [LMX adapter: image.lm2:78414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78414)
+  Source: [stb_tilemap_editor.h:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-494) · [LMX adapter: image.lm2:77662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77662) · [stb_tilemap_editor.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-497) · [LMX adapter: image.lm2:77662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77662)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_05f69fb1070ac321).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L78501)
+- [`image\stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L77733)
 
   clears the map, including the region outside the defined region, so if the user expands the map, they won't see garbage there
 
-  **Call shape [`stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L78501):**
+  **Call shape [`stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L77733):**
 
   ```lm2
   image\stb\stbte_set_tile(input_tm input_x input_y input_layer input_tile)
   ```
 
-  **Implementation in header:** [stb_tilemap_editor.h:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1230) · [LMX adapter: image.lm2:78487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78487)
+  **Implementation in header:** [stb_tilemap_editor.h:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1230) · [LMX adapter: image.lm2:77721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77721)
 
-  Source: [stb_tilemap_editor.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-471) · [LMX adapter: image.lm2:78487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78487) · [stb_tilemap_editor.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-474) · [LMX adapter: image.lm2:78487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78487)
+  Source: [stb_tilemap_editor.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-471) · [LMX adapter: image.lm2:77721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77721) · [stb_tilemap_editor.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-474) · [LMX adapter: image.lm2:77721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77721)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8b7857ec52df51c1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
-- [`image\stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L78317)
+- [`image\stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L77572)
 
-  **Call shape [`stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L78317):**
+  **Call shape [`stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L77572):**
 
   ```lm2
   image\stb\stbte_tick(input_tm input_time_in_seconds_since_last_frame)
   ```
 
-  **Implementation in header:** [stb_tilemap_editor.h:4106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4106) · [LMX adapter: image.lm2:78311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78311)
+  **Implementation in header:** [stb_tilemap_editor.h:4106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4106) · [LMX adapter: image.lm2:77566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77566)
 
-  Source: [stb_tilemap_editor.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-398) · [LMX adapter: image.lm2:78311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78311) · [stb_tilemap_editor.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-398) · [LMX adapter: image.lm2:78311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78311)
+  Source: [stb_tilemap_editor.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-398) · [LMX adapter: image.lm2:77566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77566) · [stb_tilemap_editor.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-398) · [LMX adapter: image.lm2:77566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77566)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a6f92922be9c6daf).
 

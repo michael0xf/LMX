@@ -4,12 +4,10 @@
 C99SignatureData_tensors_mint:
     d_00656765c7f1d20d6496:
         @BridgeAbi\Pointer: arg_arr
-        int: arg_len
-        int: arg_to_find
+        int: arg_len arg_to_find
         return: int
     d_049c68372052fee5974e:
-        @BridgeAbi\Pointer: arg_t
-        @BridgeAbi\Pointer: arg_filename
+        @BridgeAbi\Pointer: arg_t arg_filename
         int: arg_quality
         return: int
     d_0caaa2bc13d5138f1847:
@@ -17,13 +15,11 @@ C99SignatureData_tensors_mint:
         @BridgeAbi\Pointer: arg_userdata
     d_1538674da4e77921ac77:
         @BridgeAbi\Pointer: arg_ptr
-        size_t: arg_size
-        size_t: arg_count
+        size_t: arg_size arg_count
         @BridgeAbi\Pointer: arg_stream
         return: size_t
     d_1de4937c470f70d780bb:
-        @BridgeAbi\Pointer: arg_input
-        @BridgeAbi\Pointer: arg_dims
+        @BridgeAbi\Pointer: arg_input arg_dims
         int: arg_ndim
         return: @BridgeAbi\Pointer
     d_251a90ae6dc127df77fd:
@@ -41,61 +37,45 @@ C99SignatureData_tensors_mint:
         @BridgeAbi\Pointer: arg_arg
         return: @BridgeAbi\Pointer
     d_3b3febd74497a0405a7e:
-        @BridgeAbi\NativeValue: arg_arg1
-        @BridgeAbi\NativeValue: arg_arg2
+        @BridgeAbi\NativeValue: arg_arg1 arg_arg2
         return: @BridgeAbi\NativeValue
     d_3e2a4c77e861d994f052:
-        @BridgeAbi\Pointer: arg_a
-        @BridgeAbi\Pointer: arg_b
+        @BridgeAbi\Pointer: arg_a arg_b
         @BridgeAbi\Callback: arg_f
         return: @BridgeAbi\Pointer
     d_3fc79b50af16c112ac92:
         @BridgeAbi\NativeValue: arg_x
         return: @BridgeAbi\NativeValue
     d_4e16778c0bbce8b69d2c:
-        int: arg_index
-        int: arg_dim
-        int: arg_step
+        int: arg_index arg_dim arg_step
         return: int
     d_57353356d83ee7082157:
         @BridgeAbi\Pointer: arg_shape1
         int: arg_ndim1
         @BridgeAbi\Pointer: arg_shape2
         int: arg_ndim2
-        @BridgeAbi\Pointer: arg_result_shape
-        @BridgeAbi\Pointer: arg_result_ndim
+        @BridgeAbi\Pointer: arg_result_shape arg_result_ndim
     d_587768faaf8ad0562c98:
-        @BridgeAbi\Pointer: arg_x
-        @BridgeAbi\Pointer: arg_w
-        @BridgeAbi\Pointer: arg_b
+        @BridgeAbi\Pointer: arg_x arg_w arg_b
         int: arg_stride
-        @BridgeAbi\Pointer: arg_pads
-        @BridgeAbi\Pointer: arg_dilations
+        @BridgeAbi\Pointer: arg_pads arg_dilations
         return: @BridgeAbi\Pointer
     d_5b03d892f1d40e44babf:
         @BridgeAbi\Pointer: arg_mp
         return: @BridgeAbi\Pointer
     d_67ffcbf328f9040ffcee:
-        @BridgeAbi\Pointer: arg_l
-        @BridgeAbi\Pointer: arg_model
+        @BridgeAbi\Pointer: arg_l arg_model
     d_70cab9ecde914a449f0f:
-        int: arg_in_size
-        int: arg_kernel_size
-        int: arg_stride
+        int: arg_in_size arg_kernel_size arg_stride
         return: int
     d_79fa64f660346744b0bb:
         @BridgeAbi\Pointer: arg_model
         int: arg_id
         @BridgeAbi\Pointer: arg_t
     d_7e647bf67e5671d5b878:
-        @BridgeAbi\Pointer: arg_l
-        @BridgeAbi\Pointer: arg_model
-        @BridgeAbi\Pointer: arg_sorted_ids
-        @BridgeAbi\Pointer: arg_sorted_len
+        @BridgeAbi\Pointer: arg_l arg_model arg_sorted_ids arg_sorted_len
     d_8c4eb6b84c470693e31b:
-        int: arg_m
-        int: arg_n
-        int: arg_k
+        int: arg_m arg_n arg_k
         @BridgeAbi\NativeValue: arg_alpha
         @BridgeAbi\Pointer: arg_A
         int: arg_lda
@@ -113,8 +93,7 @@ C99SignatureData_tensors_mint:
         int: arg_result_size
         @BridgeAbi\Callback: arg_f
     d_9f4498bc2be76c8df98c:
-        @BridgeAbi\NativeValue: arg_a
-        @BridgeAbi\NativeValue: arg_b
+        @BridgeAbi\NativeValue: arg_a arg_b
         return: @BridgeAbi\NativeValue
     d_b238739ca62698ed6849:
         @BridgeAbi\Pointer: arg_arr
@@ -126,44 +105,24 @@ C99SignatureData_tensors_mint:
         @BridgeAbi\Pointer: arg_strides
     d_c1f8c353763fd572a145:
         @BridgeAbi\NativeValue: arg_auto_pad
-        @BridgeAbi\Pointer: arg_input_shape
-        @BridgeAbi\Pointer: arg_kernel_shape
-        @BridgeAbi\Pointer: arg_strides
+        @BridgeAbi\Pointer: arg_input_shape arg_kernel_shape arg_strides
         int: arg_num_spatial_dims
         @BridgeAbi\Pointer: arg_output_paddings
     d_c5178fd8a0c4fb33afb5:
         @BridgeAbi\Pointer: arg_data
-        int: arg_C_in
-        int: arg_H_in
-        int: arg_W_in
-        int: arg_K_h
-        int: arg_K_w
-        int: arg_stride
-        int: arg_pad_h_begin
-        int: arg_pad_w_begin
-        int: arg_H_out
-        int: arg_W_out
-        int: arg_dilation_h
-        int: arg_dilation_w
+        int: arg_C_in arg_H_in arg_W_in arg_K_h arg_K_w arg_stride arg_pad_h_begin arg_pad_w_begin arg_H_out arg_W_out arg_dilation_h arg_dilation_w
         @BridgeAbi\Pointer: arg_im2col_data
     d_c66c2621404efe4e9c84:
-        @BridgeAbi\Pointer: arg_input
-        @BridgeAbi\Pointer: arg_dims
+        @BridgeAbi\Pointer: arg_input arg_dims
         return: @BridgeAbi\Pointer
     d_d28af9e8449b67654cd0:
-        int: arg_layer_index
-        int: arg_layer_count
+        int: arg_layer_index arg_layer_count
         @BridgeAbi\Pointer: arg_data
     d_d429c060396e65b23867:
         @BridgeAbi\NativeValue: arg_arg1
         return: @BridgeAbi\NativeValue
     d_e808e66ba0e1330d7c6b:
-        @BridgeAbi\Pointer: arg_a
-        @BridgeAbi\Pointer: arg_a_shape
-        @BridgeAbi\Pointer: arg_b
-        @BridgeAbi\Pointer: arg_b_shape
-        @BridgeAbi\Pointer: arg_result
-        @BridgeAbi\Pointer: arg_result_shape
+        @BridgeAbi\Pointer: arg_a arg_a_shape arg_b arg_b_shape arg_result arg_result_shape
         @BridgeAbi\Callback: arg_f
 
 C99Signatures_tensors_mint:

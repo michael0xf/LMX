@@ -3,79 +3,74 @@ PhasedParentMessage:
     int: childId
     i64: epoch
     int: ok
-    @: first
-    @: second
-    @: lifecycle
-    @: events
+    @: first second lifecycle events
     i64: generation := 1
-    int: phase := 0
-    int: failed := 0
-    int: pendingDrain := 2
-    int: pendingStop := 2
-    []int: drainedSeen := [0 0]
-    []int: stoppedSeen := [0 0]
+    int:
+        phase := 0
+        failed := 0
+        pendingDrain := 2
+        pendingStop := 2
+    []int:
+        drainedSeen := [0 0]
+        stoppedSeen := [0 0]
     beginStop:
-        if: node\int\phase != 0
+        if: node\[2]int\phase != 0
             return
-        node\int\phase := 1
+        node\[2]int\phase := 1
         post:
             ask:
-                first\drain(epoch := node\i64\generation)
-                second\drain(epoch := node\i64\generation)
+                first\drain(epoch := node\[1]i64\generation)
+                second\drain(epoch := node\[1]i64\generation)
     drained:
-        if: node\int\phase != 1 || epoch != node\i64\generation || childId < 0 || childId > 1
+        if: node\[2]int\phase != 1 || epoch != node\[1]i64\generation || childId < 0 || childId > 1
             return
         if: node\[]int\drainedSeen[childId] = 1
             return
         node\[]int\drainedSeen[childId] := 1
         if: ok != 1
-            node\int\failed := 1
-        node\int\pendingDrain -= 1
-        if: node\int\pendingDrain = 0
-            node\int\phase := 2
-            lifecycle\requestChildrenClose(node\i64\generation)
+            node\[2]int\failed := 1
+        node\[2]int\pendingDrain -= 1
+        if: node\[2]int\pendingDrain = 0
+            node\[2]int\phase := 2
+            lifecycle\requestChildrenClose(node\[1]i64\generation)
     stopped:
-        if: node\int\phase != 2 || epoch != node\i64\generation || childId < 0 || childId > 1
+        if: node\[2]int\phase != 2 || epoch != node\[1]i64\generation || childId < 0 || childId > 1
             return
         if: node\[]int\stoppedSeen[childId] = 1
             return
         node\[]int\stoppedSeen[childId] := 1
-        node\int\pendingStop -= 1
-        if: node\int\pendingStop = 0
-            node\int\phase := 3
-            events\finished(1 - node\int\failed)
+        node\[2]int\pendingStop -= 1
+        if: node\[2]int\pendingStop = 0
+            node\[2]int\phase := 3
+            events\finished(1 - node\[2]int\failed)
             lifecycle\requestOwnerClose()
     query:
-        events\status(node\int\phase node\int\pendingDrain node\int\pendingStop)
+        events\status(node\[2]int\phase node\[2]int\pendingDrain node\[2]int\pendingStop)
 
 PhasedChildMessage:
     i64: epoch
-    int: ok
-    int: value
-    @: parentAddress
-    @: selfAddress
-    @: native
-    @: events
+    int: ok value
+    @: parentAddress selfAddress native events
     int: childId
     i64: generation := 1
     int: phase := 0
     work:
-        if: node\int\phase != 0
+        if: node\[3]int\phase != 0
             events\rejected()
             return
         events\value(value * 2)
     drain:
-        if: node\int\phase != 0 || epoch != node\i64\generation
+        if: node\[3]int\phase != 0 || epoch != node\[1]i64\generation
             return
-        node\int\phase := 1
-        native\beginFlush(node\i64\generation selfAddress)
+        node\[3]int\phase := 1
+        native\beginFlush(node\[1]i64\generation selfAddress)
     flushed:
-        if: node\int\phase != 1 || epoch != node\i64\generation
+        if: node\[3]int\phase != 1 || epoch != node\[1]i64\generation
             return
         native\releaseCompleted()
-        node\int\phase := 2
+        node\[3]int\phase := 2
         post:
             ask:
-                parentAddress\drained(childId := node\int\childId, epoch := node\i64\generation, ok := ok)
+                parentAddress\drained(childId := node\[2]int\childId, epoch := node\[1]i64\generation, ok := ok)
     query:
-        events\childStatus(node\int\childId node\int\phase)
+        events\childStatus(node\[2]int\childId node\[3]int\phase)

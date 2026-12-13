@@ -1,7 +1,5 @@
 Around:
-    @: acquire
-    @: release
-    @: action
+    @: acquire release action
     return: int
     use:
         throws: ResourceFailure
@@ -14,11 +12,11 @@ Resource:
     int: value := 42
 
 Trace:
-    int: mode := 0
-    int: events := 0
+    int:
+        mode := 0
+        events := 0
     lib:
-        int: x
-        int: failureMode
+        int: x failureMode
         eval:
             Trace\int\events := Trace\int\events * 10 + x
         code:

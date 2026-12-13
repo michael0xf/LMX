@@ -1,2 +1,2 @@
-uint: observed audio\dsp\liquid_dsp\modem_gen_rand_sym(_q)
-int: matches observed = expected
+uint: observed := audio\dsp\liquid_dsp\modem_gen_rand_sym(_q)
+int: matches := observed = expected

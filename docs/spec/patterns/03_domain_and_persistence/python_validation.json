@@ -1,10 +1,10 @@
 {
-  "engine": "3.12.14",
-  "review_time_utc": "2026-11-23T09:29:09.311751+00:00",
+  "engine": "3.12.16",
+  "review_time_utc": "2026-12-13T16:50:36.882270+00:00",
   "input": "patterns.json",
-  "input_sha256": "80f41115f52cd12e6c5323ef0c09294c4973170549a3779ff5b224bf404ce046",
+  "input_sha256": "eefcbc6efc329fcc8e99152418a1837c8d10de4a178d89543e63d96f4c52dd5a",
   "harness": "validate_python.py",
-  "harness_sha256": "f044462897ff36ae3ad5833c476b17910f229c4e49d2783d5c422f8300aaa3c3",
+  "harness_sha256": "52b932717005092e940008090ba11b10509effd831495e37ec9e436ef15ae8d0",
   "original_scenarios": 19,
   "companion_modules_exercised": 3,
   "all_passed": true,
@@ -177,7 +177,7 @@
       "usage_ids": [
         16
       ],
-      "source_sha256": "825be2c091b6df8224f26363f320b61c5dfca800f2a29c59245863320c65704a",
+      "source_sha256": "ae1f3c2f13c6cb1ae42315eb39638064b08e7d1489a381e949a8247da40a8c5a",
       "check": "standalone implementation tested independently; never imported by a usage client",
       "result": "pass"
     },
@@ -188,7 +188,7 @@
       "usage_ids": [
         31
       ],
-      "source_sha256": "b03225af659eaed86e5951839aa61ca86e92d70c9e9f411ec002f3e24417eef6",
+      "source_sha256": "adbe0e402580298f911a52fef38e400f4a91730039248c6b444c05952a800484",
       "check": "standalone implementation tested independently; never imported by a usage client",
       "result": "pass"
     },
@@ -199,7 +199,7 @@
       "usage_ids": [
         32
       ],
-      "source_sha256": "4d3eec8c14606258c468ccc9f117ce2461406265b809614389fe43307b1efd2b",
+      "source_sha256": "5409e4b75862c3988c97d1ec6260e81cebd14f06a76ca8cf1ac42b10665691a9",
       "check": "standalone implementation tested independently; never imported by a usage client",
       "result": "pass"
     }

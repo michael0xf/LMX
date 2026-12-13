@@ -32,8 +32,7 @@ Client:
     @: locator := @Locator
     return: int
     demo:
-        @: service := locator\resolve(key := 1)
-        return: service()
+        return: locator\resolve(1)()
 ```
 
 Вызов `Client\demo()`. Locator — пользовательская Structure, явно доступная через DATA. Он не создаёт встроенного process-global namespace.
@@ -83,7 +82,7 @@ def demo():
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 224 | 19 |
+| LMX | 205 | 18 |
 | Java | 238 | 8 |
 | Python | 151 | 7 |
 

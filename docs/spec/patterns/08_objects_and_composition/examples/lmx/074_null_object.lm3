@@ -8,7 +8,7 @@ Client:
     @: log := @Silent\write
     return: int
     execute:
-        log(value := value)
+        log(value)
         return: value
     demo:
-        return: execute(value := 10)
+        return: execute(10)

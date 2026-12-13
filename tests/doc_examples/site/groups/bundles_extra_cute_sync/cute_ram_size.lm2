@@ -1,2 +1,3 @@
-int: memoryMB os\thread\cute_sync\cute_ram_size()
-int: cacheMB memoryMB > 0 ? memoryMB / 16 : 0
+int:
+    memoryMB := os\thread\cute_sync\cute_ram_size()
+    cacheMB := memoryMB > 0 ? memoryMB / 16 : 0

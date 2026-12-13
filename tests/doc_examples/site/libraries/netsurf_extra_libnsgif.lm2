@@ -4,5 +4,5 @@ HasLocalPalette:
     @size_t: entries
     return: native_bool
     run:
-        uint32_t: frame 0
+        uint32_t: frame := 0
         return: image\libnsgif\nsgif_local_palette(gif frame palette entries)

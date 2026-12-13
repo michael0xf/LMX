@@ -14,32 +14,29 @@ not parse, compile, interpret or simulate LMX.
 ## Ordinary calls
 
 The `Read`, `Double` and `Chain` CODE nodes share their actual parent,
-`SharedHandlers\run\catch`. Their one input is `int: value 0`, and their common
-result description is `return: int`.
+`SharedHandlers\run\catch`. Their header declares one input, `int: value := 0`,
+and a result, `return: int`. Each call owns its input and CODE locals.
 
-`CatchExamples\ordinary()` explicitly calls `Chain(3)`. That call's local
-`saved` is 3. The nested `Double(value + 1)` receives 4 in the same active DATA
-place, retains its own CODE-local `saved = 4`, changes the DATA value to 8 and
-returns 12. `Read()` receives no new actual and sees that retained 8. The outer
-CODE-local remains 3, so the specified result is **23**. This checks ordinary
-argument admission over reused DATA as well as separate CODE-local places.
-Calling these paths does not execute the containing `SharedHandlers\run`.
+`CatchExamples\ordinary()` calls `Chain(3)`. The local `saved` in `Chain` is 3.
+`Double(value + 1)` receives 4, saves 4 locally, doubles its own input to 8 and
+returns 12. Back in `Chain`, both `value` and `saved` still hold 3. The omitted
+input of `Read()` takes its value from the active `Chain` frame. The result is
+**12 + 3 + 3 = 18**. These calls leave the source initializer
+`SharedHandlers\run\catch\int\value` at 0 and skip the enclosing `run`.
 
-`CatchExamples\omitted()` is a **separate fresh-context observation**: no active
-`SharedHandlers\run\catch` DATA may be retained by its caller. `Read()` then
-obtains its default 0; the caller's ordinary, unmarked CODE-local `value = 100`
-does not override it. This is not a promise to reset DATA between arbitrary
-calls. `reference()` checks the same parent/result contract through an ordinary
-reference, with specified result **12**. `initialPass()` calls the containing
-`run` itself and specifies **41**, with all three handler bodies skipped;
-erroneously entering `Read` would return 0 instead.
+`CatchExamples\omitted()` calls `Read()` with no active frame for that header.
+Its default is **0**. The caller's unrelated CODE local `value` holds 100.
+`reference()` takes a reference to `Double` and calls it with 4, yielding **12**.
+`initialPass()` calls the enclosing `run`, skips the three handler bodies and
+returns **41**.
 
 ## Failure delivery
 
 `CatchDelivery\run` resets the explicitly initialized graph place
-`CatchDeliveryState\trace`, calls `CatchSignal\raise` and has one catch with
-three named handlers and shared input `int: value 9`. Every delivered payload
-is 1. `First`, `Second` and `Third` append 1, 2 and 3 respectively to the trace.
+`CatchDeliveryState\int\trace` and calls `raise(selected)` directly. Each method
+gets its own `selected` input from the common `CatchDelivery` header. The
+three handlers share the input declaration `int: value := 9`. Every delivered
+payload is 1. `First`, `Second` and `Third` append 1, 2 and 3 respectively to the trace.
 Only the selected body executes; after the **whole catch**, the following
 ordinary statement adds 100. The four specified observations are:
 

@@ -22,8 +22,9 @@ Without an argument, `descriptor`, `storage`, `capacity` and `native` select the
 ```lmx
 []int: obj := [1 2 3]
 lmx: savedType := type(obj)
-@: valueFields := sys\descriptor(obj)
-@: typeInfo := sys\descriptor(savedType)
+@:
+    valueFields := sys\descriptor(obj)
+    typeInfo := sys\descriptor(savedType)
 ```
 
 `valueFields` contains live addresses of `obj`'s three header fields. `savedType` and `typeInfo` refer to the same immutable type description.

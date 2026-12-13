@@ -64,7 +64,7 @@ implementations remain single canonical bodies.
 
 The [standard-operation review](patterns/LMX_Fn_Receivers/CORE_STANDARD_REVIEW_20261123.md)
 and [current catalog](patterns/LMX_Fn_Receivers/CATALOG.md) describe one core.
-The [Common Lisp/SBCL comparison](patterns/examples/SBCL_comparison/README.md)
+The [Common Lisp/SBCL comparison](comparision/SBCL_comparison/README.md)
 is included in full. PDF/XLSX comparisons count each complete procedural and
 functional LMX source independently, including every written declaration and
 `copy(@target\throws)` reference. Green cells mark the actual minimum full count

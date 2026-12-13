@@ -4,12 +4,13 @@ include: "../bindings/extensions/numeric_extra_pffft.lm2"
 RealFftRoundtrip:
     return: int
     run:
-        @math\transform\pffft\PFFFT_Setup: plan math\transform\pffft_new_setup(32 PffftNative\realTransform())
-        @float: input math\transform\pffft_aligned_malloc(32 * sizeof(float))
-        @float: spectrum math\transform\pffft_aligned_malloc(32 * sizeof(float))
-        @float: output math\transform\pffft_aligned_malloc(32 * sizeof(float))
+        @math\transform\pffft\PFFFT_Setup: plan := math\transform\pffft_new_setup(32 PffftNative\realTransform())
+        @float:
+            input := math\transform\pffft_aligned_malloc(32 * sizeof(float))
+            spectrum := math\transform\pffft_aligned_malloc(32 * sizeof(float))
+            output := math\transform\pffft_aligned_malloc(32 * sizeof(float))
         Standard\assert(plan != 0 && input != 0 && spectrum != 0 && output != 0)
-        int: i 0
+        int: i := 0
         while: i < 32
             input[i] := 1
             i := i + 1

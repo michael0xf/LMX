@@ -1,7 +1,6 @@
 ReactorMessage:
     int: fd
-    @: io
-    @: sink
+    @: io sink
     ready:
         int: n := io\readReady(fd)
         if: n > 0

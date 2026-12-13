@@ -4,46 +4,33 @@
 C99SignatureData_numeric_extra_cminpack:
     d_0b0b90bbe2a0f748b910:
         @BridgeAbi\Pointer: arg_p
-        int: arg_m
-        int: arg_n
-        @BridgeAbi\Pointer: arg_x
-        @BridgeAbi\Pointer: arg_fvec
+        int: arg_m arg_n
+        @BridgeAbi\Pointer: arg_x arg_fvec
         int: arg_iflag
         return: int
     d_1fe3198ea5379bafb3e3:
         @BridgeAbi\Pointer: arg_p
         int: arg_n
-        @BridgeAbi\Pointer: arg_x
-        @BridgeAbi\Pointer: arg_fvec
+        @BridgeAbi\Pointer: arg_x arg_fvec
         int: arg_iflag
         return: int
     d_845a804454cdc38473b2:
         @BridgeAbi\Pointer: arg_p
-        int: arg_m
-        int: arg_n
-        @BridgeAbi\Pointer: arg_x
-        @BridgeAbi\Pointer: arg_fvec
-        @BridgeAbi\Pointer: arg_fjrow
+        int: arg_m arg_n
+        @BridgeAbi\Pointer: arg_x arg_fvec arg_fjrow
         int: arg_iflag
         return: int
     d_a9facc80961525374d4e:
         @BridgeAbi\Pointer: arg_p
-        int: arg_m
-        int: arg_n
-        @BridgeAbi\Pointer: arg_x
-        @BridgeAbi\Pointer: arg_fvec
-        @BridgeAbi\Pointer: arg_fjac
-        int: arg_ldfjac
-        int: arg_iflag
+        int: arg_m arg_n
+        @BridgeAbi\Pointer: arg_x arg_fvec arg_fjac
+        int: arg_ldfjac arg_iflag
         return: int
     d_c474bc5c7db4c6390f9b:
         @BridgeAbi\Pointer: arg_p
         int: arg_n
-        @BridgeAbi\Pointer: arg_x
-        @BridgeAbi\Pointer: arg_fvec
-        @BridgeAbi\Pointer: arg_fjac
-        int: arg_ldfjac
-        int: arg_iflag
+        @BridgeAbi\Pointer: arg_x arg_fvec arg_fjac
+        int: arg_ldfjac arg_iflag
         return: int
 
 C99Signatures_numeric_extra_cminpack:

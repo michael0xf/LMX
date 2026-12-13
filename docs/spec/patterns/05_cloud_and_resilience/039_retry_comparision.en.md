@@ -18,8 +18,7 @@ All clients in this narrow pair use the fully displayed shared component from th
 
 ```lmx
 RetryMessage:
-    @: request
-    @: delay
+    @: request delay
     return: int
     Wait:
         @: delay
@@ -78,7 +77,7 @@ A later reply message is covered by the [asynchronous example](extended_comparis
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 264 | 13 |
+| LMX | 262 | 12 |
 | Go | 112 | 4 |
 | C# | 125 | 4 |
 

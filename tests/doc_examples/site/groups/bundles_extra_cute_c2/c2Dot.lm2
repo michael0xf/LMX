@@ -1,2 +1,1 @@
-float: observed geo\collision\cute_c2\c2Dot(a b)
-float: difference observed - reference
+float: observed := geo\collision\cute_c2\c2Dot(a b), difference := observed - reference

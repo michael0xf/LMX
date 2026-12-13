@@ -14,10 +14,11 @@ This is an in-memory-only projection that can be rebuilt by replay. For persiste
 
 ```lmx
 ProjectionMessage:
-    int: total := 0
-    int: last := 0
-    int: seq
-    int: delta
+    int:
+        total := 0
+        last := 0
+        seq
+        delta
     return: int
     apply:
         throws: Gap
@@ -80,7 +81,7 @@ All three variants store the sum and checkpoint separately from the event source
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 208 | 17 |
+| LMX | 220 | 18 |
 | Java | 205 | 11 |
 | Go | 269 | 11 |
 

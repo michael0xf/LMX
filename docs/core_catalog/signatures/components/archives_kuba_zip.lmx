@@ -3,8 +3,7 @@
 
 C99SignatureData_archives_kuba_zip:
     d_2175d777db4168b356eb:
-        @BridgeAbi\Pointer: arg_filename
-        @BridgeAbi\Pointer: arg_arg
+        @BridgeAbi\Pointer: arg_filename arg_arg
         return: int
     d_6174386b3aaf50c65841:
         @BridgeAbi\Pointer: arg_arg

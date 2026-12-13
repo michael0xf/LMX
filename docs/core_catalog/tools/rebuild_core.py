@@ -79,6 +79,24 @@ def source_line(project, rel, target):
     raise ValueError(f'No method {target}: {rel}:{start + 1}')
 
 
+def grouped_records(lines):
+    from itertools import groupby
+
+    def typed(line):
+        field = re.match(r'^( +)(\[\]char|int|@): \w+ := ', line)
+        return field.groups() if field else None
+
+    for key, run in groupby(lines, typed):
+        rows = list(run)
+        if not key or len(rows) == 1:
+            yield from rows
+            continue
+        indent, head = key
+        yield indent + head + ':'
+        for row in rows:
+            yield indent + '    ' + row.split(': ', 1)[1]
+
+
 def emit_records(path, owner, rows, field_order=None):
     out = ['# Catalogue DATA, not automatically executed.',
            '# Current documentation takes precedence over historical selfbuild.',
@@ -104,13 +122,21 @@ def emit_records(path, owner, rows, field_order=None):
                     value = json.dumps(value, ensure_ascii=False, separators=(',', ':'))
                 out.append(f'        []char: {key} := {quote(value)}')
         out.append('    ---')
-    path.write_text(normalize_text('\n'.join(out) + '\n')[0], encoding='utf-8', newline='\n')
+    path.write_text(normalize_text('\n'.join(grouped_records(out)) + '\n')[0], encoding='utf-8', newline='\n')
 
 
 def project_records(path):
     """Read only this catalogue's explicit primitive-record subset; not an LMX parser."""
     rows, current, list_field = [], None, None
+    group = None
     for line in path.read_text().splitlines():
+        if not line.startswith('            '):
+            group = None
+        if line in ('        []char:', '        int:'):
+            group = line.strip()
+            continue
+        if group:
+            line = '        ' + group + ' ' + line.strip()
         if re.fullmatch(r'    entry\d+:', line):
             current = {}
             rows.append(current)
@@ -313,7 +339,7 @@ def main():
                 publication.append('            ---')
             publication.append('        ---')
         publication.append('    ---')
-    (out/'publication.lmx').write_text(normalize_text('\n'.join(publication)+'\n')[0])
+    (out/'publication.lmx').write_text(normalize_text('\n'.join(grouped_records(publication))+'\n')[0])
     values=json.loads((project/LIB/'value_symbols.json').read_text())
     value_records=[]
     for row in values:
@@ -343,7 +369,8 @@ def main():
     (out/'summary.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n')
     md=['# Каталог функций ядра', '', '**Редакция 2026-11-27:** [единый тензорный договор](../../spec/TENSOR_EXPRESSIONS.md) разделяет обычные поэлементные операции, матричные/индексные `[op …]`, `:=` и присваивание срезу с транслированием `.:`. Depth 0 означает максимум, положительное N — N внешних осей без повторного автоматического Map; rank остаётся числом осей Array. Каталог C-функций — источник будущих адаптеров, наличие записи не подтверждает их подключение. Production-интеграция новых профилей — **NOT_RUN**.', '',
         'Исходная опись — [inventory.lmx](inventory.lmx); [JSON-проекция](inventory.json) удобна для инструментария и не вводит JSON в runtime языка.', '',
-        '`declaredInputs` сохраняет написанные объявления входов. `computedTypeInputs` выделяет среди них полные объявления `dynamic: name` с вычисляемым типом; они сохраняют обычные позиции DATA-формалов. У такой формы разрешено динамическое связывание на принимающей стороне. Независимые формы `T: arg` после `lmx: T` и `type(sample): arg` не требуют `dynamic`. Отсутствующий написанный тип не заменяется на `@`. Входы с явным типом сохраняются без изменения. Обычное поле caller достаточно для чтения и автозаполнения. Непосредственная динамическая запись в выбранное caller-place дополнительно требует `dynamic` у source-поля и обычных условий лексической записи; это не новая форма экспорта. Собственные формалы и локали не становятся alias и не получают copy-back.', '',
+        '`declaredInputs` сохраняет объявления в порядке DATA. В `computedTypeInputs` входят объявления с вычисляемым типом. Например, у `identity(T arg)` первый вход `lmx: T` определяет тип второго входа `T: arg` и результата `return: T`. Вызов сразу возвращает `arg`. Формы `T: arg` и `type(sample): arg` сохраняют обычное лексическое связывание.', '',
+        'Форма `dynamic: value` тоже входит в `computedTypeInputs` и дополнительно разрешает динамическое связывание на принимающей стороне. Для чтения и автозаполнения достаточно обычного поля вызывающего метода. Для непосредственной записи в выбранное внешнее место нужны `dynamic` у источника и право лексической записи. Присваивание собственному формалу меняет только его место в текущем кадре.', '',
         f'В исходном каноническом каталоге **{len(original)} имён и {len(records)} семантических вариантов**. Предложенная группировка сохраняет все тела, роли аргументов, сигнатуры и declared failures. Самосборщик не использовался как замена действующей спецификации.', '',
         '| Пакет | Канонических имён в пакете |', '|---|---:|']
     md.extend(f'| `{k}` | {len(v)} |' for k,v in sorted(packages.items()))

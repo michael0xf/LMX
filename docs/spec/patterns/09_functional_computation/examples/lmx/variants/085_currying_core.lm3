@@ -1,6 +1,5 @@
 Addition:
-    int: first
-    int: second
+    int: first second
     return: int
     apply:
         return: first + second

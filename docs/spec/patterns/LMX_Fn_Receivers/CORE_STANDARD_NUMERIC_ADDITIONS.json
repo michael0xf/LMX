@@ -10,8 +10,8 @@
       "arguments": "items; initial=(0 record)",
       "scope": "Common (+ initial copy(items)) Expression over actual ready numeric fields; empty input returns the initial value record.",
       "definition": "FxSum",
-      "characters": 129,
-      "sha256": "ff5de5e21a4794ba41277aa784091f90049c6086246bcfa368ed7ea6792580a6",
+      "characters": 127,
+      "sha256": "415f24f5aa69ff86c2e1d186ffa12d11773b8c9632f9e3fd21480a7df0012a0f",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -53,7 +53,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxSum:\n    @: items\n    @: initial := (0 record)\n    return: @"
+        "source_declaration": "FxSum:\n    @: items initial := (0 record)\n    return: @"
       }
     },
     {
@@ -63,8 +63,8 @@
       "arguments": "items; initial=(1 record)",
       "scope": "Common (* initial copy(items)) Expression over actual ready numeric fields; empty input returns the initial value record.",
       "definition": "FxProduct",
-      "characters": 137,
-      "sha256": "cf496905f9c2a53d9862de366a3a31a6349676f8a8bbaaf5b96a802741c1bf63",
+      "characters": 135,
+      "sha256": "4a03e0cb60608a8f36104c6cadc403009ba971f99397c0e995e6a64008012e67",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -106,7 +106,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxProduct:\n    @: items\n    @: initial := (1 record)\n    return: @"
+        "source_declaration": "FxProduct:\n    @: items initial := (1 record)\n    return: @"
       }
     },
     {
@@ -376,8 +376,8 @@
       "arguments": "first; second",
       "scope": "Choose the lesser of two typed ordered numeric value records; first identity wins ties.",
       "definition": "FxMin",
-      "characters": 74,
-      "sha256": "c53e29086af5c9cf3e0d831d975bf5afc7227ce00c03c422d487a3220721d19d",
+      "characters": 72,
+      "sha256": "02f98f8168b618769e59a5115e82ebac5b17b7cf9d51f362c5bebfe74d8bf47d",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -413,7 +413,7 @@
         "result_declaration": "@",
         "declared_throws": [],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxMin:\n    @: first\n    @: second\n    return: @"
+        "source_declaration": "FxMin:\n    @: first second\n    return: @"
       }
     },
     {
@@ -423,8 +423,8 @@
       "arguments": "first; second",
       "scope": "Choose the greater of two typed ordered numeric value records; first identity wins ties.",
       "definition": "FxMax",
-      "characters": 74,
-      "sha256": "6da7f9617198289b7e19aad7a4c706f332bcb2c4954b65c588720e5e2c917391",
+      "characters": 72,
+      "sha256": "9e0e8381537652e98c8dc3d88392dc151f2a6a9589a1cb76b062863a3bd3131f",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -460,7 +460,7 @@
         "result_declaration": "@",
         "declared_throws": [],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxMax:\n    @: first\n    @: second\n    return: @"
+        "source_declaration": "FxMax:\n    @: first second\n    return: @"
       }
     },
     {
@@ -470,8 +470,8 @@
       "arguments": "first; second",
       "scope": "Both original records in nondecreasing order; ties preserve input order and both identities.",
       "definition": "FxMinMax",
-      "characters": 116,
-      "sha256": "33196d0458d3d49e8a9ef87c477475c5f5aba94ddae60e02680cb0da54b19a82",
+      "characters": 114,
+      "sha256": "f3c3a8151ca3c3fa5a9e3a7b97e776c6e8956239fea1ac03e2dd2e28247856e2",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -507,7 +507,7 @@
         "result_declaration": "@",
         "declared_throws": [],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxMinMax:\n    @: first\n    @: second\n    return: @"
+        "source_declaration": "FxMinMax:\n    @: first second\n    return: @"
       }
     },
     {
@@ -517,8 +517,8 @@
       "arguments": "value; lower; upper",
       "scope": "Closed ordered interval through shared min/max; reversed bounds raise NumericDomain.",
       "definition": "FxClamp",
-      "characters": 145,
-      "sha256": "32683a8f05b666f5e1c18ec7c21ba1bb8f2bb1014caf53515c419a6be8498359",
+      "characters": 141,
+      "sha256": "76e6858385d4a7877b539236a266ccd78c34d8d2e5c31d05ac65fc4ee2b3e3e0",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -557,7 +557,7 @@
           "NumericDomain"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxClamp:\n    @: value\n    @: lower\n    @: upper\n    return: @"
+        "source_declaration": "FxClamp:\n    @: value lower upper\n    return: @"
       }
     },
     {
@@ -613,8 +613,8 @@
       "arguments": "first; second",
       "scope": "Exact nonnegative bigint Euclidean GCD, including gcd(0 0)=0.",
       "definition": "FxGcd",
-      "characters": 174,
-      "sha256": "3f67cf95105da32cb5801ae72d874020ab00671aa261030af10a390e8424d22e",
+      "characters": 167,
+      "sha256": "aacfba61b78c5f2ac86e9c5ffd107a1178a663ff99eb86c33bae032e252ce0bc",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -650,7 +650,7 @@
         "result_declaration": "bigint",
         "declared_throws": [],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxGcd:\n    bigint: first\n    bigint: second\n    return: bigint"
+        "source_declaration": "FxGcd:\n    bigint: first second\n    return: bigint"
       }
     },
     {
@@ -660,8 +660,8 @@
       "arguments": "first; second",
       "scope": "Exact nonnegative bigint LCM through gcd; any zero input yields zero.",
       "definition": "FxLcm",
-      "characters": 167,
-      "sha256": "8ea14ba45510eb9f7c15fbfd97dd4a83035e4da928710d45eba9bec11b945716",
+      "characters": 160,
+      "sha256": "a1734689362cbe94b138d739017613e001711fa28a2987564ffd278212508dc5",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -697,7 +697,7 @@
         "result_declaration": "bigint",
         "declared_throws": [],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxLcm:\n    bigint: first\n    bigint: second\n    return: bigint"
+        "source_declaration": "FxLcm:\n    bigint: first second\n    return: bigint"
       }
     },
     {
@@ -707,8 +707,8 @@
       "arguments": "dividend; divisor",
       "scope": "Exact bigint floor quotient and remainder with divisor sign; zero divisor raises NumericDomain.",
       "definition": "FxDivMod",
-      "characters": 274,
-      "sha256": "c17bf06a2bb4206059bb437bd747655e8e07629d37330ba120b694507b98c603",
+      "characters": 261,
+      "sha256": "44f9772c837db6198c89375a7e11f5f50ee89151d4cc41418ae59bee863ba5e9",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -746,13 +746,13 @@
           "NumericDomain"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxDivMod:\n    bigint: dividend\n    bigint: divisor\n    return: @"
+        "source_declaration": "FxDivMod:\n    bigint: dividend divisor\n    return: @"
       }
     }
   ],
   "new_kernel_primitives": [],
   "lmx_executed": false,
-  "source_sha256": "02b8a177de2754bcd6a481e5b4e88406bf44199cd734247cb3698972cf76e0b2",
+  "source_sha256": "4632197a3a77bb40189a9b75df35618478a69284ea59ba2b1520a9da848bad7d",
   "canonical_inventory": "catalog.json",
   "canonical_migration": "CANONICAL_MIGRATION.json",
   "runtime_executed": false

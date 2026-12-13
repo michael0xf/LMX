@@ -10,8 +10,7 @@ C99SignatureData_text_paths_utf8:
         size_t: arg_arg2
         return: @BridgeAbi\Pointer
     d_d115b40df8c3e2e0688a:
-        @BridgeAbi\Pointer: arg_src1
-        @BridgeAbi\Pointer: arg_src2
+        @BridgeAbi\Pointer: arg_src1 arg_src2
         return: @BridgeAbi\NativeValue
 
 C99Signatures_text_paths_utf8:

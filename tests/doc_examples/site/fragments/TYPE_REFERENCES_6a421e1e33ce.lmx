@@ -1,3 +1,0 @@
-@: savedType typeof(obj)
-@: typeInfo sys\descriptor(savedType)
-@: currentTypeInfo sys\descriptor(typeof(obj))

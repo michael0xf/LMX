@@ -1,3 +1,4 @@
-int: axes io\input\sdl\GetNumHapticAxes(device)
-int: enoughAxes axes >= 2
-int: failed axes < 0
+int:
+    axes := io\input\sdl\GetNumHapticAxes(device)
+    enoughAxes := axes >= 2
+    failed := axes < 0

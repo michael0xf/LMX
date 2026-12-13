@@ -10,11 +10,11 @@
       ],
       "metrics": {
         "procedural": {
-          "characters": 191,
-          "characters_with_whitespace": 321,
+          "characters": 197,
+          "characters_with_whitespace": 328,
           "nonblank_lines": 14,
-          "utf8_bytes": 321,
-          "sha256": "195003b424801af56b425d8bb0480cb708b72eca768e79433768ac61b73d27e5"
+          "utf8_bytes": 328,
+          "sha256": "a73af5de072da7cad047a7e758fa36600f5468713e0d950e0a82520f06571a84"
         },
         "functional": {
           "characters": 183,
@@ -57,11 +57,11 @@
       "language": "LMX",
       "variant": "core",
       "metrics": {
-        "characters": 389,
-        "characters_with_whitespace": 593,
+        "characters": 405,
+        "characters_with_whitespace": 606,
         "nonblank_lines": 26,
-        "utf8_bytes": 593,
-        "sha256": "282bc5c867aa94c03d19f24f991427c6128df0e524b106d75cb532839c633262"
+        "utf8_bytes": 606,
+        "sha256": "1ec89d41dcc3e6fb15efc3ea84a3bb7d89dc1be07383f0f24345ca936fbdb345"
       },
       "selection": "one canonical implementation"
     },
@@ -100,18 +100,18 @@
       ],
       "metrics": {
         "procedural": {
-          "characters": 82,
-          "characters_with_whitespace": 202,
+          "characters": 84,
+          "characters_with_whitespace": 205,
           "nonblank_lines": 10,
-          "utf8_bytes": 202,
-          "sha256": "77b276c0c5842d3cce0a6c1e672b5e27d74f23a1f3fd4e59855b42b3e74cf8ec"
+          "utf8_bytes": 205,
+          "sha256": "9c4264f66a3727ef2dc884567bf2b832132b8e4046a0bc808f24eb2af4441b80"
         },
         "functional": {
-          "characters": 357,
-          "characters_with_whitespace": 609,
-          "nonblank_lines": 26,
-          "utf8_bytes": 609,
-          "sha256": "683b84af9fe9266da660b23299c49e0666ea75a6edff02db48b5f18cec9f2e10"
+          "characters": 353,
+          "characters_with_whitespace": 596,
+          "nonblank_lines": 25,
+          "utf8_bytes": 596,
+          "sha256": "bc6c6ff7094d74a003e55bad3531d5c5e77ab94c5c177c048fa3285e9b943c47"
         }
       },
       "selection": "both full styles; no shortest-only selection"
@@ -147,11 +147,11 @@
       "language": "LMX",
       "variant": "core",
       "metrics": {
-        "characters": 559,
-        "characters_with_whitespace": 854,
-        "nonblank_lines": 33,
-        "utf8_bytes": 854,
-        "sha256": "38d8bd79a60898bc3f10aad0d587b6ea5d3a4d140a596f49ef1f25a82e50018d"
+        "characters": 575,
+        "characters_with_whitespace": 875,
+        "nonblank_lines": 34,
+        "utf8_bytes": 875,
+        "sha256": "5208eb7df8226c6dfe787543d6a45308d8417493ee276ba19e52a2277f9decee"
       },
       "selection": "one canonical implementation"
     },
@@ -190,18 +190,18 @@
       ],
       "metrics": {
         "procedural": {
-          "characters": 745,
-          "characters_with_whitespace": 1322,
-          "nonblank_lines": 56,
-          "utf8_bytes": 1322,
-          "sha256": "cfb2d78aa11d2f66534d15abf36d478e24ce9d30c8a69a0c2ff0ad764d19bcf3"
+          "characters": 775,
+          "characters_with_whitespace": 1349,
+          "nonblank_lines": 54,
+          "utf8_bytes": 1349,
+          "sha256": "383fc469932fa8369ecda980be29d42cacd40cfe9b258987933fc0258b4cd0e3"
         },
         "functional": {
-          "characters": 623,
-          "characters_with_whitespace": 1144,
+          "characters": 655,
+          "characters_with_whitespace": 1182,
           "nonblank_lines": 47,
-          "utf8_bytes": 1144,
-          "sha256": "b4a51f0b0fca945c344e19d7ed4edf5febbd84e51186f0c01413a72b025ed5cf"
+          "utf8_bytes": 1182,
+          "sha256": "9ab4129bd503b561cecaa2e995757ccfa25fc8bb3fc5c7e968007fa8e37f8c45"
         }
       },
       "selection": "both full styles; no shortest-only selection"
@@ -237,11 +237,11 @@
       "language": "LMX",
       "variant": "core",
       "metrics": {
-        "characters": 401,
-        "characters_with_whitespace": 560,
-        "nonblank_lines": 18,
-        "utf8_bytes": 560,
-        "sha256": "4358e1157cd379ff1da5aca4d8f93ab7bc03274b521976994aad14d2bd69ab6d"
+        "characters": 399,
+        "characters_with_whitespace": 573,
+        "nonblank_lines": 16,
+        "utf8_bytes": 573,
+        "sha256": "0da1381725cc69d18928d57e148f619e2e05a33aec36256df85e7a504c842a05"
       },
       "selection": "one canonical implementation"
     },
@@ -280,18 +280,18 @@
       ],
       "metrics": {
         "procedural": {
-          "characters": 501,
-          "characters_with_whitespace": 748,
-          "nonblank_lines": 31,
-          "utf8_bytes": 748,
-          "sha256": "84d9b8a30f6c0e9750a9f841c6e242a6827c5b4ea7874937b843782db37c11fa"
+          "characters": 505,
+          "characters_with_whitespace": 758,
+          "nonblank_lines": 29,
+          "utf8_bytes": 758,
+          "sha256": "334fa54cc638b207df459cf81b6f5adf5099499980b8b5bc03f6519d9247d757"
         },
         "functional": {
-          "characters": 207,
-          "characters_with_whitespace": 307,
-          "nonblank_lines": 13,
-          "utf8_bytes": 307,
-          "sha256": "6527e737b89c6941be32c96b63d837f135bc7e188fc016e4d72fe69bf7d7fffb"
+          "characters": 206,
+          "characters_with_whitespace": 294,
+          "nonblank_lines": 11,
+          "utf8_bytes": 294,
+          "sha256": "c7b1029c246ed61edb327086722274ff3fafbadb1963feb231916b365cf5185d"
         }
       },
       "selection": "both full styles; no shortest-only selection"
@@ -327,11 +327,11 @@
       "language": "LMX",
       "variant": "core",
       "metrics": {
-        "characters": 497,
-        "characters_with_whitespace": 679,
-        "nonblank_lines": 18,
-        "utf8_bytes": 679,
-        "sha256": "998c29bdd3ff06f860085acd9e469aeb27ee37591ef31e4ada45517ce163641d"
+        "characters": 501,
+        "characters_with_whitespace": 693,
+        "nonblank_lines": 16,
+        "utf8_bytes": 693,
+        "sha256": "46ff65e0ecf3bd001e395c89cd1649262878c47de7948203e908deff3ecdfc21"
       },
       "selection": "one canonical implementation"
     },

@@ -3,28 +3,21 @@
 
 C99SignatureData_graphics_libspng:
     d_02db2ec514e1d1543c9f:
-        size_t: arg_count
-        size_t: arg_size
+        size_t: arg_count arg_size
         return: @BridgeAbi\Pointer
     d_0c0b2612586a74dbcea9:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_user
-        @BridgeAbi\Pointer: arg_dest
+        @BridgeAbi\Pointer: arg_ctx arg_user arg_dest
         size_t: arg_length
         return: int
     d_6d84366229d5ff7e2d5a:
         @BridgeAbi\Pointer: arg_ptr
         return: @BridgeAbi\NativeValue
     d_9c9f76dc81a85800dbf6:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_user
-        @BridgeAbi\Pointer: arg_src
+        @BridgeAbi\Pointer: arg_ctx arg_user arg_src
         size_t: arg_length
         return: int
     d_acd5d0d1c5d30a516d83:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_user
-        @BridgeAbi\Pointer: arg_dst_src
+        @BridgeAbi\Pointer: arg_ctx arg_user arg_dst_src
         size_t: arg_length
         return: int
     d_c1a83881906c5fb12598:

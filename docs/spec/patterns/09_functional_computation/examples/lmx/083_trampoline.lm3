@@ -3,8 +3,7 @@ Trampoline:
     return: @
     Throws: copy(@partial\throws) FxCallFailure
     lib:
-        int: x
-        int: n
+        int: x n
         @: next
         f:
             throws: copy(@Throws)

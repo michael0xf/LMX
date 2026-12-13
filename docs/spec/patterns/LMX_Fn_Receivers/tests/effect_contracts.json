@@ -422,6 +422,9 @@
     "ReceiverIndex",
     "SequenceSize"
   ],
+  "FxCaptureValue\\capture": [
+    "FxRecordArity"
+  ],
   "FxClamp\\clamp": [
     "NumericDomain"
   ],
@@ -796,13 +799,7 @@
     "ReceiverIndex",
     "SequenceSize"
   ],
-  "FxIdentity\\identity": [
-    "FxIndex",
-    "FxKernelFailure",
-    "FxTypeToken",
-    "ReceiverIndex",
-    "SequenceSize"
-  ],
+  "FxIdentity\\identity": [],
   "FxIndexOf\\indexOf": [
     "FxCallFailure",
     "FxKernelFailure",

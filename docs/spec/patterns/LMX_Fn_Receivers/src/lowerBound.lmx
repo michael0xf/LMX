@@ -1,22 +1,19 @@
 FxLowerBound:
-    @: items
-    @: needle
-    @: less
+    @: items needle less
     return: int
     lowerBound:
         throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqRead\read\throws) copy(@FxApply\apply\throws) copy(@FxSeqPredicate\truth\throws)
         @: sourceItems := items
         FxSeqInfo\get(sourceItems)
-        int: low := 0
-        int: high := length(sourceItems)
+        int: low := 0, high := length(sourceItems)
         if: high = 0
             return: 0
-        @: sought := needle
-        @: compare := less
+        @: sought := needle, compare := less
         while: low < high
             int: middle := low + (high - low) / 2
-            @: item := FxSeqRead\read(sourceItems middle)
-            @: flag := FxApply\apply(compare, FxTwo\make(item sought))
+            @:
+                item := FxSeqRead\read(sourceItems middle)
+                flag := FxApply\apply(compare, FxTwo\make(item sought))
             if: FxSeqPredicate\truth(flag) != 0
                 low := middle + 1
             else:

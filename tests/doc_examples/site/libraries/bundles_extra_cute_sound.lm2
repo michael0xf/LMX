@@ -2,5 +2,5 @@ MonoSource:
     const: @audio\cute_sound\cs_audio_source_t: recording
     return: int
     run:
-        int: channels audio\cute_sound\cs_get_channel_count(recording)
+        int: channels := audio\cute_sound\cs_get_channel_count(recording)
         return: channels = 1

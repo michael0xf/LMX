@@ -3,29 +3,30 @@ include: "dr_wav.h"
 
 DrWavNative:
     Format:
-        []char: lmxType "Format"
-        []char: cType "drwav_data_format"
-        []char: cRole "any"
-        []char: header "dr_wav.h"
-        []char: binding "native_alias"
+        []char:
+            lmxType := "Format"
+            cType := "drwav_data_format"
+            cRole := "any"
+            header := "dr_wav.h"
+            binding := "native_alias"
     drwav_container_riffCall:
         return: audio\dr_wav\drwav_container
         run:
             return: c.drwav_container_riff
     ---
     drwav_container_riffCallSignature :: drwav_container_riffCall
-    @drwav_container_riffCallSignature: drwav_container_riff drwav_container_riffCall\run
+    @drwav_container_riffCallSignature: drwav_container_riff := drwav_container_riffCall\run
     DR_WAVE_FORMAT_PCMCall:
         return: uint
         run:
             return: c.DR_WAVE_FORMAT_PCM
     ---
     DR_WAVE_FORMAT_PCMCallSignature :: DR_WAVE_FORMAT_PCMCall
-    @DR_WAVE_FORMAT_PCMCallSignature: DR_WAVE_FORMAT_PCM DR_WAVE_FORMAT_PCMCall\run
+    @DR_WAVE_FORMAT_PCMCallSignature: DR_WAVE_FORMAT_PCM := DR_WAVE_FORMAT_PCMCall\run
     DRWAV_SUCCESSCall:
         return: int
         run:
             return: c.DRWAV_SUCCESS
     ---
     DRWAV_SUCCESSCallSignature :: DRWAV_SUCCESSCall
-    @DRWAV_SUCCESSCallSignature: DRWAV_SUCCESS DRWAV_SUCCESSCall\run
+    @DRWAV_SUCCESSCallSignature: DRWAV_SUCCESS := DRWAV_SUCCESSCall\run

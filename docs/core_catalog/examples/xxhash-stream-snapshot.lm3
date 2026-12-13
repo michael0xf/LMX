@@ -4,9 +4,10 @@ include: "../bindings/hash.lm2"
 XxhashStreamSnapshot:
     return: int
     run:
-        []char: first := "first-"
-        []char: second := "second"
-        []char: whole := "first-second"
+        []char:
+            first := "first-"
+            second := "second"
+            whole := "first-second"
         @hash\xxhash_modern\XXH64_state_t: state := hash\XXH64_createState()
         if: state = 0
             return: 1

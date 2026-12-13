@@ -4,6 +4,8 @@ A **design pattern** is a way to solve a problem that recurs in different progra
 
 Start with the problem and the result. Then compare where each language keeps the data and how control passes between participants. The tables compare the sizes of the listings shown. The 23 basic patterns are followed by 112 examples in 11 groups.
 
+[Summary of 135 comparisons](../docs/spec/patterns/STATISTICS_2026-11-22.md) · [99 scenarios for Haskell, Julia, Perl and Common Lisp](../docs/spec/comparision/README.md) · [Language tables](../docs/spec/comparision/STATISTICS.md) (in Russian)
+
 ## Basic patterns
 
 Comparison tables: [01–09](../docs/spec/patterns/LMX_Comparison_2026-11-20.en.md) · [10–18](../docs/spec/patterns/LMX_Comparison_10-18.en.md) · [19–23](../docs/spec/patterns/LMX_Comparison_19-23.en.md).

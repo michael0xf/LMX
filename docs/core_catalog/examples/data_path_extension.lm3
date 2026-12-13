@@ -5,10 +5,12 @@ include: "../bindings/extensions/cwalk.lm2"
 PathExtension:
     return: int
     run:
-        []char: sourcePath := "archive/report.csv\0"
-        []char: newExtension := ".json\0"
-        @char: output := Standard\malloc(128)
-        @char: extension := 0
+        []char:
+            sourcePath := "archive/report.csv\0"
+            newExtension := ".json\0"
+        @char:
+            output := Standard\malloc(128)
+            extension := 0
         size_t: length := 0
         Standard\assert(output != 0)
         os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())

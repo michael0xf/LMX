@@ -14,18 +14,14 @@
 
 ```lmx
 InboxMessage:
-    @: db
-    @: broker
-    int: subscriber
-    int: eventId
-    int: delta
+    @: db broker
+    int: subscriber eventId delta
     apply:
         if: db\tryInsert(subscriber eventId)
             db\addBalance(delta)
     ---
     receiveEvent:
-        throws: copy(@partial\throws)
-        db\atomic(body := partial(@apply, (db; broker; subscriber; eventId; delta)))
+        db\atomic(@apply)
         broker\ack(eventId)
 ```
 
@@ -86,7 +82,7 @@ func Receive(db InboxDB,broker Broker,subscriber,eventID,delta int) error {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 251 | 14 |
+| LMX | 161 | 10 |
 | Java | 337 | 14 |
 | Go | 405 | 17 |
 

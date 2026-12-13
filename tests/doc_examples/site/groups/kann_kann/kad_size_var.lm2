@@ -1,2 +1,1 @@
-int: measured ml\kann\kad_size_var(n v)
-int: atLeast16 measured >= 16
+int: measured := ml\kann\kad_size_var(n v), atLeast16 := measured >= 16

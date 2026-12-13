@@ -10,8 +10,7 @@ CssStylesheet:
         Standard\memset(@options, 0, sizeof(options))
         @document\css\libcss\css_stylesheet: sheet
         @document\css\libcss\css_select_ctx: context
-        size_t: before
-        size_t: after
+        size_t: before after
         uint32_t: count
         options\params_version := CssNative\CSS_STYLESHEET_PARAMS_VERSION_1()
         options\level := CssNative\CSS_LEVEL_21()

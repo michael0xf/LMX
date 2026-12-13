@@ -1,0 +1,21 @@
+Screen:
+    int:
+        shown := 0
+        value
+    show:
+        node\int\shown := value
+
+ViewModel:
+    int:
+        count := 0
+        value
+    @: changed := @Screen\show
+    set:
+        node\int\count := value
+        changed(value := node\int\count * 2)
+
+Demo:
+    return: int
+    run:
+        ViewModel\set(value := 6)
+        return: Screen\int\shown

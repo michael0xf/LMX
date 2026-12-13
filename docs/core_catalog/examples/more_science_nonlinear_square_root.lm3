@@ -4,8 +4,9 @@ include: "../bindings/extensions/numeric_extra_cminpack.lm2"
 NonlinearSquareRoot:
     return: int
     run:
-        [1]double: x := [1]
-        [1]double: residual
+        [1]double:
+            x := [1]
+            residual
         [8]double: work
         int: status := math\fit\hybrd1(CminpackNative\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
         Standard\assert(status = 1)

@@ -14,8 +14,7 @@ admitted — уже проверенное решение, а не клиент�
 
 ```lmx
 Front:
-    int: admitted
-    int: route
+    int: admitted route
     return: int
     handle:
         if: admitted = 0
@@ -71,7 +70,7 @@ static class Example {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 119 | 12 |
+| LMX | 115 | 11 |
 | TypeScript | 147 | 6 |
 | C# | 153 | 8 |
 

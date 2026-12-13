@@ -8,4 +8,4 @@ UtensilNative:
             return: c.UT_CPU
     ---
     CpuDeviceCallSignature :: CpuDeviceCall
-    @CpuDeviceCallSignature: cpuDevice CpuDeviceCall\run
+    @CpuDeviceCallSignature: cpuDevice := CpuDeviceCall\run

@@ -162,14 +162,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Policy:\n    int: income\n    int: expense\n    return: int\n    eligible:\n        return: income - expense >= 30\n\nPresenter:\n    int: decision\n    return: int\n    render:\n        if: decision != 0\n            return: 200\n        return: 422\n\nUseCase:\n    int: income\n    int: expense\n    @: output\n    return: int\n    execute:\n        return: output(decision := Policy\\eligible(income expense))\n    demo:\n        return: execute(100, 60, @Presenter\\render)\n",
+          "code": "Policy:\n    int: income expense\n    return: int\n    eligible:\n        return: income - expense >= 30\n\nPresenter:\n    int: decision\n    return: int\n    render:\n        if: decision != 0\n            return: 200\n        return: 422\n\nUseCase:\n    int: income expense\n    @: output\n    return: int\n    execute:\n        return: output(decision := Policy\\eligible(income expense))\n    demo:\n        return: execute(100, 60, @Presenter\\render)\n",
           "notes_ru": "Вызов UseCase\\demo(). output(decision:int)→int — внешний порт отображения; бизнес-правило не читает HTTP-профиль или GUI. Сокращение 23-Nov: income/expense use ordinary autofill; the predicate still sees both actual values.",
           "notes_en": "Call UseCase\\demo(). output(decision:int)→int is an outer presentation port; the business rule does not read an HTTP profile or GUI.",
           "metrics": {
-            "characters": 300,
-            "nonblank_lines": 22,
-            "utf8_bytes": 454,
-            "sha256": "6435edc2f2fc0cf9db1d1f756954f6a2a5986ade600959184dff6894156dd9c1"
+            "characters": 292,
+            "nonblank_lines": 20,
+            "utf8_bytes": 436,
+            "sha256": "31948c9c5475367f35c69de2df086c7fd84279e4e9e6ec74a7c23f4f0da8bd80"
           }
         },
         {
@@ -228,14 +228,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Order:\n    int: quantity := 3\n    int: price := 10\n    return: int\n    total:\n        return: quantity * price\n\nRepository:\n    @: last := 0\n    @: order\n    save:\n        node\\@\\last := order\n\nApplication:\n    @: order\n    @: save\n    return: int\n    submit:\n        save(order := order)\n        return: order\\total()\n    demo:\n        return: submit(@Order, @Repository\\save)\n",
+          "code": "Order:\n    int:\n        quantity := 3\n        price := 10\n    return: int\n    total:\n        return: quantity * price\n\nRepository:\n    @:\n        last := 0\n        order\n    save:\n        node\\@\\last := order\n\nApplication:\n    @: order save\n    return: int\n    submit:\n        save(order := order)\n        return: order\\total()\n    demo:\n        return: submit(@Order, @Repository\\save)\n",
           "notes_ru": "Вызов Application\\demo(). Order не зависит от Repository; save(order:@) сохраняет ссылку в тестовом адаптере. Сокращение 23-Nov: The retained save callback receives the caller order by its declared same-name input.",
           "notes_en": "Call Application\\demo(). Order has no repository dependency; the test adapter save(order:@) retains a reference.",
           "metrics": {
-            "characters": 244,
-            "nonblank_lines": 20,
-            "utf8_bytes": 378,
-            "sha256": "1a767a10d8800044332a612072816636946eb034529ef3bb50419324664745e1"
+            "characters": 236,
+            "nonblank_lines": 21,
+            "utf8_bytes": 387,
+            "sha256": "88f4328445e9cbbeb14aba23a3a96c660e9b818dad170252db7ace8d82d6ae22"
           }
         },
         {
@@ -360,14 +360,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Publisher:\n    @: audit\n    @: stock\n    @: sendEvent\n    int: quantity\n    publish:\n        sendEvent(destination := audit, quantity := quantity)\n        sendEvent(destination := stock, quantity := quantity)\n\nConsumer:\n    int: total := 0\n    int: quantity\n    receiveEvent:\n        node\\int\\total += quantity\n",
+          "code": "Publisher:\n    @: audit stock sendEvent\n    int: quantity\n    publish:\n        sendEvent(destination := audit, quantity := quantity)\n        sendEvent(destination := stock, quantity := quantity)\n\nConsumer:\n    int:\n        total := 0\n        quantity\n    receiveEvent:\n        node\\int\\total += quantity\n",
           "notes_ru": "sendEvent(destination:Message-ref,quantity:int)→без результата — supplied адаптер существующего Message send/post; он создаёт отдельное письмо с сформированными аргументами и доставляет receiveEvent в последовательный turn адресата. Audit и Stock — два отдельно созданных исполняемых Message из Consumer.",
           "notes_en": "sendEvent(destination:Message-ref,quantity:int)→no result is a supplied adapter of existing Message send/post. It forms a separate letter and invokes receiveEvent on the recipient’s serial turn. Audit and Stock are separately created executing Messages based on Consumer.",
           "metrics": {
-            "characters": 221,
-            "nonblank_lines": 13,
-            "utf8_bytes": 311,
-            "sha256": "60c6926753c60bfcfe721aa652502af46f2c84a915622288a4c552cfac6ca7ae"
+            "characters": 213,
+            "nonblank_lines": 12,
+            "utf8_bytes": 304,
+            "sha256": "3ae3a459effe520979523ed94c60d1ae989df6484b29f2512fe8203eb6c7c12f"
           }
         },
         {
@@ -495,7 +495,7 @@
       "scenario_en": "Receive an int and an ordered list of int→int callables. Apply each once; return the input for an empty list.",
       "expected_ru": "Для -3 и стадий normalize,double,offset результаты 3,6,7; пустой список сохраняет -3.",
       "expected_en": "For -3 with normalize,double,offset the intermediate values are 3,6,7; an empty list preserves -3.",
-      "lmx_notes_ru": "Точное текущее определение FxPipe извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md).",
+      "lmx_notes_ru": "Точное текущее определение FxPipe извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся.",
       "lmx_notes_en": "The exact current FxPipe definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed.",
       "comparison_ru": "В LMX общий исполнитель формирует right, а библиотека явно выполняет обход. Java использует int-specialized functional interface, Go — обычные функции и variadic slice. Ни один вариант не импортирует готовый Pipe или готовый pipeline/fold для реализации самого Pipe. Обобщённая версия 23-Nov сохранена [отдельно](extended_comparisons/093_pipe_implementation_generalized_comparision.md); она не подменяет эту узкую задачу.",
       "comparison_en": "The expression executor forms LMX right; the library explicitly iterates it. Java uses an int-specialized functional interface, Go ordinary functions and a variadic slice. None imports the ready Pipe or a ready pipeline/fold to implement Pipe. The wider 23-Nov contract remains in a separate comparison and does not replace this finite task.",
@@ -505,14 +505,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxPipe:\n    @: value\n    @: stages\n    return: @\n    pipe:\n        throws: copy(@FxThrows\\call) FxArity ReceiverIndex\n        @: heldStages := stages\n        FxSeqInfo\\get(heldStages)\n        @: current := value\n        int: i := 0\n        while: i < length(heldStages)\n            @: stage := \\FxSeqRead\\read(heldStages i)\n            @: shape := FxKernel\\signature(stage)\n            if: length(shape\\inputTypes) != 1 || shape\\hasResult = 0\n                throw: FxArity()\n            current := FxApply\\apply(stage, FxOne\\make(current))\n            i += 1\n        return: current\n",
-          "notes_ru": "Точное текущее определение FxPipe извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md).",
+          "code": "FxPipe:\n    @: value stages\n    return: @\n    pipe:\n        throws: copy(@FxThrows\\call) FxArity ReceiverIndex\n        @: heldStages := stages\n        FxSeqInfo\\get(heldStages)\n        @: current := value\n        int: i := 0\n        while: i < length(heldStages)\n            @: stage := \\FxSeqRead\\read(heldStages i), shape := FxKernel\\signature(stage)\n            if: length(shape\\inputTypes) != 1 || shape\\hasResult = 0\n                throw: FxArity()\n            current := FxApply\\apply(stage, FxOne\\make(current))\n            i += 1\n        return: current\n",
+          "notes_ru": "Точное текущее определение FxPipe извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся.",
           "notes_en": "The exact current FxPipe definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed.",
           "metrics": {
-            "characters": 379,
-            "nonblank_lines": 18,
-            "utf8_bytes": 584,
-            "sha256": "06ce0cd15ff86ffe8d8c9f98daf1ef30a854d8ae5b8764e4da644e55007eb06d"
+            "characters": 376,
+            "nonblank_lines": 16,
+            "utf8_bytes": 563,
+            "sha256": "d1d44a6447ce76e9a1a06c1bfd33df8c3b69ede09e745cffa775991ab50cb125"
           }
         },
         {
@@ -593,14 +593,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Board:\n    int: raw := 4\n    int: normalized := 0\n    int: result := 0\n\nExperts:\n    @: board := @Board\n    return: int\n    normalize:\n        if: board\\int\\normalized = 0\n            board\\int\\normalized := board\\int\\raw + 1\n            return: 1\n        return: 0\n    derive:\n        if: board\\int\\normalized != 0 && board\\int\\result = 0\n            board\\int\\result := board\\int\\normalized * 2\n            return: 1\n        return: 0\n    demo:\n        board\\int\\normalized := 0\n        board\\int\\result := 0\n        int: changed := 1\n        while: changed != 0\n            changed := derive() + normalize()\n        return: board\\int\\result\n",
+          "code": "Board:\n    int:\n        raw := 4\n        normalized := 0\n        result := 0\n\nExperts:\n    @: board := @Board\n    return: int\n    normalize:\n        if: board\\int\\normalized = 0\n            board\\int\\normalized := board\\int\\raw + 1\n            return: 1\n        return: 0\n    derive:\n        if: board\\int\\normalized != 0 && board\\int\\result = 0\n            board\\int\\result := board\\int\\normalized * 2\n            return: 1\n        return: 0\n    demo:\n        board\\int\\normalized := 0\n        board\\int\\result := 0\n        int: changed := 1\n        while: changed != 0\n            changed := derive() + normalize()\n        return: board\\int\\result\n",
           "notes_ru": "Вызов Experts\\demo(). Доска и источники знаний живут в одном Message; общий граф меняет только его последовательный исполнитель.",
           "notes_en": "Call Experts\\demo(). The board and knowledge sources live in one Message; only its serial executor mutates the graph.",
           "metrics": {
-            "characters": 405,
-            "nonblank_lines": 24,
-            "utf8_bytes": 644,
-            "sha256": "5c1a77bc5384095f2ca17993ad15660079a86071ad0d1f5c832e1e55f3f61d3e"
+            "characters": 397,
+            "nonblank_lines": 25,
+            "utf8_bytes": 650,
+            "sha256": "71390fcca8d9a5929f1810979bb105e46109e8bf7e2d591cdd35b36e6f775b5a"
           }
         },
         {
@@ -657,14 +657,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Plugins:\n    int: value\n    return: int\n    twice:\n        return: value * 2\n    thrice:\n        return: value * 3\n\nKernel:\n    @: extension := @Plugins\\twice\n    @: implementation\n    int: value\n    return: int\n    install:\n        node\\@\\extension := implementation\n        return: 1\n    execute:\n        return: node\\extension(value := value)\n    demo:\n        install(implementation := @Plugins\\twice)\n        int: first := execute(value := 5)\n        install(implementation := @Plugins\\thrice)\n        return: first + execute(value := 5)\n",
+          "code": "Plugins:\n    int: value\n    return: int\n    twice:\n        return: value * 2\n    thrice:\n        return: value * 3\n\nKernel:\n    @:\n        extension := @Plugins\\twice\n        implementation\n    int: value\n    return: int\n    install:\n        node\\@\\extension := implementation\n        return: 1\n    execute:\n        return: node\\@\\extension(value)\n    demo:\n        install(implementation := @Plugins\\twice)\n        int: first := execute(value := 5)\n        install(implementation := @Plugins\\thrice)\n        return: first + execute(value := 5)\n",
           "notes_ru": "Вызов Kernel\\demo(). Изменяется ссылка extension на уже существующий метод. Это не редактирование исполняемого тела и не скрытая компиляция.",
           "notes_en": "Call Kernel\\demo(). extension changes to an existing method. This neither edits a method body nor triggers hidden compilation.",
           "metrics": {
-            "characters": 370,
-            "nonblank_lines": 22,
-            "utf8_bytes": 543,
-            "sha256": "7a499b5912787f51fb7a8db22d0e75ea8d9537665dce0e9f175e8e193f766359"
+            "characters": 363,
+            "nonblank_lines": 23,
+            "utf8_bytes": 545,
+            "sha256": "cb50b669495d93991cd76d9f64e63fd2ce1b27851221e8066e43e94948368f01"
           }
         },
         {
@@ -789,14 +789,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Backends:\n    int: route\n    return: int\n    legacy:\n        return: 100 + route\n    modern:\n        return: 200 + route\n\nRouter:\n    int: migrated := 0\n    int: route\n    return: int\n    handle:\n        if: route = 1 && node\\int\\migrated != 0\n            return: Backends\\modern(route)\n        return: Backends\\legacy(route)\n    demo:\n        node\\int\\migrated := 0\n        int: before := handle(route := 1)\n        node\\int\\migrated := 1\n        return: before + handle(route := 1) + handle(route := 2)\n",
+          "code": "Backends:\n    int: route\n    return: int\n    legacy:\n        return: 100 + route\n    modern:\n        return: 200 + route\n\nRouter:\n    int:\n        migrated := 0\n        route\n    return: int\n    handle:\n        if: route = 1 && node\\int\\migrated != 0\n            return: Backends\\modern(route)\n        return: Backends\\legacy(route)\n    demo:\n        node\\int\\migrated := 0\n        int: before := handle(route := 1)\n        node\\int\\migrated := 1\n        return: before + handle(route := 1) + handle(route := 2)\n",
           "notes_ru": "Вызов Router\\demo(). В HTTP-профиле Router — владелец явной маршрутной Table; изменения принимает своим Message turn. Листинг показывает решение о маршруте после decoder/admission.",
           "notes_en": "Call Router\\demo(). In the HTTP profile Router owns an explicit route Table and changes it on its Message turn. The listing shows routing after decoding/admission.",
           "metrics": {
-            "characters": 332,
-            "nonblank_lines": 20,
-            "utf8_bytes": 505,
-            "sha256": "a25cbc56be32542f986c0f790230c4165f334276c99092495e8a212d6becee5e"
+            "characters": 328,
+            "nonblank_lines": 21,
+            "utf8_bytes": 512,
+            "sha256": "765f151ea0ecce95e7caee7017bbcbe59e60e6136c34e3f675033e718eab3ef1"
           }
         },
         {

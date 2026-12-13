@@ -6,8 +6,7 @@ C99SignatureData_http_parser_llhttp:
         @BridgeAbi\Pointer: arg_arg1
         return: int
     d_90e8431020aea1f2ccdf:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_at
+        @BridgeAbi\Pointer: arg_arg1 arg_at
         size_t: arg_length
         return: int
 

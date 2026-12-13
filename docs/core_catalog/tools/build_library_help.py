@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+from itertools import groupby
 import json
 import os
 from pathlib import Path
@@ -91,12 +92,38 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def grouped_fields(fields):
+    """Keep native parameter order and join only consecutive equal TYPEs."""
+    for typ, run in groupby(fields, key=lambda field: field[0]):
+        yield typ, [name for _, name in run]
+
+
 def lines_text(lines):
-    return '\n'.join(lines) + '\n'
+    """Render generated declarations without touching their initializers."""
+    def fields():
+        for line in lines:
+            match = re.fullmatch(r'( +)((?:const: )?[^ :]+): ([A-Za-z_]\w*(?: := .+)?)', line)
+            if match and match[2] not in {'return', 'throws', 'if'}:
+                yield (match[1], match[2]), match[3]
+            else:
+                yield None, line
+
+    result = []
+    for key, items in grouped_fields(fields()):
+        if key is None:
+            result.extend(items)
+            continue
+        indent, typ = key
+        if any(' := ' in item for item in items[:-1]):
+            result.append(indent + typ + ':')
+            result.extend(indent + '    ' + item for item in items)
+        else:
+            result.append(indent + typ + ': ' + ' '.join(items))
+    return '\n'.join(result) + '\n'
 
 
 def text_field(lines, level, name, value):
-    lines.append('    ' * level + '[]char: ' + name + ' ' + quote(value))
+    lines.append('    ' * level + '[]char: ' + name + ' := ' + quote(value))
 
 
 def relative(project_path):
@@ -181,7 +208,7 @@ def source_section(topic, implementations=None):
     for index, evidence in enumerate(topic['evidence']):
         lines.append(f'        local{index:03}:')
         text_field(lines, 3, 'file', relative(evidence['path']))
-        lines.append(f'            int: line {evidence["line"]}')
+        lines.append(f'            int: line := {evidence["line"]}')
         text_field(lines, 3, 'role', 'Source of this example and its expected behavior; not the LMX test entry.')
         text_field(lines, 3, 'note', evidence['note'])
         text_field(lines, 3, 'sha256', evidence['sha256'])
@@ -194,7 +221,7 @@ def source_section(topic, implementations=None):
         for index, location in enumerate(implementations):
             lines.append(f'        nativeImplementation{index:03}:')
             text_field(lines, 3, 'file', relative(location['path']))
-            lines.append(f'            int: line {location["line"]}')
+            lines.append(f'            int: line := {location["line"]}')
             text_field(lines, 3, 'kind', location['implementation_kind'])
             text_field(lines, 3, 'symbol', location['symbol'])
             text_field(lines, 3, 'sha256', location['sha256'])
@@ -205,7 +232,7 @@ def source_section(topic, implementations=None):
             for body_index, proof in enumerate(macro_bodies(location)):
                 lines.append(f'            macroBody{body_index:03}:')
                 text_field(lines, 4, 'file', relative(proof['path']))
-                lines.append(f'                int: line {proof["line"]}')
+                lines.append(f'                int: line := {proof["line"]}')
                 text_field(lines, 4, 'sha256', proof['sha256'])
                 for language in ('en', 'ru'):
                     text_field(lines, 4, 'viewer' + language.title(), source_viewer_url(
@@ -242,7 +269,7 @@ def help_source(topic, language='en', *, binding, table=None, implementations=No
     cases = native_cases(topic, formals)
     fixture_expected = topic.get('fixture_expected')
     available = selected.get('available', True)
-    lines = [root + ':', '    int: formatVersion 2']
+    lines = [root + ':', '    int: formatVersion := 2']
     for name, value in [('language', language), ('component', component), ('revision', REVISION),
                         ('adapterFile', relative(selected['binding_source']['path'])),
                         ('typeSettings', '../types/type_table.lmx'),
@@ -303,14 +330,14 @@ def help_source(topic, language='en', *, binding, table=None, implementations=No
         if observer_entries:
             lines += ['    ---', '    Contracts:']
             for item in observer_entries:
-                signature = '; '.join(typ + ': ' + name for typ, name in fields)
+                signature = '; '.join(typ + ': ' + ' '.join(names) for typ, names in grouped_fields(fields))
                 if signature:
                     signature += '; '
                 lines.append(f'        Observe{item["token"]} :: (' + signature + f'return: {item["result_type"]})')
         lines += ['    ---', '    Examples:', '        usage:']
         defaults = topic.get('example_args_lmx', cases[0]['args_lmx']) if cases else []
         for i, formal in enumerate(formals):
-            default = ' ' + defaults[i] if cases else ''
+            default = ' := ' + defaults[i] if cases else ''
             lines.append(f'            {formal["type"]}: {formal["name"]}' + default)
         if result != 'void':
             lines.append('            return: ' + result)
@@ -338,21 +365,21 @@ def help_source(topic, language='en', *, binding, table=None, implementations=No
         if observer_entries:
             lines.append('                throws: ' + ' '.join(f'copy(@{item["formal"]}\\throws)' for item in observer_entries))
         if fixture_expected:
-            lines.append(f'                {fixture_expected["type"]}: wanted {fixture_expected["name"]}')
+            lines.append(f'                {fixture_expected["type"]}: wanted := {fixture_expected["name"]}')
             if fixture_expected.get('minimum_lmx') is not None:
                 lines += [f'                if: wanted < ({fixture_expected["minimum_lmx"]})', '                    return: 0']
         for item in observer_entries:
-            lines.append(f'                @{root}\\Contracts\\Observe{item["token"]}: {item["local"]} {item["formal"]}')
+            lines.append(f'                @{root}\\Contracts\\Observe{item["token"]}: {item["local"]} := {item["formal"]}')
         run_cases = cases or [{'args_lmx': [f['name'] for f in formals]}]
         for case_index, case in enumerate(run_cases):
             saved = []
             for i, (formal, value) in enumerate(zip(formals, case['args_lmx'])):
                 name = f'input{case_index:02}_{i:02}'
-                lines.append(f'                {formal["type"]}: {name} {value}')
+                lines.append(f'                {formal["type"]}: {name} := {value}')
                 saved.append(name)
             actual = f'actual{case_index:02}'
             call = call_expression(examples_path, formals, saved)
-            lines.append('                ' + (result + ': ' + actual + ' ' if result != 'void' else '') + call)
+            lines.append('                ' + (result + ': ' + actual + ' := ' if result != 'void' else '') + call)
             if not topic.get('needs_typed_oracle') and result != 'void':
                 expectation = dict(topic, **case)
                 expectation['kind'] = expectation.get('test_kind', topic['test_kind'])
@@ -369,7 +396,7 @@ def help_source(topic, language='en', *, binding, table=None, implementations=No
                 observed = 'observed' + str(case_index) + item['token']
                 values = saved + ([actual] if result != 'void' else [])
                 passed = format_actuals(values)
-                lines.append(f'                {item["result_type"]}: {observed} {item["local"]}(' + passed + ')')
+                lines.append(f'                {item["result_type"]}: {observed} := {item["local"]}(' + passed + ')')
                 expectation = dict(item)
                 if fixture_expected and expectation.get('expected_lmx') == fixture_expected['name']:
                     expectation['expected_lmx'] = 'wanted'
@@ -395,8 +422,8 @@ def help_source(topic, language='en', *, binding, table=None, implementations=No
 
 def index_source(topics, language='en'):
     lines = ['# LMX library help index; load topic source as ordinary graph data.',
-             'C99LibraryHelpIndex:', '    int: formatVersion 1', '    []char: language ' + quote(language),
-             f'    int: libraries {len(topics)}', '    Entries:']
+             'C99LibraryHelpIndex:', '    int: formatVersion := 1', '    []char: language := ' + quote(language),
+             f'    int: libraries := {len(topics)}', '    Entries:']
     for index, topic in enumerate(topics):
         lines.append(f'        item{index:03}:')
         text_field(lines, 3, 'component', topic['component'])

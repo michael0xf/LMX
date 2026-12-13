@@ -419,17 +419,19 @@ A dot after indentation spaces is an ordinary `.` atom; leading dots in canonica
 
 ```lmx
 Point:
-. int: x := 4
-. int: y := 5
+. int:
+.. x := 4
+.. y := 5
 ```
 
 ```lmx
 Point:
-    int: x := 4
-    int: y := 5
+    int:
+        x := 4
+        y := 5
 ```
 
-Both forms put two fields in the body of `Point`: `int: x := 4` and `int: y := 5`. One physical line can contain several nested Frames, and one Frame can occupy several lines. In the table below, K is the current level, K + 1 is its immediate child level, and K − 1 is its parent level.
+Both forms give `Point` one `int` Structure with two fields, `x` and `y`. One physical line can contain several nested Frames, and one Frame can occupy several lines. In the table below, K is the current level, K + 1 is its immediate child level, and K − 1 is its parent level.
 
 | Next level or event | Effect |
 |---|---|
@@ -742,14 +744,14 @@ Operator matching, precedence and evaluation order are described in the [semanti
 Operator tokens combine with the same Frames and groups as any other fields:
 
 ```lmx
-SumSignature :: (int: a; int: b; return: int)
+SumSignature :: (int: a b; return: int)
 int -> (int int)
 int -> (int -> int)
 ```
 
 In the first line, one group to the right of `::` contains three short Frames. The semicolons complete the first two short forms; the closing parenthesis completes the third and the whole group. In the second line, the group contains two `int` atoms; in the third it contains the sequence `int`, `->`, `int`.
 
-Spaces around `::` are optional: `SumSignature::(int: a; int: b; return: int)` retains the same boundaries. Neither the names nor the operator symbols in these examples change the nesting rules. Their use for type descriptions is explained in [signature semantics](LMX_semantics.en.md#fn-signature).
+Spaces around `::` are optional: `SumSignature::(int: a b; return: int)` retains the same boundaries. Neither the names nor the operator symbols in these examples change the nesting rules. Their use for type descriptions is explained in [signature semantics](LMX_semantics.en.md#fn-signature).
 
 <a id="expression-notation"></a>
 <a id="postfix-pattern-grammar"></a>
@@ -836,6 +838,8 @@ int: value := 5
 ```
 
 The first head is `int` with body `value := 5`. The second is `@int` with body `p := @value`. The remaining heads are `[]@int`, `@[]int` and `[][3]int`. Prefix order is preserved.
+
+In `int: a b c := 1` all three names have type `int`. Only `c` gets the initial value `1`. A comma separates short initializers, as in `int: x := 4, y := 5`. In a vertical block each assignment goes on its own line under the common `int:` head.
 
 The usual name rules apply to `int` and `Model`. In `(Model): p` the whole group precedes the colon. A complete type can be computed.
 

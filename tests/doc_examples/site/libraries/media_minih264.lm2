@@ -1,7 +1,6 @@
 OddFrameWidth:
     const: @video\minih264\H264E_create_param_t: options
-    @int: stateSize
-    @int: scratchSize
+    @int: stateSize scratchSize
     return: int
     run:
         return: video\minih264\H264E_sizeof(options stateSize scratchSize)

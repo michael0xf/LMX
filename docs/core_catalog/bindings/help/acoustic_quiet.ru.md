@@ -56,7 +56,7 @@ size_t constrained_write ( sample_t * src , size_t src_len , sample_t * dst , si
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`constrained_write`](../audio.lm2#L57453):**
+**Форма вызова [`constrained_write`](../audio.lm2#L58024):**
 
 ```lm2
 audio\modem\quiet\constrained_write(input_src input_src_len input_dst input_dest_len)
@@ -64,7 +64,7 @@ audio\modem\quiet\constrained_write(input_src input_src_len input_dst input_dest
 
 **Реализация C:** [utility.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Futility.c&lang=ru#line-29)
 
-Источник: [common.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fcommon.h&lang=ru#line-39) · [Адаптер LMX: audio.lm2:57442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57442)
+Источник: [common.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fcommon.h&lang=ru#line-39) · [Адаптер LMX: audio.lm2:58013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58013)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
@@ -86,7 +86,7 @@ static size_t decoder_max_len ( decoder * d )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`decoder_max_len`](../audio.lm2#L57665):**
+**Форма вызова [`decoder_max_len`](../audio.lm2#L58256):**
 
 ```lm2
 audio\modem\quiet\decoder_max_len(input_d)
@@ -94,7 +94,7 @@ audio\modem\quiet\decoder_max_len(input_d)
 
 **Реализация C:** [decoder.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-492)
 
-Источник: [decoder.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=ru#line-62) · [Адаптер LMX: audio.lm2:57659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57659)
+Источник: [decoder.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=ru#line-62) · [Адаптер LMX: audio.lm2:58250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58250)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
@@ -115,7 +115,7 @@ static void decoder_modem_create ( const decoder_options * opt , decoder * d )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`decoder_modem_create`](../audio.lm2#L56956):**
+**Форма вызова [`decoder_modem_create`](../audio.lm2#L57528):**
 
 ```lm2
 audio\modem\quiet\decoder_modem_create(input_opt input_d)
@@ -123,7 +123,7 @@ audio\modem\quiet\decoder_modem_create(input_opt input_d)
 
 **Реализация C:** [decoder.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-185)
 
-Источник: [decoder.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=ru#line-61) · [Адаптер LMX: audio.lm2:56948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56948)
+Источник: [decoder.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=ru#line-61) · [Адаптер LMX: audio.lm2:57520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57520)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модуляция](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
@@ -144,7 +144,7 @@ static void decoder_ofdm_create ( const decoder_options * opt , decoder * d )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`decoder_ofdm_create`](../audio.lm2#L56964):**
+**Форма вызова [`decoder_ofdm_create`](../audio.lm2#L57536):**
 
 ```lm2
 audio\modem\quiet\decoder_ofdm_create(input_opt input_d)
@@ -152,7 +152,7 @@ audio\modem\quiet\decoder_ofdm_create(input_opt input_d)
 
 **Реализация C:** [decoder.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-151)
 
-Источник: [decoder.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=ru#line-60) · [Адаптер LMX: audio.lm2:56948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56948)
+Источник: [decoder.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=ru#line-60) · [Адаптер LMX: audio.lm2:57520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57520)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
@@ -180,7 +180,7 @@ static int decoder_on_decode ( unsigned char * header , int header_valid , unsig
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`decoder_on_decode`](../audio.lm2#L57477):**
+**Форма вызова [`decoder_on_decode`](../audio.lm2#L58048):**
 
 ```lm2
 audio\modem\quiet\decoder_on_decode(input_header input_header_valid input_payload input_payload_len input_payload_valid input_stats input_dvoid)
@@ -188,7 +188,7 @@ audio\modem\quiet\decoder_on_decode(input_header input_header_valid input_payloa
 
 **Реализация C:** [decoder.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-111)
 
-Источник: [decoder.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=ru#line-57) · [Адаптер LMX: audio.lm2:57458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57458)
+Источник: [decoder.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=ru#line-57) · [Адаптер LMX: audio.lm2:58029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58029)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
@@ -210,7 +210,7 @@ demodulator * demodulator_create ( const demodulator_options * opt )
 
 **Нативный результат:** `demodulator *`.
 
-**Форма вызова [`demodulator_create`](../audio.lm2#L57608):**
+**Форма вызова [`demodulator_create`](../audio.lm2#L58199):**
 
 ```lm2
 audio\modem\quiet\demodulator_create(input_opt)
@@ -218,7 +218,7 @@ audio\modem\quiet\demodulator_create(input_opt)
 
 **Реализация C:** [demodulator.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=ru#line-3)
 
-Источник: [demodulator.h:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=ru#line-5) · [Адаптер LMX: audio.lm2:57602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57602)
+Источник: [demodulator.h:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=ru#line-5) · [Адаптер LMX: audio.lm2:58193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58193)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
@@ -238,7 +238,7 @@ void demodulator_destroy ( demodulator * d )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`demodulator_destroy`](../audio.lm2#L57674):**
+**Форма вызова [`demodulator_destroy`](../audio.lm2#L58265):**
 
 ```lm2
 audio\modem\quiet\demodulator_destroy(input_d)
@@ -246,7 +246,7 @@ audio\modem\quiet\demodulator_destroy(input_d)
 
 **Реализация C:** [demodulator.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=ru#line-83)
 
-Источник: [demodulator.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=ru#line-9) · [Адаптер LMX: audio.lm2:57670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57670)
+Источник: [demodulator.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=ru#line-9) · [Адаптер LMX: audio.lm2:58261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58261)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
@@ -269,7 +269,7 @@ size_t demodulator_flush ( demodulator * d , float complex * symbols )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`demodulator_flush`](../audio.lm2#L57100):**
+**Форма вызова [`demodulator_flush`](../audio.lm2#L57671):**
 
 ```lm2
 audio\modem\quiet\demodulator_flush(input_d input_symbols)
@@ -277,7 +277,7 @@ audio\modem\quiet\demodulator_flush(input_d input_symbols)
 
 **Реализация C:** [demodulator.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=ru#line-69)
 
-Источник: [demodulator.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=ru#line-8) · [Адаптер LMX: audio.lm2:57093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57093)
+Источник: [demodulator.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=ru#line-8) · [Адаптер LMX: audio.lm2:57664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57664)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
@@ -299,7 +299,7 @@ size_t demodulator_flush_symbol_len ( const demodulator * d )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`demodulator_flush_symbol_len`](../audio.lm2#L57597):**
+**Форма вызова [`demodulator_flush_symbol_len`](../audio.lm2#L58188):**
 
 ```lm2
 audio\modem\quiet\demodulator_flush_symbol_len(input_d)
@@ -307,7 +307,7 @@ audio\modem\quiet\demodulator_flush_symbol_len(input_d)
 
 **Реализация C:** [demodulator.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=ru#line-61)
 
-Источник: [demodulator.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=ru#line-10) · [Адаптер LMX: audio.lm2:57591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57591)
+Источник: [demodulator.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=ru#line-10) · [Адаптер LMX: audio.lm2:58182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58182)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
@@ -332,7 +332,7 @@ size_t demodulator_recv ( demodulator * d , const sample_t * samples , size_t sa
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`demodulator_recv`](../audio.lm2#L57088):**
+**Форма вызова [`demodulator_recv`](../audio.lm2#L57659):**
 
 ```lm2
 audio\modem\quiet\demodulator_recv(input_d input_samples input_sample_len input_symbols)
@@ -340,7 +340,7 @@ audio\modem\quiet\demodulator_recv(input_d input_samples input_sample_len input_
 
 **Реализация C:** [demodulator.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=ru#line-28)
 
-Источник: [demodulator.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=ru#line-6) · [Адаптер LMX: audio.lm2:57077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57077)
+Источник: [demodulator.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=ru#line-6) · [Адаптер LMX: audio.lm2:57648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57648)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
@@ -363,7 +363,7 @@ static size_t encoder_fillsymbols ( encoder * e , size_t requested_length )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`encoder_fillsymbols`](../audio.lm2#L57114):**
+**Форма вызова [`encoder_fillsymbols`](../audio.lm2#L57685):**
 
 ```lm2
 audio\modem\quiet\encoder_fillsymbols(input_e input_requested_length)
@@ -371,7 +371,7 @@ audio\modem\quiet\encoder_fillsymbols(input_e input_requested_length)
 
 **Реализация C:** [encoder.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-323)
 
-Источник: [encoder.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=ru#line-56) · [Адаптер LMX: audio.lm2:57105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57105)
+Источник: [encoder.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=ru#line-56) · [Адаптер LMX: audio.lm2:57676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57676)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
@@ -393,7 +393,7 @@ static int encoder_is_assembled ( encoder * e )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`encoder_is_assembled`](../audio.lm2#L57685):**
+**Форма вызова [`encoder_is_assembled`](../audio.lm2#L58276):**
 
 ```lm2
 audio\modem\quiet\encoder_is_assembled(input_e)
@@ -401,7 +401,7 @@ audio\modem\quiet\encoder_is_assembled(input_e)
 
 **Реализация C:** [encoder.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-199)
 
-Источник: [encoder.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=ru#line-55) · [Адаптер LMX: audio.lm2:57679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57679)
+Источник: [encoder.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=ru#line-55) · [Адаптер LMX: audio.lm2:58270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58270)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
@@ -422,7 +422,7 @@ static void encoder_modem_create ( const encoder_options * opt , encoder * e )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`encoder_modem_create`](../audio.lm2#L56977):**
+**Форма вызова [`encoder_modem_create`](../audio.lm2#L57549):**
 
 ```lm2
 audio\modem\quiet\encoder_modem_create(input_opt input_e)
@@ -430,7 +430,7 @@ audio\modem\quiet\encoder_modem_create(input_opt input_e)
 
 **Реализация C:** [encoder.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-39)
 
-Источник: [encoder.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=ru#line-54) · [Адаптер LMX: audio.lm2:56969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56969)
+Источник: [encoder.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=ru#line-54) · [Адаптер LMX: audio.lm2:57541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57541)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модуляция](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
@@ -451,7 +451,7 @@ static void encoder_ofdm_create ( const encoder_options * opt , encoder * e )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`encoder_ofdm_create`](../audio.lm2#L56985):**
+**Форма вызова [`encoder_ofdm_create`](../audio.lm2#L57557):**
 
 ```lm2
 audio\modem\quiet\encoder_ofdm_create(input_opt input_e)
@@ -459,7 +459,7 @@ audio\modem\quiet\encoder_ofdm_create(input_opt input_e)
 
 **Реализация C:** [encoder.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-3)
 
-Источник: [encoder.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=ru#line-53) · [Адаптер LMX: audio.lm2:56969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56969)
+Источник: [encoder.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=ru#line-53) · [Адаптер LMX: audio.lm2:57541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57541)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
@@ -481,7 +481,7 @@ modulator * modulator_create ( const modulator_options * opt )
 
 **Нативный результат:** `modulator *`.
 
-**Форма вызова [`modulator_create`](../audio.lm2#L57619):**
+**Форма вызова [`modulator_create`](../audio.lm2#L58210):**
 
 ```lm2
 audio\modem\quiet\modulator_create(input_opt)
@@ -489,9 +489,9 @@ audio\modem\quiet\modulator_create(input_opt)
 
 **Реализация C:** [modulator.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-3)
 
-Источник: [modulator.h:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-3) · [Адаптер LMX: audio.lm2:57613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57613)
+Источник: [modulator.h:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-3) · [Адаптер LMX: audio.lm2:58204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58204)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:3 (quiet: modulator_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-3) · [Адаптер LMX: audio.lm2:57613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57613)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:3 (quiet: modulator_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-3) · [Адаптер LMX: audio.lm2:58204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58204)
 
 
 <a id="method-capi_1ff71332100634c9"></a>
@@ -509,7 +509,7 @@ void modulator_destroy ( modulator * m )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`modulator_destroy`](../audio.lm2#L57705):**
+**Форма вызова [`modulator_destroy`](../audio.lm2#L58296):**
 
 ```lm2
 audio\modem\quiet\modulator_destroy(input_m)
@@ -517,9 +517,9 @@ audio\modem\quiet\modulator_destroy(input_m)
 
 **Реализация C:** [modulator.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-114)
 
-Источник: [modulator.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-14) · [Адаптер LMX: audio.lm2:57700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57700)
+Источник: [modulator.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-14) · [Адаптер LMX: audio.lm2:58291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58291)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:14 (quiet: modulator_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-14) · [Адаптер LMX: audio.lm2:57700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57700)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:14 (quiet: modulator_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-14) · [Адаптер LMX: audio.lm2:58291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58291)
 
 
 <a id="method-capi_45da342ff200580f"></a>
@@ -544,7 +544,7 @@ size_t modulator_emit ( modulator * m , const float complex * symbols , size_t s
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`modulator_emit`](../audio.lm2#L57133):**
+**Форма вызова [`modulator_emit`](../audio.lm2#L57704):**
 
 ```lm2
 audio\modem\quiet\modulator_emit(input_m input_symbols input_symbol_len input_samples)
@@ -552,9 +552,9 @@ audio\modem\quiet\modulator_emit(input_m input_symbols input_symbol_len input_sa
 
 **Реализация C:** [modulator.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-50)
 
-Источник: [modulator.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-47) · [modulator.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-6) · [Адаптер LMX: audio.lm2:57119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57119) · [modulator.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-9) · [Адаптер LMX: audio.lm2:57119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57119)
+Источник: [modulator.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-47) · [modulator.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-6) · [Адаптер LMX: audio.lm2:57690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57690) · [modulator.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-9) · [Адаптер LMX: audio.lm2:57690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57690)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:9 (quiet: modulator_emit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-9) · [Адаптер LMX: audio.lm2:57119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57119)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:9 (quiet: modulator_emit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-9) · [Адаптер LMX: audio.lm2:57690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57690)
 
 
 <a id="method-capi_18ca618c9d3453c1"></a>
@@ -575,7 +575,7 @@ size_t modulator_flush ( modulator * m , sample_t * samples )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`modulator_flush`](../audio.lm2#L57146):**
+**Форма вызова [`modulator_flush`](../audio.lm2#L57717):**
 
 ```lm2
 audio\modem\quiet\modulator_flush(input_m input_samples)
@@ -583,9 +583,9 @@ audio\modem\quiet\modulator_flush(input_m input_samples)
 
 **Реализация C:** [modulator.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-87)
 
-Источник: [modulator.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-12) · [Адаптер LMX: audio.lm2:57138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57138)
+Источник: [modulator.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-12) · [Адаптер LMX: audio.lm2:57709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57709)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:12 (quiet: modulator_flush)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-12) · [Адаптер LMX: audio.lm2:57138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57138)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:12 (quiet: modulator_flush)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-12) · [Адаптер LMX: audio.lm2:57709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57709)
 
 
 <a id="method-capi_9c69919fed5f4ddd"></a>
@@ -605,7 +605,7 @@ size_t modulator_flush_sample_len ( modulator * m )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`modulator_flush_sample_len`](../audio.lm2#L57696):**
+**Форма вызова [`modulator_flush_sample_len`](../audio.lm2#L58287):**
 
 ```lm2
 audio\modem\quiet\modulator_flush_sample_len(input_m)
@@ -613,9 +613,9 @@ audio\modem\quiet\modulator_flush_sample_len(input_m)
 
 **Реализация C:** [modulator.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-79)
 
-Источник: [modulator.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-11) · [Адаптер LMX: audio.lm2:57690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57690)
+Источник: [modulator.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-11) · [Адаптер LMX: audio.lm2:58281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58281)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:11 (quiet: modulator_flush_sample_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-11) · [Адаптер LMX: audio.lm2:57690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57690)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:11 (quiet: modulator_flush_sample_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-11) · [Адаптер LMX: audio.lm2:58281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58281)
 
 
 <a id="method-capi_0785965b2c132645"></a>
@@ -633,7 +633,7 @@ void modulator_reset ( modulator * m )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`modulator_reset`](../audio.lm2#L57711):**
+**Форма вызова [`modulator_reset`](../audio.lm2#L58302):**
 
 ```lm2
 audio\modem\quiet\modulator_reset(input_m)
@@ -641,9 +641,9 @@ audio\modem\quiet\modulator_reset(input_m)
 
 **Реализация C:** [modulator.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-105)
 
-Источник: [modulator.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-13) · [Адаптер LMX: audio.lm2:57700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57700)
+Источник: [modulator.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-13) · [Адаптер LMX: audio.lm2:58291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58291)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:13 (quiet: modulator_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-13) · [Адаптер LMX: audio.lm2:57700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57700)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:13 (quiet: modulator_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-13) · [Адаптер LMX: audio.lm2:58291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58291)
 
 
 <a id="method-capi_c31771ff710cb99b"></a>
@@ -664,7 +664,7 @@ size_t modulator_sample_len ( const modulator * m , size_t symbol_len )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`modulator_sample_len`](../audio.lm2#L57010):**
+**Форма вызова [`modulator_sample_len`](../audio.lm2#L57582):**
 
 ```lm2
 audio\modem\quiet\modulator_sample_len(input_m input_symbol_len)
@@ -672,9 +672,9 @@ audio\modem\quiet\modulator_sample_len(input_m input_symbol_len)
 
 **Реализация C:** [modulator.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-31)
 
-Источник: [modulator.h:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-4) · [Адаптер LMX: audio.lm2:57002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57002)
+Источник: [modulator.h:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-4) · [Адаптер LMX: audio.lm2:57574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57574)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:4 (quiet: modulator_sample_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-4) · [Адаптер LMX: audio.lm2:57002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57002)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:4 (quiet: modulator_sample_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-4) · [Адаптер LMX: audio.lm2:57574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57574)
 
 
 <a id="method-capi_22afed423bac5b92"></a>
@@ -695,7 +695,7 @@ size_t modulator_symbol_len ( const modulator * m , size_t sample_len )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`modulator_symbol_len`](../audio.lm2#L56998):**
+**Форма вызова [`modulator_symbol_len`](../audio.lm2#L57570):**
 
 ```lm2
 audio\modem\quiet\modulator_symbol_len(input_m input_sample_len)
@@ -703,9 +703,9 @@ audio\modem\quiet\modulator_symbol_len(input_m input_sample_len)
 
 **Реализация C:** [modulator.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-39)
 
-Источник: [modulator.h:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-5) · [Адаптер LMX: audio.lm2:56990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56990)
+Источник: [modulator.h:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-5) · [Адаптер LMX: audio.lm2:57562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57562)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:5 (quiet: modulator_symbol_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-5) · [Адаптер LMX: audio.lm2:56990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56990)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:5 (quiet: modulator_symbol_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-5) · [Адаптер LMX: audio.lm2:57562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57562)
 
 
 <a id="method-capi_f4085ccd11cfc023"></a>
@@ -725,7 +725,7 @@ unsigned char * ofdm_subcarriers_create ( const ofdm_options * opt )
 
 **Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`ofdm_subcarriers_create`](../audio.lm2#L57629):**
+**Форма вызова [`ofdm_subcarriers_create`](../audio.lm2#L58220):**
 
 ```lm2
 audio\modem\quiet\ofdm_subcarriers_create(input_opt)
@@ -733,7 +733,7 @@ audio\modem\quiet\ofdm_subcarriers_create(input_opt)
 
 **Реализация C:** [utility.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Futility.c&lang=ru#line-3)
 
-Источник: [common.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fcommon.h&lang=ru#line-38) · [Адаптер LMX: audio.lm2:57624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57624)
+Источник: [common.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fcommon.h&lang=ru#line-38) · [Адаптер LMX: audio.lm2:58215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58215)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
@@ -757,7 +757,7 @@ unsigned int quiet_decoder_checksum_fails ( const quiet_decoder * d )
 
 **Результат:** Общее количество полученных frame с неверными контрольными суммами
 
-**Форма вызова [`quiet_decoder_checksum_fails`](../audio.lm2#L57642):**
+**Форма вызова [`quiet_decoder_checksum_fails`](../audio.lm2#L58233):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_checksum_fails(input_d)
@@ -765,9 +765,9 @@ audio\modem\quiet\quiet_decoder_checksum_fails(input_d)
 
 **Реализация C:** [decoder.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-3)
 
-Источник: [quiet.h:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1074) · [Адаптер LMX: audio.lm2:57634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57634) · [quiet.h:1083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1083) · [Адаптер LMX: audio.lm2:57634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57634)
+Источник: [quiet.h:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1074) · [Адаптер LMX: audio.lm2:58225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58225) · [quiet.h:1083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1083) · [Адаптер LMX: audio.lm2:58225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58225)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1083 (quiet: quiet_decoder_checksum_fails)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1083) · [Адаптер LMX: audio.lm2:57634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57634)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1083 (quiet: quiet_decoder_checksum_fails)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1083) · [Адаптер LMX: audio.lm2:58225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58225)
 
 
 <a id="method-capi_fe5577b0148ecc62"></a>
@@ -787,7 +787,7 @@ void quiet_decoder_close ( quiet_decoder * d )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`quiet_decoder_close`](../audio.lm2#L57751):**
+**Форма вызова [`quiet_decoder_close`](../audio.lm2#L58342):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_close(input_d)
@@ -795,9 +795,9 @@ audio\modem\quiet\quiet_decoder_close(input_d)
 
 **Реализация C:** [decoder.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-686)
 
-Источник: [quiet.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1060) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742) · [quiet.h:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1072) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742)
+Источник: [quiet.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1060) · [Адаптер LMX: audio.lm2:58333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58333) · [quiet.h:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1072) · [Адаптер LMX: audio.lm2:58333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58333)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1072 (quiet: quiet_decoder_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1072) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1072 (quiet: quiet_decoder_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1072) · [Адаптер LMX: audio.lm2:58333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58333)
 
 
 <a id="method-capi_c6f5cf553f50c19e"></a>
@@ -821,7 +821,7 @@ ssize_t quiet_decoder_consume ( quiet_decoder * d , const quiet_sample_t * sampl
 
 **Результат:** количество использованных выборок или 0, если декодер закрыт
 
-**Форма вызова [`quiet_decoder_consume`](../audio.lm2#L57166):**
+**Форма вызова [`quiet_decoder_consume`](../audio.lm2#L57737):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_consume(input_d input_samplebuf input_sample_len)
@@ -829,9 +829,9 @@ audio\modem\quiet\quiet_decoder_consume(input_d input_samplebuf input_sample_len
 
 **Реализация C:** [decoder.c:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-500)
 
-Источник: [quiet.h:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1008) · [Адаптер LMX: audio.lm2:57151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57151) · [quiet.h:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1025) · [Адаптер LMX: audio.lm2:57151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57151)
+Источник: [quiet.h:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1008) · [Адаптер LMX: audio.lm2:57722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57722) · [quiet.h:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1025) · [Адаптер LMX: audio.lm2:57722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57722)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1025 (quiet: quiet_decoder_consume)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1025) · [Адаптер LMX: audio.lm2:57151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57151)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1025 (quiet: quiet_decoder_consume)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1025) · [Адаптер LMX: audio.lm2:57722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57722)
 
 
 <a id="method-capi_db2a165a7edcd4a0"></a>
@@ -854,7 +854,7 @@ const quiet_decoder_frame_stats * quiet_decoder_consume_stats ( quiet_decoder * 
 
 **Результат:** quiet_decoder_frame_stats, который представляет собой array структур, содержащих информацию о статистике, длиной num_frames.
 
-**Форма вызова [`quiet_decoder_consume_stats`](../audio.lm2#L57185):**
+**Форма вызова [`quiet_decoder_consume_stats`](../audio.lm2#L57756):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_consume_stats(input_d input_num_frames)
@@ -862,9 +862,9 @@ audio\modem\quiet\quiet_decoder_consume_stats(input_d input_num_frames)
 
 **Реализация C:** [decoder.c:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-360)
 
-Источник: [quiet.h:1085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1085) · [Адаптер LMX: audio.lm2:57171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57171) · [quiet.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1106) · [Адаптер LMX: audio.lm2:57171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57171)
+Источник: [quiet.h:1085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1085) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742) · [quiet.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1106) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1106 (quiet: quiet_decoder_consume_stats)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1106) · [Адаптер LMX: audio.lm2:57171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57171)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1106 (quiet: quiet_decoder_consume_stats)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1106) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742)
 
 
 <a id="method-capi_ba4d7f20467a9a84"></a>
@@ -887,7 +887,7 @@ quiet_decoder * quiet_decoder_create ( const quiet_decoder_options * opt , float
 
 **Результат:** pointer на новый object декодера или NULL, если создание не удалось.
 
-**Форма вызова [`quiet_decoder_create`](../audio.lm2#L57026):**
+**Форма вызова [`quiet_decoder_create`](../audio.lm2#L57598):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_create(input_opt input_sample_rate)
@@ -895,9 +895,9 @@ audio\modem\quiet\quiet_decoder_create(input_opt input_sample_rate)
 
 **Реализация C:** [decoder.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-229)
 
-Источник: [quiet.h:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-924) · [Адаптер LMX: audio.lm2:57015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57015) · [quiet.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-937) · [Адаптер LMX: audio.lm2:57015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57015)
+Источник: [quiet.h:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-924) · [Адаптер LMX: audio.lm2:57587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57587) · [quiet.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-937) · [Адаптер LMX: audio.lm2:57587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57587)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:937 (quiet: quiet_decoder_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-937) · [Адаптер LMX: audio.lm2:57015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57015)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:937 (quiet: quiet_decoder_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-937) · [Адаптер LMX: audio.lm2:57587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57587)
 
 
 <a id="method-capi_f1c752e91ae89f36"></a>
@@ -917,7 +917,7 @@ void quiet_decoder_destroy ( quiet_decoder * d )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`quiet_decoder_destroy`](../audio.lm2#L57759):**
+**Форма вызова [`quiet_decoder_destroy`](../audio.lm2#L58350):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_destroy(input_d)
@@ -925,9 +925,9 @@ audio\modem\quiet\quiet_decoder_destroy(input_d)
 
 **Реализация C:** [decoder.c:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-698)
 
-Источник: [quiet.h:1137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1137) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742) · [quiet.h:1145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1145) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742)
+Источник: [quiet.h:1137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1137) · [Адаптер LMX: audio.lm2:58333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58333) · [quiet.h:1145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1145) · [Адаптер LMX: audio.lm2:58333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58333)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1145 (quiet: quiet_decoder_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1145) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1145 (quiet: quiet_decoder_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1145) · [Адаптер LMX: audio.lm2:58333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58333)
 
 
 <a id="method-capi_c980e43f2e54ca8b"></a>
@@ -947,7 +947,7 @@ void quiet_decoder_disable_stats ( quiet_decoder * d )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`quiet_decoder_disable_stats`](../audio.lm2#L57766):**
+**Форма вызова [`quiet_decoder_disable_stats`](../audio.lm2#L58357):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_disable_stats(input_d)
@@ -955,9 +955,9 @@ audio\modem\quiet\quiet_decoder_disable_stats(input_d)
 
 **Реализация C:** [decoder.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-327)
 
-Источник: [quiet.h:1124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1124) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742) · [quiet.h:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1131) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742)
+Источник: [quiet.h:1124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1124) · [Адаптер LMX: audio.lm2:58333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58333) · [quiet.h:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1131) · [Адаптер LMX: audio.lm2:58333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58333)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1131 (quiet: quiet_decoder_disable_stats)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1131) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1131 (quiet: quiet_decoder_disable_stats)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1131) · [Адаптер LMX: audio.lm2:58333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58333)
 
 
 <a id="method-capi_6fab40cb7b8d23ca"></a>
@@ -977,7 +977,7 @@ void quiet_decoder_enable_stats ( quiet_decoder * d )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`quiet_decoder_enable_stats`](../audio.lm2#L57775):**
+**Форма вызова [`quiet_decoder_enable_stats`](../audio.lm2#L58366):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_enable_stats(input_d)
@@ -985,9 +985,9 @@ audio\modem\quiet\quiet_decoder_enable_stats(input_d)
 
 **Реализация C:** [decoder.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-310)
 
-Источник: [quiet.h:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1110) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742) · [quiet.h:1122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1122) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742)
+Источник: [quiet.h:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1110) · [Адаптер LMX: audio.lm2:58333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58333) · [quiet.h:1122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1122) · [Адаптер LMX: audio.lm2:58333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58333)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1122 (quiet: quiet_decoder_enable_stats)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1122) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1122 (quiet: quiet_decoder_enable_stats)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1122) · [Адаптер LMX: audio.lm2:58333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58333)
 
 
 <a id="method-capi_cc7c34e4bb9b11a3"></a>
@@ -1007,7 +1007,7 @@ void quiet_decoder_flush ( quiet_decoder * d )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`quiet_decoder_flush`](../audio.lm2#L57784):**
+**Форма вызова [`quiet_decoder_flush`](../audio.lm2#L58375):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_flush(input_d)
@@ -1015,9 +1015,9 @@ audio\modem\quiet\quiet_decoder_flush(input_d)
 
 **Реализация C:** [decoder.c:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-615)
 
-Источник: [quiet.h:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1047) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742) · [quiet.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1058) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742)
+Источник: [quiet.h:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1047) · [Адаптер LMX: audio.lm2:58333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58333) · [quiet.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1058) · [Адаптер LMX: audio.lm2:58333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58333)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1058 (quiet: quiet_decoder_flush)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1058) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1058 (quiet: quiet_decoder_flush)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1058) · [Адаптер LMX: audio.lm2:58333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58333)
 
 
 <a id="method-capi_e38f27c7853fe360"></a>
@@ -1039,7 +1039,7 @@ bool quiet_decoder_frame_in_progress ( quiet_decoder * d )
 
 **Результат:** true, если frame, вероятно, получен
 
-**Форма вызова [`quiet_decoder_frame_in_progress`](../audio.lm2#L57728):**
+**Форма вызова [`quiet_decoder_frame_in_progress`](../audio.lm2#L58319):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_frame_in_progress(input_d)
@@ -1061,9 +1061,9 @@ if: flag
 
 **Реализация C:** [decoder.c:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-601)
 
-Источник: [quiet.h:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1027) · [Адаптер LMX: audio.lm2:57716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57716) · [quiet.h:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1045) · [Адаптер LMX: audio.lm2:57716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57716)
+Источник: [quiet.h:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1027) · [Адаптер LMX: audio.lm2:58307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58307) · [quiet.h:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1045) · [Адаптер LMX: audio.lm2:58307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58307)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1045 (quiet: quiet_decoder_frame_in_progress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1045) · [Адаптер LMX: audio.lm2:57716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57716)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1045 (quiet: quiet_decoder_frame_in_progress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1045) · [Адаптер LMX: audio.lm2:58307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58307)
 
 
 <a id="method-capi_116906d8215329f8"></a>
@@ -1086,7 +1086,7 @@ quiet_decoder_options * quiet_decoder_profile_file ( FILE * f , const char * pro
 
 **Результат:** pointer на инициализированный quiet_decoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-**Форма вызова [`quiet_decoder_profile_file`](../audio.lm2#L56911):**
+**Форма вызова [`quiet_decoder_profile_file`](../audio.lm2#L57483):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_profile_file(input_f input_profilename)
@@ -1094,9 +1094,9 @@ audio\modem\quiet\quiet_decoder_profile_file(input_f input_profilename)
 
 **Реализация C:** [profile.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-310)
 
-Источник: [quiet.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-557) · [Адаптер LMX: audio.lm2:56895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56895) · [quiet.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-578) · [Адаптер LMX: audio.lm2:56895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56895)
+Источник: [quiet.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-557) · [Адаптер LMX: audio.lm2:57467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57467) · [quiet.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-578) · [Адаптер LMX: audio.lm2:57467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57467)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:578 (quiet: quiet_decoder_profile_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-578) · [Адаптер LMX: audio.lm2:56895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56895)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:578 (quiet: quiet_decoder_profile_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-578) · [Адаптер LMX: audio.lm2:57467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57467)
 
 
 <a id="method-capi_fce922f326d371fb"></a>
@@ -1119,7 +1119,7 @@ quiet_decoder_options * quiet_decoder_profile_filename ( const char * fname , co
 
 **Результат:** pointer на инициализированный quiet_decoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-**Форма вызова [`quiet_decoder_profile_filename`](../audio.lm2#L56740):**
+**Форма вызова [`quiet_decoder_profile_filename`](../audio.lm2#L57301):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_profile_filename(input_fname input_profilename)
@@ -1127,9 +1127,9 @@ audio\modem\quiet\quiet_decoder_profile_filename(input_fname input_profilename)
 
 **Реализация C:** [profile.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-324)
 
-Источник: [quiet.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-581) · [Адаптер LMX: audio.lm2:56727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56727) · [quiet.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-594) · [Адаптер LMX: audio.lm2:56727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56727)
+Источник: [quiet.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-581) · [Адаптер LMX: audio.lm2:57289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57289) · [quiet.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-594) · [Адаптер LMX: audio.lm2:57289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57289)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:594 (quiet: quiet_decoder_profile_filename)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-594) · [Адаптер LMX: audio.lm2:56727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56727)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:594 (quiet: quiet_decoder_profile_filename)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-594) · [Адаптер LMX: audio.lm2:57289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57289)
 
 
 <a id="method-capi_cb9d5f4e8999fd09"></a>
@@ -1152,7 +1152,7 @@ quiet_decoder_options * quiet_decoder_profile_str ( const char * input , const c
 
 **Результат:** pointer на инициализированный quiet_decoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-**Форма вызова [`quiet_decoder_profile_str`](../audio.lm2#L56772):**
+**Форма вызова [`quiet_decoder_profile_str`](../audio.lm2#L57331):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_profile_str(input_input input_profilename)
@@ -1160,9 +1160,9 @@ audio\modem\quiet\quiet_decoder_profile_str(input_input input_profilename)
 
 **Реализация C:** [profile.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-339)
 
-Источник: [quiet.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-597) · [Адаптер LMX: audio.lm2:56761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56761) · [quiet.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-608) · [Адаптер LMX: audio.lm2:56761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56761)
+Источник: [quiet.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-597) · [Адаптер LMX: audio.lm2:57321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57321) · [quiet.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-608) · [Адаптер LMX: audio.lm2:57321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57321)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:608 (quiet: quiet_decoder_profile_str)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-608) · [Адаптер LMX: audio.lm2:56761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56761)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:608 (quiet: quiet_decoder_profile_str)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-608) · [Адаптер LMX: audio.lm2:57321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57321)
 
 
 <a id="method-capi_25304eb5bd013e0e"></a>
@@ -1186,7 +1186,7 @@ ssize_t quiet_decoder_recv ( quiet_decoder * d , uint8_t * data , size_t len )
 
 **Результат:** количество byte, записанных в buffer, 0 или EOF или -1, если нет доступных frame.
 
-**Форма вызова [`quiet_decoder_recv`](../audio.lm2#L57211):**
+**Форма вызова [`quiet_decoder_recv`](../audio.lm2#L57782):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_recv(input_d input_data input_len)
@@ -1194,9 +1194,9 @@ audio\modem\quiet\quiet_decoder_recv(input_d input_data input_len)
 
 **Реализация C:** [decoder.c:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-447)
 
-Источник: [quiet.h:939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-939) · [Адаптер LMX: audio.lm2:57190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57190) · [quiet.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-974) · [Адаптер LMX: audio.lm2:57190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57190)
+Источник: [quiet.h:939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-939) · [Адаптер LMX: audio.lm2:57761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57761) · [quiet.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-974) · [Адаптер LMX: audio.lm2:57761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57761)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:974 (quiet: quiet_decoder_recv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-974) · [Адаптер LMX: audio.lm2:57190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57190)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:974 (quiet: quiet_decoder_recv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-974) · [Адаптер LMX: audio.lm2:57761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57761)
 
 
 <a id="method-capi_209876bbc360b3d2"></a>
@@ -1216,7 +1216,7 @@ const quiet_decoder_frame_stats * quiet_decoder_recv_stats ( quiet_decoder * d )
 
 **Нативный результат:** `const quiet_decoder_frame_stats *`.
 
-**Форма вызова [`quiet_decoder_recv_stats`](../audio.lm2#L57738):**
+**Форма вызова [`quiet_decoder_recv_stats`](../audio.lm2#L58329):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_recv_stats(input_d)
@@ -1224,9 +1224,9 @@ audio\modem\quiet\quiet_decoder_recv_stats(input_d)
 
 **Реализация C:** [decoder.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-366)
 
-Источник: [quiet.h:1108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1108) · [Адаптер LMX: audio.lm2:57732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57732)
+Источник: [quiet.h:1108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1108) · [Адаптер LMX: audio.lm2:58323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58323)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1108 (quiet: quiet_decoder_recv_stats)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1108) · [Адаптер LMX: audio.lm2:57732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57732)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1108 (quiet: quiet_decoder_recv_stats)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1108) · [Адаптер LMX: audio.lm2:58323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58323)
 
 
 <a id="method-capi_a069770c8eb9942b"></a>
@@ -1248,7 +1248,7 @@ void quiet_decoder_set_blocking ( quiet_decoder * d , time_t sec , long nano )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`quiet_decoder_set_blocking`](../audio.lm2#L57229):**
+**Форма вызова [`quiet_decoder_set_blocking`](../audio.lm2#L57800):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_set_blocking(input_d input_sec input_nano)
@@ -1256,9 +1256,9 @@ audio\modem\quiet\quiet_decoder_set_blocking(input_d input_sec input_nano)
 
 **Реализация C:** [decoder.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-282)
 
-Источник: [quiet.h:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-976) · [Адаптер LMX: audio.lm2:57216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57216) · [quiet.h:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-994) · [Адаптер LMX: audio.lm2:57216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57216)
+Источник: [quiet.h:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-976) · [Адаптер LMX: audio.lm2:57787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57787) · [quiet.h:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-994) · [Адаптер LMX: audio.lm2:57787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57787)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:994 (quiet: quiet_decoder_set_blocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-994) · [Адаптер LMX: audio.lm2:57216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57216)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:994 (quiet: quiet_decoder_set_blocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-994) · [Адаптер LMX: audio.lm2:57787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57787)
 
 
 <a id="method-capi_cc0dd1c4e0d9d505"></a>
@@ -1278,7 +1278,7 @@ void quiet_decoder_set_nonblocking ( quiet_decoder * d )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`quiet_decoder_set_nonblocking`](../audio.lm2#L57792):**
+**Форма вызова [`quiet_decoder_set_nonblocking`](../audio.lm2#L58383):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_set_nonblocking(input_d)
@@ -1286,9 +1286,9 @@ audio\modem\quiet\quiet_decoder_set_nonblocking(input_d)
 
 **Реализация C:** [decoder.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-288)
 
-Источник: [quiet.h:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-996) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742) · [quiet.h:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1006) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742)
+Источник: [quiet.h:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-996) · [Адаптер LMX: audio.lm2:58333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58333) · [quiet.h:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1006) · [Адаптер LMX: audio.lm2:58333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58333)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1006 (quiet: quiet_decoder_set_nonblocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1006) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1006 (quiet: quiet_decoder_set_nonblocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1006) · [Адаптер LMX: audio.lm2:58333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58333)
 
 
 <a id="method-capi_0ba3cb5deca45c8a"></a>
@@ -1308,7 +1308,7 @@ void quiet_decoder_set_stats_blocking ( quiet_decoder * d , time_t sec , long na
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`quiet_decoder_set_stats_blocking`](../audio.lm2#L57238):**
+**Форма вызова [`quiet_decoder_set_stats_blocking`](../audio.lm2#L57809):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_set_stats_blocking(input_d input_sec input_nano)
@@ -1316,9 +1316,9 @@ audio\modem\quiet\quiet_decoder_set_stats_blocking(input_d input_sec input_nano)
 
 **Реализация C:** [decoder.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-294)
 
-Источник: [quiet.h:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1133) · [Адаптер LMX: audio.lm2:57216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57216)
+Источник: [quiet.h:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1133) · [Адаптер LMX: audio.lm2:57787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57787)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1133 (quiet: quiet_decoder_set_stats_blocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1133) · [Адаптер LMX: audio.lm2:57216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57216)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1133 (quiet: quiet_decoder_set_stats_blocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1133) · [Адаптер LMX: audio.lm2:57787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57787)
 
 
 <a id="method-capi_c7b5de3b0577df43"></a>
@@ -1336,7 +1336,7 @@ void quiet_decoder_set_stats_nonblocking ( quiet_decoder * d )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`quiet_decoder_set_stats_nonblocking`](../audio.lm2#L57798):**
+**Форма вызова [`quiet_decoder_set_stats_nonblocking`](../audio.lm2#L58389):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
@@ -1344,9 +1344,9 @@ audio\modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
 
 **Реализация C:** [decoder.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-302)
 
-Источник: [quiet.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1135) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742)
+Источник: [quiet.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1135) · [Адаптер LMX: audio.lm2:58333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58333)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1135 (quiet: quiet_decoder_set_stats_nonblocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1135) · [Адаптер LMX: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57742)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1135 (quiet: quiet_decoder_set_stats_nonblocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1135) · [Адаптер LMX: audio.lm2:58333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58333)
 
 
 <a id="method-capi_bf1513a5b19bd7f6"></a>
@@ -1369,7 +1369,7 @@ size_t quiet_encoder_clamp_frame_len ( quiet_encoder * e , size_t sample_len )
 
 **Результат:** новая длина frame
 
-**Форма вызова [`quiet_encoder_clamp_frame_len`](../audio.lm2#L57327):**
+**Форма вызова [`quiet_encoder_clamp_frame_len`](../audio.lm2#L57898):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_clamp_frame_len(input_e input_sample_len)
@@ -1377,9 +1377,9 @@ audio\modem\quiet\quiet_encoder_clamp_frame_len(input_e input_sample_len)
 
 **Реализация C:** [encoder.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-143)
 
-Источник: [quiet.h:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-822) · [Адаптер LMX: audio.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57311) · [quiet.h:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-842) · [Адаптер LMX: audio.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57311)
+Источник: [quiet.h:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-822) · [Адаптер LMX: audio.lm2:57882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57882) · [quiet.h:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-842) · [Адаптер LMX: audio.lm2:57882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57882)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:842 (quiet: quiet_encoder_clamp_frame_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-842) · [Адаптер LMX: audio.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57311)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:842 (quiet: quiet_encoder_clamp_frame_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-842) · [Адаптер LMX: audio.lm2:57882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57882)
 
 
 <a id="method-capi_04c6aa9866c0aebf"></a>
@@ -1399,7 +1399,7 @@ void quiet_encoder_close ( quiet_encoder * e )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`quiet_encoder_close`](../audio.lm2#L57810):**
+**Форма вызова [`quiet_encoder_close`](../audio.lm2#L58401):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_close(input_e)
@@ -1407,9 +1407,9 @@ audio\modem\quiet\quiet_encoder_close(input_e)
 
 **Реализация C:** [encoder.c:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-243)
 
-Источник: [quiet.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-895) · [Адаптер LMX: audio.lm2:57803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57803) · [quiet.h:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-905) · [Адаптер LMX: audio.lm2:57803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57803)
+Источник: [quiet.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-895) · [Адаптер LMX: audio.lm2:58394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58394) · [quiet.h:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-905) · [Адаптер LMX: audio.lm2:58394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58394)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:905 (quiet: quiet_encoder_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-905) · [Адаптер LMX: audio.lm2:57803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57803)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:905 (quiet: quiet_encoder_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-905) · [Адаптер LMX: audio.lm2:58394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58394)
 
 
 <a id="method-capi_0cf4aaedea334428"></a>
@@ -1432,7 +1432,7 @@ quiet_encoder * quiet_encoder_create ( const quiet_encoder_options * opt , float
 
 **Результат:** pointer на новый object кодировщика или NULL, если создание не удалось
 
-**Форма вызова [`quiet_encoder_create`](../audio.lm2#L57042):**
+**Форма вызова [`quiet_encoder_create`](../audio.lm2#L57614):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_create(input_opt input_sample_rate)
@@ -1440,9 +1440,9 @@ audio\modem\quiet\quiet_encoder_create(input_opt input_sample_rate)
 
 **Реализация C:** [encoder.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-83)
 
-Источник: [quiet.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-708) · [Адаптер LMX: audio.lm2:57031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57031) · [quiet.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-720) · [Адаптер LMX: audio.lm2:57031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57031)
+Источник: [quiet.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-708) · [Адаптер LMX: audio.lm2:57603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57603) · [quiet.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-720) · [Адаптер LMX: audio.lm2:57603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57603)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:720 (quiet: quiet_encoder_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-720) · [Адаптер LMX: audio.lm2:57031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57031)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:720 (quiet: quiet_encoder_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-720) · [Адаптер LMX: audio.lm2:57603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57603)
 
 
 <a id="method-capi_fd0caecb7e4273ca"></a>
@@ -1462,7 +1462,7 @@ void quiet_encoder_destroy ( quiet_encoder * e )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`quiet_encoder_destroy`](../audio.lm2#L57818):**
+**Форма вызова [`quiet_encoder_destroy`](../audio.lm2#L58409):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_destroy(input_e)
@@ -1470,9 +1470,9 @@ audio\modem\quiet\quiet_encoder_destroy(input_e)
 
 **Реализация C:** [encoder.c:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-489)
 
-Источник: [quiet.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-907) · [Адаптер LMX: audio.lm2:57803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57803) · [quiet.h:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-915) · [Адаптер LMX: audio.lm2:57803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57803)
+Источник: [quiet.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-907) · [Адаптер LMX: audio.lm2:58394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58394) · [quiet.h:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-915) · [Адаптер LMX: audio.lm2:58394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58394)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:915 (quiet: quiet_encoder_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-915) · [Адаптер LMX: audio.lm2:57803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57803)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:915 (quiet: quiet_encoder_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-915) · [Адаптер LMX: audio.lm2:58394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58394)
 
 
 <a id="method-capi_9cccdb2085f8c4f3"></a>
@@ -1498,7 +1498,7 @@ ssize_t quiet_encoder_emit ( quiet_encoder * e , quiet_sample_t * samplebuf , si
 
 Если quiet_encoder_emit возвращает отрицательную длину, будет установлена ​​тихая ошибка. Чаще всего это происходит, когда queue передачи пуста и нет frame, готовых к отправке, но queue все еще открыта. Если и только если queue *закрыта* и полностью прочитана, quiet_encoder_emit вернет 0 для сигнала EOF.
 
-**Форма вызова [`quiet_encoder_emit`](../audio.lm2#L57294):**
+**Форма вызова [`quiet_encoder_emit`](../audio.lm2#L57865):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_emit(input_e input_samplebuf input_samplebuf_len)
@@ -1506,9 +1506,9 @@ audio\modem\quiet\quiet_encoder_emit(input_e input_samplebuf input_samplebuf_len
 
 **Реализация C:** [encoder.c:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-374)
 
-Источник: [quiet.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-853) · [Адаптер LMX: audio.lm2:57268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57268) · [quiet.h:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-893) · [Адаптер LMX: audio.lm2:57268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57268)
+Источник: [quiet.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-853) · [Адаптер LMX: audio.lm2:57839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57839) · [quiet.h:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-893) · [Адаптер LMX: audio.lm2:57839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57839)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:893 (quiet: quiet_encoder_emit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-893) · [Адаптер LMX: audio.lm2:57268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57268)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:893 (quiet: quiet_encoder_emit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-893) · [Адаптер LMX: audio.lm2:57839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57839)
 
 
 <a id="method-capi_c3ffab0581b752ae"></a>
@@ -1530,7 +1530,7 @@ size_t quiet_encoder_get_frame_len ( const quiet_encoder * e )
 
 **Результат:** максимальная длина frame кодера, например наибольшая длина, которую можно передать в quiet_encoder_send
 
-**Форма вызова [`quiet_encoder_get_frame_len`](../audio.lm2#L57654):**
+**Форма вызова [`quiet_encoder_get_frame_len`](../audio.lm2#L58245):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_get_frame_len(input_e)
@@ -1538,9 +1538,9 @@ audio\modem\quiet\quiet_encoder_get_frame_len(input_e)
 
 **Реализация C:** [encoder.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-139)
 
-Источник: [quiet.h:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-844) · [Адаптер LMX: audio.lm2:57647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57647) · [quiet.h:851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-851) · [Адаптер LMX: audio.lm2:57647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57647)
+Источник: [quiet.h:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-844) · [Адаптер LMX: audio.lm2:58238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58238) · [quiet.h:851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-851) · [Адаптер LMX: audio.lm2:58238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58238)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:851 (quiet: quiet_encoder_get_frame_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-851) · [Адаптер LMX: audio.lm2:57647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57647)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:851 (quiet: quiet_encoder_get_frame_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-851) · [Адаптер LMX: audio.lm2:58238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58238)
 
 
 <a id="method-capi_96c829dc57bc8c24"></a>
@@ -1563,7 +1563,7 @@ quiet_encoder_options * quiet_encoder_profile_file ( FILE * f , const char * pro
 
 **Результат:** pointer на инициализированный quiet_encoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-**Форма вызова [`quiet_encoder_profile_file`](../audio.lm2#L56926):**
+**Форма вызова [`quiet_encoder_profile_file`](../audio.lm2#L57498):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_profile_file(input_f input_profilename)
@@ -1571,9 +1571,9 @@ audio\modem\quiet\quiet_encoder_profile_file(input_f input_profilename)
 
 **Реализация C:** [profile.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-150)
 
-Источник: [quiet.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-611) · [Адаптер LMX: audio.lm2:56915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56915) · [quiet.h:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-622) · [Адаптер LMX: audio.lm2:56915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56915)
+Источник: [quiet.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-611) · [Адаптер LMX: audio.lm2:57487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57487) · [quiet.h:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-622) · [Адаптер LMX: audio.lm2:57487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57487)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:622 (quiet: quiet_encoder_profile_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-622) · [Адаптер LMX: audio.lm2:56915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56915)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:622 (quiet: quiet_encoder_profile_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-622) · [Адаптер LMX: audio.lm2:57487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57487)
 
 
 <a id="method-capi_7b5d017764978fc6"></a>
@@ -1596,7 +1596,7 @@ quiet_encoder_options * quiet_encoder_profile_filename ( const char * fname , co
 
 **Результат:** pointer на инициализированный quiet_encoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-**Форма вызова [`quiet_encoder_profile_filename`](../audio.lm2#L56757):**
+**Форма вызова [`quiet_encoder_profile_filename`](../audio.lm2#L57317):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_profile_filename(input_fname input_profilename)
@@ -1616,9 +1616,9 @@ int: hasAddress := address != 0
 
 **Реализация C:** [profile.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-164)
 
-Источник: [quiet.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-625) · [Адаптер LMX: audio.lm2:56744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56744) · [quiet.h:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-638) · [Адаптер LMX: audio.lm2:56744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56744)
+Источник: [quiet.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-625) · [Адаптер LMX: audio.lm2:57305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57305) · [quiet.h:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-638) · [Адаптер LMX: audio.lm2:57305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57305)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:638 (quiet: quiet_encoder_profile_filename)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-638) · [Адаптер LMX: audio.lm2:56744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56744)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:638 (quiet: quiet_encoder_profile_filename)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-638) · [Адаптер LMX: audio.lm2:57305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57305)
 
 
 <a id="method-capi_024e421095b591bb"></a>
@@ -1641,7 +1641,7 @@ quiet_encoder_options * quiet_encoder_profile_str ( const char * input , const c
 
 **Результат:** pointer на инициализированный quiet_encoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-**Форма вызова [`quiet_encoder_profile_str`](../audio.lm2#L56787):**
+**Форма вызова [`quiet_encoder_profile_str`](../audio.lm2#L57345):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_profile_str(input_input input_profilename)
@@ -1649,9 +1649,9 @@ audio\modem\quiet\quiet_encoder_profile_str(input_input input_profilename)
 
 **Реализация C:** [profile.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-179)
 
-Источник: [quiet.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-641) · [Адаптер LMX: audio.lm2:56776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56776) · [quiet.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-652) · [Адаптер LMX: audio.lm2:56776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56776)
+Источник: [quiet.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-641) · [Адаптер LMX: audio.lm2:57335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57335) · [quiet.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-652) · [Адаптер LMX: audio.lm2:57335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57335)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:652 (quiet: quiet_encoder_profile_str)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-652) · [Адаптер LMX: audio.lm2:56776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56776)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:652 (quiet: quiet_encoder_profile_str)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-652) · [Адаптер LMX: audio.lm2:57335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57335)
 
 
 <a id="method-capi_0e21f3df7db26238"></a>
@@ -1672,7 +1672,7 @@ static size_t quiet_encoder_sample_len ( quiet_encoder * e , size_t data_len )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`quiet_encoder_sample_len`](../audio.lm2#L57307):**
+**Форма вызова [`quiet_encoder_sample_len`](../audio.lm2#L57878):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
@@ -1680,7 +1680,7 @@ audio\modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
 
 **Реализация C:** [encoder.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-293)
 
-Источник: [encoder.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=ru#line-57) · [Адаптер LMX: audio.lm2:57299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57299)
+Источник: [encoder.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=ru#line-57) · [Адаптер LMX: audio.lm2:57870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57870)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
@@ -1706,7 +1706,7 @@ ssize_t quiet_encoder_send ( quiet_encoder * e , const void * buf , size_t len )
 
 **Результат:** количество byte, скопированных из buffer, 0, если queue закрыта, или -1, если отправка не удалась
 
-**Форма вызова [`quiet_encoder_send`](../audio.lm2#L57263):**
+**Форма вызова [`quiet_encoder_send`](../audio.lm2#L57834):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_send(input_e input_buf input_len)
@@ -1714,9 +1714,9 @@ audio\modem\quiet\quiet_encoder_send(input_e input_buf input_len)
 
 **Реализация C:** [encoder.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-210)
 
-Источник: [quiet.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-722) · [Адаптер LMX: audio.lm2:57243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57243) · [quiet.h:754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-754) · [Адаптер LMX: audio.lm2:57243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57243)
+Источник: [quiet.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-722) · [Адаптер LMX: audio.lm2:57814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57814) · [quiet.h:754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-754) · [Адаптер LMX: audio.lm2:57814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57814)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:754 (quiet: quiet_encoder_send)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-754) · [Адаптер LMX: audio.lm2:57243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57243)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:754 (quiet: quiet_encoder_send)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-754) · [Адаптер LMX: audio.lm2:57814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57814)
 
 <a id="scenario-more_science_pcm_message_roundtrip"></a>
 **Передача сообщения через звуковые отсчёты**
@@ -1742,8 +1742,9 @@ PcmMessageRoundtrip:
         Standard\assert(audio\modem\quiet_encoder_send(encoder "LMX" 3) = 3)
         audio\modem\quiet_encoder_close(encoder)
         [1024]float: samples
-        int: blocks := 0
-        int: emitting := 1
+        int:
+            blocks := 0
+            emitting := 1
         while: emitting
             ssize_t: count := audio\modem\quiet_encoder_emit(encoder @samples[0] 1024)
             blocks := blocks + 1
@@ -1796,7 +1797,7 @@ void quiet_encoder_set_blocking ( quiet_encoder * e , time_t sec , long nano )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`quiet_encoder_set_blocking`](../audio.lm2#L57345):**
+**Форма вызова [`quiet_encoder_set_blocking`](../audio.lm2#L57916):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_set_blocking(input_e input_sec input_nano)
@@ -1804,9 +1805,9 @@ audio\modem\quiet\quiet_encoder_set_blocking(input_e input_sec input_nano)
 
 **Реализация C:** [encoder.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-187)
 
-Источник: [quiet.h:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-756) · [Адаптер LMX: audio.lm2:57332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57332) · [quiet.h:774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-774) · [Адаптер LMX: audio.lm2:57332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57332)
+Источник: [quiet.h:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-756) · [Адаптер LMX: audio.lm2:57903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57903) · [quiet.h:774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-774) · [Адаптер LMX: audio.lm2:57903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57903)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:774 (quiet: quiet_encoder_set_blocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-774) · [Адаптер LMX: audio.lm2:57332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57332)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:774 (quiet: quiet_encoder_set_blocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-774) · [Адаптер LMX: audio.lm2:57903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57903)
 
 
 <a id="method-capi_92bd1a36c7925ba7"></a>
@@ -1876,7 +1877,7 @@ void quiet_encoder_set_nonblocking ( quiet_encoder * e )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`quiet_encoder_set_nonblocking`](../audio.lm2#L57826):**
+**Форма вызова [`quiet_encoder_set_nonblocking`](../audio.lm2#L58417):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_set_nonblocking(input_e)
@@ -1884,9 +1885,9 @@ audio\modem\quiet\quiet_encoder_set_nonblocking(input_e)
 
 **Реализация C:** [encoder.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-193)
 
-Источник: [quiet.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-776) · [Адаптер LMX: audio.lm2:57803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57803) · [quiet.h:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-786) · [Адаптер LMX: audio.lm2:57803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57803)
+Источник: [quiet.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-776) · [Адаптер LMX: audio.lm2:58394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58394) · [quiet.h:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-786) · [Адаптер LMX: audio.lm2:58394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58394)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:786 (quiet: quiet_encoder_set_nonblocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-786) · [Адаптер LMX: audio.lm2:57803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57803)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:786 (quiet: quiet_encoder_set_nonblocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-786) · [Адаптер LMX: audio.lm2:58394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58394)
 
 
 <a id="method-capi_f56657d99d0acccc"></a>
@@ -1943,7 +1944,7 @@ char * * quiet_profile_keys_file ( FILE * f , size_t * numkeys )
 **Результат:** array string с именами ключей или NULL, если анализ JSON не удался.
 должен быть освобожден вызывающей стороной (с помощью free()). длина этого array будет записана в numkeys.
 
-**Форма вызова [`quiet_profile_keys_file`](../audio.lm2#L56943):**
+**Форма вызова [`quiet_profile_keys_file`](../audio.lm2#L57515):**
 
 ```lm2
 audio\modem\quiet\quiet_profile_keys_file(input_f input_numkeys)
@@ -1951,9 +1952,9 @@ audio\modem\quiet\quiet_profile_keys_file(input_f input_numkeys)
 
 **Реализация C:** [profile.c:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-374)
 
-Источник: [quiet.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-655) · [Адаптер LMX: audio.lm2:56931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56931) · [quiet.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-668) · [Адаптер LMX: audio.lm2:56931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56931)
+Источник: [quiet.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-655) · [Адаптер LMX: audio.lm2:57503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57503) · [quiet.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-668) · [Адаптер LMX: audio.lm2:57503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57503)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:668 (quiet: quiet_profile_keys_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-668) · [Адаптер LMX: audio.lm2:56931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56931)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:668 (quiet: quiet_profile_keys_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-668) · [Адаптер LMX: audio.lm2:57503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57503)
 
 
 <a id="method-capi_8a4f9dcad6189c63"></a>
@@ -1977,7 +1978,7 @@ char * * quiet_profile_keys_filename ( const char * fname , size_t * numkeys )
 **Результат:** array string с именами ключей или NULL, если анализ JSON не удался.
 должен быть освобожден вызывающей стороной (с помощью free()). длина этого array будет записана в numkeys.
 
-**Форма вызова [`quiet_profile_keys_filename`](../audio.lm2#L56874):**
+**Форма вызова [`quiet_profile_keys_filename`](../audio.lm2#L57446):**
 
 ```lm2
 audio\modem\quiet\quiet_profile_keys_filename(input_fname input_numkeys)
@@ -1997,9 +1998,9 @@ int: hasAddress := address != 0
 
 **Реализация C:** [profile.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-388)
 
-Источник: [quiet.h:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-670) · [Адаптер LMX: audio.lm2:56862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56862) · [quiet.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-684) · [Адаптер LMX: audio.lm2:56862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56862)
+Источник: [quiet.h:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-670) · [Адаптер LMX: audio.lm2:57434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57434) · [quiet.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-684) · [Адаптер LMX: audio.lm2:57434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57434)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:684 (quiet: quiet_profile_keys_filename)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-684) · [Адаптер LMX: audio.lm2:56862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56862)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:684 (quiet: quiet_profile_keys_filename)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-684) · [Адаптер LMX: audio.lm2:57434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57434)
 
 
 <a id="method-capi_69f4f83cb92fc607"></a>
@@ -2023,7 +2024,7 @@ char * * quiet_profile_keys_str ( const char * input , size_t * numkeys )
 **Результат:** array string с именами ключей или NULL, если анализ JSON не удался.
 должен быть освобожден вызывающей стороной (с помощью free()). длина этого array будет записана в numkeys.
 
-**Форма вызова [`quiet_profile_keys_str`](../audio.lm2#L56890):**
+**Форма вызова [`quiet_profile_keys_str`](../audio.lm2#L57462):**
 
 ```lm2
 audio\modem\quiet\quiet_profile_keys_str(input_input input_numkeys)
@@ -2031,9 +2032,9 @@ audio\modem\quiet\quiet_profile_keys_str(input_input input_numkeys)
 
 **Реализация C:** [profile.c:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-402)
 
-Источник: [quiet.h:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-686) · [Адаптер LMX: audio.lm2:56878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56878) · [quiet.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-699) · [Адаптер LMX: audio.lm2:56878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56878)
+Источник: [quiet.h:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-686) · [Адаптер LMX: audio.lm2:57450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57450) · [quiet.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-699) · [Адаптер LMX: audio.lm2:57450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57450)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:699 (quiet: quiet_profile_keys_str)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-699) · [Адаптер LMX: audio.lm2:56878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56878)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:699 (quiet: quiet_profile_keys_str)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-699) · [Адаптер LMX: audio.lm2:57450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57450)
 
 
 <a id="method-capi_d204261396b003a6"></a>
@@ -2051,7 +2052,7 @@ void quiet_set_last_error ( quiet_error err )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`quiet_set_last_error`](../audio.lm2#L57576):**
+**Форма вызова [`quiet_set_last_error`](../audio.lm2#L58165):**
 
 ```lm2
 audio\modem\quiet\quiet_set_last_error(input_err)
@@ -2072,7 +2073,7 @@ if: settingsChanged
 
 **Реализация C:** [error.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Ferror.c&lang=ru#line-55)
 
-Источник: [error.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Ferror.h&lang=ru#line-7) · [Адаптер LMX: audio.lm2:57572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57572)
+Источник: [error.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Ferror.h&lang=ru#line-7) · [Адаптер LMX: audio.lm2:58161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58161)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
 
@@ -2095,7 +2096,7 @@ void ring_advance_reader ( ring * r , size_t len )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ring_advance_reader`](../audio.lm2#L57411):**
+**Форма вызова [`ring_advance_reader`](../audio.lm2#L57982):**
 
 ```lm2
 audio\modem\quiet\ring_advance_reader(input_r input_len)
@@ -2103,9 +2104,9 @@ audio\modem\quiet\ring_advance_reader(input_r input_len)
 
 **Реализация C — варианты исходников:** [ring.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-111) · [ring_atomic.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-134) · [ring_blocking.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-354)
 
-Источник: [ring_blocking.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-353) · [ring_blocking.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-51) · [Адаптер LMX: audio.lm2:57403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57403) · [ring.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-22) · [Адаптер LMX: audio.lm2:57403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57403)
+Источник: [ring_blocking.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-353) · [ring_blocking.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-51) · [Адаптер LMX: audio.lm2:57974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57974) · [ring.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-22) · [Адаптер LMX: audio.lm2:57974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57974)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:22 (quiet: ring_advance_reader)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-22) · [Адаптер LMX: audio.lm2:57403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57403)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:22 (quiet: ring_advance_reader)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-22) · [Адаптер LMX: audio.lm2:57974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57974)
 
 
 <a id="method-capi_3fc302e92b57ec10"></a>
@@ -2127,7 +2128,7 @@ uint8_t * ring_calculate_advance ( const ring * r , uint8_t * p , size_t adv )
 
 **Нативный результат:** `uint8_t *`.
 
-**Форма вызова [`ring_calculate_advance`](../audio.lm2#L57072):**
+**Форма вызова [`ring_calculate_advance`](../audio.lm2#L57643):**
 
 ```lm2
 audio\modem\quiet\ring_calculate_advance(input_r input_p input_adv)
@@ -2135,9 +2136,9 @@ audio\modem\quiet\ring_calculate_advance(input_r input_p input_adv)
 
 **Реализация C — варианты исходников:** [ring.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-32) · [ring_atomic.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-35) · [ring_blocking.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-101)
 
-Источник: [ring.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-17) · [Адаптер LMX: audio.lm2:57062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57062)
+Источник: [ring.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-17) · [Адаптер LMX: audio.lm2:57633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57633)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:17 (quiet: ring_calculate_advance)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-17) · [Адаптер LMX: audio.lm2:57062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57062)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:17 (quiet: ring_calculate_advance)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-17) · [Адаптер LMX: audio.lm2:57633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57633)
 
 
 <a id="method-capi_d19f3a99be573f06"></a>
@@ -2159,7 +2160,7 @@ size_t ring_calculate_distance ( const ring * r , const uint8_t * src , const ui
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ring_calculate_distance`](../audio.lm2#L57057):**
+**Форма вызова [`ring_calculate_distance`](../audio.lm2#L57628):**
 
 ```lm2
 audio\modem\quiet\ring_calculate_distance(input_r input_src input_dst)
@@ -2167,9 +2168,9 @@ audio\modem\quiet\ring_calculate_distance(input_r input_src input_dst)
 
 **Реализация C — варианты исходников:** [ring.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-27) · [ring_atomic.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-30) · [ring_blocking.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-96)
 
-Источник: [ring.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-16) · [Адаптер LMX: audio.lm2:57047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57047)
+Источник: [ring.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-16) · [Адаптер LMX: audio.lm2:57619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57619)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:16 (quiet: ring_calculate_distance)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-16) · [Адаптер LMX: audio.lm2:57047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57047)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:16 (quiet: ring_calculate_distance)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-16) · [Адаптер LMX: audio.lm2:57619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57619)
 
 
 <a id="method-capi_82672a658ef653fe"></a>
@@ -2189,7 +2190,7 @@ void ring_close ( ring * r )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ring_close`](../audio.lm2#L57858):**
+**Форма вызова [`ring_close`](../audio.lm2#L58449):**
 
 ```lm2
 audio\modem\quiet\ring_close(input_r)
@@ -2197,9 +2198,9 @@ audio\modem\quiet\ring_close(input_r)
 
 **Реализация C — варианты исходников:** [ring.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-103) · [ring.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-107) · [ring_atomic.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-126) · [ring_blocking.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-347)
 
-Источник: [ring_blocking.c:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-346) · [ring_blocking.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-47) · [Адаптер LMX: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57852) · [ring.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-20) · [Адаптер LMX: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57852)
+Источник: [ring_blocking.c:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-346) · [ring_blocking.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-47) · [Адаптер LMX: audio.lm2:58443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58443) · [ring.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-20) · [Адаптер LMX: audio.lm2:58443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58443)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:20 (quiet: ring_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-20) · [Адаптер LMX: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57852)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:20 (quiet: ring_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-20) · [Адаптер LMX: audio.lm2:58443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58443)
 
 
 <a id="method-capi_4b09f9d6e2f37df2"></a>
@@ -2219,7 +2220,7 @@ ring * ring_create ( size_t length )
 
 **Нативный результат:** `ring *`.
 
-**Форма вызова [`ring_create`](../audio.lm2#L57937):**
+**Форма вызова [`ring_create`](../audio.lm2#L58532):**
 
 ```lm2
 audio\modem\quiet\ring_create(input_length)
@@ -2227,9 +2228,9 @@ audio\modem\quiet\ring_create(input_length)
 
 **Реализация C — варианты исходников:** [ring.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-3) · [ring_atomic.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-3) · [ring_blocking.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-68)
 
-Источник: [ring.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-14) · [Адаптер LMX: audio.lm2:57932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57932)
+Источник: [ring.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-14) · [Адаптер LMX: audio.lm2:58527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58527)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:14 (quiet: ring_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-14) · [Адаптер LMX: audio.lm2:57932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57932)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:14 (quiet: ring_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-14) · [Адаптер LMX: audio.lm2:58527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58527)
 
 
 <a id="method-capi_7b4316fe0baabaf9"></a>
@@ -2249,7 +2250,7 @@ void ring_destroy ( ring * r )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ring_destroy`](../audio.lm2#L57865):**
+**Форма вызова [`ring_destroy`](../audio.lm2#L58456):**
 
 ```lm2
 audio\modem\quiet\ring_destroy(input_r)
@@ -2257,9 +2258,9 @@ audio\modem\quiet\ring_destroy(input_r)
 
 **Реализация C — варианты исходников:** [ring.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-22) · [ring_atomic.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-23) · [ring_blocking.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-88)
 
-Источник: [ring.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-19) · [ring.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-15) · [Адаптер LMX: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57852)
+Источник: [ring.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-19) · [ring.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-15) · [Адаптер LMX: audio.lm2:58443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58443)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:15 (quiet: ring_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-15) · [Адаптер LMX: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57852)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:15 (quiet: ring_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-15) · [Адаптер LMX: audio.lm2:58443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58443)
 
 
 <a id="method-capi_3cd48b2be2d8226b"></a>
@@ -2281,7 +2282,7 @@ bool ring_is_closed ( ring * r )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`ring_is_closed`](../audio.lm2#L57838):**
+**Форма вызова [`ring_is_closed`](../audio.lm2#L58429):**
 
 ```lm2
 audio\modem\quiet\ring_is_closed(input_r)
@@ -2289,9 +2290,9 @@ audio\modem\quiet\ring_is_closed(input_r)
 
 **Реализация C — варианты исходников:** [ring_atomic.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-130) · [ring_blocking.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-359)
 
-Источник: [ring_blocking.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-358) · [ring_blocking.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-49) · [Адаптер LMX: audio.lm2:57831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57831) · [ring.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-21) · [Адаптер LMX: audio.lm2:57831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57831)
+Источник: [ring_blocking.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-358) · [ring_blocking.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-49) · [Адаптер LMX: audio.lm2:58422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58422) · [ring.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-21) · [Адаптер LMX: audio.lm2:58422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58422)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:21 (quiet: ring_is_closed)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-21) · [Адаптер LMX: audio.lm2:57831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57831)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:21 (quiet: ring_is_closed)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-21) · [Адаптер LMX: audio.lm2:58422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58422)
 
 
 <a id="method-capi_5ad96b39223401c1"></a>
@@ -2315,7 +2316,7 @@ ssize_t ring_read ( ring * r , void * dst , size_t len )
 
 **Нативный результат:** `ssize_t`.
 
-**Форма вызова [`ring_read`](../audio.lm2#L57385):**
+**Форма вызова [`ring_read`](../audio.lm2#L57956):**
 
 ```lm2
 audio\modem\quiet\ring_read(input_r input_dst input_len)
@@ -2323,9 +2324,9 @@ audio\modem\quiet\ring_read(input_r input_dst input_len)
 
 **Реализация C — варианты исходников:** [ring.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-78) · [ring_atomic.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-95) · [ring_blocking.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-293)
 
-Источник: [ring_blocking.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-292) · [ring_blocking.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-45) · [Адаптер LMX: audio.lm2:57374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57374) · [ring.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-19) · [Адаптер LMX: audio.lm2:57374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57374)
+Источник: [ring_blocking.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-292) · [ring_blocking.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-45) · [Адаптер LMX: audio.lm2:57945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57945) · [ring.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-19) · [Адаптер LMX: audio.lm2:57945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57945)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:19 (quiet: ring_read)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-19) · [Адаптер LMX: audio.lm2:57374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57374)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:19 (quiet: ring_read)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-19) · [Адаптер LMX: audio.lm2:57945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57945)
 
 
 <a id="method-capi_8ba6a8b3130faf4f"></a>
@@ -2345,7 +2346,7 @@ void ring_reader_lock ( ring * r )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ring_reader_lock`](../audio.lm2#L57872):**
+**Форма вызова [`ring_reader_lock`](../audio.lm2#L58463):**
 
 ```lm2
 audio\modem\quiet\ring_reader_lock(input_r)
@@ -2353,9 +2354,9 @@ audio\modem\quiet\ring_reader_lock(input_r)
 
 **Реализация C — варианты исходников:** [ring.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-208) · [ring_atomic.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-246) · [ring_blocking.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-363)
 
-Источник: [ring_blocking.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-67) · [Адаптер LMX: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57852) · [ring.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-37) · [Адаптер LMX: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57852)
+Источник: [ring_blocking.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-67) · [Адаптер LMX: audio.lm2:58443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58443) · [ring.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-37) · [Адаптер LMX: audio.lm2:58443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58443)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:37 (quiet: ring_reader_lock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-37) · [Адаптер LMX: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57852)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:37 (quiet: ring_reader_lock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-37) · [Адаптер LMX: audio.lm2:58443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58443)
 
 
 <a id="method-capi_e2d472afd3dc9949"></a>
@@ -2373,7 +2374,7 @@ void ring_reader_unlock ( ring * r )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ring_reader_unlock`](../audio.lm2#L57878):**
+**Форма вызова [`ring_reader_unlock`](../audio.lm2#L58469):**
 
 ```lm2
 audio\modem\quiet\ring_reader_unlock(input_r)
@@ -2381,9 +2382,9 @@ audio\modem\quiet\ring_reader_unlock(input_r)
 
 **Реализация C — варианты исходников:** [ring.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-212) · [ring_atomic.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-250) · [ring_blocking.c:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-367)
 
-Источник: [ring.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-38) · [Адаптер LMX: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57852)
+Источник: [ring.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-38) · [Адаптер LMX: audio.lm2:58443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58443)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:38 (quiet: ring_reader_unlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-38) · [Адаптер LMX: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57852)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:38 (quiet: ring_reader_unlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-38) · [Адаптер LMX: audio.lm2:58443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58443)
 
 
 <a id="method-capi_c834c70651edaae6"></a>
@@ -2405,7 +2406,7 @@ void ring_set_reader_blocking ( ring * r , time_t sec , long nano )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ring_set_reader_blocking`](../audio.lm2#L57427):**
+**Форма вызова [`ring_set_reader_blocking`](../audio.lm2#L57998):**
 
 ```lm2
 audio\modem\quiet\ring_set_reader_blocking(input_r input_sec input_nano)
@@ -2413,9 +2414,9 @@ audio\modem\quiet\ring_set_reader_blocking(input_r input_sec input_nano)
 
 **Реализация C:** [ring_blocking.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-107)
 
-Источник: [ring_blocking.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-106) · [ring_blocking.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-58) · [Адаптер LMX: audio.lm2:57416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57416) · [ring.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-29) · [Адаптер LMX: audio.lm2:57416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57416)
+Источник: [ring_blocking.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-106) · [ring_blocking.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-58) · [Адаптер LMX: audio.lm2:57987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57987) · [ring.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-29) · [Адаптер LMX: audio.lm2:57987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57987)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:29 (quiet: ring_set_reader_blocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-29) · [Адаптер LMX: audio.lm2:57416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57416)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:29 (quiet: ring_set_reader_blocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-29) · [Адаптер LMX: audio.lm2:57987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57987)
 
 
 <a id="method-capi_aed6be02968ea959"></a>
@@ -2435,7 +2436,7 @@ void ring_set_reader_nonblocking ( ring * r )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ring_set_reader_nonblocking`](../audio.lm2#L57885):**
+**Форма вызова [`ring_set_reader_nonblocking`](../audio.lm2#L58476):**
 
 ```lm2
 audio\modem\quiet\ring_set_reader_nonblocking(input_r)
@@ -2443,9 +2444,9 @@ audio\modem\quiet\ring_set_reader_nonblocking(input_r)
 
 **Реализация C:** [ring_blocking.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-112)
 
-Источник: [ring_blocking.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-111) · [ring_blocking.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-60) · [Адаптер LMX: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57852) · [ring.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-30) · [Адаптер LMX: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57852)
+Источник: [ring_blocking.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-111) · [ring_blocking.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-60) · [Адаптер LMX: audio.lm2:58443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58443) · [ring.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-30) · [Адаптер LMX: audio.lm2:58443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58443)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:30 (quiet: ring_set_reader_nonblocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-30) · [Адаптер LMX: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57852)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:30 (quiet: ring_set_reader_nonblocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-30) · [Адаптер LMX: audio.lm2:58443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58443)
 
 
 <a id="method-capi_bbfd7803707643d4"></a>
@@ -2467,7 +2468,7 @@ void ring_set_writer_blocking ( ring * r , time_t sec , long nano )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ring_set_writer_blocking`](../audio.lm2#L57437):**
+**Форма вызова [`ring_set_writer_blocking`](../audio.lm2#L58008):**
 
 ```lm2
 audio\modem\quiet\ring_set_writer_blocking(input_r input_sec input_nano)
@@ -2475,9 +2476,9 @@ audio\modem\quiet\ring_set_writer_blocking(input_r input_sec input_nano)
 
 **Реализация C:** [ring_blocking.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-117)
 
-Источник: [ring_blocking.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-116) · [ring_blocking.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-62) · [Адаптер LMX: audio.lm2:57416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57416) · [ring.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-31) · [Адаптер LMX: audio.lm2:57416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57416)
+Источник: [ring_blocking.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-116) · [ring_blocking.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-62) · [Адаптер LMX: audio.lm2:57987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57987) · [ring.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-31) · [Адаптер LMX: audio.lm2:57987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57987)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:31 (quiet: ring_set_writer_blocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-31) · [Адаптер LMX: audio.lm2:57416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57416)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:31 (quiet: ring_set_writer_blocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-31) · [Адаптер LMX: audio.lm2:57987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57987)
 
 
 <a id="method-capi_9723e856999ee46c"></a>
@@ -2497,7 +2498,7 @@ void ring_set_writer_nonblocking ( ring * r )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ring_set_writer_nonblocking`](../audio.lm2#L57892):**
+**Форма вызова [`ring_set_writer_nonblocking`](../audio.lm2#L58483):**
 
 ```lm2
 audio\modem\quiet\ring_set_writer_nonblocking(input_r)
@@ -2505,9 +2506,9 @@ audio\modem\quiet\ring_set_writer_nonblocking(input_r)
 
 **Реализация C:** [ring_blocking.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-122)
 
-Источник: [ring_blocking.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-121) · [ring_blocking.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-64) · [Адаптер LMX: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57852) · [ring.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-32) · [Адаптер LMX: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57852)
+Источник: [ring_blocking.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-121) · [ring_blocking.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-64) · [Адаптер LMX: audio.lm2:58443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58443) · [ring.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-32) · [Адаптер LMX: audio.lm2:58443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58443)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:32 (quiet: ring_set_writer_nonblocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-32) · [Адаптер LMX: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57852)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:32 (quiet: ring_set_writer_nonblocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-32) · [Адаптер LMX: audio.lm2:58443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58443)
 
 
 <a id="method-capi_ce916305adad7817"></a>
@@ -2531,7 +2532,7 @@ ssize_t ring_write ( ring * r , const void * buf , size_t len )
 
 **Нативный результат:** `ssize_t`.
 
-**Форма вызова [`ring_write`](../audio.lm2#L57361):**
+**Форма вызова [`ring_write`](../audio.lm2#L57932):**
 
 ```lm2
 audio\modem\quiet\ring_write(input_r input_buf input_len)
@@ -2539,9 +2540,9 @@ audio\modem\quiet\ring_write(input_r input_buf input_len)
 
 **Реализация C — варианты исходников:** [ring.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-37) · [ring_atomic.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-40) · [ring_blocking.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-127)
 
-Источник: [ring_blocking.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-126) · [ring_blocking.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-43) · [Адаптер LMX: audio.lm2:57350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57350) · [ring.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-18) · [Адаптер LMX: audio.lm2:57350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57350)
+Источник: [ring_blocking.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-126) · [ring_blocking.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-43) · [Адаптер LMX: audio.lm2:57921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57921) · [ring.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-18) · [Адаптер LMX: audio.lm2:57921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57921)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:18 (quiet: ring_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-18) · [Адаптер LMX: audio.lm2:57350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57350)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:18 (quiet: ring_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-18) · [Адаптер LMX: audio.lm2:57921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57921)
 
 
 <a id="method-capi_4d3da08581ea7e5a"></a>
@@ -2563,7 +2564,7 @@ ssize_t ring_write_partial ( ring * r , const void * buf , size_t len )
 
 **Нативный результат:** `ssize_t`.
 
-**Форма вызова [`ring_write_partial`](../audio.lm2#L57369):**
+**Форма вызова [`ring_write_partial`](../audio.lm2#L57940):**
 
 ```lm2
 audio\modem\quiet\ring_write_partial(input_r input_buf input_len)
@@ -2571,9 +2572,9 @@ audio\modem\quiet\ring_write_partial(input_r input_buf input_len)
 
 **Реализация C — варианты исходников:** [ring.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-148) · [ring_atomic.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-176) · [ring_blocking.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-247)
 
-Источник: [ring.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-25) · [Адаптер LMX: audio.lm2:57350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57350)
+Источник: [ring.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-25) · [Адаптер LMX: audio.lm2:57921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57921)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:25 (quiet: ring_write_partial)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-25) · [Адаптер LMX: audio.lm2:57350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57350)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:25 (quiet: ring_write_partial)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-25) · [Адаптер LMX: audio.lm2:57921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57921)
 
 
 <a id="method-capi_399beb87027a9a63"></a>
@@ -2593,7 +2594,7 @@ ssize_t ring_write_partial_commit ( ring * r )
 
 **Нативный результат:** `ssize_t`.
 
-**Форма вызова [`ring_write_partial_commit`](../audio.lm2#L57848):**
+**Форма вызова [`ring_write_partial_commit`](../audio.lm2#L58439):**
 
 ```lm2
 audio\modem\quiet\ring_write_partial_commit(input_r)
@@ -2601,9 +2602,9 @@ audio\modem\quiet\ring_write_partial_commit(input_r)
 
 **Реализация C — варианты исходников:** [ring.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-173) · [ring_atomic.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-201) · [ring_blocking.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-272)
 
-Источник: [ring.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-26) · [Адаптер LMX: audio.lm2:57842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57842)
+Источник: [ring.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-26) · [Адаптер LMX: audio.lm2:58433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58433)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:26 (quiet: ring_write_partial_commit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-26) · [Адаптер LMX: audio.lm2:57842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57842)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:26 (quiet: ring_write_partial_commit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-26) · [Адаптер LMX: audio.lm2:58433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58433)
 
 
 <a id="method-capi_3389c9d9dc929d62"></a>
@@ -2626,7 +2627,7 @@ ssize_t ring_write_partial_init ( ring * r , size_t len )
 
 **Нативный результат:** `ssize_t`.
 
-**Форма вызова [`ring_write_partial_init`](../audio.lm2#L57399):**
+**Форма вызова [`ring_write_partial_init`](../audio.lm2#L57970):**
 
 ```lm2
 audio\modem\quiet\ring_write_partial_init(input_r input_len)
@@ -2634,9 +2635,9 @@ audio\modem\quiet\ring_write_partial_init(input_r input_len)
 
 **Реализация C — варианты исходников:** [ring.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-115) · [ring_atomic.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-140) · [ring_blocking.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-193)
 
-Источник: [ring_blocking.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-192) · [ring.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-24) · [Адаптер LMX: audio.lm2:57390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57390)
+Источник: [ring_blocking.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-192) · [ring.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-24) · [Адаптер LMX: audio.lm2:57961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57961)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:24 (quiet: ring_write_partial_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-24) · [Адаптер LMX: audio.lm2:57390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57390)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:24 (quiet: ring_write_partial_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-24) · [Адаптер LMX: audio.lm2:57961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57961)
 
 
 <a id="method-capi_ac1e1fa6bd4b09d2"></a>
@@ -2656,7 +2657,7 @@ void ring_writer_lock ( ring * r )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ring_writer_lock`](../audio.lm2#L57901):**
+**Форма вызова [`ring_writer_lock`](../audio.lm2#L58492):**
 
 ```lm2
 audio\modem\quiet\ring_writer_lock(input_r)
@@ -2664,9 +2665,9 @@ audio\modem\quiet\ring_writer_lock(input_r)
 
 **Реализация C — варианты исходников:** [ring.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-216) · [ring_atomic.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-238) · [ring_blocking.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-371)
 
-Источник: [ring_atomic.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_atomic.h&lang=ru#line-46) · [Адаптер LMX: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57852) · [ring.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-35) · [Адаптер LMX: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57852)
+Источник: [ring_atomic.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_atomic.h&lang=ru#line-46) · [Адаптер LMX: audio.lm2:58443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58443) · [ring.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-35) · [Адаптер LMX: audio.lm2:58443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58443)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:35 (quiet: ring_writer_lock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-35) · [Адаптер LMX: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57852)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:35 (quiet: ring_writer_lock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-35) · [Адаптер LMX: audio.lm2:58443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58443)
 
 
 <a id="method-capi_24c942741dff2696"></a>
@@ -2684,7 +2685,7 @@ void ring_writer_unlock ( ring * r )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ring_writer_unlock`](../audio.lm2#L57907):**
+**Форма вызова [`ring_writer_unlock`](../audio.lm2#L58498):**
 
 ```lm2
 audio\modem\quiet\ring_writer_unlock(input_r)
@@ -2692,6 +2693,6 @@ audio\modem\quiet\ring_writer_unlock(input_r)
 
 **Реализация C — варианты исходников:** [ring.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-220) · [ring_atomic.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-242) · [ring_blocking.c:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-375)
 
-Источник: [ring.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-36) · [Адаптер LMX: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57852)
+Источник: [ring.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-36) · [Адаптер LMX: audio.lm2:58443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58443)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:36 (quiet: ring_writer_unlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-36) · [Адаптер LMX: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-57852)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:36 (quiet: ring_writer_unlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-36) · [Адаптер LMX: audio.lm2:58443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-58443)

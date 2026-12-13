@@ -12,8 +12,9 @@ The call `Rectangle\demo()` returns **22**.
 
 ```lmx
 Rectangle:
-    int: width := 0
-    int: height := 0
+    int:
+        width := 0
+        height := 0
     return: int
     area:
         return: width * height
@@ -21,9 +22,9 @@ Rectangle:
         int: value
         return: Rectangle
         set_width:
-            node\int\width := value
+            Rectangle\int\width := value
         set_height:
-            node\int\height := value
+            Rectangle\int\height := value
         finish:
             return: (merge(@Rectangle, ()))
     ---
@@ -353,14 +354,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 355 | 569 | 24 | 1.00× |
-| Python | 499 | 680 | 32 | 1.41× |
-| Java | 574 | 922 | 39 | 1.62× |
-| C++ | 436 | 617 | 34 | 1.23× |
-| C# | 581 | 925 | 40 | 1.64× |
-| TypeScript | 514 | 704 | 35 | 1.45× |
-| Go | 543 | 685 | 36 | 1.53× |
-| Rust | 565 | 767 | 41 | 1.59× |
+| LMX | 382 | 612 | 25 | 1.00× |
+| Python | 499 | 680 | 32 | 1.31× |
+| Java | 574 | 922 | 39 | 1.50× |
+| C++ | 436 | 617 | 34 | 1.14× |
+| C# | 581 | 925 | 40 | 1.52× |
+| TypeScript | 514 | 704 | 35 | 1.35× |
+| Go | 543 | 685 | 36 | 1.42× |
+| Rust | 565 | 767 | 41 | 1.48× |
 
 The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
 

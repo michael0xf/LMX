@@ -2,7 +2,7 @@
 
 Java shows nominal interfaces, classes, and explicit object contracts; Python shows dynamic composition and functions. The comparison avoids forcing Java hierarchies on every language and reveals actual nominal/structural differences.
 
-All ten original patterns are retained and reviewed for useful operands and separate libraries. Fluent Interface now shows an actual chain through OPERANDS_TEMPLATE; the other cases keep direct named operations where an extra wrapper would only add machinery. Examples use one serial owner; LMX shared mutable state belongs to a Message.
+In Fluent Interface each method returns the same configuration object to the next method.
 
 ## Files
 
@@ -87,11 +87,11 @@ Java and Python check nominal membership. LMX checks an explicit structure that 
 
 API operations return a context so the interaction can continue fluently.
 
-**Scenario:** Set count=3 and price=7 in one expression using operations that return the same context, then obtain the product.
+**Scenario:** Set the count to 3 and the price to 7 in one chain of calls, then obtain their product.
 
 **Observation:** 21; both setters return the original object.
 
-LMX now shows the fluent chain directly in an expression; Java and Python use method chaining. All three mutate and return the same object rather than create independent configuration values. The common operand header is accounted for by the copy line.
+In all three versions the second method receives the object returned by the first. Reading the fields completes the LMX example.
 
 ### 080. [Type Object](080_type_object_comparision.en.md)
 

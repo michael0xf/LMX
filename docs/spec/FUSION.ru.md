@@ -25,21 +25,21 @@ RAW-аргумент подготавливает тот же группиров
 
 ```lmx
 FuseMinimum:
-    int: scalar := 1
-    int: map := 1
-    int: mapReduce := 0
-    int: contractionMap := 0
-    int: streamingWrite := 0
-    int: preserveScalarTypes := 1
-    int: preserveDemand := 1
-    int: reassociate := 0
+    int:
+        scalar := 1
+        map := 1
+        mapReduce := 0
+        contractionMap := 0
+        streamingWrite := 0
+        preserveScalarTypes := 1
+        preserveDemand := 1
+        reassociate := 0
 ```
 
 Это обычные поля. Установка mapReduce в 1 не создаёт редуктор и не разрешает backend нарушить обещание. Ссылки на реализации, поддержанные типы и настройки — обычные структуры и методы LMX, а не второй язык метаданных.
 
 ```lmx
-[2][3]int: A := [1 2 3; 4 5 6]
-[2][3]int: B := [2 2 2; 2 2 2]
+[2][3]int: A := [1 2 3; 4 5 6], B := [2 2 2; 2 2 2]
 @: result := fuse(A * B + 1)
 # [3 5 7; 9 11 13]
 ```
@@ -93,9 +93,10 @@ values[:] .: fuse(values * scale + bias)
 Обычное присваивание получает нужные значения RHS до записи и проверяет все actual-допуски назначения перед stores. Поэтому перекрывающиеся перестановки используют snapshot:
 
 ```lmx
-int: a := 1
-int: b := 2
-int: c := 3
+int:
+    a := 1
+    b := 2
+    c := 3
 (a b c) := (b c a)
 ```
 

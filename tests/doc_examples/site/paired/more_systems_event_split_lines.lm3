@@ -5,13 +5,13 @@ include: "../bindings/extensions/network_extra_libevent.lm2"
 MoreSystemsEventSplitLines:
     return: int
     run:
-        @net\event\libevent\struct_evbuffer: buffer net\event\libevent\evbuffer_new()
+        @net\event\libevent\struct_evbuffer: buffer := net\event\libevent\evbuffer_new()
         Standard\assert(buffer != 0)
         Standard\assert(net\event\libevent\evbuffer_add(buffer "alpha\r" 6) = 0)
-        size_t: length 0
+        size_t: length := 0
         Standard\assert(net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT()) = 0)
         Standard\assert(net\event\libevent\evbuffer_add(buffer "\nbeta\r\n" 7) = 0)
-        @char: line net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
+        @char: line := net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
         Standard\assert(line != 0 && length = 5 && Standard\strcmp(line "alpha") = 0)
         Standard\free(line)
         line := net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())

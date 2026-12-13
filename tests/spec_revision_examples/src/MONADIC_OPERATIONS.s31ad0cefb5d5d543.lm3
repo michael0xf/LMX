@@ -1,0 +1,57 @@
+FxRecordConstructor :: (@: value; return: @)
+
+FxRecordAdapterState:
+    @: record := 0
+    @FxRecordConstructor: constructor := 0
+
+FxRecordAdapter:
+    @: typeToken
+    @FxRecordConstructor: constructor := 0
+    return: @
+    make:
+        throws: copy(@FxThrows\selection)
+        @:
+            inputType := FxKernel\normalizeType(typeToken)
+            noResult := FxKernel\normalizeType(void)
+            inputs := FxKernel\signatureData(
+                FxOne\make(inputType),
+                noResult,
+                FxLabels\labels(1)
+            )
+        @: state := (merge(@FxRecordAdapterState, ()))
+        state\@\record := @FxRecordOperands\record
+        @:
+            resultType := FxKernel\normalizeType(FxTypeTokens\reference[0])
+            failures := FxCaptureFailures\names()
+        []char:
+            plainBody := "return: (p0 node\\state\\@\\record)\n"
+            constructorBody := "return: node\\state\\@FxRecordConstructor\\constructor((p0 node\\state\\@\\record))\n"
+        @[]char: body := @plainBody
+        if: constructor != 0
+            state\@FxRecordConstructor\constructor := constructor
+            @: shape := FxKernel\signature(constructor)
+            resultType := shape\resultType
+            failures := FxFailures\union(failures shape\throws)
+            body := @constructorBody
+        @: outputs := FxKernel\signatureData((), resultType, ())
+        Captured :: (
+            copy(inputs)
+            copy(outputs)
+        )
+        return: FxBuild\make(Captured, \body, state, failures)
+
+FxCaptureValue:
+    lmx: T
+    T: arg
+    return: @
+    capture:
+        throws: FxRecordArity
+        return: (arg FxRecordOperands\record)
+
+FxCaptureOne:
+    @: requirement sourceRecord
+    return: @
+    capture:
+        throws: copy(@FxThrows\selection) FxRecordArity
+        lmx: T := FxKernel\normalizeType(token := requirement)
+        return: FxCaptureValue\capture(T \sourceRecord)

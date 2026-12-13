@@ -11,105 +11,125 @@ include: "lmx_native/scientific_formats_netcdf.h"
 seq:
     apr:
         apr_array_header_t:
-            []char: lmxType "apr_array_header_t"
-            []char: cType "apr_array_header_t"
-            []char: cRole "any"
-            []char: header "apr_tables.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_array_header_t"
+                cType := "apr_array_header_t"
+                cRole := "any"
+                header := "apr_tables.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_hash_do_callback_fn_t:
-            []char: lmxType "apr_hash_do_callback_fn_t"
-            []char: cType "apr_hash_do_callback_fn_t"
-            []char: cRole "any"
-            []char: header "apr_hash.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_hash_do_callback_fn_t"
+                cType := "apr_hash_do_callback_fn_t"
+                cRole := "any"
+                header := "apr_hash.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_hash_index_t:
-            []char: lmxType "apr_hash_index_t"
-            []char: cType "apr_hash_index_t"
-            []char: cRole "any"
-            []char: header "apr_hash.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_hash_index_t"
+                cType := "apr_hash_index_t"
+                cRole := "any"
+                header := "apr_hash.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_hash_merge_merger_callback:
-            []char: lmxType "apr_hash_merge_merger_callback"
-            []char: cType "void * ( * ) ( apr_pool_t * p , const void * key , apr_ssize_t klen , const void * h1_val , const void * h2_val , const void * data )"
-            []char: cRole "parameter"
-            []char: header "apr_hash.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_hash_merge_merger_callback"
+                cType := "void * ( * ) ( apr_pool_t * p , const void * key , apr_ssize_t klen , const void * h1_val , const void * h2_val , const void * data )"
+                cRole := "parameter"
+                header := "apr_hash.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_hash_t:
-            []char: lmxType "apr_hash_t"
-            []char: cType "apr_hash_t"
-            []char: cRole "any"
-            []char: header "apr_hash.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_hash_t"
+                cType := "apr_hash_t"
+                cRole := "any"
+                header := "apr_hash.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_hashfunc_t:
-            []char: lmxType "apr_hashfunc_t"
-            []char: cType "apr_hashfunc_t"
-            []char: cRole "any"
-            []char: header "apr_hash.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_hashfunc_t"
+                cType := "apr_hashfunc_t"
+                cRole := "any"
+                header := "apr_hash.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_pool_t:
-            []char: lmxType "apr_pool_t"
-            []char: cType "apr_pool_t"
-            []char: cRole "any"
-            []char: header "apr_hash.h|apr_tables.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h|third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_pool_t"
+                cType := "apr_pool_t"
+                cRole := "any"
+                header := "apr_hash.h|apr_tables.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h|third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_ssize_t:
-            []char: lmxType "apr_ssize_t"
-            []char: cType "apr_ssize_t"
-            []char: cRole "any"
-            []char: header "apr_hash.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_ssize_t"
+                cType := "apr_ssize_t"
+                cRole := "any"
+                header := "apr_hash.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_table_do_callback_fn_t:
-            []char: lmxType "apr_table_do_callback_fn_t"
-            []char: cType "apr_table_do_callback_fn_t"
-            []char: cRole "any"
-            []char: header "apr_tables.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_table_do_callback_fn_t"
+                cType := "apr_table_do_callback_fn_t"
+                cRole := "any"
+                header := "apr_tables.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_table_t:
-            []char: lmxType "apr_table_t"
-            []char: cType "apr_table_t"
-            []char: cRole "any"
-            []char: header "apr_tables.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_table_t"
+                cType := "apr_table_t"
+                cRole := "any"
+                header := "apr_tables.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mixed_const_char_ptr_ref_apr_ssize_t:
             key_klen_to_uint:
                 const: @char: key
@@ -234,8 +254,7 @@ seq:
         mixed_ref_apr_pool_t_int_int:
             p_nelts_elt_size_to_ref_apr_array_header_t:
                 @apr_pool_t: p
-                int: nelts
-                int: elt_size
+                int: nelts elt_size
                 return: @apr_array_header_t
                 # Arguments:
                 #   p (apr_pool_t *): The pool to allocate the memory out of
@@ -309,8 +328,7 @@ seq:
         mixed_ref_apr_pool_t_ref_const_apr_array_header_t_ref_const_apr_array_header_t:
             p_first_second_to_ref_apr_array_header_t:
                 @apr_pool_t: p
-                const: @apr_array_header_t: first
-                const: @apr_array_header_t: second
+                const: @apr_array_header_t: first second
                 return: @apr_array_header_t
                 # Arguments:
                 #   p (apr_pool_t *): The pool to allocate the new array out of
@@ -339,8 +357,7 @@ seq:
         mixed_ref_apr_pool_t_ref_const_apr_hash_t_ref_const_apr_hash_t:
             p_overlay_base_to_ref_apr_hash_t:
                 @apr_pool_t: p
-                const: @apr_hash_t: overlay
-                const: @apr_hash_t: base
+                const: @apr_hash_t: overlay base
                 return: @apr_hash_t
                 # Arguments:
                 #   p (apr_pool_t *): The pool to use for the new hash table
@@ -356,8 +373,7 @@ seq:
         mixed_ref_apr_pool_t_ref_const_apr_hash_t_ref_const_apr_hash_t_apr_h_ff63fce43ec3:
             p_h1_h2_merger_data_to_ref_apr_hash_t:
                 @apr_pool_t: p
-                const: @apr_hash_t: h1
-                const: @apr_hash_t: h2
+                const: @apr_hash_t: h1 h2
                 apr_hash_merge_merger_callback: merger
                 const: @: data
                 return: @apr_hash_t
@@ -420,8 +436,7 @@ seq:
         mixed_ref_apr_pool_t_ref_const_apr_table_t_ref_const_apr_table_t:
             p_overlay_base_to_ref_apr_table_t:
                 @apr_pool_t: p
-                const: @apr_table_t: overlay
-                const: @apr_table_t: base
+                const: @apr_table_t: overlay base
                 return: @apr_table_t
                 # Arguments:
                 #   p (apr_pool_t *): The pool to use for the new table
@@ -469,8 +484,7 @@ seq:
         mixed_ref_apr_table_t_const_char_ptr_const_char_ptr:
             t_key_val_to_void:
                 @apr_table_t: t
-                const: @char: key
-                const: @char: val
+                const: @char: key val
                 # Arguments:
                 #   t (apr_table_t *): The table to add to
                 #   key (const char *): The key to use
@@ -766,8 +780,9 @@ seq:
         @apr_mixed_ref_apr_pool_t_ref_const_apr_array_header_t_ref_const_apr_a83e6b4c580e: array_append := seq\apr\mixed_ref_apr_pool_t_ref_const_apr_array_header_t_ref_const_apr_array_header_t\p_first_second_to_ref_apr_array_header_t\array_append
         @apr_mixed_ref_apr_array_header_t_ref_const_apr_array_header_t_dst_src_to_void: array_cat := seq\apr\mixed_ref_apr_array_header_t_ref_const_apr_array_header_t\dst_src_to_void\array_cat
         @apr_ref_apr_array_header_t_arr_to_void: array_clear := seq\apr\ref_apr_array_header_t\arr_to_void\array_clear
-        @apr_mixed_ref_apr_pool_t_ref_const_apr_array_header_t_p_arr_to_ref_apr_array_header_t: array_copy := seq\apr\mixed_ref_apr_pool_t_ref_const_apr_array_header_t\p_arr_to_ref_apr_array_header_t\array_copy
-        @apr_mixed_ref_apr_pool_t_ref_const_apr_array_header_t_p_arr_to_ref_apr_array_header_t: array_copy_hdr := seq\apr\mixed_ref_apr_pool_t_ref_const_apr_array_header_t\p_arr_to_ref_apr_array_header_t\array_copy_hdr
+        @apr_mixed_ref_apr_pool_t_ref_const_apr_array_header_t_p_arr_to_ref_apr_array_header_t:
+            array_copy := seq\apr\mixed_ref_apr_pool_t_ref_const_apr_array_header_t\p_arr_to_ref_apr_array_header_t\array_copy
+            array_copy_hdr := seq\apr\mixed_ref_apr_pool_t_ref_const_apr_array_header_t\p_arr_to_ref_apr_array_header_t\array_copy_hdr
         @apr_mixed_ref_apr_pool_t_int_int_p_nelts_elt_size_to_ref_apr_array_header_t: array_make := seq\apr\mixed_ref_apr_pool_t_int_int\p_nelts_elt_size_to_ref_apr_array_header_t\array_make
         @apr_ref_apr_array_header_t_arr_to_ref_: array_pop := seq\apr\ref_apr_array_header_t\arr_to_ref_\array_pop
         @apr_mixed_ref_apr_pool_t_ref_const_apr_array_header_t_const_char_p_arr_sep_to_ref_char: array_pstrcat := seq\apr\mixed_ref_apr_pool_t_ref_const_apr_array_header_t_const_char\p_arr_sep_to_ref_char\array_pstrcat
@@ -791,8 +806,9 @@ seq:
         @apr_mixed_const_char_ptr_ref_apr_ssize_t_key_klen_to_uint: hashfunc_default := seq\apr\mixed_const_char_ptr_ref_apr_ssize_t\key_klen_to_uint\hashfunc_default
         @apr_ref_const_apr_array_header_t_a_to_int: is_empty_array := seq\apr\ref_const_apr_array_header_t\a_to_int\is_empty_array
         @apr_ref_const_apr_table_t_t_to_int: is_empty_table := seq\apr\ref_const_apr_table_t\t_to_int\is_empty_table
-        @apr_mixed_ref_apr_table_t_const_char_ptr_const_char_ptr_t_key_val_to_void: table_add := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_add
-        @apr_mixed_ref_apr_table_t_const_char_ptr_const_char_ptr_t_key_val_to_void: table_addn := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_addn
+        @apr_mixed_ref_apr_table_t_const_char_ptr_const_char_ptr_t_key_val_to_void:
+            table_add := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_add
+            table_addn := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_addn
         @apr_ref_apr_table_t_t_to_void: table_clear := seq\apr\ref_apr_table_t\t_to_void\table_clear
         @apr_mixed_ref_apr_pool_t_ref_const_apr_table_t_pt_to_ref_apr_table_t: table_clone := seq\apr\mixed_ref_apr_pool_t_ref_const_apr_table_t\pt_to_ref_apr_table_t\table_clone
         @apr_mixed_ref_apr_table_t_uint_t_flags_to_void: table_compress := seq\apr\mixed_ref_apr_table_t_uint\t_flags_to_void\table_compress
@@ -801,225 +817,269 @@ seq:
         @apr_mixed_ref_const_apr_table_t_const_char_ptr_t_key_to_const_char_ptr: table_get := seq\apr\mixed_ref_const_apr_table_t_const_char_ptr\t_key_to_const_char_ptr\table_get
         @apr_mixed_ref_apr_pool_t_ref_const_apr_table_t_const_char_ptr_p_t_key_to_const_char_ptr: table_getm := seq\apr\mixed_ref_apr_pool_t_ref_const_apr_table_t_const_char_ptr\p_t_key_to_const_char_ptr\table_getm
         @apr_mixed_ref_apr_pool_t_int_p_nelts_to_ref_apr_table_t: table_make := seq\apr\mixed_ref_apr_pool_t_int\p_nelts_to_ref_apr_table_t\table_make
-        @apr_mixed_ref_apr_table_t_const_char_ptr_const_char_ptr_t_key_val_to_void: table_merge := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_merge
-        @apr_mixed_ref_apr_table_t_const_char_ptr_const_char_ptr_t_key_val_to_void: table_mergen := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_mergen
+        @apr_mixed_ref_apr_table_t_const_char_ptr_const_char_ptr_t_key_val_to_void:
+            table_merge := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_merge
+            table_mergen := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_mergen
         @apr_mixed_ref_apr_table_t_ref_const_apr_table_t_uint_a_b_flags_to_void: table_overlap := seq\apr\mixed_ref_apr_table_t_ref_const_apr_table_t_uint\a_b_flags_to_void\table_overlap
         @apr_mixed_ref_apr_pool_t_ref_const_apr_table_t_ref_const_apr_table_t_e38a83c5b2cb: table_overlay := seq\apr\mixed_ref_apr_pool_t_ref_const_apr_table_t_ref_const_apr_table_t\p_overlay_base_to_ref_apr_table_t\table_overlay
-        @apr_mixed_ref_apr_table_t_const_char_ptr_const_char_ptr_t_key_val_to_void: table_set := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_set
-        @apr_mixed_ref_apr_table_t_const_char_ptr_const_char_ptr_t_key_val_to_void: table_setn := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_setn
+        @apr_mixed_ref_apr_table_t_const_char_ptr_const_char_ptr_t_key_val_to_void:
+            table_set := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_set
+            table_setn := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_setn
         @apr_mixed_ref_apr_table_t_const_char_ptr_t_key_to_void: table_unset := seq\apr\mixed_ref_apr_table_t_const_char_ptr\t_key_to_void\table_unset
         @apr_mixed_ref_apr_table_do_callback_fn_t_ref__ref_const_apr_table_t_3f2efd2724fb: table_vdo := seq\apr\mixed_ref_apr_table_do_callback_fn_t_ref__ref_const_apr_table_t_va_list\comp_rec_t_vp_to_int\table_vdo
     apr_util:
         apr_allocator_t:
-            []char: lmxType "apr_allocator_t"
-            []char: cType "apr_allocator_t"
-            []char: cRole "any"
-            []char: header "apr_buckets.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_allocator_t"
+                cType := "apr_allocator_t"
+                cRole := "any"
+                header := "apr_buckets.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_brigade_flush:
-            []char: lmxType "apr_brigade_flush"
-            []char: cType "apr_brigade_flush"
-            []char: cRole "any"
-            []char: header "apr_buckets.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_brigade_flush"
+                cType := "apr_brigade_flush"
+                cRole := "any"
+                header := "apr_buckets.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_bucket:
-            []char: lmxType "apr_bucket"
-            []char: cType "apr_bucket"
-            []char: cRole "any"
-            []char: header "apr_buckets.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_bucket"
+                cType := "apr_bucket"
+                cRole := "any"
+                header := "apr_buckets.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_bucket_alloc_t:
-            []char: lmxType "apr_bucket_alloc_t"
-            []char: cType "apr_bucket_alloc_t"
-            []char: cRole "any"
-            []char: header "apr_buckets.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_bucket_alloc_t"
+                cType := "apr_bucket_alloc_t"
+                cRole := "any"
+                header := "apr_buckets.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_bucket_brigade:
-            []char: lmxType "apr_bucket_brigade"
-            []char: cType "apr_bucket_brigade"
-            []char: cRole "any"
-            []char: header "apr_buckets.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_bucket_brigade"
+                cType := "apr_bucket_brigade"
+                cRole := "any"
+                header := "apr_buckets.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_bucket_heap_create_free_func_callback:
-            []char: lmxType "apr_bucket_heap_create_free_func_callback"
-            []char: cType "void ( * ) ( void * data )"
-            []char: cRole "parameter"
-            []char: header "apr_buckets.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_bucket_heap_create_free_func_callback"
+                cType := "void ( * ) ( void * data )"
+                cRole := "parameter"
+                header := "apr_buckets.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_bucket_heap_make_free_func_callback:
-            []char: lmxType "apr_bucket_heap_make_free_func_callback"
-            []char: cType "void ( * ) ( void * data )"
-            []char: cRole "parameter"
-            []char: header "apr_buckets.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_bucket_heap_make_free_func_callback"
+                cType := "void ( * ) ( void * data )"
+                cRole := "parameter"
+                header := "apr_buckets.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_file_t:
-            []char: lmxType "apr_file_t"
-            []char: cType "apr_file_t"
-            []char: cRole "any"
-            []char: header "apr_buckets.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_file_t"
+                cType := "apr_file_t"
+                cRole := "any"
+                header := "apr_buckets.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_interval_time_t:
-            []char: lmxType "apr_interval_time_t"
-            []char: cType "apr_interval_time_t"
-            []char: cRole "any"
-            []char: header "apr_reslist.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_reslist.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_interval_time_t"
+                cType := "apr_interval_time_t"
+                cRole := "any"
+                header := "apr_reslist.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_reslist.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_mmap_t:
-            []char: lmxType "apr_mmap_t"
-            []char: cType "apr_mmap_t"
-            []char: cRole "any"
-            []char: header "apr_buckets.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_mmap_t"
+                cType := "apr_mmap_t"
+                cRole := "any"
+                header := "apr_buckets.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_off_t:
-            []char: lmxType "apr_off_t"
-            []char: cType "apr_off_t"
-            []char: cRole "any"
-            []char: header "apr_buckets.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_off_t"
+                cType := "apr_off_t"
+                cRole := "any"
+                header := "apr_buckets.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_pool_t:
-            []char: lmxType "apr_pool_t"
-            []char: cType "apr_pool_t"
-            []char: cRole "any"
-            []char: header "apr_buckets.h|apr_queue.h|apr_reslist.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_queue.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_reslist.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_pool_t"
+                cType := "apr_pool_t"
+                cRole := "any"
+                header := "apr_buckets.h|apr_queue.h|apr_reslist.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_queue.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_reslist.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_queue_t:
-            []char: lmxType "apr_queue_t"
-            []char: cType "apr_queue_t"
-            []char: cRole "any"
-            []char: header "apr_queue.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_queue.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_queue_t"
+                cType := "apr_queue_t"
+                cRole := "any"
+                header := "apr_queue.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_queue.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_read_type_e:
-            []char: lmxType "apr_read_type_e"
-            []char: cType "apr_read_type_e"
-            []char: cRole "any"
-            []char: header "apr_buckets.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_read_type_e"
+                cType := "apr_read_type_e"
+                cRole := "any"
+                header := "apr_buckets.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_reslist_constructor:
-            []char: lmxType "apr_reslist_constructor"
-            []char: cType "apr_reslist_constructor"
-            []char: cRole "any"
-            []char: header "apr_reslist.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_reslist.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_reslist_constructor"
+                cType := "apr_reslist_constructor"
+                cRole := "any"
+                header := "apr_reslist.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_reslist.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_reslist_destructor:
-            []char: lmxType "apr_reslist_destructor"
-            []char: cType "apr_reslist_destructor"
-            []char: cRole "any"
-            []char: header "apr_reslist.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_reslist.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_reslist_destructor"
+                cType := "apr_reslist_destructor"
+                cRole := "any"
+                header := "apr_reslist.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_reslist.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_reslist_t:
-            []char: lmxType "apr_reslist_t"
-            []char: cType "apr_reslist_t"
-            []char: cRole "any"
-            []char: header "apr_reslist.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_reslist.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_reslist_t"
+                cType := "apr_reslist_t"
+                cRole := "any"
+                header := "apr_reslist.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_reslist.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_size_t:
-            []char: lmxType "apr_size_t"
-            []char: cType "apr_size_t"
-            []char: cRole "any"
-            []char: header "apr_buckets.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_size_t"
+                cType := "apr_size_t"
+                cRole := "any"
+                header := "apr_buckets.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_socket_t:
-            []char: lmxType "apr_socket_t"
-            []char: cType "apr_socket_t"
-            []char: cRole "any"
-            []char: header "apr_buckets.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_socket_t"
+                cType := "apr_socket_t"
+                cRole := "any"
+                header := "apr_buckets.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_status_t:
-            []char: lmxType "apr_status_t"
-            []char: cType "apr_status_t"
-            []char: cRole "any"
-            []char: header "apr_buckets.h|apr_queue.h|apr_reslist.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_queue.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_reslist.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_status_t"
+                cType := "apr_status_t"
+                cRole := "any"
+                header := "apr_buckets.h|apr_queue.h|apr_reslist.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_queue.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_reslist.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_uint32_t:
-            []char: lmxType "apr_uint32_t"
-            []char: cType "apr_uint32_t"
-            []char: cRole "any"
-            []char: header "apr_reslist.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_reslist.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_uint32_t"
+                cType := "apr_uint32_t"
+                cRole := "any"
+                header := "apr_reslist.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_reslist.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mixed_apr_size_t_ref_apr_bucket_alloc_t:
             size_list_to_ref_:
                 apr_size_t: size
@@ -1331,8 +1391,7 @@ seq:
         ---
         mixed_ref_apr_bucket_brigade_ref_apr_bucket_brigade_apr_read_type_e_apr_off_t:
             bbOut_bbIn_block_maxbytes_to_apr_status_t:
-                @apr_bucket_brigade: bbOut
-                @apr_bucket_brigade: bbIn
+                @apr_bucket_brigade: bbOut bbIn
                 apr_read_type_e: block
                 apr_off_t: maxbytes
                 return: apr_status_t
@@ -1370,8 +1429,7 @@ seq:
             bb_f_start_len_p_to_ref_apr_bucket:
                 @apr_bucket_brigade: bb
                 @apr_file_t: f
-                apr_off_t: start
-                apr_off_t: len
+                apr_off_t: start len
                 @apr_pool_t: p
                 return: @apr_bucket
                 # Arguments:
@@ -1875,9 +1933,7 @@ seq:
         mixed_ref_ref_apr_reslist_t_int_int_int_apr_interval_time_t_apr_resl_2401f4bde4da:
             reslist_min_smax_hmax_ttl_con_de_params_pool_to_apr_status_t:
                 @@apr_reslist_t: reslist
-                int: min
-                int: smax
-                int: hmax
+                int: min smax hmax
                 apr_interval_time_t: ttl
                 apr_reslist_constructor: con
                 apr_reslist_destructor: de
@@ -2103,15 +2159,17 @@ seq:
                     return: c.apr_reslist_acquired_count(reslist)
         ---
         struct_iovec:
-            []char: lmxType "struct_iovec"
-            []char: cType "struct iovec"
-            []char: cRole "any"
-            []char: header "apr_buckets.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_iovec"
+                cType := "struct iovec"
+                cRole := "any"
+                header := "apr_buckets.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_util_mixed_apr_size_t_ref_apr_bucket_alloc_t_size_list_to_ref_ :: seq\apr_util\mixed_apr_size_t_ref_apr_bucket_alloc_t\size_list_to_ref_
         apr_util_mixed_const_char_ptr_apr_size_t_apr_bucket_heap_create_free_6acbc3e430e8 :: seq\apr_util\mixed_const_char_ptr_apr_size_t_apr_bucket_heap_create_free_func_cal_abec566e0fba\buf_nbyte_free_func_list_to_ref_apr_bucket
         apr_util_mixed_const_char_ptr_apr_size_t_ref_apr_bucket_alloc_t_buf_62d43fbc2a46 :: seq\apr_util\mixed_const_char_ptr_apr_size_t_ref_apr_bucket_alloc_t\buf_nbyte_list_to_ref_apr_bucket
@@ -2218,8 +2276,9 @@ seq:
         @apr_util_mixed_ref_apr_bucket_ref_apr_file_t_b_thispipe: bucket_pipe_make := seq\apr_util\mixed_ref_apr_bucket_ref_apr_file_t\b_thispipe\bucket_pipe_make
         @apr_util_mixed_const_char_ptr_apr_size_t_ref_apr_pool_t_ref_apr_buck_00362eb8dcfe: bucket_pool_create := seq\apr_util\mixed_const_char_ptr_apr_size_t_ref_apr_pool_t_ref_apr_bucket_alloc_t\buf_length_pool_list_to_ref_apr_bucket\bucket_pool_create
         @apr_util_mixed_ref_apr_bucket_const_char_ptr_apr_size_t_ref_apr_pool_t_b_buf_length_pool: bucket_pool_make := seq\apr_util\mixed_ref_apr_bucket_const_char_ptr_apr_size_t_ref_apr_pool_t\b_buf_length_pool\bucket_pool_make
-        @apr_util_mixed_ref_apr_bucket_ref_apr_pool_t_data_pool_to_apr_status_t: bucket_setaside_noop := seq\apr_util\mixed_ref_apr_bucket_ref_apr_pool_t\data_pool_to_apr_status_t\bucket_setaside_noop
-        @apr_util_mixed_ref_apr_bucket_ref_apr_pool_t_data_pool_to_apr_status_t: bucket_setaside_notimpl := seq\apr_util\mixed_ref_apr_bucket_ref_apr_pool_t\data_pool_to_apr_status_t\bucket_setaside_notimpl
+        @apr_util_mixed_ref_apr_bucket_ref_apr_pool_t_data_pool_to_apr_status_t:
+            bucket_setaside_noop := seq\apr_util\mixed_ref_apr_bucket_ref_apr_pool_t\data_pool_to_apr_status_t\bucket_setaside_noop
+            bucket_setaside_notimpl := seq\apr_util\mixed_ref_apr_bucket_ref_apr_pool_t\data_pool_to_apr_status_t\bucket_setaside_notimpl
         @apr_util_mixed_ref_apr_bucket_ref_ref_apr_bucket_ab_to_apr_status_t: bucket_shared_copy := seq\apr_util\mixed_ref_apr_bucket_ref_ref_apr_bucket\ab_to_apr_status_t\bucket_shared_copy
         @apr_util_ref__data_to_int: bucket_shared_destroy := seq\apr_util\ref_\data_to_int\bucket_shared_destroy
         @apr_util_mixed_ref_apr_bucket_ref__apr_off_t_apr_size_t_b_data_start_length: bucket_shared_make := seq\apr_util\mixed_ref_apr_bucket_ref__apr_off_t_apr_size_t\b_data_start_length\bucket_shared_make
@@ -2251,10 +2310,8 @@ seq:
     ea_libc:
         mixed_const_void_ptr_const_void_ptr_size_t_size_t_comparator:
             key_base_count_size_compare_to_ref_:
-                const: @: key
-                const: @: base
-                size_t: count
-                size_t: size
+                const: @: key base
+                size_t: count size
                 comparator: compare
                 return: @
                 # Arguments:
@@ -2271,8 +2328,7 @@ seq:
         mixed_ref__size_t_size_t_comparator:
             base_count_size_compare_to_int:
                 @: base
-                size_t: count
-                size_t: size
+                size_t: count size
                 comparator: compare
                 return: int
                 # Arguments:
@@ -2287,8 +2343,7 @@ seq:
             ---
             base_count_size_compare_to_void:
                 @: base
-                size_t: count
-                size_t: size
+                size_t: count size
                 comparator: compare
                 # Arguments:
                 #   base (void *): First element of the array being searched or sorted.
@@ -2303,8 +2358,7 @@ seq:
         mixed_ref__size_t_size_t_ref__context_comparator:
             base_count_size_context_compare_to_int:
                 @: base
-                size_t: count
-                size_t: size
+                size_t: count size
                 @: context
                 context_comparator: compare
                 return: int
@@ -2321,8 +2375,7 @@ seq:
             ---
             base_count_size_context_compare_to_void:
                 @: base
-                size_t: count
-                size_t: size
+                size_t: count size
                 @: context
                 context_comparator: compare
                 # Arguments:
@@ -2348,30 +2401,33 @@ seq:
         @ea_libc_mixed_ref__size_t_size_t_ref__context_comparator_base_count_cc03e8e4c20b: lmx_ea_qsort_r := seq\ea_libc\mixed_ref__size_t_size_t_ref__context_comparator\base_count_size_context_compare_to_void\lmx_ea_qsort_r
     gb:
         gbCompareProc:
-            []char: lmxType "gbCompareProc"
-            []char: cType "gbCompareProc"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "gbCompareProc"
+                cType := "gbCompareProc"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         isize:
-            []char: lmxType "isize"
-            []char: cType "isize"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "isize"
+                cType := "isize"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mixed_ref__isize_isize_gbCompareProc:
             base_count_size_compare_proc_to_void:
                 @: base
-                isize: count
-                isize: size
+                isize: count size
                 gbCompareProc: compare_proc
                 # Arguments:
                 #   base (void *): First element of the array being searched or rearranged.
@@ -2385,8 +2441,7 @@ seq:
         ---
         mixed_ref_u16_ref_u16_isize:
             items_temp_count_to_void:
-                @u16: items
-                @u16: temp
+                @u16: items temp
                 isize: count
                 # Arguments:
                 #   items (u16 *): Integer array sorted in place by radix.
@@ -2398,8 +2453,7 @@ seq:
         ---
         mixed_ref_u32_ref_u32_isize:
             items_temp_count_to_void:
-                @u32: items
-                @u32: temp
+                @u32: items temp
                 isize: count
                 # Arguments:
                 #   items (u32 *): Integer array sorted in place by radix.
@@ -2411,8 +2465,7 @@ seq:
         ---
         mixed_ref_u64_ref_u64_isize:
             items_temp_count_to_void:
-                @u64: items
-                @u64: temp
+                @u64: items temp
                 isize: count
                 # Arguments:
                 #   items (u64 *): Integer array sorted in place by radix.
@@ -2424,8 +2477,7 @@ seq:
         ---
         mixed_ref_u8_ref_u8_isize:
             items_temp_count_to_void:
-                @u8: items
-                @u8: temp
+                @u8: items temp
                 isize: count
                 # Arguments:
                 #   items (u8 *): Integer array sorted in place by radix.
@@ -2436,45 +2488,53 @@ seq:
                     c.gb_radix_sort_u8(items temp count)
         ---
         u16:
-            []char: lmxType "u16"
-            []char: cType "u16"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "u16"
+                cType := "u16"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         u32:
-            []char: lmxType "u32"
-            []char: cType "u32"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "u32"
+                cType := "u32"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         u64:
-            []char: lmxType "u64"
-            []char: cType "u64"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "u64"
+                cType := "u64"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         u8:
-            []char: lmxType "u8"
-            []char: cType "u8"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "u8"
+                cType := "u8"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         gb_mixed_ref__isize_isize_gbCompareProc_base_count_size_compare_proc_to_void :: seq\gb\mixed_ref__isize_isize_gbCompareProc\base_count_size_compare_proc_to_void
         gb_mixed_ref_u16_ref_u16_isize_items_temp_count_to_void :: seq\gb\mixed_ref_u16_ref_u16_isize\items_temp_count_to_void
         gb_mixed_ref_u32_ref_u32_isize_items_temp_count_to_void :: seq\gb\mixed_ref_u32_ref_u32_isize\items_temp_count_to_void
@@ -2487,29 +2547,32 @@ seq:
         @gb_mixed_ref__isize_isize_gbCompareProc_base_count_size_compare_proc_to_void: sort := seq\gb\mixed_ref__isize_isize_gbCompareProc\base_count_size_compare_proc_to_void\sort
     klib:
         BGZF:
-            []char: lmxType "BGZF"
-            []char: cType "BGZF"
-            []char: cRole "any"
-            []char: header "bgzf.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/bgzf.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "BGZF"
+                cType := "BGZF"
+                cRole := "any"
+                header := "bgzf.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/bgzf.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         FLOAT:
-            []char: lmxType "FLOAT"
-            []char: cType "FLOAT"
-            []char: cRole "any"
-            []char: header "khmm.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "FLOAT"
+                cType := "FLOAT"
+                cRole := "any"
+                header := "khmm.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         const_char_ptr:
             fn_mode_to_ref_knetFile:
-                const: @char: fn
-                const: @char: mode
+                const: @char: fn mode
                 return: @knetFile
                 # Arguments:
                 #   fn (const char *): Local path or supported network URL of the input file.
@@ -2540,8 +2603,7 @@ seq:
                     return: c.kson_parse(json)
             ---
             path_mode_to_ref_BGZF:
-                const: @char: path
-                const: @char: mode
+                const: @char: path mode
                 return: @BGZF
                 # Arguments:
                 #   path (const char *): Filesystem path of the file or directory accessed by the operation.
@@ -2584,9 +2646,7 @@ seq:
         ---
         double:
             abx:
-                double: a
-                double: b
-                double: x
+                double: a b x
                 return: double
                 # Arguments:
                 #   a (double): Shape parameter of the regularized incomplete beta function.
@@ -2597,8 +2657,7 @@ seq:
                     return: c.kf_betai(a b x)
             ---
             sz:
-                double: s
-                double: z
+                double: s z
                 return: double
                 # Arguments:
                 #   s (double): Shape parameter of the regularized incomplete gamma function.
@@ -2635,35 +2694,41 @@ seq:
                     return: c.kf_lgamma(z)
         ---
         hmm_data_t:
-            []char: lmxType "hmm_data_t"
-            []char: cType "hmm_data_t"
-            []char: cRole "any"
-            []char: header "khmm.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "hmm_data_t"
+                cType := "hmm_data_t"
+                cRole := "any"
+                header := "khmm.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         hmm_exp_t:
-            []char: lmxType "hmm_exp_t"
-            []char: cType "hmm_exp_t"
-            []char: cRole "any"
-            []char: header "khmm.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "hmm_exp_t"
+                cType := "hmm_exp_t"
+                cRole := "any"
+                header := "khmm.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         hmm_par_t:
-            []char: lmxType "hmm_par_t"
-            []char: cType "hmm_par_t"
-            []char: cRole "any"
-            []char: header "khmm.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/khmm.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "hmm_par_t"
+                cType := "hmm_par_t"
+                cRole := "any"
+                header := "khmm.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/khmm.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         int:
             fd_to_ref_kurl_t:
                 int: fd
@@ -2675,8 +2740,7 @@ seq:
                     return: c.kurl_dopen(fd)
             ---
             mn_to_ref_hmm_par_t:
-                int: m
-                int: n
+                int: m n
                 return: @hmm_par_t
                 # Arguments:
                 #   m (int): Number of possible observation symbols in the model alphabet.
@@ -2687,9 +2751,7 @@ seq:
                     return: c.hmm_new_par(m n)
             ---
             n_row_n_col_size_to_ref_ref_:
-                int: n_row
-                int: n_col
-                int: size
+                int: n_row n_col size
                 return: @@
                 # Arguments:
                 #   n_row (int): Number of separately allocated rows in the two-dimensional array.
@@ -2709,65 +2771,77 @@ seq:
                     return: c.kt_forpool_init(n_threads)
         ---
         ke_set_real_func1_func_callback:
-            []char: lmxType "ke_set_real_func1_func_callback"
-            []char: cType "double ( * ) ( double )"
-            []char: cRole "parameter"
-            []char: header "kexpr.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/kexpr.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ke_set_real_func1_func_callback"
+                cType := "double ( * ) ( double )"
+                cRole := "parameter"
+                header := "kexpr.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/kexpr.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ke_set_real_func2_func_callback:
-            []char: lmxType "ke_set_real_func2_func_callback"
-            []char: cType "double ( * ) ( double , double )"
-            []char: cRole "parameter"
-            []char: header "kexpr.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/kexpr.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ke_set_real_func2_func_callback"
+                cType := "double ( * ) ( double , double )"
+                cRole := "parameter"
+                header := "kexpr.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/kexpr.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ketopt_t:
-            []char: lmxType "ketopt_t"
-            []char: cType "ketopt_t"
-            []char: cRole "any"
-            []char: header "ketopt.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/ketopt.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ketopt_t"
+                cType := "ketopt_t"
+                cRole := "any"
+                header := "ketopt.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/ketopt.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         kexpr_t:
-            []char: lmxType "kexpr_t"
-            []char: cType "kexpr_t"
-            []char: cRole "any"
-            []char: header "kexpr.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/kexpr.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "kexpr_t"
+                cType := "kexpr_t"
+                cRole := "any"
+                header := "kexpr.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/kexpr.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         kgets_func:
-            []char: lmxType "kgets_func"
-            []char: cType "kgets_func"
-            []char: cRole "any"
-            []char: header "kstring.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "kgets_func"
+                cType := "kgets_func"
+                cRole := "any"
+                header := "kstring.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         kh_cstr_t:
-            []char: lmxType "kh_cstr_t"
-            []char: cType "kh_cstr_t"
-            []char: cRole "any"
-            []char: header "khashl.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/khashl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "kh_cstr_t"
+                cType := "kh_cstr_t"
+                cRole := "any"
+                header := "khashl.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/khashl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         kh_cstr_t_arguments:
             s_to_kh_inline_khint_t:
                 kh_cstr_t: s
@@ -2779,25 +2853,29 @@ seq:
                     return: c.kh_hash_str(s)
         ---
         kh_inline_khint_t:
-            []char: lmxType "kh_inline_khint_t"
-            []char: cType "kh_inline khint_t"
-            []char: cRole "any"
-            []char: header "khashl.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/khashl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "kh_inline_khint_t"
+                cType := "kh_inline khint_t"
+                cRole := "any"
+                header := "khashl.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/khashl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         khint64_t:
-            []char: lmxType "khint64_t"
-            []char: cType "khint64_t"
-            []char: cRole "any"
-            []char: header "khashl.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/khashl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "khint64_t"
+                cType := "khint64_t"
+                cRole := "any"
+                header := "khashl.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/khashl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         khint64_t_arguments:
             x_to_kh_inline_khint_t:
                 khint64_t: x
@@ -2809,15 +2887,17 @@ seq:
                     return: c.kh_hash_uint64(x)
         ---
         khint_t:
-            []char: lmxType "khint_t"
-            []char: cType "khint_t"
-            []char: cRole "any"
-            []char: header "khashl.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/khashl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "khint_t"
+                cType := "khint_t"
+                cRole := "any"
+                header := "khashl.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/khashl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         khint_t_arguments:
             x_to_kh_inline_khint_t:
                 khint_t: x
@@ -2830,170 +2910,201 @@ seq:
                     return: c.kh_hash_uint32(x)
         ---
         km_stat_t:
-            []char: lmxType "km_stat_t"
-            []char: cType "km_stat_t"
-            []char: cRole "any"
-            []char: header "kalloc.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/kalloc.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "km_stat_t"
+                cType := "km_stat_t"
+                cRole := "any"
+                header := "kalloc.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/kalloc.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         kmin1_f:
-            []char: lmxType "kmin1_f"
-            []char: cType "kmin1_f"
-            []char: cRole "any"
-            []char: header "kmath.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/kmath.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "kmin1_f"
+                cType := "kmin1_f"
+                cRole := "any"
+                header := "kmath.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/kmath.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         kmin_f:
-            []char: lmxType "kmin_f"
-            []char: cType "kmin_f"
-            []char: cRole "any"
-            []char: header "kmath.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/kmath.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "kmin_f"
+                cType := "kmin_f"
+                cRole := "any"
+                header := "kmath.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/kmath.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         knetFile:
-            []char: lmxType "knetFile"
-            []char: cType "knetFile"
-            []char: cRole "any"
-            []char: header "knetfile.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/knetfile.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "knetFile"
+                cType := "knetFile"
+                cRole := "any"
+                header := "knetfile.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/knetfile.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         knhx1_t:
-            []char: lmxType "knhx1_t"
-            []char: cType "knhx1_t"
-            []char: cRole "any"
-            []char: header "knhx.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/knhx.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "knhx1_t"
+                cType := "knhx1_t"
+                cRole := "any"
+                header := "knhx.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/knhx.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ko_longopt_t:
-            []char: lmxType "ko_longopt_t"
-            []char: cType "ko_longopt_t"
-            []char: cRole "any"
-            []char: header "ketopt.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/ketopt.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ko_longopt_t"
+                cType := "ko_longopt_t"
+                cRole := "any"
+                header := "ketopt.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/ketopt.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         krng_t:
-            []char: lmxType "krng_t"
-            []char: cType "krng_t"
-            []char: cRole "any"
-            []char: header "krng.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/krng.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "krng_t"
+                cType := "krng_t"
+                cRole := "any"
+                header := "krng.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/krng.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ks_tokaux_t:
-            []char: lmxType "ks_tokaux_t"
-            []char: cType "ks_tokaux_t"
-            []char: cRole "any"
-            []char: header "kstring.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/kstring.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ks_tokaux_t"
+                cType := "ks_tokaux_t"
+                cRole := "any"
+                header := "kstring.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/kstring.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         kson_node_t:
-            []char: lmxType "kson_node_t"
-            []char: cType "kson_node_t"
-            []char: cRole "any"
-            []char: header "kson.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/kson.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "kson_node_t"
+                cType := "kson_node_t"
+                cRole := "any"
+                header := "kson.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/kson.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         kson_t:
-            []char: lmxType "kson_t"
-            []char: cType "kson_t"
-            []char: cRole "any"
-            []char: header "kson.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/kson.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "kson_t"
+                cType := "kson_t"
+                cRole := "any"
+                header := "kson.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/kson.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         kstring_t:
-            []char: lmxType "kstring_t"
-            []char: cType "kstring_t"
-            []char: cRole "any"
-            []char: header "bgzf.h|knhx.h|kstring.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/bgzf.h|third_party/lmx_c99_compact/vendor/klib/knhx.h|third_party/lmx_c99_compact/vendor/klib/kstring.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "kstring_t"
+                cType := "kstring_t"
+                cRole := "any"
+                header := "bgzf.h|knhx.h|kstring.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/bgzf.h|third_party/lmx_c99_compact/vendor/klib/knhx.h|third_party/lmx_c99_compact/vendor/klib/kstring.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         kt_for_func_callback:
-            []char: lmxType "kt_for_func_callback"
-            []char: cType "void ( * ) ( void * , long , int )"
-            []char: cRole "parameter"
-            []char: header "kthread.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/kthread.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "kt_for_func_callback"
+                cType := "void ( * ) ( void * , long , int )"
+                cRole := "parameter"
+                header := "kthread.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/kthread.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         kt_forpool_func_callback:
-            []char: lmxType "kt_forpool_func_callback"
-            []char: cType "void ( * ) ( void * , long , int )"
-            []char: cRole "parameter"
-            []char: header "kthread.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/kthread.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "kt_forpool_func_callback"
+                cType := "void ( * ) ( void * , long , int )"
+                cRole := "parameter"
+                header := "kthread.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/kthread.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         kt_pipeline_func_callback:
-            []char: lmxType "kt_pipeline_func_callback"
-            []char: cType "void * ( * ) ( void * , int , void * )"
-            []char: cRole "parameter"
-            []char: header "kthread.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/kthread.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "kt_pipeline_func_callback"
+                cType := "void * ( * ) ( void * , int , void * )"
+                cRole := "parameter"
+                header := "kthread.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/kthread.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         kurl_opt_t:
-            []char: lmxType "kurl_opt_t"
-            []char: cType "kurl_opt_t"
-            []char: cRole "any"
-            []char: header "kurl.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/kurl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "kurl_opt_t"
+                cType := "kurl_opt_t"
+                cRole := "any"
+                header := "kurl.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/kurl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         kurl_t:
-            []char: lmxType "kurl_t"
-            []char: cType "kurl_t"
-            []char: cRole "any"
-            []char: header "kurl.h"
-            []char: binding "native_alias"
-            []char: component "base:klib"
-            []char: target "LMX::klib"
-            []char: source "third_party/lmx_c99_compact/vendor/klib/kurl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "kurl_t"
+                cType := "kurl_t"
+                cRole := "any"
+                header := "kurl.h"
+                binding := "native_alias"
+                component := "base:klib"
+                target := "LMX::klib"
+                source := "third_party/lmx_c99_compact/vendor/klib/kurl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mixed_char_ptr_array_parameter_int_int:
             argv_j_n_to_void:
                 @[]@char: argv
-                int: j
-                int: n
+                int: j n
                 # Arguments:
                 #   argv (char * [ ]): Argument-pointer array rearranged by moving one entry left.
                 #   j (int): Index of the argument entry to move.
@@ -3004,8 +3115,7 @@ seq:
         ---
         mixed_const_char_ptr_const_char_ptr_int_ref_ref_int:
             str_pat_n__prep_to_ref_char:
-                const: @char: str
-                const: @char: pat
+                const: @char: str pat
                 int: n
                 @@int: _prep
                 return: @char
@@ -3020,8 +3130,7 @@ seq:
         ---
         mixed_const_char_ptr_const_char_ptr_ref_ks_tokaux_t:
             str_sep_aux_to_ref_char:
-                const: @char: str
-                const: @char: sep
+                const: @char: str sep
                 @ks_tokaux_t: aux
                 return: @char
                 # Arguments:
@@ -3036,8 +3145,7 @@ seq:
         ---
         mixed_const_char_ptr_const_char_ptr_ref_ref_int:
             str_pat__prep_to_ref_char:
-                const: @char: str
-                const: @char: pat
+                const: @char: str pat
                 @@int: _prep
                 return: @char
                 # Arguments:
@@ -3089,8 +3197,7 @@ seq:
         mixed_const_char_ptr_ref_int_ref_int:
             nhx__n__error_to_ref_knhx1_t:
                 const: @char: nhx
-                @int: _n
-                @int: _error
+                @int: _n _error
                 return: @knhx1_t
                 # Arguments:
                 #   nhx (const char *): Newick/NHX tree text to parse.
@@ -3144,8 +3251,7 @@ seq:
             text_suffix_array_n_k_to_int:
                 const: @uchar: text
                 @int: suffix_array
-                int: n
-                int: k
+                int: n k
                 return: int
                 # Arguments:
                 #   text (const unsigned char *): Character data processed by this text operation.
@@ -3289,8 +3395,7 @@ seq:
         mixed_int_ref_double_ref_double_int_double_int:
             n_a_v_cal_ev_eps_max_iter:
                 int: n
-                @double: a
-                @double: v
+                @double: a v
                 int: cal_ev
                 double: eps
                 int: max_iter
@@ -3311,9 +3416,7 @@ seq:
         mixed_int_ref_double_ref_double_ref_double:
             nqbc_to_void:
                 int: n
-                @double: q
-                @double: b
-                @double: c
+                @double: q b c
                 # Arguments:
                 #   n (int): dimension
                 #   q (double *): input matrix and transformation matrix ([n*n]; in & out)
@@ -3327,9 +3430,7 @@ seq:
         mixed_int_ref_double_ref_double_ref_double_int_double_int:
             n_b_c_q_cal_ev_eps_l:
                 int: n
-                @double: b
-                @double: c
-                @double: q
+                @double: b c q
                 int: cal_ev
                 double: eps
                 int: l
@@ -3375,8 +3476,7 @@ seq:
         mixed_kmin1_f_double_double_ref__double_ref_double:
             func_a_b_data_tol_xmin_to_double:
                 kmin1_f: func
-                double: a
-                double: b
+                double: a b
                 @: data
                 double: tol
                 @double: xmin
@@ -3399,8 +3499,7 @@ seq:
                 int: n
                 @double: x
                 @: data
-                double: r
-                double: eps
+                double: r eps
                 int: max_calls
                 return: double
                 # Arguments:
@@ -3534,8 +3633,7 @@ seq:
         ---
         mixed_ref__ref__size_t:
             km_ap_n_bytes:
-                @: km
-                @: ap
+                @: km ap
                 size_t: n_bytes
                 return: @
                 # Arguments:
@@ -3547,8 +3645,7 @@ seq:
                     return: c.krelocate(km ap n_bytes)
             ---
             km_ptr_size:
-                @: km
-                @: ptr
+                @: km ptr
                 size_t: size
                 return: @
                 # Arguments:
@@ -3585,8 +3682,7 @@ seq:
         mixed_ref__size_t_size_t:
             km_count_size:
                 @: km
-                size_t: count
-                size_t: size
+                size_t: count size
                 return: @
                 # Arguments:
                 #   km (void *): Memory-pool allocator state, or null for the standard allocation path where supported.
@@ -3599,8 +3695,7 @@ seq:
         mixed_ref__uint_uint:
             kba_len_aln:
                 @: kba
-                uint: len
-                uint: aln
+                uint: len aln
                 return: @
                 # Arguments:
                 #   kba (void *): Block-arena allocator state containing allocated chunks and the saved allocation checkpoint.
@@ -3869,8 +3964,7 @@ seq:
         mixed_ref_kexpr_t_const_char_ptr_const_char_ptr:
             ke_var_x_to_int:
                 @kexpr_t: ke
-                const: @char: var
-                const: @char: x
+                const: @char: var x
                 return: int
                 # Arguments:
                 #   ke (kexpr_t *): Parsed expression containing its operators, variables and bound function values.
@@ -4093,8 +4187,7 @@ seq:
         mixed_ref_uchar_int_int:
             text_n_k_to_int:
                 @uchar: text
-                int: n
-                int: k
+                int: n k
                 return: int
                 # Arguments:
                 #   text (unsigned char *): Character data processed by this text operation.
@@ -4196,8 +4289,7 @@ seq:
                     c.kba_destroy(kba)
             ---
             km_ptr_to_void:
-                @: km
-                @: ptr
+                @: km ptr
                 # Arguments:
                 #   km (void *): Memory-pool allocator state, or null for the standard allocation path where supported.
                 #   ptr (void *): Existing memory-pool allocation to release or resize.
@@ -4223,8 +4315,7 @@ seq:
                     return: c.kmp_alloc(mp)
             ---
             mp_p_to_void:
-                @: mp
-                @: p
+                @: mp p
                 # Arguments:
                 #   mp (void *): Fixed-size object-pool state managing allocated and reusable slots.
                 #   p (void *): Object slot returned to the pool for reuse.
@@ -4669,8 +4760,9 @@ seq:
         klib_uint64_t_y :: seq\klib\uint64_t\y
         klib_uint_blen_to_ref_ :: seq\klib\uint\blen_to_ref_
         klib_uint_sz_to_ref_ :: seq\klib\uint\sz_to_ref_
-        @klib_ref_BGZF_fp_to_int: bgzf_check_EOF := seq\klib\ref_BGZF\fp_to_int\bgzf_check_EOF
-        @klib_ref_BGZF_fp_to_int: bgzf_close := seq\klib\ref_BGZF\fp_to_int\bgzf_close
+        @klib_ref_BGZF_fp_to_int:
+            bgzf_check_EOF := seq\klib\ref_BGZF\fp_to_int\bgzf_check_EOF
+            bgzf_close := seq\klib\ref_BGZF\fp_to_int\bgzf_close
         @klib_mixed_int_const_char_ptr_fd_mode_to_ref_BGZF: bgzf_dopen := seq\klib\mixed_int_const_char_ptr\fd_mode_to_ref_BGZF\bgzf_dopen
         @klib_ref_BGZF_fp_to_int: bgzf_flush := seq\klib\ref_BGZF\fp_to_int\bgzf_flush
         @klib_mixed_ref_BGZF_native_ssize_t_fp_size_to_int: bgzf_flush_try := seq\klib\mixed_ref_BGZF_native_ssize_t\fp_size_to_int\bgzf_flush_try
@@ -4706,8 +4798,9 @@ seq:
         @klib_const_void_ptr_ba__to_size_t: kba_capacity := seq\klib\const_void_ptr\ba__to_size_t\kba_capacity
         @klib_ref__kba_to_void: kba_destroy := seq\klib\ref_\kba_to_void\kba_destroy
         @klib_uint_blen_to_ref_: kba_init := seq\klib\uint\blen_to_ref_\kba_init
-        @klib_ref__kba_to_int: kba_restore := seq\klib\ref_\kba_to_int\kba_restore
-        @klib_ref__kba_to_int: kba_save := seq\klib\ref_\kba_to_int\kba_save
+        @klib_ref__kba_to_int:
+            kba_restore := seq\klib\ref_\kba_to_int\kba_restore
+            kba_save := seq\klib\ref_\kba_to_int\kba_save
         @klib_mixed_uint64_t_int_yc: kbi_DNAcount64 := seq\klib\mixed_uint64_t_int\yc\kbi_DNAcount64
         @klib_uint64_t_y: kbi_popcount64 := seq\klib\uint64_t\y\kbi_popcount64
         @klib_mixed_ref__size_t_size_t_km_count_size: kcalloc := seq\klib\mixed_ref__size_t_size_t\km_count_size\kcalloc
@@ -4732,8 +4825,9 @@ seq:
         @klib_mixed_char_ptr_array_parameter_int_int_argv_j_n_to_void: ketopt_permute := seq\klib\mixed_char_ptr_array_parameter_int_int\argv_j_n_to_void\ketopt_permute
         @klib_double_abx: kf_betai := seq\klib\double\abx\kf_betai
         @klib_double_x: kf_erfc := seq\klib\double\x\kf_erfc
-        @klib_double_sz: kf_gammap := seq\klib\double\sz\kf_gammap
-        @klib_double_sz: kf_gammaq := seq\klib\double\sz\kf_gammaq
+        @klib_double_sz:
+            kf_gammap := seq\klib\double\sz\kf_gammap
+            kf_gammaq := seq\klib\double\sz\kf_gammaq
         @klib_double_z: kf_lgamma := seq\klib\double\z\kf_lgamma
         @klib_ref__km_ptr_to_void: kfree := seq\klib\ref_\km_ptr_to_void\kfree
         @klib_mixed_ref_kstring_t_ref_kgets_func_ref__s_fgets_fp_to_int: kgetline := seq\klib\mixed_ref_kstring_t_ref_kgets_func_ref_\s_fgets_fp_to_int\kgetline
@@ -4762,8 +4856,9 @@ seq:
         @klib_mixed_ref_knetFile_ref__off_t_fp_buf_len_to_off_t: knet_read := seq\klib\mixed_ref_knetFile_ref__off_t\fp_buf_len_to_off_t\knet_read
         @klib_mixed_ref_knetFile_int64_t_int_fp_off_whence_to_off_t: knet_seek := seq\klib\mixed_ref_knetFile_int64_t_int\fp_off_whence_to_off_t\knet_seek
         @klib_mixed_const_char_ptr_ref_int_filename_fd_to_ref_: kopen := seq\klib\mixed_const_char_ptr_ref_int\filename_fd_to_ref_\kopen
-        @klib_mixed_int_ref_kstring_t_cs: kputc := seq\klib\mixed_int_ref_kstring_t\cs\kputc
-        @klib_mixed_int_ref_kstring_t_cs: kputc_ := seq\klib\mixed_int_ref_kstring_t\cs\kputc_
+        @klib_mixed_int_ref_kstring_t_cs:
+            kputc := seq\klib\mixed_int_ref_kstring_t\cs\kputc
+            kputc_ := seq\klib\mixed_int_ref_kstring_t\cs\kputc_
         @klib_mixed_long_ref_kstring_t_cs_to_int: kputl := seq\klib\mixed_long_ref_kstring_t\cs_to_int\kputl
         @klib_mixed_const_char_ptr_ref_kstring_t_ps_to_int: kputs := seq\klib\mixed_const_char_ptr_ref_kstring_t\ps_to_int\kputs
         @klib_mixed_const_char_ptr_int_ref_kstring_t_pls_to_int: kputsn := seq\klib\mixed_const_char_ptr_int_ref_kstring_t\pls_to_int\kputsn
@@ -4804,9 +4899,10 @@ seq:
         @klib_ref_kurl_t_ku_to_int: kurl_close := seq\klib\ref_kurl_t\ku_to_int\kurl_close
         @klib_none_empty_to_void: kurl_destroy := seq\klib\none\empty_to_void\kurl_destroy
         @klib_int_fd_to_ref_kurl_t: kurl_dopen := seq\klib\int\fd_to_ref_kurl_t\kurl_dopen
-        @klib_ref_const_kurl_t_ku_to_int: kurl_eof := seq\klib\ref_const_kurl_t\ku_to_int\kurl_eof
-        @klib_ref_const_kurl_t_ku_to_int: kurl_error := seq\klib\ref_const_kurl_t\ku_to_int\kurl_error
-        @klib_ref_const_kurl_t_ku_to_int: kurl_fileno := seq\klib\ref_const_kurl_t\ku_to_int\kurl_fileno
+        @klib_ref_const_kurl_t_ku_to_int:
+            kurl_eof := seq\klib\ref_const_kurl_t\ku_to_int\kurl_eof
+            kurl_error := seq\klib\ref_const_kurl_t\ku_to_int\kurl_error
+            kurl_fileno := seq\klib\ref_const_kurl_t\ku_to_int\kurl_fileno
         @klib_none_empty_to_int: kurl_init := seq\klib\none\empty_to_int\kurl_init
         @klib_mixed_const_char_ptr_ref_kurl_opt_t_url_opt_to_ref_kurl_t: kurl_open := seq\klib\mixed_const_char_ptr_ref_kurl_opt_t\url_opt_to_ref_kurl_t\kurl_open
         @klib_mixed_ref_kurl_t_ref__size_t_ku_buf_nbytes_to_native_ssize_t: kurl_read := seq\klib\mixed_ref_kurl_t_ref__size_t\ku_buf_nbytes_to_native_ssize_t\kurl_read
@@ -4816,30 +4912,33 @@ seq:
         @klib_const_char_ptr_s_to_ref_char: lmx_klib_strdup := seq\klib\const_char_ptr\s_to_ref_char\lmx_klib_strdup
     netcdf:
         NCPtypefcn:
-            []char: lmxType "NCPtypefcn"
-            []char: cType "NCPtypefcn"
-            []char: cRole "any"
-            []char: header "netcdf_proplist.h"
-            []char: binding "native_alias"
-            []char: component "scientific_formats:netcdf"
-            []char: target "LMX::netcdf"
-            []char: source "third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "NCPtypefcn"
+                cType := "NCPtypefcn"
+                cRole := "any"
+                header := "netcdf_proplist.h"
+                binding := "native_alias"
+                component := "scientific_formats:netcdf"
+                target := "LMX::netcdf"
+                source := "third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         NCproplist:
-            []char: lmxType "NCproplist"
-            []char: cType "NCproplist"
-            []char: cRole "any"
-            []char: header "netcdf_proplist.h"
-            []char: binding "native_alias"
-            []char: component "scientific_formats:netcdf"
-            []char: target "LMX::netcdf"
-            []char: source "third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "NCproplist"
+                cType := "NCproplist"
+                cRole := "any"
+                header := "netcdf_proplist.h"
+                binding := "native_alias"
+                component := "scientific_formats:netcdf"
+                target := "LMX::netcdf"
+                source := "third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mixed_ref_NCproplist_const_char_ptr_const_char_ptr:
             plist_key_str_to_int:
                 @NCproplist: plist
-                const: @char: key
-                const: @char: str
+                const: @char: key str
                 return: int
                 # Arguments:
                 #   plist (NCproplist *): into which the value is be inserted.
@@ -4874,8 +4973,7 @@ seq:
                 @NCproplist: plist
                 const: @char: key
                 @: value
-                uintptr_t: size
-                uintptr_t: userdata
+                uintptr_t: size userdata
                 NCPtypefcn: typefcn
                 return: int
                 # Arguments:
@@ -4911,8 +5009,7 @@ seq:
             arg1_key_datap_sizep_to_int:
                 const: @NCproplist: arg1
                 const: @char: key
-                @uintptr_t: datap
-                @uintptr_t: sizep
+                @uintptr_t: datap sizep
                 return: int
                 # Arguments:
                 #   arg1 (const NCproplist *): to search
@@ -5002,55 +5099,65 @@ seq:
         @netcdf_none_empty_to_ref_NCproplist: ncproplistnew := seq\netcdf\none\empty_to_ref_NCproplist\ncproplistnew
     sdl:
         SDL_CleanupPropertyCallback:
-            []char: lmxType "SDL_CleanupPropertyCallback"
-            []char: cType "SDL_CleanupPropertyCallback"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_properties.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SDL_CleanupPropertyCallback"
+                cType := "SDL_CleanupPropertyCallback"
+                cRole := "any"
+                header := "SDL3/SDL_properties.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SDL_CompareCallback:
-            []char: lmxType "SDL_CompareCallback"
-            []char: cType "SDL_CompareCallback"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_stdinc.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SDL_CompareCallback"
+                cType := "SDL_CompareCallback"
+                cRole := "any"
+                header := "SDL3/SDL_stdinc.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SDL_CompareCallback_r:
-            []char: lmxType "SDL_CompareCallback_r"
-            []char: cType "SDL_CompareCallback_r"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_stdinc.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SDL_CompareCallback_r"
+                cType := "SDL_CompareCallback_r"
+                cRole := "any"
+                header := "SDL3/SDL_stdinc.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SDL_EnumeratePropertiesCallback:
-            []char: lmxType "SDL_EnumeratePropertiesCallback"
-            []char: cType "SDL_EnumeratePropertiesCallback"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_properties.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SDL_EnumeratePropertiesCallback"
+                cType := "SDL_EnumeratePropertiesCallback"
+                cRole := "any"
+                header := "SDL3/SDL_properties.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SDL_PropertiesID:
-            []char: lmxType "SDL_PropertiesID"
-            []char: cType "SDL_PropertiesID"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_properties.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SDL_PropertiesID"
+                cType := "SDL_PropertiesID"
+                cRole := "any"
+                header := "SDL3/SDL_properties.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SDL_PropertiesID_arguments:
             props_to_native_bool:
                 SDL_PropertiesID: props
@@ -5079,8 +5186,7 @@ seq:
                     c.SDL_UnlockProperties(props)
             ---
             src_dst_to_native_bool:
-                SDL_PropertiesID: src
-                SDL_PropertiesID: dst
+                SDL_PropertiesID: src dst
                 return: native_bool
                 # Arguments:
                 #   src (SDL_PropertiesID): the properties to copy.
@@ -5092,25 +5198,29 @@ seq:
                     return: c.SDL_CopyProperties(src dst)
         ---
         SDL_PropertyType:
-            []char: lmxType "SDL_PropertyType"
-            []char: cType "SDL_PropertyType"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_properties.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SDL_PropertyType"
+                cType := "SDL_PropertyType"
+                cRole := "any"
+                header := "SDL3/SDL_properties.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         Sint64:
-            []char: lmxType "Sint64"
-            []char: cType "Sint64"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_properties.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "Sint64"
+                cType := "Sint64"
+                cRole := "any"
+                header := "SDL3/SDL_properties.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mixed_SDL_PropertiesID_SDL_EnumeratePropertiesCallback_ref_:
             props_callback_userdata_to_native_bool:
                 SDL_PropertiesID: props
@@ -5196,8 +5306,7 @@ seq:
         mixed_SDL_PropertiesID_const_char_ptr_const_char_ptr:
             props_name_default_value_to_const_char_ptr:
                 SDL_PropertiesID: props
-                const: @char: name
-                const: @char: default_value
+                const: @char: name default_value
                 return: const: @char
                 # Arguments:
                 #   props (SDL_PropertiesID): the properties to query.
@@ -5211,8 +5320,7 @@ seq:
             ---
             props_name_value_to_native_bool:
                 SDL_PropertiesID: props
-                const: @char: name
-                const: @char: value
+                const: @char: name value
                 return: native_bool
                 # Arguments:
                 #   props (SDL_PropertiesID): the properties to modify.
@@ -5341,10 +5449,8 @@ seq:
         ---
         mixed_const_void_ptr_const_void_ptr_size_t_size_t_SDL_CompareCallback:
             key_base_nmemb_size_compare_to_ref_:
-                const: @: key
-                const: @: base
-                size_t: nmemb
-                size_t: size
+                const: @: key base
+                size_t: nmemb size
                 SDL_CompareCallback: compare
                 return: @
                 # Arguments:
@@ -5361,10 +5467,8 @@ seq:
         ---
         mixed_const_void_ptr_const_void_ptr_size_t_size_t_SDL_CompareCallback_r_ref_:
             key_base_nmemb_size_compare_userdata_to_ref_:
-                const: @: key
-                const: @: base
-                size_t: nmemb
-                size_t: size
+                const: @: key base
+                size_t: nmemb size
                 SDL_CompareCallback_r: compare
                 @: userdata
                 return: @
@@ -5384,8 +5488,7 @@ seq:
         mixed_ref__size_t_size_t_SDL_CompareCallback:
             base_nmemb_size_compare_to_void:
                 @: base
-                size_t: nmemb
-                size_t: size
+                size_t: nmemb size
                 SDL_CompareCallback: compare
                 # Arguments:
                 #   base (void *): a pointer to the start of the array.
@@ -5400,8 +5503,7 @@ seq:
         mixed_ref__size_t_size_t_SDL_CompareCallback_r_ref_:
             base_nmemb_size_compare_userdata_to_void:
                 @: base
-                size_t: nmemb
-                size_t: size
+                size_t: nmemb size
                 SDL_CompareCallback_r: compare
                 @: userdata
                 # Arguments:
@@ -5561,8 +5663,7 @@ seq:
                 @: a
                 size_t: elemsize
                 const: @: key
-                size_t: keysize
-                size_t: keyoffset
+                size_t: keysize keyoffset
                 int: mode
                 return: @
                 # Arguments:
@@ -5579,8 +5680,7 @@ seq:
         mixed_ref__size_t_size_t:
             p_len_seed_to_size_t:
                 @: p
-                size_t: len
-                size_t: seed
+                size_t: len seed
                 return: size_t
                 # Arguments:
                 #   p (void *): Input bytes whose hash is calculated.
@@ -5594,9 +5694,7 @@ seq:
         mixed_ref__size_t_size_t_size_t:
             a_elemsize_addlen_min_cap:
                 @: a
-                size_t: elemsize
-                size_t: addlen
-                size_t: min_cap
+                size_t: elemsize addlen min_cap
                 return: @
                 # Arguments:
                 #   a (void *): Dynamic array or hash-table storage used by this operation.
@@ -5682,15 +5780,17 @@ seq:
                     c.stbds_rand_seed(seed)
         ---
         stbds_string_arena:
-            []char: lmxType "stbds_string_arena"
-            []char: cType "stbds_string_arena"
-            []char: cRole "any"
-            []char: header "stb_ds.h"
-            []char: binding "native_alias"
-            []char: component "base:stb"
-            []char: target "LMX::stb"
-            []char: source "third_party/lmx_c99_compact/vendor/stb/stb_ds.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "stbds_string_arena"
+                cType := "stbds_string_arena"
+                cRole := "any"
+                header := "stb_ds.h"
+                binding := "native_alias"
+                component := "base:stb"
+                target := "LMX::stb"
+                source := "third_party/lmx_c99_compact/vendor/stb/stb_ds.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         stb_mixed_ref__size_t_a_elemsize :: seq\stb\mixed_ref__size_t\a_elemsize
         stb_mixed_ref__size_t_const_void_ptr_size_t_int_a_elemsize_key_keysize_mode :: seq\stb\mixed_ref__size_t_const_void_ptr_size_t_int\a_elemsize_key_keysize_mode
         stb_mixed_ref__size_t_const_void_ptr_size_t_ref_ptrdiff_t_int_a_elem_e4e69890b1ef :: seq\stb\mixed_ref__size_t_const_void_ptr_size_t_ref_ptrdiff_t_int\a_elemsize_key_keysize_temp_mode
@@ -5713,8 +5813,9 @@ seq:
         @stb_mixed_ref__size_t_p_elemsize_to_void: stbds_hmfree_func := seq\stb\mixed_ref__size_t\p_elemsize_to_void\stbds_hmfree_func
         @stb_mixed_ref__size_t_const_void_ptr_size_t_int_a_elemsize_key_keysize_mode: stbds_hmget_key := seq\stb\mixed_ref__size_t_const_void_ptr_size_t_int\a_elemsize_key_keysize_mode\stbds_hmget_key
         @stb_mixed_ref__size_t_const_void_ptr_size_t_ref_ptrdiff_t_int_a_elem_e4e69890b1ef: stbds_hmget_key_ts := seq\stb\mixed_ref__size_t_const_void_ptr_size_t_ref_ptrdiff_t_int\a_elemsize_key_keysize_temp_mode\stbds_hmget_key_ts
-        @stb_mixed_ref__size_t_a_elemsize: stbds_hminit_impl := seq\stb\mixed_ref__size_t\a_elemsize\stbds_hminit_impl
-        @stb_mixed_ref__size_t_a_elemsize: stbds_hmput_default := seq\stb\mixed_ref__size_t\a_elemsize\stbds_hmput_default
+        @stb_mixed_ref__size_t_a_elemsize:
+            stbds_hminit_impl := seq\stb\mixed_ref__size_t\a_elemsize\stbds_hminit_impl
+            stbds_hmput_default := seq\stb\mixed_ref__size_t\a_elemsize\stbds_hmput_default
         @stb_mixed_ref__size_t_const_void_ptr_size_t_int_a_elemsize_key_keysize_mode: stbds_hmput_key := seq\stb\mixed_ref__size_t_const_void_ptr_size_t_int\a_elemsize_key_keysize_mode\stbds_hmput_key
         @stb_size_t_seed_to_void: stbds_rand_seed := seq\stb\size_t\seed_to_void\stbds_rand_seed
         @stb_mixed_size_t_int_elemsize_mode_to_ref_: stbds_shmode_func := seq\stb\mixed_size_t_int\elemsize_mode_to_ref_\stbds_shmode_func
@@ -5723,25 +5824,29 @@ seq:
         @stb_none_empty_to_void: stbds_unit_tests := seq\stb\none\empty_to_void\stbds_unit_tests
     stc:
         c_LINKC_void:
-            []char: lmxType "c_LINKC_void"
-            []char: cType "_c_LINKC void"
-            []char: cRole "any"
-            []char: header "stc/coroutine.h"
-            []char: binding "native_alias"
-            []char: component "base:stc"
-            []char: target "LMX::stc"
-            []char: source "third_party/lmx_c99_compact/vendor/stc/include/stc/coroutine.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "c_LINKC_void"
+                cType := "_c_LINKC void"
+                cRole := "any"
+                header := "stc/coroutine.h"
+                binding := "native_alias"
+                component := "base:stc"
+                target := "LMX::stc"
+                source := "third_party/lmx_c99_compact/vendor/stc/include/stc/coroutine.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         cbits:
-            []char: lmxType "cbits"
-            []char: cType "cbits"
-            []char: cRole "any"
-            []char: header "stc/cbits.h"
-            []char: binding "native_alias"
-            []char: component "base:stc"
-            []char: target "LMX::stc"
-            []char: source "third_party/lmx_c99_compact/vendor/stc/include/stc/cbits.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "cbits"
+                cType := "cbits"
+                cRole := "any"
+                header := "stc/cbits.h"
+                binding := "native_alias"
+                component := "base:stc"
+                target := "LMX::stc"
+                source := "third_party/lmx_c99_compact/vendor/stc/include/stc/cbits.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         cbits_arguments:
             other:
                 cbits: other
@@ -5753,20 +5858,20 @@ seq:
                     return: c.cbits_clone(other)
         ---
         cco_timer:
-            []char: lmxType "cco_timer"
-            []char: cType "cco_timer"
-            []char: cRole "any"
-            []char: header "stc/coroutine.h"
-            []char: binding "native_alias"
-            []char: component "base:stc"
-            []char: target "LMX::stc"
-            []char: source "third_party/lmx_c99_compact/vendor/stc/include/stc/coroutine.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "cco_timer"
+                cType := "cco_timer"
+                cRole := "any"
+                header := "stc/coroutine.h"
+                binding := "native_alias"
+                component := "base:stc"
+                target := "LMX::stc"
+                source := "third_party/lmx_c99_compact/vendor/stc/include/stc/coroutine.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         const_char_ptr:
             pattern_input_replace_to_cstr:
-                const: @char: pattern
-                const: @char: input
-                const: @char: replace
+                const: @char: pattern input replace
                 return: cstr
                 # Arguments:
                 #   pattern (const char *): Regular-expression text to compile for matching or replacement.
@@ -5814,125 +5919,149 @@ seq:
                     return: c.zsview_from(str)
         ---
         coption:
-            []char: lmxType "coption"
-            []char: cType "coption"
-            []char: cRole "any"
-            []char: header "stc/coption.h"
-            []char: binding "native_alias"
-            []char: component "base:stc"
-            []char: target "LMX::stc"
-            []char: source "third_party/lmx_c99_compact/vendor/stc/include/stc/coption.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "coption"
+                cType := "coption"
+                cRole := "any"
+                header := "stc/coption.h"
+                binding := "native_alias"
+                component := "base:stc"
+                target := "LMX::stc"
+                source := "third_party/lmx_c99_compact/vendor/stc/include/stc/coption.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         coption_long:
-            []char: lmxType "coption_long"
-            []char: cType "coption_long"
-            []char: cRole "any"
-            []char: header "stc/coption.h"
-            []char: binding "native_alias"
-            []char: component "base:stc"
-            []char: target "LMX::stc"
-            []char: source "third_party/lmx_c99_compact/vendor/stc/include/stc/coption.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "coption_long"
+                cType := "coption_long"
+                cRole := "any"
+                header := "stc/coption.h"
+                binding := "native_alias"
+                component := "base:stc"
+                target := "LMX::stc"
+                source := "third_party/lmx_c99_compact/vendor/stc/include/stc/coption.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         crand32:
-            []char: lmxType "crand32"
-            []char: cType "crand32"
-            []char: cRole "any"
-            []char: header "stc/random.h"
-            []char: binding "native_alias"
-            []char: component "base:stc"
-            []char: target "LMX::stc"
-            []char: source "third_party/lmx_c99_compact/vendor/stc/include/stc/random.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "crand32"
+                cType := "crand32"
+                cRole := "any"
+                header := "stc/random.h"
+                binding := "native_alias"
+                component := "base:stc"
+                target := "LMX::stc"
+                source := "third_party/lmx_c99_compact/vendor/stc/include/stc/random.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         crand32_uniform_dist:
-            []char: lmxType "crand32_uniform_dist"
-            []char: cType "crand32_uniform_dist"
-            []char: cRole "any"
-            []char: header "stc/random.h"
-            []char: binding "native_alias"
-            []char: component "base:stc"
-            []char: target "LMX::stc"
-            []char: source "third_party/lmx_c99_compact/vendor/stc/include/stc/random.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "crand32_uniform_dist"
+                cType := "crand32_uniform_dist"
+                cRole := "any"
+                header := "stc/random.h"
+                binding := "native_alias"
+                component := "base:stc"
+                target := "LMX::stc"
+                source := "third_party/lmx_c99_compact/vendor/stc/include/stc/random.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         crand64:
-            []char: lmxType "crand64"
-            []char: cType "crand64"
-            []char: cRole "any"
-            []char: header "stc/random.h"
-            []char: binding "native_alias"
-            []char: component "base:stc"
-            []char: target "LMX::stc"
-            []char: source "third_party/lmx_c99_compact/vendor/stc/include/stc/random.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "crand64"
+                cType := "crand64"
+                cRole := "any"
+                header := "stc/random.h"
+                binding := "native_alias"
+                component := "base:stc"
+                target := "LMX::stc"
+                source := "third_party/lmx_c99_compact/vendor/stc/include/stc/random.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         crand64_normal_dist:
-            []char: lmxType "crand64_normal_dist"
-            []char: cType "crand64_normal_dist"
-            []char: cRole "any"
-            []char: header "stc/random.h"
-            []char: binding "native_alias"
-            []char: component "base:stc"
-            []char: target "LMX::stc"
-            []char: source "third_party/lmx_c99_compact/vendor/stc/include/stc/random.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "crand64_normal_dist"
+                cType := "crand64_normal_dist"
+                cRole := "any"
+                header := "stc/random.h"
+                binding := "native_alias"
+                component := "base:stc"
+                target := "LMX::stc"
+                source := "third_party/lmx_c99_compact/vendor/stc/include/stc/random.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         crand64_uniform_dist:
-            []char: lmxType "crand64_uniform_dist"
-            []char: cType "crand64_uniform_dist"
-            []char: cRole "any"
-            []char: header "stc/random.h"
-            []char: binding "native_alias"
-            []char: component "base:stc"
-            []char: target "LMX::stc"
-            []char: source "third_party/lmx_c99_compact/vendor/stc/include/stc/random.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "crand64_uniform_dist"
+                cType := "crand64_uniform_dist"
+                cRole := "any"
+                header := "stc/random.h"
+                binding := "native_alias"
+                component := "base:stc"
+                target := "LMX::stc"
+                source := "third_party/lmx_c99_compact/vendor/stc/include/stc/random.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         cregex:
-            []char: lmxType "cregex"
-            []char: cType "cregex"
-            []char: cRole "any"
-            []char: header "stc/cregex.h"
-            []char: binding "native_alias"
-            []char: component "base:stc"
-            []char: target "LMX::stc"
-            []char: source "third_party/lmx_c99_compact/vendor/stc/include/stc/cregex.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "cregex"
+                cType := "cregex"
+                cRole := "any"
+                header := "stc/cregex.h"
+                binding := "native_alias"
+                component := "base:stc"
+                target := "LMX::stc"
+                source := "third_party/lmx_c99_compact/vendor/stc/include/stc/cregex.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         cregex_replace_aio_pro_transform_callback:
-            []char: lmxType "cregex_replace_aio_pro_transform_callback"
-            []char: cType "bool ( * ) ( int group , csview match , cstr * result )"
-            []char: cRole "parameter"
-            []char: header "stc/cregex.h"
-            []char: binding "native_alias"
-            []char: component "base:stc"
-            []char: target "LMX::stc"
-            []char: source "third_party/lmx_c99_compact/vendor/stc/include/stc/cregex.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "cregex_replace_aio_pro_transform_callback"
+                cType := "bool ( * ) ( int group , csview match , cstr * result )"
+                cRole := "parameter"
+                header := "stc/cregex.h"
+                binding := "native_alias"
+                component := "base:stc"
+                target := "LMX::stc"
+                source := "third_party/lmx_c99_compact/vendor/stc/include/stc/cregex.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         cregex_replace_pro_transform_callback:
-            []char: lmxType "cregex_replace_pro_transform_callback"
-            []char: cType "bool ( * ) ( int group , csview match , cstr * result )"
-            []char: cRole "parameter"
-            []char: header "stc/cregex.h"
-            []char: binding "native_alias"
-            []char: component "base:stc"
-            []char: target "LMX::stc"
-            []char: source "third_party/lmx_c99_compact/vendor/stc/include/stc/cregex.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "cregex_replace_pro_transform_callback"
+                cType := "bool ( * ) ( int group , csview match , cstr * result )"
+                cRole := "parameter"
+                header := "stc/cregex.h"
+                binding := "native_alias"
+                component := "base:stc"
+                target := "LMX::stc"
+                source := "third_party/lmx_c99_compact/vendor/stc/include/stc/cregex.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         cstr:
-            []char: lmxType "cstr"
-            []char: cType "cstr"
-            []char: cRole "any"
-            []char: header "stc/cregex.h"
-            []char: binding "native_alias"
-            []char: component "base:stc"
-            []char: target "LMX::stc"
-            []char: source "third_party/lmx_c99_compact/vendor/stc/include/stc/cregex.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "cstr"
+                cType := "cstr"
+                cRole := "any"
+                header := "stc/cregex.h"
+                binding := "native_alias"
+                component := "base:stc"
+                target := "LMX::stc"
+                source := "third_party/lmx_c99_compact/vendor/stc/include/stc/cregex.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         csview:
-            []char: lmxType "csview"
-            []char: cType "csview"
-            []char: cRole "any"
-            []char: header "stc/cregex.h|stc/csview.h|stc/zsview.h"
-            []char: binding "native_alias"
-            []char: component "base:stc"
-            []char: target "LMX::stc"
-            []char: source "third_party/lmx_c99_compact/vendor/stc/include/stc/cregex.h|third_party/lmx_c99_compact/vendor/stc/include/stc/csview.h|third_party/lmx_c99_compact/vendor/stc/include/stc/zsview.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "csview"
+                cType := "csview"
+                cRole := "any"
+                header := "stc/cregex.h|stc/csview.h|stc/zsview.h"
+                binding := "native_alias"
+                component := "base:stc"
+                target := "LMX::stc"
+                source := "third_party/lmx_c99_compact/vendor/stc/include/stc/cregex.h|third_party/lmx_c99_compact/vendor/stc/include/stc/csview.h|third_party/lmx_c99_compact/vendor/stc/include/stc/zsview.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         csview_arguments:
             sv:
                 csview: sv
@@ -5954,8 +6083,7 @@ seq:
                     return: c.csview_trim_start(sv)
             ---
             sv1_sv2_to_native_bool:
-                csview: sv1
-                csview: sv2
+                csview: sv1 sv2
                 return: native_bool
                 # Arguments:
                 #   sv1 (csview): One of the two string views checked for equality.
@@ -5972,8 +6100,7 @@ seq:
                     return: c.csview_iequals_sv(sv1 sv2)
             ---
             sv_search_to_isize:
-                csview: sv
-                csview: search
+                csview: sv search
                 return: isize
                 # Arguments:
                 #   sv (csview): Borrowed text view containing the characters and explicit byte length to inspect or slice.
@@ -6011,15 +6138,17 @@ seq:
                     return: c.csview_u8_valid(sv)
         ---
         csview_iter:
-            []char: lmxType "csview_iter"
-            []char: cType "csview_iter"
-            []char: cRole "any"
-            []char: header "stc/csview.h"
-            []char: binding "native_alias"
-            []char: component "base:stc"
-            []char: target "LMX::stc"
-            []char: source "third_party/lmx_c99_compact/vendor/stc/include/stc/csview.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "csview_iter"
+                cType := "csview_iter"
+                cRole := "any"
+                header := "stc/csview.h"
+                binding := "native_alias"
+                component := "base:stc"
+                target := "LMX::stc"
+                source := "third_party/lmx_c99_compact/vendor/stc/include/stc/csview.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         double:
             sec_to_cco_timer:
                 double: sec
@@ -6040,8 +6169,7 @@ seq:
         ---
         int32_t:
             low_high_to_crand32_uniform_dist:
-                int32_t: low
-                int32_t: high
+                int32_t: low high
                 return: crand32_uniform_dist
                 # Arguments:
                 #   low (int32_t): Inclusive lower bound of the uniform integer distribution.
@@ -6052,8 +6180,7 @@ seq:
         ---
         int64_t:
             low_high_to_crand64_uniform_dist:
-                int64_t: low
-                int64_t: high
+                int64_t: low high
                 return: crand64_uniform_dist
                 # Arguments:
                 #   low (int64_t): Inclusive lower bound of the uniform integer distribution.
@@ -6063,15 +6190,17 @@ seq:
                     return: c.crand64_make_uniform(low high)
         ---
         isize:
-            []char: lmxType "isize"
-            []char: cType "isize"
-            []char: cRole "any"
-            []char: header "stc/cbits.h|stc/common.h|stc/csview.h|stc/zsview.h"
-            []char: binding "native_alias"
-            []char: component "base:stc"
-            []char: target "LMX::stc"
-            []char: source "third_party/lmx_c99_compact/vendor/stc/include/stc/cbits.h|third_party/lmx_c99_compact/vendor/stc/include/stc/common.h|third_party/lmx_c99_compact/vendor/stc/include/stc/csview.h|third_party/lmx_c99_compact/vendor/stc/include/stc/zsview.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "isize"
+                cType := "isize"
+                cRole := "any"
+                header := "stc/cbits.h|stc/common.h|stc/csview.h|stc/zsview.h"
+                binding := "native_alias"
+                component := "base:stc"
+                target := "LMX::stc"
+                source := "third_party/lmx_c99_compact/vendor/stc/include/stc/cbits.h|third_party/lmx_c99_compact/vendor/stc/include/stc/common.h|third_party/lmx_c99_compact/vendor/stc/include/stc/csview.h|third_party/lmx_c99_compact/vendor/stc/include/stc/zsview.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         isize_arguments:
             n:
                 isize: n
@@ -6086,8 +6215,7 @@ seq:
         mixed_char_ptr_array_parameter_int_int:
             argv_j_n_to_void:
                 @[]@char: argv
-                int: j
-                int: n
+                int: j n
                 # Arguments:
                 #   argv (char * [ ]): In/out argument-pointer array in which one entry is moved left while intervening entries
                 #   shift right.
@@ -6100,8 +6228,7 @@ seq:
         ---
         mixed_const_char_ptr_const_char_ptr_csview_array:
             pattern_input_match_to_int:
-                const: @char: pattern
-                const: @char: input
+                const: @char: pattern input
                 @[]csview: match
                 return: int
                 # Arguments:
@@ -6179,8 +6306,7 @@ seq:
         mixed_const_char_ptr_isize_isize:
             str_u8pos_u8len_to_csview:
                 const: @char: str
-                isize: u8pos
-                isize: u8len
+                isize: u8pos u8len
                 return: csview
                 # Arguments:
                 #   str (const char *): Character data processed by this text operation.
@@ -6344,8 +6470,7 @@ seq:
         mixed_csview_isize_isize:
             sv_p1_p2:
                 csview: sv
-                isize: p1
-                isize: p2
+                isize: p1 p2
                 return: csview
                 # Arguments:
                 #   sv (csview): Borrowed text view containing the characters and explicit byte length to inspect or slice.
@@ -6357,8 +6482,7 @@ seq:
             ---
             sv_pos_len:
                 csview: sv
-                isize: pos
-                isize: len
+                isize: pos len
                 return: csview
                 # Arguments:
                 #   sv (csview): Borrowed text view containing the characters and explicit byte length to inspect or slice.
@@ -6370,8 +6494,7 @@ seq:
             ---
             sv_pos_n:
                 csview: sv
-                isize: pos
-                isize: n
+                isize: pos n
                 return: csview
                 # Arguments:
                 #   sv (csview): Borrowed text view containing the characters and explicit byte length to inspect or slice.
@@ -6383,8 +6506,7 @@ seq:
             ---
             sv_u8pos_u8len:
                 csview: sv
-                isize: u8pos
-                isize: u8len
+                isize: u8pos u8len
                 return: csview
                 # Arguments:
                 #   sv (csview): Borrowed text view containing the characters and explicit byte length to inspect or slice.
@@ -6493,8 +6615,7 @@ seq:
         mixed_ref_const_cregex_const_char_ptr_const_char_ptr:
             re_input_replace_to_cstr:
                 const: @cregex: re
-                const: @char: input
-                const: @char: replace
+                const: @char: input replace
                 return: cstr
                 # Arguments:
                 #   re (const cregex *): Regular-expression object containing the compiled pattern and capture-group metadata.
@@ -6869,8 +6990,7 @@ seq:
         mixed_zsview_isize_isize:
             zs_pos_len_to_csview:
                 zsview: zs
-                isize: pos
-                isize: len
+                isize: pos len
                 return: csview
                 # Arguments:
                 #   zs (zsview): Borrowed text view containing the characters and explicit byte length to inspect or slice.
@@ -6882,8 +7002,7 @@ seq:
             ---
             zs_u8pos_u8len_to_csview:
                 zsview: zs
-                isize: u8pos
-                isize: u8len
+                isize: u8pos u8len
                 return: csview
                 # Arguments:
                 #   zs (zsview): Borrowed text view containing the characters and explicit byte length to inspect or slice.
@@ -7046,8 +7165,7 @@ seq:
                     return: c.csview_hash(self)
             ---
             xy_to_int:
-                const: @csview: x
-                const: @csview: y
+                const: @csview: x y
                 return: int
                 # Arguments:
                 #   x (const csview *): One of the two borrowed string views being compared.
@@ -7064,8 +7182,7 @@ seq:
                     return: c.csview_icmp(x y)
             ---
             xy_to_native_bool:
-                const: @csview: x
-                const: @csview: y
+                const: @csview: x y
                 return: native_bool
                 # Arguments:
                 #   x (const csview *): One of the two borrowed string views being compared.
@@ -7107,8 +7224,7 @@ seq:
                     return: c.zsview_end(self)
             ---
             xy_to_int:
-                const: @zsview: x
-                const: @zsview: y
+                const: @zsview: x y
                 return: int
                 # Arguments:
                 #   x (const zsview *): One of the two borrowed string views being compared.
@@ -7124,8 +7240,7 @@ seq:
                     return: c.zsview_icmp(x y)
             ---
             xy_to_native_bool:
-                const: @zsview: x
-                const: @zsview: y
+                const: @zsview: x y
                 return: native_bool
                 # Arguments:
                 #   x (const zsview *): One of the two borrowed string views being compared.
@@ -7239,25 +7354,29 @@ seq:
                     c.zsview_next(it)
         ---
         struct__FILETIME:
-            []char: lmxType "struct__FILETIME"
-            []char: cType "struct _FILETIME"
-            []char: cRole "any"
-            []char: header "stc/coroutine.h"
-            []char: binding "native_alias"
-            []char: component "base:stc"
-            []char: target "LMX::stc"
-            []char: source "third_party/lmx_c99_compact/vendor/stc/include/stc/coroutine.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct__FILETIME"
+                cType := "struct _FILETIME"
+                cRole := "any"
+                header := "stc/coroutine.h"
+                binding := "native_alias"
+                component := "base:stc"
+                target := "LMX::stc"
+                source := "third_party/lmx_c99_compact/vendor/stc/include/stc/coroutine.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_cco_taskrunner:
-            []char: lmxType "struct_cco_taskrunner"
-            []char: cType "struct cco_taskrunner"
-            []char: cRole "any"
-            []char: header "stc/coroutine.h"
-            []char: binding "native_alias"
-            []char: component "base:stc"
-            []char: target "LMX::stc"
-            []char: source "third_party/lmx_c99_compact/vendor/stc/include/stc/coroutine.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_cco_taskrunner"
+                cType := "struct cco_taskrunner"
+                cRole := "any"
+                header := "stc/coroutine.h"
+                binding := "native_alias"
+                component := "base:stc"
+                target := "LMX::stc"
+                source := "third_party/lmx_c99_compact/vendor/stc/include/stc/coroutine.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         uint32_t:
             seed_to_crand32:
                 uint32_t: seed
@@ -7316,15 +7435,17 @@ seq:
                     return: c.Sleep(arg1)
         ---
         zsview:
-            []char: lmxType "zsview"
-            []char: cType "zsview"
-            []char: cRole "any"
-            []char: header "stc/zsview.h"
-            []char: binding "native_alias"
-            []char: component "base:stc"
-            []char: target "LMX::stc"
-            []char: source "third_party/lmx_c99_compact/vendor/stc/include/stc/zsview.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "zsview"
+                cType := "zsview"
+                cRole := "any"
+                header := "stc/zsview.h"
+                binding := "native_alias"
+                component := "base:stc"
+                target := "LMX::stc"
+                source := "third_party/lmx_c99_compact/vendor/stc/include/stc/zsview.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         zsview_arguments:
             zs_to_csview:
                 zsview: zs
@@ -7364,15 +7485,17 @@ seq:
                     return: c.zsview_u8_valid(zs)
         ---
         zsview_iter:
-            []char: lmxType "zsview_iter"
-            []char: cType "zsview_iter"
-            []char: cRole "any"
-            []char: header "stc/zsview.h"
-            []char: binding "native_alias"
-            []char: component "base:stc"
-            []char: target "LMX::stc"
-            []char: source "third_party/lmx_c99_compact/vendor/stc/include/stc/zsview.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "zsview_iter"
+                cType := "zsview_iter"
+                cRole := "any"
+                header := "stc/zsview.h"
+                binding := "native_alias"
+                component := "base:stc"
+                target := "LMX::stc"
+                source := "third_party/lmx_c99_compact/vendor/stc/include/stc/zsview.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         stc_cbits_arguments_other :: seq\stc\cbits_arguments\other
         stc_const_char_ptr_pattern_input_replace_to_cstr :: seq\stc\const_char_ptr\pattern_input_replace_to_cstr
         stc_const_char_ptr_pattern_to_cregex :: seq\stc\const_char_ptr\pattern_to_cregex
@@ -7484,8 +7607,9 @@ seq:
         stc_zsview_arguments_zs_to_native_bool :: seq\stc\zsview_arguments\zs_to_native_bool
         @stc_ref_struct__FILETIME_arg1_to_c_LINKC_void: GetSystemTimeAsFileTime := seq\stc\ref_struct__FILETIME\arg1_to_c_LINKC_void\GetSystemTimeAsFileTime
         @stc_ulong_arg1_to_c_LINKC_void: Sleep := seq\stc\ulong\arg1_to_c_LINKC_void\Sleep
-        @stc_mixed_const_void_ptr_isize_key_len_to_size_t: c_basehash_n := seq\stc\mixed_const_void_ptr_isize\key_len_to_size_t\c_basehash_n
-        @stc_mixed_const_void_ptr_isize_key_len_to_size_t: c_hash_n := seq\stc\mixed_const_void_ptr_isize\key_len_to_size_t\c_hash_n
+        @stc_mixed_const_void_ptr_isize_key_len_to_size_t:
+            c_basehash_n := seq\stc\mixed_const_void_ptr_isize\key_len_to_size_t\c_basehash_n
+            c_hash_n := seq\stc\mixed_const_void_ptr_isize\key_len_to_size_t\c_hash_n
         @stc_const_char_ptr_str_to_size_t: c_hash_str := seq\stc\const_char_ptr\str_to_size_t\c_hash_str
         @stc_isize_arguments_n: c_next_pow2 := seq\stc\isize_arguments\n\c_next_pow2
         @stc_uintptr_t_x_to_int: c_popcount := seq\stc\uintptr_t\x_to_int\c_popcount
@@ -7581,9 +7705,10 @@ seq:
         @stc_mixed_csview_isize_isize_sv_pos_n: csview_subview_pro := seq\stc\mixed_csview_isize_isize\sv_pos_n\csview_subview_pro
         @stc_mixed_csview_isize_sv_len: csview_tail := seq\stc\mixed_csview_isize\sv_len\csview_tail
         @stc_mixed_csview_const_char_ptr_ref_isize_sv_sep_pos: csview_token := seq\stc\mixed_csview_const_char_ptr_ref_isize\sv_sep_pos\csview_token
-        @stc_csview_arguments_sv: csview_trim := seq\stc\csview_arguments\sv\csview_trim
-        @stc_csview_arguments_sv: csview_trim_end := seq\stc\csview_arguments\sv\csview_trim_end
-        @stc_csview_arguments_sv: csview_trim_start := seq\stc\csview_arguments\sv\csview_trim_start
+        @stc_csview_arguments_sv:
+            csview_trim := seq\stc\csview_arguments\sv\csview_trim
+            csview_trim_end := seq\stc\csview_arguments\sv\csview_trim_end
+            csview_trim_start := seq\stc\csview_arguments\sv\csview_trim_start
         @stc_mixed_csview_isize_sv_u8pos_to_csview_iter: csview_u8_at := seq\stc\mixed_csview_isize\sv_u8pos_to_csview_iter\csview_u8_at
         @stc_mixed_const_char_ptr_isize_isize_str_u8pos_u8len_to_csview: csview_u8_from := seq\stc\mixed_const_char_ptr_isize_isize\str_u8pos_u8len_to_csview\csview_u8_from
         @stc_csview_arguments_sv_to_isize: csview_u8_size := seq\stc\csview_arguments\sv_to_isize\csview_u8_size
@@ -7648,14 +7773,16 @@ seq:
     @seq\apr\apr_mixed_ref_apr_pool_t_ref_const_apr_array_header_t_ref_const_apr_a83e6b4c580e: array_append := seq\apr\mixed_ref_apr_pool_t_ref_const_apr_array_header_t_ref_const_apr_array_header_t\p_first_second_to_ref_apr_array_header_t\array_append
     @seq\apr\apr_mixed_ref_apr_array_header_t_ref_const_apr_array_header_t_dst_src_to_void: array_cat := seq\apr\mixed_ref_apr_array_header_t_ref_const_apr_array_header_t\dst_src_to_void\array_cat
     @seq\apr\apr_ref_apr_array_header_t_arr_to_void: array_clear := seq\apr\ref_apr_array_header_t\arr_to_void\array_clear
-    @seq\apr\apr_mixed_ref_apr_pool_t_ref_const_apr_array_header_t_p_arr_to_ref_apr_array_header_t: array_copy := seq\apr\mixed_ref_apr_pool_t_ref_const_apr_array_header_t\p_arr_to_ref_apr_array_header_t\array_copy
-    @seq\apr\apr_mixed_ref_apr_pool_t_ref_const_apr_array_header_t_p_arr_to_ref_apr_array_header_t: array_copy_hdr := seq\apr\mixed_ref_apr_pool_t_ref_const_apr_array_header_t\p_arr_to_ref_apr_array_header_t\array_copy_hdr
+    @seq\apr\apr_mixed_ref_apr_pool_t_ref_const_apr_array_header_t_p_arr_to_ref_apr_array_header_t:
+        array_copy := seq\apr\mixed_ref_apr_pool_t_ref_const_apr_array_header_t\p_arr_to_ref_apr_array_header_t\array_copy
+        array_copy_hdr := seq\apr\mixed_ref_apr_pool_t_ref_const_apr_array_header_t\p_arr_to_ref_apr_array_header_t\array_copy_hdr
     @seq\apr\apr_mixed_ref_apr_pool_t_int_int_p_nelts_elt_size_to_ref_apr_array_header_t: array_make := seq\apr\mixed_ref_apr_pool_t_int_int\p_nelts_elt_size_to_ref_apr_array_header_t\array_make
     @seq\apr\apr_ref_apr_array_header_t_arr_to_ref_: array_pop := seq\apr\ref_apr_array_header_t\arr_to_ref_\array_pop
     @seq\apr\apr_mixed_ref_apr_pool_t_ref_const_apr_array_header_t_const_char_p_arr_sep_to_ref_char: array_pstrcat := seq\apr\mixed_ref_apr_pool_t_ref_const_apr_array_header_t_const_char\p_arr_sep_to_ref_char\array_pstrcat
     @seq\apr\apr_ref_apr_array_header_t_arr_to_ref_: array_push := seq\apr\ref_apr_array_header_t\arr_to_ref_\array_push
-    @seq\klib\klib_ref_BGZF_fp_to_int: bgzf_check_EOF := seq\klib\ref_BGZF\fp_to_int\bgzf_check_EOF
-    @seq\klib\klib_ref_BGZF_fp_to_int: bgzf_close := seq\klib\ref_BGZF\fp_to_int\bgzf_close
+    @seq\klib\klib_ref_BGZF_fp_to_int:
+        bgzf_check_EOF := seq\klib\ref_BGZF\fp_to_int\bgzf_check_EOF
+        bgzf_close := seq\klib\ref_BGZF\fp_to_int\bgzf_close
     @seq\klib\klib_mixed_int_const_char_ptr_fd_mode_to_ref_BGZF: bgzf_dopen := seq\klib\mixed_int_const_char_ptr\fd_mode_to_ref_BGZF\bgzf_dopen
     @seq\klib\klib_ref_BGZF_fp_to_int: bgzf_flush := seq\klib\ref_BGZF\fp_to_int\bgzf_flush
     @seq\klib\klib_mixed_ref_BGZF_native_ssize_t_fp_size_to_int: bgzf_flush_try := seq\klib\mixed_ref_BGZF_native_ssize_t\fp_size_to_int\bgzf_flush_try
@@ -7714,8 +7841,9 @@ seq:
     @seq\apr_util\apr_util_mixed_ref_apr_bucket_ref_apr_file_t_b_thispipe: bucket_pipe_make := seq\apr_util\mixed_ref_apr_bucket_ref_apr_file_t\b_thispipe\bucket_pipe_make
     @seq\apr_util\apr_util_mixed_const_char_ptr_apr_size_t_ref_apr_pool_t_ref_apr_buck_00362eb8dcfe: bucket_pool_create := seq\apr_util\mixed_const_char_ptr_apr_size_t_ref_apr_pool_t_ref_apr_bucket_alloc_t\buf_length_pool_list_to_ref_apr_bucket\bucket_pool_create
     @seq\apr_util\apr_util_mixed_ref_apr_bucket_const_char_ptr_apr_size_t_ref_apr_pool_t_b_buf_length_pool: bucket_pool_make := seq\apr_util\mixed_ref_apr_bucket_const_char_ptr_apr_size_t_ref_apr_pool_t\b_buf_length_pool\bucket_pool_make
-    @seq\apr_util\apr_util_mixed_ref_apr_bucket_ref_apr_pool_t_data_pool_to_apr_status_t: bucket_setaside_noop := seq\apr_util\mixed_ref_apr_bucket_ref_apr_pool_t\data_pool_to_apr_status_t\bucket_setaside_noop
-    @seq\apr_util\apr_util_mixed_ref_apr_bucket_ref_apr_pool_t_data_pool_to_apr_status_t: bucket_setaside_notimpl := seq\apr_util\mixed_ref_apr_bucket_ref_apr_pool_t\data_pool_to_apr_status_t\bucket_setaside_notimpl
+    @seq\apr_util\apr_util_mixed_ref_apr_bucket_ref_apr_pool_t_data_pool_to_apr_status_t:
+        bucket_setaside_noop := seq\apr_util\mixed_ref_apr_bucket_ref_apr_pool_t\data_pool_to_apr_status_t\bucket_setaside_noop
+        bucket_setaside_notimpl := seq\apr_util\mixed_ref_apr_bucket_ref_apr_pool_t\data_pool_to_apr_status_t\bucket_setaside_notimpl
     @seq\apr_util\apr_util_mixed_ref_apr_bucket_ref_ref_apr_bucket_ab_to_apr_status_t: bucket_shared_copy := seq\apr_util\mixed_ref_apr_bucket_ref_ref_apr_bucket\ab_to_apr_status_t\bucket_shared_copy
     @seq\apr_util\apr_util_ref__data_to_int: bucket_shared_destroy := seq\apr_util\ref_\data_to_int\bucket_shared_destroy
     @seq\apr_util\apr_util_mixed_ref_apr_bucket_ref__apr_off_t_apr_size_t_b_data_start_length: bucket_shared_make := seq\apr_util\mixed_ref_apr_bucket_ref__apr_off_t_apr_size_t\b_data_start_length\bucket_shared_make
@@ -7727,8 +7855,9 @@ seq:
     @seq\apr_util\apr_util_mixed_ref_apr_bucket_apr_size_t_data_point_to_apr_status_t: bucket_split_notimpl := seq\apr_util\mixed_ref_apr_bucket_apr_size_t\data_point_to_apr_status_t\bucket_split_notimpl
     @seq\apr_util\apr_util_mixed_const_char_ptr_apr_size_t_ref_apr_bucket_alloc_t_buf_62d43fbc2a46: bucket_transient_create := seq\apr_util\mixed_const_char_ptr_apr_size_t_ref_apr_bucket_alloc_t\buf_nbyte_list_to_ref_apr_bucket\bucket_transient_create
     @seq\apr_util\apr_util_mixed_ref_apr_bucket_const_char_ptr_apr_size_t_b_buf_nbyte: bucket_transient_make := seq\apr_util\mixed_ref_apr_bucket_const_char_ptr_apr_size_t\b_buf_nbyte\bucket_transient_make
-    @seq\stc\stc_mixed_const_void_ptr_isize_key_len_to_size_t: c_basehash_n := seq\stc\mixed_const_void_ptr_isize\key_len_to_size_t\c_basehash_n
-    @seq\stc\stc_mixed_const_void_ptr_isize_key_len_to_size_t: c_hash_n := seq\stc\mixed_const_void_ptr_isize\key_len_to_size_t\c_hash_n
+    @seq\stc\stc_mixed_const_void_ptr_isize_key_len_to_size_t:
+        c_basehash_n := seq\stc\mixed_const_void_ptr_isize\key_len_to_size_t\c_basehash_n
+        c_hash_n := seq\stc\mixed_const_void_ptr_isize\key_len_to_size_t\c_hash_n
     @seq\stc\stc_const_char_ptr_str_to_size_t: c_hash_str := seq\stc\const_char_ptr\str_to_size_t\c_hash_str
     @seq\stc\stc_isize_arguments_n: c_next_pow2 := seq\stc\isize_arguments\n\c_next_pow2
     @seq\stc\stc_uintptr_t_x_to_int: c_popcount := seq\stc\uintptr_t\x_to_int\c_popcount
@@ -7825,9 +7954,10 @@ seq:
     @seq\stc\stc_mixed_csview_isize_isize_sv_pos_n: csview_subview_pro := seq\stc\mixed_csview_isize_isize\sv_pos_n\csview_subview_pro
     @seq\stc\stc_mixed_csview_isize_sv_len: csview_tail := seq\stc\mixed_csview_isize\sv_len\csview_tail
     @seq\stc\stc_mixed_csview_const_char_ptr_ref_isize_sv_sep_pos: csview_token := seq\stc\mixed_csview_const_char_ptr_ref_isize\sv_sep_pos\csview_token
-    @seq\stc\stc_csview_arguments_sv: csview_trim := seq\stc\csview_arguments\sv\csview_trim
-    @seq\stc\stc_csview_arguments_sv: csview_trim_end := seq\stc\csview_arguments\sv\csview_trim_end
-    @seq\stc\stc_csview_arguments_sv: csview_trim_start := seq\stc\csview_arguments\sv\csview_trim_start
+    @seq\stc\stc_csview_arguments_sv:
+        csview_trim := seq\stc\csview_arguments\sv\csview_trim
+        csview_trim_end := seq\stc\csview_arguments\sv\csview_trim_end
+        csview_trim_start := seq\stc\csview_arguments\sv\csview_trim_start
     @seq\stc\stc_mixed_csview_isize_sv_u8pos_to_csview_iter: csview_u8_at := seq\stc\mixed_csview_isize\sv_u8pos_to_csview_iter\csview_u8_at
     @seq\stc\stc_mixed_const_char_ptr_isize_isize_str_u8pos_u8len_to_csview: csview_u8_from := seq\stc\mixed_const_char_ptr_isize_isize\str_u8pos_u8len_to_csview\csview_u8_from
     @seq\stc\stc_csview_arguments_sv_to_isize: csview_u8_size := seq\stc\csview_arguments\sv_to_isize\csview_u8_size
@@ -7876,8 +8006,9 @@ seq:
     @seq\klib\klib_const_void_ptr_ba__to_size_t: kba_capacity := seq\klib\const_void_ptr\ba__to_size_t\kba_capacity
     @seq\klib\klib_ref__kba_to_void: kba_destroy := seq\klib\ref_\kba_to_void\kba_destroy
     @seq\klib\klib_uint_blen_to_ref_: kba_init := seq\klib\uint\blen_to_ref_\kba_init
-    @seq\klib\klib_ref__kba_to_int: kba_restore := seq\klib\ref_\kba_to_int\kba_restore
-    @seq\klib\klib_ref__kba_to_int: kba_save := seq\klib\ref_\kba_to_int\kba_save
+    @seq\klib\klib_ref__kba_to_int:
+        kba_restore := seq\klib\ref_\kba_to_int\kba_restore
+        kba_save := seq\klib\ref_\kba_to_int\kba_save
     @seq\klib\klib_mixed_uint64_t_int_yc: kbi_DNAcount64 := seq\klib\mixed_uint64_t_int\yc\kbi_DNAcount64
     @seq\klib\klib_uint64_t_y: kbi_popcount64 := seq\klib\uint64_t\y\kbi_popcount64
     @seq\klib\klib_mixed_ref__size_t_size_t_km_count_size: kcalloc := seq\klib\mixed_ref__size_t_size_t\km_count_size\kcalloc
@@ -7902,8 +8033,9 @@ seq:
     @seq\klib\klib_mixed_char_ptr_array_parameter_int_int_argv_j_n_to_void: ketopt_permute := seq\klib\mixed_char_ptr_array_parameter_int_int\argv_j_n_to_void\ketopt_permute
     @seq\klib\klib_double_abx: kf_betai := seq\klib\double\abx\kf_betai
     @seq\klib\klib_double_x: kf_erfc := seq\klib\double\x\kf_erfc
-    @seq\klib\klib_double_sz: kf_gammap := seq\klib\double\sz\kf_gammap
-    @seq\klib\klib_double_sz: kf_gammaq := seq\klib\double\sz\kf_gammaq
+    @seq\klib\klib_double_sz:
+        kf_gammap := seq\klib\double\sz\kf_gammap
+        kf_gammaq := seq\klib\double\sz\kf_gammaq
     @seq\klib\klib_double_z: kf_lgamma := seq\klib\double\z\kf_lgamma
     @seq\klib\klib_ref__km_ptr_to_void: kfree := seq\klib\ref_\km_ptr_to_void\kfree
     @seq\klib\klib_mixed_ref_kstring_t_ref_kgets_func_ref__s_fgets_fp_to_int: kgetline := seq\klib\mixed_ref_kstring_t_ref_kgets_func_ref_\s_fgets_fp_to_int\kgetline
@@ -7932,8 +8064,9 @@ seq:
     @seq\klib\klib_mixed_ref_knetFile_ref__off_t_fp_buf_len_to_off_t: knet_read := seq\klib\mixed_ref_knetFile_ref__off_t\fp_buf_len_to_off_t\knet_read
     @seq\klib\klib_mixed_ref_knetFile_int64_t_int_fp_off_whence_to_off_t: knet_seek := seq\klib\mixed_ref_knetFile_int64_t_int\fp_off_whence_to_off_t\knet_seek
     @seq\klib\klib_mixed_const_char_ptr_ref_int_filename_fd_to_ref_: kopen := seq\klib\mixed_const_char_ptr_ref_int\filename_fd_to_ref_\kopen
-    @seq\klib\klib_mixed_int_ref_kstring_t_cs: kputc := seq\klib\mixed_int_ref_kstring_t\cs\kputc
-    @seq\klib\klib_mixed_int_ref_kstring_t_cs: kputc_ := seq\klib\mixed_int_ref_kstring_t\cs\kputc_
+    @seq\klib\klib_mixed_int_ref_kstring_t_cs:
+        kputc := seq\klib\mixed_int_ref_kstring_t\cs\kputc
+        kputc_ := seq\klib\mixed_int_ref_kstring_t\cs\kputc_
     @seq\klib\klib_mixed_long_ref_kstring_t_cs_to_int: kputl := seq\klib\mixed_long_ref_kstring_t\cs_to_int\kputl
     @seq\klib\klib_mixed_const_char_ptr_ref_kstring_t_ps_to_int: kputs := seq\klib\mixed_const_char_ptr_ref_kstring_t\ps_to_int\kputs
     @seq\klib\klib_mixed_const_char_ptr_int_ref_kstring_t_pls_to_int: kputsn := seq\klib\mixed_const_char_ptr_int_ref_kstring_t\pls_to_int\kputsn
@@ -7974,9 +8107,10 @@ seq:
     @seq\klib\klib_ref_kurl_t_ku_to_int: kurl_close := seq\klib\ref_kurl_t\ku_to_int\kurl_close
     @seq\klib\klib_none_empty_to_void: kurl_destroy := seq\klib\none\empty_to_void\kurl_destroy
     @seq\klib\klib_int_fd_to_ref_kurl_t: kurl_dopen := seq\klib\int\fd_to_ref_kurl_t\kurl_dopen
-    @seq\klib\klib_ref_const_kurl_t_ku_to_int: kurl_eof := seq\klib\ref_const_kurl_t\ku_to_int\kurl_eof
-    @seq\klib\klib_ref_const_kurl_t_ku_to_int: kurl_error := seq\klib\ref_const_kurl_t\ku_to_int\kurl_error
-    @seq\klib\klib_ref_const_kurl_t_ku_to_int: kurl_fileno := seq\klib\ref_const_kurl_t\ku_to_int\kurl_fileno
+    @seq\klib\klib_ref_const_kurl_t_ku_to_int:
+        kurl_eof := seq\klib\ref_const_kurl_t\ku_to_int\kurl_eof
+        kurl_error := seq\klib\ref_const_kurl_t\ku_to_int\kurl_error
+        kurl_fileno := seq\klib\ref_const_kurl_t\ku_to_int\kurl_fileno
     @seq\klib\klib_none_empty_to_int: kurl_init := seq\klib\none\empty_to_int\kurl_init
     @seq\klib\klib_mixed_const_char_ptr_ref_kurl_opt_t_url_opt_to_ref_kurl_t: kurl_open := seq\klib\mixed_const_char_ptr_ref_kurl_opt_t\url_opt_to_ref_kurl_t\kurl_open
     @seq\klib\klib_mixed_ref_kurl_t_ref__size_t_ku_buf_nbytes_to_native_ssize_t: kurl_read := seq\klib\mixed_ref_kurl_t_ref__size_t\ku_buf_nbytes_to_native_ssize_t\kurl_read
@@ -8030,16 +8164,18 @@ seq:
     @seq\stb\stb_mixed_ref__size_t_p_elemsize_to_void: stbds_hmfree_func := seq\stb\mixed_ref__size_t\p_elemsize_to_void\stbds_hmfree_func
     @seq\stb\stb_mixed_ref__size_t_const_void_ptr_size_t_int_a_elemsize_key_keysize_mode: stbds_hmget_key := seq\stb\mixed_ref__size_t_const_void_ptr_size_t_int\a_elemsize_key_keysize_mode\stbds_hmget_key
     @seq\stb\stb_mixed_ref__size_t_const_void_ptr_size_t_ref_ptrdiff_t_int_a_elem_e4e69890b1ef: stbds_hmget_key_ts := seq\stb\mixed_ref__size_t_const_void_ptr_size_t_ref_ptrdiff_t_int\a_elemsize_key_keysize_temp_mode\stbds_hmget_key_ts
-    @seq\stb\stb_mixed_ref__size_t_a_elemsize: stbds_hminit_impl := seq\stb\mixed_ref__size_t\a_elemsize\stbds_hminit_impl
-    @seq\stb\stb_mixed_ref__size_t_a_elemsize: stbds_hmput_default := seq\stb\mixed_ref__size_t\a_elemsize\stbds_hmput_default
+    @seq\stb\stb_mixed_ref__size_t_a_elemsize:
+        stbds_hminit_impl := seq\stb\mixed_ref__size_t\a_elemsize\stbds_hminit_impl
+        stbds_hmput_default := seq\stb\mixed_ref__size_t\a_elemsize\stbds_hmput_default
     @seq\stb\stb_mixed_ref__size_t_const_void_ptr_size_t_int_a_elemsize_key_keysize_mode: stbds_hmput_key := seq\stb\mixed_ref__size_t_const_void_ptr_size_t_int\a_elemsize_key_keysize_mode\stbds_hmput_key
     @seq\stb\stb_size_t_seed_to_void: stbds_rand_seed := seq\stb\size_t\seed_to_void\stbds_rand_seed
     @seq\stb\stb_mixed_size_t_int_elemsize_mode_to_ref_: stbds_shmode_func := seq\stb\mixed_size_t_int\elemsize_mode_to_ref_\stbds_shmode_func
     @seq\stb\stb_mixed_ref_stbds_string_arena_ref_char_a_str_to_ref_char: stbds_stralloc := seq\stb\mixed_ref_stbds_string_arena_ref_char\a_str_to_ref_char\stbds_stralloc
     @seq\stb\stb_ref_stbds_string_arena_a_to_void: stbds_strreset := seq\stb\ref_stbds_string_arena\a_to_void\stbds_strreset
     @seq\stb\stb_none_empty_to_void: stbds_unit_tests := seq\stb\none\empty_to_void\stbds_unit_tests
-    @seq\apr\apr_mixed_ref_apr_table_t_const_char_ptr_const_char_ptr_t_key_val_to_void: table_add := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_add
-    @seq\apr\apr_mixed_ref_apr_table_t_const_char_ptr_const_char_ptr_t_key_val_to_void: table_addn := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_addn
+    @seq\apr\apr_mixed_ref_apr_table_t_const_char_ptr_const_char_ptr_t_key_val_to_void:
+        table_add := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_add
+        table_addn := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_addn
     @seq\apr\apr_ref_apr_table_t_t_to_void: table_clear := seq\apr\ref_apr_table_t\t_to_void\table_clear
     @seq\apr\apr_mixed_ref_apr_pool_t_ref_const_apr_table_t_pt_to_ref_apr_table_t: table_clone := seq\apr\mixed_ref_apr_pool_t_ref_const_apr_table_t\pt_to_ref_apr_table_t\table_clone
     @seq\apr\apr_mixed_ref_apr_table_t_uint_t_flags_to_void: table_compress := seq\apr\mixed_ref_apr_table_t_uint\t_flags_to_void\table_compress
@@ -8048,12 +8184,14 @@ seq:
     @seq\apr\apr_mixed_ref_const_apr_table_t_const_char_ptr_t_key_to_const_char_ptr: table_get := seq\apr\mixed_ref_const_apr_table_t_const_char_ptr\t_key_to_const_char_ptr\table_get
     @seq\apr\apr_mixed_ref_apr_pool_t_ref_const_apr_table_t_const_char_ptr_p_t_key_to_const_char_ptr: table_getm := seq\apr\mixed_ref_apr_pool_t_ref_const_apr_table_t_const_char_ptr\p_t_key_to_const_char_ptr\table_getm
     @seq\apr\apr_mixed_ref_apr_pool_t_int_p_nelts_to_ref_apr_table_t: table_make := seq\apr\mixed_ref_apr_pool_t_int\p_nelts_to_ref_apr_table_t\table_make
-    @seq\apr\apr_mixed_ref_apr_table_t_const_char_ptr_const_char_ptr_t_key_val_to_void: table_merge := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_merge
-    @seq\apr\apr_mixed_ref_apr_table_t_const_char_ptr_const_char_ptr_t_key_val_to_void: table_mergen := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_mergen
+    @seq\apr\apr_mixed_ref_apr_table_t_const_char_ptr_const_char_ptr_t_key_val_to_void:
+        table_merge := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_merge
+        table_mergen := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_mergen
     @seq\apr\apr_mixed_ref_apr_table_t_ref_const_apr_table_t_uint_a_b_flags_to_void: table_overlap := seq\apr\mixed_ref_apr_table_t_ref_const_apr_table_t_uint\a_b_flags_to_void\table_overlap
     @seq\apr\apr_mixed_ref_apr_pool_t_ref_const_apr_table_t_ref_const_apr_table_t_e38a83c5b2cb: table_overlay := seq\apr\mixed_ref_apr_pool_t_ref_const_apr_table_t_ref_const_apr_table_t\p_overlay_base_to_ref_apr_table_t\table_overlay
-    @seq\apr\apr_mixed_ref_apr_table_t_const_char_ptr_const_char_ptr_t_key_val_to_void: table_set := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_set
-    @seq\apr\apr_mixed_ref_apr_table_t_const_char_ptr_const_char_ptr_t_key_val_to_void: table_setn := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_setn
+    @seq\apr\apr_mixed_ref_apr_table_t_const_char_ptr_const_char_ptr_t_key_val_to_void:
+        table_set := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_set
+        table_setn := seq\apr\mixed_ref_apr_table_t_const_char_ptr_const_char_ptr\t_key_val_to_void\table_setn
     @seq\apr\apr_mixed_ref_apr_table_t_const_char_ptr_t_key_to_void: table_unset := seq\apr\mixed_ref_apr_table_t_const_char_ptr\t_key_to_void\table_unset
     @seq\apr\apr_mixed_ref_apr_table_do_callback_fn_t_ref__ref_const_apr_table_t_3f2efd2724fb: table_vdo := seq\apr\mixed_ref_apr_table_do_callback_fn_t_ref__ref_const_apr_table_t_va_list\comp_rec_t_vp_to_int\table_vdo
     @seq\stc\stc_mixed_zsview_iter_isize_it_u8pos: zsview_advance := seq\stc\mixed_zsview_iter_isize\it_u8pos\zsview_advance

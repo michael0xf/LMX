@@ -57,7 +57,7 @@ void TINYSPLINE_API ts_arr_fill ( tsReal * arr , size_t num , tsReal val )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_arr_fill`](../math.lm2#L39052):**
+**Форма вызова [`ts_arr_fill`](../math.lm2#L39190):**
 
 ```lm2
 math\spline\tinyspline\ts_arr_fill(input_arr input_num input_val)
@@ -65,7 +65,7 @@ math\spline\tinyspline\ts_arr_fill(input_arr input_num input_val)
 
 **Реализация C:** [tinyspline.c:3457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3457)
 
-Источник: [tinyspline.h:3075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3075) · [Адаптер LMX: math.lm2:39043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39043) · [tinyspline.h:3086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3086) · [Адаптер LMX: math.lm2:39043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39043)
+Источник: [tinyspline.h:3075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3075) · [Адаптер LMX: math.lm2:39181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39181) · [tinyspline.h:3086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3086) · [Адаптер LMX: math.lm2:39181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39181)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -95,7 +95,7 @@ tsError TINYSPLINE_API ts_bspline_align ( const tsBSpline * s1 , const tsBSpline
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если не удалось выделить memory.
 
-**Форма вызова [`ts_bspline_align`](../math.lm2#L38115):**
+**Форма вызова [`ts_bspline_align`](../math.lm2#L38269):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_align(input_s1 input_s2 input_epsilon input_s1_out input_s2_out input_status)
@@ -103,7 +103,7 @@ math\spline\tinyspline\ts_bspline_align(input_s1 input_s2 input_epsilon input_s1
 
 **Реализация C:** [tinyspline.c:2630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2630)
 
-Источник: [tinyspline.h:2424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2424) · [Адаптер LMX: math.lm2:38092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38092) · [tinyspline.h:2454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2454) · [Адаптер LMX: math.lm2:38092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38092)
+Источник: [tinyspline.h:2424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2424) · [Адаптер LMX: math.lm2:38248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38248) · [tinyspline.h:2454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2454) · [Адаптер LMX: math.lm2:38248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38248)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -139,7 +139,7 @@ TS_NO_RESULT
 Если `persnickety` включен (!= 0) и нет точки P, удовлетворяющей условию расстояния.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_bisect`](../math.lm2#L38597):**
+**Форма вызова [`ts_bspline_bisect`](../math.lm2#L38747):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_bisect(input_spline input_value input_epsilon input_persnickety input_index input_ascending input_max_iter input_net input_status)
@@ -164,7 +164,7 @@ max_iter  варьируется от 7 до 50. Однако в большин�
 
 **Реализация C:** [tinyspline.c:1419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1419)
 
-Источник: [tinyspline.h:1817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1817) · [Адаптер LMX: math.lm2:38570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38570) · [tinyspline.h:1873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1873) · [Адаптер LMX: math.lm2:38570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38570)
+Источник: [tinyspline.h:1817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1817) · [Адаптер LMX: math.lm2:38721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38721) · [tinyspline.h:1873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1873) · [Адаптер LMX: math.lm2:38721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38721)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -196,7 +196,7 @@ TS_KNOTS_DECR
 , Если `knots` не монотонно возрастает.
 TS_MALLOC Если не удалось выделить memory.
 
-**Форма вызова [`ts_bspline_chord_lengths`](../math.lm2#L38217):**
+**Форма вызова [`ts_bspline_chord_lengths`](../math.lm2#L38369):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_chord_lengths(input_spline input_knots input_num input_lengths input_status)
@@ -211,7 +211,7 @@ pre: `knots` и `lengths` имеют длину `num.`.
 
 **Реализация C:** [tinyspline.c:1691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1691)
 
-Источник: [tinyspline.h:2005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2005) · [Адаптер LMX: math.lm2:38197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38197) · [tinyspline.h:2037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2037) · [Адаптер LMX: math.lm2:38197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38197)
+Источник: [tinyspline.h:2005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2005) · [Адаптер LMX: math.lm2:38349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38349) · [tinyspline.h:2037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2037) · [Адаптер LMX: math.lm2:38349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38349)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -241,7 +241,7 @@ tsError TINYSPLINE_API ts_bspline_compute_rmf ( const tsBSpline * spline , const
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если не удалось выделить memory.
 
-**Форма вызова [`ts_bspline_compute_rmf`](../math.lm2#L38169):**
+**Форма вызова [`ts_bspline_compute_rmf`](../math.lm2#L38321):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_compute_rmf(input_spline input_knots input_num input_has_first_normal input_frames input_status)
@@ -266,7 +266,7 @@ pre: `knots` и `frames` имеют записи `num`.
 
 **Реализация C:** [tinyspline.c:1537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1537)
 
-Источник: [tinyspline.h:1922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1922) · [Адаптер LMX: math.lm2:38148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38148) · [tinyspline.h:1998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1998) · [Адаптер LMX: math.lm2:38148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38148)
+Источник: [tinyspline.h:1922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1922) · [Адаптер LMX: math.lm2:38300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38300) · [tinyspline.h:1998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1998) · [Адаптер LMX: math.lm2:38300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38300)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -294,7 +294,7 @@ tsError TINYSPLINE_API ts_bspline_control_point_at_ptr ( const tsBSpline * splin
 **Результат:** TS_SUCCESS Об успехе.
 TS_INDEX_ERROR Если `index` находится вне диапазона.
 
-**Форма вызова [`ts_bspline_control_point_at_ptr`](../math.lm2#L38333):**
+**Форма вызова [`ts_bspline_control_point_at_ptr`](../math.lm2#L38484):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_control_point_at_ptr(input_spline input_index input_ctrlp input_status)
@@ -302,7 +302,7 @@ math\spline\tinyspline\ts_bspline_control_point_at_ptr(input_spline input_index 
 
 **Реализация C:** [tinyspline.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-220)
 
-Источник: [tinyspline.h:827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-827) · [Адаптер LMX: math.lm2:38318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38318) · [tinyspline.h:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-850) · [Адаптер LMX: math.lm2:38318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38318)
+Источник: [tinyspline.h:827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-827) · [Адаптер LMX: math.lm2:38469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38469) · [tinyspline.h:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-850) · [Адаптер LMX: math.lm2:38469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38469)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -329,7 +329,7 @@ tsError TINYSPLINE_API ts_bspline_control_points ( const tsBSpline * spline , ts
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_control_points`](../math.lm2#L38250):**
+**Форма вызова [`ts_bspline_control_points`](../math.lm2#L38402):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_control_points(input_spline input_ctrlp input_status)
@@ -337,7 +337,7 @@ math\spline\tinyspline\ts_bspline_control_points(input_spline input_ctrlp input_
 
 **Реализация C:** [tinyspline.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-208)
 
-Источник: [tinyspline.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-807) · [Адаптер LMX: math.lm2:38238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38238) · [tinyspline.h:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-823) · [Адаптер LMX: math.lm2:38238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38238)
+Источник: [tinyspline.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-807) · [Адаптер LMX: math.lm2:38390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38390) · [tinyspline.h:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-823) · [Адаптер LMX: math.lm2:38390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38390)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -361,7 +361,7 @@ const tsReal TINYSPLINE_API * ts_bspline_control_points_ptr ( const tsBSpline * 
 
 **Результат:** pointer на array контрольных точек `spline.`.
 
-**Форма вызова [`ts_bspline_control_points_ptr`](../math.lm2#L39160):**
+**Форма вызова [`ts_bspline_control_points_ptr`](../math.lm2#L39290):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_control_points_ptr(input_spline)
@@ -369,7 +369,7 @@ math\spline\tinyspline\ts_bspline_control_points_ptr(input_spline)
 
 **Реализация C:** [tinyspline.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-202)
 
-Источник: [tinyspline.h:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-789) · [Адаптер LMX: math.lm2:39150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39150) · [tinyspline.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-805) · [Адаптер LMX: math.lm2:39150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39150)
+Источник: [tinyspline.h:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-789) · [Адаптер LMX: math.lm2:39280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39280) · [tinyspline.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-805) · [Адаптер LMX: math.lm2:39280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39280)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -396,7 +396,7 @@ tsError TINYSPLINE_API ts_bspline_copy ( const tsBSpline * src , tsBSpline * des
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_copy`](../math.lm2#L38299):**
+**Форма вызова [`ts_bspline_copy`](../math.lm2#L38451):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_copy(input_src input_dest input_status)
@@ -411,7 +411,7 @@ math\spline\tinyspline\ts_bspline_copy(input_src input_dest input_status)
 
 **Реализация C:** [tinyspline.c:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-544)
 
-Источник: [tinyspline.h:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1179) · [Адаптер LMX: math.lm2:38288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38288) · [tinyspline.h:1198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1198) · [Адаптер LMX: math.lm2:38288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38288)
+Источник: [tinyspline.h:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1179) · [Адаптер LMX: math.lm2:38440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38440) · [tinyspline.h:1198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1198) · [Адаптер LMX: math.lm2:38440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38440)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -435,7 +435,7 @@ size_t TINYSPLINE_API ts_bspline_degree ( const tsBSpline * spline )
 
 **Результат:** Степень `spline.`
 
-**Форма вызова [`ts_bspline_degree`](../math.lm2#L39180):**
+**Форма вызова [`ts_bspline_degree`](../math.lm2#L39310):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_degree(input_spline)
@@ -443,7 +443,7 @@ math\spline\tinyspline\ts_bspline_degree(input_spline)
 
 **Реализация C:** [tinyspline.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-165)
 
-Источник: [tinyspline.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-720) · [Адаптер LMX: math.lm2:39173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39173) · [tinyspline.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-729) · [Адаптер LMX: math.lm2:39173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39173)
+Источник: [tinyspline.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-720) · [Адаптер LMX: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39303) · [tinyspline.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-729) · [Адаптер LMX: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39303)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -474,7 +474,7 @@ TS_UNDERIVABLE Если `spline` разрывается во внутренне�
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_derive`](../math.lm2#L38458):**
+**Форма вызова [`ts_bspline_derive`](../math.lm2#L38609):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_derive(input_spline input_n input_epsilon input_deriv input_status)
@@ -518,7 +518,7 @@ http://www.cs.mtu.edu/~shene/COURSES/cs3621/NOTES/spline/B-spline/bspline-derv.h
 
 **Реализация C:** [tinyspline.c:1988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1988)
 
-Источник: [tinyspline.h:2175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2175) · [Адаптер LMX: math.lm2:38439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38439) · [tinyspline.h:2228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2228) · [Адаптер LMX: math.lm2:38439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38439)
+Источник: [tinyspline.h:2175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2175) · [Адаптер LMX: math.lm2:38590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38590) · [tinyspline.h:2228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2228) · [Адаптер LMX: math.lm2:38590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38590)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -542,7 +542,7 @@ size_t TINYSPLINE_API ts_bspline_dimension ( const tsBSpline * spline )
 
 **Результат:** Размер `spline` (>= 1).
 
-**Форма вызова [`ts_bspline_dimension`](../math.lm2#L39188):**
+**Форма вызова [`ts_bspline_dimension`](../math.lm2#L39318):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_dimension(input_spline)
@@ -550,7 +550,7 @@ math\spline\tinyspline\ts_bspline_dimension(input_spline)
 
 **Реализация C:** [tinyspline.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-177)
 
-Источник: [tinyspline.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-742) · [Адаптер LMX: math.lm2:39173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39173) · [tinyspline.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-753) · [Адаптер LMX: math.lm2:39173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39173)
+Источник: [tinyspline.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-742) · [Адаптер LMX: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39303) · [tinyspline.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-753) · [Адаптер LMX: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39303)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -574,7 +574,7 @@ void TINYSPLINE_API ts_bspline_domain ( const tsBSpline * spline , tsReal * min 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_bspline_domain`](../math.lm2#L38313):**
+**Форма вызова [`ts_bspline_domain`](../math.lm2#L38464):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_domain(input_spline input_min input_max)
@@ -582,7 +582,7 @@ math\spline\tinyspline\ts_bspline_domain(input_spline input_min input_max)
 
 **Реализация C:** [tinyspline.c:1482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1482)
 
-Источник: [tinyspline.h:1883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1883) · [Адаптер LMX: math.lm2:38304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38304) · [tinyspline.h:1894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1894) · [Адаптер LMX: math.lm2:38304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38304)
+Источник: [tinyspline.h:1883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1883) · [Адаптер LMX: math.lm2:38456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38456) · [tinyspline.h:1894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1894) · [Адаптер LMX: math.lm2:38456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38456)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -611,7 +611,7 @@ tsError TINYSPLINE_API ts_bspline_elevate_degree ( const tsBSpline * spline , si
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если не удалось выделить memory.
 
-**Форма вызова [`ts_bspline_elevate_degree`](../math.lm2#L38435):**
+**Форма вызова [`ts_bspline_elevate_degree`](../math.lm2#L38586):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_elevate_degree(input_spline input_amount input_epsilon input_elevated input_status)
@@ -619,7 +619,7 @@ math\spline\tinyspline\ts_bspline_elevate_degree(input_spline input_amount input
 
 **Реализация C:** [tinyspline.c:2377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2377)
 
-Источник: [tinyspline.h:2390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2390) · [Адаптер LMX: math.lm2:38415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38415) · [tinyspline.h:2418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2418) · [Адаптер LMX: math.lm2:38415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38415)
+Источник: [tinyspline.h:2390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2390) · [Адаптер LMX: math.lm2:38566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38566) · [tinyspline.h:2418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2418) · [Адаптер LMX: math.lm2:38566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38566)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -648,7 +648,7 @@ tsError TINYSPLINE_API ts_bspline_equidistant_knot_seq ( const tsBSpline * splin
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если не удалось выделить memory.
 
-**Форма вызова [`ts_bspline_equidistant_knot_seq`](../math.lm2#L38410):**
+**Форма вызова [`ts_bspline_equidistant_knot_seq`](../math.lm2#L38561):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_equidistant_knot_seq(input_spline input_num input_knots input_num_samples input_status)
@@ -663,7 +663,7 @@ math\spline\tinyspline\ts_bspline_equidistant_knot_seq(input_spline input_num in
 
 **Реализация C:** [tinyspline.c:1896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1896)
 
-Источник: [tinyspline.h:2094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2094) · [Адаптер LMX: math.lm2:38393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38393) · [tinyspline.h:2119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2119) · [Адаптер LMX: math.lm2:38393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38393)
+Источник: [tinyspline.h:2094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2094) · [Адаптер LMX: math.lm2:38544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38544) · [tinyspline.h:2119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2119) · [Адаптер LMX: math.lm2:38544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38544)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -693,7 +693,7 @@ TS_U_UNDEFINED Если `spline` не определен в `knot.`
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_eval`](../math.lm2#L38539):**
+**Форма вызова [`ts_bspline_eval`](../math.lm2#L38690):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_eval(input_spline input_knot input_net input_status)
@@ -719,7 +719,7 @@ ReadTsBsplineEval:
 
 **Реализация C:** [tinyspline.c:1338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1338)
 
-Источник: [tinyspline.h:1721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1721) · [Адаптер LMX: math.lm2:38525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38525) · [tinyspline.h:1741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1741) · [Адаптер LMX: math.lm2:38525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38525)
+Источник: [tinyspline.h:1721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1721) · [Адаптер LMX: math.lm2:38676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38676) · [tinyspline.h:1741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1741) · [Адаптер LMX: math.lm2:38676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38676)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -780,7 +780,7 @@ TS_U_UNDEFINED Если `spline` не определен ни в одном из
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_eval_all`](../math.lm2#L38192):**
+**Форма вызова [`ts_bspline_eval_all`](../math.lm2#L38344):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_eval_all(input_spline input_knots input_num input_points input_status)
@@ -795,7 +795,7 @@ math\spline\tinyspline\ts_bspline_eval_all(input_spline input_knots input_num in
 
 **Реализация C:** [tinyspline.c:1356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1356)
 
-Источник: [tinyspline.h:1746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1746) · [Адаптер LMX: math.lm2:38174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38174) · [tinyspline.h:1777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1777) · [Адаптер LMX: math.lm2:38174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38174)
+Источник: [tinyspline.h:1746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1746) · [Адаптер LMX: math.lm2:38326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38326) · [tinyspline.h:1777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1777) · [Адаптер LMX: math.lm2:38326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38326)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -817,7 +817,7 @@ void TINYSPLINE_API ts_bspline_free ( tsBSpline * spline )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_bspline_free`](../math.lm2#L39355):**
+**Форма вызова [`ts_bspline_free`](../math.lm2#L39485):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_free(input_spline)
@@ -825,7 +825,7 @@ math\spline\tinyspline\ts_bspline_free(input_spline)
 
 **Реализация C:** [tinyspline.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-568)
 
-Источник: [tinyspline.h:1217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1217) · [Адаптер LMX: math.lm2:39350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39350) · [tinyspline.h:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1225) · [Адаптер LMX: math.lm2:39350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39350)
+Источник: [tinyspline.h:1217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1217) · [Адаптер LMX: math.lm2:39480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39480) · [tinyspline.h:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1225) · [Адаптер LMX: math.lm2:39480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39480)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -847,7 +847,7 @@ tsBSpline TINYSPLINE_API ts_bspline_init ( void )
 
 **Результат:** Новый сплайн, данные которого указывают на NULL.
 
-**Форма вызова [`ts_bspline_init`](../math.lm2#L39135):**
+**Форма вызова [`ts_bspline_init`](../math.lm2#L39265):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_init()
@@ -855,7 +855,7 @@ math\spline\tinyspline\ts_bspline_init()
 
 **Реализация C:** [tinyspline.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-401)
 
-Источник: [tinyspline.h:1089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1089) · [Адаптер LMX: math.lm2:39128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39128) · [tinyspline.h:1096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1096) · [Адаптер LMX: math.lm2:39128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39128)
+Источник: [tinyspline.h:1089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1089) · [Адаптер LMX: math.lm2:39258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39258) · [tinyspline.h:1096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1096) · [Адаптер LMX: math.lm2:39258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39258)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -889,7 +889,7 @@ TS_MULTIPLICITY
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_insert_knot`](../math.lm2#L38565):**
+**Форма вызова [`ts_bspline_insert_knot`](../math.lm2#L38716):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_insert_knot(input_spline input_knot input_num input_result input_k input_status)
@@ -897,7 +897,7 @@ math\spline\tinyspline\ts_bspline_insert_knot(input_spline input_knot input_num 
 
 **Реализация C:** [tinyspline.c:2211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2211)
 
-Источник: [tinyspline.h:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2234) · [Адаптер LMX: math.lm2:38544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38544) · [tinyspline.h:2264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2264) · [Адаптер LMX: math.lm2:38544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38544)
+Источник: [tinyspline.h:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2234) · [Адаптер LMX: math.lm2:38695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38695) · [tinyspline.h:2264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2264) · [Адаптер LMX: math.lm2:38695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38695)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -934,7 +934,7 @@ TS_NUM_POINTS
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_interpolate_catmull_rom`](../math.lm2#L38916):**
+**Форма вызова [`ts_bspline_interpolate_catmull_rom`](../math.lm2#L39054):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_interpolate_catmull_rom(input_points input_num_points input_dimension input_alpha input_first input_last input_epsilon input_spline input_status)
@@ -951,7 +951,7 @@ math\spline\tinyspline\ts_bspline_interpolate_catmull_rom(input_points input_num
 
 **Реализация C:** [tinyspline.c:1036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1036)
 
-Источник: [tinyspline.h:1651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1651) · [Адаптер LMX: math.lm2:38884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884) · [tinyspline.h:1702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1702) · [Адаптер LMX: math.lm2:38884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884)
+Источник: [tinyspline.h:1651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1651) · [Адаптер LMX: math.lm2:39024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39024) · [tinyspline.h:1702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1702) · [Адаптер LMX: math.lm2:39024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39024)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -984,7 +984,7 @@ TS_NUM_POINTS
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_interpolate_cubic_natural`](../math.lm2#L38879):**
+**Форма вызова [`ts_bspline_interpolate_cubic_natural`](../math.lm2#L39019):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_interpolate_cubic_natural(input_points input_num_points input_dimension input_spline input_status)
@@ -1009,7 +1009,7 @@ min(1, `num_points` - 1) * 4
 
 **Реализация C:** [tinyspline.c:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-946)
 
-Источник: [tinyspline.h:1604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1604) · [Адаптер LMX: math.lm2:38862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38862) · [tinyspline.h:1645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1645) · [Адаптер LMX: math.lm2:38862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38862)
+Источник: [tinyspline.h:1604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1604) · [Адаптер LMX: math.lm2:39003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39003) · [tinyspline.h:1645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1645) · [Адаптер LMX: math.lm2:39003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39003)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1037,7 +1037,7 @@ tsError TINYSPLINE_API ts_bspline_is_closed ( const tsBSpline * spline , tsReal 
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_is_closed`](../math.lm2#L38477):**
+**Форма вызова [`ts_bspline_is_closed`](../math.lm2#L38628):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_is_closed(input_spline input_epsilon input_closed input_status)
@@ -1045,7 +1045,7 @@ math\spline\tinyspline\ts_bspline_is_closed(input_spline input_epsilon input_clo
 
 **Реализация C:** [tinyspline.c:1493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1493)
 
-Источник: [tinyspline.h:1898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1898) · [Адаптер LMX: math.lm2:38463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38463) · [tinyspline.h:1917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1917) · [Адаптер LMX: math.lm2:38463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38463)
+Источник: [tinyspline.h:1898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1898) · [Адаптер LMX: math.lm2:38614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38614) · [tinyspline.h:1917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1917) · [Адаптер LMX: math.lm2:38614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38614)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1073,7 +1073,7 @@ tsError TINYSPLINE_API ts_bspline_knot_at ( const tsBSpline * spline , size_t in
 **Результат:** TS_SUCCESS Об успехе.
 TS_INDEX_ERROR Если `index` находится вне диапазона.
 
-**Форма вызова [`ts_bspline_knot_at`](../math.lm2#L38388):**
+**Форма вызова [`ts_bspline_knot_at`](../math.lm2#L38539):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_knot_at(input_spline input_index input_knot input_status)
@@ -1081,7 +1081,7 @@ math\spline\tinyspline\ts_bspline_knot_at(input_spline input_index input_knot in
 
 **Реализация C:** [tinyspline.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-294)
 
-Источник: [tinyspline.h:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-960) · [Адаптер LMX: math.lm2:38375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38375) · [tinyspline.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-977) · [Адаптер LMX: math.lm2:38375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38375)
+Источник: [tinyspline.h:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-960) · [Адаптер LMX: math.lm2:38526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38526) · [tinyspline.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-977) · [Адаптер LMX: math.lm2:38526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38526)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1108,7 +1108,7 @@ tsError TINYSPLINE_API ts_bspline_knots ( const tsBSpline * spline , tsReal * * 
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_knots`](../math.lm2#L38266):**
+**Форма вызова [`ts_bspline_knots`](../math.lm2#L38418):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_knots(input_spline input_knots input_status)
@@ -1116,7 +1116,7 @@ math\spline\tinyspline\ts_bspline_knots(input_spline input_knots input_status)
 
 **Реализация C:** [tinyspline.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-282)
 
-Источник: [tinyspline.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-940) · [Адаптер LMX: math.lm2:38254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38254) · [tinyspline.h:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-956) · [Адаптер LMX: math.lm2:38254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38254)
+Источник: [tinyspline.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-940) · [Адаптер LMX: math.lm2:38406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38406) · [tinyspline.h:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-956) · [Адаптер LMX: math.lm2:38406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38406)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1140,7 +1140,7 @@ const tsReal TINYSPLINE_API * ts_bspline_knots_ptr ( const tsBSpline * spline )
 
 **Результат:** pointer на вектор узла `spline.`
 
-**Форма вызова [`ts_bspline_knots_ptr`](../math.lm2#L39169):**
+**Форма вызова [`ts_bspline_knots_ptr`](../math.lm2#L39299):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_knots_ptr(input_spline)
@@ -1148,7 +1148,7 @@ math\spline\tinyspline\ts_bspline_knots_ptr(input_spline)
 
 **Реализация C:** [tinyspline.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-276)
 
-Источник: [tinyspline.h:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-922) · [Адаптер LMX: math.lm2:39150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39150) · [tinyspline.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-938) · [Адаптер LMX: math.lm2:39150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39150)
+Источник: [tinyspline.h:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-922) · [Адаптер LMX: math.lm2:39280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39280) · [tinyspline.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-938) · [Адаптер LMX: math.lm2:39280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39280)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1172,7 +1172,7 @@ size_t TINYSPLINE_API ts_bspline_len_control_points ( const tsBSpline * spline )
 
 **Результат:** Длина array контрольных точек `spline.`.
 
-**Форма вызова [`ts_bspline_len_control_points`](../math.lm2#L39195):**
+**Форма вызова [`ts_bspline_len_control_points`](../math.lm2#L39325):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_len_control_points(input_spline)
@@ -1180,7 +1180,7 @@ math\spline\tinyspline\ts_bspline_len_control_points(input_spline)
 
 **Реализация C:** [tinyspline.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-183)
 
-Источник: [tinyspline.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-755) · [Адаптер LMX: math.lm2:39173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39173) · [tinyspline.h:764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-764) · [Адаптер LMX: math.lm2:39173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39173)
+Источник: [tinyspline.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-755) · [Адаптер LMX: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39303) · [tinyspline.h:764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-764) · [Адаптер LMX: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39303)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1218,7 +1218,7 @@ TS_KNOTS_DECR Если вектор узла уменьшается.
 TS_MULTIPLICITY Если имеется узел кратностью больше порядка.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_load`](../math.lm2#L38070):**
+**Форма вызова [`ts_bspline_load`](../math.lm2#L38226):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_load(input_path input_spline input_status)
@@ -1226,7 +1226,7 @@ math\spline\tinyspline\ts_bspline_load(input_path input_spline input_status)
 
 **Реализация C:** [tinyspline.c:3112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3112)
 
-Источник: [tinyspline.h:2597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2597) · [Адаптер LMX: math.lm2:38054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38054) · [tinyspline.h:2629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2629) · [Адаптер LMX: math.lm2:38054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38054)
+Источник: [tinyspline.h:2597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2597) · [Адаптер LMX: math.lm2:38210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38210) · [tinyspline.h:2629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2629) · [Адаптер LMX: math.lm2:38210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38210)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1257,7 +1257,7 @@ tsError TINYSPLINE_API ts_bspline_morph ( const tsBSpline * origin , const tsBSp
 Об успехе.
 TS_MALLOC Если не удалось выделить memory.
 
-**Форма вызова [`ts_bspline_morph`](../math.lm2#L38143):**
+**Форма вызова [`ts_bspline_morph`](../math.lm2#L38295):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_morph(input_origin input_target input_t input_epsilon input_out input_status)
@@ -1281,7 +1281,7 @@ ts_bspline_morph(&origin, &target, t, ..., &morph, ...); ts_bspline_free(&morph)
 
 **Реализация C:** [tinyspline.c:2730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2730)
 
-Источник: [tinyspline.h:2461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2461) · [Адаптер LMX: math.lm2:38120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38120) · [tinyspline.h:2504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2504) · [Адаптер LMX: math.lm2:38120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38120)
+Источник: [tinyspline.h:2461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2461) · [Адаптер LMX: math.lm2:38274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38274) · [tinyspline.h:2504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2504) · [Адаптер LMX: math.lm2:38274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38274)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1304,7 +1304,7 @@ void TINYSPLINE_API ts_bspline_move ( tsBSpline * src , tsBSpline * dest )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_bspline_move`](../math.lm2#L39368):**
+**Форма вызова [`ts_bspline_move`](../math.lm2#L39497):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_move(input_src input_dest)
@@ -1312,7 +1312,7 @@ math\spline\tinyspline\ts_bspline_move(input_src input_dest)
 
 **Реализация C:** [tinyspline.c:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-559)
 
-Источник: [tinyspline.h:1202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1202) · [Адаптер LMX: math.lm2:39359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39359) · [tinyspline.h:1214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1214) · [Адаптер LMX: math.lm2:39359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39359)
+Источник: [tinyspline.h:1202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1202) · [Адаптер LMX: math.lm2:39489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39489) · [tinyspline.h:1214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1214) · [Адаптер LMX: math.lm2:39489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39489)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1348,7 +1348,7 @@ TS_NUM_KNOTS
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_new`](../math.lm2#L39124):**
+**Форма вызова [`ts_bspline_new`](../math.lm2#L39254):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_new(input_num_control_points input_dimension input_degree input_type input_spline input_status)
@@ -1356,7 +1356,7 @@ math\spline\tinyspline\ts_bspline_new(input_num_control_points input_dimension i
 
 **Реализация C:** [tinyspline.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-459)
 
-Источник: [tinyspline.h:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1098) · [Адаптер LMX: math.lm2:39105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39105) · [tinyspline.h:1126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1126) · [Адаптер LMX: math.lm2:39105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39105)
+Источник: [tinyspline.h:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1098) · [Адаптер LMX: math.lm2:39237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39237) · [tinyspline.h:1126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1126) · [Адаптер LMX: math.lm2:39237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39237)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1432,7 +1432,7 @@ size_t TINYSPLINE_API ts_bspline_num_control_points ( const tsBSpline * spline )
 
 **Результат:** Количество точек управления `spline.`
 
-**Форма вызова [`ts_bspline_num_control_points`](../math.lm2#L39202):**
+**Форма вызова [`ts_bspline_num_control_points`](../math.lm2#L39332):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_num_control_points(input_spline)
@@ -1440,7 +1440,7 @@ math\spline\tinyspline\ts_bspline_num_control_points(input_spline)
 
 **Реализация C:** [tinyspline.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-190)
 
-Источник: [tinyspline.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-766) · [Адаптер LMX: math.lm2:39173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39173) · [tinyspline.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-775) · [Адаптер LMX: math.lm2:39173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39173)
+Источник: [tinyspline.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-766) · [Адаптер LMX: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39303) · [tinyspline.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-775) · [Адаптер LMX: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39303)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1464,7 +1464,7 @@ size_t TINYSPLINE_API ts_bspline_num_knots ( const tsBSpline * spline )
 
 **Результат:** Количество узлов `spline.`
 
-**Форма вызова [`ts_bspline_num_knots`](../math.lm2#L39209):**
+**Форма вызова [`ts_bspline_num_knots`](../math.lm2#L39339):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_num_knots(input_spline)
@@ -1484,7 +1484,7 @@ int: atLeast16 := measured >= 16
 
 **Реализация C:** [tinyspline.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-264)
 
-Источник: [tinyspline.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-899) · [Адаптер LMX: math.lm2:39173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39173) · [tinyspline.h:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-908) · [Адаптер LMX: math.lm2:39173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39173)
+Источник: [tinyspline.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-899) · [Адаптер LMX: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39303) · [tinyspline.h:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-908) · [Адаптер LMX: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39303)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1508,7 +1508,7 @@ size_t TINYSPLINE_API ts_bspline_order ( const tsBSpline * spline )
 
 **Результат:** Заказ `spline.`
 
-**Форма вызова [`ts_bspline_order`](../math.lm2#L39216):**
+**Форма вызова [`ts_bspline_order`](../math.lm2#L39346):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_order(input_spline)
@@ -1528,7 +1528,7 @@ int: matches := observed = expected
 
 **Реализация C:** [tinyspline.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-171)
 
-Источник: [tinyspline.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-731) · [Адаптер LMX: math.lm2:39173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39173) · [tinyspline.h:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-740) · [Адаптер LMX: math.lm2:39173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39173)
+Источник: [tinyspline.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-731) · [Адаптер LMX: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39303) · [tinyspline.h:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-740) · [Адаптер LMX: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39303)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1565,7 +1565,7 @@ TS_KNOTS_DECR Если вектор узла уменьшается.
 TS_MULTIPLICITY Если имеется узел кратностью больше порядка.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_parse_json`](../math.lm2#L38050):**
+**Форма вызова [`ts_bspline_parse_json`](../math.lm2#L38206):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_parse_json(input_json input_spline input_status)
@@ -1573,7 +1573,7 @@ math\spline\tinyspline\ts_bspline_parse_json(input_json input_spline input_statu
 
 **Реализация C:** [tinyspline.c:3074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3074)
 
-Источник: [tinyspline.h:2542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2542) · [Адаптер LMX: math.lm2:38034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38034) · [tinyspline.h:2572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2572) · [Адаптер LMX: math.lm2:38034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38034)
+Источник: [tinyspline.h:2542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2542) · [Адаптер LMX: math.lm2:38190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38190) · [tinyspline.h:2572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2572) · [Адаптер LMX: math.lm2:38190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38190)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1602,7 +1602,7 @@ tsError TINYSPLINE_API ts_bspline_sample ( const tsBSpline * spline , size_t num
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_sample`](../math.lm2#L38355):**
+**Форма вызова [`ts_bspline_sample`](../math.lm2#L38506):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_sample(input_spline input_num input_points input_actual_num input_status)
@@ -1619,7 +1619,7 @@ math\spline\tinyspline\ts_bspline_sample(input_spline input_num input_points inp
 
 **Реализация C:** [tinyspline.c:1393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1393)
 
-Источник: [tinyspline.h:1783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1783) · [Адаптер LMX: math.lm2:38338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38338) · [tinyspline.h:1811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1811) · [Адаптер LMX: math.lm2:38338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38338)
+Источник: [tinyspline.h:1783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1783) · [Адаптер LMX: math.lm2:38489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38489) · [tinyspline.h:1811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1811) · [Адаптер LMX: math.lm2:38489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38489)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1648,7 +1648,7 @@ TS_IO_ERROR Если при сохранении произошла ошибка
 TS_MALLOC
 Если не удалось выделить memory.
 
-**Форма вызова [`ts_bspline_save`](../math.lm2#L38087):**
+**Форма вызова [`ts_bspline_save`](../math.lm2#L38243):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_save(input_spline input_path input_status)
@@ -1656,7 +1656,7 @@ math\spline\tinyspline\ts_bspline_save(input_spline input_path input_status)
 
 **Реализация C:** [tinyspline.c:3096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3096)
 
-Источник: [tinyspline.h:2576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2576) · [Адаптер LMX: math.lm2:38075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38075) · [tinyspline.h:2593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2593) · [Адаптер LMX: math.lm2:38075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38075)
+Источник: [tinyspline.h:2576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2576) · [Адаптер LMX: math.lm2:38231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38231) · [tinyspline.h:2593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2593) · [Адаптер LMX: math.lm2:38231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38231)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1684,7 +1684,7 @@ tsError TINYSPLINE_API ts_bspline_set_control_point_at ( tsBSpline * spline , si
 **Результат:** TS_SUCCESS Об успехе.
 TS_INDEX_ERROR Если `index` находится вне диапазона.
 
-**Форма вызова [`ts_bspline_set_control_point_at`](../math.lm2#L38982):**
+**Форма вызова [`ts_bspline_set_control_point_at`](../math.lm2#L39120):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_set_control_point_at(input_spline input_index input_ctrlp input_status)
@@ -1701,7 +1701,7 @@ ctrlp имеет длину ::ts_bspline_dimension.
 
 **Реализация C:** [tinyspline.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-247)
 
-Источник: [tinyspline.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-874) · [Адаптер LMX: math.lm2:38969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38969) · [tinyspline.h:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-894) · [Адаптер LMX: math.lm2:38969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38969)
+Источник: [tinyspline.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-874) · [Адаптер LMX: math.lm2:39107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39107) · [tinyspline.h:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-894) · [Адаптер LMX: math.lm2:39107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39107)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1727,7 +1727,7 @@ tsError TINYSPLINE_API ts_bspline_set_control_points ( tsBSpline * spline , cons
 
 **Результат:** TS_SUCCESS Об успехе.
 
-**Форма вызова [`ts_bspline_set_control_points`](../math.lm2#L38948):**
+**Форма вызова [`ts_bspline_set_control_points`](../math.lm2#L39086):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_set_control_points(input_spline input_ctrlp input_status)
@@ -1744,7 +1744,7 @@ ctrlp имеет длину ::ts_bspline_len_control_points.
 
 **Реализация C:** [tinyspline.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-237)
 
-Источник: [tinyspline.h:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-855) · [Адаптер LMX: math.lm2:38937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38937) · [tinyspline.h:870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-870) · [Адаптер LMX: math.lm2:38937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38937)
+Источник: [tinyspline.h:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-855) · [Адаптер LMX: math.lm2:39075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39075) · [tinyspline.h:870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-870) · [Адаптер LMX: math.lm2:39075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39075)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1774,7 +1774,7 @@ TS_INDEX_ERROR Если `index` находится вне диапазона.
 TS_KNOTS_DECR Если установка узла `index` приводит к уменьшению вектора узла.
 TS_MULTIPLICITY Если установка узла по адресу `index` приводит к получению вектора узла, содержащего
 
-**Форма вызова [`ts_bspline_set_knot_at`](../math.lm2#L39002):**
+**Форма вызова [`ts_bspline_set_knot_at`](../math.lm2#L39140):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_set_knot_at(input_spline input_index input_knot input_status)
@@ -1789,7 +1789,7 @@ math\spline\tinyspline\ts_bspline_set_knot_at(input_spline input_index input_kno
 
 **Реализация C:** [tinyspline.c:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-368)
 
-Источник: [tinyspline.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1039) · [Адаптер LMX: math.lm2:38987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38987) · [tinyspline.h:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1061) · [Адаптер LMX: math.lm2:38987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38987)
+Источник: [tinyspline.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1039) · [Адаптер LMX: math.lm2:39125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39125) · [tinyspline.h:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1061) · [Адаптер LMX: math.lm2:39125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39125)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1817,7 +1817,7 @@ tsError TINYSPLINE_API ts_bspline_set_knots ( tsBSpline * spline , const tsReal 
 TS_KNOTS_DECR Если вектор узла уменьшается.
 TS_MULTIPLICITY Если есть узел с кратностью > заказывайте
 
-**Форма вызова [`ts_bspline_set_knots`](../math.lm2#L38964):**
+**Форма вызова [`ts_bspline_set_knots`](../math.lm2#L39102):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_set_knots(input_spline input_knots input_status)
@@ -1834,7 +1834,7 @@ math\spline\tinyspline\ts_bspline_set_knots(input_spline input_knots input_statu
 
 **Реализация C:** [tinyspline.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-303)
 
-Источник: [tinyspline.h:982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-982) · [Адаптер LMX: math.lm2:38952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38952) · [tinyspline.h:1001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1001) · [Адаптер LMX: math.lm2:38952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38952)
+Источник: [tinyspline.h:982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-982) · [Адаптер LMX: math.lm2:39090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39090) · [tinyspline.h:1001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1001) · [Адаптер LMX: math.lm2:39090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39090)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1906,7 +1906,7 @@ size_t TINYSPLINE_API ts_bspline_sof_control_points ( const tsBSpline * spline )
 
 **Результат:** Размер array контрольных точек `spline.`.
 
-**Форма вызова [`ts_bspline_sof_control_points`](../math.lm2#L39224):**
+**Форма вызова [`ts_bspline_sof_control_points`](../math.lm2#L39354):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_sof_control_points(input_spline)
@@ -1914,7 +1914,7 @@ math\spline\tinyspline\ts_bspline_sof_control_points(input_spline)
 
 **Реализация C:** [tinyspline.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-196)
 
-Источник: [tinyspline.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-777) · [Адаптер LMX: math.lm2:39173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39173) · [tinyspline.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-787) · [Адаптер LMX: math.lm2:39173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39173)
+Источник: [tinyspline.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-777) · [Адаптер LMX: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39303) · [tinyspline.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-787) · [Адаптер LMX: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39303)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1938,7 +1938,7 @@ size_t TINYSPLINE_API ts_bspline_sof_knots ( const tsBSpline * spline )
 
 **Результат:** TS_SUCCESS Размер узла array `spline.`
 
-**Форма вызова [`ts_bspline_sof_knots`](../math.lm2#L39232):**
+**Форма вызова [`ts_bspline_sof_knots`](../math.lm2#L39362):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_sof_knots(input_spline)
@@ -1946,7 +1946,7 @@ math\spline\tinyspline\ts_bspline_sof_knots(input_spline)
 
 **Реализация C:** [tinyspline.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-270)
 
-Источник: [tinyspline.h:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-910) · [Адаптер LMX: math.lm2:39173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39173) · [tinyspline.h:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-920) · [Адаптер LMX: math.lm2:39173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39173)
+Источник: [tinyspline.h:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-910) · [Адаптер LMX: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39303) · [tinyspline.h:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-920) · [Адаптер LMX: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39303)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1977,7 +1977,7 @@ TS_U_UNDEFINED Если `spline` не определен в `knot.`
 TS_MALLOC
 Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_split`](../math.lm2#L38500):**
+**Форма вызова [`ts_bspline_split`](../math.lm2#L38651):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_split(input_spline input_knot input_split input_k input_status)
@@ -1985,7 +1985,7 @@ math\spline\tinyspline\ts_bspline_split(input_spline input_knot input_split inpu
 
 **Реализация C:** [tinyspline.c:2239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2239)
 
-Источник: [tinyspline.h:2270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2270) · [Адаптер LMX: math.lm2:38482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38482) · [tinyspline.h:2294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2294) · [Адаптер LMX: math.lm2:38482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38482)
+Источник: [tinyspline.h:2270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2270) · [Адаптер LMX: math.lm2:38633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38633) · [tinyspline.h:2294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2294) · [Адаптер LMX: math.lm2:38633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38633)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2018,7 +2018,7 @@ TS_NO_RESULT
 TS_MALLOC
 Если memory allocation не удалось.
 
-**Форма вызова [`ts_bspline_sub_spline`](../math.lm2#L38622):**
+**Форма вызова [`ts_bspline_sub_spline`](../math.lm2#L38771):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_sub_spline(input_spline input_knot0 input_knot1 input_sub input_status)
@@ -2026,7 +2026,7 @@ math\spline\tinyspline\ts_bspline_sub_spline(input_spline input_knot0 input_knot
 
 **Реализация C:** [tinyspline.c:1743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1743)
 
-Источник: [tinyspline.h:2043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2043) · [Адаптер LMX: math.lm2:38602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38602) · [tinyspline.h:2072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2072) · [Адаптер LMX: math.lm2:38602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38602)
+Источник: [tinyspline.h:2043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2043) · [Адаптер LMX: math.lm2:38752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38752) · [tinyspline.h:2072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2072) · [Адаптер LMX: math.lm2:38752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38752)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2054,7 +2054,7 @@ tsError TINYSPLINE_API ts_bspline_tension ( const tsBSpline * spline , tsReal be
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_tension`](../math.lm2#L38520):**
+**Форма вызова [`ts_bspline_tension`](../math.lm2#L38671):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_tension(input_spline input_beta input_out input_status)
@@ -2080,7 +2080,7 @@ author = {Холтен, Дэнни}, журнал = {IEEE Транзакции �
 
 **Реализация C:** [tinyspline.c:2273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2273)
 
-Источник: [tinyspline.h:2300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2300) · [Адаптер LMX: math.lm2:38505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38505) · [tinyspline.h:2363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2363) · [Адаптер LMX: math.lm2:38505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38505)
+Источник: [tinyspline.h:2300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2300) · [Адаптер LMX: math.lm2:38656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38656) · [tinyspline.h:2363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2363) · [Адаптер LMX: math.lm2:38656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38656)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2107,7 +2107,7 @@ tsError TINYSPLINE_API ts_bspline_to_beziers ( const tsBSpline * spline , tsBSpl
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_to_beziers`](../math.lm2#L38284):**
+**Форма вызова [`ts_bspline_to_beziers`](../math.lm2#L38436):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_to_beziers(input_spline input_beziers input_status)
@@ -2115,7 +2115,7 @@ math\spline\tinyspline\ts_bspline_to_beziers(input_spline input_beziers input_st
 
 **Реализация C:** [tinyspline.c:2306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2306)
 
-Источник: [tinyspline.h:2368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2368) · [Адаптер LMX: math.lm2:38271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38271) · [tinyspline.h:2386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2386) · [Адаптер LMX: math.lm2:38271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38271)
+Источник: [tinyspline.h:2368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2368) · [Адаптер LMX: math.lm2:38423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38423) · [tinyspline.h:2386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2386) · [Адаптер LMX: math.lm2:38423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38423)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2142,7 +2142,7 @@ tsError TINYSPLINE_API ts_bspline_to_json ( const tsBSpline * spline , char * * 
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_bspline_to_json`](../math.lm2#L38233):**
+**Форма вызова [`ts_bspline_to_json`](../math.lm2#L38385):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_to_json(input_spline input_json input_status)
@@ -2150,7 +2150,7 @@ math\spline\tinyspline\ts_bspline_to_json(input_spline input_json input_status)
 
 **Реализация C:** [tinyspline.c:3058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3058)
 
-Источник: [tinyspline.h:2522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2522) · [Адаптер LMX: math.lm2:38222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38222) · [tinyspline.h:2538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2538) · [Адаптер LMX: math.lm2:38222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38222)
+Источник: [tinyspline.h:2522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2522) · [Адаптер LMX: math.lm2:38374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38374) · [tinyspline.h:2538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2538) · [Адаптер LMX: math.lm2:38374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38374)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2174,7 +2174,7 @@ void TINYSPLINE_API ts_bspline_uniform_knot_seq ( const tsBSpline * spline , siz
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_bspline_uniform_knot_seq`](../math.lm2#L38370):**
+**Форма вызова [`ts_bspline_uniform_knot_seq`](../math.lm2#L38521):**
 
 ```lm2
 math\spline\tinyspline\ts_bspline_uniform_knot_seq(input_spline input_num input_knots)
@@ -2182,7 +2182,7 @@ math\spline\tinyspline\ts_bspline_uniform_knot_seq(input_spline input_num input_
 
 **Реализация C:** [tinyspline.c:1876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1876)
 
-Источник: [tinyspline.h:2078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2078) · [Адаптер LMX: math.lm2:38360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38360) · [tinyspline.h:2090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2090) · [Адаптер LMX: math.lm2:38360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38360)
+Источник: [tinyspline.h:2078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2078) · [Адаптер LMX: math.lm2:38511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38511) · [tinyspline.h:2090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2090) · [Адаптер LMX: math.lm2:38511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38511)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2212,7 +2212,7 @@ tsError TINYSPLINE_API ts_chord_lengths_equidistant_knot_seq ( const tsReal * kn
 **Результат:** TS_SUCCESS Об успехе.
 TS_NO_RESULT Если `num` — `0.`
 
-**Форма вызова [`ts_chord_lengths_equidistant_knot_seq`](../math.lm2#L38780):**
+**Форма вызова [`ts_chord_lengths_equidistant_knot_seq`](../math.lm2#L38923):**
 
 ```lm2
 math\spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(input_knots input_lengths input_num input_num_knot_seq input_knot_seq input_status)
@@ -2229,7 +2229,7 @@ math\spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(input_knots input_l
 
 **Реализация C:** [tinyspline.c:3418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3418)
 
-Источник: [tinyspline.h:3016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3016) · [Адаптер LMX: math.lm2:38761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38761) · [tinyspline.h:3043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3043) · [Адаптер LMX: math.lm2:38761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38761)
+Источник: [tinyspline.h:3016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3016) · [Адаптер LMX: math.lm2:38906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38906) · [tinyspline.h:3043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3043) · [Адаптер LMX: math.lm2:38906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38906)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2262,7 +2262,7 @@ TS_SUCCESS
 При успехе.
 TS_NO_RESULT Если `num` — `0.`
 
-**Форма вызова [`ts_chord_lengths_length_to_knot`](../math.lm2#L38805):**
+**Форма вызова [`ts_chord_lengths_length_to_knot`](../math.lm2#L38947):**
 
 ```lm2
 math\spline\tinyspline\ts_chord_lengths_length_to_knot(input_knots input_lengths input_num input_len input_knot input_status)
@@ -2281,7 +2281,7 @@ math\spline\tinyspline\ts_chord_lengths_length_to_knot(input_knots input_lengths
 
 **Реализация C:** [tinyspline.c:3336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3336)
 
-Источник: [tinyspline.h:2935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2935) · [Адаптер LMX: math.lm2:38785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38785) · [tinyspline.h:2972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2972) · [Адаптер LMX: math.lm2:38785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38785)
+Источник: [tinyspline.h:2935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2935) · [Адаптер LMX: math.lm2:38928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38928) · [tinyspline.h:2972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2972) · [Адаптер LMX: math.lm2:38928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38928)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2311,7 +2311,7 @@ tsError TINYSPLINE_API ts_chord_lengths_t_to_knot ( const tsReal * knots , const
 **Результат:** TS_SUCCESS Об успехе.
 TS_NO_RESULT Если `num` — `0.`
 
-**Форма вызова [`ts_chord_lengths_t_to_knot`](../math.lm2#L38830):**
+**Форма вызова [`ts_chord_lengths_t_to_knot`](../math.lm2#L38971):**
 
 ```lm2
 math\spline\tinyspline\ts_chord_lengths_t_to_knot(input_knots input_lengths input_num input_t input_knot input_status)
@@ -2328,7 +2328,7 @@ math\spline\tinyspline\ts_chord_lengths_t_to_knot(input_knots input_lengths inpu
 
 **Реализация C:** [tinyspline.c:3399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3399)
 
-Источник: [tinyspline.h:2979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2979) · [Адаптер LMX: math.lm2:38809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38809) · [tinyspline.h:3009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3009) · [Адаптер LMX: math.lm2:38809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38809)
+Источник: [tinyspline.h:2979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2979) · [Адаптер LMX: math.lm2:38951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38951) · [tinyspline.h:3009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3009) · [Адаптер LMX: math.lm2:38951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38951)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2355,7 +2355,7 @@ tsError TINYSPLINE_API ts_deboornet_copy ( const tsDeBoorNet * src , tsDeBoorNet
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_deboornet_copy`](../math.lm2#L38671):**
+**Форма вызова [`ts_deboornet_copy`](../math.lm2#L38820):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_copy(input_src input_dest input_status)
@@ -2370,7 +2370,7 @@ math\spline\tinyspline\ts_deboornet_copy(input_src input_dest input_status)
 
 **Реализация C:** [tinyspline.c:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-737)
 
-Источник: [tinyspline.h:1543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1543) · [Адаптер LMX: math.lm2:38660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38660) · [tinyspline.h:1562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1562) · [Адаптер LMX: math.lm2:38660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38660)
+Источник: [tinyspline.h:1543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1543) · [Адаптер LMX: math.lm2:38809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38809) · [tinyspline.h:1562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1562) · [Адаптер LMX: math.lm2:38809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38809)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2394,7 +2394,7 @@ size_t TINYSPLINE_API ts_deboornet_dimension ( const tsDeBoorNet * net )
 
 **Результат:** Размерность `net` (>= 1).
 
-**Форма вызова [`ts_deboornet_dimension`](../math.lm2#L39269):**
+**Форма вызова [`ts_deboornet_dimension`](../math.lm2#L39399):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_dimension(input_net)
@@ -2402,7 +2402,7 @@ math\spline\tinyspline\ts_deboornet_dimension(input_net)
 
 **Реализация C:** [tinyspline.c:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-606)
 
-Источник: [tinyspline.h:1356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1356) · [Адаптер LMX: math.lm2:39261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39261) · [tinyspline.h:1368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1368) · [Адаптер LMX: math.lm2:39261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39261)
+Источник: [tinyspline.h:1356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1356) · [Адаптер LMX: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39391) · [tinyspline.h:1368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1368) · [Адаптер LMX: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39391)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2424,7 +2424,7 @@ void TINYSPLINE_API ts_deboornet_free ( tsDeBoorNet * net )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_deboornet_free`](../math.lm2#L39378):**
+**Форма вызова [`ts_deboornet_free`](../math.lm2#L39507):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_free(input_net)
@@ -2432,7 +2432,7 @@ math\spline\tinyspline\ts_deboornet_free(input_net)
 
 **Реализация C:** [tinyspline.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-730)
 
-Источник: [tinyspline.h:1581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1581) · [Адаптер LMX: math.lm2:39373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39373) · [tinyspline.h:1589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1589) · [Адаптер LMX: math.lm2:39373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39373)
+Источник: [tinyspline.h:1581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1581) · [Адаптер LMX: math.lm2:39502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39502) · [tinyspline.h:1589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1589) · [Адаптер LMX: math.lm2:39502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39502)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2456,7 +2456,7 @@ size_t TINYSPLINE_API ts_deboornet_index ( const tsDeBoorNet * net )
 
 **Результат:** index [u_k, u_k+1) , где `u` является узлом `net.`.
 
-**Форма вызова [`ts_deboornet_index`](../math.lm2#L39276):**
+**Форма вызова [`ts_deboornet_index`](../math.lm2#L39406):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_index(input_net)
@@ -2464,7 +2464,7 @@ math\spline\tinyspline\ts_deboornet_index(input_net)
 
 **Реализация C:** [tinyspline.c:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-588)
 
-Источник: [tinyspline.h:1321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1321) · [Адаптер LMX: math.lm2:39261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39261) · [tinyspline.h:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1330) · [Адаптер LMX: math.lm2:39261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39261)
+Источник: [tinyspline.h:1321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1321) · [Адаптер LMX: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39391) · [tinyspline.h:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1330) · [Адаптер LMX: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39391)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2486,7 +2486,7 @@ tsDeBoorNet TINYSPLINE_API ts_deboornet_init ( void )
 
 **Результат:** Новая сеть, данные которой указывают на NULL.
 
-**Форма вызова [`ts_deboornet_init`](../math.lm2#L39145):**
+**Форма вызова [`ts_deboornet_init`](../math.lm2#L39275):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_init()
@@ -2494,7 +2494,7 @@ math\spline\tinyspline\ts_deboornet_init()
 
 **Реализация C:** [tinyspline.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-693)
 
-Источник: [tinyspline.h:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1534) · [Адаптер LMX: math.lm2:39138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39138) · [tinyspline.h:1541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1541) · [Адаптер LMX: math.lm2:39138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39138)
+Источник: [tinyspline.h:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1534) · [Адаптер LMX: math.lm2:39268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39268) · [tinyspline.h:1541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1541) · [Адаптер LMX: math.lm2:39268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39268)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2518,7 +2518,7 @@ tsReal TINYSPLINE_API ts_deboornet_knot ( const tsDeBoorNet * net )
 
 **Результат:** Узел `net.`
 
-**Форма вызова [`ts_deboornet_knot`](../math.lm2#L39345):**
+**Форма вызова [`ts_deboornet_knot`](../math.lm2#L39475):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_knot(input_net)
@@ -2526,7 +2526,7 @@ math\spline\tinyspline\ts_deboornet_knot(input_net)
 
 **Реализация C:** [tinyspline.c:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-582)
 
-Источник: [tinyspline.h:1310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1310) · [Адаптер LMX: math.lm2:39338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39338) · [tinyspline.h:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1319) · [Адаптер LMX: math.lm2:39338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39338)
+Источник: [tinyspline.h:1310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1310) · [Адаптер LMX: math.lm2:39468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39468) · [tinyspline.h:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1319) · [Адаптер LMX: math.lm2:39468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39468)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2550,7 +2550,7 @@ size_t TINYSPLINE_API ts_deboornet_len_points ( const tsDeBoorNet * net )
 
 **Результат:** Длина array точек `net.`
 
-**Форма вызова [`ts_deboornet_len_points`](../math.lm2#L39283):**
+**Форма вызова [`ts_deboornet_len_points`](../math.lm2#L39413):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_len_points(input_net)
@@ -2570,7 +2570,7 @@ int: atLeast16 := measured >= 16
 
 **Реализация C:** [tinyspline.c:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-612)
 
-Источник: [tinyspline.h:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1370) · [Адаптер LMX: math.lm2:39261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39261) · [tinyspline.h:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1379) · [Адаптер LMX: math.lm2:39261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39261)
+Источник: [tinyspline.h:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1370) · [Адаптер LMX: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39391) · [tinyspline.h:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1379) · [Адаптер LMX: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39391)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2594,7 +2594,7 @@ size_t TINYSPLINE_API ts_deboornet_len_result ( const tsDeBoorNet * net )
 
 **Результат:** Длина результирующего array `net.`
 
-**Форма вызова [`ts_deboornet_len_result`](../math.lm2#L39290):**
+**Форма вызова [`ts_deboornet_len_result`](../math.lm2#L39420):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_len_result(input_net)
@@ -2614,7 +2614,7 @@ int: atLeast16 := measured >= 16
 
 **Реализация C:** [tinyspline.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-649)
 
-Источник: [tinyspline.h:1440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1440) · [Адаптер LMX: math.lm2:39261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39261) · [tinyspline.h:1449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1449) · [Адаптер LMX: math.lm2:39261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39261)
+Источник: [tinyspline.h:1440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1440) · [Адаптер LMX: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39391) · [tinyspline.h:1449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1449) · [Адаптер LMX: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39391)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2637,7 +2637,7 @@ void TINYSPLINE_API ts_deboornet_move ( tsDeBoorNet * src , tsDeBoorNet * dest )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_deboornet_move`](../math.lm2#L39391):**
+**Форма вызова [`ts_deboornet_move`](../math.lm2#L39519):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_move(input_src input_dest)
@@ -2645,7 +2645,7 @@ math\spline\tinyspline\ts_deboornet_move(input_src input_dest)
 
 **Реализация C:** [tinyspline.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-752)
 
-Источник: [tinyspline.h:1566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1566) · [Адаптер LMX: math.lm2:39382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39382) · [tinyspline.h:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1578) · [Адаптер LMX: math.lm2:39382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39382)
+Источник: [tinyspline.h:1566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1566) · [Адаптер LMX: math.lm2:39511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39511) · [tinyspline.h:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1578) · [Адаптер LMX: math.lm2:39511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39511)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2669,7 +2669,7 @@ size_t TINYSPLINE_API ts_deboornet_multiplicity ( const tsDeBoorNet * net )
 
 **Результат:** Кратность узла `net.`
 
-**Форма вызова [`ts_deboornet_multiplicity`](../math.lm2#L39297):**
+**Форма вызова [`ts_deboornet_multiplicity`](../math.lm2#L39427):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_multiplicity(input_net)
@@ -2677,7 +2677,7 @@ math\spline\tinyspline\ts_deboornet_multiplicity(input_net)
 
 **Реализация C:** [tinyspline.c:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-594)
 
-Источник: [tinyspline.h:1332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1332) · [Адаптер LMX: math.lm2:39261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39261) · [tinyspline.h:1341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1341) · [Адаптер LMX: math.lm2:39261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39261)
+Источник: [tinyspline.h:1332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1332) · [Адаптер LMX: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39391) · [tinyspline.h:1341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1341) · [Адаптер LMX: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39391)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2701,7 +2701,7 @@ size_t TINYSPLINE_API ts_deboornet_num_insertions ( const tsDeBoorNet * net )
 
 **Результат:** Число вставок, необходимых для оценки узла сети \p.
 
-**Форма вызова [`ts_deboornet_num_insertions`](../math.lm2#L39304):**
+**Форма вызова [`ts_deboornet_num_insertions`](../math.lm2#L39434):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_num_insertions(input_net)
@@ -2709,7 +2709,7 @@ math\spline\tinyspline\ts_deboornet_num_insertions(input_net)
 
 **Реализация C:** [tinyspline.c:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-600)
 
-Источник: [tinyspline.h:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1343) · [Адаптер LMX: math.lm2:39261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39261) · [tinyspline.h:1354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1354) · [Адаптер LMX: math.lm2:39261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39261)
+Источник: [tinyspline.h:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1343) · [Адаптер LMX: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39391) · [tinyspline.h:1354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1354) · [Адаптер LMX: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39391)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2733,7 +2733,7 @@ size_t TINYSPLINE_API ts_deboornet_num_points ( const tsDeBoorNet * net )
 
 **Результат:** Количество баллов `net.`
 
-**Форма вызова [`ts_deboornet_num_points`](../math.lm2#L39311):**
+**Форма вызова [`ts_deboornet_num_points`](../math.lm2#L39441):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_num_points(input_net)
@@ -2741,7 +2741,7 @@ math\spline\tinyspline\ts_deboornet_num_points(input_net)
 
 **Реализация C:** [tinyspline.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-619)
 
-Источник: [tinyspline.h:1381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1381) · [Адаптер LMX: math.lm2:39261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39261) · [tinyspline.h:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1390) · [Адаптер LMX: math.lm2:39261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39261)
+Источник: [tinyspline.h:1381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1381) · [Адаптер LMX: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39391) · [tinyspline.h:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1390) · [Адаптер LMX: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39391)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2765,7 +2765,7 @@ size_t TINYSPLINE_API ts_deboornet_num_result ( const tsDeBoorNet * net )
 
 **Результат:** Количество точек в array результатов `net.`
 
-**Форма вызова [`ts_deboornet_num_result`](../math.lm2#L39318):**
+**Форма вызова [`ts_deboornet_num_result`](../math.lm2#L39448):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_num_result(input_net)
@@ -2773,7 +2773,7 @@ math\spline\tinyspline\ts_deboornet_num_result(input_net)
 
 **Реализация C:** [tinyspline.c:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-656)
 
-Источник: [tinyspline.h:1451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1451) · [Адаптер LMX: math.lm2:39261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39261) · [tinyspline.h:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1461) · [Адаптер LMX: math.lm2:39261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39261)
+Источник: [tinyspline.h:1451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1451) · [Адаптер LMX: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39391) · [tinyspline.h:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1461) · [Адаптер LMX: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39391)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2800,7 +2800,7 @@ tsError TINYSPLINE_API ts_deboornet_points ( const tsDeBoorNet * net , tsReal * 
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_deboornet_points`](../math.lm2#L38639):**
+**Форма вызова [`ts_deboornet_points`](../math.lm2#L38788):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_points(input_net input_points input_status)
@@ -2808,7 +2808,7 @@ math\spline\tinyspline\ts_deboornet_points(input_net input_points input_status)
 
 **Реализация C:** [tinyspline.c:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-637)
 
-Источник: [tinyspline.h:1420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1420) · [Адаптер LMX: math.lm2:38627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38627) · [tinyspline.h:1436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1436) · [Адаптер LMX: math.lm2:38627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38627)
+Источник: [tinyspline.h:1420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1420) · [Адаптер LMX: math.lm2:38776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38776) · [tinyspline.h:1436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1436) · [Адаптер LMX: math.lm2:38776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38776)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2832,7 +2832,7 @@ const tsReal TINYSPLINE_API * ts_deboornet_points_ptr ( const tsDeBoorNet * net 
 
 **Результат:** pointer на array точек `net.`
 
-**Форма вызова [`ts_deboornet_points_ptr`](../math.lm2#L39247):**
+**Форма вызова [`ts_deboornet_points_ptr`](../math.lm2#L39377):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_points_ptr(input_net)
@@ -2840,7 +2840,7 @@ math\spline\tinyspline\ts_deboornet_points_ptr(input_net)
 
 **Реализация C:** [tinyspline.c:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-631)
 
-Источник: [tinyspline.h:1404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1404) · [Адаптер LMX: math.lm2:39237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39237) · [tinyspline.h:1418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1418) · [Адаптер LMX: math.lm2:39237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39237)
+Источник: [tinyspline.h:1404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1404) · [Адаптер LMX: math.lm2:39367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39367) · [tinyspline.h:1418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1418) · [Адаптер LMX: math.lm2:39367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39367)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2867,7 +2867,7 @@ tsError TINYSPLINE_API ts_deboornet_result ( const tsDeBoorNet * net , tsReal * 
 **Результат:** TS_SUCCESS Об успехе.
 TS_MALLOC Если выделение memory не удалось.
 
-**Форма вызова [`ts_deboornet_result`](../math.lm2#L38655):**
+**Форма вызова [`ts_deboornet_result`](../math.lm2#L38804):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_result(input_net input_result input_status)
@@ -2875,7 +2875,7 @@ math\spline\tinyspline\ts_deboornet_result(input_net input_result input_status)
 
 **Реализация C:** [tinyspline.c:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-674)
 
-Источник: [tinyspline.h:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1491) · [Адаптер LMX: math.lm2:38643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38643) · [tinyspline.h:1507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1507) · [Адаптер LMX: math.lm2:38643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38643)
+Источник: [tinyspline.h:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1491) · [Адаптер LMX: math.lm2:38792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38792) · [tinyspline.h:1507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1507) · [Адаптер LMX: math.lm2:38792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38792)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2899,7 +2899,7 @@ const tsReal TINYSPLINE_API * ts_deboornet_result_ptr ( const tsDeBoorNet * net 
 
 **Результат:** pointer на array результатов `net.`
 
-**Форма вызова [`ts_deboornet_result_ptr`](../math.lm2#L39257):**
+**Форма вызова [`ts_deboornet_result_ptr`](../math.lm2#L39387):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_result_ptr(input_net)
@@ -2907,7 +2907,7 @@ math\spline\tinyspline\ts_deboornet_result_ptr(input_net)
 
 **Реализация C:** [tinyspline.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-668)
 
-Источник: [tinyspline.h:1475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1475) · [Адаптер LMX: math.lm2:39237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39237) · [tinyspline.h:1489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1489) · [Адаптер LMX: math.lm2:39237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39237)
+Источник: [tinyspline.h:1475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1475) · [Адаптер LMX: math.lm2:39367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39367) · [tinyspline.h:1489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1489) · [Адаптер LMX: math.lm2:39367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39367)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2931,7 +2931,7 @@ size_t TINYSPLINE_API ts_deboornet_sof_points ( const tsDeBoorNet * net )
 
 **Результат:** Размер array точек `net.`
 
-**Форма вызова [`ts_deboornet_sof_points`](../math.lm2#L39326):**
+**Форма вызова [`ts_deboornet_sof_points`](../math.lm2#L39456):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_sof_points(input_net)
@@ -2939,7 +2939,7 @@ math\spline\tinyspline\ts_deboornet_sof_points(input_net)
 
 **Реализация C:** [tinyspline.c:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-625)
 
-Источник: [tinyspline.h:1392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1392) · [Адаптер LMX: math.lm2:39261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39261) · [tinyspline.h:1402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1402) · [Адаптер LMX: math.lm2:39261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39261)
+Источник: [tinyspline.h:1392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1392) · [Адаптер LMX: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39391) · [tinyspline.h:1402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1402) · [Адаптер LMX: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39391)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2963,7 +2963,7 @@ size_t TINYSPLINE_API ts_deboornet_sof_result ( const tsDeBoorNet * net )
 
 **Результат:** TS_SUCCESS Размер результирующего array `net.`.
 
-**Форма вызова [`ts_deboornet_sof_result`](../math.lm2#L39334):**
+**Форма вызова [`ts_deboornet_sof_result`](../math.lm2#L39464):**
 
 ```lm2
 math\spline\tinyspline\ts_deboornet_sof_result(input_net)
@@ -2971,7 +2971,7 @@ math\spline\tinyspline\ts_deboornet_sof_result(input_net)
 
 **Реализация C:** [tinyspline.c:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-662)
 
-Источник: [tinyspline.h:1463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1463) · [Адаптер LMX: math.lm2:39261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39261) · [tinyspline.h:1473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1473) · [Адаптер LMX: math.lm2:39261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39261)
+Источник: [tinyspline.h:1463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1463) · [Адаптер LMX: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39391) · [tinyspline.h:1473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1473) · [Адаптер LMX: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39391)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2997,7 +2997,7 @@ tsReal TINYSPLINE_API ts_distance ( const tsReal * x , const tsReal * y , size_t
 
 **Результат:** Евклидово расстояние точек `x` и `y.`
 
-**Форма вызова [`ts_distance`](../math.lm2#L38722):**
+**Форма вызова [`ts_distance`](../math.lm2#L38868):**
 
 ```lm2
 math\spline\tinyspline\ts_distance(input_x input_y input_dim)
@@ -3005,7 +3005,7 @@ math\spline\tinyspline\ts_distance(input_x input_y input_dim)
 
 **Реализация C:** [tinyspline.c:3466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3466)
 
-Источник: [tinyspline.h:3090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3090) · [Адаптер LMX: math.lm2:38711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38711) · [tinyspline.h:3103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3103) · [Адаптер LMX: math.lm2:38711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38711)
+Источник: [tinyspline.h:3090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3090) · [Адаптер LMX: math.lm2:38858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38858) · [tinyspline.h:3103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3103) · [Адаптер LMX: math.lm2:38858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38858)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3031,7 +3031,7 @@ int TINYSPLINE_API ts_knots_equal ( tsReal x , tsReal y )
 **Результат:** 1 Если `x` и `y` равны.
 0 Если `x` и `y` не равны.
 
-**Форма вызова [`ts_knots_equal`](../math.lm2#L39466):**
+**Форма вызова [`ts_knots_equal`](../math.lm2#L39605):**
 
 ```lm2
 math\spline\tinyspline\ts_knots_equal(input_x input_y)
@@ -3043,15 +3043,16 @@ math\spline\tinyspline\ts_knots_equal(input_x input_y)
 Сверим ответ `ts_knots_equal` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := math\spline\tinyspline\ts_knots_equal(x y)
-int: matches := observed = expected
+int:
+    observed := math\spline\tinyspline\ts_knots_equal(x y)
+    matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [tinyspline.c:3451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3451)
 
-Источник: [tinyspline.h:3057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3057) · [Адаптер LMX: math.lm2:39456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39456) · [tinyspline.h:3072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3072) · [Адаптер LMX: math.lm2:39456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39456)
+Источник: [tinyspline.h:3057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3057) · [Адаптер LMX: math.lm2:39596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39596) · [tinyspline.h:3072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3072) · [Адаптер LMX: math.lm2:39596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39596)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3075,7 +3076,7 @@ void TINYSPLINE_API ts_vec2_init ( tsReal * out , tsReal x , tsReal y )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec2_init`](../math.lm2#L39066):**
+**Форма вызова [`ts_vec2_init`](../math.lm2#L39203):**
 
 ```lm2
 math\spline\tinyspline\ts_vec2_init(input_out input_x input_y)
@@ -3092,7 +3093,7 @@ out имеет размерность `2.`
 
 **Реализация C:** [tinyspline.c:3148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3148)
 
-Источник: [tinyspline.h:2646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2646) · [Адаптер LMX: math.lm2:39057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39057) · [tinyspline.h:2659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2659) · [Адаптер LMX: math.lm2:39057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39057)
+Источник: [tinyspline.h:2646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2646) · [Адаптер LMX: math.lm2:39195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39195) · [tinyspline.h:2659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2659) · [Адаптер LMX: math.lm2:39195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39195)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3116,7 +3117,7 @@ void TINYSPLINE_API ts_vec2_set ( tsReal * out , const tsReal * x , size_t dim )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec2_set`](../math.lm2#L39018):**
+**Форма вызова [`ts_vec2_set`](../math.lm2#L39156):**
 
 ```lm2
 math\spline\tinyspline\ts_vec2_set(input_out input_x input_dim)
@@ -3133,7 +3134,7 @@ out имеет размерность `2.`
 
 **Реализация C:** [tinyspline.c:3181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3181)
 
-Источник: [tinyspline.h:2706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2706) · [Адаптер LMX: math.lm2:39007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39007) · [tinyspline.h:2722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2722) · [Адаптер LMX: math.lm2:39007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39007)
+Источник: [tinyspline.h:2706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2706) · [Адаптер LMX: math.lm2:39145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39145) · [tinyspline.h:2722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2722) · [Адаптер LMX: math.lm2:39145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39145)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3157,7 +3158,7 @@ void TINYSPLINE_API ts_vec3_cross ( const tsReal * x , const tsReal * y , tsReal
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec3_cross`](../math.lm2#L38685):**
+**Форма вызова [`ts_vec3_cross`](../math.lm2#L38833):**
 
 ```lm2
 math\spline\tinyspline\ts_vec3_cross(input_x input_y input_out)
@@ -3172,7 +3173,7 @@ math\spline\tinyspline\ts_vec3_cross(input_x input_y input_out)
 
 **Реализация C:** [tinyspline.c:3278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3278)
 
-Источник: [tinyspline.h:2854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2854) · [Адаптер LMX: math.lm2:38676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38676) · [tinyspline.h:2868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2868) · [Адаптер LMX: math.lm2:38676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38676)
+Источник: [tinyspline.h:2854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2854) · [Адаптер LMX: math.lm2:38825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38825) · [tinyspline.h:2868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2868) · [Адаптер LMX: math.lm2:38825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38825)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3197,7 +3198,7 @@ void TINYSPLINE_API ts_vec3_init ( tsReal * out , tsReal x , tsReal y , tsReal z
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec3_init`](../math.lm2#L39082):**
+**Форма вызова [`ts_vec3_init`](../math.lm2#L39217):**
 
 ```lm2
 math\spline\tinyspline\ts_vec3_init(input_out input_x input_y input_z)
@@ -3214,7 +3215,7 @@ out имеет размерность `3.`
 
 **Реализация C:** [tinyspline.c:3157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3157)
 
-Источник: [tinyspline.h:2663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2663) · [Адаптер LMX: math.lm2:39071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39071) · [tinyspline.h:2678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2678) · [Адаптер LMX: math.lm2:39071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39071)
+Источник: [tinyspline.h:2663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2663) · [Адаптер LMX: math.lm2:39208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39208) · [tinyspline.h:2678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2678) · [Адаптер LMX: math.lm2:39208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39208)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3238,7 +3239,7 @@ void TINYSPLINE_API ts_vec3_set ( tsReal * out , const tsReal * x , size_t dim )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec3_set`](../math.lm2#L39028):**
+**Форма вызова [`ts_vec3_set`](../math.lm2#L39166):**
 
 ```lm2
 math\spline\tinyspline\ts_vec3_set(input_out input_x input_dim)
@@ -3255,7 +3256,7 @@ out имеет размерность `3.`
 
 **Реализация C:** [tinyspline.c:3192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3192)
 
-Источник: [tinyspline.h:2726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2726) · [Адаптер LMX: math.lm2:39007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39007) · [tinyspline.h:2742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2742) · [Адаптер LMX: math.lm2:39007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39007)
+Источник: [tinyspline.h:2726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2726) · [Адаптер LMX: math.lm2:39145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39145) · [tinyspline.h:2742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2742) · [Адаптер LMX: math.lm2:39145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39145)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3281,7 +3282,7 @@ void TINYSPLINE_API ts_vec4_init ( tsReal * out , tsReal x , tsReal y , tsReal z
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec4_init`](../math.lm2#L39100):**
+**Форма вызова [`ts_vec4_init`](../math.lm2#L39232):**
 
 ```lm2
 math\spline\tinyspline\ts_vec4_init(input_out input_x input_y input_z input_w)
@@ -3298,7 +3299,7 @@ out имеет размерность `4.`
 
 **Реализация C:** [tinyspline.c:3168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3168)
 
-Источник: [tinyspline.h:2683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2683) · [Адаптер LMX: math.lm2:39087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39087) · [tinyspline.h:2700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2700) · [Адаптер LMX: math.lm2:39087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39087)
+Источник: [tinyspline.h:2683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2683) · [Адаптер LMX: math.lm2:39222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39222) · [tinyspline.h:2700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2700) · [Адаптер LMX: math.lm2:39222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39222)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3322,7 +3323,7 @@ void TINYSPLINE_API ts_vec4_set ( tsReal * out , const tsReal * x , size_t dim )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec4_set`](../math.lm2#L39038):**
+**Форма вызова [`ts_vec4_set`](../math.lm2#L39176):**
 
 ```lm2
 math\spline\tinyspline\ts_vec4_set(input_out input_x input_dim)
@@ -3339,7 +3340,7 @@ out имеет размерность `4.`
 
 **Реализация C:** [tinyspline.c:3203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3203)
 
-Источник: [tinyspline.h:2746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2746) · [Адаптер LMX: math.lm2:39007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39007) · [tinyspline.h:2762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2762) · [Адаптер LMX: math.lm2:39007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39007)
+Источник: [tinyspline.h:2746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2746) · [Адаптер LMX: math.lm2:39145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39145) · [tinyspline.h:2762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2762) · [Адаптер LMX: math.lm2:39145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39145)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3364,7 +3365,7 @@ void TINYSPLINE_API ts_vec_add ( const tsReal * x , const tsReal * y , size_t di
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec_add`](../math.lm2#L38747):**
+**Форма вызова [`ts_vec_add`](../math.lm2#L38892):**
 
 ```lm2
 math\spline\tinyspline\ts_vec_add(input_x input_y input_dim input_out)
@@ -3372,7 +3373,7 @@ math\spline\tinyspline\ts_vec_add(input_x input_y input_dim input_out)
 
 **Реализация C:** [tinyspline.c:3214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3214)
 
-Источник: [tinyspline.h:2766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2766) · [Адаптер LMX: math.lm2:38736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38736) · [tinyspline.h:2780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2780) · [Адаптер LMX: math.lm2:38736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38736)
+Источник: [tinyspline.h:2766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2766) · [Адаптер LMX: math.lm2:38882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38882) · [tinyspline.h:2780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2780) · [Адаптер LMX: math.lm2:38882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38882)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3399,7 +3400,7 @@ tsReal TINYSPLINE_API ts_vec_angle ( const tsReal * x , const tsReal * y , tsRea
 
 **Результат:** Угол между `x` и \y с <tt>0.0 <= angle <= 180.0</tt>.
 
-**Форма вызова [`ts_vec_angle`](../math.lm2#L38706):**
+**Форма вызова [`ts_vec_angle`](../math.lm2#L38853):**
 
 ```lm2
 math\spline\tinyspline\ts_vec_angle(input_x input_y input_buf input_dim)
@@ -3417,7 +3418,7 @@ NULL, . Ожидается, что `x` и `y` уже нормализованы.
 
 **Реализация C:** [tinyspline.c:3253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3253)
 
-Источник: [tinyspline.h:2825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2825) · [Адаптер LMX: math.lm2:38690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38690) · [tinyspline.h:2849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2849) · [Адаптер LMX: math.lm2:38690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38690)
+Источник: [tinyspline.h:2825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2825) · [Адаптер LMX: math.lm2:38838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38838) · [tinyspline.h:2849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2849) · [Адаптер LMX: math.lm2:38838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38838)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3443,7 +3444,7 @@ tsReal TINYSPLINE_API ts_vec_dot ( const tsReal * x , const tsReal * y , size_t 
 
 **Результат:** Скалярное произведение `x` и \y.
 
-**Форма вызова [`ts_vec_dot`](../math.lm2#L38731):**
+**Форма вызова [`ts_vec_dot`](../math.lm2#L38877):**
 
 ```lm2
 math\spline\tinyspline\ts_vec_dot(input_x input_y input_dim)
@@ -3477,7 +3478,7 @@ ReadTsVecDot:
 
 **Реализация C:** [tinyspline.c:3241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3241)
 
-Источник: [tinyspline.h:2805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2805) · [Адаптер LMX: math.lm2:38711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38711) · [tinyspline.h:2821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2821) · [Адаптер LMX: math.lm2:38711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38711)
+Источник: [tinyspline.h:2805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2805) · [Адаптер LMX: math.lm2:38858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38858) · [tinyspline.h:2821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2821) · [Адаптер LMX: math.lm2:38858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38858)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3502,7 +3503,7 @@ tsReal TINYSPLINE_API ts_vec_mag ( const tsReal * x , size_t dim )
 
 **Нативный результат:** `tsReal`.
 
-**Форма вызова [`ts_vec_mag`](../math.lm2#L38843):**
+**Форма вызова [`ts_vec_mag`](../math.lm2#L38984):**
 
 ```lm2
 math\spline\tinyspline\ts_vec_mag(input_x input_dim)
@@ -3519,7 +3520,7 @@ math\spline\tinyspline\ts_vec_mag(input_x input_dim)
 
 **Реализация C:** [tinyspline.c:3307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3307)
 
-Источник: [tinyspline.h:2891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2891) · [Адаптер LMX: math.lm2:38835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38835) · [tinyspline.h:2902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2902) · [Адаптер LMX: math.lm2:38835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38835)
+Источник: [tinyspline.h:2891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2891) · [Адаптер LMX: math.lm2:38976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38976) · [tinyspline.h:2902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2902) · [Адаптер LMX: math.lm2:38976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38976)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3544,7 +3545,7 @@ void TINYSPLINE_API ts_vec_mul ( const tsReal * x , size_t dim , tsReal val , ts
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec_mul`](../math.lm2#L38932):**
+**Форма вызова [`ts_vec_mul`](../math.lm2#L39070):**
 
 ```lm2
 math\spline\tinyspline\ts_vec_mul(input_x input_dim input_val input_out)
@@ -3552,7 +3553,7 @@ math\spline\tinyspline\ts_vec_mul(input_x input_dim input_val input_out)
 
 **Реализация C:** [tinyspline.c:3318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3318)
 
-Источник: [tinyspline.h:2905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2905) · [Адаптер LMX: math.lm2:38921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38921) · [tinyspline.h:2920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2920) · [Адаптер LMX: math.lm2:38921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38921)
+Источник: [tinyspline.h:2905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2905) · [Адаптер LMX: math.lm2:39059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39059) · [tinyspline.h:2920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2920) · [Адаптер LMX: math.lm2:39059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39059)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3576,7 +3577,7 @@ void TINYSPLINE_API ts_vec_norm ( const tsReal * x , size_t dim , tsReal * out )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec_norm`](../math.lm2#L38857):**
+**Форма вызова [`ts_vec_norm`](../math.lm2#L38998):**
 
 ```lm2
 math\spline\tinyspline\ts_vec_norm(input_x input_dim input_out)
@@ -3593,7 +3594,7 @@ math\spline\tinyspline\ts_vec_norm(input_x input_dim input_out)
 
 **Реализация C:** [tinyspline.c:3292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3292)
 
-Источник: [tinyspline.h:2872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2872) · [Адаптер LMX: math.lm2:38848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38848) · [tinyspline.h:2887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2887) · [Адаптер LMX: math.lm2:38848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38848)
+Источник: [tinyspline.h:2872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2872) · [Адаптер LMX: math.lm2:38989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38989) · [tinyspline.h:2887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2887) · [Адаптер LMX: math.lm2:38989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38989)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3618,7 +3619,7 @@ void TINYSPLINE_API ts_vec_sub ( const tsReal * x , const tsReal * y , size_t di
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ts_vec_sub`](../math.lm2#L38756):**
+**Форма вызова [`ts_vec_sub`](../math.lm2#L38901):**
 
 ```lm2
 math\spline\tinyspline\ts_vec_sub(input_x input_y input_dim input_out)
@@ -3626,6 +3627,6 @@ math\spline\tinyspline\ts_vec_sub(input_x input_y input_dim input_out)
 
 **Реализация C:** [tinyspline.c:3225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3225)
 
-Источник: [tinyspline.h:2785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2785) · [Адаптер LMX: math.lm2:38736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38736) · [tinyspline.h:2800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2800) · [Адаптер LMX: math.lm2:38736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38736)
+Источник: [tinyspline.h:2785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2785) · [Адаптер LMX: math.lm2:38882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38882) · [tinyspline.h:2800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2800) · [Адаптер LMX: math.lm2:38882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38882)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)

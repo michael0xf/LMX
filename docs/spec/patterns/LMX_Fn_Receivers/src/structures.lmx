@@ -3,32 +3,28 @@
 # Historical procedural bodies are preserved under reference/pre_sequence_fix/.
 
 RxSelect:
-    @: source
-    @: indices
+    @: source indices
     return: @
     select:
         throws: copy(@FxThrows\sequence)
         return: FxSeqSelect\select(source indices)
 
 RxOmit:
-    @: source
-    @: indices
+    @: source indices
     return: @
     omit:
         throws: copy(@FxThrows\sequence)
         return: FxSeqOmit\omit(source indices)
 
 RxReorder:
-    @: source
-    @: permutation
+    @: source permutation
     return: @
     reorder:
         throws: copy(@FxThrows\reorder)
         return: FxSeqReorder\reorder(source permutation)
 
 RxProject:
-    @: source
-    @: indices
+    @: source indices
     return: @
     project:
         throws: copy(@FxThrows\sequence)
@@ -38,8 +34,7 @@ RxProject:
 # A compatible source field wins, including 0 and uninit:T. This does not fill
 # uninit, and output ordering is the model order followed by unmatched fields.
 RxDefaults:
-    @: source
-    @: fallback
+    @: source fallback
     return: @
     defaults:
         return: (merge(fallback source))
@@ -49,8 +44,7 @@ RxDefaults:
 # Это именованный ядерный вызов существующего merge, не новое правило.
 # Пример: derive((int: x := 1); (int: y := 2)) создаёт скопированную композицию x,y.
 RxDerive:
-    @: base
-    @: extension
+    @: base extension
     return: @
     derive:
         return: (merge(base extension))
@@ -60,11 +54,13 @@ RxDerive:
 # indices/values содержат только изменившиеся либо добавленные позиции.
 # Поля прототипа сами не являются исполняемым кодом.
 independent: RxSlotPatch:
-    int: oldSize := 0
-    int: newSize := 0
-    @: before := 0
-    @: indices := 0
-    @: values := 0
+    int:
+        oldSize := 0
+        newSize := 0
+    @:
+        before := 0
+        indices := 0
+        values := 0
 
 # diff(before; after): точная разница ВЕКТОРОВ ССЫЛОК, включая рост/усечение.
 # Сравниваются идентичности ссылок; изменение payload по прежнему адресу не видно.
@@ -72,16 +68,15 @@ independent: RxSlotPatch:
 # Изменённые значения остаются ссылками на after: глубокая неизменяемость не обещана.
 # Пример: after заменяет только поле 2 -> одна запись (2,after[2]).
 RxDiff:
-    []@: before
-    []@: after
+    []@: before after
     return: @
     diff:
-        @: patch := (int: oldSize := 0; int: newSize := 0; @: before := 0; @: indices := 0; @: values := 0)
-        @: old := (copy(()))
-        @: positions := (copy(()))
-        @: replacements := (copy(()))
-        int: oldSize := length(before)
-        int: newSize := length(after)
+        @:
+            patch := (merge(@RxSlotPatch, ()))
+            old := (copy(()))
+            positions := (copy(()))
+            replacements := (copy(()))
+        int: oldSize := length(before), newSize := length(after)
         sys\resize(old oldSize)
         int: i := 0
         while: i < oldSize
@@ -124,11 +119,11 @@ RxPatch:
     return: @
     patch:
         throws: ReceiverPatchBase ReceiverPatchFormat
-        int: oldSize := change\oldSize
-        int: newSize := change\newSize
-        @: old := change\before
-        @: positions := change\indices
-        @: replacements := change\values
+        int: oldSize := change\oldSize, newSize := change\newSize
+        @:
+            old := change\before
+            positions := change\indices
+            replacements := change\values
         if: oldSize < 0 || newSize < 0
             throw: ReceiverPatchFormat()
         if: length(old) != oldSize
@@ -156,8 +151,7 @@ RxPatch:
             i += 1
         i := oldSize
         while: i < newSize
-            int: found := 0
-            int: j := 0
+            int: found := 0, j := 0
             while: j < count
                 if: \positions[j] = i
                     found := 1
@@ -188,8 +182,7 @@ RxPatch:
 # parent(result), а не собирающая группа, остаётся его фактическим DATA.
 # Пример: composeData(@Addition\add; (int: y := 5)) даёт callable с default y=5.
 RxComposeData:
-    @: code
-    @: overlay
+    @: code overlay
     return: @
     composeData:
         throws: ReceiverParent
@@ -206,8 +199,7 @@ RxComposeData:
 # values подчиняется тому же домену, что overlay у composeData.
 # Пример: bindFields(@Addition\add; (int: y := 5)); затем f(1;y:=25) даёт 26.
 RxBindFields:
-    @: operation
-    @: bindings
+    @: operation bindings
     return: @
     bindFields:
         throws: ReceiverParent

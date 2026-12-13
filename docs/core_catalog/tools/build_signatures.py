@@ -116,7 +116,7 @@ class Shapes:
         lines = [self.root + ":"]
         for key, (formals, result) in sorted(self.rows.items()):
             lines.append("    " + key + ":")
-            lines.extend("        " + typ + ": " + name for name, typ in formals)
+            lines.extend("        " + line for line in adapters.grouped_fields([typ + ": " + name for name, typ in formals]))
             if result is not None:
                 lines.append("        return: " + result)
             if not formals and result is None:
@@ -147,7 +147,7 @@ class CallbackBuilders:
     def add(self, label, target, evidence_path, source_id, frame=False):
         section = "Frames" if frame else "Callbacks"
         header = ("@" + target + ": target", "@BridgeAbi\\Signature: nativeSignature",
-                  "@: context", "@: owner", "[]char: lifetime",
+                  "@: context owner", "[]char: lifetime",
                   "return: @BridgeSignatureAdapters\\Callback")
         key = (section, header)
         if key not in self.groups:
@@ -161,13 +161,15 @@ class CallbackBuilders:
             raise ValueError("Duplicate callback builder method: " + method)
         call = ("BridgeSignatureFrameCallbackBuild\\make(target := target" if frame else
                 "BridgeSignatureCallbackBuild\\make(target := target, targetSignature := " + target)
-        call += (", nativeSignature := nativeSignature, sourceContract := " + evidence_path
-                 + ", sourceId := " + catalog.q(source_id)
-                 + ", context := context, owner := owner, lifetime := lifetime)")
-        group["methods"].append((method, call))
+        tail = (", sourceId := " + catalog.q(source_id)
+                + ", context := context, owner := owner, lifetime := lifetime)")
+        group["methods"].append((method, call, evidence_path, tail))
         return self.root + "\\" + section + "\\" + group["label"] + "\\" + method
 
-    def render(self):
+    def render(self, facts):
+        # Evidence rows are serialized in sorted order. Explicit graph paths
+        # must traverse the written @ head, indexed when it occurs repeatedly.
+        positions = {name: index for index, name in enumerate(sorted(facts))}
         if not self.groups:
             return []
         lines = [self.root + ":"]
@@ -180,7 +182,11 @@ class CallbackBuilders:
             for group in rows:
                 lines.append("        " + group["label"] + ":")
                 lines.extend("            " + field for field in group["header"])
-                for method, call in group["methods"]:
+                for method, prefix, evidence_path, tail in group["methods"]:
+                    parent, name = evidence_path.rsplit("\\", 1)
+                    head = f"[{positions[name]}]@" if len(positions) > 1 else "@"
+                    source = "\\".join((parent, head, name))
+                    call = prefix + ", nativeSignature := nativeSignature, sourceContract := " + source + tail
                     lines += ["            " + method + ":", "                throws: BridgeLowerError",
                               "                return: " + call]
         lines += ["", self.signatures + ":"]
@@ -459,7 +465,7 @@ def render_component(component, plans, project, binding_entries=None):
         lines += ["# Lossless shared convention/macro source evidence; *_ref uses these paths.", shared_root + ":"]
         lines += ["    @: " + key + " " + catalog.native(catalog.pack(value)) for key, value in sorted(shared.items())]
         lines += [""]
-    body = "\n".join(builders.render())
+    body = "\n".join(builders.render(facts))
     return {"source": catalog.explicit_cuts("\n".join(lines)),
             "adapters": catalog.explicit_cuts(body), "counts": dict(counts),
             "dispositions": {k: v for k, v in sorted(dispositions.items()) if v},

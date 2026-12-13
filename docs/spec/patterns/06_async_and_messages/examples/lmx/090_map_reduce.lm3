@@ -1,8 +1,6 @@
 MapperMessage:
     int: value
-    @: even
-    @: odd
-    @: barrier
+    @: even odd barrier
     map:
         @: reducer := even
         if: value % 2 = 1

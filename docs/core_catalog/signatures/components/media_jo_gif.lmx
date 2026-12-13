@@ -7,8 +7,7 @@ C99SignatureData_media_jo_gif:
         int: arg_code
     d_a5fd741a0471d9b94737:
         @BridgeAbi\Pointer: arg_rgba
-        int: arg_rgbaSize
-        int: arg_sample
+        int: arg_rgbaSize arg_sample
         @BridgeAbi\Pointer: arg_map
         int: arg_numColors
     d_bc7b2680b2403b7e40db:
@@ -16,9 +15,7 @@ C99SignatureData_media_jo_gif:
         int: arg_len
         @BridgeAbi\Pointer: arg_fp
     d_cd6c9b862cd56c7d72b2:
-        int: arg_a
-        int: arg_b
-        int: arg_c
+        int: arg_a arg_b arg_c
         return: int
 
 C99Signatures_media_jo_gif:

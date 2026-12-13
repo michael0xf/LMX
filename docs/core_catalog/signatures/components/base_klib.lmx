@@ -7,12 +7,10 @@ C99SignatureData_base_klib:
         long: arg_arg2
         int: arg_arg3
     d_3aad6dbdeef8e206445f:
-        @BridgeAbi\NativeValue: arg_hash
-        @BridgeAbi\NativeValue: arg_bits
+        @BridgeAbi\NativeValue: arg_hash arg_bits
         return: @BridgeAbi\NativeValue
     d_44ca966b51f9a7b3717d:
-        double: arg_arg1
-        double: arg_arg2
+        double: arg_arg1 arg_arg2
         return: double
     d_4ed49b0abc1e870844b4:
         @BridgeAbi\Pointer: arg_arg1
@@ -31,8 +29,7 @@ C99SignatureData_base_klib:
         return: double
     d_d4fd88190f68b3bc2b1d:
         int: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
+        @BridgeAbi\Pointer: arg_arg2 arg_arg3
         return: double
     d_fa80a774e37f593e2dc5:
         @BridgeAbi\NativeValue: arg_key

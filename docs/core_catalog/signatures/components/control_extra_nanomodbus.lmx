@@ -3,18 +3,15 @@
 
 C99SignatureData_control_extra_nanomodbus:
     d_23aeb9dcb905babcca64:
-        @BridgeAbi\Pointer: arg_nmbs
-        @BridgeAbi\Pointer: arg_arg
+        @BridgeAbi\Pointer: arg_nmbs arg_arg
     d_44532b3dde010d9028f3:
-        u16: arg_address
-        u16: arg_quantity
+        u16: arg_address arg_quantity
         @BridgeAbi\Pointer: arg_registers
         u8: arg_unit_id
         @BridgeAbi\Pointer: arg_arg
         return: @BridgeAbi\NativeValue
     d_5854e30ac6d2e876658e:
-        u16: arg_address
-        u16: arg_quantity
+        u16: arg_address arg_quantity
         @BridgeAbi\NativeValue: arg_coils
         u8: arg_unit_id
         @BridgeAbi\Pointer: arg_arg
@@ -26,15 +23,13 @@ C99SignatureData_control_extra_nanomodbus:
         @BridgeAbi\Pointer: arg_arg
         return: i32
     d_93df2bba41d6158a2a77:
-        u16: arg_address
-        u16: arg_quantity
+        u16: arg_address arg_quantity
         @BridgeAbi\Pointer: arg_registers_out
         u8: arg_unit_id
         @BridgeAbi\Pointer: arg_arg
         return: @BridgeAbi\NativeValue
     d_a0cc11f65219b011088b:
-        u16: arg_address
-        u16: arg_value
+        u16: arg_address arg_value
         u8: arg_unit_id
         @BridgeAbi\Pointer: arg_arg
         return: @BridgeAbi\NativeValue
@@ -45,15 +40,13 @@ C99SignatureData_control_extra_nanomodbus:
         @BridgeAbi\Pointer: arg_arg
         return: @BridgeAbi\NativeValue
     d_ab18dd6868dfe210fa67:
-        u16: arg_address
-        u16: arg_quantity
+        u16: arg_address arg_quantity
         @BridgeAbi\NativeValue: arg_inputs_out
         u8: arg_unit_id
         @BridgeAbi\Pointer: arg_arg
         return: @BridgeAbi\NativeValue
     d_ad12f7125b4cdb2358b7:
-        u16: arg_file_number
-        u16: arg_record_number
+        u16: arg_file_number arg_record_number
         @BridgeAbi\Pointer: arg_registers
         u16: arg_count
         u8: arg_unit_id
@@ -72,8 +65,7 @@ C99SignatureData_control_extra_nanomodbus:
         @BridgeAbi\Pointer: arg_arg
         return: u16
     d_ec21501eadba216d9a91:
-        u16: arg_address
-        u16: arg_quantity
+        u16: arg_address arg_quantity
         @BridgeAbi\NativeValue: arg_coils_out
         u8: arg_unit_id
         @BridgeAbi\Pointer: arg_arg

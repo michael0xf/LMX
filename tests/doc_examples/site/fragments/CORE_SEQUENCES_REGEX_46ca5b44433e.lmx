@@ -1,0 +1,5 @@
+int: value := 7
+lmx: T := type(value)
+T: same := value
+[]int: numbers := [1 2 3]
+lmx: numbersType := type(numbers)

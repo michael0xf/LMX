@@ -41,8 +41,7 @@ A result is assembled under its complete declared/evaluated requirement. A dense
 Iterated Array shapes/frames match exactly. Scalars contribute no axes and can be supplied to each application when the selected method admits them. An Array of length one is still an Array and does not silently stretch to another extent. Scalar division, overflow, result admission, comparison and short-circuit contracts are not replaced by generic machine-double arithmetic.
 
 ```lmx
-[2][2]int: A := [1 2; 3 4]
-[2][2]int: B := [5 6; 7 8]
+[2][2]int: A := [1 2; 3 4], B := [5 6; 7 8]
 @: components := A * B
 # [5 12; 21 32]
 @: matrices := A [*] B
@@ -66,16 +65,18 @@ element requirement directly. Empty and singleton Arrays remain Array values;
 there is no special sole-argument or sole-Structure expansion rule.
 
 ```lmx
-int: a := 1
-int: b := 2
-int: d := 4
+int:
+    a := 1
+    b := 2
+    d := 4
 @: result := a + b + [10 20] + d
 # [17 27], with grouping ((a + b) + [10 20]) + d.
 
-@: arr0 := [1 2]
-@: arr1 := [10 20]
-@: arr2 := [100 200]
-@: totals := arr0 + arr1 + arr2
+@:
+    arr0 := [1 2]
+    arr1 := [10 20]
+    arr2 := [100 200]
+    totals := arr0 + arr1 + arr2
 # [111 222]
 ```
 
@@ -129,10 +130,11 @@ Frames of iterated Arrays agree exactly. Zero frame extents call no kernels. An 
 An input axis appears in at most one relation. Canonical output order is retained `=` axes in rule order, composite `*` axes in rule order, free A axes, then free B axes. Every output position appears exactly once in a permutation. Explicit rules disable automatic batch inference. Options alone do not create a rule list.
 
 ```lmx
-@: matrix := A [*] B
-@: outer := A [*: ()] B
-@: sums := A [+: ()] B
-@: shortest := A [+: 1:0; reduce := min] B
+@:
+    matrix := A [*] B
+    outer := A [*: ()] B
+    sums := A [+: ()] B
+    shortest := A [+: 1:0; reduce := min] B
 # [6 7; 8 9]
 ```
 
@@ -200,9 +202,10 @@ Matrix preparation uses the source Array's shared type description. For a pointe
 `destination := source` retains ordinary pointwise assignment. The destination is resolved once. Array shapes match exactly; an admitted scalar may fill its selected places. RHS values and all target admissions are established before stores. A group of places is not copied into unrelated variables:
 
 ```lmx
-int: a := 1
-int: b := 2
-int: c := 3
+int:
+    a := 1
+    b := 2
+    c := 3
 (a b c) := (b c a)
 # a=2, b=3, c=1
 ```
@@ -239,8 +242,9 @@ A VALUE slice retains its ordinary fresh-selection contract unless a View is exp
 ## 6. Minimal fusion and implementation boundary
 
 ```lmx
-@: scores := fuse(2 * left + right * right)
-@: mask := scores >= limit
+@:
+    scores := fuse(2 * left + right * right)
+    mask := scores >= limit
 return: compress(scores mask)
 ```
 

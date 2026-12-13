@@ -5,8 +5,7 @@ C99SignatureData_base_mpdecimal:
     d_0f0bde8a18c9bf458c96:
         @: arg_arg1
     d_b6a2f6a72ca228b61604:
-        size_t: arg_nmemb
-        size_t: arg_size
+        size_t: arg_nmemb arg_size
         return: @BridgeAbi\Pointer
     d_c1a83881906c5fb12598:
         @BridgeAbi\Pointer: arg_ptr

@@ -3,21 +3,17 @@
 
 C99SignatureData_control_extra_lwip:
     d_0029908d7fdaa957bd0f:
-        @BridgeAbi\Pointer: arg_arg
-        @BridgeAbi\Pointer: arg_tpcb
+        @BridgeAbi\Pointer: arg_arg arg_tpcb
         return: @BridgeAbi\NativeValue
     d_10c206e86a0dff275987:
-        @BridgeAbi\Pointer: arg_arg
-        @BridgeAbi\Pointer: arg_tpcb
+        @BridgeAbi\Pointer: arg_arg arg_tpcb
         u16: arg_len
         return: @BridgeAbi\NativeValue
     d_16c7b24f395c95bb14ab:
-        @BridgeAbi\Pointer: arg_netif
-        @BridgeAbi\Pointer: arg_p
+        @BridgeAbi\Pointer: arg_netif arg_p
         return: @BridgeAbi\NativeValue
     d_30370d37583a081fde6e:
-        @BridgeAbi\Pointer: arg_arg
-        @BridgeAbi\Pointer: arg_newpcb
+        @BridgeAbi\Pointer: arg_arg arg_newpcb
         @BridgeAbi\NativeValue: arg_err
         return: @BridgeAbi\NativeValue
     d_430eb43349ac95d9abc7:
@@ -28,16 +24,14 @@ C99SignatureData_control_extra_lwip:
         @BridgeAbi\Enum: arg_arg2
         u16: arg_len
     d_46f170c27894db614381:
-        @BridgeAbi\Pointer: arg_arg
-        @BridgeAbi\Pointer: arg_new_conn
+        @BridgeAbi\Pointer: arg_arg arg_new_conn
         @BridgeAbi\NativeValue: arg_err
         return: @BridgeAbi\NativeValue
     d_5162ef60b2e70fd814ae:
         @BridgeAbi\Pointer: arg_arg
         @BridgeAbi\NativeValue: arg_err
     d_540015bcd249caaa76e1:
-        @BridgeAbi\Pointer: arg_arg
-        @BridgeAbi\Pointer: arg_conn
+        @BridgeAbi\Pointer: arg_arg arg_conn
         u16: arg_len
         return: @BridgeAbi\NativeValue
     d_60961114c3f51d636673:
@@ -45,8 +39,7 @@ C99SignatureData_control_extra_lwip:
     d_626bd31c008fc6f377ee:
         @BridgeAbi\Pointer: arg_ctx
     d_640e4fa2d3fb4a592851:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_inp
+        @BridgeAbi\Pointer: arg_p arg_inp
         return: @BridgeAbi\NativeValue
     d_6857f8e4f4d5ffa06419:
         u8: arg_id
@@ -55,75 +48,56 @@ C99SignatureData_control_extra_lwip:
         @BridgeAbi\Pointer: arg_netif
         return: @BridgeAbi\NativeValue
     d_830c4cfae9184c4ff271:
-        @BridgeAbi\Pointer: arg_arg
-        @BridgeAbi\Pointer: arg_conn
+        @BridgeAbi\Pointer: arg_arg arg_conn
         return: @BridgeAbi\NativeValue
     d_8a58e86b3523fc2561cb:
         @BridgeAbi\Pointer: arg_p
     d_8a75b0025bb36c8802b7:
-        @BridgeAbi\Pointer: arg_arg
-        @BridgeAbi\Pointer: arg_conn
-        @BridgeAbi\Pointer: arg_p
+        @BridgeAbi\Pointer: arg_arg arg_conn arg_p
         @BridgeAbi\NativeValue: arg_err
         return: @BridgeAbi\NativeValue
     d_a983eaf2461c0749d964:
         u8: arg_id
-        @BridgeAbi\Pointer: arg_lpcb
-        @BridgeAbi\Pointer: arg_cpcb
+        @BridgeAbi\Pointer: arg_lpcb arg_cpcb
         return: @BridgeAbi\NativeValue
     d_ae8a20fdcebb320a51e7:
-        @BridgeAbi\Pointer: arg_netif
-        @BridgeAbi\Pointer: arg_group
+        @BridgeAbi\Pointer: arg_netif arg_group
         @BridgeAbi\Enum: arg_action
         return: @BridgeAbi\NativeValue
     d_bb5bb1b3a77487eecdeb: ()
     d_beabaa714814abc73f58:
         @BridgeAbi\Pointer: arg_netif
     d_c1c2327ed5cb0234285d:
-        @BridgeAbi\Pointer: arg_arg
-        @BridgeAbi\Pointer: arg_conn
+        @BridgeAbi\Pointer: arg_arg arg_conn
         @BridgeAbi\NativeValue: arg_err
         return: @BridgeAbi\NativeValue
     d_c3d14282000273586279:
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_ipaddr
-        @BridgeAbi\Pointer: arg_callback_arg
+        @BridgeAbi\Pointer: arg_name arg_ipaddr arg_callback_arg
     d_c721a0210ad995fc703b:
-        @BridgeAbi\Pointer: arg_arg
-        @BridgeAbi\Pointer: arg_pcb
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_addr
+        @BridgeAbi\Pointer: arg_arg arg_pcb arg_p arg_addr
         u16: arg_port
     d_ca3b4d78b0d9028ab282:
         return: u32
     d_d12eb52b75c2adbd88cd:
-        @BridgeAbi\Pointer: arg_netif
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_ipaddr
+        @BridgeAbi\Pointer: arg_netif arg_p arg_ipaddr
         return: @BridgeAbi\NativeValue
     d_d1b6aa67925715b38e05:
         @BridgeAbi\Pointer: arg_arg
         u8: arg_ip_type
         return: @BridgeAbi\Pointer
     d_d4967696f52cd25937a7:
-        @BridgeAbi\Pointer: arg_arg
-        @BridgeAbi\Pointer: arg_tpcb
+        @BridgeAbi\Pointer: arg_arg arg_tpcb
         @BridgeAbi\NativeValue: arg_err
         return: @BridgeAbi\NativeValue
     d_ebf128740b6e922b0300:
-        @BridgeAbi\Pointer: arg_arg
-        @BridgeAbi\Pointer: arg_pcb
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_addr
+        @BridgeAbi\Pointer: arg_arg arg_pcb arg_p arg_addr
         return: u8
     d_fbea39670fad8c889fcc:
         @BridgeAbi\Pointer: arg_netif
         u16: arg_reason
         @BridgeAbi\Pointer: arg_args
     d_fe9f853af7e84bffeadd:
-        @BridgeAbi\Pointer: arg_arg
-        @BridgeAbi\Pointer: arg_tpcb
-        @BridgeAbi\Pointer: arg_p
+        @BridgeAbi\Pointer: arg_arg arg_tpcb arg_p
         @BridgeAbi\NativeValue: arg_err
         return: @BridgeAbi\NativeValue
 

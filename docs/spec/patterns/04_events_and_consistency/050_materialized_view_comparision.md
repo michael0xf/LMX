@@ -14,10 +14,11 @@ ProjectionMessage получает события (seq=1,delta=10),(2,5),дуб�
 
 ```lmx
 ProjectionMessage:
-    int: total := 0
-    int: last := 0
-    int: seq
-    int: delta
+    int:
+        total := 0
+        last := 0
+        seq
+        delta
     return: int
     apply:
         throws: Gap
@@ -80,7 +81,7 @@ func (p *Projection) Query() int { return p.Total }
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 208 | 17 |
+| LMX | 220 | 18 |
 | Java | 205 | 11 |
 | Go | 269 | 11 |
 

@@ -1,2 +1,2 @@
-size_t: measured db\sql\postgresql_libpq\PQresultMemorySize(res)
-int: atLeast16 measured >= 16
+size_t: measured := db\sql\postgresql_libpq\PQresultMemorySize(res)
+int: atLeast16 := measured >= 16

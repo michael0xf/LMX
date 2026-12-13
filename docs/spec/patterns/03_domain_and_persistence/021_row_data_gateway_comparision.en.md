@@ -15,8 +15,9 @@ A separate finder and retrieval of the SQL result are not shown. A concurrent up
 ```lmx
 Row:
     @: db
-    int: id := 7
-    int: cents := 150
+    int:
+        id := 7
+        cents := 150
     return: int
     update:
         return: node\@\db\execute("UPDATE account SET cents = ? WHERE id = ?" node\int\cents node\int\id)
@@ -58,7 +59,7 @@ One instance per row distinguishes this variant from Table Data Gateway; the abs
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 119 | 7 |
+| LMX | 129 | 8 |
 | Python | 176 | 5 |
 | C# | 214 | 5 |
 

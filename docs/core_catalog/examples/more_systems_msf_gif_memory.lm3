@@ -11,9 +11,10 @@ MoreSystemsMsfGifMemory:
         Standard\assert(image\msf_gif\msf_gif_frame(@state @pixels[0] 10 16 8))
         image\msf_gif\MsfGifResult: result := image\msf_gif\msf_gif_end(@state)
         Standard\assert(result\data != 0 && result\dataSize > 0)
-        int: width := 0
-        int: height := 0
-        int: channels := 0
+        int:
+            width := 0
+            height := 0
+            channels := 0
         @uchar: rgb := image\stb\stbi_load_from_memory(result\data result\dataSize @width @height @channels 3)
         Standard\assert(rgb != 0 && width = 2 && height = 2)
         int: i := 0

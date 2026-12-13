@@ -1,0 +1,15 @@
+Options:
+    int: value count price
+    return: @
+    withCount:
+        node\int\count := value
+        return: @node
+    withPrice:
+        node\int\price := value
+        return: @node
+
+Demo:
+    return: int
+    run:
+        @: options := Options\withCount(3)\withPrice(7)
+        return: options\int\count * options\int\price

@@ -3,21 +3,18 @@
 
 C99SignatureData_text_hash_extra_xxhash_modern:
     d_1d09e26f6f81ccae6e3f:
-        @BridgeAbi\NativeValue: arg_lhs
-        @BridgeAbi\NativeValue: arg_rhs
+        @BridgeAbi\NativeValue: arg_lhs arg_rhs
         return: @BridgeAbi\NativeValue
     d_28e4989989a5d9dad6ee:
         @BridgeAbi\Pointer: arg_XXH_RESTRICT
         @BridgeAbi\NativeValue: arg_arg2
     d_34d43184b6fb463dacc6:
-        @BridgeAbi\Pointer: arg_acc
-        @BridgeAbi\Pointer: arg_secret
+        @BridgeAbi\Pointer: arg_acc arg_secret
         size_t: arg_secretSize
         @BridgeAbi\NativeValue: arg_len
         return: @BridgeAbi\NativeValue
     d_38ff87238894de54818d:
-        @BridgeAbi\Pointer: arg_acc
-        @BridgeAbi\Pointer: arg_secret
+        @BridgeAbi\Pointer: arg_acc arg_secret
         @BridgeAbi\NativeValue: arg_len
         return: @BridgeAbi\NativeValue
     d_3fc79b50af16c112ac92:
@@ -33,12 +30,10 @@ C99SignatureData_text_hash_extra_xxhash_modern:
         size_t: arg_arg5
         return: @BridgeAbi\NativeValue
     d_6558e485c60dfe1b2077:
-        @BridgeAbi\NativeValue: arg_acc
-        @BridgeAbi\NativeValue: arg_input
+        @BridgeAbi\NativeValue: arg_acc arg_input
         return: @BridgeAbi\NativeValue
     d_7dcd51ec9c4a0e92b714:
-        @BridgeAbi\NativeValue: arg_acc
-        @BridgeAbi\NativeValue: arg_val
+        @BridgeAbi\NativeValue: arg_acc arg_val
         return: @BridgeAbi\NativeValue
     d_8a58e86b3523fc2561cb:
         @BridgeAbi\Pointer: arg_p
@@ -46,33 +41,27 @@ C99SignatureData_text_hash_extra_xxhash_modern:
         @BridgeAbi\NativeValue: arg_h64
         return: @BridgeAbi\NativeValue
     d_963088350a15bd2db743:
-        @BridgeAbi\Pointer: arg_acc
-        @BridgeAbi\Pointer: arg_secret
+        @BridgeAbi\Pointer: arg_acc arg_secret
         @BridgeAbi\NativeValue: arg_start
         return: @BridgeAbi\NativeValue
     d_990d1a211382dbf99f56:
         @BridgeAbi\NativeValue: arg_hash
         return: @BridgeAbi\NativeValue
     d_c4dfc1006254aa1b5079:
-        size_t: arg_s
-        size_t: arg_align
+        size_t: arg_s arg_align
         return: @BridgeAbi\Pointer
     d_cb78bc679f443e4fa4e2:
-        @BridgeAbi\NativeValue: arg_h64
-        @BridgeAbi\NativeValue: arg_len
+        @BridgeAbi\NativeValue: arg_h64 arg_len
         return: @BridgeAbi\NativeValue
     d_d5bf445b26b2b96cffb4:
-        @BridgeAbi\Pointer: arg_XXH_RESTRICT
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_XXH_RESTRICT arg_arg2
     d_db28c15e4b9537d2631e:
         @BridgeAbi\Pointer: arg_statePtr
         @BridgeAbi\NativeValue: arg_seed
         @BridgeAbi\Pointer: arg_secret
         size_t: arg_secretSize
     d_db34e230d546f8c63782:
-        @BridgeAbi\Pointer: arg_XXH_RESTRICT
-        @BridgeAbi\Pointer: arg_XXH_RESTRICT_1
-        @BridgeAbi\Pointer: arg_XXH_RESTRICT_2
+        @BridgeAbi\Pointer: arg_XXH_RESTRICT arg_XXH_RESTRICT_1 arg_XXH_RESTRICT_2
         size_t: arg_arg4
     d_eae5d619530beb35a86e:
         @BridgeAbi\NativeValue: arg_hash

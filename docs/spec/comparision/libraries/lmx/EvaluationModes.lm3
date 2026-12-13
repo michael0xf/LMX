@@ -1,0 +1,19 @@
+PreparedOps:
+    lmx: T
+    @: left
+    operatorPriority: "+"
+    @: right
+    required: left right
+    return: int
+    twice:
+        return: \left + \left
+
+RawOps:
+    lmx: T
+    @: left
+    operatorPriority: "+"
+    @: right
+    required: left right
+    return: int
+    twice:
+        return: sys\eval(left) + sys\eval(left)

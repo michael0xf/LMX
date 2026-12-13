@@ -57,7 +57,7 @@ uint8_t * quirc_begin ( struct quirc * q , int * w , int * h )
 
 **Native result:** `uint8_t *`.
 
-**Call shape [`quirc_begin`](../image.lm2#L2128):**
+**Call shape [`quirc_begin`](../image.lm2#L2139):**
 
 ```lm2
 image\code\quirc\quirc_begin(input_q input_w input_h)
@@ -74,9 +74,9 @@ code may be obtained using accessor functions described below.
 
 **C implementation:** [identify.c:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=en#line-1090)
 
-Source: [quirc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-47) · [LMX adapter: image.lm2:2116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2116) · [quirc.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-56) · [LMX adapter: image.lm2:2116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2116) · [quirc.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-56) · [LMX adapter: image.lm2:2116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2116)
+Source: [quirc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-47) · [LMX adapter: image.lm2:2128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2128) · [quirc.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-56) · [LMX adapter: image.lm2:2128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2128) · [quirc.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-56) · [LMX adapter: image.lm2:2128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2128)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:56 (quirc: quirc_begin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-56) · [LMX adapter: image.lm2:2116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2116)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:56 (quirc: quirc_begin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-56) · [LMX adapter: image.lm2:2128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2128)
 
 
 <a id="method-capi_ec93b02db9ed6c17"></a>
@@ -98,7 +98,7 @@ int quirc_count ( const struct quirc * q )
 
 **Native result:** `int`.
 
-**Call shape [`quirc_count`](../image.lm2#L2179):**
+**Call shape [`quirc_count`](../image.lm2#L2192):**
 
 ```lm2
 image\code\quirc\quirc_count(input_q)
@@ -106,9 +106,9 @@ image\code\quirc\quirc_count(input_q)
 
 **C implementation:** [quirc.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-143)
 
-Source: [quirc.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-158) · [LMX adapter: image.lm2:2173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2173) · [quirc.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-161) · [LMX adapter: image.lm2:2173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2173) · [quirc.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-161) · [LMX adapter: image.lm2:2173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2173)
+Source: [quirc.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-158) · [LMX adapter: image.lm2:2186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2186) · [quirc.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-161) · [LMX adapter: image.lm2:2186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2186) · [quirc.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-161) · [LMX adapter: image.lm2:2186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2186)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:161 (quirc: quirc_count)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-161) · [LMX adapter: image.lm2:2173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2173)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:161 (quirc: quirc_count)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-161) · [LMX adapter: image.lm2:2186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2186)
 
 
 <a id="method-capi_e61edb7fe7deb593"></a>
@@ -131,7 +131,7 @@ quirc_decode_error_t quirc_decode ( const struct quirc_code * code , struct quir
 
 **Native result:** `quirc_decode_error_t`.
 
-**Call shape [`quirc_decode`](../image.lm2#L2082):**
+**Call shape [`quirc_decode`](../image.lm2#L2095):**
 
 ```lm2
 image\code\quirc\quirc_decode(input_code input_data)
@@ -139,9 +139,9 @@ image\code\quirc\quirc_decode(input_code input_data)
 
 **C implementation:** [decode.c:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fdecode.c&lang=en#line-883)
 
-Source: [quirc.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-167) · [LMX adapter: image.lm2:2074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2074) · [quirc.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-168) · [LMX adapter: image.lm2:2074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2074) · [quirc.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-168) · [LMX adapter: image.lm2:2074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2074)
+Source: [quirc.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-167) · [LMX adapter: image.lm2:2087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2087) · [quirc.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-168) · [LMX adapter: image.lm2:2087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2087) · [quirc.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-168) · [LMX adapter: image.lm2:2087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2087)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:168 (quirc: quirc_decode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-168) · [LMX adapter: image.lm2:2074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2074)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:168 (quirc: quirc_decode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-168) · [LMX adapter: image.lm2:2087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2087)
 
 
 <a id="method-capi_4138438764bdc40f"></a>
@@ -161,7 +161,7 @@ void quirc_destroy ( struct quirc * q )
 
 **Native result:** `void`.
 
-**Call shape [`quirc_destroy`](../image.lm2#L2189):**
+**Call shape [`quirc_destroy`](../image.lm2#L2202):**
 
 ```lm2
 image\code\quirc\quirc_destroy(input_q)
@@ -169,9 +169,9 @@ image\code\quirc\quirc_destroy(input_q)
 
 **C implementation:** [quirc.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-37)
 
-Source: [quirc.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-36) · [LMX adapter: image.lm2:2184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2184) · [quirc.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-37) · [LMX adapter: image.lm2:2184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2184) · [quirc.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-37) · [LMX adapter: image.lm2:2184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2184)
+Source: [quirc.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-36) · [LMX adapter: image.lm2:2197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2197) · [quirc.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-37) · [LMX adapter: image.lm2:2197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2197) · [quirc.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-37) · [LMX adapter: image.lm2:2197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2197)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:37 (quirc: quirc_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-37) · [LMX adapter: image.lm2:2184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2184)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:37 (quirc: quirc_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-37) · [LMX adapter: image.lm2:2197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2197)
 
 
 <a id="method-capi_8de134e55c0f39b8"></a>
@@ -189,7 +189,7 @@ void quirc_end ( struct quirc * q )
 
 **Native result:** `void`.
 
-**Call shape [`quirc_end`](../image.lm2#L2194):**
+**Call shape [`quirc_end`](../image.lm2#L2207):**
 
 ```lm2
 image\code\quirc\quirc_end(input_q)
@@ -197,9 +197,9 @@ image\code\quirc\quirc_end(input_q)
 
 **C implementation:** [identify.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=en#line-1104)
 
-Source: [quirc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-57) · [LMX adapter: image.lm2:2184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2184) · [quirc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-57) · [LMX adapter: image.lm2:2184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2184)
+Source: [quirc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-57) · [LMX adapter: image.lm2:2197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2197) · [quirc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-57) · [LMX adapter: image.lm2:2197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2197)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:57 (quirc: quirc_end)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-57) · [LMX adapter: image.lm2:2184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2184)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:57 (quirc: quirc_end)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-57) · [LMX adapter: image.lm2:2197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2197)
 
 
 <a id="method-capi_924cbcce0b44151b"></a>
@@ -221,7 +221,7 @@ void quirc_extract ( const struct quirc * q , int index , struct quirc_code * co
 
 **Native result:** `void`.
 
-**Call shape [`quirc_extract`](../image.lm2#L2096):**
+**Call shape [`quirc_extract`](../image.lm2#L2109):**
 
 ```lm2
 image\code\quirc\quirc_extract(input_q input_index input_code)
@@ -229,9 +229,9 @@ image\code\quirc\quirc_extract(input_q input_index input_code)
 
 **C implementation:** [identify.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=en#line-1118)
 
-Source: [quirc.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-163) · [LMX adapter: image.lm2:2087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2087) · [quirc.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-164) · [LMX adapter: image.lm2:2087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2087) · [quirc.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-164) · [LMX adapter: image.lm2:2087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2087)
+Source: [quirc.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-163) · [LMX adapter: image.lm2:2100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2100) · [quirc.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-164) · [LMX adapter: image.lm2:2100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2100) · [quirc.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-164) · [LMX adapter: image.lm2:2100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2100)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:164 (quirc: quirc_extract)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-164) · [LMX adapter: image.lm2:2087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2087)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:164 (quirc: quirc_extract)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-164) · [LMX adapter: image.lm2:2100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2100)
 
 
 <a id="method-capi_8965102ceee75c04"></a>
@@ -251,7 +251,7 @@ void quirc_flip ( struct quirc_code * code )
 
 **Native result:** `void`.
 
-**Call shape [`quirc_flip`](../image.lm2#L2204):**
+**Call shape [`quirc_flip`](../image.lm2#L2217):**
 
 ```lm2
 image\code\quirc\quirc_flip(input_code)
@@ -259,9 +259,9 @@ image\code\quirc\quirc_flip(input_code)
 
 **C implementation:** [decode.c:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fdecode.c&lang=en#line-935)
 
-Source: [quirc.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-171) · [LMX adapter: image.lm2:2199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2199) · [quirc.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-172) · [LMX adapter: image.lm2:2199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2199) · [quirc.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-172) · [LMX adapter: image.lm2:2199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2199)
+Source: [quirc.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-171) · [LMX adapter: image.lm2:2212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2212) · [quirc.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-172) · [LMX adapter: image.lm2:2212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2212) · [quirc.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-172) · [LMX adapter: image.lm2:2212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2212)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:172 (quirc: quirc_flip)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-172) · [LMX adapter: image.lm2:2199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2199)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:172 (quirc: quirc_flip)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-172) · [LMX adapter: image.lm2:2212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2212)
 
 
 <a id="method-capi_10f25b8a0ab13248"></a>
@@ -281,7 +281,7 @@ struct quirc * quirc_new ( void )
 
 **Native result:** `struct quirc *`.
 
-**Call shape [`quirc_new`](../image.lm2#L2147):**
+**Call shape [`quirc_new`](../image.lm2#L2158):**
 
 ```lm2
 image\code\quirc\quirc_new()
@@ -289,9 +289,9 @@ image\code\quirc\quirc_new()
 
 **C implementation:** [quirc.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-26)
 
-Source: [quirc.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-31) · [LMX adapter: image.lm2:2141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2141) · [quirc.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-34) · [LMX adapter: image.lm2:2141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2141)
+Source: [quirc.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-31) · [LMX adapter: image.lm2:2152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2152) · [quirc.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-34) · [LMX adapter: image.lm2:2152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2152)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:34 (quirc: quirc_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-34) · [LMX adapter: image.lm2:2141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2141)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:34 (quirc: quirc_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-34) · [LMX adapter: image.lm2:2152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2152)
 
 <a id="scenario-more_systems_quirc_read_code"></a>
 **Read a QR code from an in-memory image**
@@ -312,11 +312,13 @@ MoreSystemsQuircReadCode:
         [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uchar: temporary
         [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uchar: qr
         Standard\assert(image\code\qrcodegen\qrcodegen_encodeText("LMX" @temporary[0] @qr[0] QrcodeNative\qrcodegen_Ecc_LOW() 1 1 QrcodeNative\qrcodegen_Mask_0() 0))
-        int: modules := image\code\qrcodegen\qrcodegen_getSize(@qr[0])
-        int: side := (modules + 8) * 4
+        int:
+            modules := image\code\qrcodegen\qrcodegen_getSize(@qr[0])
+            side := (modules + 8) * 4
         Standard\assert(image\code\quirc\quirc_resize(reader side side) = 0)
-        int: width := 0
-        int: height := 0
+        int:
+            width := 0
+            height := 0
         @uchar: pixels := image\code\quirc\quirc_begin(reader @width @height)
         Standard\assert(pixels != 0 && width = side && height = side)
         Standard\memset(pixels 255 side * side)
@@ -372,7 +374,7 @@ int quirc_resize ( struct quirc * q , int w , int h )
 
 **Native result:** `int`.
 
-**Call shape [`quirc_resize`](../image.lm2#L2111):**
+**Call shape [`quirc_resize`](../image.lm2#L2123):**
 
 ```lm2
 image\code\quirc\quirc_resize(input_q input_w input_h)
@@ -388,9 +390,9 @@ not be allocated.
 
 **C implementation:** [quirc.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-48)
 
-Source: [quirc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-39) · [LMX adapter: image.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2101) · [quirc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-45) · [LMX adapter: image.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2101) · [quirc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-45) · [LMX adapter: image.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2101)
+Source: [quirc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-39) · [LMX adapter: image.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2114) · [quirc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-45) · [LMX adapter: image.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2114) · [quirc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-45) · [LMX adapter: image.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2114)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:45 (quirc: quirc_resize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-45) · [LMX adapter: image.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2101)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:45 (quirc: quirc_resize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-45) · [LMX adapter: image.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2114)
 
 
 <a id="method-capi_b0acb2607813b0a1"></a>
@@ -412,7 +414,7 @@ const char * quirc_strerror ( quirc_decode_error_t err )
 
 **Native result:** `const char *`.
 
-**Call shape [`quirc_strerror`](../image.lm2#L2168):**
+**Call shape [`quirc_strerror`](../image.lm2#L2181):**
 
 ```lm2
 image\code\quirc\quirc_strerror(input_err)
@@ -420,9 +422,9 @@ image\code\quirc\quirc_strerror(input_err)
 
 **C implementation:** [quirc.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-159)
 
-Source: [quirc.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-77) · [LMX adapter: image.lm2:2162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2162) · [quirc.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-78) · [LMX adapter: image.lm2:2162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2162) · [quirc.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-78) · [LMX adapter: image.lm2:2162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2162)
+Source: [quirc.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-77) · [LMX adapter: image.lm2:2175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2175) · [quirc.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-78) · [LMX adapter: image.lm2:2175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2175) · [quirc.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-78) · [LMX adapter: image.lm2:2175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2175)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:78 (quirc: quirc_strerror)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-78) · [LMX adapter: image.lm2:2162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2162)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:78 (quirc: quirc_strerror)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-78) · [LMX adapter: image.lm2:2175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2175)
 
 
 <a id="method-capi_8f7438bdf0f21bf5"></a>
@@ -442,7 +444,7 @@ const char * quirc_version ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`quirc_version`](../image.lm2#L2138):**
+**Call shape [`quirc_version`](../image.lm2#L2149):**
 
 ```lm2
 image\code\quirc\quirc_version()
@@ -462,6 +464,6 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [quirc.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-21)
 
-Source: [quirc.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-28) · [LMX adapter: image.lm2:2132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2132) · [quirc.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-29) · [LMX adapter: image.lm2:2132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2132)
+Source: [quirc.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-28) · [LMX adapter: image.lm2:2143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2143) · [quirc.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-29) · [LMX adapter: image.lm2:2143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2143)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:29 (quirc: quirc_version)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-29) · [LMX adapter: image.lm2:2132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2132)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:29 (quirc: quirc_version)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-29) · [LMX adapter: image.lm2:2143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2143)

@@ -8,4 +8,4 @@ GenannNative:
             network\activation_output := c.genann_act_linear
     ---
     LinearOutputSignature :: LinearOutput
-    @LinearOutputSignature: useLinearOutput LinearOutput\select
+    @LinearOutputSignature: useLinearOutput := LinearOutput\select

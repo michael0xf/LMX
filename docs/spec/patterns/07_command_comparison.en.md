@@ -4,31 +4,28 @@ Command gives an action a value that can be stored and passed to an invoker.
 
 ## How the example works
 
-`CommandState` holds a number, initially zero. The first call to `invoke` uses the default `add_two` to reach 2. The second call supplies `@twice`, which doubles the updated number.
+Each call of `demo` starts with `value = 0`. The first `actions\invoke()` runs the default command and adds 2. The second call passes `@actions\twice` and doubles the same value. The two commands share the variable in the active `demo` frame, just like `nonlocal value` in Python.
 
 The call `commands\demo()` returns **4**.
 
 ## 1. LMX
 
 ```lmx
-CommandState:
-    int: value := 0
-
 commands:
-    @: state
-    @: command := @add_two
+    int: value := 0
     return: int
-    add_two:
-        state\int\value += 2
-    twice:
-        state\int\value *= 2
-    invoke:
-        command(state)
+    actions:
+        lmx: command := @add_two
+        add_two:
+            value += 2
+        twice:
+            value *= 2
+        invoke:
+            command()
     demo:
-        @: state := (int: value := 0)
-        invoke(state)
-        invoke(state, @twice)
-        return: state\int\value
+        actions\invoke()
+        actions\invoke(@actions\twice)
+        return: value
 ```
 
 ## 2. Python
@@ -221,14 +218,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 210 | 330 | 18 | 1.00× |
-| Python | 185 | 283 | 17 | 0.88× |
-| Java | 317 | 543 | 28 | 1.51× |
-| C++ | 252 | 371 | 18 | 1.20× |
-| C# | 250 | 437 | 20 | 1.19× |
-| TypeScript | 210 | 318 | 15 | 1.00× |
-| Go | 214 | 353 | 20 | 1.02× |
-| Rust | 281 | 361 | 13 | 1.34× |
+| LMX | 169 | 304 | 15 | 1.00× |
+| Python | 185 | 283 | 17 | 1.09× |
+| Java | 317 | 543 | 28 | 1.88× |
+| C++ | 252 | 371 | 18 | 1.49× |
+| C# | 250 | 437 | 20 | 1.48× |
+| TypeScript | 210 | 318 | 15 | 1.24× |
+| Go | 214 | 353 | 20 | 1.27× |
+| Rust | 281 | 361 | 13 | 1.66× |
 
 ## Sources
 

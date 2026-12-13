@@ -8,4 +8,4 @@ TinyCborNative:
             return: c.CborNoError
     ---
     CborNoErrorCallSignature :: CborNoErrorCall
-    @CborNoErrorCallSignature: CborNoError CborNoErrorCall\run
+    @CborNoErrorCallSignature: CborNoError := CborNoErrorCall\run

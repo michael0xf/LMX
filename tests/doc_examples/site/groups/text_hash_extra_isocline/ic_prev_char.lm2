@@ -1,2 +1,2 @@
-long: observed ui\terminal\isocline\ic_prev_char(s pos)
-int: matches observed = expected
+long: observed := ui\terminal\isocline\ic_prev_char(s pos)
+int: matches := observed = expected

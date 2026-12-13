@@ -518,31 +518,34 @@
     },
     {
       "name": "identity",
-      "signature": "identity(typeToken)",
-      "scope": "typed T -> T for any valid value type",
+      "signature": "identity(T arg)",
+      "scope": "Return arg directly with declared type T, supplied as the first lmx input",
       "variants": [
         {
           "family": "default",
           "api": "FxIdentity\\identity",
           "source": "src/generic_combinators.lmx",
           "roles": [
-            "TYPE"
+            "TYPE",
+            "VALUE"
           ],
-          "result": "exact selected signature; record-result adapters retain the actual profile",
-          "throws": "finite declared source contract plus actually reached adaptive preparation",
+          "result": "T",
+          "throws": "No explicit throws in the body. Ordinary argument admission applies.",
           "publication_status": "source_and_contract_integrated; runtime_NOT_RUN",
           "call": {
             "target": "FxIdentity\\identity",
             "route": "existing-receiver",
             "argument_roles": [
-              "TYPE"
+              "TYPE",
+              "VALUE"
             ]
           },
           "operand": {
             "target": "FxIdentity\\identity",
             "route": "role-aware-translator",
             "argument_roles": [
-              "TYPE"
+              "TYPE",
+              "VALUE"
             ],
             "depth_policy": "declared-role-contract"
           }
@@ -553,14 +556,16 @@
           "target": "FxIdentity\\identity",
           "route": "existing-receiver",
           "argument_roles": [
-            "TYPE"
+            "TYPE",
+            "VALUE"
           ]
         },
         "operand": {
           "target": "FxIdentity\\identity",
           "route": "role-aware-translator",
           "argument_roles": [
-            "TYPE"
+            "TYPE",
+            "VALUE"
           ],
           "depth_policy": "declared-role-contract"
         }

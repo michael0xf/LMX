@@ -10,8 +10,7 @@ C99SignatureData_storage_extra_fatfs:
         uchar: arg_pdrv
         return: uchar
     d_9955bea2f527b9829673:
-        uchar: arg_pdrv
-        uchar: arg_cmd
+        uchar: arg_pdrv arg_cmd
         @BridgeAbi\Pointer: arg_buff
         return: @BridgeAbi\NativeValue
     d_c895fc7cb61600680c88:

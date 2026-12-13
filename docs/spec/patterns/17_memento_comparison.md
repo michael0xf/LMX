@@ -12,8 +12,9 @@
 
 ```lmx
 Editor:
-    int: value
-    int: state := 0
+    int:
+        value
+        state := 0
     return: int
     set:
         node\int\state := value
@@ -25,7 +26,7 @@ Editor:
         save:
             return: (merge(@Editor, ()))
         restore:
-            node\int\state := snapshot\int\state
+            Editor\int\state := snapshot\int\state
     ---
     demo:
         set(5)
@@ -33,9 +34,9 @@ Editor:
         set(9)
         @: second := history\save()
         set(13)
-        history\restore(snapshot := first)
+        history\restore(first)
         int: low := read()
-        history\restore(snapshot := second)
+        history\restore(second)
         return: low * 10 + read()
 ```
 
@@ -330,14 +331,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 343 | 573 | 26 | 1.00× |
+| LMX | 345 | 586 | 27 | 1.00× |
 | Python | 396 | 558 | 29 | 1.15× |
-| Java | 460 | 786 | 36 | 1.34× |
-| C++ | 381 | 562 | 32 | 1.11× |
-| C# | 450 | 749 | 34 | 1.31× |
+| Java | 460 | 786 | 36 | 1.33× |
+| C++ | 381 | 562 | 32 | 1.10× |
+| C# | 450 | 749 | 34 | 1.30× |
 | TypeScript | 440 | 623 | 32 | 1.28× |
-| Go | 450 | 591 | 34 | 1.31× |
-| Rust | 456 | 649 | 35 | 1.33× |
+| Go | 450 | 591 | 34 | 1.30× |
+| Rust | 456 | 649 | 35 | 1.32× |
 
 Общая таблица серии доступна в [Excel](LMX_Comparison_10-18.xlsx) и [PDF](LMX_Comparison_10-18.pdf).
 

@@ -15,23 +15,20 @@
 ```lmx
 Transfer:
     @: db
-    int: fromId
-    int: toId
-    int: amount
+    int: fromId toId amount
     body:
         throws: Funds
-        int: a := db\readLocked(fromId)
-        int: b := db\readLocked(toId)
+        int: a := db\readLocked(fromId), b := db\readLocked(toId)
         if: amount < 0 || fromId = toId || a < amount
             throw: Funds()
         db\write(fromId, a - amount)
         db\write(toId, b + amount)
     execute:
-        throws: copy(@partial\throws)
-        db\atomic(body := partial(@body, (db; fromId; toId; amount)))
+        throws: Funds
+        db\atomic(@body)
 ```
 
-db.atomic вызывает body синхронно; readLocked блокирует нужную строку до конца транзакции. В сценарии fromId < toId; для общего случая нужен единый порядок захвата. Все db-методы — порт адаптера. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.
+`atomic` синхронно вызывает `body()`. Пропущенные входы получают значения из активного кадра `execute` с той же шапкой. `readLocked` удерживает блокировки до конца транзакции. Здесь `fromId < toId`, для произвольной пары нужен согласованный порядок блокировок.
 
 [Отдельный листинг](examples/lmx/025_transaction_script.lm3)
 
@@ -81,7 +78,7 @@ public static class Transfers {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 294 | 16 |
+| LMX | 232 | 13 |
 | Python | 222 | 8 |
 | C# | 387 | 16 |
 

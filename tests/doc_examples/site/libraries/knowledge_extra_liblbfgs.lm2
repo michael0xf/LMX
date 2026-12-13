@@ -7,5 +7,5 @@ AtMinimum:
     @math\optimize\liblbfgs\lbfgs_parameter_t: options
     return: int
     run:
-        int: count 16
+        int: count := 16
         return: math\optimize\liblbfgs\lbfgs(count point value evaluate progress context options)

@@ -1,6 +1,0 @@
-SumContext:
-    int: lhs
-    int: rhs
-    return: int
-    sum:
-        return: lhs + rhs

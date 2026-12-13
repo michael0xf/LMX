@@ -3,19 +3,15 @@
 
 C99SignatureData_platform_extra_apr_util:
     d_09f1cf19d07d1bb3e05a:
-        @BridgeAbi\Pointer: arg_b
-        @BridgeAbi\Pointer: arg_str
-        @BridgeAbi\Pointer: arg_len
+        @BridgeAbi\Pointer: arg_b arg_str arg_len
         @BridgeAbi\NativeValue: arg_block
         return: @BridgeAbi\NativeValue
     d_0dde3bcc26b31d923de7:
-        @BridgeAbi\Pointer: arg_baton
-        @BridgeAbi\Pointer: arg_mc
+        @BridgeAbi\Pointer: arg_baton arg_mc
         @BridgeAbi\NativeValue: arg_hash
         return: @BridgeAbi\Pointer
     d_1b2fb74d15baddb8cf34:
-        @BridgeAbi\Pointer: arg_this_pattern
-        @BridgeAbi\Pointer: arg_s
+        @BridgeAbi\Pointer: arg_this_pattern arg_s
         @BridgeAbi\NativeValue: arg_slen
         return: @BridgeAbi\Pointer
     d_1c5d4ddb8a94233aeb4a:
@@ -25,31 +21,24 @@ C99SignatureData_platform_extra_apr_util:
     d_22e454cc7719676d914b:
         @BridgeAbi\Pointer: arg_e
     d_311a328df39a6716261c:
-        @BridgeAbi\Pointer: arg_e
-        @BridgeAbi\Pointer: arg_pool
+        @BridgeAbi\Pointer: arg_e arg_pool
         return: @BridgeAbi\NativeValue
     d_42c30514999bdd0f1104:
-        @BridgeAbi\Pointer: arg_baton
-        @BridgeAbi\Pointer: arg_rc
+        @BridgeAbi\Pointer: arg_baton arg_rc
         @BridgeAbi\NativeValue: arg_hash
         return: @BridgeAbi\Pointer
     d_45baff3ba5960dda0a4c:
-        @BridgeAbi\Pointer: arg_bb
-        @BridgeAbi\Pointer: arg_ctx
+        @BridgeAbi\Pointer: arg_bb arg_ctx
         return: @BridgeAbi\NativeValue
     d_57556f7cd064941aa430:
-        @BridgeAbi\Pointer: arg_e
-        @BridgeAbi\Pointer: arg_c
+        @BridgeAbi\Pointer: arg_e arg_c
         return: @BridgeAbi\NativeValue
     d_7689b6426a001d00f831:
-        @BridgeAbi\Pointer: arg_resource
-        @BridgeAbi\Pointer: arg_params
-        @BridgeAbi\Pointer: arg_pool
+        @BridgeAbi\Pointer: arg_resource arg_params arg_pool
         return: @BridgeAbi\NativeValue
     d_bb5bb1b3a77487eecdeb: ()
     d_bee66327d6007fa105f4:
-        @BridgeAbi\Pointer: arg_baton
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_baton arg_data
         @BridgeAbi\NativeValue: arg_data_len
         return: @BridgeAbi\NativeValue
     d_d0d83d8a64e267ecf522:

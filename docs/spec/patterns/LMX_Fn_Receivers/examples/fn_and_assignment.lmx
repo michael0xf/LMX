@@ -45,8 +45,9 @@ FxFnReadyCodesExample:
     return: int
     run:
         throws: copy(@FxThrows\fixture)
-        @: made := (type(FxFnReadySamples\int\number) FxToOperand\`->` (type(FxFnReadySamples\double\scale) type(FxFnReadySamples\@\reference) type(FxFnReadySamples\int\number)))
-        @: info := FxKernel\signature(subject := made)
+        @:
+            made := (type(FxFnReadySamples\int\number) FxToOperand\`->` (type(FxFnReadySamples\double\scale) type(FxFnReadySamples\@\reference) type(FxFnReadySamples\int\number)))
+            info := FxKernel\signature(subject := made)
         sys\assert(length(info\inputTypes) = 3)
         sys\assert(info\hasResult = 1)
         @made: selected := @FxFnMixedTarget\run
@@ -63,16 +64,18 @@ FxFnUninitExample:
     return: int
     run:
         throws: copy(@FxThrows\capture)
-        lmx: integralTag := type(\FxFnUninitSamples\integral\int[0])
-        lmx: realTag := type(\FxFnUninitSamples\real\double[0])
-        lmx: referenceTag := type(\FxFnUninitSamples\reference\@[0])
+        lmx:
+            integralTag := type(\FxFnUninitSamples\integral\int[0])
+            realTag := type(\FxFnUninitSamples\real\double[0])
+            referenceTag := type(\FxFnUninitSamples\reference\@[0])
         []@: tokens := []
         sys\resize(tokens 3)
         tokens[0] := FxFnUninitSamples\integral\int[0]
         tokens[1] := FxFnUninitSamples\real\double[0]
         tokens[2] := FxFnUninitSamples\reference\@[0]
-        @: made := FxToTypes\`->`(inputs := tokens, result := FxFnUninitSamples\integral\int[0])
-        @: info := FxKernel\signature(subject := made)
+        @:
+            made := FxToTypes\`->`(inputs := tokens, result := FxFnUninitSamples\integral\int[0])
+            info := FxKernel\signature(subject := made)
         sys\assert(length(info\inputTypes) = 3)
         sys\assert(info\hasResult = 1)
         @made: selected := @FxFnMixedTarget\run
@@ -103,8 +106,9 @@ FxFnProcedureExample:
         @: original := FxKernel\signature(subject := @FxFnProcedureTarget\run)
         sys\assert(original\hasResult = 0)
         []@: tokens := []
-        @: made := FxToTypes\`->`(inputs := tokens, result := original\resultType)
-        @: info := FxKernel\signature(subject := made)
+        @:
+            made := FxToTypes\`->`(inputs := tokens, result := original\resultType)
+            info := FxKernel\signature(subject := made)
         sys\assert(length(info\inputTypes) = 0)
         sys\assert(info\hasResult = 0)
         sys\assert(FxFnProcedureState\int\calls = 0)
@@ -120,9 +124,10 @@ FxGroupRotateExample:
     return: int
     run:
         throws: copy(@FxThrows\fixture)
-        int: a := 1
-        int: b := 2
-        int: c := 3
+        int:
+            a := 1
+            b := 2
+            c := 3
         (a b c) := (b c a)
         sys\assert(a = 2)
         sys\assert(b = 3)
@@ -131,9 +136,10 @@ FxGroupRotateExample:
 
 # Имена полей намеренно не совпадают с именами получателей присваивания.
 FxAssignmentSource:
-    int: first := 4
-    int: second := 5
-    int: third := 6
+    int:
+        first := 4
+        second := 5
+        third := 6
 
 # 5. copy(s) даёт явный поток полей для позиционной записи; внешняя группа
 # справа не нужна. Группировщик сохраняет дерево и текущий уровень потока,
@@ -142,9 +148,10 @@ FxGroupCopyExample:
     return: int
     run:
         throws: copy(@FxThrows\fixture)
-        int: a := 0
-        int: b := 0
-        int: c := 0
+        int:
+            a := 0
+            b := 0
+            c := 0
         @: s := @FxAssignmentSource
         (a b c) := (copy(s))
         sys\assert(a = 4)

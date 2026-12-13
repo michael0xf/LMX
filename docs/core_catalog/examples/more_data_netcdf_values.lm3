@@ -5,11 +5,10 @@ include: "../bindings/extensions/scientific_formats_netcdf.lm2"
 NetcdfValues:
     return: int
     run:
-        int: file
-        int: dimension
-        int: variable
-        [3]int: input := [5, 10, 15]
-        [3]int: output
+        int: file dimension variable
+        [3]int:
+            input := [5, 10, 15]
+            output
         Standard\assert(document\netcdf\nc_create("readings.nc", NetcdfNative\NC_CLOBBER(), @file) = NetcdfNative\NC_NOERR())
         Standard\assert(document\netcdf\nc_def_dim(file, "sample", 3, @dimension) = NetcdfNative\NC_NOERR())
         Standard\assert(document\netcdf\nc_def_var(file, "readings", NetcdfNative\NC_INT(), 1, @dimension, @variable) = NetcdfNative\NC_NOERR())

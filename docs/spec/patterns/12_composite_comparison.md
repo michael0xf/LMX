@@ -18,17 +18,19 @@ Leaf:
         return: value
 
 Pair:
-    @: left
-    @: right
+    @:
+        left
+        right
     return: int
     total:
         return: left\total() + right\total()
     demo:
-        @: a := derive(@Leaf, (int: value := 2))
-        @: b := derive(@Leaf, (int: value := 3))
-        @: c := derive(@Leaf, (int: value := 5))
-        @: inner := derive(@Pair, (@: left := b; @: right := c))
-        @: tree := derive(@Pair, (@: left := a; @: right := inner))
+        @:
+            a := derive(@Leaf, (int: value := 2))
+            b := derive(@Leaf, (int: value := 3))
+            c := derive(@Leaf, (int: value := 5))
+            inner := derive(@Pair, (@: left := b, right := c))
+            tree := derive(@Pair, (@: left := a, right := inner))
         return: tree\total()
 ```
 
@@ -294,14 +296,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 301 | 457 | 19 | 1.00× |
-| Python | 295 | 430 | 22 | 0.98× |
-| Java | 480 | 756 | 33 | 1.59× |
-| C++ | 453 | 592 | 24 | 1.50× |
-| C# | 469 | 746 | 33 | 1.56× |
-| TypeScript | 499 | 673 | 32 | 1.66× |
-| Go | 312 | 426 | 28 | 1.04× |
-| Rust | 379 | 530 | 29 | 1.26× |
+| LMX | 311 | 512 | 21 | 1.00× |
+| Python | 295 | 430 | 22 | 0.95× |
+| Java | 480 | 756 | 33 | 1.54× |
+| C++ | 453 | 592 | 24 | 1.46× |
+| C# | 469 | 746 | 33 | 1.51× |
+| TypeScript | 499 | 673 | 32 | 1.60× |
+| Go | 312 | 426 | 28 | 1.00× |
+| Rust | 379 | 530 | 29 | 1.22× |
 
 Общая таблица серии доступна в [Excel](LMX_Comparison_10-18.xlsx) и [PDF](LMX_Comparison_10-18.pdf).
 

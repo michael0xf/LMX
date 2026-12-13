@@ -8,9 +8,7 @@ JobQueueMessage:
 
 WorkerMessage:
     int: job
-    @: queueOwner
-    @: selfAddress
-    @: process
+    @: queueOwner selfAddress process
     start:
         post:
             ask:

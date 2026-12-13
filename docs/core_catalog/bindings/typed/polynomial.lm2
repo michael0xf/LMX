@@ -40,10 +40,10 @@ audio:
                     return: c.lmx_polycf_findroots_durandkerner(sys\storage(coefficients), count, sys\storage(roots))
             ---
             RootsFromDouble :: audio\dsp\liquid_dsp\roots_from_double
-            @RootsFromDouble: poly_findroots_durandkerner audio\dsp\liquid_dsp\roots_from_double\poly_findroots_durandkerner
+            @RootsFromDouble: poly_findroots_durandkerner := audio\dsp\liquid_dsp\roots_from_double\poly_findroots_durandkerner
             RootsFromFloat :: audio\dsp\liquid_dsp\roots_from_float
-            @RootsFromFloat: polyf_findroots_durandkerner audio\dsp\liquid_dsp\roots_from_float\polyf_findroots_durandkerner
+            @RootsFromFloat: polyf_findroots_durandkerner := audio\dsp\liquid_dsp\roots_from_float\polyf_findroots_durandkerner
             RootsFromDoubleComplex :: audio\dsp\liquid_dsp\roots_from_double_complex
-            @RootsFromDoubleComplex: polyc_findroots_durandkerner audio\dsp\liquid_dsp\roots_from_double_complex\polyc_findroots_durandkerner
+            @RootsFromDoubleComplex: polyc_findroots_durandkerner := audio\dsp\liquid_dsp\roots_from_double_complex\polyc_findroots_durandkerner
             RootsFromFloatComplex :: audio\dsp\liquid_dsp\roots_from_float_complex
-            @RootsFromFloatComplex: polycf_findroots_durandkerner audio\dsp\liquid_dsp\roots_from_float_complex\polycf_findroots_durandkerner
+            @RootsFromFloatComplex: polycf_findroots_durandkerner := audio\dsp\liquid_dsp\roots_from_float_complex\polycf_findroots_durandkerner

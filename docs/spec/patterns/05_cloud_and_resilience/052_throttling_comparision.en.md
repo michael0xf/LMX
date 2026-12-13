@@ -14,9 +14,10 @@ A fixed window permits a burst at the boundary between adjacent windows. This is
 
 ```lmx
 ThrottleMessage:
-    int: now
-    int: window := -1
-    int: count := 0
+    int:
+        now
+        window := -1
+        count := 0
     return: int
     allow:
         int: current := now / 10
@@ -77,7 +78,7 @@ The algorithm and state are identical; Message prevents concurrent modification 
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 179 | 14 |
+| LMX | 197 | 15 |
 | Go | 177 | 7 |
 | C# | 170 | 9 |
 

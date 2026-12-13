@@ -75,7 +75,7 @@ A later reply message is covered by the [asynchronous example](extended_comparis
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 219 | 8 |
+| LMX | 221 | 8 |
 | Go | 177 | 5 |
 | C# | 167 | 5 |
 

@@ -9,4 +9,4 @@ QuadpackNative:
             return: c.more_science_infinite_integrand
     ---
     ExponentialIntegrandCallSignature :: ExponentialIntegrandCall
-    @ExponentialIntegrandCallSignature: exponentialIntegrand ExponentialIntegrandCall\run
+    @ExponentialIntegrandCallSignature: exponentialIntegrand := ExponentialIntegrandCall\run

@@ -19,21 +19,18 @@ Product:
     create:
         return: Product
         small:
-            Product\int\payload := 10
-            return: (merge(@Product, ()))
+            return: derive(@Product, (int: payload := 10))
         large:
-            Product\int\payload := 20
-            return: (merge(@Product, ()))
+            return: derive(@Product, (int: payload := 20))
 
 add1:
-    @: product := @Product
+    @: product
     return: int
     execute:
         return: product\read() + 1
     demo:
-        import: Product
-        int: first := execute(create\small())
-        return: first + execute(create\large())
+        int: first := execute(Product\create\small())
+        return: first + execute(Product\create\large())
 ```
 
 ## 2. Python
@@ -288,7 +285,7 @@ pub fn demo() -> i32 {
 
 ## What the example shows
 
-`merge` copies fields and the parentheses collect them into a single result. This keeps the first product intact when the factory builds the next one. The same consumer can use either.
+`derive` combines the prototype with a new payload. Each result has its own fields and the same `read` interface.
 
 ## Source measurements
 
@@ -296,14 +293,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 313 | 503 | 23 | 1.00× |
+| LMX | 312 | 471 | 20 | 1.00× |
 | Python | 328 | 461 | 24 | 1.05× |
-| Java | 411 | 701 | 35 | 1.31× |
+| Java | 411 | 701 | 35 | 1.32× |
 | C++ | 297 | 443 | 27 | 0.95× |
-| C# | 395 | 640 | 29 | 1.26× |
+| C# | 395 | 640 | 29 | 1.27× |
 | TypeScript | 394 | 546 | 27 | 1.26× |
 | Go | 390 | 503 | 29 | 1.25× |
-| Rust | 364 | 526 | 30 | 1.16× |
+| Rust | 364 | 526 | 30 | 1.17× |
 
 ## Sources
 

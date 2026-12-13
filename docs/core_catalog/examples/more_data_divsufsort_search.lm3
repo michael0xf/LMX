@@ -5,8 +5,9 @@ DivsufsortSearch:
     return: int
     run:
         []char: sourceText := "banana\0"
-        [6]int32_t: expected := [5, 3, 1, 0, 4, 2]
-        [6]int32_t: suffixes
+        [6]int32_t:
+            expected := [5, 3, 1, 0, 4, 2]
+            suffixes
         int32_t: first := -1
         Standard\assert(text\search\divsufsort((cast: (const: @text\search\libdivsufsort\sauchar_t) @sourceText[0]), @suffixes[0], 6) = 0)
         Standard\assert(text\search\sufcheck((cast: (const: @text\search\libdivsufsort\sauchar_t) @sourceText[0]), @suffixes[0], 6, 0) = 0)

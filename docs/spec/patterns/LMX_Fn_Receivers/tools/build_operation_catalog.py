@@ -65,7 +65,7 @@ for index, d in enumerate(definitions, 1):
         if variant['operand']['route']=='asOperand':
             field = variant['operand']['target'].split('\\')[-1]
             operands.append('            '+field+' := FxAsOperand\\asOperand(@'+variant['api']+', sys\\priority("+"))')
-        families += ['        '+variant['family']+':', '            @: call := @'+variant['call']['target'], '            @: operand := '+('' if variant['operand']['route']=='asOperand' else '@')+variant['operand']['target']]
+        families += ['        '+variant['family']+':', '            @:', '                call := @'+variant['call']['target'], '                operand := '+('' if variant['operand']['route']=='asOperand' else '@')+variant['operand']['target']]
 write_lmx(R/'src/public.lmx', public)
 write_lmx(R/'src/public_operands.lmx', operands)
 write_lmx(R/'src/public_families.lmx', families)

@@ -22,8 +22,9 @@ Backends:
         return: 200 + route
 
 Router:
-    int: migrated := 0
-    int: route
+    int:
+        migrated := 0
+        route
     return: int
     handle:
         if: route = 1 && node\int\migrated != 0
@@ -89,7 +90,7 @@ func demo() int {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 316 | 20 |
+| LMX | 328 | 21 |
 | Java | 309 | 15 |
 | Go | 227 | 12 |
 

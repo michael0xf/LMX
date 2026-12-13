@@ -14,17 +14,16 @@
 
 ```lmx
 Publisher:
-    @: audit
-    @: stock
-    @: sendEvent
+    @: audit stock sendEvent
     int: quantity
     publish:
         sendEvent(destination := audit, quantity := quantity)
         sendEvent(destination := stock, quantity := quantity)
 
 Consumer:
-    int: total := 0
-    int: quantity
+    int:
+        total := 0
+        quantity
     receiveEvent:
         node\int\total += quantity
 ```
@@ -74,7 +73,7 @@ func (c *Consumer) ReceiveEvent(quantity int) { c.Total += quantity }
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 215 | 13 |
+| LMX | 213 | 12 |
 | Java | 263 | 11 |
 | Go | 241 | 8 |
 

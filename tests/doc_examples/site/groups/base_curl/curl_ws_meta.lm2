@@ -1,2 +1,2 @@
-const: @net\curl\struct_curl_ws_frame: address net\curl\curl_ws_meta(curl)
-int: hasAddress address != 0
+const: @net\curl\struct_curl_ws_frame: address := net\curl\curl_ws_meta(curl)
+int: hasAddress := address != 0

@@ -3,7 +3,7 @@
 NoCapture:
     return: int
     run:
-        int: secret 7
+        int: secret := 7
         catch:
             return: int
             Probe:

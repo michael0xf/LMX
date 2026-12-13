@@ -13,29 +13,22 @@ kind ограничен 0 и 1; иной kind в этом fixture использ
 ## LMX
 
 ```lmx
-Small:
-    int: cost := 5
-
-Large:
-    int: cost := 9
-
 Factory:
     int: kind
     return: @
     create:
         if: kind = 0
-            return: (merge(@Small, ()))
-        return: (merge(@Large, ()))
+            return: (int: cost := 5)
+        return: (int: cost := 9)
 
 Demo:
     return: int
     run:
-        @: a := Factory\create(kind := 0)
-        @: b := Factory\create(kind := 1)
+        @: a := Factory\create(0), b := Factory\create(1)
         return: a\int\cost + b\int\cost
 ```
 
-Вызов `Demo\run()`. Явная группа собирает поля copy в один новый продукт. У продукта нет метода, поэтому отдельные слоты группирующего контейнера не создают неоднозначности владельца состояния.
+Каждый вызов `create` формирует запись с полем `cost`. Вызов `Demo\run()` складывает цены двух продуктов и возвращает 14.
 
 [Отдельный листинг](examples/lmx/076_simple_factory.lm3)
 
@@ -79,7 +72,7 @@ def demo():
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 211 | 17 |
+| LMX | 170 | 12 |
 | Java | 155 | 5 |
 | Python | 141 | 7 |
 

@@ -237,11 +237,11 @@ class NativeTypeTableTests(unittest.TestCase):
         published = native.readable_record(record(["c.bool"]), table=table())
         text = ('api:\n    demo:\n        Args:\n            native_bool: arg0\n'
                 '            return: int\n            invoke:\n                return: c.consume(arg0)\n'
-                '        Notes:\n            []char: text "native_bool: arg0"\n')
+                '        Notes:\n            []char: text := "native_bool: arg0"\n')
         projected, count = native.lower_native_type_declarations(text, [published])
         self.assertEqual(count, 1)
         self.assertIn("            c.bool: arg0\n", projected)
-        self.assertIn('[]char: text "native_bool: arg0"', projected)
+        self.assertIn('[]char: text := "native_bool: arg0"', projected)
         self.assertIn("return: c.consume(arg0)", projected)
         self.assertEqual(native.lower_native_type_declarations(projected, [published]), (projected, 0))
         with self.assertRaisesRegex(names.TypeTableError, "differs from DATA"):

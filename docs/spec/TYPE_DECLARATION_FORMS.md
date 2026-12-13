@@ -214,8 +214,7 @@ Both declarations create dynamic instance descriptors without guessing unspecifi
 ## 3. Universal references are still ordinary value declarations
 
 ```lmx
-@: model := @Model
-@: resource := @Resource
+@: model := @Model, resource := @Resource
 ```
 
 Both declarations create void-pointer places. Explicit `@Model` and `@Resource`
@@ -527,8 +526,7 @@ normal contracts. For example, with N equal to 3:
 Calls and nested indexing remain ordinary expressions too:
 
 ```lmx
-[]int: row := [1 2 3]
-[]int: sizes := [2 3]
+[]int: row := [1 2 3], sizes := [2 3]
 int: axis := 1
 [][length(row)]int: [1 2 3 4 5 6]
 [][sizes[axis]]int: [1 2 3 4 5 6]

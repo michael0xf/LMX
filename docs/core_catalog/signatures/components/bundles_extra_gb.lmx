@@ -6,21 +6,12 @@ C99SignatureData_bundles_extra_gb:
         unsigned: arg_format
         return: @BridgeAbi\NativeValue
     d_0681d5fb5d47e1c9a176:
-        @BridgeAbi\Pointer: arg_path
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_path arg_data
         return: @BridgeAbi\NativeValue
     d_0787cf505cbdf066784b:
         @BridgeAbi\NativeValue: arg_hdc
-        int: arg_XDest
-        int: arg_YDest
-        int: arg_nDestWidth
-        int: arg_nDestHeight
-        int: arg_XSrc
-        int: arg_YSrc
-        int: arg_nSrcWidth
-        int: arg_nSrcHeight
-        @BridgeAbi\Pointer: arg_lpBits
-        @BridgeAbi\Pointer: arg_lpBitsInfo
+        int: arg_XDest arg_YDest arg_nDestWidth arg_nDestHeight arg_XSrc arg_YSrc arg_nSrcWidth arg_nSrcHeight
+        @BridgeAbi\Pointer: arg_lpBits arg_lpBitsInfo
         unsigned: arg_iUsage
         ulong: arg_dwRop
         return: @BridgeAbi\NativeValue
@@ -50,14 +41,12 @@ C99SignatureData_bundles_extra_gb:
         int: arg_bShow
         return: @BridgeAbi\NativeValue
     d_0c6f8153a13b297ef230:
-        @BridgeAbi\Pointer: arg_fd
-        @BridgeAbi\Pointer: arg_ops
+        @BridgeAbi\Pointer: arg_fd arg_ops
         @BridgeAbi\NativeValue: arg_mode
         @BridgeAbi\Pointer: arg_filename
         return: @BridgeAbi\NativeValue
     d_0f0b8537f7f75e2c9182:
-        @BridgeAbi\Pointer: arg_old_f
-        @BridgeAbi\Pointer: arg_new_f
+        @BridgeAbi\Pointer: arg_old_f arg_new_f
         return: @BridgeAbi\NativeValue
     d_0f3b968c60dfde5a7614:
         unsigned: arg_code_page
@@ -78,35 +67,28 @@ C99SignatureData_bundles_extra_gb:
         @BridgeAbi\NativeValue: arg_find_file
         return: @BridgeAbi\NativeValue
     d_16c831e3244b95d21a9a:
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_src
+        @BridgeAbi\Pointer: arg_dst arg_src
         size_t: arg_size
         return: @BridgeAbi\Pointer
     d_181dd4189cab233a4c4e:
-        @BridgeAbi\NativeValue: arg_fd
-        @BridgeAbi\NativeValue: arg_offset
-        @BridgeAbi\NativeValue: arg_whence
+        @BridgeAbi\NativeValue: arg_fd arg_offset arg_whence
         @BridgeAbi\Pointer: arg_new_offset
         return: @BridgeAbi\NativeValue
     d_194b4fb140ec6d8c3901:
         @BridgeAbi\Pointer: arg_str
         return: @BridgeAbi\NativeValue
     d_1a4baf66644a70037075:
-        @BridgeAbi\NativeValue: arg_hdc
-        @BridgeAbi\NativeValue: arg_hglrc
+        @BridgeAbi\NativeValue: arg_hdc arg_hglrc
         return: @BridgeAbi\NativeValue
     d_1e3420268581b2a1c7dd:
         @BridgeAbi\NativeValue: arg_display
         return: @BridgeAbi\NativeValue
     d_20e08dffb34264fb43a3:
         @BridgeAbi\NativeValue: arg_a
-        @BridgeAbi\Pointer: arg_text
-        @BridgeAbi\Pointer: arg_w_len_
+        @BridgeAbi\Pointer: arg_text arg_w_len_
         return: @BridgeAbi\Pointer
     d_223a4be812fc8ddc8385:
-        @BridgeAbi\NativeValue: arg_self
-        @BridgeAbi\NativeValue: arg__sel
-        @BridgeAbi\NativeValue: arg_notification
+        @BridgeAbi\NativeValue: arg_self arg__sel arg_notification
         return: @BridgeAbi\NativeValue
     d_26e9c04d4075ffef784e:
         unsigned: arg_uFlags
@@ -118,8 +100,7 @@ C99SignatureData_bundles_extra_gb:
     d_28bd2f04cf02eb65732d:
         @BridgeAbi\Pointer: arg_addr
         size_t: arg_size
-        ulong: arg_allocation_type
-        ulong: arg_protect
+        ulong: arg_allocation_type arg_protect
         return: @BridgeAbi\Pointer
     d_2ad0229d29eec48c7d82:
         @BridgeAbi\NativeValue: arg_hWndNewOwner
@@ -133,16 +114,11 @@ C99SignatureData_bundles_extra_gb:
         @BridgeAbi\Pointer: arg_name
         return: @BridgeAbi\NativeValue
     d_39c222fbe635acbd2459:
-        @BridgeAbi\Pointer: arg_wnd
-        @BridgeAbi\Pointer: arg_text
-        @BridgeAbi\Pointer: arg_caption
+        @BridgeAbi\Pointer: arg_wnd arg_text arg_caption
         unsigned: arg_type
         return: @BridgeAbi\NativeValue
     d_3ce843a7e12746f1aad7:
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_section
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_value
+        @BridgeAbi\Pointer: arg_data arg_section arg_name arg_value
         return: int
     d_3d8c4d2bb6614f06d985:
         ulong: arg_milliseconds
@@ -166,12 +142,10 @@ C99SignatureData_bundles_extra_gb:
         @BridgeAbi\Pointer: arg_pState
         return: ulong
     d_40a49bafdb60a1e98c68:
-        @BridgeAbi\NativeValue: arg_x
-        @BridgeAbi\NativeValue: arg_offset
+        @BridgeAbi\NativeValue: arg_x arg_offset
         return: @BridgeAbi\NativeValue
     d_40a93ed28e12af51af74:
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_value
+        @BridgeAbi\Pointer: arg_name arg_value
         return: @BridgeAbi\NativeValue
     d_46a88e5a58bf4ddea169:
         @BridgeAbi\NativeValue: arg_hWnd
@@ -182,13 +156,11 @@ C99SignatureData_bundles_extra_gb:
     d_47b5b3b80604c529e347:
         @BridgeAbi\NativeValue: arg_raw_input
         unsigned: arg_ui_command
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_size
+        @BridgeAbi\Pointer: arg_data arg_size
         unsigned: arg_size_header
         return: @BridgeAbi\NativeValue
     d_48dccfcdefe23622fa6f:
-        @BridgeAbi\Pointer: arg_buffer
-        @BridgeAbi\Pointer: arg_return_length
+        @BridgeAbi\Pointer: arg_buffer arg_return_length
         return: @BridgeAbi\NativeValue
     d_48f3b3a8f9c1668cd168:
         @BridgeAbi\NativeValue: arg_wnd
@@ -196,8 +168,7 @@ C99SignatureData_bundles_extra_gb:
         return: @BridgeAbi\NativeValue
     d_4a5cbf9a9f3532b2885c:
         @BridgeAbi\Pointer: arg_raw_input_devices
-        unsigned: arg_num_devices
-        unsigned: arg_size
+        unsigned: arg_num_devices arg_size
         return: @BridgeAbi\NativeValue
     d_5029f5c95802bc762422:
         @BridgeAbi\NativeValue: arg_hWnd
@@ -231,15 +202,10 @@ C99SignatureData_bundles_extra_gb:
         return: @BridgeAbi\NativeValue
     d_5bdabf3e253aa2ded4f6:
         @BridgeAbi\NativeValue: arg_hWnd
-        int: arg_X
-        int: arg_Y
-        int: arg_nWidth
-        int: arg_nHeight
-        int: arg_bRepaint
+        int: arg_X arg_Y arg_nWidth arg_nHeight arg_bRepaint
         return: @BridgeAbi\NativeValue
     d_5cecadb5fa78f65c7f98:
-        @BridgeAbi\Pointer: arg_a
-        @BridgeAbi\Pointer: arg_b
+        @BridgeAbi\Pointer: arg_a arg_b
         return: int
     d_5d045d3865f25aadab1f:
         @BridgeAbi\Pointer: arg_counter
@@ -250,31 +216,21 @@ C99SignatureData_bundles_extra_gb:
         @BridgeAbi\Pointer: arg_value
         return: @BridgeAbi\NativeValue
     d_5ed853ce7ce6773f786e:
-        @BridgeAbi\NativeValue: arg_value
-        @BridgeAbi\NativeValue: arg_dead_zone_threshold
+        @BridgeAbi\NativeValue: arg_value arg_dead_zone_threshold
         return: @BridgeAbi\NativeValue
     d_5feef99f75262843c7c8:
         ulong: arg_ex_style
-        @BridgeAbi\Pointer: arg_class_name
-        @BridgeAbi\Pointer: arg_window_name
+        @BridgeAbi\Pointer: arg_class_name arg_window_name
         ulong: arg_style
-        int: arg_x
-        int: arg_y
-        int: arg_width
-        int: arg_height
-        @BridgeAbi\NativeValue: arg_wnd_parent
-        @BridgeAbi\NativeValue: arg_menu
-        @BridgeAbi\NativeValue: arg_instance
+        int: arg_x arg_y arg_width arg_height
+        @BridgeAbi\NativeValue: arg_wnd_parent arg_menu arg_instance
         @BridgeAbi\Pointer: arg_param
         return: @BridgeAbi\NativeValue
     d_6299106d7a665f364b4f:
-        @BridgeAbi\Pointer: arg_hDC
-        @BridgeAbi\Pointer: arg_hshareContext
-        @BridgeAbi\Pointer: arg_attribList
+        @BridgeAbi\Pointer: arg_hDC arg_hshareContext arg_attribList
         return: @BridgeAbi\Pointer
     d_636f46a75ada04e7c9f3:
-        @BridgeAbi\Pointer: arg_address
-        @BridgeAbi\Pointer: arg_buffer
+        @BridgeAbi\Pointer: arg_address arg_buffer
         size_t: arg_length
         return: @BridgeAbi\NativeValue
     d_6afbd0851903d3bf4a22:
@@ -291,23 +247,17 @@ C99SignatureData_bundles_extra_gb:
         return: @BridgeAbi\NativeValue
     d_6f9b917de654419a293a:
         @BridgeAbi\Pointer: arg_path
-        ulong: arg_desired_access
-        ulong: arg_share_mode
+        ulong: arg_desired_access arg_share_mode
         @BridgeAbi\Pointer: arg_arg4
-        ulong: arg_creation_disposition
-        ulong: arg_flags_and_attributes
+        ulong: arg_creation_disposition arg_flags_and_attributes
         @BridgeAbi\NativeValue: arg_template_file
         return: @BridgeAbi\NativeValue
     d_72158c3a518405fd7a71:
         @BridgeAbi\Pointer: arg_filename
         return: @BridgeAbi\NativeValue
     d_735fc376df04164c7bc0:
-        @BridgeAbi\NativeValue: arg_hWnd
-        @BridgeAbi\NativeValue: arg_hWndInsertAfter
-        int: arg_X
-        int: arg_Y
-        int: arg_cx
-        int: arg_cy
+        @BridgeAbi\NativeValue: arg_hWnd arg_hWndInsertAfter
+        int: arg_X arg_Y arg_cx arg_cy
         unsigned: arg_uFlags
         return: @BridgeAbi\NativeValue
     d_789ef2b9fd62ad45533d:
@@ -319,9 +269,7 @@ C99SignatureData_bundles_extra_gb:
         @BridgeAbi\NativeValue: arg_file
         return: @BridgeAbi\NativeValue
     d_790fa631898024f73184:
-        ulong: arg_arg1
-        ulong: arg_arg2
-        ulong: arg_arg3
+        ulong: arg_arg1 arg_arg2 arg_arg3
         @BridgeAbi\Pointer: arg_arg4
         return: @BridgeAbi\NativeValue
     d_7a55df1b50a3fde78ce5:
@@ -339,15 +287,12 @@ C99SignatureData_bundles_extra_gb:
     d_81bf1fabfcf9ba657107:
         @BridgeAbi\Pointer: arg_lpMsg
         @BridgeAbi\NativeValue: arg_hWnd
-        unsigned: arg_wMsgFilterMin
-        unsigned: arg_wMsgFilterMax
-        unsigned: arg_wRemoveMsg
+        unsigned: arg_wMsgFilterMin arg_wMsgFilterMax arg_wRemoveMsg
         return: @BridgeAbi\NativeValue
     d_834e64d7916d29a068f8:
         @BridgeAbi\Pointer: arg_lpFileName
         ulong: arg_nBufferLength
-        @BridgeAbi\Pointer: arg_lpBuffer
-        @BridgeAbi\Pointer: arg_lpFilePart
+        @BridgeAbi\Pointer: arg_lpBuffer arg_lpFilePart
         return: @BridgeAbi\NativeValue
     d_896eed724ffb9386433d:
         @BridgeAbi\NativeValue: arg_hdc
@@ -361,8 +306,7 @@ C99SignatureData_bundles_extra_gb:
         @BridgeAbi\NativeValue: arg_file
         @BridgeAbi\Pointer: arg_buffer
         ulong: arg_bytes_to_write
-        @BridgeAbi\Pointer: arg_bytes_written
-        @BridgeAbi\Pointer: arg_overlapped
+        @BridgeAbi\Pointer: arg_bytes_written arg_overlapped
         return: @BridgeAbi\NativeValue
     d_97437335804bcbd536ec:
         @BridgeAbi\Pointer: arg_text
@@ -378,29 +322,24 @@ C99SignatureData_bundles_extra_gb:
         @BridgeAbi\Pointer: arg_thread
         return: @BridgeAbi\Integer
     d_9a103dcac87d14b3f23c:
-        double: arg_x
-        double: arg_y
+        double: arg_x arg_y
         return: double
     d_9cb200a1b822431d18f5:
         @BridgeAbi\NativeValue: arg_wnd
-        unsigned: arg_msg
-        unsigned: arg_wParam
+        unsigned: arg_msg arg_wParam
         long: arg_lParam
         return: @BridgeAbi\NativeValue
     d_9d13a27f79633f3a5d88:
-        @BridgeAbi\NativeValue: arg_thread
-        @BridgeAbi\NativeValue: arg_check_mask
+        @BridgeAbi\NativeValue: arg_thread arg_check_mask
         return: @BridgeAbi\NativeValue
     d_9d929ea54519d5fad7de:
         @BridgeAbi\NativeValue: arg_file
         @BridgeAbi\Pointer: arg_buffer
         ulong: arg_bytes_to_read
-        @BridgeAbi\Pointer: arg_bytes_read
-        @BridgeAbi\Pointer: arg_overlapped
+        @BridgeAbi\Pointer: arg_bytes_read arg_overlapped
         return: @BridgeAbi\NativeValue
     d_a518f2ed42b4188d28de:
-        @BridgeAbi\Pointer: arg_old_f
-        @BridgeAbi\Pointer: arg_new_f
+        @BridgeAbi\Pointer: arg_old_f arg_new_f
         int: arg_fail_if_exists
         return: @BridgeAbi\NativeValue
     d_adef0b53cd4b3c7b76d0:
@@ -431,8 +370,7 @@ C99SignatureData_bundles_extra_gb:
         return: @BridgeAbi\NativeValue
     d_b845e4c25d09649f1212:
         @BridgeAbi\Pointer: arg_semaphore_attributes
-        long: arg_initial_count
-        long: arg_maximum_count
+        long: arg_initial_count arg_maximum_count
         @BridgeAbi\Pointer: arg_name
         return: @BridgeAbi\NativeValue
     d_ba3b7cbb5aa375fdba55:
@@ -457,20 +395,17 @@ C99SignatureData_bundles_extra_gb:
         int: arg_nCmdShow
         return: @BridgeAbi\NativeValue
     d_c1e1760f2f86d9bbd00c:
-        @BridgeAbi\NativeValue: arg_file
-        @BridgeAbi\NativeValue: arg_distance_to_move
+        @BridgeAbi\NativeValue: arg_file arg_distance_to_move
         @BridgeAbi\Pointer: arg_new_file_pointer
         ulong: arg_move_method
         return: @BridgeAbi\NativeValue
     d_c3458bdca9e43ad2b5b6:
         @BridgeAbi\NativeValue: arg_hWnd
-        unsigned: arg_msg
-        unsigned: arg_wParam
+        unsigned: arg_msg arg_wParam
         long: arg_lParam
         return: long
     d_c5a5b11d3064683f337e:
-        unsigned: arg_code
-        unsigned: arg_map_type
+        unsigned: arg_code arg_map_type
         return: @BridgeAbi\NativeValue
     d_c6b0b6c613d3c5d66446:
         @BridgeAbi\Pointer: arg_system_info
@@ -486,8 +421,7 @@ C99SignatureData_bundles_extra_gb:
     d_c96484bde492f5b214ea:
         @BridgeAbi\Pointer: arg_text
         @BridgeAbi\Integer: arg_max_len
-        @BridgeAbi\Pointer: arg_info
-        @BridgeAbi\Pointer: arg_str
+        @BridgeAbi\Pointer: arg_info arg_str
         return: @BridgeAbi\NativeValue
     d_cf56047c0b085c7dcf24:
         @BridgeAbi\Pointer: arg_lpMsg
@@ -511,14 +445,11 @@ C99SignatureData_bundles_extra_gb:
         @BridgeAbi\NativeValue: arg_hMem
         return: @BridgeAbi\NativeValue
     d_dbf7b7a202582686a10b:
-        @BridgeAbi\NativeValue: arg_self
-        @BridgeAbi\NativeValue: arg__sel
-        @BridgeAbi\NativeValue: arg_sender
+        @BridgeAbi\NativeValue: arg_self arg__sel arg_sender
         return: @BridgeAbi\NativeValue
     d_dc1e040383c7977abbcf:
         @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\NativeValue: arg_event
-        @BridgeAbi\NativeValue: arg_window
+        @BridgeAbi\NativeValue: arg_event arg_window
         return: @BridgeAbi\NativeValue
     d_dc7d216144807f83eedd:
         @BridgeAbi\NativeValue: arg_handle
@@ -528,8 +459,7 @@ C99SignatureData_bundles_extra_gb:
     d_e218b8d5fa4cc6669f47:
         @BridgeAbi\Pointer: arg_allocator_data
         @BridgeAbi\NativeValue: arg_type
-        @BridgeAbi\Integer: arg_size
-        @BridgeAbi\Integer: arg_alignment
+        @BridgeAbi\Integer: arg_size arg_alignment
         @BridgeAbi\Pointer: arg_old_memory
         @BridgeAbi\Integer: arg_old_size
         @BridgeAbi\NativeValue: arg_flags
@@ -542,16 +472,14 @@ C99SignatureData_bundles_extra_gb:
         @BridgeAbi\Integer: arg_cap
     d_ed9852b388e78383a4aa:
         @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\NativeValue: arg_width
-        @BridgeAbi\NativeValue: arg_height
+        @BridgeAbi\NativeValue: arg_width arg_height
         return: @BridgeAbi\NativeValue
     d_edd572b42dc47b067562:
         @BridgeAbi\NativeValue: arg_hWnd
         @BridgeAbi\Pointer: arg_lpPoint
         return: @BridgeAbi\NativeValue
     d_f625d64b1fd16af8b6c4:
-        int: arg_x
-        int: arg_y
+        int: arg_x arg_y
         return: @BridgeAbi\NativeValue
     d_fa808f776b1476d876bf:
         @BridgeAbi\NativeValue: arg_handle

@@ -63,9 +63,10 @@ ScalarPlace:
     return: int
     run:
         throws: copy(@`:=`\throws) copy(@`*`\throws) copy(@`+`\throws)
-        int: price := 12
-        int: quantity := 3
-        int: total := price * quantity
+        int:
+            price := 12
+            quantity := 3
+            total := price * quantity
         total := total + 6
         return: total
 ```
@@ -83,10 +84,8 @@ ReferenceRebinding:
     return: @
     run:
         throws: copy(@`:=`\throws) ReceiverIndex
-        []int: source := [1 2 3]
-        []int: other := [7 8 9]
-        @: selected := @source
-        @: original := selected
+        []int: source := [1 2 3], other := [7 8 9]
+        @: selected := @source, original := selected
         selected := @other
         selected[0] := 70
         return: (original[0] source[0] other[0] selected[0])
@@ -105,8 +104,7 @@ ElementAssignmentIdentity:
     return: @
     run:
         throws: copy(@`:=`\throws) ReceiverIndex
-        []int: values := [1 2 3]
-        []int: other := [7 8 9]
+        []int: values := [1 2 3], other := [7 8 9]
         @: alias := @values
         values := other
         alias[1] := 80
@@ -126,9 +124,10 @@ PlaceRotation:
     return: @
     run:
         throws: copy(@`:=`\throws)
-        int: a := 1
-        int: b := 2
-        int: c := 3
+        int:
+            a := 1
+            b := 2
+            c := 3
         (a b c) := (b c a)
         return: (a b c)
 ```
@@ -227,9 +226,10 @@ ReturnedArray:
     return: @
     run:
         throws: copy(@`:=`\throws)
-        int: a := 1
-        int: b := 2
-        int: c := 3
+        int:
+            a := 1
+            b := 2
+            c := 3
         (a b c) := ValuesProducer\make()
         return: (a b c)
 ```
@@ -247,9 +247,7 @@ SiblingGroups:
     return: @
     run:
         throws: copy(@`:=`\throws) ReceiverIndex
-        @: first
-        @: second
-        @: third
+        @: first second third
         (first second third) := (1 2) (3 4) (5 6)
         return: (first[0] first[1] second[0] second[1] third[0] third[1])
 ```
@@ -270,8 +268,7 @@ ConditionalAssignment:
     return: @
     run:
         throws: copy(@`?:`\throws) copy(@`:=`\throws)
-        []int: values := [1 2 3]
-        []int: replacement := [7 8 9]
+        []int: values := [1 2 3], replacement := [7 8 9]
         values := (chooseFill ? 5 : replacement)
         return: values
 ```
@@ -289,8 +286,7 @@ ConditionalAssignment:
 ```lmx
 FusedAssignment:
     []: values
-    dynamic: scale
-    dynamic: bias
+    dynamic: scale bias
     return: @
     run:
         throws: copy(@fuse\throws) copy(@`*`\throws) copy(@`+`\throws) copy(@`:=`\throws)
@@ -311,8 +307,7 @@ ComparisonAndAssignment:
     return: @
     run:
         throws: copy(@`=`\throws) copy(@`:=`\throws)
-        []int: left := [1 2 3]
-        []int: right := [1 8 3]
+        []int: left := [1 2 3], right := [1 8 3]
         @: before := left = right
         left := right
         @: after := left = right
@@ -333,8 +328,7 @@ NestedPlaces:
     run:
         throws: copy(@`:=`\throws) ReceiverIndex
         []@: values := [(1 2) (3 4)]
-        @: first := values[0]
-        @: second := values[1]
+        @: first := values[0], second := values[1]
         values := (second first)
         @: selected := first
         selected := second
@@ -420,8 +414,7 @@ ShapeMismatch:
     return: @
     run:
         throws: copy(@`?:`\throws) copy(@`:=`\throws)
-        []int: one := [9]
-        []int: two := [7 8]
+        []int: one := [9], two := [7 8]
         values := (useSingleton ? one : two)
         return: values
 ```
@@ -458,8 +451,7 @@ AdmissionBeforeWrites:
 
 ```lmx
 FuseContraction:
-    []: values
-    []: factors
+    []: values factors
     return: @
     run:
         throws: copy(@fuse\throws) copy(@`[*]`\throws) copy(@`:=`\throws)

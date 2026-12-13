@@ -1,6 +1,5 @@
 AccountMessage:
-    int: amount
-    int: balance := 10
+    int: amount balance := 10
     return: int
     withdraw:
         if: amount < 0 || read() < amount

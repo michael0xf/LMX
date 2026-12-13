@@ -7,45 +7,53 @@ include: "lmx_native/media_pl_mpeg.h"
 video:
     h264bsd:
         decRefPicMarking_t:
-            []char: lmxType "decRefPicMarking_t"
-            []char: cType "decRefPicMarking_t"
-            []char: cRole "any"
-            []char: header "h264bsd_dpb.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "decRefPicMarking_t"
+                cType := "decRefPicMarking_t"
+                cRole := "any"
+                header := "h264bsd_dpb.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         dpbOutPicture_t:
-            []char: lmxType "dpbOutPicture_t"
-            []char: cType "dpbOutPicture_t"
-            []char: cRole "any"
-            []char: header "h264bsd_dpb.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "dpbOutPicture_t"
+                cType := "dpbOutPicture_t"
+                cRole := "any"
+                header := "h264bsd_dpb.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         dpbStorage_t:
-            []char: lmxType "dpbStorage_t"
-            []char: cType "dpbStorage_t"
-            []char: cRole "any"
-            []char: header "h264bsd_dpb.h|h264bsd_inter_prediction.h|h264bsd_macroblock_layer.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_inter_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "dpbStorage_t"
+                cType := "dpbStorage_t"
+                cRole := "any"
+                header := "h264bsd_dpb.h|h264bsd_inter_prediction.h|h264bsd_macroblock_layer.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_inter_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         i32:
-            []char: lmxType "i32"
-            []char: cType "i32"
-            []char: cRole "any"
-            []char: header "h264bsd_cavlc.h|h264bsd_dpb.h|h264bsd_image.h|h264bsd_intra_prediction.h|h264bsd_macroblock_layer.h|h264bsd_pic_order_cnt.h|h264bsd_reconstruct.h|h264bsd_slice_header.h|h264bsd_transform.h|h264bsd_util.h|h264bsd_vlc.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_cavlc.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_image.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_intra_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_pic_order_cnt.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_transform.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_util.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_vlc.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "i32"
+                cType := "i32"
+                cRole := "any"
+                header := "h264bsd_cavlc.h|h264bsd_dpb.h|h264bsd_image.h|h264bsd_intra_prediction.h|h264bsd_macroblock_layer.h|h264bsd_pic_order_cnt.h|h264bsd_reconstruct.h|h264bsd_slice_header.h|h264bsd_transform.h|h264bsd_util.h|h264bsd_vlc.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_cavlc.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_image.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_intra_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_pic_order_cnt.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_transform.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_util.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_vlc.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         i32_arguments:
             a:
                 i32: a
@@ -57,9 +65,7 @@ video:
                     return: c.abs(a)
             ---
             xyz:
-                i32: x
-                i32: y
-                i32: z
+                i32: x y z
                 return: i32
                 # Arguments:
                 #   x (i32): Lower bound of the permitted value interval.
@@ -70,55 +76,65 @@ video:
                     return: c.clip(x y z)
         ---
         image_t:
-            []char: lmxType "image_t"
-            []char: cType "image_t"
-            []char: cRole "any"
-            []char: header "h264bsd_conceal.h|h264bsd_deblocking.h|h264bsd_dpb.h|h264bsd_image.h|h264bsd_inter_prediction.h|h264bsd_intra_prediction.h|h264bsd_macroblock_layer.h|h264bsd_reconstruct.h|h264bsd_slice_data.h|h264bsd_util.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_conceal.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_deblocking.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_image.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_inter_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_intra_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_data.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_util.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "image_t"
+                cType := "image_t"
+                cRole := "any"
+                header := "h264bsd_conceal.h|h264bsd_deblocking.h|h264bsd_dpb.h|h264bsd_image.h|h264bsd_inter_prediction.h|h264bsd_intra_prediction.h|h264bsd_macroblock_layer.h|h264bsd_reconstruct.h|h264bsd_slice_data.h|h264bsd_util.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_conceal.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_deblocking.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_image.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_inter_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_intra_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_data.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_util.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         macroblockLayer_t:
-            []char: lmxType "macroblockLayer_t"
-            []char: cType "macroblockLayer_t"
-            []char: cRole "any"
-            []char: header "h264bsd_inter_prediction.h|h264bsd_intra_prediction.h|h264bsd_macroblock_layer.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_inter_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_intra_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "macroblockLayer_t"
+                cType := "macroblockLayer_t"
+                cRole := "any"
+                header := "h264bsd_inter_prediction.h|h264bsd_intra_prediction.h|h264bsd_macroblock_layer.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_inter_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_intra_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mbPartPredMode_e:
-            []char: lmxType "mbPartPredMode_e"
-            []char: cType "mbPartPredMode_e"
-            []char: cRole "any"
-            []char: header "h264bsd_macroblock_layer.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "mbPartPredMode_e"
+                cType := "mbPartPredMode_e"
+                cRole := "any"
+                header := "h264bsd_macroblock_layer.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mbStorage_t:
-            []char: lmxType "mbStorage_t"
-            []char: cType "mbStorage_t"
-            []char: cRole "any"
-            []char: header "h264bsd_deblocking.h|h264bsd_inter_prediction.h|h264bsd_intra_prediction.h|h264bsd_macroblock_layer.h|h264bsd_neighbour.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_deblocking.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_inter_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_intra_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_neighbour.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "mbStorage_t"
+                cType := "mbStorage_t"
+                cRole := "any"
+                header := "h264bsd_deblocking.h|h264bsd_inter_prediction.h|h264bsd_intra_prediction.h|h264bsd_macroblock_layer.h|h264bsd_neighbour.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_deblocking.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_inter_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_intra_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_neighbour.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mbType_e:
-            []char: lmxType "mbType_e"
-            []char: cType "mbType_e"
-            []char: cRole "any"
-            []char: header "h264bsd_macroblock_layer.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "mbType_e"
+                cType := "mbType_e"
+                cRole := "any"
+                header := "h264bsd_macroblock_layer.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mbType_e_arguments:
             mbType_to_mbPartPredMode_e:
                 mbType_e: mbType
@@ -153,9 +169,7 @@ video:
                 @image_t: image
                 u32: frameNum
                 i32: picOrderCnt
-                u32: isIdr
-                u32: picId
-                u32: numErrMbs
+                u32: isIdr picId numErrMbs
                 return: u32
                 # Arguments:
                 #   dpb (dpbStorage_t *): Decoded-picture buffer holding reference and output pictures.
@@ -179,8 +193,7 @@ video:
             dpb_order_currFrameNum_numRefIdxActive_to_u32:
                 @dpbStorage_t: dpb
                 @refPicListReordering_t: order
-                u32: currFrameNum
-                u32: numRefIdxActive
+                u32: currFrameNum numRefIdxActive
                 return: u32
                 # Arguments:
                 #   dpb (dpbStorage_t *): Decoded-picture buffer holding reference and output pictures.
@@ -213,9 +226,7 @@ video:
         mixed_ref_dpbStorage_t_u32_u32_u32:
             dpb_frameNum_isRefPic_gapsAllowed_to_u32:
                 @dpbStorage_t: dpb
-                u32: frameNum
-                u32: isRefPic
-                u32: gapsAllowed
+                u32: frameNum isRefPic gapsAllowed
                 return: u32
                 # Arguments:
                 #   dpb (dpbStorage_t *): Decoded-picture buffer holding reference and output pictures.
@@ -233,11 +244,7 @@ video:
         mixed_ref_dpbStorage_t_u32_u32_u32_u32_u32:
             dpb_picSizeInMbs_dpbSize_numRefFrames_maxFrameNum_noReordering_to_u32:
                 @dpbStorage_t: dpb
-                u32: picSizeInMbs
-                u32: dpbSize
-                u32: numRefFrames
-                u32: maxFrameNum
-                u32: noReordering
+                u32: picSizeInMbs dpbSize numRefFrames maxFrameNum noReordering
                 return: u32
                 # Arguments:
                 #   dpb (dpbStorage_t *): Decoded-picture buffer holding reference and output pictures.
@@ -288,9 +295,7 @@ video:
         mixed_ref_i32_u32_u32_u32:
             data_qp_skip_coeffMap_to_u32:
                 @i32: data
-                u32: qp
-                u32: skip
-                u32: coeffMap
+                u32: qp skip coeffMap
                 return: u32
                 # Arguments:
                 #   data (i32 *): In/out transform coefficients replaced by inverse-scaled and transformed residual data.
@@ -331,8 +336,7 @@ video:
         mixed_ref_image_t_ref_u8_ref_u8_u32:
             image_above_left_mbNum_to_void:
                 @image_t: image
-                @u8: above
-                @u8: left
+                @u8: above left
                 u32: mbNum
                 # Arguments:
                 #   image (image_t *): Decoded H.264 image planes and dimensions.
@@ -432,8 +436,7 @@ video:
                 @image_t: currImage
                 @dpbStorage_t: dpb
                 @i32: qpY
-                u32: mbNum
-                u32: constrainedIntraPredFlag
+                u32: mbNum constrainedIntraPredFlag
                 @u8: data
                 return: u32
                 # Arguments:
@@ -459,8 +462,7 @@ video:
                 @mbStorage_t: pMb
                 @macroblockLayer_t: mbLayer
                 @image_t: image
-                u32: mbNum
-                u32: constrainedIntraPred
+                u32: mbNum constrainedIntraPred
                 @u8: data
                 return: u32
                 # Arguments:
@@ -484,8 +486,7 @@ video:
                 @mbStorage_t: pMb
                 @u8: data
                 @[][16]i32: residual
-                @u8: above
-                @u8: left
+                @u8: above left
                 u32: constrainedIntraPred
                 return: u32
                 # Arguments:
@@ -506,10 +507,8 @@ video:
                 @mbStorage_t: pMb
                 @u8: data
                 @[][16]i32: residual
-                @u8: above
-                @u8: left
-                u32: predMode
-                u32: constrainedIntraPred
+                @u8: above left
+                u32: predMode constrainedIntraPred
                 return: u32
                 # Arguments:
                 #   pMb (mbStorage_t *): H.264 macroblock state.
@@ -530,8 +529,7 @@ video:
                 @mbStorage_t: pMb
                 @u8: data
                 @macroblockLayer_t: mbLayer
-                @u8: above
-                @u8: left
+                @u8: above left
                 u32: constrainedIntraPred
                 return: u32
                 # Arguments:
@@ -551,8 +549,7 @@ video:
         mixed_ref_mbStorage_t_u32_u32:
             pMbStorage_picWidth_picSizeInMbs_to_void:
                 @mbStorage_t: pMbStorage
-                u32: picWidth
-                u32: picSizeInMbs
+                u32: picWidth picSizeInMbs
                 # Arguments:
                 #   pMbStorage (mbStorage_t *): H.264 macroblock state.
                 #   picWidth (u32): Picture width measured in macroblocks.
@@ -630,8 +627,7 @@ video:
         mixed_ref_storage_t_ref_u32_ref_u32:
             pStorage_sarWidth_sarHeight_to_void:
                 @storage_t: pStorage
-                @u32: sarWidth
-                @u32: sarHeight
+                @u32: sarWidth sarHeight
                 # Arguments:
                 #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
                 #   sarWidth (u32 *): Receives the horizontal component of the sample-aspect-ratio pair.
@@ -644,9 +640,7 @@ video:
         mixed_ref_storage_t_ref_u32_ref_u32_ref_u32:
             pStorage_picId_isIdrPic_numErrMbs_to_ref_u32:
                 @storage_t: pStorage
-                @u32: picId
-                @u32: isIdrPic
-                @u32: numErrMbs
+                @u32: picId isIdrPic numErrMbs
                 return: @u32
                 # Arguments:
                 #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
@@ -684,9 +678,7 @@ video:
             ---
             pStorage_picId_isIdrPic_numErrMbs_to_ref_u8:
                 @storage_t: pStorage
-                @u32: picId
-                @u32: isIdrPic
-                @u32: numErrMbs
+                @u32: picId isIdrPic numErrMbs
                 return: @u8
                 # Arguments:
                 #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
@@ -703,11 +695,7 @@ video:
         mixed_ref_storage_t_ref_u32_ref_u32_ref_u32_ref_u32_ref_u32:
             pStorage_croppingFlag_left_width_top_height_to_void:
                 @storage_t: pStorage
-                @u32: croppingFlag
-                @u32: left
-                @u32: width
-                @u32: top
-                @u32: height
+                @u32: croppingFlag left width top height
                 # Arguments:
                 #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
                 #   croppingFlag (u32 *): Receives whether the active sequence parameters specify picture cropping.
@@ -725,8 +713,7 @@ video:
             pStorage_byteStrm_len_picId_readBytes_to_u32:
                 @storage_t: pStorage
                 @u8: byteStrm
-                u32: len
-                u32: picId
+                u32: len picId
                 @u32: readBytes
                 return: u32
                 # Arguments:
@@ -785,8 +772,7 @@ video:
         mixed_ref_storage_t_u32_u32:
             pStorage_ppsId_isIdr_to_u32:
                 @storage_t: pStorage
-                u32: ppsId
-                u32: isIdr
+                u32: ppsId isIdr
                 return: u32
                 # Arguments:
                 #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
@@ -841,8 +827,7 @@ video:
                 @strmData_t: pStrmData
                 @macroblockLayer_t: pMbLayer
                 @mbStorage_t: pMb
-                u32: sliceType
-                u32: numRefIdxActive
+                u32: sliceType numRefIdxActive
                 return: u32
                 # Arguments:
                 #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
@@ -1225,9 +1210,7 @@ video:
             map_pps_sliceGroupChangeCycle_picWidth_picHeight_to_void:
                 @u32: map
                 @picParamSet_t: pps
-                u32: sliceGroupChangeCycle
-                u32: picWidth
-                u32: picHeight
+                u32: sliceGroupChangeCycle picWidth picHeight
                 # Arguments:
                 #   map (u32 *): Destination array assigning each picture macroblock to a slice group.
                 #   pps (picParamSet_t *): H.264 picture parameter set.
@@ -1243,8 +1226,7 @@ video:
         mixed_ref_u32_u32_u32:
             pSliceGroupMap_picSizeInMbs_currMbAddr_to_u32:
                 @u32: pSliceGroupMap
-                u32: picSizeInMbs
-                u32: currMbAddr
+                u32: picSizeInMbs currMbAddr
                 return: u32
                 # Arguments:
                 #   pSliceGroupMap (u32 *): Map from macroblock addresses to slice-group identifiers.
@@ -1262,12 +1244,7 @@ video:
                 @u8: data
                 @mv_t: mv
                 @image_t: refPic
-                u32: xA
-                u32: yA
-                u32: partX
-                u32: partY
-                u32: partWidth
-                u32: partHeight
+                u32: xA yA partX partY partWidth partHeight
                 # Arguments:
                 #   data (u8 *): Macroblock sample buffer receiving reconstructed or predicted luma and chroma values.
                 #   mv (mv_t *): Motion vector selecting the reference-sample position for this partition.
@@ -1285,11 +1262,8 @@ video:
         ---
         mixed_ref_u8_ref_u8_i32_i32_i32:
             ref_fill_left_center_right_to_void:
-                @u8: ref
-                @u8: fill
-                i32: left
-                i32: center
-                i32: right
+                @u8: ref fill
+                i32: left center right
                 # Arguments:
                 #   ref (u8 *): Reference-picture samples from which prediction or edge-extended pixels are read.
                 #   fill (u8 *): Destination row receiving copied samples and replicated edge pixels.
@@ -1303,14 +1277,9 @@ video:
         ---
         mixed_ref_u8_ref_u8_i32_i32_u32_u32_u32_u32:
             ref_mb_x0_y0_width_height_partWidth_partHeight_to_void:
-                @u8: ref
-                @u8: mb
-                i32: x0
-                i32: y0
-                u32: width
-                u32: height
-                u32: partWidth
-                u32: partHeight
+                @u8: ref mb
+                i32: x0 y0
+                u32: width height partWidth partHeight
                 # Arguments:
                 #   ref (u8 *): Reference-picture samples from which prediction or edge-extended pixels are read.
                 #   mb (u8 *): Destination macroblock buffer for interpolated luma prediction samples.
@@ -1353,15 +1322,9 @@ video:
         ---
         mixed_ref_u8_ref_u8_i32_i32_u32_u32_u32_u32_u32:
             pRef_predPartChroma_x0_y0_width_height_xFrac_chromaPartWidth_chromaPartHeight_to_void:
-                @u8: pRef
-                @u8: predPartChroma
-                i32: x0
-                i32: y0
-                u32: width
-                u32: height
-                u32: xFrac
-                u32: chromaPartWidth
-                u32: chromaPartHeight
+                @u8: pRef predPartChroma
+                i32: x0 y0
+                u32: width height xFrac chromaPartWidth chromaPartHeight
                 # Arguments:
                 #   pRef (u8 *): Reference-picture samples from which prediction or edge-extended pixels are read.
                 #   predPartChroma (u8 *): Destination for interpolated chroma samples of the predicted partition.
@@ -1378,15 +1341,9 @@ video:
                     c.h264bsdInterpolateChromaHor(pRef predPartChroma x0 y0 width height xFrac chromaPartWidth chromaPartHeight)
             ---
             pRef_predPartChroma_x0_y0_width_height_yFrac_chromaPartWidth_chromaPartHeight_to_void:
-                @u8: pRef
-                @u8: predPartChroma
-                i32: x0
-                i32: y0
-                u32: width
-                u32: height
-                u32: yFrac
-                u32: chromaPartWidth
-                u32: chromaPartHeight
+                @u8: pRef predPartChroma
+                i32: x0 y0
+                u32: width height yFrac chromaPartWidth chromaPartHeight
                 # Arguments:
                 #   pRef (u8 *): Reference-picture samples from which prediction or edge-extended pixels are read.
                 #   predPartChroma (u8 *): Destination for interpolated chroma samples of the predicted partition.
@@ -1403,15 +1360,9 @@ video:
                     c.h264bsdInterpolateChromaVer(pRef predPartChroma x0 y0 width height yFrac chromaPartWidth chromaPartHeight)
             ---
             ref_fill_x0_y0_width_height_blockWidth_blockHeight_fillScanLength_to_void:
-                @u8: ref
-                @u8: fill
-                i32: x0
-                i32: y0
-                u32: width
-                u32: height
-                u32: blockWidth
-                u32: blockHeight
-                u32: fillScanLength
+                @u8: ref fill
+                i32: x0 y0
+                u32: width height blockWidth blockHeight fillScanLength
                 # Arguments:
                 #   ref (u8 *): Reference-picture samples from which prediction or edge-extended pixels are read.
                 #   fill (u8 *): Destination for the reference block, extended by edge pixels where necessary.
@@ -1428,15 +1379,9 @@ video:
                     c.h264bsdFillBlock(ref fill x0 y0 width height blockWidth blockHeight fillScanLength)
             ---
             ref_mb_x0_y0_width_height_partWidth_partHeight_horOffset_to_void:
-                @u8: ref
-                @u8: mb
-                i32: x0
-                i32: y0
-                u32: width
-                u32: height
-                u32: partWidth
-                u32: partHeight
-                u32: horOffset
+                @u8: ref mb
+                i32: x0 y0
+                u32: width height partWidth partHeight horOffset
                 # Arguments:
                 #   ref (u8 *): Reference-picture samples from which prediction or edge-extended pixels are read.
                 #   mb (u8 *): Destination macroblock buffer for interpolated luma prediction samples.
@@ -1465,15 +1410,9 @@ video:
                     c.h264bsdInterpolateMidHorQuarter(ref mb x0 y0 width height partWidth partHeight horOffset)
             ---
             ref_mb_x0_y0_width_height_partWidth_partHeight_horVerOffset_to_void:
-                @u8: ref
-                @u8: mb
-                i32: x0
-                i32: y0
-                u32: width
-                u32: height
-                u32: partWidth
-                u32: partHeight
-                u32: horVerOffset
+                @u8: ref mb
+                i32: x0 y0
+                u32: width height partWidth partHeight horVerOffset
                 # Arguments:
                 #   ref (u8 *): Reference-picture samples from which prediction or edge-extended pixels are read.
                 #   mb (u8 *): Destination macroblock buffer for interpolated luma prediction samples.
@@ -1489,15 +1428,9 @@ video:
                     c.h264bsdInterpolateHorVerQuarter(ref mb x0 y0 width height partWidth partHeight horVerOffset)
             ---
             ref_mb_x0_y0_width_height_partWidth_partHeight_verOffset_to_void:
-                @u8: ref
-                @u8: mb
-                i32: x0
-                i32: y0
-                u32: width
-                u32: height
-                u32: partWidth
-                u32: partHeight
-                u32: verOffset
+                @u8: ref mb
+                i32: x0 y0
+                u32: width height partWidth partHeight verOffset
                 # Arguments:
                 #   ref (u8 *): Reference-picture samples from which prediction or edge-extended pixels are read.
                 #   mb (u8 *): Destination macroblock buffer for interpolated luma prediction samples.
@@ -1527,16 +1460,9 @@ video:
         ---
         mixed_ref_u8_ref_u8_i32_i32_u32_u32_u32_u32_u32_u32:
             ref_predPartChroma_x0_y0_width_height_xFrac_yFrac_chromaPartWidth_ch_0d71a0ac04d7:
-                @u8: ref
-                @u8: predPartChroma
-                i32: x0
-                i32: y0
-                u32: width
-                u32: height
-                u32: xFrac
-                u32: yFrac
-                u32: chromaPartWidth
-                u32: chromaPartHeight
+                @u8: ref predPartChroma
+                i32: x0 y0
+                u32: width height xFrac yFrac chromaPartWidth chromaPartHeight
                 # Arguments:
                 #   ref (u8 *): Reference-picture samples from which prediction or edge-extended pixels are read.
                 #   predPartChroma (u8 *): Destination for interpolated chroma samples of the predicted partition.
@@ -1574,8 +1500,7 @@ video:
         ---
         mixed_u32_u32_ref_u8_ref_u32:
             width_height_data_pOutput_to_void:
-                u32: width
-                u32: height
+                u32: width height
                 @u8: data
                 @u32: pOutput
                 # Arguments:
@@ -1610,85 +1535,101 @@ video:
                     c.h264bsdConvertToYCbCrA(width height data pOutput)
         ---
         mv_t:
-            []char: lmxType "mv_t"
-            []char: cType "mv_t"
-            []char: cRole "any"
-            []char: header "h264bsd_reconstruct.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "mv_t"
+                cType := "mv_t"
+                cRole := "any"
+                header := "h264bsd_reconstruct.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         nalUnitType_e:
-            []char: lmxType "nalUnitType_e"
-            []char: cType "nalUnitType_e"
-            []char: cRole "any"
-            []char: header "h264bsd_slice_header.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "nalUnitType_e"
+                cType := "nalUnitType_e"
+                cRole := "any"
+                header := "h264bsd_slice_header.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         nalUnit_t:
-            []char: lmxType "nalUnit_t"
-            []char: cType "nalUnit_t"
-            []char: cRole "any"
-            []char: header "h264bsd_nal_unit.h|h264bsd_pic_order_cnt.h|h264bsd_slice_header.h|h264bsd_storage.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_nal_unit.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_pic_order_cnt.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_storage.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "nalUnit_t"
+                cType := "nalUnit_t"
+                cRole := "any"
+                header := "h264bsd_nal_unit.h|h264bsd_pic_order_cnt.h|h264bsd_slice_header.h|h264bsd_storage.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_nal_unit.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_pic_order_cnt.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_storage.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         neighbourMb_e:
-            []char: lmxType "neighbourMb_e"
-            []char: cType "neighbourMb_e"
-            []char: cRole "any"
-            []char: header "h264bsd_neighbour.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_neighbour.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "neighbourMb_e"
+                cType := "neighbourMb_e"
+                cRole := "any"
+                header := "h264bsd_neighbour.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_neighbour.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         neighbour_t:
-            []char: lmxType "neighbour_t"
-            []char: cType "neighbour_t"
-            []char: cRole "any"
-            []char: header "h264bsd_neighbour.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_neighbour.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "neighbour_t"
+                cType := "neighbour_t"
+                cRole := "any"
+                header := "h264bsd_neighbour.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_neighbour.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         picParamSet_t:
-            []char: lmxType "picParamSet_t"
-            []char: cType "picParamSet_t"
-            []char: cRole "any"
-            []char: header "h264bsd_pic_param_set.h|h264bsd_slice_group_map.h|h264bsd_slice_header.h|h264bsd_storage.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_pic_param_set.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_group_map.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_storage.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "picParamSet_t"
+                cType := "picParamSet_t"
+                cRole := "any"
+                header := "h264bsd_pic_param_set.h|h264bsd_slice_group_map.h|h264bsd_slice_header.h|h264bsd_storage.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_pic_param_set.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_group_map.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_storage.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         pocStorage_t:
-            []char: lmxType "pocStorage_t"
-            []char: cType "pocStorage_t"
-            []char: cRole "any"
-            []char: header "h264bsd_pic_order_cnt.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_pic_order_cnt.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "pocStorage_t"
+                cType := "pocStorage_t"
+                cRole := "any"
+                header := "h264bsd_pic_order_cnt.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_pic_order_cnt.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         refPicListReordering_t:
-            []char: lmxType "refPicListReordering_t"
-            []char: cType "refPicListReordering_t"
-            []char: cRole "any"
-            []char: header "h264bsd_dpb.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "refPicListReordering_t"
+                cType := "refPicListReordering_t"
+                cRole := "any"
+                header := "h264bsd_dpb.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ref_dpbStorage_t:
             dpb_to_ref_dpbOutPicture_t:
                 @dpbStorage_t: dpb
@@ -1738,8 +1679,7 @@ video:
         ---
         ref_mbStorage_t:
             pMb_pNeighbour_to_u32:
-                @mbStorage_t: pMb
-                @mbStorage_t: pNeighbour
+                @mbStorage_t: pMb pNeighbour
                 return: u32
                 # Arguments:
                 #   pMb (mbStorage_t *): H.264 macroblock state.
@@ -1753,8 +1693,7 @@ video:
         ---
         ref_seqParamSet_t:
             pSps1_pSps2_to_u32:
-                @seqParamSet_t: pSps1
-                @seqParamSet_t: pSps2
+                @seqParamSet_t: pSps1 pSps2
                 return: u32
                 # Arguments:
                 #   pSps1 (seqParamSet_t *): H.264 sequence parameter set.
@@ -1917,75 +1856,89 @@ video:
                     return: c.h264bsdRbspTrailingBits(strmData)
         ---
         seiMessage_t:
-            []char: lmxType "seiMessage_t"
-            []char: cType "seiMessage_t"
-            []char: cRole "any"
-            []char: header "h264bsd_sei.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_sei.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "seiMessage_t"
+                cType := "seiMessage_t"
+                cRole := "any"
+                header := "h264bsd_sei.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_sei.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         seqParamSet_t:
-            []char: lmxType "seqParamSet_t"
-            []char: cType "seqParamSet_t"
-            []char: cRole "any"
-            []char: header "h264bsd_pic_order_cnt.h|h264bsd_sei.h|h264bsd_seq_param_set.h|h264bsd_slice_header.h|h264bsd_storage.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_pic_order_cnt.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_sei.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_seq_param_set.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_storage.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "seqParamSet_t"
+                cType := "seqParamSet_t"
+                cRole := "any"
+                header := "h264bsd_pic_order_cnt.h|h264bsd_sei.h|h264bsd_seq_param_set.h|h264bsd_slice_header.h|h264bsd_storage.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_pic_order_cnt.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_sei.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_seq_param_set.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_storage.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         sliceHeader_t:
-            []char: lmxType "sliceHeader_t"
-            []char: cType "sliceHeader_t"
-            []char: cRole "any"
-            []char: header "h264bsd_pic_order_cnt.h|h264bsd_slice_data.h|h264bsd_slice_header.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_pic_order_cnt.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_data.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "sliceHeader_t"
+                cType := "sliceHeader_t"
+                cRole := "any"
+                header := "h264bsd_pic_order_cnt.h|h264bsd_slice_data.h|h264bsd_slice_header.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_pic_order_cnt.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_data.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         storage_t:
-            []char: lmxType "storage_t"
-            []char: cType "storage_t"
-            []char: cRole "any"
-            []char: header "h264bsd_conceal.h|h264bsd_decoder.h|h264bsd_slice_data.h|h264bsd_storage.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_conceal.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_data.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_storage.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "storage_t"
+                cType := "storage_t"
+                cRole := "any"
+                header := "h264bsd_conceal.h|h264bsd_decoder.h|h264bsd_slice_data.h|h264bsd_storage.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_conceal.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_data.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_storage.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         strmData_t:
-            []char: lmxType "strmData_t"
-            []char: cType "strmData_t"
-            []char: cRole "any"
-            []char: header "h264bsd_byte_stream.h|h264bsd_cavlc.h|h264bsd_macroblock_layer.h|h264bsd_nal_unit.h|h264bsd_pic_param_set.h|h264bsd_sei.h|h264bsd_seq_param_set.h|h264bsd_slice_data.h|h264bsd_slice_header.h|h264bsd_storage.h|h264bsd_stream.h|h264bsd_util.h|h264bsd_vlc.h|h264bsd_vui.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_byte_stream.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_cavlc.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_nal_unit.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_pic_param_set.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_sei.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_seq_param_set.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_data.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_storage.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_stream.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_util.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_vlc.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_vui.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "strmData_t"
+                cType := "strmData_t"
+                cRole := "any"
+                header := "h264bsd_byte_stream.h|h264bsd_cavlc.h|h264bsd_macroblock_layer.h|h264bsd_nal_unit.h|h264bsd_pic_param_set.h|h264bsd_sei.h|h264bsd_seq_param_set.h|h264bsd_slice_data.h|h264bsd_slice_header.h|h264bsd_storage.h|h264bsd_stream.h|h264bsd_util.h|h264bsd_vlc.h|h264bsd_vui.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_byte_stream.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_cavlc.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_nal_unit.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_pic_param_set.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_sei.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_seq_param_set.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_data.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_storage.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_stream.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_util.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_vlc.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_vui.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         subMbPartMode_e:
-            []char: lmxType "subMbPartMode_e"
-            []char: cType "subMbPartMode_e"
-            []char: cRole "any"
-            []char: header "h264bsd_macroblock_layer.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "subMbPartMode_e"
+                cType := "subMbPartMode_e"
+                cRole := "any"
+                header := "h264bsd_macroblock_layer.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         subMbType_e:
-            []char: lmxType "subMbType_e"
-            []char: cType "subMbType_e"
-            []char: cRole "any"
-            []char: header "h264bsd_macroblock_layer.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "subMbType_e"
+                cType := "subMbType_e"
+                cRole := "any"
+                header := "h264bsd_macroblock_layer.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         subMbType_e_arguments:
             subMbType_to_subMbPartMode_e:
                 subMbType_e: subMbType
@@ -2008,15 +1961,17 @@ video:
                     return: c.h264bsdNumSubMbPart(subMbType)
         ---
         u32:
-            []char: lmxType "u32"
-            []char: cType "u32"
-            []char: cRole "any"
-            []char: header "h264bsd_byte_stream.h|h264bsd_cavlc.h|h264bsd_conceal.h|h264bsd_decoder.h|h264bsd_dpb.h|h264bsd_image.h|h264bsd_inter_prediction.h|h264bsd_intra_prediction.h|h264bsd_macroblock_layer.h|h264bsd_nal_unit.h|h264bsd_neighbour.h|h264bsd_pic_param_set.h|h264bsd_reconstruct.h|h264bsd_sei.h|h264bsd_seq_param_set.h|h264bsd_slice_data.h|h264bsd_slice_group_map.h|h264bsd_slice_header.h|h264bsd_storage.h|h264bsd_stream.h|h264bsd_transform.h|h264bsd_util.h|h264bsd_vlc.h|h264bsd_vui.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_byte_stream.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_cavlc.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_conceal.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_image.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_inter_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_intra_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_nal_unit.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_neighbour.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_pic_param_set.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_sei.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_seq_param_set.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_data.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_group_map.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_storage.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_stream.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_transform.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_util.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_vlc.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_vui.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "u32"
+                cType := "u32"
+                cRole := "any"
+                header := "h264bsd_byte_stream.h|h264bsd_cavlc.h|h264bsd_conceal.h|h264bsd_decoder.h|h264bsd_dpb.h|h264bsd_image.h|h264bsd_inter_prediction.h|h264bsd_intra_prediction.h|h264bsd_macroblock_layer.h|h264bsd_nal_unit.h|h264bsd_neighbour.h|h264bsd_pic_param_set.h|h264bsd_reconstruct.h|h264bsd_sei.h|h264bsd_seq_param_set.h|h264bsd_slice_data.h|h264bsd_slice_group_map.h|h264bsd_slice_header.h|h264bsd_storage.h|h264bsd_stream.h|h264bsd_transform.h|h264bsd_util.h|h264bsd_vlc.h|h264bsd_vui.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_byte_stream.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_cavlc.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_conceal.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_image.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_inter_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_intra_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_nal_unit.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_neighbour.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_pic_param_set.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_sei.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_seq_param_set.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_data.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_group_map.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_storage.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_stream.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_transform.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_util.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_vlc.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_vui.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         u32_arguments:
             blockIndex_to_ref_const_neighbour_t:
                 u32: blockIndex
@@ -2055,8 +2010,7 @@ video:
                     return: c.h264bsdNeighbour4x4BlockD(blockIndex)
             ---
             value_length:
-                u32: value
-                u32: length
+                u32: value length
                 return: u32
                 # Arguments:
                 #   value (u32): Bit pattern whose most significant zero run is counted within the selected width.
@@ -2069,25 +2023,29 @@ video:
                     return: c.h264bsdCountLeadingZeros(value length)
         ---
         u8:
-            []char: lmxType "u8"
-            []char: cType "u8"
-            []char: cRole "any"
-            []char: header "h264bsd_byte_stream.h|h264bsd_decoder.h|h264bsd_dpb.h|h264bsd_image.h|h264bsd_inter_prediction.h|h264bsd_intra_prediction.h|h264bsd_macroblock_layer.h|h264bsd_reconstruct.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_byte_stream.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_image.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_inter_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_intra_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "u8"
+                cType := "u8"
+                cRole := "any"
+                header := "h264bsd_byte_stream.h|h264bsd_decoder.h|h264bsd_dpb.h|h264bsd_image.h|h264bsd_inter_prediction.h|h264bsd_intra_prediction.h|h264bsd_macroblock_layer.h|h264bsd_reconstruct.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_byte_stream.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_decoder.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_image.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_inter_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_intra_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         vuiParameters_t:
-            []char: lmxType "vuiParameters_t"
-            []char: cType "vuiParameters_t"
-            []char: cRole "any"
-            []char: header "h264bsd_vui.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_vui.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "vuiParameters_t"
+                cType := "vuiParameters_t"
+                cRole := "any"
+                header := "h264bsd_vui.h"
+                binding := "native_alias"
+                component := "media:h264bsd"
+                target := "LMX::h264bsd"
+                source := "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_vui.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         h264bsd_i32_arguments_a :: video\h264bsd\i32_arguments\a
         h264bsd_i32_arguments_xyz :: video\h264bsd\i32_arguments\xyz
         h264bsd_mbType_e_arguments_mbType_to_mbPartPredMode_e :: video\h264bsd\mbType_e_arguments\mbType_to_mbPartPredMode_e
@@ -2196,9 +2154,10 @@ video:
         @h264bsd_ref_seqParamSet_t_pSps1_pSps2_to_u32: h264bsdCompareSeqParamSets := video\h264bsd\ref_seqParamSet_t\pSps1_pSps2_to_u32\h264bsdCompareSeqParamSets
         @h264bsd_mixed_ref_storage_t_u32_pStorage_sliceGroupChangeCycle_to_void: h264bsdComputeSliceGroupMap := video\h264bsd\mixed_ref_storage_t_u32\pStorage_sliceGroupChangeCycle_to_void\h264bsdComputeSliceGroupMap
         @h264bsd_mixed_ref_storage_t_ref_image_t_u32_pStorage_currImage_sliceType_to_u32: h264bsdConceal := video\h264bsd\mixed_ref_storage_t_ref_image_t_u32\pStorage_currImage_sliceType_to_u32\h264bsdConceal
-        @h264bsd_mixed_u32_u32_ref_u8_ref_u32_width_height_data_pOutput_to_void: h264bsdConvertToBGRA := video\h264bsd\mixed_u32_u32_ref_u8_ref_u32\width_height_data_pOutput_to_void\h264bsdConvertToBGRA
-        @h264bsd_mixed_u32_u32_ref_u8_ref_u32_width_height_data_pOutput_to_void: h264bsdConvertToRGBA := video\h264bsd\mixed_u32_u32_ref_u8_ref_u32\width_height_data_pOutput_to_void\h264bsdConvertToRGBA
-        @h264bsd_mixed_u32_u32_ref_u8_ref_u32_width_height_data_pOutput_to_void: h264bsdConvertToYCbCrA := video\h264bsd\mixed_u32_u32_ref_u8_ref_u32\width_height_data_pOutput_to_void\h264bsdConvertToYCbCrA
+        @h264bsd_mixed_u32_u32_ref_u8_ref_u32_width_height_data_pOutput_to_void:
+            h264bsdConvertToBGRA := video\h264bsd\mixed_u32_u32_ref_u8_ref_u32\width_height_data_pOutput_to_void\h264bsdConvertToBGRA
+            h264bsdConvertToRGBA := video\h264bsd\mixed_u32_u32_ref_u8_ref_u32\width_height_data_pOutput_to_void\h264bsdConvertToRGBA
+            h264bsdConvertToYCbCrA := video\h264bsd\mixed_u32_u32_ref_u8_ref_u32\width_height_data_pOutput_to_void\h264bsdConvertToYCbCrA
         @h264bsd_u32_arguments_value_length: h264bsdCountLeadingZeros := video\h264bsd\u32_arguments\value_length\h264bsdCountLeadingZeros
         @h264bsd_mixed_ref_storage_t_ref_u32_ref_u32_ref_u32_ref_u32_ref_u32_9d07c724dbb8: h264bsdCroppingParams := video\h264bsd\mixed_ref_storage_t_ref_u32_ref_u32_ref_u32_ref_u32_ref_u32\pStorage_croppingFlag_left_width_top_height_to_void\h264bsdCroppingParams
         @h264bsd_mixed_ref_storage_t_ref_u8_u32_u32_ref_u32_pStorage_byteStrm_ce6e761bc82d: h264bsdDecode := video\h264bsd\mixed_ref_storage_t_ref_u8_u32_u32_ref_u32\pStorage_byteStrm_len_picId_readBytes_to_u32\h264bsdDecode
@@ -2262,24 +2221,28 @@ video:
         @h264bsd_ref_storage_t_pStorage_to_u32: h264bsdMatrixCoefficients := video\h264bsd\ref_storage_t\pStorage_to_u32\h264bsdMatrixCoefficients
         @h264bsd_mbType_e_arguments_mbType_to_mbPartPredMode_e: h264bsdMbPartPredMode := video\h264bsd\mbType_e_arguments\mbType_to_mbPartPredMode_e\h264bsdMbPartPredMode
         @h264bsd_ref_strmData_t_strmData_to_u32: h264bsdMoreRbspData := video\h264bsd\ref_strmData_t\strmData_to_u32\h264bsdMoreRbspData
-        @h264bsd_u32_arguments_blockIndex_to_ref_const_neighbour_t: h264bsdNeighbour4x4BlockA := video\h264bsd\u32_arguments\blockIndex_to_ref_const_neighbour_t\h264bsdNeighbour4x4BlockA
-        @h264bsd_u32_arguments_blockIndex_to_ref_const_neighbour_t: h264bsdNeighbour4x4BlockB := video\h264bsd\u32_arguments\blockIndex_to_ref_const_neighbour_t\h264bsdNeighbour4x4BlockB
-        @h264bsd_u32_arguments_blockIndex_to_ref_const_neighbour_t: h264bsdNeighbour4x4BlockC := video\h264bsd\u32_arguments\blockIndex_to_ref_const_neighbour_t\h264bsdNeighbour4x4BlockC
-        @h264bsd_u32_arguments_blockIndex_to_ref_const_neighbour_t: h264bsdNeighbour4x4BlockD := video\h264bsd\u32_arguments\blockIndex_to_ref_const_neighbour_t\h264bsdNeighbour4x4BlockD
+        @h264bsd_u32_arguments_blockIndex_to_ref_const_neighbour_t:
+            h264bsdNeighbour4x4BlockA := video\h264bsd\u32_arguments\blockIndex_to_ref_const_neighbour_t\h264bsdNeighbour4x4BlockA
+            h264bsdNeighbour4x4BlockB := video\h264bsd\u32_arguments\blockIndex_to_ref_const_neighbour_t\h264bsdNeighbour4x4BlockB
+            h264bsdNeighbour4x4BlockC := video\h264bsd\u32_arguments\blockIndex_to_ref_const_neighbour_t\h264bsdNeighbour4x4BlockC
+            h264bsdNeighbour4x4BlockD := video\h264bsd\u32_arguments\blockIndex_to_ref_const_neighbour_t\h264bsdNeighbour4x4BlockD
         @h264bsd_mixed_ref_u32_u32_u32_pSliceGroupMap_picSizeInMbs_currMbAddr_to_u32: h264bsdNextMbAddress := video\h264bsd\mixed_ref_u32_u32_u32\pSliceGroupMap_picSizeInMbs_currMbAddr_to_u32\h264bsdNextMbAddress
         @h264bsd_mixed_ref_storage_t_ref_u32_ref_u32_ref_u32_pStorage_picId_i_26b1d29a05cc: h264bsdNextOutputPicture := video\h264bsd\mixed_ref_storage_t_ref_u32_ref_u32_ref_u32\pStorage_picId_isIdrPic_numErrMbs_to_ref_u8\h264bsdNextOutputPicture
-        @h264bsd_mixed_ref_storage_t_ref_u32_ref_u32_ref_u32_pStorage_picId_i_943c3d3cd54c: h264bsdNextOutputPictureBGRA := video\h264bsd\mixed_ref_storage_t_ref_u32_ref_u32_ref_u32\pStorage_picId_isIdrPic_numErrMbs_to_ref_u32\h264bsdNextOutputPictureBGRA
-        @h264bsd_mixed_ref_storage_t_ref_u32_ref_u32_ref_u32_pStorage_picId_i_943c3d3cd54c: h264bsdNextOutputPictureRGBA := video\h264bsd\mixed_ref_storage_t_ref_u32_ref_u32_ref_u32\pStorage_picId_isIdrPic_numErrMbs_to_ref_u32\h264bsdNextOutputPictureRGBA
-        @h264bsd_mixed_ref_storage_t_ref_u32_ref_u32_ref_u32_pStorage_picId_i_943c3d3cd54c: h264bsdNextOutputPictureYCbCrA := video\h264bsd\mixed_ref_storage_t_ref_u32_ref_u32_ref_u32\pStorage_picId_isIdrPic_numErrMbs_to_ref_u32\h264bsdNextOutputPictureYCbCrA
+        @h264bsd_mixed_ref_storage_t_ref_u32_ref_u32_ref_u32_pStorage_picId_i_943c3d3cd54c:
+            h264bsdNextOutputPictureBGRA := video\h264bsd\mixed_ref_storage_t_ref_u32_ref_u32_ref_u32\pStorage_picId_isIdrPic_numErrMbs_to_ref_u32\h264bsdNextOutputPictureBGRA
+            h264bsdNextOutputPictureRGBA := video\h264bsd\mixed_ref_storage_t_ref_u32_ref_u32_ref_u32\pStorage_picId_isIdrPic_numErrMbs_to_ref_u32\h264bsdNextOutputPictureRGBA
+            h264bsdNextOutputPictureYCbCrA := video\h264bsd\mixed_ref_storage_t_ref_u32_ref_u32_ref_u32\pStorage_picId_isIdrPic_numErrMbs_to_ref_u32\h264bsdNextOutputPictureYCbCrA
         @h264bsd_mbType_e_arguments_mbType_to_u32: h264bsdNumMbPart := video\h264bsd\mbType_e_arguments\mbType_to_u32\h264bsdNumMbPart
         @h264bsd_subMbType_e_arguments_subMbType_to_u32: h264bsdNumSubMbPart := video\h264bsd\subMbType_e_arguments\subMbType_to_u32\h264bsdNumSubMbPart
-        @h264bsd_ref_storage_t_pStorage_to_u32: h264bsdPicHeight := video\h264bsd\ref_storage_t\pStorage_to_u32\h264bsdPicHeight
-        @h264bsd_ref_storage_t_pStorage_to_u32: h264bsdPicWidth := video\h264bsd\ref_storage_t\pStorage_to_u32\h264bsdPicWidth
+        @h264bsd_ref_storage_t_pStorage_to_u32:
+            h264bsdPicHeight := video\h264bsd\ref_storage_t\pStorage_to_u32\h264bsdPicHeight
+            h264bsdPicWidth := video\h264bsd\ref_storage_t\pStorage_to_u32\h264bsdPicWidth
         @h264bsd_mbType_e_arguments_mbType_to_u32: h264bsdPredModeIntra16x16 := video\h264bsd\mbType_e_arguments\mbType_to_u32\h264bsdPredModeIntra16x16
         @h264bsd_mixed_ref_u8_ref_mv_t_ref_image_t_u32_u32_u32_u32_u32_u32_da_4b68b25cc1a4: h264bsdPredictSamples := video\h264bsd\mixed_ref_u8_ref_mv_t_ref_image_t_u32_u32_u32_u32_u32_u32\data_mv_refPic_xA_yA_partX_partY_partWidth_partHeight_to_void\h264bsdPredictSamples
         @h264bsd_mixed_ref_i32_u32_u32_u32_data_qp_skip_coeffMap_to_u32: h264bsdProcessBlock := video\h264bsd\mixed_ref_i32_u32_u32_u32\data_qp_skip_coeffMap_to_u32\h264bsdProcessBlock
-        @h264bsd_mixed_ref_i32_u32_data_qp_to_void: h264bsdProcessChromaDc := video\h264bsd\mixed_ref_i32_u32\data_qp_to_void\h264bsdProcessChromaDc
-        @h264bsd_mixed_ref_i32_u32_data_qp_to_void: h264bsdProcessLumaDc := video\h264bsd\mixed_ref_i32_u32\data_qp_to_void\h264bsdProcessLumaDc
+        @h264bsd_mixed_ref_i32_u32_data_qp_to_void:
+            h264bsdProcessChromaDc := video\h264bsd\mixed_ref_i32_u32\data_qp_to_void\h264bsdProcessChromaDc
+            h264bsdProcessLumaDc := video\h264bsd\mixed_ref_i32_u32\data_qp_to_void\h264bsdProcessLumaDc
         @h264bsd_ref_storage_t_pStorage_to_u32: h264bsdProfile := video\h264bsd\ref_storage_t\pStorage_to_u32\h264bsdProfile
         @h264bsd_ref_strmData_t_strmData_to_u32: h264bsdRbspTrailingBits := video\h264bsd\ref_strmData_t\strmData_to_u32\h264bsdRbspTrailingBits
         @h264bsd_mixed_ref_dpbStorage_t_ref_refPicListReordering_t_u32_u32_dp_e7daa9506957: h264bsdReorderRefPicList := video\h264bsd\mixed_ref_dpbStorage_t_ref_refPicListReordering_t_u32_u32\dpb_order_currFrameNum_numRefIdxActive_to_u32\h264bsdReorderRefPicList
@@ -2292,8 +2255,9 @@ video:
         @h264bsd_mixed_ref_storage_t_ref_picParamSet_t_pStorage_pPicParamSet_to_u32: h264bsdStorePicParamSet := video\h264bsd\mixed_ref_storage_t_ref_picParamSet_t\pStorage_pPicParamSet_to_u32\h264bsdStorePicParamSet
         @h264bsd_mixed_ref_storage_t_ref_seqParamSet_t_pStorage_pSeqParamSet_to_u32: h264bsdStoreSeqParamSet := video\h264bsd\mixed_ref_storage_t_ref_seqParamSet_t\pStorage_pSeqParamSet_to_u32\h264bsdStoreSeqParamSet
         @h264bsd_subMbType_e_arguments_subMbType_to_subMbPartMode_e: h264bsdSubMbPartMode := video\h264bsd\subMbType_e_arguments\subMbType_to_subMbPartMode_e\h264bsdSubMbPartMode
-        @h264bsd_ref_storage_t_pStorage_to_u32: h264bsdValidParamSets := video\h264bsd\ref_storage_t\pStorage_to_u32\h264bsdValidParamSets
-        @h264bsd_ref_storage_t_pStorage_to_u32: h264bsdVideoRange := video\h264bsd\ref_storage_t\pStorage_to_u32\h264bsdVideoRange
+        @h264bsd_ref_storage_t_pStorage_to_u32:
+            h264bsdValidParamSets := video\h264bsd\ref_storage_t\pStorage_to_u32\h264bsdValidParamSets
+            h264bsdVideoRange := video\h264bsd\ref_storage_t\pStorage_to_u32\h264bsdVideoRange
         @h264bsd_mixed_ref_image_t_ref_u8_image_data_to_void: h264bsdWriteMacroblock := video\h264bsd\mixed_ref_image_t_ref_u8\image_data_to_void\h264bsdWriteMacroblock
         @h264bsd_mixed_ref_image_t_u32_ref_u8_i32_array_array_16_image_mbNum_b72ec40bc18f: h264bsdWriteOutputBlocks := video\h264bsd\mixed_ref_image_t_u32_ref_u8_i32_array_array_16\image_mbNum_data_residual_to_void\h264bsdWriteOutputBlocks
     jo_mpeg:
@@ -2301,9 +2265,7 @@ video:
             fp_rgbx_width_height_fps_to_void:
                 @FILE: fp
                 const: @uchar: rgbx
-                int: width
-                int: height
-                int: fps
+                int: width height fps
                 # Arguments:
                 #   fp (FILE *): C file stream used by the operation.
                 #   rgbx (const unsigned char *): Input frame pixels stored as four bytes per pixel with red, green and blue
@@ -2321,60 +2283,69 @@ video:
         @jo_mpeg_mixed_ref_FILE_const_uchar_ptr_int_int_int_fp_rgbx_width_height_fps_to_void: jo_write_mpeg := video\jo_mpeg\mixed_ref_FILE_const_uchar_ptr_int_int_int\fp_rgbx_width_height_fps_to_void\jo_write_mpeg
     minih264:
         H264E_create_param_t:
-            []char: lmxType "H264E_create_param_t"
-            []char: cType "H264E_create_param_t"
-            []char: cRole "any"
-            []char: header "minih264e.h"
-            []char: binding "native_alias"
-            []char: component "media:minih264"
-            []char: target "LMX::minih264"
-            []char: source "third_party/lmx_c99_compact/vendor/minih264/minih264e.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "H264E_create_param_t"
+                cType := "H264E_create_param_t"
+                cRole := "any"
+                header := "minih264e.h"
+                binding := "native_alias"
+                component := "media:minih264"
+                target := "LMX::minih264"
+                source := "third_party/lmx_c99_compact/vendor/minih264/minih264e.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         H264E_io_yuv_t:
-            []char: lmxType "H264E_io_yuv_t"
-            []char: cType "H264E_io_yuv_t"
-            []char: cRole "any"
-            []char: header "minih264e.h"
-            []char: binding "native_alias"
-            []char: component "media:minih264"
-            []char: target "LMX::minih264"
-            []char: source "third_party/lmx_c99_compact/vendor/minih264/minih264e.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "H264E_io_yuv_t"
+                cType := "H264E_io_yuv_t"
+                cRole := "any"
+                header := "minih264e.h"
+                binding := "native_alias"
+                component := "media:minih264"
+                target := "LMX::minih264"
+                source := "third_party/lmx_c99_compact/vendor/minih264/minih264e.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         H264E_persist_t:
-            []char: lmxType "H264E_persist_t"
-            []char: cType "H264E_persist_t"
-            []char: cRole "any"
-            []char: header "minih264e.h"
-            []char: binding "native_alias"
-            []char: component "media:minih264"
-            []char: target "LMX::minih264"
-            []char: source "third_party/lmx_c99_compact/vendor/minih264/minih264e.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "H264E_persist_t"
+                cType := "H264E_persist_t"
+                cRole := "any"
+                header := "minih264e.h"
+                binding := "native_alias"
+                component := "media:minih264"
+                target := "LMX::minih264"
+                source := "third_party/lmx_c99_compact/vendor/minih264/minih264e.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         H264E_run_param_t:
-            []char: lmxType "H264E_run_param_t"
-            []char: cType "H264E_run_param_t"
-            []char: cRole "any"
-            []char: header "minih264e.h"
-            []char: binding "native_alias"
-            []char: component "media:minih264"
-            []char: target "LMX::minih264"
-            []char: source "third_party/lmx_c99_compact/vendor/minih264/minih264e.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "H264E_run_param_t"
+                cType := "H264E_run_param_t"
+                cRole := "any"
+                header := "minih264e.h"
+                binding := "native_alias"
+                component := "media:minih264"
+                target := "LMX::minih264"
+                source := "third_party/lmx_c99_compact/vendor/minih264/minih264e.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         H264E_scratch_t:
-            []char: lmxType "H264E_scratch_t"
-            []char: cType "H264E_scratch_t"
-            []char: cRole "any"
-            []char: header "minih264e.h"
-            []char: binding "native_alias"
-            []char: component "media:minih264"
-            []char: target "LMX::minih264"
-            []char: source "third_party/lmx_c99_compact/vendor/minih264/minih264e.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "H264E_scratch_t"
+                cType := "H264E_scratch_t"
+                cRole := "any"
+                header := "minih264e.h"
+                binding := "native_alias"
+                component := "media:minih264"
+                target := "LMX::minih264"
+                source := "third_party/lmx_c99_compact/vendor/minih264/minih264e.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mixed_ref_H264E_persist_t_int_int:
             enc_vbv_size_bytes_vbv_fullness_bytes_to_void:
                 @H264E_persist_t: enc
-                int: vbv_size_bytes
-                int: vbv_fullness_bytes
+                int: vbv_size_bytes vbv_fullness_bytes
                 # Arguments:
                 #   enc (H264E_persist_t *): < Encoder object
                 #   vbv_size_bytes (int): < New VBV size
@@ -2425,8 +2396,7 @@ video:
         mixed_ref_const_H264E_create_param_t_ref_int_ref_int:
             param_sizeof_persist_sizeof_scratch_to_int:
                 const: @H264E_create_param_t: param
-                @int: sizeof_persist
-                @int: sizeof_scratch
+                @int: sizeof_persist sizeof_scratch
                 return: int
                 # Arguments:
                 #   param (const H264E_create_param_t *): < Encoder creation parameters
@@ -2785,8 +2755,7 @@ video:
                 @nestegg: context
                 uint: cluster_num
                 int64_t: max_offset
-                @int64_t: start_pos
-                @int64_t: end_pos
+                @int64_t: start_pos end_pos
                 @uint64_t: tstamp
                 return: int
                 # Arguments:
@@ -2904,8 +2873,7 @@ video:
         mixed_ref_nestegg_uint_uint_ref_ref_uchar_ref_size_t:
             context_track_item_data_length_to_int:
                 @nestegg: context
-                uint: track
-                uint: item
+                uint: track item
                 @@uchar: data
                 @size_t: length
                 return: int
@@ -2941,65 +2909,77 @@ video:
                     return: c.nestegg_init(context io callback max_offset)
         ---
         nestegg:
-            []char: lmxType "nestegg"
-            []char: cType "nestegg"
-            []char: cRole "any"
-            []char: header "nestegg/nestegg.h"
-            []char: binding "native_alias"
-            []char: component "media:nestegg"
-            []char: target "LMX::nestegg"
-            []char: source "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "nestegg"
+                cType := "nestegg"
+                cRole := "any"
+                header := "nestegg/nestegg.h"
+                binding := "native_alias"
+                component := "media:nestegg"
+                target := "LMX::nestegg"
+                source := "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         nestegg_audio_params:
-            []char: lmxType "nestegg_audio_params"
-            []char: cType "nestegg_audio_params"
-            []char: cRole "any"
-            []char: header "nestegg/nestegg.h"
-            []char: binding "native_alias"
-            []char: component "media:nestegg"
-            []char: target "LMX::nestegg"
-            []char: source "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "nestegg_audio_params"
+                cType := "nestegg_audio_params"
+                cRole := "any"
+                header := "nestegg/nestegg.h"
+                binding := "native_alias"
+                component := "media:nestegg"
+                target := "LMX::nestegg"
+                source := "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         nestegg_io:
-            []char: lmxType "nestegg_io"
-            []char: cType "nestegg_io"
-            []char: cRole "any"
-            []char: header "nestegg/nestegg.h"
-            []char: binding "native_alias"
-            []char: component "media:nestegg"
-            []char: target "LMX::nestegg"
-            []char: source "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "nestegg_io"
+                cType := "nestegg_io"
+                cRole := "any"
+                header := "nestegg/nestegg.h"
+                binding := "native_alias"
+                component := "media:nestegg"
+                target := "LMX::nestegg"
+                source := "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         nestegg_log:
-            []char: lmxType "nestegg_log"
-            []char: cType "nestegg_log"
-            []char: cRole "any"
-            []char: header "nestegg/nestegg.h"
-            []char: binding "native_alias"
-            []char: component "media:nestegg"
-            []char: target "LMX::nestegg"
-            []char: source "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "nestegg_log"
+                cType := "nestegg_log"
+                cRole := "any"
+                header := "nestegg/nestegg.h"
+                binding := "native_alias"
+                component := "media:nestegg"
+                target := "LMX::nestegg"
+                source := "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         nestegg_packet:
-            []char: lmxType "nestegg_packet"
-            []char: cType "nestegg_packet"
-            []char: cRole "any"
-            []char: header "nestegg/nestegg.h"
-            []char: binding "native_alias"
-            []char: component "media:nestegg"
-            []char: target "LMX::nestegg"
-            []char: source "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "nestegg_packet"
+                cType := "nestegg_packet"
+                cRole := "any"
+                header := "nestegg/nestegg.h"
+                binding := "native_alias"
+                component := "media:nestegg"
+                target := "LMX::nestegg"
+                source := "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         nestegg_video_params:
-            []char: lmxType "nestegg_video_params"
-            []char: cType "nestegg_video_params"
-            []char: cRole "any"
-            []char: header "nestegg/nestegg.h"
-            []char: binding "native_alias"
-            []char: component "media:nestegg"
-            []char: target "LMX::nestegg"
-            []char: source "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "nestegg_video_params"
+                cType := "nestegg_video_params"
+                cRole := "any"
+                header := "nestegg/nestegg.h"
+                binding := "native_alias"
+                component := "media:nestegg"
+                target := "LMX::nestegg"
+                source := "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ref_nestegg:
             context_to_int:
                 @nestegg: context
@@ -3118,8 +3098,9 @@ video:
         @nestegg_mixed_ref_nestegg_ref_ref_nestegg_packet_context_packet_to_int: nestegg_read_packet := video\nestegg\mixed_ref_nestegg_ref_ref_nestegg_packet\context_packet_to_int\nestegg_read_packet
         @nestegg_ref_nestegg_context_to_int: nestegg_read_reset := video\nestegg\ref_nestegg\context_to_int\nestegg_read_reset
         @nestegg_mixed_ref_nestegg_ref_uint64_t_context_frames_out_to_int: nestegg_read_total_frames_count := video\nestegg\mixed_ref_nestegg_ref_uint64_t\context_frames_out_to_int\nestegg_read_total_frames_count
-        @nestegg_mixed_const_uchar_ptr_size_t_buffer_length_to_int: nestegg_sniff_mkv := video\nestegg\mixed_const_uchar_ptr_size_t\buffer_length_to_int\nestegg_sniff_mkv
-        @nestegg_mixed_const_uchar_ptr_size_t_buffer_length_to_int: nestegg_sniff_webm := video\nestegg\mixed_const_uchar_ptr_size_t\buffer_length_to_int\nestegg_sniff_webm
+        @nestegg_mixed_const_uchar_ptr_size_t_buffer_length_to_int:
+            nestegg_sniff_mkv := video\nestegg\mixed_const_uchar_ptr_size_t\buffer_length_to_int\nestegg_sniff_mkv
+            nestegg_sniff_webm := video\nestegg\mixed_const_uchar_ptr_size_t\buffer_length_to_int\nestegg_sniff_webm
         @nestegg_mixed_ref_nestegg_uint_ref_nestegg_audio_params_context_track_params_to_int: nestegg_track_audio_params := video\nestegg\mixed_ref_nestegg_uint_ref_nestegg_audio_params\context_track_params_to_int\nestegg_track_audio_params
         @nestegg_mixed_ref_nestegg_uint_uint_ref_ref_uchar_ref_size_t_context_1e982b83fb93: nestegg_track_codec_data := video\nestegg\mixed_ref_nestegg_uint_uint_ref_ref_uchar_ref_size_t\context_track_item_data_length_to_int\nestegg_track_codec_data
         @nestegg_mixed_ref_nestegg_uint_ref_uint_context_track_count_to_int: nestegg_track_codec_data_count := video\nestegg\mixed_ref_nestegg_uint_ref_uint\context_track_count_to_int\nestegg_track_codec_data_count
@@ -3307,8 +3288,7 @@ video:
             self_time_type_force_intra_to_ref_plm_packet_t:
                 @plm_demux_t: self
                 double: time
-                int: type
-                int: force_intra
+                int: type force_intra
                 return: @plm_packet_t
                 # Arguments:
                 #   self (plm_demux_t *): MPEG program-stream demuxer holding its input buffer, parsed headers and current packet
@@ -3614,135 +3594,161 @@ video:
                     return: c.plm_create_with_memory(bytes length free_when_done)
         ---
         plm_audio_decode_callback:
-            []char: lmxType "plm_audio_decode_callback"
-            []char: cType "plm_audio_decode_callback"
-            []char: cRole "any"
-            []char: header "pl_mpeg.h"
-            []char: binding "native_alias"
-            []char: component "media:pl_mpeg"
-            []char: target "LMX::pl_mpeg"
-            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "plm_audio_decode_callback"
+                cType := "plm_audio_decode_callback"
+                cRole := "any"
+                header := "pl_mpeg.h"
+                binding := "native_alias"
+                component := "media:pl_mpeg"
+                target := "LMX::pl_mpeg"
+                source := "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         plm_audio_t:
-            []char: lmxType "plm_audio_t"
-            []char: cType "plm_audio_t"
-            []char: cRole "any"
-            []char: header "pl_mpeg.h"
-            []char: binding "native_alias"
-            []char: component "media:pl_mpeg"
-            []char: target "LMX::pl_mpeg"
-            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "plm_audio_t"
+                cType := "plm_audio_t"
+                cRole := "any"
+                header := "pl_mpeg.h"
+                binding := "native_alias"
+                component := "media:pl_mpeg"
+                target := "LMX::pl_mpeg"
+                source := "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         plm_buffer_load_callback:
-            []char: lmxType "plm_buffer_load_callback"
-            []char: cType "plm_buffer_load_callback"
-            []char: cRole "any"
-            []char: header "pl_mpeg.h"
-            []char: binding "native_alias"
-            []char: component "media:pl_mpeg"
-            []char: target "LMX::pl_mpeg"
-            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "plm_buffer_load_callback"
+                cType := "plm_buffer_load_callback"
+                cRole := "any"
+                header := "pl_mpeg.h"
+                binding := "native_alias"
+                component := "media:pl_mpeg"
+                target := "LMX::pl_mpeg"
+                source := "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         plm_buffer_seek_callback:
-            []char: lmxType "plm_buffer_seek_callback"
-            []char: cType "plm_buffer_seek_callback"
-            []char: cRole "any"
-            []char: header "pl_mpeg.h"
-            []char: binding "native_alias"
-            []char: component "media:pl_mpeg"
-            []char: target "LMX::pl_mpeg"
-            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "plm_buffer_seek_callback"
+                cType := "plm_buffer_seek_callback"
+                cRole := "any"
+                header := "pl_mpeg.h"
+                binding := "native_alias"
+                component := "media:pl_mpeg"
+                target := "LMX::pl_mpeg"
+                source := "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         plm_buffer_t:
-            []char: lmxType "plm_buffer_t"
-            []char: cType "plm_buffer_t"
-            []char: cRole "any"
-            []char: header "pl_mpeg.h"
-            []char: binding "native_alias"
-            []char: component "media:pl_mpeg"
-            []char: target "LMX::pl_mpeg"
-            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "plm_buffer_t"
+                cType := "plm_buffer_t"
+                cRole := "any"
+                header := "pl_mpeg.h"
+                binding := "native_alias"
+                component := "media:pl_mpeg"
+                target := "LMX::pl_mpeg"
+                source := "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         plm_buffer_tell_callback:
-            []char: lmxType "plm_buffer_tell_callback"
-            []char: cType "plm_buffer_tell_callback"
-            []char: cRole "any"
-            []char: header "pl_mpeg.h"
-            []char: binding "native_alias"
-            []char: component "media:pl_mpeg"
-            []char: target "LMX::pl_mpeg"
-            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "plm_buffer_tell_callback"
+                cType := "plm_buffer_tell_callback"
+                cRole := "any"
+                header := "pl_mpeg.h"
+                binding := "native_alias"
+                component := "media:pl_mpeg"
+                target := "LMX::pl_mpeg"
+                source := "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         plm_demux_t:
-            []char: lmxType "plm_demux_t"
-            []char: cType "plm_demux_t"
-            []char: cRole "any"
-            []char: header "pl_mpeg.h"
-            []char: binding "native_alias"
-            []char: component "media:pl_mpeg"
-            []char: target "LMX::pl_mpeg"
-            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "plm_demux_t"
+                cType := "plm_demux_t"
+                cRole := "any"
+                header := "pl_mpeg.h"
+                binding := "native_alias"
+                component := "media:pl_mpeg"
+                target := "LMX::pl_mpeg"
+                source := "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         plm_frame_t:
-            []char: lmxType "plm_frame_t"
-            []char: cType "plm_frame_t"
-            []char: cRole "any"
-            []char: header "pl_mpeg.h"
-            []char: binding "native_alias"
-            []char: component "media:pl_mpeg"
-            []char: target "LMX::pl_mpeg"
-            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "plm_frame_t"
+                cType := "plm_frame_t"
+                cRole := "any"
+                header := "pl_mpeg.h"
+                binding := "native_alias"
+                component := "media:pl_mpeg"
+                target := "LMX::pl_mpeg"
+                source := "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         plm_packet_t:
-            []char: lmxType "plm_packet_t"
-            []char: cType "plm_packet_t"
-            []char: cRole "any"
-            []char: header "pl_mpeg.h"
-            []char: binding "native_alias"
-            []char: component "media:pl_mpeg"
-            []char: target "LMX::pl_mpeg"
-            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "plm_packet_t"
+                cType := "plm_packet_t"
+                cRole := "any"
+                header := "pl_mpeg.h"
+                binding := "native_alias"
+                component := "media:pl_mpeg"
+                target := "LMX::pl_mpeg"
+                source := "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         plm_samples_t:
-            []char: lmxType "plm_samples_t"
-            []char: cType "plm_samples_t"
-            []char: cRole "any"
-            []char: header "pl_mpeg.h"
-            []char: binding "native_alias"
-            []char: component "media:pl_mpeg"
-            []char: target "LMX::pl_mpeg"
-            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "plm_samples_t"
+                cType := "plm_samples_t"
+                cRole := "any"
+                header := "pl_mpeg.h"
+                binding := "native_alias"
+                component := "media:pl_mpeg"
+                target := "LMX::pl_mpeg"
+                source := "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         plm_t:
-            []char: lmxType "plm_t"
-            []char: cType "plm_t"
-            []char: cRole "any"
-            []char: header "pl_mpeg.h"
-            []char: binding "native_alias"
-            []char: component "media:pl_mpeg"
-            []char: target "LMX::pl_mpeg"
-            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "plm_t"
+                cType := "plm_t"
+                cRole := "any"
+                header := "pl_mpeg.h"
+                binding := "native_alias"
+                component := "media:pl_mpeg"
+                target := "LMX::pl_mpeg"
+                source := "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         plm_video_decode_callback:
-            []char: lmxType "plm_video_decode_callback"
-            []char: cType "plm_video_decode_callback"
-            []char: cRole "any"
-            []char: header "pl_mpeg.h"
-            []char: binding "native_alias"
-            []char: component "media:pl_mpeg"
-            []char: target "LMX::pl_mpeg"
-            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "plm_video_decode_callback"
+                cType := "plm_video_decode_callback"
+                cRole := "any"
+                header := "pl_mpeg.h"
+                binding := "native_alias"
+                component := "media:pl_mpeg"
+                target := "LMX::pl_mpeg"
+                source := "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         plm_video_t:
-            []char: lmxType "plm_video_t"
-            []char: cType "plm_video_t"
-            []char: cRole "any"
-            []char: header "pl_mpeg.h"
-            []char: binding "native_alias"
-            []char: component "media:pl_mpeg"
-            []char: target "LMX::pl_mpeg"
-            []char: source "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "plm_video_t"
+                cType := "plm_video_t"
+                cRole := "any"
+                header := "pl_mpeg.h"
+                binding := "native_alias"
+                component := "media:pl_mpeg"
+                target := "LMX::pl_mpeg"
+                source := "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ref_plm_audio_t:
             self_to_double:
                 @plm_audio_t: self
@@ -4215,8 +4221,9 @@ video:
         @pl_mpeg_ref_plm_audio_t_self_to_void: plm_audio_destroy := video\pl_mpeg\ref_plm_audio_t\self_to_void\plm_audio_destroy
         @pl_mpeg_ref_plm_audio_t_self_to_int: plm_audio_get_samplerate := video\pl_mpeg\ref_plm_audio_t\self_to_int\plm_audio_get_samplerate
         @pl_mpeg_ref_plm_audio_t_self_to_double: plm_audio_get_time := video\pl_mpeg\ref_plm_audio_t\self_to_double\plm_audio_get_time
-        @pl_mpeg_ref_plm_audio_t_self_to_int: plm_audio_has_ended := video\pl_mpeg\ref_plm_audio_t\self_to_int\plm_audio_has_ended
-        @pl_mpeg_ref_plm_audio_t_self_to_int: plm_audio_has_header := video\pl_mpeg\ref_plm_audio_t\self_to_int\plm_audio_has_header
+        @pl_mpeg_ref_plm_audio_t_self_to_int:
+            plm_audio_has_ended := video\pl_mpeg\ref_plm_audio_t\self_to_int\plm_audio_has_ended
+            plm_audio_has_header := video\pl_mpeg\ref_plm_audio_t\self_to_int\plm_audio_has_header
         @pl_mpeg_ref_plm_audio_t_self_to_void: plm_audio_rewind := video\pl_mpeg\ref_plm_audio_t\self_to_void\plm_audio_rewind
         @pl_mpeg_mixed_ref_plm_audio_t_double_self_time_to_void: plm_audio_set_time := video\pl_mpeg\mixed_ref_plm_audio_t_double\self_time_to_void\plm_audio_set_time
         @pl_mpeg_size_t_initial_capacity_to_ref_plm_buffer_t: plm_buffer_create_for_appending := video\pl_mpeg\size_t\initial_capacity_to_ref_plm_buffer_t\plm_buffer_create_for_appending
@@ -4226,8 +4233,9 @@ video:
         @pl_mpeg_const_char_ptr_filename_to_ref_plm_buffer_t: plm_buffer_create_with_filename := video\pl_mpeg\const_char_ptr\filename_to_ref_plm_buffer_t\plm_buffer_create_with_filename
         @pl_mpeg_mixed_ref_uint8_t_size_t_int_bytes_length_free_when_done_to_ref_plm_buffer_t: plm_buffer_create_with_memory := video\pl_mpeg\mixed_ref_uint8_t_size_t_int\bytes_length_free_when_done_to_ref_plm_buffer_t\plm_buffer_create_with_memory
         @pl_mpeg_ref_plm_buffer_t_self_to_void: plm_buffer_destroy := video\pl_mpeg\ref_plm_buffer_t\self_to_void\plm_buffer_destroy
-        @pl_mpeg_ref_plm_buffer_t_self_to_size_t: plm_buffer_get_remaining := video\pl_mpeg\ref_plm_buffer_t\self_to_size_t\plm_buffer_get_remaining
-        @pl_mpeg_ref_plm_buffer_t_self_to_size_t: plm_buffer_get_size := video\pl_mpeg\ref_plm_buffer_t\self_to_size_t\plm_buffer_get_size
+        @pl_mpeg_ref_plm_buffer_t_self_to_size_t:
+            plm_buffer_get_remaining := video\pl_mpeg\ref_plm_buffer_t\self_to_size_t\plm_buffer_get_remaining
+            plm_buffer_get_size := video\pl_mpeg\ref_plm_buffer_t\self_to_size_t\plm_buffer_get_size
         @pl_mpeg_ref_plm_buffer_t_self_to_int: plm_buffer_has_ended := video\pl_mpeg\ref_plm_buffer_t\self_to_int\plm_buffer_has_ended
         @pl_mpeg_ref_plm_buffer_t_self_to_void: plm_buffer_rewind := video\pl_mpeg\ref_plm_buffer_t\self_to_void\plm_buffer_rewind
         @pl_mpeg_mixed_ref_plm_buffer_t_plm_buffer_load_callback_ref__self_fp_user_to_void: plm_buffer_set_load_callback := video\pl_mpeg\mixed_ref_plm_buffer_t_plm_buffer_load_callback_ref_\self_fp_user_to_void\plm_buffer_set_load_callback
@@ -4244,36 +4252,42 @@ video:
         @pl_mpeg_ref_plm_demux_t_self_to_ref_plm_packet_t: plm_demux_decode := video\pl_mpeg\ref_plm_demux_t\self_to_ref_plm_packet_t\plm_demux_decode
         @pl_mpeg_ref_plm_demux_t_self_to_void: plm_demux_destroy := video\pl_mpeg\ref_plm_demux_t\self_to_void\plm_demux_destroy
         @pl_mpeg_mixed_ref_plm_demux_t_int_self_type_to_double: plm_demux_get_duration := video\pl_mpeg\mixed_ref_plm_demux_t_int\self_type_to_double\plm_demux_get_duration
-        @pl_mpeg_ref_plm_demux_t_self_to_int: plm_demux_get_num_audio_streams := video\pl_mpeg\ref_plm_demux_t\self_to_int\plm_demux_get_num_audio_streams
-        @pl_mpeg_ref_plm_demux_t_self_to_int: plm_demux_get_num_video_streams := video\pl_mpeg\ref_plm_demux_t\self_to_int\plm_demux_get_num_video_streams
+        @pl_mpeg_ref_plm_demux_t_self_to_int:
+            plm_demux_get_num_audio_streams := video\pl_mpeg\ref_plm_demux_t\self_to_int\plm_demux_get_num_audio_streams
+            plm_demux_get_num_video_streams := video\pl_mpeg\ref_plm_demux_t\self_to_int\plm_demux_get_num_video_streams
         @pl_mpeg_mixed_ref_plm_demux_t_int_self_type_to_double: plm_demux_get_start_time := video\pl_mpeg\mixed_ref_plm_demux_t_int\self_type_to_double\plm_demux_get_start_time
-        @pl_mpeg_ref_plm_demux_t_self_to_int: plm_demux_has_ended := video\pl_mpeg\ref_plm_demux_t\self_to_int\plm_demux_has_ended
-        @pl_mpeg_ref_plm_demux_t_self_to_int: plm_demux_has_headers := video\pl_mpeg\ref_plm_demux_t\self_to_int\plm_demux_has_headers
+        @pl_mpeg_ref_plm_demux_t_self_to_int:
+            plm_demux_has_ended := video\pl_mpeg\ref_plm_demux_t\self_to_int\plm_demux_has_ended
+            plm_demux_has_headers := video\pl_mpeg\ref_plm_demux_t\self_to_int\plm_demux_has_headers
         @pl_mpeg_mixed_ref_plm_demux_t_size_t_self_probesize_to_int: plm_demux_probe := video\pl_mpeg\mixed_ref_plm_demux_t_size_t\self_probesize_to_int\plm_demux_probe
         @pl_mpeg_ref_plm_demux_t_self_to_void: plm_demux_rewind := video\pl_mpeg\ref_plm_demux_t\self_to_void\plm_demux_rewind
         @pl_mpeg_mixed_ref_plm_demux_t_double_int_int_self_time_type_force_in_885a75f728ff: plm_demux_seek := video\pl_mpeg\mixed_ref_plm_demux_t_double_int_int\self_time_type_force_intra_to_ref_plm_packet_t\plm_demux_seek
         @pl_mpeg_ref_plm_t_self_to_void: plm_destroy := video\pl_mpeg\ref_plm_t\self_to_void\plm_destroy
-        @pl_mpeg_mixed_ref_plm_frame_t_ref_uint8_t_int_frame_dest_stride_to_void: plm_frame_to_abgr := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_abgr
-        @pl_mpeg_mixed_ref_plm_frame_t_ref_uint8_t_int_frame_dest_stride_to_void: plm_frame_to_argb := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_argb
-        @pl_mpeg_mixed_ref_plm_frame_t_ref_uint8_t_int_frame_dest_stride_to_void: plm_frame_to_bgr := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_bgr
-        @pl_mpeg_mixed_ref_plm_frame_t_ref_uint8_t_int_frame_dest_stride_to_void: plm_frame_to_bgra := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_bgra
-        @pl_mpeg_mixed_ref_plm_frame_t_ref_uint8_t_int_frame_dest_stride_to_void: plm_frame_to_rgb := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_rgb
-        @pl_mpeg_mixed_ref_plm_frame_t_ref_uint8_t_int_frame_dest_stride_to_void: plm_frame_to_rgba := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_rgba
+        @pl_mpeg_mixed_ref_plm_frame_t_ref_uint8_t_int_frame_dest_stride_to_void:
+            plm_frame_to_abgr := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_abgr
+            plm_frame_to_argb := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_argb
+            plm_frame_to_bgr := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_bgr
+            plm_frame_to_bgra := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_bgra
+            plm_frame_to_rgb := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_rgb
+            plm_frame_to_rgba := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_rgba
         @pl_mpeg_ref_plm_t_self_to_int: plm_get_audio_enabled := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_audio_enabled
-        @pl_mpeg_ref_plm_t_self_to_double: plm_get_audio_lead_time := video\pl_mpeg\ref_plm_t\self_to_double\plm_get_audio_lead_time
-        @pl_mpeg_ref_plm_t_self_to_double: plm_get_duration := video\pl_mpeg\ref_plm_t\self_to_double\plm_get_duration
-        @pl_mpeg_ref_plm_t_self_to_double: plm_get_framerate := video\pl_mpeg\ref_plm_t\self_to_double\plm_get_framerate
-        @pl_mpeg_ref_plm_t_self_to_int: plm_get_height := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_height
-        @pl_mpeg_ref_plm_t_self_to_int: plm_get_loop := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_loop
-        @pl_mpeg_ref_plm_t_self_to_int: plm_get_num_audio_streams := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_num_audio_streams
-        @pl_mpeg_ref_plm_t_self_to_int: plm_get_num_video_streams := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_num_video_streams
+        @pl_mpeg_ref_plm_t_self_to_double:
+            plm_get_audio_lead_time := video\pl_mpeg\ref_plm_t\self_to_double\plm_get_audio_lead_time
+            plm_get_duration := video\pl_mpeg\ref_plm_t\self_to_double\plm_get_duration
+            plm_get_framerate := video\pl_mpeg\ref_plm_t\self_to_double\plm_get_framerate
+        @pl_mpeg_ref_plm_t_self_to_int:
+            plm_get_height := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_height
+            plm_get_loop := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_loop
+            plm_get_num_audio_streams := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_num_audio_streams
+            plm_get_num_video_streams := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_num_video_streams
         @pl_mpeg_ref_plm_t_self_to_double: plm_get_pixel_aspect_ratio := video\pl_mpeg\ref_plm_t\self_to_double\plm_get_pixel_aspect_ratio
         @pl_mpeg_ref_plm_t_self_to_int: plm_get_samplerate := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_samplerate
         @pl_mpeg_ref_plm_t_self_to_double: plm_get_time := video\pl_mpeg\ref_plm_t\self_to_double\plm_get_time
-        @pl_mpeg_ref_plm_t_self_to_int: plm_get_video_enabled := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_video_enabled
-        @pl_mpeg_ref_plm_t_self_to_int: plm_get_width := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_width
-        @pl_mpeg_ref_plm_t_self_to_int: plm_has_ended := video\pl_mpeg\ref_plm_t\self_to_int\plm_has_ended
-        @pl_mpeg_ref_plm_t_self_to_int: plm_has_headers := video\pl_mpeg\ref_plm_t\self_to_int\plm_has_headers
+        @pl_mpeg_ref_plm_t_self_to_int:
+            plm_get_video_enabled := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_video_enabled
+            plm_get_width := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_width
+            plm_has_ended := video\pl_mpeg\ref_plm_t\self_to_int\plm_has_ended
+            plm_has_headers := video\pl_mpeg\ref_plm_t\self_to_int\plm_has_headers
         @pl_mpeg_mixed_ref_plm_t_size_t_self_probesize_to_int: plm_probe := video\pl_mpeg\mixed_ref_plm_t_size_t\self_probesize_to_int\plm_probe
         @pl_mpeg_ref_plm_t_self_to_void: plm_rewind := video\pl_mpeg\ref_plm_t\self_to_void\plm_rewind
         @pl_mpeg_mixed_ref_plm_t_double_int_self_time_seek_exact_to_int: plm_seek := video\pl_mpeg\mixed_ref_plm_t_double_int\self_time_seek_exact_to_int\plm_seek
@@ -4290,11 +4304,13 @@ video:
         @pl_mpeg_ref_plm_video_t_self_to_void: plm_video_destroy := video\pl_mpeg\ref_plm_video_t\self_to_void\plm_video_destroy
         @pl_mpeg_ref_plm_video_t_self_to_double: plm_video_get_framerate := video\pl_mpeg\ref_plm_video_t\self_to_double\plm_video_get_framerate
         @pl_mpeg_ref_plm_video_t_self_to_int: plm_video_get_height := video\pl_mpeg\ref_plm_video_t\self_to_int\plm_video_get_height
-        @pl_mpeg_ref_plm_video_t_self_to_double: plm_video_get_pixel_aspect_ratio := video\pl_mpeg\ref_plm_video_t\self_to_double\plm_video_get_pixel_aspect_ratio
-        @pl_mpeg_ref_plm_video_t_self_to_double: plm_video_get_time := video\pl_mpeg\ref_plm_video_t\self_to_double\plm_video_get_time
-        @pl_mpeg_ref_plm_video_t_self_to_int: plm_video_get_width := video\pl_mpeg\ref_plm_video_t\self_to_int\plm_video_get_width
-        @pl_mpeg_ref_plm_video_t_self_to_int: plm_video_has_ended := video\pl_mpeg\ref_plm_video_t\self_to_int\plm_video_has_ended
-        @pl_mpeg_ref_plm_video_t_self_to_int: plm_video_has_header := video\pl_mpeg\ref_plm_video_t\self_to_int\plm_video_has_header
+        @pl_mpeg_ref_plm_video_t_self_to_double:
+            plm_video_get_pixel_aspect_ratio := video\pl_mpeg\ref_plm_video_t\self_to_double\plm_video_get_pixel_aspect_ratio
+            plm_video_get_time := video\pl_mpeg\ref_plm_video_t\self_to_double\plm_video_get_time
+        @pl_mpeg_ref_plm_video_t_self_to_int:
+            plm_video_get_width := video\pl_mpeg\ref_plm_video_t\self_to_int\plm_video_get_width
+            plm_video_has_ended := video\pl_mpeg\ref_plm_video_t\self_to_int\plm_video_has_ended
+            plm_video_has_header := video\pl_mpeg\ref_plm_video_t\self_to_int\plm_video_has_header
         @pl_mpeg_ref_plm_video_t_self_to_void: plm_video_rewind := video\pl_mpeg\ref_plm_video_t\self_to_void\plm_video_rewind
         @pl_mpeg_mixed_ref_plm_video_t_int_self_no_delay_to_void: plm_video_set_no_delay := video\pl_mpeg\mixed_ref_plm_video_t_int\self_no_delay_to_void\plm_video_set_no_delay
         @pl_mpeg_mixed_ref_plm_video_t_double_self_time_to_void: plm_video_set_time := video\pl_mpeg\mixed_ref_plm_video_t_double\self_time_to_void\plm_video_set_time
@@ -4321,9 +4337,10 @@ video:
     @video\h264bsd\h264bsd_ref_seqParamSet_t_pSps1_pSps2_to_u32: h264bsdCompareSeqParamSets := video\h264bsd\ref_seqParamSet_t\pSps1_pSps2_to_u32\h264bsdCompareSeqParamSets
     @video\h264bsd\h264bsd_mixed_ref_storage_t_u32_pStorage_sliceGroupChangeCycle_to_void: h264bsdComputeSliceGroupMap := video\h264bsd\mixed_ref_storage_t_u32\pStorage_sliceGroupChangeCycle_to_void\h264bsdComputeSliceGroupMap
     @video\h264bsd\h264bsd_mixed_ref_storage_t_ref_image_t_u32_pStorage_currImage_sliceType_to_u32: h264bsdConceal := video\h264bsd\mixed_ref_storage_t_ref_image_t_u32\pStorage_currImage_sliceType_to_u32\h264bsdConceal
-    @video\h264bsd\h264bsd_mixed_u32_u32_ref_u8_ref_u32_width_height_data_pOutput_to_void: h264bsdConvertToBGRA := video\h264bsd\mixed_u32_u32_ref_u8_ref_u32\width_height_data_pOutput_to_void\h264bsdConvertToBGRA
-    @video\h264bsd\h264bsd_mixed_u32_u32_ref_u8_ref_u32_width_height_data_pOutput_to_void: h264bsdConvertToRGBA := video\h264bsd\mixed_u32_u32_ref_u8_ref_u32\width_height_data_pOutput_to_void\h264bsdConvertToRGBA
-    @video\h264bsd\h264bsd_mixed_u32_u32_ref_u8_ref_u32_width_height_data_pOutput_to_void: h264bsdConvertToYCbCrA := video\h264bsd\mixed_u32_u32_ref_u8_ref_u32\width_height_data_pOutput_to_void\h264bsdConvertToYCbCrA
+    @video\h264bsd\h264bsd_mixed_u32_u32_ref_u8_ref_u32_width_height_data_pOutput_to_void:
+        h264bsdConvertToBGRA := video\h264bsd\mixed_u32_u32_ref_u8_ref_u32\width_height_data_pOutput_to_void\h264bsdConvertToBGRA
+        h264bsdConvertToRGBA := video\h264bsd\mixed_u32_u32_ref_u8_ref_u32\width_height_data_pOutput_to_void\h264bsdConvertToRGBA
+        h264bsdConvertToYCbCrA := video\h264bsd\mixed_u32_u32_ref_u8_ref_u32\width_height_data_pOutput_to_void\h264bsdConvertToYCbCrA
     @video\h264bsd\h264bsd_u32_arguments_value_length: h264bsdCountLeadingZeros := video\h264bsd\u32_arguments\value_length\h264bsdCountLeadingZeros
     @video\h264bsd\h264bsd_mixed_ref_storage_t_ref_u32_ref_u32_ref_u32_ref_u32_ref_u32_9d07c724dbb8: h264bsdCroppingParams := video\h264bsd\mixed_ref_storage_t_ref_u32_ref_u32_ref_u32_ref_u32_ref_u32\pStorage_croppingFlag_left_width_top_height_to_void\h264bsdCroppingParams
     @video\h264bsd\h264bsd_mixed_ref_storage_t_ref_u8_u32_u32_ref_u32_pStorage_byteStrm_ce6e761bc82d: h264bsdDecode := video\h264bsd\mixed_ref_storage_t_ref_u8_u32_u32_ref_u32\pStorage_byteStrm_len_picId_readBytes_to_u32\h264bsdDecode
@@ -4387,24 +4404,28 @@ video:
     @video\h264bsd\h264bsd_ref_storage_t_pStorage_to_u32: h264bsdMatrixCoefficients := video\h264bsd\ref_storage_t\pStorage_to_u32\h264bsdMatrixCoefficients
     @video\h264bsd\h264bsd_mbType_e_arguments_mbType_to_mbPartPredMode_e: h264bsdMbPartPredMode := video\h264bsd\mbType_e_arguments\mbType_to_mbPartPredMode_e\h264bsdMbPartPredMode
     @video\h264bsd\h264bsd_ref_strmData_t_strmData_to_u32: h264bsdMoreRbspData := video\h264bsd\ref_strmData_t\strmData_to_u32\h264bsdMoreRbspData
-    @video\h264bsd\h264bsd_u32_arguments_blockIndex_to_ref_const_neighbour_t: h264bsdNeighbour4x4BlockA := video\h264bsd\u32_arguments\blockIndex_to_ref_const_neighbour_t\h264bsdNeighbour4x4BlockA
-    @video\h264bsd\h264bsd_u32_arguments_blockIndex_to_ref_const_neighbour_t: h264bsdNeighbour4x4BlockB := video\h264bsd\u32_arguments\blockIndex_to_ref_const_neighbour_t\h264bsdNeighbour4x4BlockB
-    @video\h264bsd\h264bsd_u32_arguments_blockIndex_to_ref_const_neighbour_t: h264bsdNeighbour4x4BlockC := video\h264bsd\u32_arguments\blockIndex_to_ref_const_neighbour_t\h264bsdNeighbour4x4BlockC
-    @video\h264bsd\h264bsd_u32_arguments_blockIndex_to_ref_const_neighbour_t: h264bsdNeighbour4x4BlockD := video\h264bsd\u32_arguments\blockIndex_to_ref_const_neighbour_t\h264bsdNeighbour4x4BlockD
+    @video\h264bsd\h264bsd_u32_arguments_blockIndex_to_ref_const_neighbour_t:
+        h264bsdNeighbour4x4BlockA := video\h264bsd\u32_arguments\blockIndex_to_ref_const_neighbour_t\h264bsdNeighbour4x4BlockA
+        h264bsdNeighbour4x4BlockB := video\h264bsd\u32_arguments\blockIndex_to_ref_const_neighbour_t\h264bsdNeighbour4x4BlockB
+        h264bsdNeighbour4x4BlockC := video\h264bsd\u32_arguments\blockIndex_to_ref_const_neighbour_t\h264bsdNeighbour4x4BlockC
+        h264bsdNeighbour4x4BlockD := video\h264bsd\u32_arguments\blockIndex_to_ref_const_neighbour_t\h264bsdNeighbour4x4BlockD
     @video\h264bsd\h264bsd_mixed_ref_u32_u32_u32_pSliceGroupMap_picSizeInMbs_currMbAddr_to_u32: h264bsdNextMbAddress := video\h264bsd\mixed_ref_u32_u32_u32\pSliceGroupMap_picSizeInMbs_currMbAddr_to_u32\h264bsdNextMbAddress
     @video\h264bsd\h264bsd_mixed_ref_storage_t_ref_u32_ref_u32_ref_u32_pStorage_picId_i_26b1d29a05cc: h264bsdNextOutputPicture := video\h264bsd\mixed_ref_storage_t_ref_u32_ref_u32_ref_u32\pStorage_picId_isIdrPic_numErrMbs_to_ref_u8\h264bsdNextOutputPicture
-    @video\h264bsd\h264bsd_mixed_ref_storage_t_ref_u32_ref_u32_ref_u32_pStorage_picId_i_943c3d3cd54c: h264bsdNextOutputPictureBGRA := video\h264bsd\mixed_ref_storage_t_ref_u32_ref_u32_ref_u32\pStorage_picId_isIdrPic_numErrMbs_to_ref_u32\h264bsdNextOutputPictureBGRA
-    @video\h264bsd\h264bsd_mixed_ref_storage_t_ref_u32_ref_u32_ref_u32_pStorage_picId_i_943c3d3cd54c: h264bsdNextOutputPictureRGBA := video\h264bsd\mixed_ref_storage_t_ref_u32_ref_u32_ref_u32\pStorage_picId_isIdrPic_numErrMbs_to_ref_u32\h264bsdNextOutputPictureRGBA
-    @video\h264bsd\h264bsd_mixed_ref_storage_t_ref_u32_ref_u32_ref_u32_pStorage_picId_i_943c3d3cd54c: h264bsdNextOutputPictureYCbCrA := video\h264bsd\mixed_ref_storage_t_ref_u32_ref_u32_ref_u32\pStorage_picId_isIdrPic_numErrMbs_to_ref_u32\h264bsdNextOutputPictureYCbCrA
+    @video\h264bsd\h264bsd_mixed_ref_storage_t_ref_u32_ref_u32_ref_u32_pStorage_picId_i_943c3d3cd54c:
+        h264bsdNextOutputPictureBGRA := video\h264bsd\mixed_ref_storage_t_ref_u32_ref_u32_ref_u32\pStorage_picId_isIdrPic_numErrMbs_to_ref_u32\h264bsdNextOutputPictureBGRA
+        h264bsdNextOutputPictureRGBA := video\h264bsd\mixed_ref_storage_t_ref_u32_ref_u32_ref_u32\pStorage_picId_isIdrPic_numErrMbs_to_ref_u32\h264bsdNextOutputPictureRGBA
+        h264bsdNextOutputPictureYCbCrA := video\h264bsd\mixed_ref_storage_t_ref_u32_ref_u32_ref_u32\pStorage_picId_isIdrPic_numErrMbs_to_ref_u32\h264bsdNextOutputPictureYCbCrA
     @video\h264bsd\h264bsd_mbType_e_arguments_mbType_to_u32: h264bsdNumMbPart := video\h264bsd\mbType_e_arguments\mbType_to_u32\h264bsdNumMbPart
     @video\h264bsd\h264bsd_subMbType_e_arguments_subMbType_to_u32: h264bsdNumSubMbPart := video\h264bsd\subMbType_e_arguments\subMbType_to_u32\h264bsdNumSubMbPart
-    @video\h264bsd\h264bsd_ref_storage_t_pStorage_to_u32: h264bsdPicHeight := video\h264bsd\ref_storage_t\pStorage_to_u32\h264bsdPicHeight
-    @video\h264bsd\h264bsd_ref_storage_t_pStorage_to_u32: h264bsdPicWidth := video\h264bsd\ref_storage_t\pStorage_to_u32\h264bsdPicWidth
+    @video\h264bsd\h264bsd_ref_storage_t_pStorage_to_u32:
+        h264bsdPicHeight := video\h264bsd\ref_storage_t\pStorage_to_u32\h264bsdPicHeight
+        h264bsdPicWidth := video\h264bsd\ref_storage_t\pStorage_to_u32\h264bsdPicWidth
     @video\h264bsd\h264bsd_mbType_e_arguments_mbType_to_u32: h264bsdPredModeIntra16x16 := video\h264bsd\mbType_e_arguments\mbType_to_u32\h264bsdPredModeIntra16x16
     @video\h264bsd\h264bsd_mixed_ref_u8_ref_mv_t_ref_image_t_u32_u32_u32_u32_u32_u32_da_4b68b25cc1a4: h264bsdPredictSamples := video\h264bsd\mixed_ref_u8_ref_mv_t_ref_image_t_u32_u32_u32_u32_u32_u32\data_mv_refPic_xA_yA_partX_partY_partWidth_partHeight_to_void\h264bsdPredictSamples
     @video\h264bsd\h264bsd_mixed_ref_i32_u32_u32_u32_data_qp_skip_coeffMap_to_u32: h264bsdProcessBlock := video\h264bsd\mixed_ref_i32_u32_u32_u32\data_qp_skip_coeffMap_to_u32\h264bsdProcessBlock
-    @video\h264bsd\h264bsd_mixed_ref_i32_u32_data_qp_to_void: h264bsdProcessChromaDc := video\h264bsd\mixed_ref_i32_u32\data_qp_to_void\h264bsdProcessChromaDc
-    @video\h264bsd\h264bsd_mixed_ref_i32_u32_data_qp_to_void: h264bsdProcessLumaDc := video\h264bsd\mixed_ref_i32_u32\data_qp_to_void\h264bsdProcessLumaDc
+    @video\h264bsd\h264bsd_mixed_ref_i32_u32_data_qp_to_void:
+        h264bsdProcessChromaDc := video\h264bsd\mixed_ref_i32_u32\data_qp_to_void\h264bsdProcessChromaDc
+        h264bsdProcessLumaDc := video\h264bsd\mixed_ref_i32_u32\data_qp_to_void\h264bsdProcessLumaDc
     @video\h264bsd\h264bsd_ref_storage_t_pStorage_to_u32: h264bsdProfile := video\h264bsd\ref_storage_t\pStorage_to_u32\h264bsdProfile
     @video\h264bsd\h264bsd_ref_strmData_t_strmData_to_u32: h264bsdRbspTrailingBits := video\h264bsd\ref_strmData_t\strmData_to_u32\h264bsdRbspTrailingBits
     @video\h264bsd\h264bsd_mixed_ref_dpbStorage_t_ref_refPicListReordering_t_u32_u32_dp_e7daa9506957: h264bsdReorderRefPicList := video\h264bsd\mixed_ref_dpbStorage_t_ref_refPicListReordering_t_u32_u32\dpb_order_currFrameNum_numRefIdxActive_to_u32\h264bsdReorderRefPicList
@@ -4417,8 +4438,9 @@ video:
     @video\h264bsd\h264bsd_mixed_ref_storage_t_ref_picParamSet_t_pStorage_pPicParamSet_to_u32: h264bsdStorePicParamSet := video\h264bsd\mixed_ref_storage_t_ref_picParamSet_t\pStorage_pPicParamSet_to_u32\h264bsdStorePicParamSet
     @video\h264bsd\h264bsd_mixed_ref_storage_t_ref_seqParamSet_t_pStorage_pSeqParamSet_to_u32: h264bsdStoreSeqParamSet := video\h264bsd\mixed_ref_storage_t_ref_seqParamSet_t\pStorage_pSeqParamSet_to_u32\h264bsdStoreSeqParamSet
     @video\h264bsd\h264bsd_subMbType_e_arguments_subMbType_to_subMbPartMode_e: h264bsdSubMbPartMode := video\h264bsd\subMbType_e_arguments\subMbType_to_subMbPartMode_e\h264bsdSubMbPartMode
-    @video\h264bsd\h264bsd_ref_storage_t_pStorage_to_u32: h264bsdValidParamSets := video\h264bsd\ref_storage_t\pStorage_to_u32\h264bsdValidParamSets
-    @video\h264bsd\h264bsd_ref_storage_t_pStorage_to_u32: h264bsdVideoRange := video\h264bsd\ref_storage_t\pStorage_to_u32\h264bsdVideoRange
+    @video\h264bsd\h264bsd_ref_storage_t_pStorage_to_u32:
+        h264bsdValidParamSets := video\h264bsd\ref_storage_t\pStorage_to_u32\h264bsdValidParamSets
+        h264bsdVideoRange := video\h264bsd\ref_storage_t\pStorage_to_u32\h264bsdVideoRange
     @video\h264bsd\h264bsd_mixed_ref_image_t_ref_u8_image_data_to_void: h264bsdWriteMacroblock := video\h264bsd\mixed_ref_image_t_ref_u8\image_data_to_void\h264bsdWriteMacroblock
     @video\h264bsd\h264bsd_mixed_ref_image_t_u32_ref_u8_i32_array_array_16_image_mbNum_b72ec40bc18f: h264bsdWriteOutputBlocks := video\h264bsd\mixed_ref_image_t_u32_ref_u8_i32_array_array_16\image_mbNum_data_residual_to_void\h264bsdWriteOutputBlocks
     @video\jo_mpeg\jo_mpeg_mixed_ref_FILE_const_uchar_ptr_int_int_int_fp_rgbx_width_height_fps_to_void: jo_write_mpeg := video\jo_mpeg\mixed_ref_FILE_const_uchar_ptr_int_int_int\fp_rgbx_width_height_fps_to_void\jo_write_mpeg
@@ -4446,8 +4468,9 @@ video:
     @video\nestegg\nestegg_mixed_ref_nestegg_ref_ref_nestegg_packet_context_packet_to_int: nestegg_read_packet := video\nestegg\mixed_ref_nestegg_ref_ref_nestegg_packet\context_packet_to_int\nestegg_read_packet
     @video\nestegg\nestegg_ref_nestegg_context_to_int: nestegg_read_reset := video\nestegg\ref_nestegg\context_to_int\nestegg_read_reset
     @video\nestegg\nestegg_mixed_ref_nestegg_ref_uint64_t_context_frames_out_to_int: nestegg_read_total_frames_count := video\nestegg\mixed_ref_nestegg_ref_uint64_t\context_frames_out_to_int\nestegg_read_total_frames_count
-    @video\nestegg\nestegg_mixed_const_uchar_ptr_size_t_buffer_length_to_int: nestegg_sniff_mkv := video\nestegg\mixed_const_uchar_ptr_size_t\buffer_length_to_int\nestegg_sniff_mkv
-    @video\nestegg\nestegg_mixed_const_uchar_ptr_size_t_buffer_length_to_int: nestegg_sniff_webm := video\nestegg\mixed_const_uchar_ptr_size_t\buffer_length_to_int\nestegg_sniff_webm
+    @video\nestegg\nestegg_mixed_const_uchar_ptr_size_t_buffer_length_to_int:
+        nestegg_sniff_mkv := video\nestegg\mixed_const_uchar_ptr_size_t\buffer_length_to_int\nestegg_sniff_mkv
+        nestegg_sniff_webm := video\nestegg\mixed_const_uchar_ptr_size_t\buffer_length_to_int\nestegg_sniff_webm
     @video\nestegg\nestegg_mixed_ref_nestegg_uint_ref_nestegg_audio_params_context_track_params_to_int: nestegg_track_audio_params := video\nestegg\mixed_ref_nestegg_uint_ref_nestegg_audio_params\context_track_params_to_int\nestegg_track_audio_params
     @video\nestegg\nestegg_mixed_ref_nestegg_uint_uint_ref_ref_uchar_ref_size_t_context_1e982b83fb93: nestegg_track_codec_data := video\nestegg\mixed_ref_nestegg_uint_uint_ref_ref_uchar_ref_size_t\context_track_item_data_length_to_int\nestegg_track_codec_data
     @video\nestegg\nestegg_mixed_ref_nestegg_uint_ref_uint_context_track_count_to_int: nestegg_track_codec_data_count := video\nestegg\mixed_ref_nestegg_uint_ref_uint\context_track_count_to_int\nestegg_track_codec_data_count
@@ -4465,8 +4488,9 @@ video:
     @video\pl_mpeg\pl_mpeg_ref_plm_audio_t_self_to_void: plm_audio_destroy := video\pl_mpeg\ref_plm_audio_t\self_to_void\plm_audio_destroy
     @video\pl_mpeg\pl_mpeg_ref_plm_audio_t_self_to_int: plm_audio_get_samplerate := video\pl_mpeg\ref_plm_audio_t\self_to_int\plm_audio_get_samplerate
     @video\pl_mpeg\pl_mpeg_ref_plm_audio_t_self_to_double: plm_audio_get_time := video\pl_mpeg\ref_plm_audio_t\self_to_double\plm_audio_get_time
-    @video\pl_mpeg\pl_mpeg_ref_plm_audio_t_self_to_int: plm_audio_has_ended := video\pl_mpeg\ref_plm_audio_t\self_to_int\plm_audio_has_ended
-    @video\pl_mpeg\pl_mpeg_ref_plm_audio_t_self_to_int: plm_audio_has_header := video\pl_mpeg\ref_plm_audio_t\self_to_int\plm_audio_has_header
+    @video\pl_mpeg\pl_mpeg_ref_plm_audio_t_self_to_int:
+        plm_audio_has_ended := video\pl_mpeg\ref_plm_audio_t\self_to_int\plm_audio_has_ended
+        plm_audio_has_header := video\pl_mpeg\ref_plm_audio_t\self_to_int\plm_audio_has_header
     @video\pl_mpeg\pl_mpeg_ref_plm_audio_t_self_to_void: plm_audio_rewind := video\pl_mpeg\ref_plm_audio_t\self_to_void\plm_audio_rewind
     @video\pl_mpeg\pl_mpeg_mixed_ref_plm_audio_t_double_self_time_to_void: plm_audio_set_time := video\pl_mpeg\mixed_ref_plm_audio_t_double\self_time_to_void\plm_audio_set_time
     @video\pl_mpeg\pl_mpeg_size_t_initial_capacity_to_ref_plm_buffer_t: plm_buffer_create_for_appending := video\pl_mpeg\size_t\initial_capacity_to_ref_plm_buffer_t\plm_buffer_create_for_appending
@@ -4476,8 +4500,9 @@ video:
     @video\pl_mpeg\pl_mpeg_const_char_ptr_filename_to_ref_plm_buffer_t: plm_buffer_create_with_filename := video\pl_mpeg\const_char_ptr\filename_to_ref_plm_buffer_t\plm_buffer_create_with_filename
     @video\pl_mpeg\pl_mpeg_mixed_ref_uint8_t_size_t_int_bytes_length_free_when_done_to_ref_plm_buffer_t: plm_buffer_create_with_memory := video\pl_mpeg\mixed_ref_uint8_t_size_t_int\bytes_length_free_when_done_to_ref_plm_buffer_t\plm_buffer_create_with_memory
     @video\pl_mpeg\pl_mpeg_ref_plm_buffer_t_self_to_void: plm_buffer_destroy := video\pl_mpeg\ref_plm_buffer_t\self_to_void\plm_buffer_destroy
-    @video\pl_mpeg\pl_mpeg_ref_plm_buffer_t_self_to_size_t: plm_buffer_get_remaining := video\pl_mpeg\ref_plm_buffer_t\self_to_size_t\plm_buffer_get_remaining
-    @video\pl_mpeg\pl_mpeg_ref_plm_buffer_t_self_to_size_t: plm_buffer_get_size := video\pl_mpeg\ref_plm_buffer_t\self_to_size_t\plm_buffer_get_size
+    @video\pl_mpeg\pl_mpeg_ref_plm_buffer_t_self_to_size_t:
+        plm_buffer_get_remaining := video\pl_mpeg\ref_plm_buffer_t\self_to_size_t\plm_buffer_get_remaining
+        plm_buffer_get_size := video\pl_mpeg\ref_plm_buffer_t\self_to_size_t\plm_buffer_get_size
     @video\pl_mpeg\pl_mpeg_ref_plm_buffer_t_self_to_int: plm_buffer_has_ended := video\pl_mpeg\ref_plm_buffer_t\self_to_int\plm_buffer_has_ended
     @video\pl_mpeg\pl_mpeg_ref_plm_buffer_t_self_to_void: plm_buffer_rewind := video\pl_mpeg\ref_plm_buffer_t\self_to_void\plm_buffer_rewind
     @video\pl_mpeg\pl_mpeg_mixed_ref_plm_buffer_t_plm_buffer_load_callback_ref__self_fp_user_to_void: plm_buffer_set_load_callback := video\pl_mpeg\mixed_ref_plm_buffer_t_plm_buffer_load_callback_ref_\self_fp_user_to_void\plm_buffer_set_load_callback
@@ -4494,36 +4519,42 @@ video:
     @video\pl_mpeg\pl_mpeg_ref_plm_demux_t_self_to_ref_plm_packet_t: plm_demux_decode := video\pl_mpeg\ref_plm_demux_t\self_to_ref_plm_packet_t\plm_demux_decode
     @video\pl_mpeg\pl_mpeg_ref_plm_demux_t_self_to_void: plm_demux_destroy := video\pl_mpeg\ref_plm_demux_t\self_to_void\plm_demux_destroy
     @video\pl_mpeg\pl_mpeg_mixed_ref_plm_demux_t_int_self_type_to_double: plm_demux_get_duration := video\pl_mpeg\mixed_ref_plm_demux_t_int\self_type_to_double\plm_demux_get_duration
-    @video\pl_mpeg\pl_mpeg_ref_plm_demux_t_self_to_int: plm_demux_get_num_audio_streams := video\pl_mpeg\ref_plm_demux_t\self_to_int\plm_demux_get_num_audio_streams
-    @video\pl_mpeg\pl_mpeg_ref_plm_demux_t_self_to_int: plm_demux_get_num_video_streams := video\pl_mpeg\ref_plm_demux_t\self_to_int\plm_demux_get_num_video_streams
+    @video\pl_mpeg\pl_mpeg_ref_plm_demux_t_self_to_int:
+        plm_demux_get_num_audio_streams := video\pl_mpeg\ref_plm_demux_t\self_to_int\plm_demux_get_num_audio_streams
+        plm_demux_get_num_video_streams := video\pl_mpeg\ref_plm_demux_t\self_to_int\plm_demux_get_num_video_streams
     @video\pl_mpeg\pl_mpeg_mixed_ref_plm_demux_t_int_self_type_to_double: plm_demux_get_start_time := video\pl_mpeg\mixed_ref_plm_demux_t_int\self_type_to_double\plm_demux_get_start_time
-    @video\pl_mpeg\pl_mpeg_ref_plm_demux_t_self_to_int: plm_demux_has_ended := video\pl_mpeg\ref_plm_demux_t\self_to_int\plm_demux_has_ended
-    @video\pl_mpeg\pl_mpeg_ref_plm_demux_t_self_to_int: plm_demux_has_headers := video\pl_mpeg\ref_plm_demux_t\self_to_int\plm_demux_has_headers
+    @video\pl_mpeg\pl_mpeg_ref_plm_demux_t_self_to_int:
+        plm_demux_has_ended := video\pl_mpeg\ref_plm_demux_t\self_to_int\plm_demux_has_ended
+        plm_demux_has_headers := video\pl_mpeg\ref_plm_demux_t\self_to_int\plm_demux_has_headers
     @video\pl_mpeg\pl_mpeg_mixed_ref_plm_demux_t_size_t_self_probesize_to_int: plm_demux_probe := video\pl_mpeg\mixed_ref_plm_demux_t_size_t\self_probesize_to_int\plm_demux_probe
     @video\pl_mpeg\pl_mpeg_ref_plm_demux_t_self_to_void: plm_demux_rewind := video\pl_mpeg\ref_plm_demux_t\self_to_void\plm_demux_rewind
     @video\pl_mpeg\pl_mpeg_mixed_ref_plm_demux_t_double_int_int_self_time_type_force_in_885a75f728ff: plm_demux_seek := video\pl_mpeg\mixed_ref_plm_demux_t_double_int_int\self_time_type_force_intra_to_ref_plm_packet_t\plm_demux_seek
     @video\pl_mpeg\pl_mpeg_ref_plm_t_self_to_void: plm_destroy := video\pl_mpeg\ref_plm_t\self_to_void\plm_destroy
-    @video\pl_mpeg\pl_mpeg_mixed_ref_plm_frame_t_ref_uint8_t_int_frame_dest_stride_to_void: plm_frame_to_abgr := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_abgr
-    @video\pl_mpeg\pl_mpeg_mixed_ref_plm_frame_t_ref_uint8_t_int_frame_dest_stride_to_void: plm_frame_to_argb := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_argb
-    @video\pl_mpeg\pl_mpeg_mixed_ref_plm_frame_t_ref_uint8_t_int_frame_dest_stride_to_void: plm_frame_to_bgr := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_bgr
-    @video\pl_mpeg\pl_mpeg_mixed_ref_plm_frame_t_ref_uint8_t_int_frame_dest_stride_to_void: plm_frame_to_bgra := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_bgra
-    @video\pl_mpeg\pl_mpeg_mixed_ref_plm_frame_t_ref_uint8_t_int_frame_dest_stride_to_void: plm_frame_to_rgb := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_rgb
-    @video\pl_mpeg\pl_mpeg_mixed_ref_plm_frame_t_ref_uint8_t_int_frame_dest_stride_to_void: plm_frame_to_rgba := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_rgba
+    @video\pl_mpeg\pl_mpeg_mixed_ref_plm_frame_t_ref_uint8_t_int_frame_dest_stride_to_void:
+        plm_frame_to_abgr := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_abgr
+        plm_frame_to_argb := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_argb
+        plm_frame_to_bgr := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_bgr
+        plm_frame_to_bgra := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_bgra
+        plm_frame_to_rgb := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_rgb
+        plm_frame_to_rgba := video\pl_mpeg\mixed_ref_plm_frame_t_ref_uint8_t_int\frame_dest_stride_to_void\plm_frame_to_rgba
     @video\pl_mpeg\pl_mpeg_ref_plm_t_self_to_int: plm_get_audio_enabled := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_audio_enabled
-    @video\pl_mpeg\pl_mpeg_ref_plm_t_self_to_double: plm_get_audio_lead_time := video\pl_mpeg\ref_plm_t\self_to_double\plm_get_audio_lead_time
-    @video\pl_mpeg\pl_mpeg_ref_plm_t_self_to_double: plm_get_duration := video\pl_mpeg\ref_plm_t\self_to_double\plm_get_duration
-    @video\pl_mpeg\pl_mpeg_ref_plm_t_self_to_double: plm_get_framerate := video\pl_mpeg\ref_plm_t\self_to_double\plm_get_framerate
-    @video\pl_mpeg\pl_mpeg_ref_plm_t_self_to_int: plm_get_height := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_height
-    @video\pl_mpeg\pl_mpeg_ref_plm_t_self_to_int: plm_get_loop := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_loop
-    @video\pl_mpeg\pl_mpeg_ref_plm_t_self_to_int: plm_get_num_audio_streams := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_num_audio_streams
-    @video\pl_mpeg\pl_mpeg_ref_plm_t_self_to_int: plm_get_num_video_streams := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_num_video_streams
+    @video\pl_mpeg\pl_mpeg_ref_plm_t_self_to_double:
+        plm_get_audio_lead_time := video\pl_mpeg\ref_plm_t\self_to_double\plm_get_audio_lead_time
+        plm_get_duration := video\pl_mpeg\ref_plm_t\self_to_double\plm_get_duration
+        plm_get_framerate := video\pl_mpeg\ref_plm_t\self_to_double\plm_get_framerate
+    @video\pl_mpeg\pl_mpeg_ref_plm_t_self_to_int:
+        plm_get_height := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_height
+        plm_get_loop := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_loop
+        plm_get_num_audio_streams := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_num_audio_streams
+        plm_get_num_video_streams := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_num_video_streams
     @video\pl_mpeg\pl_mpeg_ref_plm_t_self_to_double: plm_get_pixel_aspect_ratio := video\pl_mpeg\ref_plm_t\self_to_double\plm_get_pixel_aspect_ratio
     @video\pl_mpeg\pl_mpeg_ref_plm_t_self_to_int: plm_get_samplerate := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_samplerate
     @video\pl_mpeg\pl_mpeg_ref_plm_t_self_to_double: plm_get_time := video\pl_mpeg\ref_plm_t\self_to_double\plm_get_time
-    @video\pl_mpeg\pl_mpeg_ref_plm_t_self_to_int: plm_get_video_enabled := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_video_enabled
-    @video\pl_mpeg\pl_mpeg_ref_plm_t_self_to_int: plm_get_width := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_width
-    @video\pl_mpeg\pl_mpeg_ref_plm_t_self_to_int: plm_has_ended := video\pl_mpeg\ref_plm_t\self_to_int\plm_has_ended
-    @video\pl_mpeg\pl_mpeg_ref_plm_t_self_to_int: plm_has_headers := video\pl_mpeg\ref_plm_t\self_to_int\plm_has_headers
+    @video\pl_mpeg\pl_mpeg_ref_plm_t_self_to_int:
+        plm_get_video_enabled := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_video_enabled
+        plm_get_width := video\pl_mpeg\ref_plm_t\self_to_int\plm_get_width
+        plm_has_ended := video\pl_mpeg\ref_plm_t\self_to_int\plm_has_ended
+        plm_has_headers := video\pl_mpeg\ref_plm_t\self_to_int\plm_has_headers
     @video\pl_mpeg\pl_mpeg_mixed_ref_plm_t_size_t_self_probesize_to_int: plm_probe := video\pl_mpeg\mixed_ref_plm_t_size_t\self_probesize_to_int\plm_probe
     @video\pl_mpeg\pl_mpeg_ref_plm_t_self_to_void: plm_rewind := video\pl_mpeg\ref_plm_t\self_to_void\plm_rewind
     @video\pl_mpeg\pl_mpeg_mixed_ref_plm_t_double_int_self_time_seek_exact_to_int: plm_seek := video\pl_mpeg\mixed_ref_plm_t_double_int\self_time_seek_exact_to_int\plm_seek
@@ -4540,11 +4571,13 @@ video:
     @video\pl_mpeg\pl_mpeg_ref_plm_video_t_self_to_void: plm_video_destroy := video\pl_mpeg\ref_plm_video_t\self_to_void\plm_video_destroy
     @video\pl_mpeg\pl_mpeg_ref_plm_video_t_self_to_double: plm_video_get_framerate := video\pl_mpeg\ref_plm_video_t\self_to_double\plm_video_get_framerate
     @video\pl_mpeg\pl_mpeg_ref_plm_video_t_self_to_int: plm_video_get_height := video\pl_mpeg\ref_plm_video_t\self_to_int\plm_video_get_height
-    @video\pl_mpeg\pl_mpeg_ref_plm_video_t_self_to_double: plm_video_get_pixel_aspect_ratio := video\pl_mpeg\ref_plm_video_t\self_to_double\plm_video_get_pixel_aspect_ratio
-    @video\pl_mpeg\pl_mpeg_ref_plm_video_t_self_to_double: plm_video_get_time := video\pl_mpeg\ref_plm_video_t\self_to_double\plm_video_get_time
-    @video\pl_mpeg\pl_mpeg_ref_plm_video_t_self_to_int: plm_video_get_width := video\pl_mpeg\ref_plm_video_t\self_to_int\plm_video_get_width
-    @video\pl_mpeg\pl_mpeg_ref_plm_video_t_self_to_int: plm_video_has_ended := video\pl_mpeg\ref_plm_video_t\self_to_int\plm_video_has_ended
-    @video\pl_mpeg\pl_mpeg_ref_plm_video_t_self_to_int: plm_video_has_header := video\pl_mpeg\ref_plm_video_t\self_to_int\plm_video_has_header
+    @video\pl_mpeg\pl_mpeg_ref_plm_video_t_self_to_double:
+        plm_video_get_pixel_aspect_ratio := video\pl_mpeg\ref_plm_video_t\self_to_double\plm_video_get_pixel_aspect_ratio
+        plm_video_get_time := video\pl_mpeg\ref_plm_video_t\self_to_double\plm_video_get_time
+    @video\pl_mpeg\pl_mpeg_ref_plm_video_t_self_to_int:
+        plm_video_get_width := video\pl_mpeg\ref_plm_video_t\self_to_int\plm_video_get_width
+        plm_video_has_ended := video\pl_mpeg\ref_plm_video_t\self_to_int\plm_video_has_ended
+        plm_video_has_header := video\pl_mpeg\ref_plm_video_t\self_to_int\plm_video_has_header
     @video\pl_mpeg\pl_mpeg_ref_plm_video_t_self_to_void: plm_video_rewind := video\pl_mpeg\ref_plm_video_t\self_to_void\plm_video_rewind
     @video\pl_mpeg\pl_mpeg_mixed_ref_plm_video_t_int_self_no_delay_to_void: plm_video_set_no_delay := video\pl_mpeg\mixed_ref_plm_video_t_int\self_no_delay_to_void\plm_video_set_no_delay
     @video\pl_mpeg\pl_mpeg_mixed_ref_plm_video_t_double_self_time_to_void: plm_video_set_time := video\pl_mpeg\mixed_ref_plm_video_t_double\self_time_to_void\plm_video_set_time

@@ -12,9 +12,10 @@ YxmlStream:
         @char: stack := Standard\malloc(512)
         document\markup\yxml\yxml_t: parser
         document\markup\yxml\yxml_ret_t: event
-        int: starts := 0
-        int: ends := 0
-        int: rejected := 0
+        int:
+            starts := 0
+            ends := 0
+            rejected := 0
         size_t: i := 0
         Standard\assert(stack != 0)
         document\markup\yxml_init(@parser, stack, 512)

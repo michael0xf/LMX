@@ -15,9 +15,7 @@
 ```lmx
 Save:
     @: db
-    int: id
-    int: version
-    int: cents
+    int: id version cents
     execute:
         throws: Conflict
         if: db\compareAndSet(id version cents) != 1
@@ -60,7 +58,7 @@ public static class Saves {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 112 | 9 |
+| LMX | 104 | 7 |
 | Python | 100 | 3 |
 | C# | 242 | 7 |
 

@@ -4,6 +4,8 @@
 
 Начните с задачи и результата. Затем сравните, где в каждом языке хранятся данные и кто передаёт управление. В таблицах можно сопоставить размеры конкретных листингов. За 23 базовыми шаблонами идут 112 примеров в 11 тематических разделах.
 
+[Сводка по 135 сравнениям](../docs/spec/patterns/STATISTICS_2026-11-22.md) · [99 сценариев для Haskell, Julia, Perl и Common Lisp](../docs/spec/comparision/README.md) · [Таблицы по языкам](../docs/spec/comparision/STATISTICS.md)
+
 ## Базовые шаблоны
 
 Таблицы сравнения: [01–09](../docs/spec/patterns/LMX_Comparison_2026-11-20.md) · [10–18](../docs/spec/patterns/LMX_Comparison_10-18.md) · [19–23](../docs/spec/patterns/LMX_Comparison_19-23.md).

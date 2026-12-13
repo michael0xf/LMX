@@ -3,119 +3,62 @@
 
 C99SignatureData_base_cquadpack:
     d_000d2284bbb1f6831b91:
-        double: arg_x
-        double: arg_a
-        double: arg_b
-        double: arg_alpha
-        double: arg_beta
+        double: arg_x arg_a arg_b arg_alpha arg_beta
         int: arg_integr
         return: double
     d_0031d0761b566a83ed59:
         @BridgeAbi\Callback: arg_f
-        double: arg_a
-        double: arg_b
-        double: arg_bl
-        double: arg_br
-        double: arg_alfa
-        double: arg_beta
-        @BridgeAbi\NativeArray: arg_ri
-        @BridgeAbi\NativeArray: arg_rj
-        @BridgeAbi\NativeArray: arg_rg
-        @BridgeAbi\NativeArray: arg_rh
-        @BridgeAbi\Pointer: arg_abserr
-        @BridgeAbi\Pointer: arg_resasc
+        double: arg_a arg_b arg_bl arg_br arg_alfa arg_beta
+        @BridgeAbi\NativeArray: arg_ri arg_rj arg_rg arg_rh
+        @BridgeAbi\Pointer: arg_abserr arg_resasc
         int: arg_wgtfunc
-        @BridgeAbi\Pointer: arg_nev
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_nev arg_user_data
         return: double
     d_0753f7c9c8456cd70a3a:
         @BridgeAbi\Callback: arg_f
-        double: arg_a
-        double: arg_b
+        double: arg_a arg_b
         int: arg_npts2
         @BridgeAbi\Pointer: arg_points
-        double: arg_epsabs
-        double: arg_epsrel
-        @BridgeAbi\Pointer: arg_abserr
-        @BridgeAbi\Pointer: arg_neval
-        @BridgeAbi\Pointer: arg_ier
-        @BridgeAbi\Pointer: arg_user_data
+        double: arg_epsabs arg_epsrel
+        @BridgeAbi\Pointer: arg_abserr arg_neval arg_ier arg_user_data
         return: double
     d_174ccbe5777dcaab11ce:
         @BridgeAbi\Callback: arg_f
-        double: arg_a
-        double: arg_b
-        double: arg_alfa
-        double: arg_beta
+        double: arg_a arg_b arg_alfa arg_beta
         int: arg_wgtfunc
-        double: arg_epsabs
-        double: arg_epsrel
-        @BridgeAbi\Pointer: arg_abserr
-        @BridgeAbi\Pointer: arg_neval
-        @BridgeAbi\Pointer: arg_ier
-        @BridgeAbi\Pointer: arg_user_data
+        double: arg_epsabs arg_epsrel
+        @BridgeAbi\Pointer: arg_abserr arg_neval arg_ier arg_user_data
         return: double
     d_18034dac9491c7fa6643:
         @BridgeAbi\Callback: arg_f
         double: arg_bound
         int: arg_inf
-        double: arg_epsabs
-        double: arg_epsrel
-        @BridgeAbi\Pointer: arg_abserr
-        @BridgeAbi\Pointer: arg_neval
-        @BridgeAbi\Pointer: arg_ier
-        @BridgeAbi\Pointer: arg_user_data
+        double: arg_epsabs arg_epsrel
+        @BridgeAbi\Pointer: arg_abserr arg_neval arg_ier arg_user_data
         return: double
     d_35b2232b00f8b4be4336:
         @BridgeAbi\Callback: arg_f
-        double: arg_a
-        double: arg_b
-        double: arg_omega
-        int: arg_integr
-        int: arg_nrmom
-        int: arg_maxp1
-        int: arg_ksave
-        @BridgeAbi\Pointer: arg_abserr
-        @BridgeAbi\Pointer: arg_neval
-        @BridgeAbi\Pointer: arg_resabs
-        @BridgeAbi\Pointer: arg_resasc
-        @BridgeAbi\Pointer: arg_momcom
-        @BridgeAbi\Pointer: arg_chebmo
-        @BridgeAbi\Pointer: arg_user_data
+        double: arg_a arg_b arg_omega
+        int: arg_integr arg_nrmom arg_maxp1 arg_ksave
+        @BridgeAbi\Pointer: arg_abserr arg_neval arg_resabs arg_resasc arg_momcom arg_chebmo arg_user_data
         return: double
     d_54c87d2155c5b3056a2f:
-        double: arg_alfa
-        double: arg_beta
-        @BridgeAbi\NativeArray: arg_ri
-        @BridgeAbi\NativeArray: arg_rj
-        @BridgeAbi\NativeArray: arg_rg
-        @BridgeAbi\NativeArray: arg_rh
+        double: arg_alfa arg_beta
+        @BridgeAbi\NativeArray: arg_ri arg_rj arg_rg arg_rh
         int: arg_wgtfunc
     d_55ee4b0d59b1b816060d:
         @BridgeAbi\Callback: arg_f
-        double: arg_a
-        double: arg_omega
+        double: arg_a arg_omega
         int: arg_integr
         double: arg_epsabs
-        @BridgeAbi\Pointer: arg_abserr
-        @BridgeAbi\Pointer: arg_neval
-        @BridgeAbi\Pointer: arg_ier
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_abserr arg_neval arg_ier arg_user_data
         return: double
     d_5827440c8afd870c591f:
-        @BridgeAbi\Pointer: arg_x
-        @BridgeAbi\Pointer: arg_fval
-        @BridgeAbi\Pointer: arg_cheb12
-        @BridgeAbi\Pointer: arg_cheb24
+        @BridgeAbi\Pointer: arg_x arg_fval arg_cheb12 arg_cheb24
     d_82c5722426f6c0c0a8e9:
         @BridgeAbi\Callback: arg_f
-        double: arg_a
-        double: arg_b
-        double: arg_c
-        @BridgeAbi\Pointer: arg_abserr
-        @BridgeAbi\Pointer: arg_krul
-        @BridgeAbi\Pointer: arg_neval
-        @BridgeAbi\Pointer: arg_user_data
+        double: arg_a arg_b arg_c
+        @BridgeAbi\Pointer: arg_abserr arg_krul arg_neval arg_user_data
         return: double
     d_83a091b194708cf147e4:
         @BridgeAbi\Pointer: arg_n
@@ -126,70 +69,37 @@ C99SignatureData_base_cquadpack:
         return: double
     d_84891cbfd33976674515:
         @BridgeAbi\Callback: arg_f
-        double: arg_a
-        double: arg_b
-        double: arg_omega
+        double: arg_a arg_b arg_omega
         int: arg_integr
-        double: arg_epsabs
-        double: arg_epsrel
-        @BridgeAbi\Pointer: arg_abserr
-        @BridgeAbi\Pointer: arg_neval
-        @BridgeAbi\Pointer: arg_ier
-        @BridgeAbi\Pointer: arg_user_data
+        double: arg_epsabs arg_epsrel
+        @BridgeAbi\Pointer: arg_abserr arg_neval arg_ier arg_user_data
         return: double
     d_8a6a4f0a9debae26cc5d:
-        double: arg_x
-        double: arg_c
-        double: arg_p2
-        double: arg_p3
-        double: arg_p4
+        double: arg_x arg_c arg_p2 arg_p3 arg_p4
         int: arg_kp
         return: double
     d_8f5fe5d04d0581cb5455:
         @BridgeAbi\Callback: arg_f
-        double: arg_a
-        double: arg_b
-        double: arg_epsabs
-        double: arg_epsrel
-        @BridgeAbi\Pointer: arg_abserr
-        @BridgeAbi\Pointer: arg_neval
-        @BridgeAbi\Pointer: arg_ier
-        @BridgeAbi\Pointer: arg_user_data
+        double: arg_a arg_b arg_epsabs arg_epsrel
+        @BridgeAbi\Pointer: arg_abserr arg_neval arg_ier arg_user_data
         return: double
     d_9111c84813187989b769:
         @BridgeAbi\Callback: arg_f
         double: arg_boun
         int: arg_inf
-        double: arg_a
-        double: arg_b
-        @BridgeAbi\Pointer: arg_abserr
-        @BridgeAbi\Pointer: arg_resabs
-        @BridgeAbi\Pointer: arg_resasc
-        @BridgeAbi\Pointer: arg_user_data
+        double: arg_a arg_b
+        @BridgeAbi\Pointer: arg_abserr arg_resabs arg_resasc arg_user_data
         return: double
     d_9a45c9324ec14b0af19e:
         @BridgeAbi\Callback: arg_f
-        double: arg_a
-        double: arg_b
-        double: arg_c
-        double: arg_epsabs
-        double: arg_epsrel
-        @BridgeAbi\Pointer: arg_abserr
-        @BridgeAbi\Pointer: arg_neval
-        @BridgeAbi\Pointer: arg_ier
-        @BridgeAbi\Pointer: arg_user_data
+        double: arg_a arg_b arg_c arg_epsabs arg_epsrel
+        @BridgeAbi\Pointer: arg_abserr arg_neval arg_ier arg_user_data
         return: double
     d_a084cc09619ac913c6ae:
         @BridgeAbi\Callback: arg_f
-        double: arg_a
-        double: arg_b
-        double: arg_epsabs
-        double: arg_epsrel
+        double: arg_a arg_b arg_epsabs arg_epsrel
         int: arg_irule
-        @BridgeAbi\Pointer: arg_abserr
-        @BridgeAbi\Pointer: arg_neval
-        @BridgeAbi\Pointer: arg_ier
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_abserr arg_neval arg_ier arg_user_data
         return: double
     d_acffb132be2168bec61d:
         double: arg_arg1
@@ -197,98 +107,53 @@ C99SignatureData_base_cquadpack:
         return: double
     d_bc78fe4bf7e18fe0a3d4:
         @BridgeAbi\Callback: arg_f
-        double: arg_a
-        double: arg_b
-        double: arg_epsabs
-        double: arg_epsrel
+        double: arg_a arg_b arg_epsabs arg_epsrel
         int: arg_irule
-        @BridgeAbi\Pointer: arg_abserr
-        @BridgeAbi\Pointer: arg_neval
-        @BridgeAbi\Pointer: arg_ier
-        @BridgeAbi\Pointer: arg_last
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_abserr arg_neval arg_ier arg_last arg_user_data
         return: double
     d_c08eb876edc9d5a18ee2:
         @BridgeAbi\Callback: arg_f
-        double: arg_a
-        double: arg_b
-        @BridgeAbi\Pointer: arg_abserr
-        @BridgeAbi\Pointer: arg_resabs
-        @BridgeAbi\Pointer: arg_resasc
-        @BridgeAbi\Pointer: arg_user_data
+        double: arg_a arg_b
+        @BridgeAbi\Pointer: arg_abserr arg_resabs arg_resasc arg_user_data
         return: double
     d_c3b07b1ef0557eabe3af:
-        double: arg_x
-        double: arg_omega
-        double: arg_p2
-        double: arg_p3
-        double: arg_p4
+        double: arg_x arg_omega arg_p2 arg_p3 arg_p4
         int: arg_integr
         return: double
     d_d6e1956d321adace4fa2:
         int: arg_dim
-        @BridgeAbi\Pointer: arg_x
-        @BridgeAbi\Pointer: arg_userdata
+        @BridgeAbi\Pointer: arg_x arg_userdata
         return: double
     d_d7e5f8ee1e71e88b95be:
-        @BridgeAbi\Callback: arg_f
-        @BridgeAbi\Callback: arg_w
-        double: arg_p1
-        double: arg_p2
-        double: arg_p3
-        double: arg_p4
+        @BridgeAbi\Callback: arg_f arg_w
+        double: arg_p1 arg_p2 arg_p3 arg_p4
         int: arg_kp
-        double: arg_a
-        double: arg_b
-        @BridgeAbi\Pointer: arg_abserr
-        @BridgeAbi\Pointer: arg_resabs
-        @BridgeAbi\Pointer: arg_resasc
-        @BridgeAbi\Pointer: arg_user_data
+        double: arg_a arg_b
+        @BridgeAbi\Pointer: arg_abserr arg_resabs arg_resasc arg_user_data
         return: double
     d_e7c4508ffd005f4d3eac:
         double: arg_x
         return: double
     d_e88a38622c4a110e34a2:
-        int: arg_limit
-        int: arg_last
-        @BridgeAbi\Pointer: arg_maxerr
-        @BridgeAbi\Pointer: arg_ermax
-        @BridgeAbi\NativeArray: arg_elist
-        @BridgeAbi\NativeArray: arg_iord
+        int: arg_limit arg_last
+        @BridgeAbi\Pointer: arg_maxerr arg_ermax
+        @BridgeAbi\NativeArray: arg_elist arg_iord
         @BridgeAbi\Pointer: arg_nrmax
     d_e9ad7b8f4922e0c0ed0e:
         @BridgeAbi\Callback: arg_f
-        double: arg_a
-        double: arg_omega
+        double: arg_a arg_omega
         int: arg_integr
         double: arg_epsabs
-        int: arg_limlst
-        int: arg_maxp1
-        @BridgeAbi\Pointer: arg_abserr
-        @BridgeAbi\Pointer: arg_neval
-        @BridgeAbi\Pointer: arg_ier
-        @BridgeAbi\Pointer: arg_rslst
-        @BridgeAbi\Pointer: arg_erlist
-        @BridgeAbi\Pointer: arg_ierlst
-        @BridgeAbi\Pointer: arg_chebmo
-        @BridgeAbi\Pointer: arg_user_data
+        int: arg_limlst arg_maxp1
+        @BridgeAbi\Pointer: arg_abserr arg_neval arg_ier arg_rslst arg_erlist arg_ierlst arg_chebmo arg_user_data
         return: double
     d_f2b1b292b642edef2941:
         @BridgeAbi\Callback: arg_f
-        double: arg_a
-        double: arg_b
-        double: arg_omega
+        double: arg_a arg_b arg_omega
         int: arg_integr
-        double: arg_epsabs
-        double: arg_epsrel
-        int: arg_icall
-        int: arg_maxp1
-        @BridgeAbi\Pointer: arg_abserr
-        @BridgeAbi\Pointer: arg_neval
-        @BridgeAbi\Pointer: arg_ier
-        @BridgeAbi\Pointer: arg_momcom
-        @BridgeAbi\Pointer: arg_chebmo
-        @BridgeAbi\Pointer: arg_user_data
+        double: arg_epsabs arg_epsrel
+        int: arg_icall arg_maxp1
+        @BridgeAbi\Pointer: arg_abserr arg_neval arg_ier arg_momcom arg_chebmo arg_user_data
         return: double
 
 C99Signatures_base_cquadpack:

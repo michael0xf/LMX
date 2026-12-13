@@ -5,11 +5,13 @@ MintMatrixProduct:
     return: int
     run:
         [2]int: shape := [2, 2]
-        [4]float: av := [1, 2, 3, 4]
-        [4]float: bv := [2, 0, 1, 2]
-        [4]float: expected := [4, 4, 10, 8]
-        @tensor\mint\mt_tensor: a := tensor\mt_tensor_alloc_values(@shape[0] 2 @av[0])
-        @tensor\mint\mt_tensor: b := tensor\mt_tensor_alloc_values(@shape[0] 2 @bv[0])
+        [4]float:
+            av := [1, 2, 3, 4]
+            bv := [2, 0, 1, 2]
+            expected := [4, 4, 10, 8]
+        @tensor\mint\mt_tensor:
+            a := tensor\mt_tensor_alloc_values(@shape[0] 2 @av[0])
+            b := tensor\mt_tensor_alloc_values(@shape[0] 2 @bv[0])
         Standard\assert(a != 0 && b != 0)
         @tensor\mint\mt_tensor: out := tensor\mt_matmul(a b)
         Standard\assert(out != 0)

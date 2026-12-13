@@ -14,8 +14,7 @@ admitted is an already validated decision, rather than a trust flag from the cli
 
 ```lmx
 Front:
-    int: admitted
-    int: route
+    int: admitted route
     return: int
     handle:
         if: admitted = 0
@@ -71,7 +70,7 @@ The shared policy is applied before endpoint selection. All listings measure the
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 119 | 12 |
+| LMX | 115 | 11 |
 | TypeScript | 147 | 6 |
 | C# | 153 | 8 |
 

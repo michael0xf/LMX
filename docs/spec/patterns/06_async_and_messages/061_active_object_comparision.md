@@ -14,8 +14,7 @@
 
 ```lmx
 ClientMessage:
-    @: service
-    @: sink
+    @: service sink
     start:
         post:
             ask:
@@ -78,7 +77,7 @@ result(Ref) -> receive {Ref, Value} -> Value end.
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 143 | 14 |
+| LMX | 141 | 13 |
 | Go | 247 | 11 |
 | Erlang | 194 | 9 |
 

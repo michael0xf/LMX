@@ -18,15 +18,15 @@
     "seq": 70,
     "text": 15
   },
-  "computed_type_input_declarations": 1,
+  "computed_type_input_declarations": 2,
   "runtime_executed": false,
-  "source_catalog_sha256": "f6318226df6817d3d9fdf75918787a1db68b0fc98d6674af25122cb524760729",
+  "source_catalog_sha256": "d78ebe0e4000af49dcc6eac29cbc14af2e458d7d961ee82ab5da016b3f5d2b1e",
   "governing_inputs_sha256": {
-    "docs/spec/patterns/LMX_Fn_Receivers/catalog.json": "f6318226df6817d3d9fdf75918787a1db68b0fc98d6674af25122cb524760729",
+    "docs/spec/patterns/LMX_Fn_Receivers/catalog.json": "d78ebe0e4000af49dcc6eac29cbc14af2e458d7d961ee82ab5da016b3f5d2b1e",
     "docs/spec/patterns/LMX_Fn_Receivers/value_symbols.json": "6588ca89e3d01644dd905afc93c8b1f00e9118d642aa9fceda2cee4ba093a8b8",
-    "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx": "9e0943191ca7bcf155bd3e300994acc5daaca007f48025ee367197d5fb0b8a18",
-    "docs/spec/LMX_semantics.en.md": "0b037be4660582d9c3ad8cfb99d59a133d3f7ff04b36e2f2bac45dddcd0be664",
+    "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx": "d1d9c79dfc5468ad1ff40f9e36267df1993d24f16a0da2242ccf5d75cc717692",
+    "docs/spec/LMX_semantics.en.md": "8791e08283bf8be20eff0a9bbca1dec4d3a757be580166bf990d18163d5b2663",
     "docs/spec/OPERATION_FORMS.md": "5ab74c50baeb6f039eff4b21201988ef80dfdc845cdb04475b2d3a565a9695ae",
-    "docs/spec/L2_spec_en.md": "488d63369ca3d6f0d70e45fc3348bedd616f5dfe1323ad173ce86c2d7e5016d9"
+    "docs/spec/L2_spec_en.md": "b2382e3161658c7288f707df1a831c7429d4b2feacdade2246734d927a7d52a4"
   }
 }

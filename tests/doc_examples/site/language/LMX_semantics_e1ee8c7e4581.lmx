@@ -1,0 +1,9 @@
+math:
+    T:
+        return: int
+        id:
+            return: 1
+    double:
+        return: int
+        id:
+            return: 2

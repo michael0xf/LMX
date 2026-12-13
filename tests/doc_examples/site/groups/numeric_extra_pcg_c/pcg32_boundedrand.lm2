@@ -1,2 +1,1 @@
-uint32_t: sides 6
-uint32_t: face random\pcg_c\pcg32_boundedrand(sides) + 1
+uint32_t: sides := 6, face := random\pcg_c\pcg32_boundedrand(sides) + 1

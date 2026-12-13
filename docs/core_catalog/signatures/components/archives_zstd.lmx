@@ -3,15 +3,13 @@
 
 C99SignatureData_archives_zstd:
     d_46d49a5f8d4cce6e71cd:
-        @BridgeAbi\Pointer: arg_opaque
-        @BridgeAbi\Pointer: arg_address
+        @BridgeAbi\Pointer: arg_opaque arg_address
     d_4f91076bb7fd1ca8cfa0:
         @BridgeAbi\Pointer: arg_opaque
         size_t: arg_size
         return: @BridgeAbi\Pointer
     d_60689f0a806b5cbdb1ed:
-        @BridgeAbi\Pointer: arg_sequenceProducerState
-        @BridgeAbi\Pointer: arg_outSeqs
+        @BridgeAbi\Pointer: arg_sequenceProducerState arg_outSeqs
         size_t: arg_outSeqsCapacity
         @BridgeAbi\Pointer: arg_src
         size_t: arg_srcSize

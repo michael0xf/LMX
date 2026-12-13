@@ -3,13 +3,12 @@ C99CallbackAdapters_text_hash_extra_libunibreak:
         get_next_char_t:
             @C99Signatures_text_hash_extra_libunibreak\Callbacks\get_next_char_t: target
             @BridgeAbi\Signature: nativeSignature
-            @: context
-            @: owner
+            @: context owner
             []char: lifetime
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_text_hash_extra_libunibreak\Callbacks\get_next_char_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_text_hash_extra_libunibreak\capi_4201901970038f86, sourceId := "capi_4201901970038f86", context := context, owner := owner, lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_text_hash_extra_libunibreak\Callbacks\get_next_char_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_text_hash_extra_libunibreak\@\capi_4201901970038f86, sourceId := "capi_4201901970038f86", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_text_hash_extra_libunibreak:
     Callbacks:

@@ -3,9 +3,7 @@
 
 C99SignatureData_graphics_lodepng:
     d_a604de3e6e0ad9fb553d:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2 arg_arg3
         size_t: arg_arg4
         @BridgeAbi\Pointer: arg_arg5
         return: unsigned

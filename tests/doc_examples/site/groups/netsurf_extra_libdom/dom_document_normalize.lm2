@@ -1,2 +1,2 @@
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_document_normalize(doc)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_document_normalize(doc)
+int: matched := observed = expectedStatus

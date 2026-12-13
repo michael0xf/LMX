@@ -18,21 +18,20 @@ This is the complete shared implementation for the linked clients in all three l
 
 ```lmx
 FxRetryValue:
-    @: operation
-    @: retryOn
+    @: operation retryOn
     int: limit
-    @: delay := 0
-    @: arguments := ()
+    @: delay := 0, arguments := ()
     return: @
     retry:
         throws: copy(@FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
         int: heldLimit := limit
         if: heldLimit < 1
             throw: FxArity()
-        @: heldOperation := operation
-        @: heldArguments := arguments
-        @: heldRetryOn := 0
-        @: heldDelay := 0
+        @:
+            heldOperation := operation
+            heldArguments := arguments
+            heldRetryOn := 0
+            heldDelay := 0
         if: heldLimit > 1
             heldRetryOn := retryOn
             heldDelay := delay
@@ -49,8 +48,7 @@ FxRetryValue:
             attempt += 1
 
 Http503:
-    int: status
-    int: attempt
+    int: status attempt
     return: int
     retryOn:
         return: status = 503
@@ -122,7 +120,7 @@ Complete custom implementations of one API are compared, rather than an imported
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 715 | 36 |
+| LMX | 722 | 34 |
 | Go | 276 | 14 |
 | C# | 420 | 20 |
 

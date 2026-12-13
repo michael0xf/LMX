@@ -9,4 +9,4 @@ LibpqNative:
             return: option + 1
     ---
     NextOptionCallSignature :: NextOptionCall
-    @NextOptionCallSignature: nextOption NextOptionCall\run
+    @NextOptionCallSignature: nextOption := NextOptionCall\run

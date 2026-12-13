@@ -1,0 +1,22 @@
+Backends:
+    int: route
+    return: int
+    legacy:
+        return: 100 + route
+    modern:
+        return: 200 + route
+
+Router:
+    int:
+        migrated := 0
+        route
+    return: int
+    handle:
+        if: route = 1 && node\int\migrated != 0
+            return: Backends\modern(route)
+        return: Backends\legacy(route)
+    demo:
+        node\int\migrated := 0
+        int: before := handle(route := 1)
+        node\int\migrated := 1
+        return: before + handle(route := 1) + handle(route := 2)

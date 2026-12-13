@@ -3,8 +3,8 @@
 ## Полные клиенты
 | Стиль | Символы | Строки |
 | --- | ---: | ---: |
-| [procedural](examples/lmx/procedural/085_currying.lm3) | 501 | 31 |
-| [functional](examples/lmx/085_currying.lm3) | 207 | 13 |
+| [procedural](examples/lmx/procedural/085_currying.lm3) | 505 | 29 |
+| [functional](examples/lmx/085_currying.lm3) | 206 | 11 |
 
 Все объявления и Throws входят в размер. В функциональной форме add5 сохраняется для двух вызовов, а одноразовая ветвь записана add(100)(1). Неиспользуемый saved удалён из функционального LMX и контрольных Haskell/Scala. Процедурная форма сохраняет свой saved как явную проверку независимости захваченного окружения. Ожидаемый результат обеих форм — 6101006.
 
@@ -19,10 +19,11 @@
 
 ```lmx
 FxCurryState:
-    @: target := 0
-    @: info := 0
-    @: prefix := 0
-    @: stageBuilder := 0
+    @:
+        target := 0
+        info := 0
+        prefix := 0
+        stageBuilder := 0
 ```
 
 ### FxLambdaMiddleEngine
@@ -31,18 +32,17 @@ FxCurryState:
 
 ```lmx
 FxLambdaMiddleEngine:
-    @: state
-    @: frame
+    @: state frame
     return: @
     run:
         throws: copy(@FxThrows\retry)
-        @: activeState := state
-        @: activeFrame := frame
-        int: k := length(activeState\prefix)
-        @: value := FxFrameRead\read(activeFrame 0)
-        @: captured := FxCaptureOne\capture(activeState\info\inputTypes[k], value)
-        @: next := FxAppend\append(activeState\prefix, FxOne\make(captured))
-        return: activeState\stageBuilder(operation := activeState\target, info := activeState\info, prefix := next)
+        @: activeState := state, activeFrame := frame
+        int: k := length(activeState\@\prefix)
+        @:
+            value := FxFrameRead\read(activeFrame 0)
+            captured := FxCaptureOne\capture(activeState\@\info\inputTypes[k], value)
+            next := FxAppend\append(activeState\@\prefix, FxOne\make(captured))
+        return: activeState\@\stageBuilder(operation := activeState\@\target, info := activeState\@\info, prefix := next)
 ```
 
 ### FxLambdaStages
@@ -51,30 +51,29 @@ FxLambdaMiddleEngine:
 
 ```lmx
 FxLambdaStages:
-    @: operation
-    @: info
-    @: prefix
+    @: operation info prefix
     return: @
     build:
         throws: copy(@FxThrows\adapter)
         @: inputs := info\inputTypes
-        int: n := length(inputs)
-        int: k := length(prefix)
+        int: n := length(inputs), k := length(prefix)
         if: k > n
             throw: FxArity()
         int: count := 0
         if: k < n
             count := 1
-        @: ownInputs := FxSlice\slice(inputs k count)
-        @: ownResult := info\resultType
-        @: engine := @FxForwardEngine\run
-        @: failures := info\throws
+        @:
+            ownInputs := FxSlice\slice(inputs k count)
+            ownResult := info\resultType
+            engine := @FxForwardEngine\run
+            failures := info\throws
         if: k + 1 < n
             ownResult := FxKernel\normalizeType(token := FxTypeTokens\reference[0])
             engine := @FxLambdaMiddleEngine\run
             failures := FxFailures\union(failures, FxStageFailures\names())
-        @: contract := FxSignatures\make(ownInputs ownResult)
-        @: state := (@: target := 0; @: info := 0; @: prefix := 0; @: stageBuilder := 0)
+        @:
+            contract := FxSignatures\make(ownInputs ownResult)
+            state := (merge(@FxCurryState, ()))
         state\@\target := operation
         state\@\info := info
         state\@\prefix := prefix
@@ -93,23 +92,24 @@ FxLambda:
     return: @
     lambda:
         throws: copy(@FxThrows\adapter)
-        @: info := FxKernel\signature(subject := operation)
-        @: emptyPrefix := ()
+        @: info := FxKernel\signature(subject := operation), emptyPrefix := ()
         return: FxLambdaStages\build(operation info emptyPrefix)
 ```
 
 ## Полная стоимость зависимостей
 
-Уникальное транзитивное множество curry: **15909** символов. Дополнительно к partial из099: **1639** символов. Общие определения считаются один раз; стоимость native FxKernel и runtime не объявляется нулевой.
+Уникальное транзитивное множество curry: **15163** символов. Дополнительно к partial из099: **1770** символов. Общие определения считаются один раз; стоимость native FxKernel и runtime не объявляется нулевой.
 
 | Дополнительное определение | Источник | Символы | Строки |
 | --- | --- | ---: | ---: |
-| `FxCurryState` | [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx) | 53 | 5 |
-| `FxFrameRead` | [src/adapter_frames.lmx](../LMX_Fn_Receivers/src/adapter_frames.lmx) | 158 | 8 |
-| `FxLambda` | [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx) | 177 | 8 |
-| `FxLambdaMiddleEngine` | [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx) | 407 | 13 |
-| `FxLambdaStages` | [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx) | 844 | 31 |
+| `FxCurryState` | [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx) | 55 | 6 |
+| `FxFrameRead` | [src/adapter_frames.lmx](../LMX_Fn_Receivers/src/adapter_frames.lmx) | 160 | 8 |
+| `FxLambda` | [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx) | 180 | 7 |
+| `FxLambdaMiddleEngine` | [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx) | 424 | 12 |
+| `FxLambdaStages` | [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx) | 839 | 30 |
+| `FxOne` | [src/generic_runtime.lmx](../LMX_Fn_Receivers/src/generic_runtime.lmx) | 82 | 8 |
+| `FxTypeTokens` | [src/generic_functions.lmx](../LMX_Fn_Receivers/src/generic_functions.lmx) | 30 | 3 |
 
 ## Проверка
 
-Это проверка наличия исходников и их полного размера. [Машинный реестр](curry_dependencies.json).
+Это проверка наличия исходников и их полного размера. Runtime LMX: NOT_RUN. [Машинный реестр](curry_dependencies.json).

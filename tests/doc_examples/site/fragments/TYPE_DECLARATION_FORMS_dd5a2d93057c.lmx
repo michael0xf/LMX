@@ -1,3 +1,0 @@
-[]int: arr [1 2 3]
-@: arrayType typeof(arr)
-@: description sys\descriptor(arrayType)

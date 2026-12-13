@@ -3,34 +3,28 @@
 
 C99SignatureData_systems_libssh2:
     d_5b5896859c029a6972e8:
-        @BridgeAbi\Pointer: arg_session
-        @BridgeAbi\Pointer: arg_username
+        @BridgeAbi\Pointer: arg_session arg_username
         unsigned: arg_username_len
         @BridgeAbi\Pointer: arg_password
         unsigned: arg_password_len
         @BridgeAbi\Callback: arg_passwd_change_cb
         return: int
     d_a620fbf9a2706b42bc75:
-        @BridgeAbi\Pointer: arg_session
-        @BridgeAbi\Pointer: arg_sig_info
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_session arg_sig_info arg_data
         size_t: arg_data_len
         int: arg_algorithm
         uchar: arg_flags
-        @BridgeAbi\Pointer: arg_application
-        @BridgeAbi\Pointer: arg_key_handle
+        @BridgeAbi\Pointer: arg_application arg_key_handle
         size_t: arg_handle_len
         @BridgeAbi\Pointer: arg_abstract
         return: int
     d_a980614b08948be6340a:
-        @BridgeAbi\Pointer: arg_session
-        @BridgeAbi\Pointer: arg_username
+        @BridgeAbi\Pointer: arg_session arg_username
         unsigned: arg_username_len
         @BridgeAbi\Callback: arg_response_callback
         return: int
     d_ada454bf4b2004d9f114:
-        @BridgeAbi\Pointer: arg_session
-        @BridgeAbi\Pointer: arg_username
+        @BridgeAbi\Pointer: arg_session arg_username
         size_t: arg_username_len
         @BridgeAbi\Pointer: arg_pubkeydata
         size_t: arg_pubkeydata_len
@@ -42,8 +36,7 @@ C99SignatureData_systems_libssh2:
         return: int
     d_bb5bb1b3a77487eecdeb: ()
     d_d18af102a4f923af6a2b:
-        @BridgeAbi\Pointer: arg_handle
-        @BridgeAbi\Pointer: arg_buffer
+        @BridgeAbi\Pointer: arg_handle arg_buffer
         size_t: arg_buffer_maxlen
         @BridgeAbi\Pointer: arg_longentry
         size_t: arg_longentry_maxlen
@@ -56,17 +49,13 @@ C99SignatureData_systems_libssh2:
         @BridgeAbi\Pointer: arg_abstract
         return: @BridgeAbi\Pointer
     d_e2745caba0b2c09d225c:
-        @BridgeAbi\Pointer: arg_session
-        @BridgeAbi\Pointer: arg_username
-        @BridgeAbi\Pointer: arg_pubkeydata
+        @BridgeAbi\Pointer: arg_session arg_username arg_pubkeydata
         size_t: arg_pubkeydata_len
         @BridgeAbi\Callback: arg_sign_callback
         @BridgeAbi\Pointer: arg_abstract
         return: int
     d_f281063bd84e60ef9843:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2 arg_arg3
         size_t: arg_arg4
 
 C99Signatures_systems_libssh2:

@@ -1,8 +1,0 @@
-Data:
-    int: length 40
-    int: width 7
-
-HeaderProbe:
-    return: size_t
-    count:
-        return: length(@Data)

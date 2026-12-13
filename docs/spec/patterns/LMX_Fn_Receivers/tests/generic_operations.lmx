@@ -31,8 +31,9 @@ FxGenericBindProbe:
     return: int
     run:
         throws: copy(@FxThrows\sequencefixture)
-        @FxMaybe: infix := some(8) bind @FxGenericHalfProbe\half FxGenericHalfProbe\half
-        @FxMaybe: ordinary := bind(bind(some(8), @FxGenericHalfProbe\half), @FxGenericHalfProbe\half)
+        @FxMaybe:
+            infix := some(8) bind @FxGenericHalfProbe\half FxGenericHalfProbe\half
+            ordinary := bind(bind(some(8), @FxGenericHalfProbe\half), @FxGenericHalfProbe\half)
         sys\assert(infix\int\present && ordinary\int\present)
         sys\assert(\infix\value = 2 && \ordinary\value = 2)
         @FxMaybe: absent := some(3) bind @FxGenericHalfProbe\half FxGenericHalfProbe\half
@@ -46,8 +47,7 @@ FxGenericPatternProbe:
     return: int
     run:
         throws: copy(@FxThrows\sequencefixture) PatternArgument PatternEncoding PatternPosition
-        []int: xs := [1 2 3]
-        []int: prefix := [1 2]
+        []int: xs := [1 2 3], prefix := [1 2]
         sys\assert(matches(arrayView(xs), literal(prefix) then element(3)))
         sys\assert(hasPrefix(arrayView(xs), prefix))
         sys\assert(hasSuffix(arrayView(xs), element(3)))

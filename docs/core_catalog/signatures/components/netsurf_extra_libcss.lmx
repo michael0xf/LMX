@@ -8,122 +8,70 @@ C99SignatureData_netsurf_extra_libcss:
         @BridgeAbi\Pointer: arg_hint
         return: @BridgeAbi\NativeValue
     d_13260049eff04fb5f986:
-        @BridgeAbi\Pointer: arg_pw
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_qname
-        @BridgeAbi\Pointer: arg_match
+        @BridgeAbi\Pointer: arg_pw arg_node arg_qname arg_match
         return: @BridgeAbi\NativeValue
     d_20edf2761bac3cbde2c1:
-        @BridgeAbi\Pointer: arg_pw
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_match
+        @BridgeAbi\Pointer: arg_pw arg_node arg_match
         return: @BridgeAbi\NativeValue
     d_2358fe39a38015c60788:
-        @BridgeAbi\Pointer: arg_pw
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_nhints
-        @BridgeAbi\Pointer: arg_hints
+        @BridgeAbi\Pointer: arg_pw arg_node arg_nhints arg_hints
         return: @BridgeAbi\NativeValue
     d_37835b3023c9713f8b9e:
-        @BridgeAbi\Pointer: arg_pw
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_classes
-        @BridgeAbi\Pointer: arg_n_classes
+        @BridgeAbi\Pointer: arg_pw arg_node arg_classes arg_n_classes
         return: @BridgeAbi\NativeValue
     d_4b5cae611a0623dc4e5d:
-        @BridgeAbi\Pointer: arg_pw
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_qname
-        @BridgeAbi\Pointer: arg_parent
+        @BridgeAbi\Pointer: arg_pw arg_node arg_qname arg_parent
         return: @BridgeAbi\NativeValue
     d_56984d334c3746c2da27:
-        @BridgeAbi\Pointer: arg_pw
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_sibling
+        @BridgeAbi\Pointer: arg_pw arg_node arg_sibling
         return: @BridgeAbi\NativeValue
     d_5aa84da4fe7a78fe950d:
-        @BridgeAbi\Pointer: arg_pw
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_match
+        @BridgeAbi\Pointer: arg_pw arg_node arg_name arg_match
         return: @BridgeAbi\NativeValue
     d_634460ac4a616e5a9fdf:
-        @BridgeAbi\Pointer: arg_pw
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_parent
+        @BridgeAbi\Pointer: arg_pw arg_node arg_parent
         return: @BridgeAbi\NativeValue
     d_6d698d6173e953a12f0e:
-        @BridgeAbi\Pointer: arg_pw
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_system_font
+        @BridgeAbi\Pointer: arg_pw arg_name arg_system_font
         return: @BridgeAbi\NativeValue
     d_8abd97387a15211d39c9:
-        @BridgeAbi\Pointer: arg_pw
-        @BridgeAbi\Pointer: arg_style
+        @BridgeAbi\Pointer: arg_pw arg_style
         @BridgeAbi\NativeValue: arg_unit
         return: i32
     d_8e4de7edb42c6ab2a5b8:
-        @BridgeAbi\Pointer: arg_pw
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_color
+        @BridgeAbi\Pointer: arg_pw arg_name arg_color
         return: @BridgeAbi\NativeValue
     d_91c00ba5a1448acea79a:
-        @BridgeAbi\Pointer: arg_pw
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_libcss_node_data
+        @BridgeAbi\Pointer: arg_pw arg_node arg_libcss_node_data
         return: @BridgeAbi\NativeValue
     d_95772a7fa3b0e6fdbab7:
-        @BridgeAbi\Pointer: arg_pw
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_lang
-        @BridgeAbi\Pointer: arg_match
+        @BridgeAbi\Pointer: arg_pw arg_node arg_lang arg_match
         return: @BridgeAbi\NativeValue
     d_9a6621ef12693445b6bb:
-        @BridgeAbi\Pointer: arg_pw
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_id
+        @BridgeAbi\Pointer: arg_pw arg_node arg_id
         return: @BridgeAbi\NativeValue
     d_a8459998900d525a82b5:
-        @BridgeAbi\Pointer: arg_pw
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_qname
-        @BridgeAbi\Pointer: arg_sibling
+        @BridgeAbi\Pointer: arg_pw arg_node arg_qname arg_sibling
         return: @BridgeAbi\NativeValue
     d_bfedd58bea1440a64328:
-        @BridgeAbi\Pointer: arg_pw
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_qname
-        @BridgeAbi\Pointer: arg_ancestor
+        @BridgeAbi\Pointer: arg_pw arg_node arg_qname arg_ancestor
         return: @BridgeAbi\NativeValue
     d_c1d5a5a7cd47b2304b40:
-        @BridgeAbi\Pointer: arg_pw
-        @BridgeAbi\Pointer: arg_base
-        @BridgeAbi\Pointer: arg_rel
-        @BridgeAbi\Pointer: arg_abs
+        @BridgeAbi\Pointer: arg_pw arg_base arg_rel arg_abs
         return: @BridgeAbi\NativeValue
     d_c687c7433a2a5f2e20e7:
-        @BridgeAbi\Pointer: arg_pw
-        @BridgeAbi\Pointer: arg_parent
-        @BridgeAbi\Pointer: arg_url
+        @BridgeAbi\Pointer: arg_pw arg_parent arg_url
         return: @BridgeAbi\NativeValue
     d_c9efb3687e889d5d7d5e:
-        @BridgeAbi\Pointer: arg_pw
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_qname
-        @BridgeAbi\Pointer: arg_value
-        @BridgeAbi\Pointer: arg_match
+        @BridgeAbi\Pointer: arg_pw arg_node arg_qname arg_value arg_match
         return: @BridgeAbi\NativeValue
     d_d9d834dc3744835ac828:
-        @BridgeAbi\Pointer: arg_pw
-        @BridgeAbi\Pointer: arg_node
-        _Bool: arg_same_name
-        _Bool: arg_after
+        @BridgeAbi\Pointer: arg_pw arg_node
+        _Bool: arg_same_name arg_after
         @BridgeAbi\Pointer: arg_count
         return: @BridgeAbi\NativeValue
     d_edb63154a143bc2125f5:
-        @BridgeAbi\Pointer: arg_pw
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_qname
+        @BridgeAbi\Pointer: arg_pw arg_node arg_qname
         return: @BridgeAbi\NativeValue
 
 C99Signatures_netsurf_extra_libcss:

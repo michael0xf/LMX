@@ -1,0 +1,6 @@
+LikeSample:
+    double: sample
+    type(sample): arg
+    return: type(sample)
+    identity:
+        return: arg

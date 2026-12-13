@@ -35,30 +35,24 @@ C99SignatureData_media_dr_wav:
         @BridgeAbi\Pointer: arg_data
         return: @BridgeAbi\NativeValue
     d_263b30af9556bf83cc6c:
-        @BridgeAbi\Pointer: arg_ppFile
-        @BridgeAbi\Pointer: arg_pFilePath
-        @BridgeAbi\Pointer: arg_pOpenMode
+        @BridgeAbi\Pointer: arg_ppFile arg_pFilePath arg_pOpenMode
         return: int
     d_298b4f2d2a2a012ab151:
-        @BridgeAbi\Pointer: arg_pWav
-        @BridgeAbi\Pointer: arg_str
+        @BridgeAbi\Pointer: arg_pWav arg_str
         size_t: arg_bufFixedSize
         return: size_t
     d_2b44f4efa5ec540d549c:
         @BridgeAbi\Pointer: arg_p
-        size_t: arg_szNew
-        size_t: arg_szOld
+        size_t: arg_szNew arg_szOld
         @BridgeAbi\Pointer: arg_pAllocationCallbacks
         return: @BridgeAbi\Pointer
     d_2ba07ef7c817baea1fdf:
         @BridgeAbi\Pointer: arg_pParser
         unsigned: arg_stringSize
-        @BridgeAbi\Pointer: arg_ppString
-        @BridgeAbi\Pointer: arg_pStringLength
+        @BridgeAbi\Pointer: arg_ppString arg_pStringLength
         return: size_t
     d_2c18651df12ccb622a4b:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pCursor
+        @BridgeAbi\Pointer: arg_pUserData arg_pCursor
         return: unsigned
     d_30ba3134265dee9b8f13:
         @BridgeAbi\NativeValue: arg_allowedMetadataTypes
@@ -67,18 +61,15 @@ C99SignatureData_media_dr_wav:
         @BridgeAbi\Pointer: arg_pID
         return: unsigned
     d_30e9709d9e854a6ac8fd:
-        @BridgeAbi\Pointer: arg_pOut
-        @BridgeAbi\Pointer: arg_pIn
+        @BridgeAbi\Pointer: arg_pOut arg_pIn
         size_t: arg_sampleCount
         unsigned: arg_bytesPerSample
     d_3157c57741de3903fd37:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pBufferOut
+        @BridgeAbi\Pointer: arg_pUserData arg_pBufferOut
         size_t: arg_bytesToRead
         return: size_t
     d_3b8a83277d0025dec4a3:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Pointer: arg_p arg_pAllocationCallbacks
     d_3be3d13136bb4b0fa932:
         @BridgeAbi\Pointer: arg_pWav
         @BridgeAbi\Callback: arg_onChunk
@@ -86,8 +77,7 @@ C99SignatureData_media_dr_wav:
         unsigned: arg_flags
         return: unsigned
     d_3ccaf07e2bca08bac579:
-        @BridgeAbi\Pointer: arg_pWav
-        @BridgeAbi\Pointer: arg_pMetadatas
+        @BridgeAbi\Pointer: arg_pWav arg_pMetadatas
         unsigned: arg_metadataCount
         return: size_t
     d_3e39e94a616740e4a6ed:
@@ -95,24 +85,19 @@ C99SignatureData_media_dr_wav:
         ushort: arg_value
         return: size_t
     d_3fa864a736fb2a95b934:
-        @BridgeAbi\Pointer: arg_pWav
-        @BridgeAbi\Pointer: arg_pData
+        @BridgeAbi\Pointer: arg_pWav arg_pData
         size_t: arg_dataSize
         return: size_t
     d_452288ebb2bd39e0c434:
-        @BridgeAbi\Pointer: arg_pParser
-        @BridgeAbi\Pointer: arg_str
+        @BridgeAbi\Pointer: arg_pParser arg_str
         size_t: arg_maxToRead
         return: @BridgeAbi\Pointer
     d_471831fc0d7a31b3fe4e:
-        @BridgeAbi\Pointer: arg_pParser
-        @BridgeAbi\Pointer: arg_pChunkHeader
+        @BridgeAbi\Pointer: arg_pParser arg_pChunkHeader
         @BridgeAbi\NativeValue: arg_allowedMetadataTypes
         return: @BridgeAbi\NativeValue
     d_4b2c07d3cbc3f06b91aa:
-        @BridgeAbi\Pointer: arg_pWav
-        @BridgeAbi\Pointer: arg_filename
-        @BridgeAbi\Pointer: arg_pFormat
+        @BridgeAbi\Pointer: arg_pWav arg_filename arg_pFormat
         @BridgeAbi\NativeValue: arg_totalSampleCount
         unsigned: arg_isSequential
         @BridgeAbi\Pointer: arg_pAllocationCallbacks
@@ -121,10 +106,8 @@ C99SignatureData_media_dr_wav:
         @BridgeAbi\Pointer: arg_pParser
         return: size_t
     d_4d4ef8b54885ae2c4038:
-        @BridgeAbi\Pointer: arg_pParser
-        @BridgeAbi\Pointer: arg_pChunkId
-        @BridgeAbi\NativeValue: arg_chunkSize
-        @BridgeAbi\NativeValue: arg_location
+        @BridgeAbi\Pointer: arg_pParser arg_pChunkId
+        @BridgeAbi\NativeValue: arg_chunkSize arg_location
         return: @BridgeAbi\NativeValue
     d_4ddb25ad9329f00d80cf:
         @BridgeAbi\Pointer: arg_pAllocationCallbacks
@@ -136,22 +119,17 @@ C99SignatureData_media_dr_wav:
         return: @BridgeAbi\NativeValue
     d_52e7c8cdd479a48cbda4:
         @BridgeAbi\Pointer: arg_pParser
-        @BridgeAbi\NativeValue: arg_chunkSize
-        @BridgeAbi\NativeValue: arg_type
+        @BridgeAbi\NativeValue: arg_chunkSize arg_type
         return: @BridgeAbi\NativeValue
     d_5aedb13f2cf7962f4b4b:
         @BridgeAbi\Pointer: arg_pParser
         @BridgeAbi\NativeValue: arg_bytes
         size_t: arg_align
     d_65dee98481adc14f80dd:
-        @BridgeAbi\Pointer: arg_pWav
-        @BridgeAbi\Pointer: arg_channels
-        @BridgeAbi\Pointer: arg_sampleRate
-        @BridgeAbi\Pointer: arg_totalFrameCount
+        @BridgeAbi\Pointer: arg_pWav arg_channels arg_sampleRate arg_totalFrameCount
         return: @BridgeAbi\Pointer
     d_6732b3af3b34c4800cd2:
-        @BridgeAbi\Pointer: arg_pParser
-        @BridgeAbi\Pointer: arg_pBufferOut
+        @BridgeAbi\Pointer: arg_pParser arg_pBufferOut
         size_t: arg_bytesToRead
         @BridgeAbi\Pointer: arg_pCursor
         return: size_t
@@ -169,10 +147,8 @@ C99SignatureData_media_dr_wav:
         return: unsigned
     d_7529421adc3d29916352:
         @BridgeAbi\Pointer: arg_pChunkUserData
-        @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Callback: arg_onSeek
-        @BridgeAbi\Pointer: arg_pReadSeekUserData
-        @BridgeAbi\Pointer: arg_pChunkHeader
+        @BridgeAbi\Callback: arg_onRead arg_onSeek
+        @BridgeAbi\Pointer: arg_pReadSeekUserData arg_pChunkHeader
         @BridgeAbi\NativeValue: arg_container
         @BridgeAbi\Pointer: arg_pFMT
         return: @BridgeAbi\NativeValue
@@ -183,16 +159,14 @@ C99SignatureData_media_dr_wav:
         @BridgeAbi\Pointer: arg_p
         return: @BridgeAbi\NativeValue
     d_7d51c0dd376e98f12ec8:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pData
+        @BridgeAbi\Pointer: arg_pUserData arg_pData
         size_t: arg_bytesToWrite
         return: size_t
     d_7f94e526cb0741660f74:
         uchar: arg_sampleIn
         return: @BridgeAbi\NativeValue
     d_800f6b4dc11a845815f2:
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pDataIn
+        @BridgeAbi\Pointer: arg_pUserData arg_pDataIn
         size_t: arg_bytesToWrite
         return: size_t
     d_84a3cb8a055922793a28:
@@ -205,19 +179,16 @@ C99SignatureData_media_dr_wav:
         return: size_t
     d_867513144bd2bd558ede:
         @BridgeAbi\Pointer: arg_pChunkHeader
-        unsigned: arg_loopCount
-        unsigned: arg_samplerSpecificDataSizeInBytes
+        unsigned: arg_loopCount arg_samplerSpecificDataSizeInBytes
         @BridgeAbi\Pointer: arg_pTrailingDataSizeInBytes
         return: unsigned
     d_89362c0a25d8819a8854:
-        @BridgeAbi\Pointer: arg_pReader
-        @BridgeAbi\Pointer: arg_pDst
+        @BridgeAbi\Pointer: arg_pReader arg_pDst
         size_t: arg_bytesToRead
         @BridgeAbi\Pointer: arg_pBytesRead
         return: int
     d_89af18accb4def3e7b98:
-        @BridgeAbi\NativeValue: arg_container
-        @BridgeAbi\NativeValue: arg_chunkSize
+        @BridgeAbi\NativeValue: arg_container arg_chunkSize
         return: unsigned
     d_8bbe0ec96e9d388248fd:
         float: arg_n
@@ -226,8 +197,7 @@ C99SignatureData_media_dr_wav:
         @BridgeAbi\Callback: arg_onRead
         @BridgeAbi\Pointer: arg_pUserData
         @BridgeAbi\NativeValue: arg_container
-        @BridgeAbi\Pointer: arg_pRunningBytesReadOut
-        @BridgeAbi\Pointer: arg_pHeaderOut
+        @BridgeAbi\Pointer: arg_pRunningBytesReadOut arg_pHeaderOut
         return: int
     d_92b3f1686a6eef10ba72:
         @BridgeAbi\NativeValue: arg_dataChunkSize
@@ -239,37 +209,29 @@ C99SignatureData_media_dr_wav:
         ushort: arg_formatTag
         return: @BridgeAbi\NativeValue
     d_96d0cfb1c1ed41fe7b93:
-        @BridgeAbi\Pointer: arg_pParser
-        @BridgeAbi\Pointer: arg_pMetadata
+        @BridgeAbi\Pointer: arg_pParser arg_pMetadata
         return: @BridgeAbi\NativeValue
     d_9a32bea25d3d26ac4886:
         @BridgeAbi\Pointer: arg_pParser
-        size_t: arg_size
-        size_t: arg_align
+        size_t: arg_size arg_align
         return: @BridgeAbi\Pointer
     d_9c18412b4da7922905ac:
         @BridgeAbi\Pointer: arg_str
         size_t: arg_maxToRead
         return: size_t
     d_9dd33b8c7912437b7f7f:
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_guid
+        @BridgeAbi\Pointer: arg_data arg_guid
         return: @BridgeAbi\NativeValue
     d_a8a3ab8021b2137d07e4:
         @BridgeAbi\Pointer: arg_pWav
-        @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Callback: arg_onSeek
-        @BridgeAbi\Callback: arg_onTell
-        @BridgeAbi\Pointer: arg_pReadSeekTellUserData
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Callback: arg_onRead arg_onSeek arg_onTell
+        @BridgeAbi\Pointer: arg_pReadSeekTellUserData arg_pAllocationCallbacks
         return: unsigned
     d_aa4579397d34a605cd84:
-        @BridgeAbi\Pointer: arg_pParser
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Pointer: arg_pParser arg_pAllocationCallbacks
         return: int
     d_ab7c65cc4a1bedad514a:
-        @BridgeAbi\Pointer: arg_pWav
-        @BridgeAbi\Pointer: arg_pFile
+        @BridgeAbi\Pointer: arg_pWav arg_pFile
         @BridgeAbi\Callback: arg_onChunk
         @BridgeAbi\Pointer: arg_pChunkUserData
         unsigned: arg_flags
@@ -294,26 +256,18 @@ C99SignatureData_media_dr_wav:
         @BridgeAbi\Pointer: arg_pUserData
         return: @BridgeAbi\Pointer
     d_b8641366caa70459d8b1:
-        @BridgeAbi\Pointer: arg_pParser
-        @BridgeAbi\Pointer: arg_pMetadata
-        @BridgeAbi\NativeValue: arg_chunkSize
-        @BridgeAbi\NativeValue: arg_type
+        @BridgeAbi\Pointer: arg_pParser arg_pMetadata
+        @BridgeAbi\NativeValue: arg_chunkSize arg_type
         return: @BridgeAbi\NativeValue
     d_bbf8f50e7d997a675ee1:
         @BridgeAbi\Pointer: arg_pIn
         return: @BridgeAbi\NativeValue
     d_bcefe088aae4489e7398:
-        @BridgeAbi\Pointer: arg_pParser
-        @BridgeAbi\Pointer: arg_pMetadata
+        @BridgeAbi\Pointer: arg_pParser arg_pMetadata
         @BridgeAbi\NativeValue: arg_chunkSize
         return: @BridgeAbi\NativeValue
     d_bdda11fa434980c8957a:
-        int: arg_prevSample0
-        int: arg_prevSample1
-        int: arg_coeff1
-        int: arg_coeff2
-        int: arg_nibble
-        int: arg_delta
+        int: arg_prevSample0 arg_prevSample1 arg_coeff1 arg_coeff2 arg_nibble arg_delta
         return: @BridgeAbi\NativeValue
     d_bef5da5943648e032593:
         short: arg_n
@@ -327,19 +281,13 @@ C99SignatureData_media_dr_wav:
         @BridgeAbi\NativeValue: arg_container
         return: @BridgeAbi\NativeValue
     d_d26a9a31b32e5ba032ec:
-        @BridgeAbi\Pointer: arg_pWav
-        @BridgeAbi\Pointer: arg_ppData
-        @BridgeAbi\Pointer: arg_pDataSize
-        @BridgeAbi\Pointer: arg_pFormat
+        @BridgeAbi\Pointer: arg_pWav arg_ppData arg_pDataSize arg_pFormat
         @BridgeAbi\NativeValue: arg_totalSampleCount
         unsigned: arg_isSequential
         @BridgeAbi\Pointer: arg_pAllocationCallbacks
         return: unsigned
     d_d35571cf4be3dc936db4:
-        @BridgeAbi\Pointer: arg_pParser
-        @BridgeAbi\Pointer: arg_pChunkHeader
-        @BridgeAbi\Pointer: arg_pMetadata
-        @BridgeAbi\Pointer: arg_pResult
+        @BridgeAbi\Pointer: arg_pParser arg_pChunkHeader arg_pMetadata arg_pResult
         return: @BridgeAbi\NativeValue
     d_d3b9d1820028aaf0d968:
         @BridgeAbi\Callback: arg_onSeek
@@ -349,8 +297,7 @@ C99SignatureData_media_dr_wav:
         @BridgeAbi\Pointer: arg_pCursor
         return: unsigned
     d_d3d47efca460761f7dfe:
-        @BridgeAbi\Pointer: arg_pOut
-        @BridgeAbi\Pointer: arg_pIn
+        @BridgeAbi\Pointer: arg_pOut arg_pIn
         size_t: arg_totalSampleCount
         unsigned: arg_bytesPerSample
     d_d51d77abca1bab01218b:
@@ -369,18 +316,14 @@ C99SignatureData_media_dr_wav:
         unsigned: arg_value
         return: size_t
     d_e1e3b3bad3a48c4f5fed:
-        @BridgeAbi\Pointer: arg_pWav
-        @BridgeAbi\Pointer: arg_pFormat
+        @BridgeAbi\Pointer: arg_pWav arg_pFormat
         unsigned: arg_isSequential
-        @BridgeAbi\Callback: arg_onWrite
-        @BridgeAbi\Callback: arg_onSeek
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Callback: arg_onWrite arg_onSeek
+        @BridgeAbi\Pointer: arg_pUserData arg_pAllocationCallbacks
         return: unsigned
     d_e69cc97d0157c12e9aa6:
         @BridgeAbi\Callback: arg_onRead
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pBufferOut
+        @BridgeAbi\Pointer: arg_pUserData arg_pBufferOut
         size_t: arg_bytesToRead
         @BridgeAbi\Pointer: arg_pCursor
         return: size_t
@@ -394,29 +337,22 @@ C99SignatureData_media_dr_wav:
         @BridgeAbi\NativeValue: arg_n
         return: @BridgeAbi\NativeValue
     d_f0f2c9561df041d0e7a1:
-        @BridgeAbi\Pointer: arg_pWav
-        @BridgeAbi\Pointer: arg_pFile
-        @BridgeAbi\Pointer: arg_pFormat
+        @BridgeAbi\Pointer: arg_pWav arg_pFile arg_pFormat
         @BridgeAbi\NativeValue: arg_totalSampleCount
         unsigned: arg_isSequential
         @BridgeAbi\Pointer: arg_pAllocationCallbacks
         return: unsigned
     d_f7a58e2ea58566f77711:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_pUserData
+        @BridgeAbi\Pointer: arg_p arg_pUserData
     d_f7dfac423f1c72c56e0f:
         @BridgeAbi\Pointer: arg_pSamples
         @BridgeAbi\NativeValue: arg_sampleCount
         return: @BridgeAbi\NativeValue
     d_f825059e3d98268ad07e:
-        @BridgeAbi\Pointer: arg_ppFile
-        @BridgeAbi\Pointer: arg_pFilePath
-        @BridgeAbi\Pointer: arg_pOpenMode
-        @BridgeAbi\Pointer: arg_pAllocationCallbacks
+        @BridgeAbi\Pointer: arg_ppFile arg_pFilePath arg_pOpenMode arg_pAllocationCallbacks
         return: int
     d_f9385bf06d54f2800e2f:
-        @BridgeAbi\Pointer: arg_pReader
-        @BridgeAbi\Pointer: arg_pDst
+        @BridgeAbi\Pointer: arg_pReader arg_pDst
         return: int
     d_fa788c08bd4f24aa2e0c:
         @BridgeAbi\Pointer: arg_pWav

@@ -1,50 +1,57 @@
 C99Help_media_dr_flac:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "media:dr_flac"
-    []char: revision "2026-12-06"
-    []char: adapterFile "audio.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/media_dr_flac.lmx"
-    []char: methodGuide "help/media_dr_flac.md#method-capi_f08afdc52770e901"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "media:dr_flac"
+        revision := "2026-12-06"
+        adapterFile := "audio.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/media_dr_flac.lmx"
+        methodGuide := "help/media_dr_flac.md#method-capi_f08afdc52770e901"
     Brief:
-        []char: title "FLAC sample seeking"
-        []char: summary "Decode FLAC from explicit streams or memory and seek in PCM frames rather than interleaved individual samples."
-        []char: operation "Return to PCM frame zero after reading one frame from a valid in-memory FLAC fixture."
-        []char: nativeSymbol "drflac_seek_to_pcm_frame"
-        []char: cDeclaration "DRFLAC_API drflac_bool32 drflac_seek_to_pcm_frame ( drflac * pFlac , drflac_uint64 pcmFrameIndex )"
-        []char: nativeResult "drflac_bool32"
-        []char: resultModel "drflac_bool32"
-        []char: adapterResult "drflac_bool32"
-        []char: version "0.13.5"
-        []char: license "Unlicense OR MIT-0"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "FLAC sample seeking"
+            summary := "Decode FLAC from explicit streams or memory and seek in PCM frames rather than interleaved individual samples."
+            operation := "Return to PCM frame zero after reading one frame from a valid in-memory FLAC fixture."
+            nativeSymbol := "drflac_seek_to_pcm_frame"
+            cDeclaration := "DRFLAC_API drflac_bool32 drflac_seek_to_pcm_frame ( drflac * pFlac , drflac_uint64 pcmFrameIndex )"
+            nativeResult := "drflac_bool32"
+            resultModel := "drflac_bool32"
+            adapterResult := "drflac_bool32"
+            version := "0.13.5"
+            license := "Unlicense OR MIT-0"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "Позиционирование в FLAC"
-            []char: summary "Декодирование FLAC из явных потоков или памяти. Позиционирование задаётся PCM-кадрами, а не отдельными чередующимися отсчётами."
-            []char: operation "Возврат к PCM-кадру 0 после чтения одного кадра из корректного FLAC в памяти."
+            []char:
+                title := "Позиционирование в FLAC"
+                summary := "Декодирование FLAC из явных потоков или памяти. Позиционирование задаётся PCM-кадрами, а не отдельными чередующимися отсчётами."
+                operation := "Возврат к PCM-кадру 0 после чтения одного кадра из корректного FLAC в памяти."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-        []char: condition00 "Keep the encoded memory buffer alive, provide a genuinely seekable decoder, and close it with drflac_close."
-        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
-        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+            condition00 := "Keep the encoded memory buffer alive, provide a genuinely seekable decoder, and close it with drflac_close."
+            observations := "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+            observationScope := "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
     ---
     Fixture:
-        []char: entry "capi_f08afdc52770e901"
-        []char: adapter "audio\\drflac_seek_to_pcm_frame"
-        []char: call "audio\\drflac_seek_to_pcm_frame"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_f08afdc52770e901"
+            adapter := "audio\\drflac_seek_to_pcm_frame"
+            call := "audio\\drflac_seek_to_pcm_frame"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "pFlac"
-            []char: meaning "Live drflac opened on a complete seekable memory fixture with at least two PCM frames, after successfully reading exactly one PCM frame."
+            []char:
+                name := "pFlac"
+                meaning := "Live drflac opened on a complete seekable memory fixture with at least two PCM frames, after successfully reading exactly one PCM frame."
         argument01:
-            []char: name "pcmFrameIndex"
-            []char: meaning "Seek to the first PCM frame."
-            []char: valueNotation "0"
+            []char:
+                name := "pcmFrameIndex"
+                meaning := "Seek to the first PCM frame."
+                valueNotation := "0"
     ---
     Contracts:
         ObserveCurrentFrame :: (@audio\dr_flac\drflac: input0; audio\dr_flac\drflac_uint64: input1; audio\dr_flac\drflac_bool32: nativeResult; return: uint64_t)
@@ -58,17 +65,19 @@ C99Help_media_dr_flac:
                 return: audio\drflac_seek_to_pcm_frame(pFlac pcmFrameIndex)
     ---
     Tests:
-        []char: file "media_dr_flac.help.lm2"
-        []char: entry "C99Help_media_dr_flac\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_media_dr_flac\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "Return to PCM frame zero after reading one frame from a valid in-memory FLAC fixture."
+        []char:
+            file := "media_dr_flac.help.lm2"
+            entry := "C99Help_media_dr_flac\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_media_dr_flac\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "Return to PCM frame zero after reading one frame from a valid in-memory FLAC fixture."
         observationCurrentFrame:
-            []char: argument "observeCurrentFrame"
-            []char: meaning "Observe decoder currentPCMFrame through the admitted drflac layout after successful seek."
-            []char: resultType "uint64_t"
-            []char: expected "0"
+            []char:
+                argument := "observeCurrentFrame"
+                meaning := "Observe decoder currentPCMFrame through the admitted drflac layout after successful seek."
+                resultType := "uint64_t"
+                expected := "0"
         behavior:
             @audio\dr_flac\drflac: pFlac
             audio\dr_flac\drflac_uint64: pcmFrameIndex
@@ -76,36 +85,40 @@ C99Help_media_dr_flac:
             return: int
             check:
                 throws: copy(@observeCurrentFrame\throws)
-                @C99Help_media_dr_flac\Contracts\ObserveCurrentFrame: savedCurrentFrame observeCurrentFrame
-                @audio\dr_flac\drflac: input00_00 pFlac
-                audio\dr_flac\drflac_uint64: input00_01 pcmFrameIndex
-                audio\dr_flac\drflac_bool32: actual00 C99Help_media_dr_flac\Examples\usage\run(input00_00 input00_01)
+                @C99Help_media_dr_flac\Contracts\ObserveCurrentFrame: savedCurrentFrame := observeCurrentFrame
+                @audio\dr_flac\drflac: input00_00 := pFlac
+                audio\dr_flac\drflac_uint64: input00_01 := pcmFrameIndex
+                audio\dr_flac\drflac_bool32: actual00 := C99Help_media_dr_flac\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0
-                uint64_t: observed0CurrentFrame savedCurrentFrame(input00_00 input00_01 actual00)
+                uint64_t: observed0CurrentFrame := savedCurrentFrame(input00_00 input00_01 actual00)
                 if: observed0CurrentFrame != (0)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
-            int: line 12578
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Seeking to zero resets currentPCMFrame and seeks to the first encoded frame."
-            []char: sha256 "bd569c910a7c465e481fd50af84e2871e81e2154e30ac510d98f953cc0d5a546"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            int: line := 12578
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Seeking to zero resets currentPCMFrame and seeks to the first encoded frame."
+                sha256 := "bd569c910a7c465e481fd50af84e2871e81e2154e30ac510d98f953cc0d5a546"
         upstream000:
-            []char: url "https://codeload.github.com/mackron/dr_libs/tar.gz/e381981afa52800b9a3864df548353ff67252fbc"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://codeload.github.com/mackron/dr_libs/tar.gz/e381981afa52800b9a3864df548353ff67252fbc"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char: url "https://github.com/mackron/dr_libs"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/mackron/dr_libs"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
-            int: line 12578
-            []char: kind "header_implementation"
-            []char: symbol "drflac_seek_to_pcm_frame"
-            []char: sha256 "bd569c910a7c465e481fd50af84e2871e81e2154e30ac510d98f953cc0d5a546"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12578"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-12578"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            int: line := 12578
+            []char:
+                kind := "header_implementation"
+                symbol := "drflac_seek_to_pcm_frame"
+                sha256 := "bd569c910a7c465e481fd50af84e2871e81e2154e30ac510d98f953cc0d5a546"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12578"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-12578"

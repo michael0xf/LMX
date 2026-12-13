@@ -1,56 +1,65 @@
 C99Help_netsurf_extra_libnsgif:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "netsurf_extra:libnsgif"
-    []char: revision "2026-12-06"
-    []char: adapterFile "image.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/netsurf_extra_libnsgif.lmx"
-    []char: methodGuide "help/netsurf_extra_libnsgif.md#method-capi_7824027916fd19fc"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "netsurf_extra:libnsgif"
+        revision := "2026-12-06"
+        adapterFile := "image.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/netsurf_extra_libnsgif.lmx"
+        methodGuide := "help/netsurf_extra_libnsgif.md#method-capi_7824027916fd19fc"
     Brief:
-        []char: title "GIF local palettes"
-        []char: summary "Scan and decode animated GIF data, distinguishing global palettes from per-frame palettes."
-        []char: operation "A valid frame that uses only the global palette reports no local palette."
-        []char: nativeSymbol "nsgif_local_palette"
-        []char: cDeclaration "bool nsgif_local_palette ( const nsgif_t * gif , uint32_t frame , uint32_t table [ NSGIF_MAX_COLOURS ] , size_t * entries )"
-        []char: nativeResult "bool"
-        []char: resultModel "native_bool"
-        []char: adapterResult "native_bool"
-        []char: version "1.0.0"
-        []char: license "MIT"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "GIF local palettes"
+            summary := "Scan and decode animated GIF data, distinguishing global palettes from per-frame palettes."
+            operation := "A valid frame that uses only the global palette reports no local palette."
+            nativeSymbol := "nsgif_local_palette"
+            cDeclaration := "bool nsgif_local_palette ( const nsgif_t * gif , uint32_t frame , uint32_t table [ NSGIF_MAX_COLOURS ] , size_t * entries )"
+            nativeResult := "bool"
+            resultModel := "native_bool"
+            adapterResult := "native_bool"
+            version := "1.0.0"
+            license := "MIT"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "Локальные палитры GIF"
-            []char: summary "Сканирование и декодирование анимированного GIF с различением общей палитры и палитр отдельных кадров."
-            []char: operation "Корректный кадр с одной общей палитрой сообщает об отсутствии локальной."
+            []char:
+                title := "Локальные палитры GIF"
+                summary := "Сканирование и декодирование анимированного GIF с различением общей палитры и палитр отдельных кадров."
+                operation := "Корректный кадр с одной общей палитрой сообщает об отсутствии локальной."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-        []char: condition00 "Keep the scanned GIF input bytes live through palette access; select an actual frame rather than using the out-of-range guard as the example."
-        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
-        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+            condition00 := "Keep the scanned GIF input bytes live through palette access; select an actual frame rather than using the out-of-range guard as the example."
+            observations := "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+            observationScope := "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
     ---
     Fixture:
-        []char: entry "capi_7824027916fd19fc"
-        []char: adapter "image\\nsgif_local_palette"
-        []char: call "image\\nsgif_local_palette"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_7824027916fd19fc"
+            adapter := "image\\nsgif_local_palette"
+            call := "image\\nsgif_local_palette"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "gif"
-            []char: meaning "Live nsgif_t after successful scanning of a complete one-frame GIF with a global color table and no local color table."
+            []char:
+                name := "gif"
+                meaning := "Live nsgif_t after successful scanning of a complete one-frame GIF with a global color table and no local color table."
         argument01:
-            []char: name "frame"
-            []char: meaning "Existing first frame."
-            []char: valueNotation "0"
+            []char:
+                name := "frame"
+                meaning := "Existing first frame."
+                valueNotation := "0"
         argument02:
-            []char: name "table"
-            []char: meaning "Writable array of NSGIF_MAX_COLOURS native uint32_t entries, despite the expected no-palette result."
+            []char:
+                name := "table"
+                meaning := "Writable array of NSGIF_MAX_COLOURS native uint32_t entries, despite the expected no-palette result."
         argument03:
-            []char: name "entries"
-            []char: meaning "Writable native size_t initialized to sentinel 123."
+            []char:
+                name := "entries"
+                meaning := "Writable native size_t initialized to sentinel 123."
     ---
     Contracts:
         ObserveEntryCountUnchanged :: (const: @image\libnsgif\nsgif_t: input0; uint32_t: input1; @[]uint32_t: input2; @size_t: input3; native_bool: nativeResult; return: size_t)
@@ -66,17 +75,19 @@ C99Help_netsurf_extra_libnsgif:
                 return: image\nsgif_local_palette(gif frame table entries)
     ---
     Tests:
-        []char: file "netsurf_extra_libnsgif.help.lm2"
-        []char: entry "C99Help_netsurf_extra_libnsgif\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_netsurf_extra_libnsgif\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "A valid frame that uses only the global palette reports no local palette."
+        []char:
+            file := "netsurf_extra_libnsgif.help.lm2"
+            entry := "C99Help_netsurf_extra_libnsgif\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_netsurf_extra_libnsgif\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "A valid frame that uses only the global palette reports no local palette."
         observationEntryCountUnchanged:
-            []char: argument "observeEntryCountUnchanged"
-            []char: meaning "Observe that the entries sentinel is unchanged when no local palette exists."
-            []char: resultType "size_t"
-            []char: expected "123"
+            []char:
+                argument := "observeEntryCountUnchanged"
+                meaning := "Observe that the entries sentinel is unchanged when no local palette exists."
+                resultType := "size_t"
+                expected := "123"
         behavior:
             const: @image\libnsgif\nsgif_t: gif
             uint32_t: frame
@@ -86,35 +97,38 @@ C99Help_netsurf_extra_libnsgif:
             return: int
             check:
                 throws: copy(@observeEntryCountUnchanged\throws)
-                @C99Help_netsurf_extra_libnsgif\Contracts\ObserveEntryCountUnchanged: savedEntryCountUnchanged observeEntryCountUnchanged
-                const: @image\libnsgif\nsgif_t: input00_00 gif
-                uint32_t: input00_01 frame
-                @[]uint32_t: input00_02 table
-                @size_t: input00_03 entries
-                native_bool: actual00 C99Help_netsurf_extra_libnsgif\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
+                @C99Help_netsurf_extra_libnsgif\Contracts\ObserveEntryCountUnchanged: savedEntryCountUnchanged := observeEntryCountUnchanged
+                const: @image\libnsgif\nsgif_t: input00_00 := gif
+                uint32_t: input00_01 := frame
+                @[]uint32_t: input00_02 := table
+                @size_t: input00_03 := entries
+                native_bool: actual00 := C99Help_netsurf_extra_libnsgif\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != (0)
                     return: 0
-                size_t: observed0EntryCountUnchanged savedEntryCountUnchanged(input00_00 input00_01 input00_02 input00_03 actual00)
+                size_t: observed0EntryCountUnchanged := savedEntryCountUnchanged(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: observed0EntryCountUnchanged != (123)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/libnsgif/src/gif.c"
-            int: line 2018
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Existing frames with info.local_palette=false return false before modifying entries or table."
-            []char: sha256 "5ae6a3afdf4c977e6ce6cde08673fb9d55e5789deb778dba65d36d6e3d05a374"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/libnsgif/src/gif.c"
+            int: line := 2018
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Existing frames with info.local_palette=false return false before modifying entries or table."
+                sha256 := "5ae6a3afdf4c977e6ce6cde08673fb9d55e5789deb778dba65d36d6e3d05a374"
         upstream000:
-            []char: url "https://github.com/netsurf-browser/libnsgif/tree/b9e3b0aadce374cce45c34feb55ad73a3381ff98"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/netsurf-browser/libnsgif/tree/b9e3b0aadce374cce45c34feb55ad73a3381ff98"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/libnsgif/src/gif.c"
-            int: line 2018
-            []char: kind "c_source"
-            []char: symbol "nsgif_local_palette"
-            []char: sha256 "5ae6a3afdf4c977e6ce6cde08673fb9d55e5789deb778dba65d36d6e3d05a374"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2018"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2018"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/libnsgif/src/gif.c"
+            int: line := 2018
+            []char:
+                kind := "c_source"
+                symbol := "nsgif_local_palette"
+                sha256 := "5ae6a3afdf4c977e6ce6cde08673fb9d55e5789deb778dba65d36d6e3d05a374"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2018"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2018"

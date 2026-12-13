@@ -3,8 +3,7 @@
 
 C99SignatureData_systems_jsmn:
     d_1d3a7885ac6fe7591ba8:
-        @BridgeAbi\Pointer: arg_parser
-        @BridgeAbi\Pointer: arg_js
+        @BridgeAbi\Pointer: arg_parser arg_js
         size_t: arg_len
         @BridgeAbi\Pointer: arg_tokens
         size_t: arg_num_tokens
@@ -12,11 +11,9 @@ C99SignatureData_systems_jsmn:
     d_2bf77991cd0ba1717b27:
         @BridgeAbi\Pointer: arg_token
         @BridgeAbi\NativeValue: arg_type
-        int: arg_start
-        int: arg_end
+        int: arg_start arg_end
     d_67508b76ce2dab5daca1:
-        @BridgeAbi\Pointer: arg_parser
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_parser arg_tokens
         size_t: arg_num_tokens
         return: @BridgeAbi\Pointer
 

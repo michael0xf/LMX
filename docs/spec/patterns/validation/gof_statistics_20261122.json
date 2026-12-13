@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-13",
   "scope": "23 GoF primary listings; all 184 counted blocks",
   "records": [
     {
@@ -8,12 +8,12 @@
       "title": "Iterator: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 287,
-          "total_characters": 561,
-          "physical_lines": 28,
-          "nonblank_lines": 27,
-          "utf8_bytes": 561,
-          "sha256": "0947efa563ed2784e181cf74b0bb9a83153205236a96b973343679466476791b"
+          "characters": 307,
+          "total_characters": 579,
+          "physical_lines": 27,
+          "nonblank_lines": 26,
+          "utf8_bytes": 579,
+          "sha256": "87c51daffb69acb6e693063d089dfc8104f3edc7809541100904c3bed9e480b8"
         },
         "Python": {
           "characters": 363,
@@ -79,12 +79,12 @@
       "title": "Strategy: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 207,
-          "total_characters": 328,
-          "physical_lines": 15,
-          "nonblank_lines": 15,
-          "utf8_bytes": 328,
-          "sha256": "a2cabfdcca2af072086a6dd7489b4478ceeaca6c268d58297de9d0232ae205eb"
+          "characters": 177,
+          "total_characters": 287,
+          "physical_lines": 14,
+          "nonblank_lines": 14,
+          "utf8_bytes": 287,
+          "sha256": "702437cb45906b6af80d6f2f209c43b360887506ab33a1624a7102cf600e7ce7"
         },
         "Python": {
           "characters": 204,
@@ -150,12 +150,12 @@
       "title": "Factory: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 324,
-          "total_characters": 516,
-          "physical_lines": 23,
-          "nonblank_lines": 22,
-          "utf8_bytes": 516,
-          "sha256": "a025ac8352b0693ab1a5724691e820a79ceba8540de0382fa515e78442b992d3"
+          "characters": 312,
+          "total_characters": 471,
+          "physical_lines": 20,
+          "nonblank_lines": 19,
+          "utf8_bytes": 471,
+          "sha256": "e50883e4cde31d8e07e68f8a84ee61919f3b7fd626fa84fe6a53a70b7bf604b1"
         },
         "Python": {
           "characters": 328,
@@ -221,12 +221,12 @@
       "title": "Adapter: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 161,
-          "total_characters": 249,
-          "physical_lines": 15,
-          "nonblank_lines": 14,
-          "utf8_bytes": 249,
-          "sha256": "86a6920a43c929bd35ad6182a8cd1411e2ebfd4df52bda44e2177304f657f8d6"
+          "characters": 153,
+          "total_characters": 263,
+          "physical_lines": 17,
+          "nonblank_lines": 16,
+          "utf8_bytes": 263,
+          "sha256": "c5b8e658d2505264e5835985e3c9ce0f220a1b398abf40318c2b024a79732d5d"
         },
         "Python": {
           "characters": 160,
@@ -292,12 +292,12 @@
       "title": "Observer: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 232,
-          "total_characters": 383,
-          "physical_lines": 20,
-          "nonblank_lines": 20,
-          "utf8_bytes": 383,
-          "sha256": "9d847afa2bcf9c4ebde54ff8da0d866ff924b06c41fa579fd2fcbcabca16b7e2"
+          "characters": 216,
+          "total_characters": 396,
+          "physical_lines": 19,
+          "nonblank_lines": 19,
+          "utf8_bytes": 396,
+          "sha256": "5a7098a1d238f78a4542095bee2cb4846562ce7b5ebd6193eabd45d740382d1d"
         },
         "Python": {
           "characters": 425,
@@ -434,12 +434,12 @@
       "title": "Command: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 204,
-          "total_characters": 326,
-          "physical_lines": 18,
-          "nonblank_lines": 17,
-          "utf8_bytes": 326,
-          "sha256": "46c128b1469e69c4e0d7fd2da9e4795dce9fd87029ebc8530a459e82294e9b4e"
+          "characters": 169,
+          "total_characters": 304,
+          "physical_lines": 15,
+          "nonblank_lines": 15,
+          "utf8_bytes": 304,
+          "sha256": "71c60964985b66464e0466e008213351fb08586199ccb461ac3cfa2eb4900943"
         },
         "Python": {
           "characters": 185,
@@ -506,11 +506,11 @@
       "metrics": {
         "LMX": {
           "characters": 247,
-          "total_characters": 381,
-          "physical_lines": 17,
-          "nonblank_lines": 17,
-          "utf8_bytes": 381,
-          "sha256": "9ee04b8a609ef53996453197487ff0e657b8df152c81e129d29cb51f9ee2e213"
+          "total_characters": 377,
+          "physical_lines": 16,
+          "nonblank_lines": 16,
+          "utf8_bytes": 377,
+          "sha256": "4cbf3b9404d00bb986f718fe4f556907c49dd3f8dc11be5272113f88cef52440"
         },
         "Python": {
           "characters": 305,
@@ -576,12 +576,12 @@
       "title": "Visitor: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 463,
+          "characters": 468,
           "total_characters": 830,
-          "physical_lines": 40,
-          "nonblank_lines": 39,
+          "physical_lines": 39,
+          "nonblank_lines": 38,
           "utf8_bytes": 830,
-          "sha256": "59b66661f42c9119cabd766e7eac24527df0ac670a08976f2bf5fb77d7a61667"
+          "sha256": "f7d24fb293b663f551c11678d78424506cfa0e40e1556419a1286d2572bf83a1"
         },
         "Python": {
           "characters": 482,
@@ -647,12 +647,12 @@
       "title": "State: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 273,
-          "total_characters": 408,
-          "physical_lines": 18,
-          "nonblank_lines": 17,
-          "utf8_bytes": 408,
-          "sha256": "73109a0a7d0078c4940bb5a8c7a0bc67fca420ebf74f2dc2bd7a48aa51a52b03"
+          "characters": 222,
+          "total_characters": 351,
+          "physical_lines": 15,
+          "nonblank_lines": 15,
+          "utf8_bytes": 351,
+          "sha256": "1197a1ab8213695f12465db47d6713e292b6c2f690b94083dbe9da13d55dfa6f"
         },
         "Python": {
           "characters": 250,
@@ -718,12 +718,12 @@
       "title": "Chain of Responsibility: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 309,
-          "total_characters": 531,
-          "physical_lines": 24,
-          "nonblank_lines": 24,
-          "utf8_bytes": 531,
-          "sha256": "4ea98435498452c877f4ba72efe078f3b60d869c6703afc8552a5650bd666245"
+          "characters": 296,
+          "total_characters": 471,
+          "physical_lines": 19,
+          "nonblank_lines": 19,
+          "utf8_bytes": 471,
+          "sha256": "0e7e1139cd1cd0259e7917057c4d84555b76698b598cb18ffca71ef053f113cb"
         },
         "Python": {
           "characters": 297,
@@ -789,12 +789,12 @@
       "title": "Composite: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 301,
-          "total_characters": 457,
-          "physical_lines": 19,
-          "nonblank_lines": 18,
-          "utf8_bytes": 457,
-          "sha256": "dcc46b2fc339a2b55ccef56a02abf6e1d83642bb25dc8754ade4d05ffc3d3159"
+          "characters": 311,
+          "total_characters": 512,
+          "physical_lines": 21,
+          "nonblank_lines": 20,
+          "utf8_bytes": 512,
+          "sha256": "6ca37741dfeebb6df42b0d01a3376689323116ffcdb44760c1cf30335f2c3208"
         },
         "Python": {
           "characters": 295,
@@ -860,12 +860,12 @@
       "title": "Proxy: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 198,
-          "total_characters": 332,
+          "characters": 183,
+          "total_characters": 317,
           "physical_lines": 15,
           "nonblank_lines": 15,
-          "utf8_bytes": 332,
-          "sha256": "6c884f3c6a5d9baf692250124da1c095e588c239467c2141a940a617fe06a581"
+          "utf8_bytes": 317,
+          "sha256": "f55cbc2e6f3f49fc7d6c970f56c62c9e86e72946b28a381c4f4dfa77023d4f8b"
         },
         "Python": {
           "characters": 181,
@@ -931,12 +931,12 @@
       "title": "Facade: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 205,
-          "total_characters": 315,
-          "physical_lines": 14,
-          "nonblank_lines": 14,
-          "utf8_bytes": 315,
-          "sha256": "44bd648b521e3c3351eacb7b400a0df41f9c1eb67563ea7554e002f75773546e"
+          "characters": 155,
+          "total_characters": 276,
+          "physical_lines": 15,
+          "nonblank_lines": 15,
+          "utf8_bytes": 276,
+          "sha256": "3e936cb84557bf1dfc2f95e1ae61fa9ac44edd5ce6a8871a5af056d16c097f8b"
         },
         "Python": {
           "characters": 204,
@@ -1002,12 +1002,12 @@
       "title": "Builder: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 360,
-          "total_characters": 575,
-          "physical_lines": 24,
-          "nonblank_lines": 24,
-          "utf8_bytes": 575,
-          "sha256": "46263f37345f7d44d18ee47cf95d6faf3a301b1b5f468f5b353d907bc107d8d2"
+          "characters": 382,
+          "total_characters": 612,
+          "physical_lines": 25,
+          "nonblank_lines": 25,
+          "utf8_bytes": 612,
+          "sha256": "b1f0a38fc1f67ff1d94b33eee069ffa5227d7ae0569730d2601184a939367dd3"
         },
         "Python": {
           "characters": 499,
@@ -1073,12 +1073,12 @@
       "title": "Prototype: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 181,
-          "total_characters": 276,
-          "physical_lines": 11,
-          "nonblank_lines": 11,
-          "utf8_bytes": 276,
-          "sha256": "1f7a2a629a2941e158231097052fb467cb5091e59b6190a42af2047d949a7e7c"
+          "characters": 187,
+          "total_characters": 314,
+          "physical_lines": 13,
+          "nonblank_lines": 13,
+          "utf8_bytes": 314,
+          "sha256": "1bcb74fe45bd628ef0be6dd46dfe4d29ea53d0446aa7c797e0b0229556a02b25"
         },
         "Python": {
           "characters": 209,
@@ -1144,12 +1144,12 @@
       "title": "Memento: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 343,
-          "total_characters": 573,
-          "physical_lines": 26,
-          "nonblank_lines": 26,
-          "utf8_bytes": 573,
-          "sha256": "f599d1ac256fdc69cfb849a861b25ecf8a681054506658baad59092546a326a6"
+          "characters": 345,
+          "total_characters": 586,
+          "physical_lines": 27,
+          "nonblank_lines": 27,
+          "utf8_bytes": 586,
+          "sha256": "6de27040b4d9a86cde8fe8134799e56e4c93fd2932c5aaba74db8d911d7b4a3f"
         },
         "Python": {
           "characters": 396,
@@ -1215,12 +1215,12 @@
       "title": "Bridge: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 315,
-          "total_characters": 518,
-          "physical_lines": 23,
-          "nonblank_lines": 23,
-          "utf8_bytes": 518,
-          "sha256": "acb2394070ec47ef1e4eefc93f32d5c422e310094153754c77983fd55c6900f1"
+          "characters": 313,
+          "total_characters": 509,
+          "physical_lines": 22,
+          "nonblank_lines": 22,
+          "utf8_bytes": 509,
+          "sha256": "85de79eeb3b33364ae49ba33a732150a03d5913ee7fd07bc9df186e7b459d95e"
         },
         "Python": {
           "characters": 320,
@@ -1286,12 +1286,12 @@
       "title": "Singleton: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 141,
-          "total_characters": 226,
-          "physical_lines": 13,
-          "nonblank_lines": 12,
-          "utf8_bytes": 226,
-          "sha256": "2fdb7104cde5246f25195aa944f4fffd7b8d0406a8d342df9077ea98687e73cb"
+          "characters": 154,
+          "total_characters": 257,
+          "physical_lines": 14,
+          "nonblank_lines": 13,
+          "utf8_bytes": 257,
+          "sha256": "2e684e056eb239ea384ddf583c08a6457484f2b20c48660623d665ad95abc422"
         },
         "Python": {
           "characters": 127,
@@ -1357,12 +1357,12 @@
       "title": "Abstract Factory: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 433,
-          "total_characters": 631,
-          "physical_lines": 32,
-          "nonblank_lines": 28,
-          "utf8_bytes": 631,
-          "sha256": "117294b763823a102fc1ffc2a84905f003dc807437e3a799c96e829937f37818"
+          "characters": 444,
+          "total_characters": 639,
+          "physical_lines": 31,
+          "nonblank_lines": 27,
+          "utf8_bytes": 639,
+          "sha256": "eba8eaf6ac7d60026225f669f7c132a59ce8258f4c94b759201836df04683553"
         },
         "Python": {
           "characters": 468,
@@ -1428,12 +1428,12 @@
       "title": "Flyweight: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 281,
-          "total_characters": 490,
-          "physical_lines": 20,
-          "nonblank_lines": 20,
-          "utf8_bytes": 490,
-          "sha256": "d45d84d2bcc1d145cf5c3b45c9282234f3af226a91753c946164cdfe12a2e961"
+          "characters": 293,
+          "total_characters": 529,
+          "physical_lines": 21,
+          "nonblank_lines": 21,
+          "utf8_bytes": 529,
+          "sha256": "99711314f4d0e4fe4345fdecf596a866171225ea76b70a28f120e596ad5d43ab"
         },
         "Python": {
           "characters": 309,
@@ -1499,12 +1499,12 @@
       "title": "Mediator: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 355,
-          "total_characters": 611,
+          "characters": 395,
+          "total_characters": 655,
           "physical_lines": 28,
           "nonblank_lines": 27,
-          "utf8_bytes": 611,
-          "sha256": "21bca090643fa1a7a090f471926f8f4a0f5179146211644695d1c64661a7cf9f"
+          "utf8_bytes": 655,
+          "sha256": "ed35427a64dfb3a153e4bc13776d363baf8aba8e98721e962d01f76709d04803"
         },
         "Python": {
           "characters": 538,
@@ -1570,12 +1570,12 @@
       "title": "Interpreter: LMX и семь других языков",
       "metrics": {
         "LMX": {
-          "characters": 156,
-          "total_characters": 263,
-          "physical_lines": 12,
-          "nonblank_lines": 12,
-          "utf8_bytes": 263,
-          "sha256": "913ec20789d94d2f299d3e1ba5001bcd95396a8b998e85c6dbe1437e1fae837d"
+          "characters": 182,
+          "total_characters": 314,
+          "physical_lines": 16,
+          "nonblank_lines": 16,
+          "utf8_bytes": 314,
+          "sha256": "8a80dff7bf080bbe128bc92adfa748d8e561962c41f85581e29ee611d471db67"
         },
         "Python": {
           "characters": 185,
@@ -1640,7 +1640,7 @@
     "1–9": {
       "count": 9,
       "totals": {
-        "LMX": 2263,
+        "LMX": 2187,
         "Python": 2592,
         "Java": 3905,
         "C++": 3018,
@@ -1649,14 +1649,14 @@
         "Go": 3249,
         "Rust": 3446
       },
-      "reduction_python": 12.692901234567898,
-      "shorter_python": 6,
-      "minimum_all": 5
+      "reduction_python": 15.625,
+      "shorter_python": 9,
+      "minimum_all": 8
     },
     "10–18": {
       "count": 9,
       "totals": {
-        "LMX": 2485,
+        "LMX": 2394,
         "Python": 2651,
         "Java": 3934,
         "C++": 2947,
@@ -1665,14 +1665,14 @@
         "Go": 3144,
         "Rust": 3279
       },
-      "reduction_python": 6.261788004526592,
-      "shorter_python": 4,
-      "minimum_all": 3
+      "reduction_python": 9.694454922670692,
+      "shorter_python": 7,
+      "minimum_all": 6
     },
     "19–23": {
       "count": 5,
       "totals": {
-        "LMX": 1366,
+        "LMX": 1468,
         "Python": 1627,
         "Java": 1970,
         "C++": 1778,
@@ -1681,14 +1681,14 @@
         "Go": 1848,
         "Rust": 2165
       },
-      "reduction_python": 16.04179471419791,
+      "reduction_python": 9.772587584511372,
       "shorter_python": 4,
       "minimum_all": 4
     },
     "1–18": {
       "count": 18,
       "totals": {
-        "LMX": 4748,
+        "LMX": 4581,
         "Python": 5243,
         "Java": 7839,
         "C++": 5965,
@@ -1697,14 +1697,14 @@
         "Go": 6393,
         "Rust": 6725
       },
-      "reduction_python": 9.441159641426665,
-      "shorter_python": 10,
-      "minimum_all": 8
+      "reduction_python": 12.626358954796867,
+      "shorter_python": 16,
+      "minimum_all": 14
     },
     "1–23": {
       "count": 23,
       "totals": {
-        "LMX": 6114,
+        "LMX": 6049,
         "Python": 6870,
         "Java": 9809,
         "C++": 7743,
@@ -1713,9 +1713,9 @@
         "Go": 8241,
         "Rust": 8890
       },
-      "reduction_python": 11.004366812227072,
-      "shorter_python": 14,
-      "minimum_all": 12
+      "reduction_python": 11.950509461426496,
+      "shorter_python": 20,
+      "minimum_all": 18
     }
   },
   "runtime_executed": false

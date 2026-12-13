@@ -22,55 +22,52 @@
 
 | Шаблон | LMX | Python | Java | C++ | C# | TypeScript | Go | Rust |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| State | 273 | 250 | 326 | 307 | 267 | 283 | 325 | 340 |
-| Chain of Responsibility | 309 | 297 | 549 | 361 | 461 | 437 | 441 | 434 |
-| Composite | 301 | 295 | 480 | 453 | 469 | 499 | 312 | 379 |
-| Proxy | 198 | 181 | 346 | 209 | 274 | 256 | 217 | 220 |
-| Facade | 205 | 204 | 274 | 236 | 286 | 316 | 244 | 235 |
-| Builder | 360 | 499 | 574 | 436 | 581 | 514 | 543 | 565 |
-| Prototype | 181 | 209 | 280 | 165 | 273 | 219 | 199 | 225 |
-| Memento | 343 | 396 | 460 | 381 | 450 | 440 | 450 | 456 |
-| Bridge | 315 | 320 | 645 | 399 | 487 | 490 | 413 | 425 |
-| **Сумма** | **2485** | **2651** | **3934** | **2947** | **3548** | **3454** | **3144** | **3279** |
-| **Сумма / LMX** | 1.000× | 1.067× | 1.583× | 1.186× | 1.428× | 1.390× | 1.265× | 1.320× |
+| State | 222 | 250 | 326 | 307 | 267 | 283 | 325 | 340 |
+| Chain of Responsibility | 296 | 297 | 549 | 361 | 461 | 437 | 441 | 434 |
+| Composite | 311 | 295 | 480 | 453 | 469 | 499 | 312 | 379 |
+| Proxy | 183 | 181 | 346 | 209 | 274 | 256 | 217 | 220 |
+| Facade | 155 | 204 | 274 | 236 | 286 | 316 | 244 | 235 |
+| Builder | 382 | 499 | 574 | 436 | 581 | 514 | 543 | 565 |
+| Prototype | 187 | 209 | 280 | 165 | 273 | 219 | 199 | 225 |
+| Memento | 345 | 396 | 460 | 381 | 450 | 440 | 450 | 456 |
+| Bridge | 313 | 320 | 645 | 399 | 487 | 490 | 413 | 425 |
+| **Сумма** | **2394** | **2651** | **3934** | **2947** | **3548** | **3454** | **3144** | **3279** |
+| **Сумма / LMX** | 1.000× | 1.107× | 1.643× | 1.231× | 1.482× | 1.443× | 1.313× | 1.370× |
 
 ## 10. State — Состояние
 
 В шаблоне «Состояние» текущее состояние определяет следующее действие объекта.
 
-Поле `current` хранит ссылку на метод. `closed` возвращает 0 и выбирает `opened`. `opened` возвращает 1 и выбирает `closed`. Три последовательных вызова дают 0, 1 и 0. Пример возвращает их сумму.
+Переменная `state` самой `machine` по умолчанию указывает на `closed`. В каждом `demo` создаётся свой автомат `m`. Метод `closed` выбирает `opened` и возвращает 0. Метод `opened` выбирает `closed` и возвращает 1. Три вызова дают 0, 1 и 0.
 
 [Сравнить восемь решений](10_state_comparison.md)
 
 Текущее состояние само выбирает поведение следующего вызова.
 
 ```lmx
-MachineState:
-    @: current := @machine\closed
-
 machine:
-    @: state
     return: int
     closed:
-        state\@\current := @opened
+        node\lmx\state := @opened
         return: 0
     opened:
-        state\@\current := @closed
+        node\lmx\state := @closed
         return: 1
+    lmx: state := @closed
     demo:
-        @: state := (@: current := @machine\closed)
-        int: result := state\current(state)
-        result += state\current(state)
-        result += state\current(state)
+        @: m := (merge(@machine, ()))
+        int: result := m\lmx\state()
+        result += m\lmx\state()
+        result += m\lmx\state()
         return: result
 ```
 **Вызов:** `machine\demo()`. **Ожидаемый результат: 1.**
 
-demo создаёт MachineState с current = closed. Первый вызов возвращает 0 и выбирает opened; второй возвращает 1 и выбирает closed; третий возвращает 0. Вызовы разделены на три оператора, поэтому порядок эффектов не зависит от приоритетов одного арифметического выражения. Сумма равна 1.
+`merge` копирует граф автомата вместе со связями `parent`. Поэтому запись `node\lmx\state` меняет поле того же экземпляра, из которого следующий вызов `m\lmx\state()` снова читает ссылку. Пустые скобки вызывают выбранный метод без аргументов. После третьего вызова у `m` выбран `opened`, а у образца `machine` по-прежнему `closed`.
 
-Это поведенческие состояния в виде callable, без обязательной иерархии классов State. Демонстрация создаёт отдельный MachineState и явно передаёт его каждому состоянию. Метод заменяет state\current, поэтому следующий вызов выбирает новое поведение. Новый demo создаёт новый контекст.
+`import` сохраняет исходные объявления. `copy` переносит адреса из слотов источника. Оба сохраняют исходный `parent` метода. Здесь каждому запуску нужен независимый экземпляр.
 
-**LMX: 273** непробельных символов. [Сравнение на восьми языках](10_state_comparison.md).
+**LMX: 222** непробельных символов. [Сравнение на восьми языках](10_state_comparison.md).
 
 [Refactoring.Guru — State in Python, conceptual example](https://refactoring.guru/design-patterns/state/python/example)
 
@@ -87,17 +84,12 @@ demo создаёт MachineState с current = closed. Первый вызов в
 ```lmx
 chain:
     int: value
-    @: first := @negative
-    @: second := @even
+    @: first := @negative, second := @even
     return: int
     negative:
-        if: value < 0
-            return: 1
-        return: 0
+        return: value < 0
     even:
-        if: value % 2 = 0
-            return: 2
-        return: 0
+        return: 2 * (value % 2 = 0)
     dispatch:
         int: result := first(value)
         if: result
@@ -116,7 +108,7 @@ chain:
 
 Минимальная цепочка ровно из двух настраиваемых обработчиков. Первый принявший запрос завершает обработку; если оба отказываются, результат 0. Произвольная длина цепочки, пустая цепочка и асинхронные обработчики в этот сценарий не входят.
 
-**LMX: 309** непробельных символов. [Сравнение на восьми языках](11_chain_of_responsibility_comparison.md).
+**LMX: 296** непробельных символов. [Сравнение на восьми языках](11_chain_of_responsibility_comparison.md).
 
 [Refactoring.Guru — Chain of Responsibility in Python, conceptual example](https://refactoring.guru/design-patterns/chain-of-responsibility/python/example)
 
@@ -138,17 +130,19 @@ Leaf:
         return: value
 
 Pair:
-    @: left
-    @: right
+    @:
+        left
+        right
     return: int
     total:
         return: left\total() + right\total()
     demo:
-        @: a := derive(@Leaf, (int: value := 2))
-        @: b := derive(@Leaf, (int: value := 3))
-        @: c := derive(@Leaf, (int: value := 5))
-        @: inner := derive(@Pair, (@: left := b; @: right := c))
-        @: tree := derive(@Pair, (@: left := a; @: right := inner))
+        @:
+            a := derive(@Leaf, (int: value := 2))
+            b := derive(@Leaf, (int: value := 3))
+            c := derive(@Leaf, (int: value := 5))
+            inner := derive(@Pair, (@: left := b, right := c))
+            tree := derive(@Pair, (@: left := a, right := inner))
         return: tree\total()
 ```
 `derive(base extension)` является операцией текущего ядра и возвращает тот же собранный результат merge. Основной вариант содержит 296 символов; [процедурный эквивалент в 301 символ](12_composite_comparison.md) сохранён рядом.
@@ -159,7 +153,7 @@ Pair:
 
 Конечное ациклическое бинарное дерево: каждый внутренний узел содержит ровно двух детей, глубина произвольна. LMX merge копирует используемый граф и перенаправляет ссылки; это не разделяемые изменяемые a/b/c. Другие версии используют ссылки или заимствования. Сравнивается построение и чтение без последующих изменений листьев; стоимость копирования и семантика редактирования дерева не приравниваются.
 
-**LMX: 301** непробельных символов. [Сравнение на восьми языках](12_composite_comparison.md).
+**LMX: 311** непробельных символов. [Сравнение на восьми языках](12_composite_comparison.md).
 
 [Refactoring.Guru — Composite in Python, conceptual example](https://refactoring.guru/design-patterns/composite/python/example)
 
@@ -174,17 +168,17 @@ Leaf:
         return: value
 
 Pair:
-    @: left
-    @: right
+    @: left right
     return: int
     total:
         return: left\total() + right\total()
     demo:
-        @: a := (merge(@Leaf, (int: value := 2)))
-        @: b := (merge(@Leaf, (int: value := 3)))
-        @: c := (merge(@Leaf, (int: value := 5)))
-        @: inner := (merge(@Pair, (@: left := b; @: right := c)))
-        @: tree := (merge(@Pair, (@: left := a; @: right := inner)))
+        @:
+            a := (merge(@Leaf, (int: value := 2)))
+            b := (merge(@Leaf, (int: value := 3)))
+            c := (merge(@Leaf, (int: value := 5)))
+            inner := (merge(@Pair, (@: left := b, right := c)))
+            tree := (merge(@Pair, (@: left := a, right := inner)))
         return: tree\total()
 ```
 ## 13. Proxy — контроль перед обращением к службе
@@ -206,13 +200,13 @@ requests:
     proxy:
         if: value < 0
             return: 0
-        return: real(value)
+        return: real()
     demo:
         @: request := @proxy
-        int: denied := request(-3)
-        int: allowed := request(7)
+        int: total := request(-3)
+        total += request(7)
         request := @real
-        return: denied + allowed + request(-3)
+        return: total + request(-3)
 ```
 **Вызов:** `requests\demo()`. **Ожидаемый результат: 8.**
 
@@ -220,7 +214,7 @@ request(-3) через proxy возвращает 0, не вызывая real. r
 
 Это минимальный защитный прокси с фиксированной службой и числовым правилом допуска. Различаются отказ и делегирование; полноценная авторизация, кэш и общий конструктор прокси в сценарий не входят. Политика задана самим примером, а не языком.
 
-**LMX: 198** непробельных символов. [Сравнение на восьми языках](13_proxy_comparison.md).
+**LMX: 183** непробельных символов. [Сравнение на восьми языках](13_proxy_comparison.md).
 
 [Refactoring.Guru — Proxy in Python, conceptual example](https://refactoring.guru/design-patterns/proxy/python/example)
 
@@ -228,7 +222,7 @@ request(-3) через proxy возвращает 0, не вызывая real. r
 
 Фасад объединяет несколько связанных операций за одним вызовом.
 
-Метод `quote` считает стоимость заказа. Три товара по 10 дают 30. Доставка зависит от веса и зоны и стоит 2 × 2 + 1 × 5 = 9. Именованные аргументы `weight` и `zone` передают эти данные методу `fee`.
+Вызов `quote(3 10 2 1)` задаёт четыре входа. У `subtotal()` и `fee()` та же шапка DATA, поэтому при пропуске аргументов они получают значения из активного кадра. Товары стоят 3 × 10 = 30, доставка стоит 2 × 2 + 1 × 5 = 9.
 
 [Сравнить восемь решений](14_facade_comparison.md)
 
@@ -236,17 +230,18 @@ request(-3) через proxy возвращает 0, не вызывая real. r
 
 ```lmx
 checkout:
-    int: quantity
-    int: price
-    int: weight
-    int: zone
+    int:
+        quantity
+        price
+        weight
+        zone
     return: int
     subtotal:
         return: quantity * price
     fee:
         return: weight * 2 + zone * 5
     quote:
-        return: subtotal(quantity price) + fee(weight := weight, zone := zone)
+        return: subtotal() + fee()
     demo:
         return: quote(3 10 2 1)
 ```
@@ -256,7 +251,7 @@ quote(3 10 2 1) получает subtotal = 30 и fee = 9, затем возвр
 
 Фасад координирует две самостоятельно вызываемые операции расчёта товаров и доставки. Им не нужны отдельные namespace или классы, чтобы оставаться отдельными операциями: как и в Python, они собраны в одну группу. Оплаты, складских транзакций и правил округления в задаче нет.
 
-**LMX: 205** непробельных символов. [Сравнение на восьми языках](14_facade_comparison.md).
+**LMX: 155** непробельных символов. [Сравнение на восьми языках](14_facade_comparison.md).
 
 [Refactoring.Guru — Facade in Python, conceptual example](https://refactoring.guru/design-patterns/facade/python/example)
 
@@ -272,8 +267,9 @@ quote(3 10 2 1) получает subtotal = 30 и fee = 9, затем возвр
 
 ```lmx
 Rectangle:
-    int: width := 0
-    int: height := 0
+    int:
+        width := 0
+        height := 0
     return: int
     area:
         return: width * height
@@ -281,9 +277,9 @@ Rectangle:
         int: value
         return: Rectangle
         set_width:
-            node\int\width := value
+            Rectangle\int\width := value
         set_height:
-            node\int\height := value
+            Rectangle\int\height := value
         finish:
             return: (merge(@Rectangle, ()))
     ---
@@ -302,7 +298,7 @@ Rectangle:
 
 Один вид продукта, два шага, повторное использование builder и независимость результатов. Отдельный Director и семейство разных представлений не входят в пример. Размеры — обычные int; проверка геометрических ограничений не добавлена ни в одном языке.
 
-**LMX: 360** непробельных символов. [Сравнение на восьми языках](15_builder_comparison.md).
+**LMX: 382** непробельных символов. [Сравнение на восьми языках](15_builder_comparison.md).
 
 [Refactoring.Guru — Builder](https://refactoring.guru/design-patterns/builder) · [Refactoring.Guru — Builder in Python](https://refactoring.guru/design-patterns/builder/python/example)
 
@@ -319,15 +315,17 @@ Rectangle:
 <!-- counted-lmx: primary -->
 ```lmx
 Point:
-    int: x := 3
-    int: y := 4
+    int:
+        x := 3
+        y := 4
     return: int
     score:
         return: x * 10 + y
     demo:
         throws: ReceiverParent
-        @: original := bindFields(@Point\score, (int: x := 7))
-        @: replica := bindFields(original, (int: y := 9))
+        @:
+            original := bindFields(@Point\score, (int: x := 7))
+            replica := bindFields(original, (int: y := 9))
         return: original() + replica()
 ```
 **Вызов:** `Point\demo()`. **Ожидаемый результат: 153.**
@@ -338,7 +336,7 @@ DATA `original` содержит (7,4), DATA `replica` — (7,9). `original()` �
 
 Клонируется один конкретный тип с двумя скалярными полями. Пример не сравнивает глубокое копирование вложенных изменяемых объектов, внешних ресурсов или произвольной иерархии подтипов. copy имеет более общий графовый контракт; здесь проверяется лишь общий для всех программ сценарий.
 
-**LMX: 181** непробельных символов. [Сравнение на восьми языках](16_prototype_comparison.md).
+**LMX: 187** непробельных символов. [Сравнение на восьми языках](16_prototype_comparison.md).
 
 [Refactoring.Guru — Prototype](https://refactoring.guru/design-patterns/prototype) · [Refactoring.Guru — Prototype in Python](https://refactoring.guru/design-patterns/prototype/python/example)
 
@@ -347,8 +345,7 @@ DATA `original` содержит (7,4), DATA `replica` — (7,9). `original()` �
 <!-- uncounted-lmx: procedural -->
 ```lmx
 Point:
-    int: x := 3
-    int: y := 4
+    int: x := 3, y := 4
     return: int
     score:
         return: x * 10 + y
@@ -375,8 +372,9 @@ Point:
 
 ```lmx
 Editor:
-    int: value
-    int: state := 0
+    int:
+        value
+        state := 0
     return: int
     set:
         node\int\state := value
@@ -388,7 +386,7 @@ Editor:
         save:
             return: (merge(@Editor, ()))
         restore:
-            node\int\state := snapshot\int\state
+            Editor\int\state := snapshot\int\state
     ---
     demo:
         set(5)
@@ -396,9 +394,9 @@ Editor:
         set(9)
         @: second := history\save()
         set(13)
-        history\restore(snapshot := first)
+        history\restore(first)
         int: low := read()
-        history\restore(snapshot := second)
+        history\restore(second)
         return: low * 10 + read()
 ```
 **Вызов:** `Editor\demo()`. **Ожидаемый результат: 59.**
@@ -407,7 +405,7 @@ Editor:
 
 Это минимальный Memento с договором использования API: хранитель не читает и не изменяет внутренности снимка. Защита от намеренного доступа, неизменяемость снимка, проверка владельца и ограничение истории не заявляются ни в одном варианте. Состояние состоит из одного числа; внешние ресурсы не копируются.
 
-**LMX: 343** непробельных символов. [Сравнение на восьми языках](17_memento_comparison.md).
+**LMX: 345** непробельных символов. [Сравнение на восьми языках](17_memento_comparison.md).
 
 [Refactoring.Guru — Memento](https://refactoring.guru/design-patterns/memento) · [Refactoring.Guru — Memento in Python](https://refactoring.guru/design-patterns/memento/python/example)
 
@@ -433,11 +431,10 @@ bridge:
     basic:
         return: output(level)
     boost:
-        level += 1
-        return: output(level)
+        return: output(level + 1)
     demo:
         @: control := @basic
-        @: output := @radio
+        output := @radio
         int: total := control(4 output)
         output := @speaker
         total += control(4 output)
@@ -452,6 +449,6 @@ bridge:
 
 Это функциональная запись Bridge: независимые семейства абстракций и реализаций выражены функциями, а не обязательными иерархиями классов. Обе оси показаны в demo; пример не сводится к единственной функции с одной заменяемой стратегией. Возвращаемые числа моделируют действие устройства, реальных драйверов здесь нет.
 
-**LMX: 315** непробельных символов. [Сравнение на восьми языках](18_bridge_comparison.md).
+**LMX: 313** непробельных символов. [Сравнение на восьми языках](18_bridge_comparison.md).
 
 [Refactoring.Guru — Bridge in Python, conceptual example](https://refactoring.guru/design-patterns/bridge/python/example)

@@ -32,8 +32,7 @@ Client:
     @: locator := @Locator
     return: int
     demo:
-        @: service := locator\resolve(key := 1)
-        return: service()
+        return: locator\resolve(1)()
 ```
 
 Call `Client\demo()`. Locator is a user-defined Structure explicitly accessible through DATA. It does not create a built-in process-global namespace.
@@ -83,7 +82,7 @@ Unlike DI, the client requests the specific service inside its own logic. All im
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 224 | 19 |
+| LMX | 205 | 18 |
 | Java | 238 | 8 |
 | Python | 151 | 7 |
 

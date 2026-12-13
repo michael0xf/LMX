@@ -1,3 +1,4 @@
-int: status crypto\mbedtls\mbedtls_version_check_feature(feature)
-int: present status = 0
-int: checkUnavailable status = -2
+int:
+    status := crypto\mbedtls\mbedtls_version_check_feature(feature)
+    present := status = 0
+    checkUnavailable := status = -2

@@ -293,8 +293,7 @@ A genuine LMX integration call is:
 
 ```lmx
 PreparedMatrixPower:
-    @: context
-    @: matrix
+    @: context matrix
     int: exponent
     return: @
     run:

@@ -3,9 +3,7 @@
 
 C99SignatureData_databases_mongo_c_driver:
     d_005ae2af301495fca113:
-        @BridgeAbi\Pointer: arg_parts
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_parts arg_iter arg_error
         return: _Bool
     d_00b2795cc2419f7a73e3:
         @BridgeAbi\Pointer: arg_params
@@ -24,76 +22,55 @@ C99SignatureData_databases_mongo_c_driver:
     d_012a14d8e6e372caef9d:
         @BridgeAbi\Pointer: arg_bson
         @BridgeAbi\NativeValue: arg_flags
-        @BridgeAbi\Pointer: arg_offset
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_offset arg_error
         return: _Bool
     d_01747967a0ca02cf1ded:
-        @BridgeAbi\Pointer: arg_parts
-        @BridgeAbi\Pointer: arg_server_stream
+        @BridgeAbi\Pointer: arg_parts arg_server_stream
         return: _Bool
     d_01999e16505fcb9dc8ea:
         @BridgeAbi\Pointer: arg_topology
     d_01a5eb02698339d5c9f1:
-        @BridgeAbi\Pointer: arg_uri
-        @BridgeAbi\Pointer: arg_topology_id
-        @BridgeAbi\Pointer: arg_log_and_monitor
-        @BridgeAbi\Callback: arg_setup_err_cb
-        @BridgeAbi\Callback: arg_cb
+        @BridgeAbi\Pointer: arg_uri arg_topology_id arg_log_and_monitor
+        @BridgeAbi\Callback: arg_setup_err_cb arg_cb
         @BridgeAbi\Pointer: arg_data
         i64: arg_connect_timeout_msec
         return: @BridgeAbi\Pointer
     d_01f01e359c34b22f63ac:
-        @BridgeAbi\Pointer: arg_env
-        @BridgeAbi\Pointer: arg_token_resource
+        @BridgeAbi\Pointer: arg_env arg_token_resource
         return: @BridgeAbi\Pointer
     d_024c0dfdb71c9ca11143:
-        @BridgeAbi\Pointer: arg_buffer
-        @BridgeAbi\Pointer: arg_stream
+        @BridgeAbi\Pointer: arg_buffer arg_stream
         @BridgeAbi\NativeValue: arg_size
         i64: arg_timeout_msec
         return: @BridgeAbi\NativeValue
     d_02ef909dfe3c19a46750:
-        @BridgeAbi\Pointer: arg_instance
-        @BridgeAbi\Pointer: arg_opts
+        @BridgeAbi\Pointer: arg_instance arg_opts
     d_03340f42f5029e4bd6a5:
-        @BridgeAbi\Pointer: arg_str
-        @BridgeAbi\Pointer: arg_suffix
+        @BridgeAbi\Pointer: arg_str arg_suffix
         return: _Bool
     d_03484aa9514718153125:
-        @BridgeAbi\Pointer: arg_sasl
-        @BridgeAbi\Pointer: arg_service_host
+        @BridgeAbi\Pointer: arg_sasl arg_service_host
     d_03943e441df436ad3fa3:
-        @BridgeAbi\Pointer: arg_command
-        @BridgeAbi\Pointer: arg_selector
-        @BridgeAbi\Pointer: arg_update
-        @BridgeAbi\Pointer: arg_cmd_opts
-        @BridgeAbi\Pointer: arg_opts
+        @BridgeAbi\Pointer: arg_command arg_selector arg_update arg_cmd_opts arg_opts
         i64: arg_operation_id
     d_040d90592d71112cddbb:
-        @BridgeAbi\Pointer: arg_uri
-        @BridgeAbi\Pointer: arg_hello
+        @BridgeAbi\Pointer: arg_uri arg_hello
     d_041c2040ca5f734401a1:
         @BridgeAbi\NativeValue: arg_cf
     d_049f71c788c7bb34abba:
         _Bool: arg_cmd_ret
-        @BridgeAbi\Pointer: arg_cmd_err
-        @BridgeAbi\Pointer: arg_reply
-        @BridgeAbi\Pointer: arg_sd
+        @BridgeAbi\Pointer: arg_cmd_err arg_reply arg_sd
     d_057ced3151304df6e33a:
         @BridgeAbi\Pointer: arg_command
     d_058d643895a3709b9234:
-        @BridgeAbi\Pointer: arg_user_data
-        @BridgeAbi\Pointer: arg_deprioritized_servers
-        @BridgeAbi\Pointer: arg_reply
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_user_data arg_deprioritized_servers arg_reply arg_error
         return: @BridgeAbi\Pointer
     d_05ab68e910fc2662bfe8:
         @BridgeAbi\Pointer: arg_cache
         @BridgeAbi\Callback: arg_usleep_fn
         @BridgeAbi\Pointer: arg_usleep_data
     d_06117177f9e3cd80f82f:
-        @BridgeAbi\Pointer: arg_pool
-        @BridgeAbi\Pointer: arg_item
+        @BridgeAbi\Pointer: arg_pool arg_item
     d_0616a3e4eebc368e3e88:
         @BridgeAbi\Pointer: arg_set
         u32: arg_id
@@ -103,15 +80,12 @@ C99SignatureData_databases_mongo_c_driver:
     d_06a9f9246b92888e4129:
         @BridgeAbi\Pointer: arg_gm
     d_07237c4d43f384a69bea:
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_data arg_user_data
     d_07ab1e9b7e76fd46820f:
-        @BridgeAbi\Pointer: arg_domain
-        @BridgeAbi\Pointer: arg__iov
+        @BridgeAbi\Pointer: arg_domain arg__iov
         @BridgeAbi\NativeValue: arg__iovcnt
     d_07f9863e90b114b73209:
-        @BridgeAbi\Pointer: arg_queue
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_queue arg_data
     d_080e648ba67d7a98fd80:
         i64: arg_usec
         @BridgeAbi\Pointer: arg_user_data
@@ -124,41 +98,26 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_td
         return: i32
     d_09482dc6327224e4cab8:
-        @BridgeAbi\Pointer: arg_topology
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_topology arg_error
     d_097f3d8a8fef5f1de900:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_value
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_iter arg_value arg_error
         return: _Bool
     d_09b43ac4aa0a666ddb95:
-        @BridgeAbi\Pointer: arg_uri
-        @BridgeAbi\Pointer: arg_creds
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_uri arg_creds arg_error
         return: _Bool
     d_0a54ccbc7fa59d004af9:
-        @BridgeAbi\Pointer: arg_topology
-        @BridgeAbi\Pointer: arg_cmd
+        @BridgeAbi\Pointer: arg_topology arg_cmd
         return: _Bool
     d_0a9392ac529593d035c9:
-        @BridgeAbi\Pointer: arg_list
-        @BridgeAbi\Pointer: arg_new_host
+        @BridgeAbi\Pointer: arg_list arg_new_host
     d_0c0bd35e2fa7b07f7232:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_flags
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_iter arg_flags arg_error
         return: _Bool
     d_0c4520ed6f823cd3505e:
         @BridgeAbi\Pointer: arg_input
         return: @BridgeAbi\Pointer
     d_0cadc4a19a2ac10dadee:
-        @BridgeAbi\Pointer: arg_cluster
-        @BridgeAbi\Pointer: arg_stream
-        @BridgeAbi\Pointer: arg_conn_cache
-        @BridgeAbi\Pointer: arg_sd
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_cluster arg_stream arg_conn_cache arg_sd arg_error
         return: _Bool
     d_0cc0ddd48fecd0425843:
         @BridgeAbi\Pointer: arg_topology
@@ -166,15 +125,13 @@ C99SignatureData_databases_mongo_c_driver:
     d_0cfa20bfa2c53ae5b266:
         @BridgeAbi\Pointer: arg_params
     d_0dd55eb2d96131cbacef:
-        @BridgeAbi\Pointer: arg_buffer
-        @BridgeAbi\Pointer: arg_stream
+        @BridgeAbi\Pointer: arg_buffer arg_stream
         @BridgeAbi\NativeValue: arg_min_bytes
         i64: arg_timeout_msec
         @BridgeAbi\Pointer: arg_error
         return: @BridgeAbi\NativeValue
     d_0ebfe04bcb645c4169f7:
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_key
+        @BridgeAbi\Pointer: arg_iter arg_key
         _Bool: arg_v_bool
         @BridgeAbi\Pointer: arg_data
         return: _Bool
@@ -182,9 +139,7 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\NativeValue: arg_ptr
         return: int
     d_0f3c7c3fbeca90e0db1c:
-        @BridgeAbi\Pointer: arg_command
-        @BridgeAbi\Pointer: arg_document
-        @BridgeAbi\Pointer: arg_cmd_opts
+        @BridgeAbi\Pointer: arg_command arg_document arg_cmd_opts
         i64: arg_operation_id
     d_0f4403a62c5dba08089e:
         @BridgeAbi\Pointer: arg_collection
@@ -192,77 +147,55 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_error
         return: _Bool
     d_0f46e4c29a258e3538f9:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_mongoc_update_many_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_mongoc_update_many_opts arg_error
         return: _Bool
     d_0fcaf869990a4246894b:
-        @BridgeAbi\Pointer: arg_cursor
-        @BridgeAbi\Pointer: arg_filter
-        @BridgeAbi\Pointer: arg_command
+        @BridgeAbi\Pointer: arg_cursor arg_filter arg_command
     d_0fecf8728022002cad34:
         @BridgeAbi\Pointer: arg_server
         i64: arg_rtt_msec
     d_0ffbd51c55b552abfba9:
         return: u64
     d_10415ace27c285581711:
-        @BridgeAbi\Pointer: arg_uri
-        @BridgeAbi\Pointer: arg_host
+        @BridgeAbi\Pointer: arg_uri arg_host
         u16: arg_port
         @BridgeAbi\Pointer: arg_error
         return: _Bool
     d_10b6e35bf1a92b6ce5eb:
         @BridgeAbi\Pointer: arg_streams
-        @BridgeAbi\NativeValue: arg_nstreams
-        @BridgeAbi\NativeValue: arg_until
+        @BridgeAbi\NativeValue: arg_nstreams arg_until
         return: @BridgeAbi\NativeValue
     d_12d20d59ccd528283d65:
-        @BridgeAbi\Pointer: arg_bson
-        @BridgeAbi\Pointer: arg_key
+        @BridgeAbi\Pointer: arg_bson arg_key
         _Bool: arg_default_value
         return: _Bool
     d_12db19900306cd5842b7:
-        @BridgeAbi\Pointer: arg_entry
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_entry arg_user_data
     d_12f216990537d5dc3fba:
-        @BridgeAbi\NativeValue: arg_element_type
-        @BridgeAbi\NativeValue: arg_element_size
+        @BridgeAbi\NativeValue: arg_element_type arg_element_size
         return: @BridgeAbi\NativeValue
     d_14663eb5c6b9ff709f62:
         @BridgeAbi\Pointer: arg_server_monitor
         return: _Bool
     d_14ef101432e1fe66e3fc:
-        @BridgeAbi\Pointer: arg_cmd
-        @BridgeAbi\Pointer: arg_mechanism
-        @BridgeAbi\Pointer: arg_buf
+        @BridgeAbi\Pointer: arg_cmd arg_mechanism arg_buf
         u32: arg_buflen
     d_15c8d7d9045a3b9ca8b7:
-        @BridgeAbi\Pointer: arg_cluster
-        @BridgeAbi\Pointer: arg_log_context
-        @BridgeAbi\Pointer: arg_cs
-        @BridgeAbi\Pointer: arg_ds
-        @BridgeAbi\Pointer: arg_reply
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_cluster arg_log_context arg_cs arg_ds arg_reply arg_error
         return: @BridgeAbi\Pointer
     d_15e1419146deb757257f:
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_key
+        @BridgeAbi\Pointer: arg_iter arg_key
         i32: arg_v_int32
         @BridgeAbi\Pointer: arg_data
         return: _Bool
     d_16d33c4c81c34989ca34:
         @BridgeAbi\Pointer: arg_description
         @BridgeAbi\NativeValue: arg_optype
-        @BridgeAbi\Pointer: arg_read_pref
-        @BridgeAbi\Pointer: arg_must_use_primary
-        @BridgeAbi\Pointer: arg_ds
+        @BridgeAbi\Pointer: arg_read_pref arg_must_use_primary arg_ds
         i64: arg_local_threshold_ms
         return: @BridgeAbi\Pointer
     d_16e7833cc3e6a277ff70:
-        @BridgeAbi\Pointer: arg_instance
-        @BridgeAbi\Pointer: arg_callbacks
-        @BridgeAbi\Pointer: arg_context
+        @BridgeAbi\Pointer: arg_instance arg_callbacks arg_context
     d_1721bdb7246f8567ffbc:
         @BridgeAbi\Pointer: arg_pool
         return: int
@@ -270,8 +203,7 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_instance
     d_1796ffce178ffc483d1b:
         u32: arg_id
-        @BridgeAbi\Pointer: arg_item
-        @BridgeAbi\Pointer: arg_ctx
+        @BridgeAbi\Pointer: arg_item arg_ctx
         return: _Bool
     d_17cf2a442d9b132f6770:
         @BridgeAbi\Pointer: arg_cursor
@@ -280,44 +212,27 @@ C99SignatureData_databases_mongo_c_driver:
     d_18612abe3171346883bc:
         @BridgeAbi\Pointer: arg_topology
         @BridgeAbi\NativeValue: arg_optype
-        @BridgeAbi\Pointer: arg_log_context
-        @BridgeAbi\Pointer: arg_read_prefs
-        @BridgeAbi\Pointer: arg_must_use_primary
-        @BridgeAbi\Pointer: arg_ds
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_log_context arg_read_prefs arg_must_use_primary arg_ds arg_error
         return: u32
     d_188d8b0788cc8666979e:
-        @BridgeAbi\NativeValue: arg_alignment
-        @BridgeAbi\NativeValue: arg_num_bytes
+        @BridgeAbi\NativeValue: arg_alignment arg_num_bytes
         return: @BridgeAbi\Pointer
     d_18a38236f201a0c5f7e0:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_timestamp
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_iter arg_timestamp arg_error
         return: _Bool
     d_18d0d6d9edcbba3d4a75:
-        @BridgeAbi\Pointer: arg_sd
-        @BridgeAbi\Pointer: arg_service_id
+        @BridgeAbi\Pointer: arg_sd arg_service_id
         return: @BridgeAbi\NativeValue
     d_190bada394275eff9abe:
         @BridgeAbi\Pointer: arg_crl_file
         return: @BridgeAbi\NativeValue
     d_19c2c9a268163181a431:
-        @BridgeAbi\Pointer: arg_phosts
-        @BridgeAbi\Pointer: arg_host
+        @BridgeAbi\Pointer: arg_phosts arg_host
         u16: arg_port
     d_1a09f551784864ea3a44:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_ns
-        @BridgeAbi\Pointer: arg_db
+        @BridgeAbi\Pointer: arg_client arg_ns arg_db
         @BridgeAbi\NativeValue: arg_flags
-        @BridgeAbi\Pointer: arg_pipeline
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_user_rp
-        @BridgeAbi\Pointer: arg_default_rp
-        @BridgeAbi\Pointer: arg_default_rc
-        @BridgeAbi\Pointer: arg_default_wc
+        @BridgeAbi\Pointer: arg_pipeline arg_opts arg_user_rp arg_default_rp arg_default_rc arg_default_wc
         return: @BridgeAbi\Pointer
     d_1a24b01d3b91a97e12b3:
         @BridgeAbi\Pointer: arg_stream
@@ -328,8 +243,7 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\NativeValue: arg_compressor
         return: _Bool
     d_1bfa3ea63aa26103b188:
-        @BridgeAbi\Pointer: arg_crypto
-        @BridgeAbi\Pointer: arg_key
+        @BridgeAbi\Pointer: arg_crypto arg_key
         int: arg_key_len
         @BridgeAbi\Pointer: arg_data
         int: arg_data_len
@@ -344,31 +258,20 @@ C99SignatureData_databases_mongo_c_driver:
         u32: arg_id
         return: @BridgeAbi\Pointer
     d_1d1ccaa3a55b01ef05e3:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_command
-        @BridgeAbi\Pointer: arg_collection
+        @BridgeAbi\Pointer: arg_doc arg_command arg_collection
     d_1d688ac5ddf21892e990:
-        @BridgeAbi\Pointer: arg_source
-        @BridgeAbi\Pointer: arg_ctx
+        @BridgeAbi\Pointer: arg_source arg_ctx
     d_1dcf9e0c9b4901d0892f:
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_key
-        @BridgeAbi\Pointer: arg_v_decimal128
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_iter arg_key arg_v_decimal128 arg_data
         return: _Bool
     d_1dd55e8417e1f9a73c12:
         @BridgeAbi\Pointer: arg_stream
         return: int
     d_1df4c3d12fda06509684:
-        @BridgeAbi\Pointer: arg_b
-        @BridgeAbi\Pointer: arg_str
+        @BridgeAbi\Pointer: arg_b arg_str
         return: int
     d_1f28ab6ac325722c252d:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_cmd
-        @BridgeAbi\Pointer: arg_encrypted_cmd
-        @BridgeAbi\Pointer: arg_encrypted
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_cmd arg_encrypted_cmd arg_encrypted arg_error
         return: _Bool
     d_1f5bdb4ab7daefc8d0b5:
         @BridgeAbi\Pointer: arg_acmd
@@ -383,52 +286,32 @@ C99SignatureData_databases_mongo_c_driver:
     d_1f7b60bff9d393fe614a:
         @BridgeAbi\Pointer: arg_mongoc_bulk_remove_one_opts
     d_1fb43afef87473852181:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_bdv
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_iter arg_bdv arg_error
         return: _Bool
     d_1fed86218a1dc506b11e:
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_key
+        @BridgeAbi\Pointer: arg_iter arg_key
         @BridgeAbi\NativeValue: arg_v_symbol_len
-        @BridgeAbi\Pointer: arg_v_symbol
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_v_symbol arg_data
         return: _Bool
     d_1fee188bbb8b4c3b29af:
-        @BridgeAbi\Pointer: arg_topology
-        @BridgeAbi\Pointer: arg_log_and_monitor
-        @BridgeAbi\Pointer: arg_server
-        @BridgeAbi\Pointer: arg_id
+        @BridgeAbi\Pointer: arg_topology arg_log_and_monitor arg_server arg_id
         return: _Bool
     d_1ff4f892b4fa6b85520b:
-        @BridgeAbi\Pointer: arg_topology
-        @BridgeAbi\Pointer: arg_server_session
+        @BridgeAbi\Pointer: arg_topology arg_server_session
     d_206223a4a03da2ed78a7:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_mongoc_gridfs_bucket_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_mongoc_gridfs_bucket_opts arg_error
         return: _Bool
     d_2066755543b97d5e936e:
-        @BridgeAbi\Pointer: arg_sasl
-        @BridgeAbi\Pointer: arg_cluster
-        @BridgeAbi\Pointer: arg_stream
-        @BridgeAbi\Pointer: arg_hostname
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_sasl arg_cluster arg_stream arg_hostname arg_error
         return: _Bool
     d_207622615030d431efc3:
-        @BridgeAbi\Pointer: arg_db
-        @BridgeAbi\Pointer: arg_pipeline
-        @BridgeAbi\Pointer: arg_opts
+        @BridgeAbi\Pointer: arg_db arg_pipeline arg_opts
         return: @BridgeAbi\Pointer
     d_20766cd89ed0bbde7fb9:
         @BridgeAbi\Pointer: arg_pool
         return: @BridgeAbi\Pointer
     d_215b54eacc2d2844f412:
-        @BridgeAbi\Pointer: arg_paths
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_version
+        @BridgeAbi\Pointer: arg_paths arg_name arg_version
     d_21688b025bf4ca89c61a:
         @BridgeAbi\Pointer: arg_src
         return: @BridgeAbi\Pointer
@@ -446,66 +329,41 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_error
         return: _Bool
     d_2460a5657700a7792664:
-        @BridgeAbi\Pointer: arg_cluster
-        @BridgeAbi\Pointer: arg_cmd
+        @BridgeAbi\Pointer: arg_cluster arg_cmd
         _Bool: arg_is_retryable_write
-        @BridgeAbi\Pointer: arg_retry_server_stream
-        @BridgeAbi\Pointer: arg_reply
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_retry_server_stream arg_reply arg_error
         return: _Bool
     d_249e0f558f9c5dab5ccd:
         @BridgeAbi\Pointer: arg_src
     d_24b7488432e6eca5da70:
-        @BridgeAbi\Pointer: arg_uri
-        @BridgeAbi\Pointer: arg_cmd
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_uri arg_cmd arg_error
         return: _Bool
     d_257765531e685933e99f:
-        @BridgeAbi\Pointer: arg_cursor
-        @BridgeAbi\Pointer: arg_db
+        @BridgeAbi\Pointer: arg_cursor arg_db
         return: _Bool
     d_25c434e8b66b85a24f36:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_db
-        @BridgeAbi\Pointer: arg_collection
-        @BridgeAbi\Pointer: arg_read_prefs
-        @BridgeAbi\Pointer: arg_read_concern
-        @BridgeAbi\Pointer: arg_write_concern
+        @BridgeAbi\Pointer: arg_client arg_db arg_collection arg_read_prefs arg_read_concern arg_write_concern
         return: @BridgeAbi\Pointer
     d_263fc3af113da098b640:
         @BridgeAbi\Pointer: arg_rpc
-        i32: arg_compressor_id
-        i32: arg_compression_level
-        @BridgeAbi\Pointer: arg_compressed_data
-        @BridgeAbi\Pointer: arg_compressed_data_len
-        @BridgeAbi\Pointer: arg_error
+        i32: arg_compressor_id arg_compression_level
+        @BridgeAbi\Pointer: arg_compressed_data arg_compressed_data_len arg_error
         return: _Bool
     d_2685a9473b2d2e150602:
-        @BridgeAbi\Pointer: arg_buffer
-        @BridgeAbi\Pointer: arg_buf
+        @BridgeAbi\Pointer: arg_buffer arg_buf
         @BridgeAbi\NativeValue: arg_buflen
         @BridgeAbi\Callback: arg_realloc_func
         @BridgeAbi\Pointer: arg_realloc_data
     d_271c578a312ead089565:
-        @BridgeAbi\Pointer: arg_id
-        @BridgeAbi\Pointer: arg_cert_status
-        @BridgeAbi\Pointer: arg_reason
-        @BridgeAbi\Pointer: arg_this_update
-        @BridgeAbi\Pointer: arg_next_update
+        @BridgeAbi\Pointer: arg_id arg_cert_status arg_reason arg_this_update arg_next_update
         return: _Bool
     d_28746e6093cd7fd0b158:
-        @BridgeAbi\Pointer: arg_cluster
-        @BridgeAbi\Pointer: arg_uri
-        @BridgeAbi\Pointer: arg_client
+        @BridgeAbi\Pointer: arg_cluster arg_uri arg_client
     d_28aaa0102a71fb044ecc:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_flag
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_iter arg_flag arg_error
         return: _Bool
     d_28ca8930565593f08c45:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_userdata
+        @BridgeAbi\Pointer: arg_self arg_userdata
         return: int
     d_28fbd1f033d1c1afd3a2:
         @BridgeAbi\Pointer: arg_ns
@@ -516,30 +374,24 @@ C99SignatureData_databases_mongo_c_driver:
     d_29fb8334de2dfe2c2988:
         @BridgeAbi\Pointer: arg_timeout
     d_2af91488c2a947cb623a:
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_node arg_error
     d_2afbcfdcd17951820749:
         @BridgeAbi\Pointer: arg_file
         int: arg_line
-        @BridgeAbi\Pointer: arg_func
-        @BridgeAbi\Pointer: arg_test
+        @BridgeAbi\Pointer: arg_func arg_test
         return: @BridgeAbi\NativeValue
     d_2afd34724046d0944245:
-        @BridgeAbi\NativeValue: arg_major_version
-        @BridgeAbi\NativeValue: arg_minor_version
-        @BridgeAbi\NativeValue: arg_build_number
+        @BridgeAbi\NativeValue: arg_major_version arg_minor_version arg_build_number
         _Bool: arg_strictly_equal
         return: _Bool
     d_2b3307642496adf311ce:
-        @BridgeAbi\Pointer: arg_ds
-        @BridgeAbi\Pointer: arg_sd
+        @BridgeAbi\Pointer: arg_ds arg_sd
         return: _Bool
     d_2b57ec4511a657610020:
         @BridgeAbi\Pointer: arg_opt
         return: @BridgeAbi\NativeValue
     d_2c42ab7c2cd0a8d08f59:
-        u32: arg_min
-        u32: arg_max
+        u32: arg_min arg_max
         @BridgeAbi\Callback: arg_rand
         return: u32
     d_2db50c5a97bbaa1f99c3:
@@ -549,13 +401,7 @@ C99SignatureData_databases_mongo_c_driver:
     d_2e033445eadc083a09ee:
         @BridgeAbi\Pointer: arg_handle
     d_2e03f7d0513c2413ad87:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_db_and_coll
-        @BridgeAbi\Pointer: arg_filter
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_user_prefs
-        @BridgeAbi\Pointer: arg_default_prefs
-        @BridgeAbi\Pointer: arg_read_concern
+        @BridgeAbi\Pointer: arg_client arg_db_and_coll arg_filter arg_opts arg_user_prefs arg_default_prefs arg_read_concern
         return: @BridgeAbi\Pointer
     d_2e28e3af9c587feebbaf:
         @BridgeAbi\Pointer: arg_sd
@@ -564,17 +410,13 @@ C99SignatureData_databases_mongo_c_driver:
         i64: arg_timeout_ms
         return: _Bool
     d_2eb1680122690d328aa3:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_server_session
-        @BridgeAbi\Pointer: arg_opts
+        @BridgeAbi\Pointer: arg_client arg_server_session arg_opts
         u32: arg_client_session_id
         return: @BridgeAbi\Pointer
     d_2ee125df5a1495b9b61a:
-        @BridgeAbi\Pointer: arg_cache
-        @BridgeAbi\Pointer: arg_uri
+        @BridgeAbi\Pointer: arg_cache arg_uri
     d_2ee5d44b55aac3f67d70:
-        @BridgeAbi\Pointer: arg_sasl
-        @BridgeAbi\Pointer: arg_uri
+        @BridgeAbi\Pointer: arg_sasl arg_uri
     d_2f019b1369ce86717cdb:
         @BridgeAbi\Pointer: arg_ts
         _Bool: arg_hello_ok
@@ -584,8 +426,7 @@ C99SignatureData_databases_mongo_c_driver:
         i64: arg_when
         return: _Bool
     d_2fce9ec43a48d3372c68:
-        @BridgeAbi\Pointer: arg_host_list
-        @BridgeAbi\Pointer: arg_host
+        @BridgeAbi\Pointer: arg_host_list arg_host
         return: _Bool
     d_30b12b285e120d395aa1:
         @BridgeAbi\Pointer: arg_array
@@ -594,22 +435,18 @@ C99SignatureData_databases_mongo_c_driver:
         i32: arg_compressor_id
         @BridgeAbi\Pointer: arg_compressed
         @BridgeAbi\NativeValue: arg_compressed_len
-        @BridgeAbi\Pointer: arg_uncompressed
-        @BridgeAbi\Pointer: arg_uncompressed_size
+        @BridgeAbi\Pointer: arg_uncompressed arg_uncompressed_size
         return: _Bool
     d_31e4b6067700e224ce89:
-        @BridgeAbi\Pointer: arg_param
-        @BridgeAbi\Pointer: arg_func
+        @BridgeAbi\Pointer: arg_param arg_func
         return: @BridgeAbi\NativeValue
     d_3252b8d1d8404907c955:
         @BridgeAbi\Pointer: arg_page
         return: u32
     d_32c42229339347adc957:
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_iter arg_data
     d_33043f0d4e25b073ed2b:
-        @BridgeAbi\Pointer: arg_stream
-        @BridgeAbi\Pointer: arg_iov
+        @BridgeAbi\Pointer: arg_stream arg_iov
         @BridgeAbi\NativeValue: arg_iovcnt
         i64: arg_timeout_msec
         @BridgeAbi\Pointer: arg_error
@@ -627,8 +464,7 @@ C99SignatureData_databases_mongo_c_driver:
     d_3433597d9b9dd2b840ae:
         @BridgeAbi\Pointer: arg_mongoc_count_document_opts
     d_34cd6bfcf7327760b79d:
-        @BridgeAbi\Pointer: arg_crypto
-        @BridgeAbi\Pointer: arg_password
+        @BridgeAbi\Pointer: arg_crypto arg_password
         @BridgeAbi\NativeValue: arg_password_len
         @BridgeAbi\Pointer: arg_salt
         @BridgeAbi\NativeValue: arg_salt_len
@@ -637,46 +473,34 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_output
         return: _Bool
     d_35c6af4e957fb2e4897e:
-        @BridgeAbi\Pointer: arg_src
-        @BridgeAbi\Pointer: arg_dst
+        @BridgeAbi\Pointer: arg_src arg_dst
         _Bool: arg_copy_internal
     d_35e4a00b2fe62891fefc:
         @BridgeAbi\Pointer: arg_list
     d_3601ea76389a6c4a5c33:
-        i64: arg_left
-        i64: arg_right
+        i64: arg_left arg_right
         return: @BridgeAbi\NativeValue
     d_369508e59742ebdabf28:
         @BridgeAbi\Pointer: arg_node
         _Bool: arg_failed
     d_36bc808db6b275eda02d:
-        @BridgeAbi\Pointer: arg_ts
-        @BridgeAbi\Pointer: arg_api
+        @BridgeAbi\Pointer: arg_ts arg_api
     d_36c8cbe4bf76b9e1edc2:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_mongoc_delete_one_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_mongoc_delete_one_opts arg_error
         return: _Bool
     d_37ed5f1b1fe6a2f65d3f:
-        @BridgeAbi\Pointer: arg_sd
-        @BridgeAbi\Pointer: arg_bson
+        @BridgeAbi\Pointer: arg_sd arg_bson
         @BridgeAbi\NativeValue: arg_flags
         return: _Bool
     d_3820ea2c35f8a72503bb:
-        @BridgeAbi\Pointer: arg_node_stream
-        @BridgeAbi\Pointer: arg_name
+        @BridgeAbi\Pointer: arg_node_stream arg_name
         @BridgeAbi\NativeValue: arg_namelen
         return: _Bool
     d_38f243881fed32df3aba:
-        @BridgeAbi\Pointer: arg_parts
-        @BridgeAbi\Pointer: arg_rc
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_parts arg_rc arg_error
         return: _Bool
     d_38fce9ede0f55a5f4e44:
-        @BridgeAbi\Pointer: arg_base_stream
-        @BridgeAbi\Pointer: arg_host
-        @BridgeAbi\Pointer: arg_opt
+        @BridgeAbi\Pointer: arg_base_stream arg_host arg_opt
         @BridgeAbi\NativeValue: arg_cred_ptr
         return: @BridgeAbi\Pointer
     d_39169914f4132953105f:
@@ -685,10 +509,7 @@ C99SignatureData_databases_mongo_c_driver:
     d_392af600ba1ab543ae9d:
         @BridgeAbi\Pointer: arg_topology
         @BridgeAbi\NativeValue: arg_optype
-        @BridgeAbi\Pointer: arg_log_context
-        @BridgeAbi\Pointer: arg_read_prefs
-        @BridgeAbi\Pointer: arg_must_use_primary
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_log_context arg_read_prefs arg_must_use_primary arg_error
         return: @BridgeAbi\Pointer
     d_395a0b54a7578da459c5:
         @BridgeAbi\Pointer: arg_mongoc_bulk_remove_many_opts
@@ -701,16 +522,10 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_ctx
         return: @BridgeAbi\Pointer
     d_3a0aa5cea2d738b65e12:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_mongoc_bulk_update_many_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_mongoc_bulk_update_many_opts arg_error
         return: _Bool
     d_3a3f48bd8a795cf8fe3f:
-        @BridgeAbi\Pointer: arg_cursor
-        @BridgeAbi\Pointer: arg_command
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_response
+        @BridgeAbi\Pointer: arg_cursor arg_command arg_opts arg_response
     d_3adab3420a770b1dc0b0:
         @BridgeAbi\Pointer: arg_topology
         i64: arg_val
@@ -719,28 +534,19 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_description
         i64: arg_set_version
     d_3e119112f49a5d132031:
-        @BridgeAbi\Pointer: arg_ssl
-        @BridgeAbi\Pointer: arg_host
+        @BridgeAbi\Pointer: arg_ssl arg_host
         _Bool: arg_allow_invalid_hostname
         return: _Bool
     d_3e3205f1bcb1500fe81d:
         @BridgeAbi\Pointer: arg_op
     d_3e605418afad9ca062e3:
-        @BridgeAbi\Pointer: arg_cursor
-        @BridgeAbi\Pointer: arg_err_prefix
-        @BridgeAbi\Pointer: arg_src
-        @BridgeAbi\Pointer: arg_dst
+        @BridgeAbi\Pointer: arg_cursor arg_err_prefix arg_src arg_dst
         return: _Bool
     d_3e684f79c681eb5ed863:
-        @BridgeAbi\Pointer: arg_src
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_first_include
+        @BridgeAbi\Pointer: arg_src arg_dst arg_first_include
         @BridgeAbi\VaList: arg_args
     d_3efbcb0cb82fb285403f:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_iter arg_doc arg_error
         return: _Bool
     d_3f1d4b034334a2c11b42:
         @BridgeAbi\Pointer: arg_self
@@ -754,14 +560,11 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_sd
         return: @BridgeAbi\Pointer
     d_406209469ab6f5a6260c:
-        @BridgeAbi\Pointer: arg_gm
-        @BridgeAbi\Pointer: arg_key
+        @BridgeAbi\Pointer: arg_gm arg_key
     d_40950c0fa559a5b12c23:
-        @BridgeAbi\Pointer: arg_append
-        @BridgeAbi\Pointer: arg_req
+        @BridgeAbi\Pointer: arg_append arg_req
     d_40d93bc051971556708c:
-        @BridgeAbi\Pointer: arg_topology
-        @BridgeAbi\Pointer: arg_log_and_monitor
+        @BridgeAbi\Pointer: arg_topology arg_log_and_monitor
         u32: arg_server_id
         @BridgeAbi\Pointer: arg_hello_response
         i64: arg_rtt_msec
@@ -773,8 +576,7 @@ C99SignatureData_databases_mongo_c_driver:
     d_41ba79f894646de36347:
         @BridgeAbi\Pointer: arg_str
         i32: arg_len
-        @BridgeAbi\Pointer: arg_out
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_out arg_error
         return: _Bool
     d_42795489d2782c62eaf5:
         @BridgeAbi\Pointer: arg_cmd
@@ -786,8 +588,7 @@ C99SignatureData_databases_mongo_c_driver:
         int: arg_error_api_version
         return: _Bool
     d_43a9c05ce42462c02e32:
-        @BridgeAbi\Pointer: arg_src
-        @BridgeAbi\Pointer: arg_buf
+        @BridgeAbi\Pointer: arg_src arg_buf
     d_43c147a31ba9721250c8:
         @BridgeAbi\Pointer: arg_uri
         return: i32
@@ -798,45 +599,29 @@ C99SignatureData_databases_mongo_c_driver:
     d_45314cfe0bdfda41d4fa:
         @BridgeAbi\Pointer: arg_acmd
     d_4583d892994e7d32c3af:
-        @BridgeAbi\Pointer: arg_timestamp
-        @BridgeAbi\Pointer: arg_bson
-        @BridgeAbi\Pointer: arg_key
+        @BridgeAbi\Pointer: arg_timestamp arg_bson arg_key
     d_45ac6b1cd02ce5430718:
         _Bool: arg_use_ssl
-        @BridgeAbi\Pointer: arg_ssl_opts_void
-        @BridgeAbi\Pointer: arg_uri
-        @BridgeAbi\Pointer: arg_host
-        @BridgeAbi\Pointer: arg_openssl_ctx_void
+        @BridgeAbi\Pointer: arg_ssl_opts_void arg_uri arg_host arg_openssl_ctx_void
         @BridgeAbi\NativeValue: arg_secure_channel_cred_ptr
         @BridgeAbi\Pointer: arg_error
         return: @BridgeAbi\Pointer
     d_4785b9f307bd3b194492:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_db
-        @BridgeAbi\Pointer: arg_prefix
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_db arg_prefix arg_error
         return: @BridgeAbi\Pointer
     d_4874504d362d92a55a7c:
         @BridgeAbi\Pointer: arg_server_stream
         return: i32
     d_4916622c611679526b28:
-        @BridgeAbi\Pointer: arg_domain
-        @BridgeAbi\Pointer: arg__b
+        @BridgeAbi\Pointer: arg_domain arg__b
         @BridgeAbi\NativeValue: arg__l
     d_49a03e5423db349718db:
-        @BridgeAbi\Pointer: arg_ds
-        @BridgeAbi\Pointer: arg_sd
+        @BridgeAbi\Pointer: arg_ds arg_sd
     d_49b5bfc8b9716e348360:
-        @BridgeAbi\Pointer: arg_encryptedFields
-        @BridgeAbi\Pointer: arg_data_collection
-        @BridgeAbi\Pointer: arg_state_collection_suffix
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_encryptedFields arg_data_collection arg_state_collection_suffix arg_error
         return: @BridgeAbi\Pointer
     d_49e928d16df28c814240:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_mongoc_bulk_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_mongoc_bulk_opts arg_error
         return: _Bool
     d_4a57795e418fe4b2f903:
         @BridgeAbi\Pointer: arg_tpl
@@ -850,20 +635,13 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_self
         return: @BridgeAbi\NativeValue
     d_4b79e143ced5fa1f0d13:
-        @BridgeAbi\Pointer: arg_coll
-        @BridgeAbi\Pointer: arg_pipeline
-        @BridgeAbi\Pointer: arg_opts
+        @BridgeAbi\Pointer: arg_coll arg_pipeline arg_opts
         return: @BridgeAbi\Pointer
     d_4b884c86a9586fd87d6a:
-        @BridgeAbi\Pointer: arg_uri
-        @BridgeAbi\Pointer: arg_hosts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_uri arg_hosts arg_error
         return: _Bool
     d_4b999167ef73a96e8f82:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_mongoc_find_and_modify_appended_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_mongoc_find_and_modify_appended_opts arg_error
         return: _Bool
     d_4cc8a70f0cf6194b4088:
         @BridgeAbi\Pointer: arg_ocsp_opt
@@ -877,25 +655,18 @@ C99SignatureData_databases_mongo_c_driver:
         i64: arg_timeout_ms
         return: @BridgeAbi\Pointer
     d_4f19e669c22d4a10919c:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_server_id
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_iter arg_server_id arg_error
         return: _Bool
     d_4f7344026a641482b3e7:
         @BridgeAbi\Pointer: arg_mongoc_read_write_opts
     d_50110334f35d93163f92:
-        @BridgeAbi\Pointer: arg_b
-        @BridgeAbi\Pointer: arg_ptr
+        @BridgeAbi\Pointer: arg_b arg_ptr
     d_50b20cf96e468be32aa3:
-        @BridgeAbi\Pointer: arg_gridfs
-        @BridgeAbi\Pointer: arg_query
+        @BridgeAbi\Pointer: arg_gridfs arg_query
         u32: arg_limit
         return: @BridgeAbi\Pointer
     d_50e8d7cdbe720eec2499:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_userdata
-        @BridgeAbi\Pointer: arg_error_out
+        @BridgeAbi\Pointer: arg_self arg_userdata arg_error_out
     d_50f4325f63b401aff105:
         @BridgeAbi\Pointer: arg_tmp
         return: i64
@@ -905,9 +676,7 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_iter
         return: _Bool
     d_526278a02242c82085ac:
-        @BridgeAbi\Pointer: arg_td
-        @BridgeAbi\Pointer: arg_sd
-        @BridgeAbi\Pointer: arg_stream
+        @BridgeAbi\Pointer: arg_td arg_sd arg_stream
         return: @BridgeAbi\Pointer
     d_52ec94738b571cfba578:
         @BridgeAbi\Pointer: arg_timeout
@@ -915,12 +684,10 @@ C99SignatureData_databases_mongo_c_driver:
     d_531b2b5ed653d4843e41:
         @BridgeAbi\Pointer: arg_event
     d_551baba1d19b4537aab1:
-        @BridgeAbi\Pointer: arg_topology
-        @BridgeAbi\Pointer: arg_sd
+        @BridgeAbi\Pointer: arg_topology arg_sd
         return: _Bool
     d_55320af608d897eba059:
-        @BridgeAbi\Pointer: arg_scram
-        @BridgeAbi\Pointer: arg_user
+        @BridgeAbi\Pointer: arg_scram arg_user
     d_55507ec9f8d199810263:
         i32: arg_compressor_id
         @BridgeAbi\NativeValue: arg_size
@@ -932,8 +699,7 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_uri
         return: _Bool
     d_56c8305657a213a25961:
-        @BridgeAbi\Pointer: arg_b
-        @BridgeAbi\Pointer: arg_buf
+        @BridgeAbi\Pointer: arg_b arg_buf
         int: arg_len
         return: int
     d_57023d8d9cdf2a9a624a:
@@ -946,16 +712,13 @@ C99SignatureData_databases_mongo_c_driver:
     d_57fa5943c89cc2e6d29a:
         @BridgeAbi\Pointer: arg_buffer
     d_58420945f253c70e5bbf:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_error
         return: _Bool
     d_59415f5203f62e2c6db8:
         @BridgeAbi\Pointer: arg_topology
         u32: arg_server_id
     d_5978274c26ba67719873:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_server_session
+        @BridgeAbi\Pointer: arg_client arg_server_session
     d_59cca112ef51d006cc79:
         @BridgeAbi\Pointer: arg_topology
         u32: arg_id
@@ -964,39 +727,22 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_topology
         return: @BridgeAbi\NativeValue
     d_5a20dfedee062c6e030a:
-        @BridgeAbi\Pointer: arg_state
-        @BridgeAbi\Pointer: arg_challenge
+        @BridgeAbi\Pointer: arg_state arg_challenge
         return: int
     d_5a25307bc7780fe4e104:
-        @BridgeAbi\Pointer: arg_event
-        @BridgeAbi\Pointer: arg_cmd
+        @BridgeAbi\Pointer: arg_event arg_cmd
         i64: arg_request_id
-        @BridgeAbi\Pointer: arg_is_redacted
-        @BridgeAbi\Pointer: arg_context
+        @BridgeAbi\Pointer: arg_is_redacted arg_context
     d_5a33751b795f561ff2fb:
-        @BridgeAbi\Pointer: arg_crypt
-        @BridgeAbi\Pointer: arg_key_vault_coll
-        @BridgeAbi\Pointer: arg_algorithm
-        @BridgeAbi\Pointer: arg_keyid
-        @BridgeAbi\Pointer: arg_keyaltname
-        @BridgeAbi\Pointer: arg_query_type
-        @BridgeAbi\Pointer: arg_contention_factor
-        @BridgeAbi\Pointer: arg_range_opts
-        @BridgeAbi\Pointer: arg_string_opts
-        @BridgeAbi\Pointer: arg_expr_in
-        @BridgeAbi\Pointer: arg_expr_out
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_crypt arg_key_vault_coll arg_algorithm arg_keyid arg_keyaltname arg_query_type arg_contention_factor arg_range_opts arg_string_opts arg_expr_in arg_expr_out arg_error
         return: _Bool
     d_5a5d0686daf60c0b2912:
         @BridgeAbi\Pointer: arg_reply
         return: @BridgeAbi\NativeValue
     d_5b293fc9538daad8c530:
-        @BridgeAbi\Pointer: arg_cs
-        @BridgeAbi\Pointer: arg_user_read_concern
-        _Bool: arg_is_read_command
-        _Bool: arg_is_write_command
-        @BridgeAbi\Pointer: arg_command_name
-        @BridgeAbi\Pointer: arg_cmd
+        @BridgeAbi\Pointer: arg_cs arg_user_read_concern
+        _Bool: arg_is_read_command arg_is_write_command
+        @BridgeAbi\Pointer: arg_command_name arg_cmd
     d_5b41906b16b551cf6e70:
         @BridgeAbi\Pointer: arg_set
         u32: arg_id
@@ -1004,47 +750,32 @@ C99SignatureData_databases_mongo_c_driver:
     d_5b438c3c6f8eb62145f2:
         @BridgeAbi\Pointer: arg_mongoc_bulk_update_one_opts
     d_5bc6d967301933a41e3f:
-        @BridgeAbi\Pointer: arg_parts
-        @BridgeAbi\Pointer: arg_rw_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_parts arg_rw_opts arg_error
         return: _Bool
     d_5c34f779d50b4cd7b486:
-        @BridgeAbi\Pointer: arg_list
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_list arg_data
         return: @BridgeAbi\Pointer
     d_5c36e2c78994d8fd5496:
         @BridgeAbi\Pointer: arg_opts
         return: @BridgeAbi\Pointer
     d_5ca3fbe98a1838058e56:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_mongoc_read_write_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_mongoc_read_write_opts arg_error
         return: _Bool
     d_5cd4f9f2ec8880ada7f7:
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_key
+        @BridgeAbi\Pointer: arg_iter arg_key
         double: arg_v_double
         @BridgeAbi\Pointer: arg_data
         return: _Bool
     d_5cddb56eb271c9449ba7:
-        @BridgeAbi\Pointer: arg_hex
-        @BridgeAbi\Pointer: arg_bin_len
+        @BridgeAbi\Pointer: arg_hex arg_bin_len
         return: @BridgeAbi\Pointer
     d_5ce111baeacb7e0859ca:
-        @BridgeAbi\Pointer: arg_crypt
-        @BridgeAbi\Pointer: arg_key_vault_coll
-        @BridgeAbi\Pointer: arg_value_in
-        @BridgeAbi\Pointer: arg_value_out
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_crypt arg_key_vault_coll arg_value_in arg_value_out arg_error
         return: _Bool
     d_5d053e6eb5ae67ead173:
         @BridgeAbi\Pointer: arg_mongoc_insert_many_opts
     d_5d2dc1e36c0ed66d2116:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_num
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_iter arg_num arg_error
         return: _Bool
     d_5dba490698e863b5190e:
         @BridgeAbi\Pointer: arg_source
@@ -1057,109 +788,73 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_jitter_source
         return: @BridgeAbi\Pointer
     d_5f021c4f3f27130a5815:
-        @BridgeAbi\Pointer: arg_ts
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_version
-        @BridgeAbi\Pointer: arg_platform
+        @BridgeAbi\Pointer: arg_ts arg_name arg_version arg_platform
         return: _Bool
     d_5f195e79fef021f9977d:
-        @BridgeAbi\Pointer: arg_gridfs
-        @BridgeAbi\Pointer: arg_filter
-        @BridgeAbi\Pointer: arg_opts
+        @BridgeAbi\Pointer: arg_gridfs arg_filter arg_opts
         return: @BridgeAbi\Pointer
     d_5f2d19ac32c96d1726fe:
-        @BridgeAbi\Pointer: arg_cursor
-        @BridgeAbi\Pointer: arg_command
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_reply
+        @BridgeAbi\Pointer: arg_cursor arg_command arg_opts arg_reply
         return: _Bool
     d_5fb4c67d2e42cb9baf1c:
         @BridgeAbi\Pointer: arg_cursor
         return: @BridgeAbi\NativeValue
     d_5fd4a0da739b83e7621e:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_source
+        @BridgeAbi\Pointer: arg_client arg_source
     d_5fd6665c4d118d8b6b20:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_db_and_coll
-        @BridgeAbi\Pointer: arg_cmd
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_field_name
+        @BridgeAbi\Pointer: arg_client arg_db_and_coll arg_cmd arg_opts arg_field_name
         return: @BridgeAbi\Pointer
     d_6003085e103e2f9a05b9:
         @BridgeAbi\NativeValue: arg_err_code
         return: @BridgeAbi\Pointer
     d_6067dd983af0e8ca5bd7:
         @BridgeAbi\NativeValue: arg_log_level
-        @BridgeAbi\Pointer: arg_log_domain
-        @BridgeAbi\Pointer: arg_message
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_log_domain arg_message arg_user_data
     d_609fd93f0b087741b0c9:
         @BridgeAbi\Pointer: arg_set
     d_60d36e1be36f68f00019:
         @BridgeAbi\Pointer: arg_stream
-        int: arg_level
-        int: arg_optname
+        int: arg_level arg_optname
         @BridgeAbi\Pointer: arg_optval
         @BridgeAbi\NativeValue: arg_optlen
         return: int
     d_611b3fc3be34c1e6b8bc:
         i32: arg_connecttimeoutms
-        @BridgeAbi\Pointer: arg_host
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_host arg_error
         return: @BridgeAbi\Pointer
     d_612472fe65d809e6fda2:
-        @BridgeAbi\Pointer: arg_command
-        @BridgeAbi\Pointer: arg_selector
-        @BridgeAbi\Pointer: arg_cmd_opts
-        @BridgeAbi\Pointer: arg_opts
+        @BridgeAbi\Pointer: arg_command arg_selector arg_cmd_opts arg_opts
         i64: arg_operation_id
     d_61f5fbda197ea9b3ccd4:
-        @BridgeAbi\Pointer: arg_topology
-        @BridgeAbi\Pointer: arg_appname
+        @BridgeAbi\Pointer: arg_topology arg_appname
         return: _Bool
     d_620e3b0e70dd4cd4ae48:
-        @BridgeAbi\Pointer: arg_cache
-        @BridgeAbi\Pointer: arg_username
-        @BridgeAbi\Pointer: arg_cb
+        @BridgeAbi\Pointer: arg_cache arg_username arg_cb
     d_623e78131ec6dbd6b0d3:
-        @BridgeAbi\Pointer: arg_cluster
-        @BridgeAbi\Pointer: arg_server_stream
-        @BridgeAbi\Pointer: arg_parts
-        @BridgeAbi\Pointer: arg_reply
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_cluster arg_server_stream arg_parts arg_reply arg_error
         return: _Bool
     d_626bd31c008fc6f377ee:
         @BridgeAbi\Pointer: arg_ctx
     d_626f75c21290d0852ef9:
         @BridgeAbi\Pointer: arg_line
         @BridgeAbi\NativeValue: arg_line_len
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_version
+        @BridgeAbi\Pointer: arg_name arg_version
     d_6272eb02e476a314ac52:
         @BridgeAbi\Pointer: arg_rpc
     d_62b6b591c1ec5c3f20d3:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_mongoc_insert_one_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_mongoc_insert_one_opts arg_error
         return: _Bool
     d_63208e92c1c8fac94000:
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_iter arg_error
         return: @BridgeAbi\Pointer
     d_632998c2f04aac17860b:
         @BridgeAbi\Pointer: arg_tpld
         return: @BridgeAbi\Pointer
     d_634a12751eb4d14648d3:
-        @BridgeAbi\Pointer: arg_td
-        @BridgeAbi\Pointer: arg_log_and_monitor
-        @BridgeAbi\Pointer: arg_prev_sd
-        @BridgeAbi\Pointer: arg_new_sd
+        @BridgeAbi\Pointer: arg_td arg_log_and_monitor arg_prev_sd arg_new_sd
     d_6389b99dadf8f0a34a89:
         @BridgeAbi\NativeValue: arg_connection
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_data_length
+        @BridgeAbi\Pointer: arg_data arg_data_length
         return: @BridgeAbi\NativeValue
     d_63c3ceecac5744eb54fa:
         @BridgeAbi\Pointer: arg_ssl_opt
@@ -1169,14 +864,7 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\NativeValue: arg_idx
         return: @BridgeAbi\Pointer
     d_6458ede8eb6ddd57606c:
-        @BridgeAbi\Pointer: arg_crypt
-        @BridgeAbi\Pointer: arg_key_vault_coll
-        @BridgeAbi\Pointer: arg_mongocryptd_client
-        @BridgeAbi\Pointer: arg_collinfo_client
-        @BridgeAbi\Pointer: arg_db_name
-        @BridgeAbi\Pointer: arg_cmd_in
-        @BridgeAbi\Pointer: arg_cmd_out
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_crypt arg_key_vault_coll arg_mongocryptd_client arg_collinfo_client arg_db_name arg_cmd_in arg_cmd_out arg_error
         return: _Bool
     d_6568be0e8113df7a07c6:
         @BridgeAbi\Pointer: arg_mongoc_delete_one_opts
@@ -1184,21 +872,16 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_cursor
         return: _Bool
     d_658eec946c0140f8e6fc:
-        @BridgeAbi\Pointer: arg_sd
-        @BridgeAbi\Pointer: arg_hello_response
+        @BridgeAbi\Pointer: arg_sd arg_hello_response
         i64: arg_rtt_msec
         @BridgeAbi\Pointer: arg_error
     d_65c3c9636cf79b275954:
-        @BridgeAbi\Pointer: arg_cache
-        @BridgeAbi\Pointer: arg_found_in_cache
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_cache arg_found_in_cache arg_error
         return: @BridgeAbi\Pointer
     d_6656037563643dc67fe0:
-        @BridgeAbi\Pointer: arg_ts
-        @BridgeAbi\Pointer: arg_oidc_cache
+        @BridgeAbi\Pointer: arg_ts arg_oidc_cache
     d_666629aa5e2e1d8db787:
-        @BridgeAbi\Pointer: arg_session
-        @BridgeAbi\Pointer: arg_source
+        @BridgeAbi\Pointer: arg_session arg_source
     d_6670afd64bd225ed682d:
         @BridgeAbi\Pointer: arg_mongoc_create_index_opts
     d_6708ba1ef5318769a9af:
@@ -1207,14 +890,10 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_error
         return: @BridgeAbi\Pointer
     d_67cd373699b2296362f3:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_doc arg_error
         return: _Bool
     d_68447559805e46c8db37:
-        @BridgeAbi\Pointer: arg_userdata
-        @BridgeAbi\Pointer: arg_params
-        @BridgeAbi\Pointer: arg_out
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_userdata arg_params arg_out arg_error
         return: _Bool
     d_686e679323d5ffe72457:
         @BridgeAbi\Pointer: arg_timestamp
@@ -1225,8 +904,7 @@ C99SignatureData_databases_mongo_c_driver:
         return: @BridgeAbi\Pointer
     d_68ad2b955c39a55164ee:
         @BridgeAbi\Pointer: arg_data
-        u32: arg_len
-        u32: arg_chunk_size
+        u32: arg_len arg_chunk_size
         return: @BridgeAbi\Pointer
     d_68cc53d3c228ec43a53e:
         @BridgeAbi\Pointer: arg_ts
@@ -1234,41 +912,30 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_uri
         return: @BridgeAbi\Pointer
     d_6948d80ce6cc00874472:
-        @BridgeAbi\Pointer: arg_cluster
-        @BridgeAbi\Pointer: arg_stream
-        @BridgeAbi\Pointer: arg_sd
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_cluster arg_stream arg_sd arg_error
         return: _Bool
     d_6a1ba27e89b6397f77d2:
-        @BridgeAbi\Pointer: arg_ssl_opt
-        @BridgeAbi\Pointer: arg_internal
-        @BridgeAbi\Pointer: arg_uri
+        @BridgeAbi\Pointer: arg_ssl_opt arg_internal arg_uri
     d_6a7c91bfc3f6e85edad5:
-        @BridgeAbi\Pointer: arg_command_body
-        @BridgeAbi\Pointer: arg_api
+        @BridgeAbi\Pointer: arg_command_body arg_api
     d_6af45b2e989d6959206f:
         @BridgeAbi\Pointer: arg_entry
     d_6b1251f7ea2734549f97:
-        @BridgeAbi\Pointer: arg_hello
-        @BridgeAbi\Pointer: arg_sasl_supported_mechs
+        @BridgeAbi\Pointer: arg_hello arg_sasl_supported_mechs
     d_6b6883a27e1a90171348:
         @BridgeAbi\Pointer: arg_mongoc_aggregate_opts
     d_6b6a9d2e0ba389172173:
-        @BridgeAbi\Pointer: arg_cursor
-        @BridgeAbi\Pointer: arg_bson
+        @BridgeAbi\Pointer: arg_cursor arg_bson
         return: _Bool
     d_6bcba6a84014606cbf43:
-        @BridgeAbi\Pointer: arg_array
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_array arg_data
         u32: arg_n_elements
     d_6c46a47c81ecd2dd8c1d:
         @BridgeAbi\Pointer: arg_client
         @BridgeAbi\Callback: arg_initiator
         @BridgeAbi\Pointer: arg_user_data
     d_6d45904a5bfeb71df164:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_database
-        @BridgeAbi\Pointer: arg_collection
+        @BridgeAbi\Pointer: arg_client arg_database arg_collection
         @BridgeAbi\NativeValue: arg_flags
         @BridgeAbi\Pointer: arg_write_concern
         return: @BridgeAbi\Pointer
@@ -1290,21 +957,16 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_gm
         return: @BridgeAbi\Pointer
     d_6f8e2fd17334e0db4c0d:
-        @BridgeAbi\Pointer: arg_gridfs
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_gridfs arg_data
         return: @BridgeAbi\Pointer
     d_6fd087951e6de589e408:
-        @BridgeAbi\Pointer: arg_sd
-        @BridgeAbi\Pointer: arg_address
+        @BridgeAbi\Pointer: arg_sd arg_address
         u32: arg_id
     d_70b40175c77ff0b89f4f:
         @BridgeAbi\Pointer: arg_event
         i64: arg_duration
-        @BridgeAbi\Pointer: arg_reply
-        @BridgeAbi\Pointer: arg_command_name
-        @BridgeAbi\Pointer: arg_database_name
-        i64: arg_request_id
-        i64: arg_operation_id
+        @BridgeAbi\Pointer: arg_reply arg_command_name arg_database_name
+        i64: arg_request_id arg_operation_id
         @BridgeAbi\Pointer: arg_host
         u32: arg_server_id
         @BridgeAbi\Pointer: arg_service_id
@@ -1312,24 +974,18 @@ C99SignatureData_databases_mongo_c_driver:
         _Bool: arg_force_redaction
         @BridgeAbi\Pointer: arg_context
     d_715bcb481debff092bf2:
-        @BridgeAbi\Pointer: arg_stream
-        @BridgeAbi\Pointer: arg_host
-        @BridgeAbi\Pointer: arg_events
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_stream arg_host arg_events arg_error
         return: _Bool
     d_7169723a06d4e02601cb:
-        @BridgeAbi\Pointer: arg_description
-        @BridgeAbi\Pointer: arg_address
+        @BridgeAbi\Pointer: arg_description arg_address
         return: _Bool
     d_71f7d240cd4ef658dacc:
         @BridgeAbi\Pointer: arg_file
     d_72667f2f15389b16bfa0:
-        @BridgeAbi\Pointer: arg_read_prefs
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_read_prefs arg_error
         return: _Bool
     d_72960d0984f1d5582c6f:
-        @BridgeAbi\Pointer: arg_command
-        @BridgeAbi\Pointer: arg_document
+        @BridgeAbi\Pointer: arg_command arg_document
     d_72986797a3247e4fb6f8:
         @BridgeAbi\Pointer: arg_host_list
         @BridgeAbi\NativeValue: arg_host
@@ -1343,19 +999,14 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_topology
         return: _Bool
     d_73794b0438dbf1460837:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_mongoc_gridfs_bucket_upload_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_mongoc_gridfs_bucket_upload_opts arg_error
         return: _Bool
     d_74b69a3fac54c958c5be:
         @BridgeAbi\Pointer: arg_cred_void
     d_758b825d10f5faf6d04e:
-        @BridgeAbi\Pointer: arg_out_fields
-        @BridgeAbi\Pointer: arg_in_fields
+        @BridgeAbi\Pointer: arg_out_fields arg_in_fields
         @BridgeAbi\Callback: arg_factory
-        @BridgeAbi\Pointer: arg_userdata
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_userdata arg_error
         return: _Bool
     d_75a74f3d4eec53a4e841:
         @BridgeAbi\Pointer: arg_description
@@ -1366,14 +1017,12 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_error
         return: _Bool
     d_778251d251f4506c6cfe:
-        @BridgeAbi\Pointer: arg_src
-        @BridgeAbi\Pointer: arg_dst
+        @BridgeAbi\Pointer: arg_src arg_dst
     d_77ce1d91965a7b97ef4b:
         @BridgeAbi\Pointer: arg_interrupt
         return: @BridgeAbi\Pointer
     d_78644b187651129fd66e:
-        @BridgeAbi\Pointer: arg_scram
-        @BridgeAbi\Pointer: arg_salted_password
+        @BridgeAbi\Pointer: arg_scram arg_salted_password
         @BridgeAbi\NativeValue: arg_len
     d_787eb23cc1a03f14a9f6:
         @BridgeAbi\Pointer: arg_cluster
@@ -1389,30 +1038,23 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_mongoc_update_many_opts
     d_7a089d16bcdfa91b30f5:
         @BridgeAbi\NativeValue: arg_algo
-        @BridgeAbi\Pointer: arg_scram
-        @BridgeAbi\Pointer: arg_cmd
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_scram arg_cmd arg_error
         return: _Bool
     d_7a7cbc6fb69a4d8ac941:
         _Bool: arg_cmd_ret
-        @BridgeAbi\Pointer: arg_cmd_err
-        @BridgeAbi\Pointer: arg_reply
+        @BridgeAbi\Pointer: arg_cmd_err arg_reply
         return: @BridgeAbi\NativeValue
     d_7a9e6497f21c17bc2151:
-        @BridgeAbi\Pointer: arg_command_name
-        @BridgeAbi\Pointer: arg_body
+        @BridgeAbi\Pointer: arg_command_name arg_body
         return: _Bool
     d_7aa9335b739203eabbea:
         @BridgeAbi\Pointer: arg_cluster
         u32: arg_server_id
         return: _Bool
     d_7ad1d14fce3a640b1d85:
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_key
-        @BridgeAbi\NativeValue: arg_v_subtype
-        @BridgeAbi\NativeValue: arg_v_binary_len
-        @BridgeAbi\Pointer: arg_v_binary
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_iter arg_key
+        @BridgeAbi\NativeValue: arg_v_subtype arg_v_binary_len
+        @BridgeAbi\Pointer: arg_v_binary arg_data
         return: _Bool
     d_7b1393d8401c3c309bfe:
         @BridgeAbi\Pointer: arg_p
@@ -1431,31 +1073,24 @@ C99SignatureData_databases_mongo_c_driver:
     d_7d04be11795b0e0f95cb:
         @BridgeAbi\Pointer: arg_session
         _Bool: arg_is_acknowledged
-        @BridgeAbi\Pointer: arg_cmd_name
-        @BridgeAbi\Pointer: arg_reply
+        @BridgeAbi\Pointer: arg_cmd_name arg_reply
     d_7e8d9d2537a451af2a33:
-        @BridgeAbi\Pointer: arg_read_prefs
-        @BridgeAbi\Pointer: arg_bson
+        @BridgeAbi\Pointer: arg_read_prefs arg_bson
         @BridgeAbi\NativeValue: arg_flags
         return: _Bool
     d_7e9963311c057553ab87:
-        @BridgeAbi\Pointer: arg_uri
-        @BridgeAbi\Pointer: arg_host
+        @BridgeAbi\Pointer: arg_uri arg_host
         u16: arg_port
     d_7ea8861d9151eef051ec:
-        @BridgeAbi\Pointer: arg_ts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_ts arg_error
     d_7ed4b4843bd6b2bdd2f8:
         @BridgeAbi\Pointer: arg_interrupt
         return: _Bool
     d_7eedae621bb3de1ca025:
-        @BridgeAbi\Pointer: arg_gridfs
-        @BridgeAbi\Pointer: arg_opt
+        @BridgeAbi\Pointer: arg_gridfs arg_opt
         return: @BridgeAbi\Pointer
     d_7ffb5ece43ea46aa52b5:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_log_context
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_log_context arg_error
         return: @BridgeAbi\Pointer
     d_801aa01eb017c31c7a02:
         @BridgeAbi\Pointer: arg_cache
@@ -1465,33 +1100,23 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\NativeValue: arg_length
         return: u32
     d_80739cb4e26f70f1369c:
-        @BridgeAbi\Pointer: arg_hello
-        @BridgeAbi\Pointer: arg_speculative_authenticate
+        @BridgeAbi\Pointer: arg_hello arg_speculative_authenticate
     d_815d1996c77e40abdfab:
         @BridgeAbi\Pointer: arg_ds
     d_81d9c64485c04aa33dcd:
-        @BridgeAbi\Pointer: arg_topology
-        @BridgeAbi\Pointer: arg_copy_into
+        @BridgeAbi\Pointer: arg_topology arg_copy_into
     d_821805f654515684d059:
-        @BridgeAbi\Pointer: arg_id
-        @BridgeAbi\Pointer: arg_peer
-        @BridgeAbi\Pointer: arg_ssl_opts
-        @BridgeAbi\Pointer: arg_ocsp_uri_count
+        @BridgeAbi\Pointer: arg_id arg_peer arg_ssl_opts arg_ocsp_uri_count
         return: @BridgeAbi\Pointer
     d_8225c385165ab06c25c9:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_oid
+        @BridgeAbi\Pointer: arg_context arg_oid
     d_829262f4b8959f6fce49:
         @BridgeAbi\Pointer: arg_reply
         return: int
     d_8295e8f74c5e0aedf808:
-        @BridgeAbi\Pointer: arg_log_func
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_log_func arg_user_data
     d_82e8aafd25d3fbe75725:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_mongoc_bulk_update_one_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_mongoc_bulk_update_one_opts arg_error
         return: _Bool
     d_8384b44a8b9ea8339994:
         u32: arg_v
@@ -1500,88 +1125,53 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_cluster
         u32: arg_server_id
         _Bool: arg_reconnect_ok
-        @BridgeAbi\Pointer: arg_cs
-        @BridgeAbi\Pointer: arg_reply
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_cs arg_reply arg_error
         return: @BridgeAbi\Pointer
     d_843809b7a897c6bf7a39:
-        @BridgeAbi\Pointer: arg_command
-        @BridgeAbi\Pointer: arg_selector
-        @BridgeAbi\Pointer: arg_update
-        @BridgeAbi\Pointer: arg_opts
+        @BridgeAbi\Pointer: arg_command arg_selector arg_update arg_opts
     d_85553ba9482839a0e4ee:
         @BridgeAbi\Pointer: arg_array
-        @BridgeAbi\NativeValue: arg_element_alignment
-        @BridgeAbi\NativeValue: arg_element_size
+        @BridgeAbi\NativeValue: arg_element_alignment arg_element_size
     d_86062b93524fa60ddc4a:
-        @BridgeAbi\Pointer: arg_cursor
-        @BridgeAbi\Pointer: arg_collection
-        @BridgeAbi\Pointer: arg_collection_len
+        @BridgeAbi\Pointer: arg_cursor arg_collection arg_collection_len
     d_8640ee0a1f58b3ec49d6:
-        @BridgeAbi\Pointer: arg_uri
-        @BridgeAbi\Pointer: arg_host
-        @BridgeAbi\Pointer: arg_user_data
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_uri arg_host arg_user_data arg_error
         return: @BridgeAbi\Pointer
     d_86887bb5ebb6c9d0b691:
         return: @BridgeAbi\Pointer
     d_874bc7457cd3dbd7820e:
-        @BridgeAbi\Pointer: arg_command
-        @BridgeAbi\Pointer: arg_document
-        @BridgeAbi\Pointer: arg_cmd_opts
+        @BridgeAbi\Pointer: arg_command arg_document arg_cmd_opts
         @BridgeAbi\NativeValue: arg_flags
         i64: arg_operation_id
     d_87ad3ec60ff59b04d64c:
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_key
+        @BridgeAbi\Pointer: arg_iter arg_key
         @BridgeAbi\NativeValue: arg_v_collection_len
-        @BridgeAbi\Pointer: arg_v_collection
-        @BridgeAbi\Pointer: arg_v_oid
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_v_collection arg_v_oid arg_data
         return: _Bool
     d_8812a2b1e575628cc96b:
-        @BridgeAbi\Pointer: arg_file
-        @BridgeAbi\Pointer: arg_iov
+        @BridgeAbi\Pointer: arg_file arg_iov
         @BridgeAbi\NativeValue: arg_iovcnt
         return: @BridgeAbi\NativeValue
     d_889684d4a209196627fb:
-        @BridgeAbi\Pointer: arg_td
-        @BridgeAbi\Pointer: arg_read_prefs
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_td arg_read_prefs arg_error
         return: _Bool
     d_88b7b4c917bd77c3849f:
-        @BridgeAbi\Pointer: arg_original
-        @BridgeAbi\Pointer: arg_host
+        @BridgeAbi\Pointer: arg_original arg_host
         return: @BridgeAbi\Pointer
     d_88cfd2f7e972b80934f0:
-        @BridgeAbi\Pointer: arg_sd
-        @BridgeAbi\Pointer: arg_tv
+        @BridgeAbi\Pointer: arg_sd arg_tv
     d_89ddac80e882db7a7ebd:
-        @BridgeAbi\Pointer: arg_src
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_label
+        @BridgeAbi\Pointer: arg_src arg_dst arg_label
     d_8a45fc5cbd89440d768f:
         @BridgeAbi\Pointer: arg_new_instance
     d_8b5eb9a6fdca8be8b6c1:
         @BridgeAbi\NativeValue: arg_arg1
     d_8b7c8f34d57cbff53586:
-        @BridgeAbi\Pointer: arg_page
-        @BridgeAbi\Pointer: arg_dst
+        @BridgeAbi\Pointer: arg_page arg_dst
         u32: arg_len
         return: i32
     d_8bc6b2a05e36443a8e92:
-        @BridgeAbi\Pointer: arg_crypt
-        @BridgeAbi\Pointer: arg_key_vault_coll
-        @BridgeAbi\Pointer: arg_algorithm
-        @BridgeAbi\Pointer: arg_keyid
-        @BridgeAbi\Pointer: arg_keyaltname
-        @BridgeAbi\Pointer: arg_query_type
-        @BridgeAbi\Pointer: arg_contention_factor
-        @BridgeAbi\Pointer: arg_range_opts
-        @BridgeAbi\Pointer: arg_string_opts
-        @BridgeAbi\Pointer: arg_value_in
-        @BridgeAbi\Pointer: arg_value_out
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_crypt arg_key_vault_coll arg_algorithm arg_keyid arg_keyaltname arg_query_type arg_contention_factor arg_range_opts arg_string_opts arg_value_in arg_value_out arg_error
         return: _Bool
     d_8c050b3a868447922911:
         @BridgeAbi\Pointer: arg_tpl
@@ -1590,9 +1180,7 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_req
         @BridgeAbi\NativeValue: arg_timer
         _Bool: arg_use_tls
-        @BridgeAbi\Pointer: arg_ssl_opts
-        @BridgeAbi\Pointer: arg_res
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_ssl_opts arg_res arg_error
         return: _Bool
     d_8c15e6a54307cc520eff:
         @BridgeAbi\Pointer: arg_description
@@ -1613,9 +1201,7 @@ C99SignatureData_databases_mongo_c_driver:
         double: arg_v
         return: @BridgeAbi\NativeValue
     d_8d7a3ba7a2846bba0a11:
-        @BridgeAbi\Pointer: arg_user_data
-        @BridgeAbi\Pointer: arg_reply
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_user_data arg_reply arg_error
         return: _Bool
     d_8dd5d466673da5bd6357:
         @BridgeAbi\Pointer: arg_envelope
@@ -1624,69 +1210,44 @@ C99SignatureData_databases_mongo_c_driver:
         u32: arg_id
         @BridgeAbi\Pointer: arg_bson
         i64: arg_rtt
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_data arg_error
     d_8f096060760c9f82dedf:
         @BridgeAbi\Pointer: arg_queue
         return: u32
     d_8f20227907ee8d71c1a5:
-        @BridgeAbi\Pointer: arg_cluster
-        @BridgeAbi\Pointer: arg_scram
+        @BridgeAbi\Pointer: arg_cluster arg_scram
         @BridgeAbi\NativeValue: arg_algo
     d_8f39e13c97837d8bbd69:
-        @BridgeAbi\Pointer: arg_td
-        @BridgeAbi\Pointer: arg_reply
+        @BridgeAbi\Pointer: arg_td arg_reply
     d_8f4e1c0101e942b676af:
-        @BridgeAbi\Pointer: arg_crypt
-        @BridgeAbi\Pointer: arg_key_vault_coll
-        @BridgeAbi\Pointer: arg_doc_in
-        @BridgeAbi\Pointer: arg_doc_out
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_crypt arg_key_vault_coll arg_doc_in arg_doc_out arg_error
         return: _Bool
     d_8fa7713618a103cebe91:
-        @BridgeAbi\Pointer: arg_query
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_unwrapped
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_query arg_opts arg_unwrapped arg_error
         return: _Bool
     d_8ffbcbc1086e9aeb3d18:
-        @BridgeAbi\Pointer: arg_ts
-        @BridgeAbi\Pointer: arg_opts
+        @BridgeAbi\Pointer: arg_ts arg_opts
     d_90a22c0a8abda8121205:
-        @BridgeAbi\Pointer: arg_command
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_server_stream
-        @BridgeAbi\Pointer: arg_database
-        @BridgeAbi\Pointer: arg_collection
+        @BridgeAbi\Pointer: arg_command arg_client arg_server_stream arg_database arg_collection
         u32: arg_offset
-        @BridgeAbi\Pointer: arg_crud
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_crud arg_result
     d_9142dbf95cf6807717da:
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_key
+        @BridgeAbi\Pointer: arg_iter arg_key
         @BridgeAbi\NativeValue: arg_v_code_len
-        @BridgeAbi\Pointer: arg_v_code
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_v_code arg_data
         return: _Bool
     d_9149c6db0f57e943e369:
-        @BridgeAbi\Pointer: arg_session
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_session arg_error
         return: _Bool
     d_9182f3eed191f039a57c:
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_key
-        u32: arg_v_timestamp
-        u32: arg_v_increment
+        @BridgeAbi\Pointer: arg_iter arg_key
+        u32: arg_v_timestamp arg_v_increment
         @BridgeAbi\Pointer: arg_data
         return: _Bool
     d_91def0b5ec294c39f125:
-        @BridgeAbi\Pointer: arg_bson
-        @BridgeAbi\Pointer: arg_label
+        @BridgeAbi\Pointer: arg_bson arg_label
     d_91dfba6b7bc99b5f2f54:
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_key
-        @BridgeAbi\Pointer: arg_v_array
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_iter arg_key arg_v_array arg_data
         return: _Bool
     d_9255366a0e92c2ac44f8:
         @BridgeAbi\Pointer: arg_server_monitor
@@ -1697,77 +1258,54 @@ C99SignatureData_databases_mongo_c_driver:
         u32: arg_server_id
         return: @BridgeAbi\NativeValue
     d_947d5508d02687bb3e60:
-        @BridgeAbi\Pointer: arg_error
-        @BridgeAbi\Pointer: arg_s
+        @BridgeAbi\Pointer: arg_error arg_s
     d_9497ec9c86d62f24b116:
-        @BridgeAbi\Pointer: arg_error
-        @BridgeAbi\Pointer: arg_bson
+        @BridgeAbi\Pointer: arg_error arg_bson
         @BridgeAbi\NativeValue: arg_flags
         return: _Bool
     d_95391da66351ea8942d7:
         @BridgeAbi\Pointer: arg_state
     d_959ec4bd0d889383390f:
-        @BridgeAbi\Pointer: arg_sd1
-        @BridgeAbi\Pointer: arg_sd2
+        @BridgeAbi\Pointer: arg_sd1 arg_sd2
         return: _Bool
     d_95b1f582f0fd39f5e7b9:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_db_name
-        @BridgeAbi\Pointer: arg_command
+        @BridgeAbi\Pointer: arg_client arg_db_name arg_command
         @BridgeAbi\NativeValue: arg_mode
         @BridgeAbi\Pointer: arg_opts
         @BridgeAbi\NativeValue: arg_flags
-        @BridgeAbi\Pointer: arg_user_prefs
-        @BridgeAbi\Pointer: arg_default_prefs
-        @BridgeAbi\Pointer: arg_default_rc
-        @BridgeAbi\Pointer: arg_default_wc
-        @BridgeAbi\Pointer: arg_reply
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_user_prefs arg_default_prefs arg_default_rc arg_default_wc arg_reply arg_error
         return: _Bool
     d_9647aab99ac698c1e35e:
         @BridgeAbi\NativeValue: arg_ref
         return: @BridgeAbi\Pointer
     d_9697b037cbb47797bd88:
-        @BridgeAbi\Pointer: arg_parts
-        @BridgeAbi\Pointer: arg_server_stream
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_parts arg_server_stream arg_error
         return: _Bool
     d_96b165f7d868d8b1d666:
         @BridgeAbi\Pointer: arg_access_token
         u32: arg_server_id
-        @BridgeAbi\Pointer: arg_cmd
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_cmd arg_error
         return: _Bool
     d_96dd077b927a91b23835:
         @BridgeAbi\Pointer: arg_timeout
         return: i64
     d_96f9e587b60b9b25e30a:
-        @BridgeAbi\Pointer: arg_elem
-        @BridgeAbi\Pointer: arg_pool_userdata
-        @BridgeAbi\Pointer: arg_visit_userdata
+        @BridgeAbi\Pointer: arg_elem arg_pool_userdata arg_visit_userdata
         return: int
     d_97124ea5b8aaf0b4f01e:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_mongoc_bulk_remove_one_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_mongoc_bulk_remove_one_opts arg_error
         return: _Bool
     d_9790bba31c604b9af1d7:
         @BridgeAbi\Pointer: arg_env
         return: _Bool
     d_97a772372b775819da46:
-        @BridgeAbi\Pointer: arg_td
-        @BridgeAbi\Pointer: arg_tpl
+        @BridgeAbi\Pointer: arg_td arg_tpl
         return: @BridgeAbi\NativeValue
     d_9847f2d2cc25fc30e50b:
         @BridgeAbi\Pointer: arg_event
         i64: arg_duration
-        @BridgeAbi\Pointer: arg_command_name
-        @BridgeAbi\Pointer: arg_database_name
-        @BridgeAbi\Pointer: arg_error
-        @BridgeAbi\Pointer: arg_reply
-        i64: arg_request_id
-        i64: arg_operation_id
+        @BridgeAbi\Pointer: arg_command_name arg_database_name arg_error arg_reply
+        i64: arg_request_id arg_operation_id
         @BridgeAbi\Pointer: arg_host
         u32: arg_server_id
         @BridgeAbi\Pointer: arg_service_id
@@ -1775,39 +1313,29 @@ C99SignatureData_databases_mongo_c_driver:
         _Bool: arg_force_redaction
         @BridgeAbi\Pointer: arg_context
     d_98c7dff93217ad654abb:
-        @BridgeAbi\Pointer: arg_cursor
-        @BridgeAbi\Pointer: arg_response
-        @BridgeAbi\Pointer: arg_bson
+        @BridgeAbi\Pointer: arg_cursor arg_response arg_bson
     d_98d4241fdc17b45b531f:
         @BridgeAbi\Pointer: arg_pool
         return: @BridgeAbi\NativeValue
     d_99192bcd233f3035f50e:
         @BridgeAbi\Pointer: arg_sts_fqdn
         @BridgeAbi\NativeValue: arg_sts_fqdn_len
-        @BridgeAbi\Pointer: arg_region
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_region arg_error
         return: _Bool
     d_991a5e41000d497bbe45:
-        @BridgeAbi\Pointer: arg_reply
-        @BridgeAbi\Pointer: arg_label
+        @BridgeAbi\Pointer: arg_reply arg_label
     d_99c31422f853b3005618:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_mongoc_replace_one_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_mongoc_replace_one_opts arg_error
         return: _Bool
     d_9ac739f9c8a284d1eecc:
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_key
+        @BridgeAbi\Pointer: arg_iter arg_key
         i64: arg_msec_since_epoch
         @BridgeAbi\Pointer: arg_data
         return: _Bool
     d_9b7373ca918ec8fe9258:
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_key
+        @BridgeAbi\Pointer: arg_iter arg_key
         @BridgeAbi\NativeValue: arg_v_utf8_len
-        @BridgeAbi\Pointer: arg_v_utf8
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_v_utf8 arg_data
         return: _Bool
     d_9c2085ba7195f133cd92:
         @BridgeAbi\Callback: arg_generate
@@ -1816,18 +1344,13 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_document
         return: _Bool
     d_9dd2b397a42c14cd3d55:
-        @BridgeAbi\Pointer: arg_tv1
-        @BridgeAbi\Pointer: arg_tv2
+        @BridgeAbi\Pointer: arg_tv1 arg_tv2
         return: int
     d_9e761396237fb68825a3:
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_key
-        @BridgeAbi\Pointer: arg_v_document
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_iter arg_key arg_v_document arg_data
         return: _Bool
     d_9e909cbfe55dbccb1c81:
-        @BridgeAbi\Pointer: arg_cluster
-        @BridgeAbi\Pointer: arg_server_stream
+        @BridgeAbi\Pointer: arg_cluster arg_server_stream
         return: _Bool
     d_9e9bdaa1ced29a395097:
         @BridgeAbi\Pointer: arg_timeout
@@ -1841,14 +1364,10 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_error
         return: _Bool
     d_9f53e447233fdc3ef7a1:
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_version
+        @BridgeAbi\Pointer: arg_name arg_version
         return: _Bool
     d_9f6dc41f38b2d03cd08e:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_mongoc_bulk_replace_one_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_mongoc_bulk_replace_one_opts arg_error
         return: _Bool
     d_9faf0164d28db596b996:
         @BridgeAbi\Pointer: arg_result
@@ -1856,32 +1375,26 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_cluster
         u32: arg_id
     d_a14c9be3c530eb7a12d5:
-        @BridgeAbi\Pointer: arg_rpc
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_data_len
+        @BridgeAbi\Pointer: arg_rpc arg_data arg_data_len
         i32: arg_max_msg_size
         return: _Bool
     d_a1eab5553f1716ed18a6:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_session
+        @BridgeAbi\Pointer: arg_client arg_session
     d_a263c52c79f4ba6156c3:
         @BridgeAbi\Pointer: arg_set
         @BridgeAbi\Callback: arg_cb
         @BridgeAbi\Pointer: arg_ctx
     d_a2be7efca14fae62b3d4:
-        @BridgeAbi\Pointer: arg_handle
-        @BridgeAbi\Pointer: arg_buf
+        @BridgeAbi\Pointer: arg_handle arg_buf
         @BridgeAbi\NativeValue: arg_count
         return: @BridgeAbi\NativeValue
     d_a2d8cc47c4e34193e706:
-        @BridgeAbi\Pointer: arg_cache
-        @BridgeAbi\Pointer: arg_token
+        @BridgeAbi\Pointer: arg_cache arg_token
     d_a2edb177fc392fdf749f:
         @BridgeAbi\Pointer: arg_env_callback
         return: @BridgeAbi\Pointer
     d_a3bf9c1cbf97d33dd9c9:
-        @BridgeAbi\Pointer: arg_stream
-        @BridgeAbi\Pointer: arg_iov
+        @BridgeAbi\Pointer: arg_stream arg_iov
         @BridgeAbi\NativeValue: arg_iovcnt
         i32: arg_timeout_msec
         return: @BridgeAbi\NativeValue
@@ -1892,20 +1405,17 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_description
         i64: arg_heartbeat_msec
     d_a572847bdacb7289a3a6:
-        @BridgeAbi\Pointer: arg_secure_transport
-        @BridgeAbi\Pointer: arg_opt
+        @BridgeAbi\Pointer: arg_secure_transport arg_opt
         return: _Bool
     d_a5970e246520cb0c44f3:
         @BridgeAbi\Pointer: arg_error
         return: _Bool
     d_a5dc483ebcaee6033075:
-        @BridgeAbi\Pointer: arg_topology
-        @BridgeAbi\Pointer: arg_log_and_monitor
+        @BridgeAbi\Pointer: arg_topology arg_log_and_monitor
         u32: arg_id
         @BridgeAbi\Pointer: arg_error
     d_a5faf6aaa4b4cf5487ef:
-        @BridgeAbi\Pointer: arg_reply
-        @BridgeAbi\Pointer: arg_dst
+        @BridgeAbi\Pointer: arg_reply arg_dst
     d_a725a8a7bba88f53edf6:
         @BridgeAbi\Pointer: arg_data
         int: arg_length
@@ -1924,22 +1434,14 @@ C99SignatureData_databases_mongo_c_driver:
     d_ac1e11e74606553fd8d2:
         @BridgeAbi\Pointer: arg_env_callback
     d_acaa5e1c252f753b512a:
-        @BridgeAbi\Pointer: arg_command
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_server_stream
-        @BridgeAbi\Pointer: arg_database
-        @BridgeAbi\Pointer: arg_collection
-        @BridgeAbi\Pointer: arg_write_concern
+        @BridgeAbi\Pointer: arg_command arg_client arg_server_stream arg_database arg_collection arg_write_concern
         u32: arg_offset
-        @BridgeAbi\Pointer: arg_cs
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_cs arg_result
     d_acea21b48d7cec27fb93:
         @BridgeAbi\Pointer: arg_ts
         i64: arg_timeout_ms
     d_acf170bebf6175c1decb:
-        @BridgeAbi\Pointer: arg_uri
-        @BridgeAbi\Pointer: arg_host
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_uri arg_host arg_error
         return: _Bool
     d_ad4e861c016c1544e631:
         @BridgeAbi\Pointer: arg_session
@@ -1947,30 +1449,24 @@ C99SignatureData_databases_mongo_c_driver:
     d_ad659ec9fce81f2d65f6:
         @BridgeAbi\Pointer: arg_creds
     d_ad68ecca535797d24e45:
-        @BridgeAbi\Pointer: arg_item
-        @BridgeAbi\Pointer: arg_ctx
+        @BridgeAbi\Pointer: arg_item arg_ctx
         return: _Bool
     d_ad92900ed8b424591b20:
         @BridgeAbi\Pointer: arg_client
     d_adc8dc0ba45053a2a860:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_pipeline
-        @BridgeAbi\Pointer: arg_opts
+        @BridgeAbi\Pointer: arg_client arg_pipeline arg_opts
         return: @BridgeAbi\Pointer
     d_ae2263e9136f0048deec:
         @BridgeAbi\Pointer: arg_stream
     d_af65bf5b574d90c63d5a:
-        @BridgeAbi\Pointer: arg_topology
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_topology arg_opts arg_error
         return: _Bool
     d_b07fd109271886542d1d:
         @BridgeAbi\Pointer: arg_td
         u32: arg_server_id
         @BridgeAbi\Pointer: arg_service_id
     d_b0d747097b5462e69a99:
-        @BridgeAbi\Pointer: arg_buffer
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_buffer arg_data
         @BridgeAbi\NativeValue: arg_data_size
         return: _Bool
     d_b0db580ba2efea2bbdca:
@@ -1992,22 +1488,13 @@ C99SignatureData_databases_mongo_c_driver:
     d_b1e92aed79e1df8407b0:
         return: _Bool
     d_b1ecfea43e1a2537fdaa:
-        @BridgeAbi\Pointer: arg_size
-        @BridgeAbi\Pointer: arg_buf
+        @BridgeAbi\Pointer: arg_size arg_buf
         @BridgeAbi\NativeValue: arg_new_size
     d_b22a4d6bfa66abd8e164:
-        @BridgeAbi\Pointer: arg_crypt
-        @BridgeAbi\Pointer: arg_keyvault_coll
-        @BridgeAbi\Pointer: arg_filter
-        @BridgeAbi\Pointer: arg_provider
-        @BridgeAbi\Pointer: arg_master_key
-        @BridgeAbi\Pointer: arg_doc_out
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_crypt arg_keyvault_coll arg_filter arg_provider arg_master_key arg_doc_out arg_error
         return: _Bool
     d_b2319a3a498fa4964476:
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_log_func
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_opts arg_log_func arg_user_data
     d_b25dc9db06666ac7f986:
         @BridgeAbi\Pointer: arg_s
         return: @BridgeAbi\NativeValue
@@ -2015,19 +1502,11 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_file
         return: _Bool
     d_b2816dda88aade4561d6:
-        @BridgeAbi\Pointer: arg_td
-        @BridgeAbi\Pointer: arg_log_and_monitor
+        @BridgeAbi\Pointer: arg_td arg_log_and_monitor
     d_b29aa32d285e5bf6d3b3:
-        @BridgeAbi\Pointer: arg_sasl
-        @BridgeAbi\Pointer: arg_pass
+        @BridgeAbi\Pointer: arg_sasl arg_pass
     d_b2dd35faf726d63722f8:
-        @BridgeAbi\Pointer: arg_cluster
-        @BridgeAbi\Pointer: arg_log_context
-        @BridgeAbi\Pointer: arg_read_prefs
-        @BridgeAbi\Pointer: arg_cs
-        @BridgeAbi\Pointer: arg_ds
-        @BridgeAbi\Pointer: arg_reply
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_cluster arg_log_context arg_read_prefs arg_cs arg_ds arg_reply arg_error
         return: @BridgeAbi\Pointer
     d_b3735ec8b44a408ea8dd:
         @BridgeAbi\Pointer: arg_mongoc_bulk_opts
@@ -2035,39 +1514,26 @@ C99SignatureData_databases_mongo_c_driver:
         u32: arg_timeout_ms
         return: @BridgeAbi\Pointer
     d_b481f45896940bc90e7f:
-        @BridgeAbi\Pointer: arg_command
-        @BridgeAbi\Pointer: arg_selectors
-        @BridgeAbi\Pointer: arg_cmd_opts
-        @BridgeAbi\Pointer: arg_opts
+        @BridgeAbi\Pointer: arg_command arg_selectors arg_cmd_opts arg_opts
         @BridgeAbi\NativeValue: arg_flags
         i64: arg_operation_id
     d_b4956829a6edc73b2433:
-        @BridgeAbi\Pointer: arg_scram
-        @BridgeAbi\Pointer: arg_server_key
+        @BridgeAbi\Pointer: arg_scram arg_server_key
         @BridgeAbi\NativeValue: arg_len
     d_b4ad213787cfd20fffff:
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_key
+        @BridgeAbi\Pointer: arg_iter arg_key
         @BridgeAbi\NativeValue: arg_v_code_len
-        @BridgeAbi\Pointer: arg_v_code
-        @BridgeAbi\Pointer: arg_v_scope
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_v_code arg_v_scope arg_data
         return: _Bool
     d_b51af00080d9345272e2:
-        @BridgeAbi\Pointer: arg_cursor
-        @BridgeAbi\Pointer: arg_option
+        @BridgeAbi\Pointer: arg_cursor arg_option
         i64: arg_value
         return: _Bool
     d_b53d7abea57708f33492:
-        @BridgeAbi\Pointer: arg_cluster
-        @BridgeAbi\Pointer: arg_cmd
-        @BridgeAbi\Pointer: arg_reply
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_cluster arg_cmd arg_reply arg_error
         return: _Bool
     d_b582c8bb46d267ba97e9:
-        @BridgeAbi\Pointer: arg_stream
-        @BridgeAbi\Pointer: arg_events
-        @BridgeAbi\Pointer: arg_ctx
+        @BridgeAbi\Pointer: arg_stream arg_events arg_ctx
         @BridgeAbi\NativeValue: arg_timeout
         @BridgeAbi\Pointer: arg_error
         return: int
@@ -2076,10 +1542,8 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\NativeValue: arg_backoff_base
         return: @BridgeAbi\NativeValue
     d_b5ecd80d2212304e8dc1:
-        @BridgeAbi\Pointer: arg_stream
-        @BridgeAbi\Pointer: arg_iov
-        @BridgeAbi\NativeValue: arg_iovcnt
-        @BridgeAbi\NativeValue: arg_min_bytes
+        @BridgeAbi\Pointer: arg_stream arg_iov
+        @BridgeAbi\NativeValue: arg_iovcnt arg_min_bytes
         i32: arg_timeout_msec
         return: @BridgeAbi\NativeValue
     d_b663f5e022272ed5e9a6:
@@ -2089,21 +1553,16 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_page
         return: @BridgeAbi\Pointer
     d_b6d3b77cc1bf38ec6943:
-        i32: arg_compressor_id
-        i32: arg_compression_level
+        i32: arg_compressor_id arg_compression_level
         @BridgeAbi\Pointer: arg_uncompressed
         @BridgeAbi\NativeValue: arg_uncompressed_len
-        @BridgeAbi\Pointer: arg_compressed
-        @BridgeAbi\Pointer: arg_compressed_len
+        @BridgeAbi\Pointer: arg_compressed arg_compressed_len
         return: _Bool
     d_b77687463b84312364e3:
         i32: arg_compressor_id
         return: @BridgeAbi\Pointer
     d_b7add05937bdaa598963:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_mongoc_update_one_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_mongoc_update_one_opts arg_error
         return: _Bool
     d_b7c8326d8ee8cf0bdb62:
         @BridgeAbi\Pointer: arg_doc
@@ -2111,13 +1570,9 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_error
         return: _Bool
     d_b7dfc6be1cd04b3118e2:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_dbName
-        @BridgeAbi\Pointer: arg_collName
-        @BridgeAbi\Pointer: arg_opts
+        @BridgeAbi\Pointer: arg_client arg_dbName arg_collName arg_opts
         _Bool: arg_checkEncryptedFieldsMap
-        @BridgeAbi\Pointer: arg_encryptedFields
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_encryptedFields arg_error
         return: _Bool
     d_b80ba74662447cd7d163:
         @BridgeAbi\Pointer: arg_error
@@ -2129,18 +1584,12 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_port
         return: @BridgeAbi\Pointer
     d_b8978c803a867263f3b2:
-        @BridgeAbi\Pointer: arg_topology
-        @BridgeAbi\Pointer: arg_td
-        @BridgeAbi\Pointer: arg_init_description
+        @BridgeAbi\Pointer: arg_topology arg_td arg_init_description
         return: @BridgeAbi\Pointer
     d_b8c7f09b8a54296ac783:
-        @BridgeAbi\Pointer: arg_conn
-        @BridgeAbi\Pointer: arg_sasl
-        @BridgeAbi\Pointer: arg_in
-        unsigned: arg_inlen
-        unsigned: arg_flags
-        @BridgeAbi\Pointer: arg_user_realm
-        @BridgeAbi\Pointer: arg_out
+        @BridgeAbi\Pointer: arg_conn arg_sasl arg_in
+        unsigned: arg_inlen arg_flags
+        @BridgeAbi\Pointer: arg_user_realm arg_out
         unsigned: arg_out_max
         @BridgeAbi\Pointer: arg_out_len
         return: int
@@ -2149,8 +1598,7 @@ C99SignatureData_databases_mongo_c_driver:
     d_b92e17971656cd2e8c55:
         @BridgeAbi\Pointer: arg_client
         u32: arg_client_session_id
-        @BridgeAbi\Pointer: arg_cs
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_cs arg_error
         return: _Bool
     d_b9370c2e04249c85cc18:
         @BridgeAbi\Pointer: arg_stream
@@ -2161,18 +1609,13 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_data
         return: @BridgeAbi\NativeValue
     d_b949a0057350164f2cec:
-        @BridgeAbi\Pointer: arg_pool
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_pool arg_error
         return: @BridgeAbi\Pointer
     d_ba594df156f75e5880c4:
-        @BridgeAbi\Pointer: arg_uri
-        @BridgeAbi\Pointer: arg_scram
+        @BridgeAbi\Pointer: arg_uri arg_scram
         @BridgeAbi\NativeValue: arg_algo
     d_baa8bb5a8dea830c29ce:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_wc
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_iter arg_wc arg_error
         return: _Bool
     d_bab77a9ff994e915ff7a:
         @BridgeAbi\Pointer: arg_queue
@@ -2181,68 +1624,45 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_stream
         return: @BridgeAbi\Pointer
     d_bc0b88ac312dba97215d:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_comment
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_iter arg_comment arg_error
         return: _Bool
     d_bc6c7601b14185bcd749:
         @BridgeAbi\NativeValue: arg_params
         return: @BridgeAbi\Pointer
     d_bccd6c806c39d8be55e6:
-        @BridgeAbi\Pointer: arg_description
-        @BridgeAbi\Pointer: arg_election_id
+        @BridgeAbi\Pointer: arg_description arg_election_id
     d_bd5e0b625bd63acafef6:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_read_prefs
-        @BridgeAbi\Pointer: arg_read_concern
-        @BridgeAbi\Pointer: arg_write_concern
+        @BridgeAbi\Pointer: arg_client arg_name arg_read_prefs arg_read_concern arg_write_concern
         return: @BridgeAbi\Pointer
     d_bde0795516f185ea4039:
-        @BridgeAbi\Pointer: arg_td
-        @BridgeAbi\Pointer: arg_log_and_monitor
-        @BridgeAbi\Pointer: arg_host_list
+        @BridgeAbi\Pointer: arg_td arg_log_and_monitor arg_host_list
     d_bdfceabcc5b7e0cd5999:
         @BridgeAbi\Pointer: arg_list
         return: @BridgeAbi\NativeValue
     d_beaafdc0dca58b1ee595:
-        @BridgeAbi\Pointer: arg_cmd
-        @BridgeAbi\Pointer: arg_uri
-        @BridgeAbi\Pointer: arg_oidc_access_token
+        @BridgeAbi\Pointer: arg_cmd arg_uri arg_oidc_access_token
         u32: arg_server_id
         @BridgeAbi\Pointer: arg_scram
     d_becbf43993c7348484a0:
-        @BridgeAbi\Pointer: arg_state
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_user
-        @BridgeAbi\NativeValue: arg_ulen
-        @BridgeAbi\NativeValue: arg_protect
+        @BridgeAbi\Pointer: arg_state arg_data arg_user
+        @BridgeAbi\NativeValue: arg_ulen arg_protect
         return: int
     d_bf7330e3c35f95e01e9c:
-        @BridgeAbi\Pointer: arg_topology
-        @BridgeAbi\Pointer: arg_log_context
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_topology arg_log_context arg_error
         return: @BridgeAbi\Pointer
     d_bf8332dd4ab5041c071c:
         @BridgeAbi\Pointer: arg_session
-        u32: arg_t
-        u32: arg_i
+        u32: arg_t arg_i
     d_bfe1b18dd7dcbcbf10a4:
         @BridgeAbi\Pointer: arg_params
         return: _Bool
     d_c035aa38d5e837be3229:
-        @BridgeAbi\Pointer: arg_parts
-        @BridgeAbi\Pointer: arg_api
+        @BridgeAbi\Pointer: arg_parts arg_api
     d_c1405d2e9f35d8c91be3:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_mongoc_create_index_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_mongoc_create_index_opts arg_error
         return: _Bool
     d_c1a1530eff712b4f7878:
-        @BridgeAbi\Pointer: arg_new
-        @BridgeAbi\Pointer: arg_old
+        @BridgeAbi\Pointer: arg_new arg_old
         return: _Bool
     d_c1e3df5911ea87f6dec5:
         @BridgeAbi\Pointer: arg_ptr
@@ -2256,41 +1676,26 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_self
         return: _Bool
     d_c2ce3526d3fa8f86ce7e:
-        @BridgeAbi\Pointer: arg_session
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_reply
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_session arg_ctx arg_reply arg_error
         return: _Bool
     d_c2f3d35a573b4f8cab6f:
         @BridgeAbi\Pointer: arg_set
         u32: arg_id
     d_c3b61d00ec7d25ae273c:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_mongoc_delete_many_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_mongoc_delete_many_opts arg_error
         return: _Bool
     d_c3d52785843bfcdcda32:
-        @BridgeAbi\Pointer: arg_cluster_time
-        @BridgeAbi\Pointer: arg_timestamp
-        @BridgeAbi\Pointer: arg_increment
+        @BridgeAbi\Pointer: arg_cluster_time arg_timestamp arg_increment
         return: _Bool
     d_c3e5321c4eb9c4470830:
-        @BridgeAbi\Pointer: arg_page
-        @BridgeAbi\Pointer: arg_src
+        @BridgeAbi\Pointer: arg_page arg_src
         u32: arg_len
         return: i32
     d_c3f353f5ce70b2b2b153:
-        @BridgeAbi\Pointer: arg_desc
-        @BridgeAbi\Pointer: arg_buffer_array
+        @BridgeAbi\Pointer: arg_desc arg_buffer_array
         ulong: arg_buffer_count
     d_c3f5bfcc51e455268b0b:
-        @BridgeAbi\Pointer: arg_cluster
-        @BridgeAbi\Pointer: arg_log_context
-        @BridgeAbi\Pointer: arg_read_prefs
-        @BridgeAbi\Pointer: arg_cs
-        @BridgeAbi\Pointer: arg_reply
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_cluster arg_log_context arg_read_prefs arg_cs arg_reply arg_error
         return: @BridgeAbi\Pointer
     d_c442e3217e22a70e1e42:
         @BridgeAbi\Pointer: arg_bin
@@ -2301,28 +1706,21 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\NativeValue: arg_description_len
         @BridgeAbi\Pointer: arg_read_prefs
     d_c535c2524a4374c16d83:
-        @BridgeAbi\Pointer: arg_item
-        @BridgeAbi\Pointer: arg_ctx
+        @BridgeAbi\Pointer: arg_item arg_ctx
     d_c646859193ddee8445ea:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_mongoc_bulk_remove_many_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_mongoc_bulk_remove_many_opts arg_error
         return: _Bool
     d_c6a84757b8841e94abee:
         @BridgeAbi\Pointer: arg_name
         return: @BridgeAbi\Pointer
     d_c6c25268e3d5f89efecf:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
+        @BridgeAbi\Pointer: arg_client arg_opts
     d_c767f7961bf83f77b133:
-        @BridgeAbi\Pointer: arg_cursor
-        @BridgeAbi\Pointer: arg_option
+        @BridgeAbi\Pointer: arg_cursor arg_option
         return: _Bool
     d_c88aee46230126f65c6e:
         @BridgeAbi\NativeValue: arg_qflags
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_secondary_ok
+        @BridgeAbi\Pointer: arg_opts arg_secondary_ok
     d_c8d84fcd91608c30194e:
         @BridgeAbi\Pointer: arg_opt
         return: _Bool
@@ -2331,22 +1729,17 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Callback: arg_deleter
         return: @BridgeAbi\NativeValue
     d_c9ab7372a35aa6f032e2:
-        @BridgeAbi\Pointer: arg_scram
-        @BridgeAbi\Pointer: arg_inbuf
+        @BridgeAbi\Pointer: arg_scram arg_inbuf
         u32: arg_inbuflen
         @BridgeAbi\Pointer: arg_outbuf
         u32: arg_outbufmax
-        @BridgeAbi\Pointer: arg_outbuflen
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_outbuflen arg_error
         return: _Bool
     d_c9bd1200fdea0729c410:
-        @BridgeAbi\NativeValue: arg_n_members
-        @BridgeAbi\NativeValue: arg_num_bytes
+        @BridgeAbi\NativeValue: arg_n_members arg_num_bytes
         return: @BridgeAbi\Pointer
     d_c9ca525c37a0fd483b17:
-        @BridgeAbi\Pointer: arg_tls
-        @BridgeAbi\Pointer: arg_hostname
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_tls arg_hostname arg_error
         return: _Bool
     d_ca01950c75a3e92cf422:
         @BridgeAbi\Pointer: arg_set
@@ -2359,23 +1752,18 @@ C99SignatureData_databases_mongo_c_driver:
     d_ca3b4d78b0d9028ab282:
         return: u32
     d_ca4c432a3e5d5b958ab8:
-        @BridgeAbi\Pointer: arg_bson
-        @BridgeAbi\Pointer: arg_stage
-        @BridgeAbi\Pointer: arg_opts
+        @BridgeAbi\Pointer: arg_bson arg_stage arg_opts
         return: @BridgeAbi\Pointer
     d_ca6953a79cd06e51bccf:
         i32: arg_version
         return: @BridgeAbi\Pointer
     d_ca78cd63fb4542c3c092:
-        @BridgeAbi\Pointer: arg_td
-        @BridgeAbi\Pointer: arg_log_and_monitor
-        @BridgeAbi\Pointer: arg_sd
+        @BridgeAbi\Pointer: arg_td arg_log_and_monitor arg_sd
     d_cb87862553ec2b1587fd:
         @BridgeAbi\NativeValue: arg_ptr
         return: @BridgeAbi\NativeValue
     d_cba3f3784114c45b5c09:
-        @BridgeAbi\Pointer: arg_host_list
-        @BridgeAbi\Pointer: arg_host_and_port
+        @BridgeAbi\Pointer: arg_host_list arg_host_and_port
         return: _Bool
     d_cbf823edab2c837f3701:
         @BridgeAbi\Pointer: arg_td
@@ -2383,26 +1771,20 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_service_id
         return: u32
     d_cc3098a47b3c9e1c9a00:
-        @BridgeAbi\Pointer: arg_sasl
-        @BridgeAbi\Pointer: arg_inbuf
+        @BridgeAbi\Pointer: arg_sasl arg_inbuf
         u32: arg_inbuflen
-        @BridgeAbi\Pointer: arg_outbuf
-        @BridgeAbi\Pointer: arg_outbuflen
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_outbuf arg_outbuflen arg_error
         return: _Bool
     d_cc74f212c4bf7fd77be7:
-        @BridgeAbi\Pointer: arg_b1
-        @BridgeAbi\Pointer: arg_b2
+        @BridgeAbi\Pointer: arg_b1 arg_b2
         @BridgeAbi\NativeValue: arg_len
         return: int
     d_cd0890802c193c535bf6:
         @BridgeAbi\Pointer: arg_mongoc_find_and_modify_appended_opts
     d_cdcf6f1e18dc4d3813b0:
         @BridgeAbi\Pointer: arg_id
-        int: arg_cert_status
-        int: arg_reason
-        @BridgeAbi\Pointer: arg_this_update
-        @BridgeAbi\Pointer: arg_next_update
+        int: arg_cert_status arg_reason
+        @BridgeAbi\Pointer: arg_this_update arg_next_update
     d_ce4042924015afec8b3d:
         @BridgeAbi\Pointer: arg_server_stream
     d_ce458428f298205dd7d8:
@@ -2411,46 +1793,30 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_acmd
         return: _Bool
     d_ceaa613ce73f8f4a6c02:
-        @BridgeAbi\Pointer: arg_session
-        @BridgeAbi\Pointer: arg_cmd
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_session arg_cmd arg_error
         return: _Bool
     d_cef086b9e6ede04f4ac8:
-        @BridgeAbi\Pointer: arg_in_utf8
-        @BridgeAbi\Pointer: arg_err
+        @BridgeAbi\Pointer: arg_in_utf8 arg_err
         return: @BridgeAbi\Pointer
     d_cefe9431c81dc6fff781:
-        @BridgeAbi\Pointer: arg_cmd
-        @BridgeAbi\Pointer: arg_out
+        @BridgeAbi\Pointer: arg_cmd arg_out
     d_cf317ffc4a40f32c3932:
-        @BridgeAbi\Pointer: arg_parts
-        @BridgeAbi\Pointer: arg_wc
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_parts arg_wc arg_error
         return: _Bool
     d_cf3b8f11d7128fe3dbf0:
         @BridgeAbi\Pointer: arg_node
     d_cf50ced6525cf087e309:
-        @BridgeAbi\Pointer: arg_crypt
-        @BridgeAbi\Pointer: arg_kms_provider
-        @BridgeAbi\Pointer: arg_masterkey
-        @BridgeAbi\Pointer: arg_keyaltnames
+        @BridgeAbi\Pointer: arg_crypt arg_kms_provider arg_masterkey arg_keyaltnames
         u32: arg_keyaltnames_count
         @BridgeAbi\Pointer: arg_keymaterial
         u32: arg_keymaterial_len
-        @BridgeAbi\Pointer: arg_doc_out
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_doc_out arg_error
         return: _Bool
     d_cf62fb6fc7f028ac367d:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_cmd
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_reply
+        @BridgeAbi\Pointer: arg_client arg_cmd arg_opts arg_reply
         return: @BridgeAbi\Pointer
     d_cfef24202017a65ea04e:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_mongoc_change_stream_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_mongoc_change_stream_opts arg_error
         return: _Bool
     d_cffcec140912be948641:
         @BridgeAbi\Pointer: arg_insert
@@ -2458,57 +1824,38 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_error
         return: _Bool
     d_d01e2299ee8fb8fb6b78:
-        @BridgeAbi\Pointer: arg_topology
-        @BridgeAbi\Pointer: arg_td
+        @BridgeAbi\Pointer: arg_topology arg_td
     d_d02842caa81699076c7e:
-        @BridgeAbi\Pointer: arg_cmd
-        @BridgeAbi\Pointer: arg_reply
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_cmd arg_reply arg_error
         return: _Bool
     d_d054aa69393f6b11f922:
-        @BridgeAbi\Pointer: arg_ts
-        @BridgeAbi\Pointer: arg_name
+        @BridgeAbi\Pointer: arg_ts arg_name
         return: _Bool
     d_d14160c18889268f2f94:
-        @BridgeAbi\Pointer: arg_host_list
-        @BridgeAbi\Pointer: arg_host_and_port
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_host_list arg_host_and_port arg_error
         return: _Bool
     d_d1d68f2697140def3fb1:
         @BridgeAbi\Pointer: arg_mongoc_gridfs_bucket_upload_opts
     d_d1df757e8103c4a14db2:
-        @BridgeAbi\Pointer: arg_parts
-        @BridgeAbi\Pointer: arg_cs
+        @BridgeAbi\Pointer: arg_parts arg_cs
     d_d2017ae462911a1049a6:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_mongoc_insert_many_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_mongoc_insert_many_opts arg_error
         return: _Bool
     d_d20503d5f07bcdf8b2bb:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_cs
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_iter arg_cs arg_error
         return: _Bool
     d_d2a274a3da7ba79e7c6b:
         @BridgeAbi\Pointer: arg_scram
         @BridgeAbi\NativeValue: arg_algo
     d_d2abd3de0b0298509e55:
-        @BridgeAbi\Pointer: arg_command
-        @BridgeAbi\Pointer: arg_selector
-        @BridgeAbi\Pointer: arg_opts
+        @BridgeAbi\Pointer: arg_command arg_selector arg_opts
     d_d3d5acd71e40e775024c:
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_key
+        @BridgeAbi\Pointer: arg_iter arg_key
         i64: arg_v_int64
         @BridgeAbi\Pointer: arg_data
         return: _Bool
     d_d43ebe2ac4e728a937bd:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_mongoc_bulk_insert_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_mongoc_bulk_insert_opts arg_error
         return: _Bool
     d_d490c0751ef5136e2f67:
         @BridgeAbi\Pointer: arg_list
@@ -2518,34 +1865,24 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_client
         u32: arg_server_id
         i64: arg_cursor_id
-        @BridgeAbi\Pointer: arg_db
-        @BridgeAbi\Pointer: arg_collection
-        @BridgeAbi\Pointer: arg_cs
+        @BridgeAbi\Pointer: arg_db arg_collection arg_cs
     d_d4de8f5fecb55d305ee1:
         @BridgeAbi\Pointer: arg_cursor
         return: @BridgeAbi\Pointer
     d_d5f2b47afe68b6014533:
-        @BridgeAbi\Pointer: arg_scram
-        @BridgeAbi\Pointer: arg_pass
+        @BridgeAbi\Pointer: arg_scram arg_pass
     d_d61ec7ff6eff6b6ed679:
-        @BridgeAbi\Pointer: arg_command
-        @BridgeAbi\Pointer: arg_selector
-        @BridgeAbi\Pointer: arg_update
-        @BridgeAbi\Pointer: arg_cmd_opts
-        @BridgeAbi\Pointer: arg_opts
+        @BridgeAbi\Pointer: arg_command arg_selector arg_update arg_cmd_opts arg_opts
         @BridgeAbi\NativeValue: arg_flags
         i64: arg_operation_id
     d_d641cf4cbdd078f9918e:
-        @BridgeAbi\Pointer: arg_async
-        @BridgeAbi\Pointer: arg_stream
+        @BridgeAbi\Pointer: arg_async arg_stream
         _Bool: arg_is_setup_done
         @BridgeAbi\Pointer: arg_dns_result
         @BridgeAbi\Callback: arg_connect_callback
         @BridgeAbi\NativeValue: arg_connect_delay
         @BridgeAbi\Callback: arg_setup
-        @BridgeAbi\Pointer: arg_setup_ctx
-        @BridgeAbi\Pointer: arg_dbname
-        @BridgeAbi\Pointer: arg_cmd
+        @BridgeAbi\Pointer: arg_setup_ctx arg_dbname arg_cmd
         i32: arg_cmd_opcode
         @BridgeAbi\Callback: arg_cb
         @BridgeAbi\Pointer: arg_userdata
@@ -2557,8 +1894,7 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_source
         return: double
     d_d79e94e86a780375b1a8:
-        @BridgeAbi\Pointer: arg_gm
-        @BridgeAbi\Pointer: arg_key
+        @BridgeAbi\Pointer: arg_gm arg_key
         return: u32
     d_d7b987e77cc256f417d0:
         @BridgeAbi\Pointer: arg_client
@@ -2569,72 +1905,46 @@ C99SignatureData_databases_mongo_c_driver:
         i32: arg_timeout
         return: @BridgeAbi\NativeValue
     d_d852af28d51fc73194e9:
-        @BridgeAbi\Pointer: arg_req
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_req arg_error
         return: _Bool
     d_d85ef472c941a6d5fa72:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_file
+        @BridgeAbi\Pointer: arg_context arg_file
         @BridgeAbi\NativeValue: arg_type
         return: int
     d_d8617b22841a4e5e02b8:
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_bson
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_iter arg_bson arg_error
         return: _Bool
     d_d86b50f55205ed99e591:
-        @BridgeAbi\Pointer: arg_params
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_params arg_user_data
     d_d9487aea2bf63675df0f:
-        @BridgeAbi\Pointer: arg_ssl_opt
-        @BridgeAbi\Pointer: arg_bson
-        @BridgeAbi\Pointer: arg_errmsg
+        @BridgeAbi\Pointer: arg_ssl_opt arg_bson arg_errmsg
         return: _Bool
     d_d968c653018f649f5f30:
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_key
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_iter arg_key arg_data
         return: _Bool
     d_da74dc006d5917412ba9:
-        @BridgeAbi\Pointer: arg_md
-        @BridgeAbi\Pointer: arg_appname
+        @BridgeAbi\Pointer: arg_md arg_appname
         return: @BridgeAbi\Pointer
     d_da810fae73ec7b5a8825:
-        @BridgeAbi\Pointer: arg_base_stream
-        @BridgeAbi\Pointer: arg_host
-        @BridgeAbi\Pointer: arg_opt
+        @BridgeAbi\Pointer: arg_base_stream arg_host arg_opt
         @BridgeAbi\NativeValue: arg_secure_channel_cred_ptr
         return: @BridgeAbi\Pointer
     d_da957f44caa16059541a:
         return: i64
     d_db6d4e8d64c1926fa011:
-        @BridgeAbi\Pointer: arg_command
-        @BridgeAbi\Pointer: arg_document
-        @BridgeAbi\Pointer: arg_cmd_opts
-        @BridgeAbi\Pointer: arg_insert_id
+        @BridgeAbi\Pointer: arg_command arg_document arg_cmd_opts arg_insert_id
         i64: arg_operation_id
     d_dc8702376e0c267db213:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_db_and_collection
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_user_prefs
-        @BridgeAbi\Pointer: arg_default_prefs
-        @BridgeAbi\Pointer: arg_read_concern
+        @BridgeAbi\Pointer: arg_client arg_db_and_collection arg_opts arg_user_prefs arg_default_prefs arg_read_concern
         return: @BridgeAbi\Pointer
     d_dce9038109543a2d12c0:
         @BridgeAbi\Pointer: arg_description
         return: _Bool
     d_dd09ee1da1c19deff271:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_mongoc_aggregate_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_mongoc_aggregate_opts arg_error
         return: _Bool
     d_ddac9aa5769411aef246:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_db_and_coll
-        @BridgeAbi\Pointer: arg_cmd
-        @BridgeAbi\Pointer: arg_read_prefs
+        @BridgeAbi\Pointer: arg_client arg_db_and_coll arg_cmd arg_read_prefs
         return: @BridgeAbi\Pointer
     d_dde7cbfcc63ab3336690:
         @BridgeAbi\Pointer: arg_opt
@@ -2650,14 +1960,10 @@ C99SignatureData_databases_mongo_c_driver:
     d_dfd50ae81c4c3a8cc019:
         @BridgeAbi\Pointer: arg_mongoc_gridfs_bucket_opts
     d_e02ae7b48bdfe8077765:
-        @BridgeAbi\Pointer: arg_collection
-        @BridgeAbi\Pointer: arg_keys
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_collection arg_keys arg_opts arg_error
         return: _Bool
     d_e0cb484389f3242d2dfd:
-        @BridgeAbi\Pointer: arg_cursor
-        @BridgeAbi\Pointer: arg_log_context
+        @BridgeAbi\Pointer: arg_cursor arg_log_context
         return: @BridgeAbi\Pointer
     d_e0f9e643bf9d559957e6:
         @BridgeAbi\Pointer: arg_source
@@ -2665,20 +1971,17 @@ C99SignatureData_databases_mongo_c_driver:
         u64: arg_v
         return: @BridgeAbi\NativeValue
     d_e13622bc9efd67643b3f:
-        @BridgeAbi\Pointer: arg_timestamp
-        @BridgeAbi\Pointer: arg_iter
+        @BridgeAbi\Pointer: arg_timestamp arg_iter
     d_e1763bfe2672146e34e3:
         @BridgeAbi\Pointer: arg_mongoc_replace_one_opts
     d_e191d7cc1c0d21de2198:
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_src
+        @BridgeAbi\Pointer: arg_dst arg_src
     d_e1c37c0a5b49b18935d3:
         @BridgeAbi\Pointer: arg_topology
         u32: arg_server_id
         _Bool: arg_handshake_complete
         @BridgeAbi\NativeValue: arg_type
-        @BridgeAbi\Pointer: arg_reply
-        @BridgeAbi\Pointer: arg_why
+        @BridgeAbi\Pointer: arg_reply arg_why
         u32: arg_generation
         @BridgeAbi\Pointer: arg_service_id
         return: _Bool
@@ -2687,12 +1990,10 @@ C99SignatureData_databases_mongo_c_driver:
         return: @BridgeAbi\Pointer
     d_e25dc97ac3bcde9a5514:
         @BridgeAbi\NativeValue: arg_spelling
-        @BridgeAbi\Pointer: arg_out
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_out arg_error
         return: _Bool
     d_e2731c9a47c97b4b12c0:
-        @BridgeAbi\Pointer: arg_sasl
-        @BridgeAbi\Pointer: arg_user
+        @BridgeAbi\Pointer: arg_sasl arg_user
     d_e44da5ef7141e0183e34:
         @BridgeAbi\Pointer: arg_generator
     d_e468ba06c1d5bf454475:
@@ -2708,11 +2009,7 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_b
         return: int
     d_e5617c54e727f573674c:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_db_name
-        @BridgeAbi\Pointer: arg_reply
-        @BridgeAbi\Pointer: arg_decrypted
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_db_name arg_reply arg_decrypted arg_error
         return: _Bool
     d_e570bd9e5cc157ff9fb1:
         @BridgeAbi\Pointer: arg_ts
@@ -2722,13 +2019,9 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_str
         return: _Bool
     d_e5e787b747ec185d94a5:
-        @BridgeAbi\Pointer: arg_params
-        @BridgeAbi\Pointer: arg_username
+        @BridgeAbi\Pointer: arg_params arg_username
     d_e60fcb666c32c7b20bfa:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_rc
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_iter arg_rc arg_error
         return: _Bool
     d_e61d0bc00039a162dcfb:
         @BridgeAbi\Pointer: arg_db
@@ -2736,8 +2029,7 @@ C99SignatureData_databases_mongo_c_driver:
     d_e644cd550a9f739befa6:
         @BridgeAbi\Pointer: arg_mongoc_bulk_replace_one_opts
     d_e6d4edb7d223053bdf9e:
-        @BridgeAbi\Pointer: arg_ts
-        @BridgeAbi\Pointer: arg_host
+        @BridgeAbi\Pointer: arg_ts arg_host
         return: _Bool
     d_e74af351f4b57f2c1b1c:
         @BridgeAbi\Pointer: arg_ts
@@ -2748,30 +2040,22 @@ C99SignatureData_databases_mongo_c_driver:
     d_e79d01d98d2b5b71c767:
         @BridgeAbi\Pointer: arg_page
     d_e7d7accce5ca64a9cc04:
-        @BridgeAbi\Pointer: arg_uri
-        @BridgeAbi\Pointer: arg_host_and_port
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_uri arg_host_and_port arg_error
         return: _Bool
     d_e866b668eefb11e704cf:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_mongoc_count_document_opts
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_opts arg_mongoc_count_document_opts arg_error
         return: _Bool
     d_e8de31eb695c1160e412:
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_value
+        @BridgeAbi\Pointer: arg_name arg_value
         return: _Bool
     d_e90624e72f58dab622e5:
         @BridgeAbi\Pointer: arg_ctx
         return: _Bool
     d_e967c981c2597cbc014b:
-        @BridgeAbi\Pointer: arg_host_a
-        @BridgeAbi\Pointer: arg_host_b
+        @BridgeAbi\Pointer: arg_host_a arg_host_b
         return: _Bool
     d_e9bd77756e74bded82e5:
-        @BridgeAbi\NativeValue: arg_min
-        @BridgeAbi\NativeValue: arg_max
+        @BridgeAbi\NativeValue: arg_min arg_max
         return: @BridgeAbi\NativeValue
     d_e9c337617033c6a8db82:
         @BridgeAbi\Pointer: arg_cluster
@@ -2782,22 +2066,18 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_ctx
         return: @BridgeAbi\Pointer
     d_ea973a4ba3052a478544:
-        @BridgeAbi\Pointer: arg_path
-        @BridgeAbi\Pointer: arg_name_key
+        @BridgeAbi\Pointer: arg_path arg_name_key
         @BridgeAbi\NativeValue: arg_name_key_len
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_version_key
+        @BridgeAbi\Pointer: arg_name arg_version_key
         @BridgeAbi\NativeValue: arg_version_key_len
         @BridgeAbi\Pointer: arg_version
     d_ea991ed09532536fe7be:
-        @BridgeAbi\Pointer: arg_ssl
-        @BridgeAbi\Pointer: arg_opts
+        @BridgeAbi\Pointer: arg_ssl arg_opts
         return: int
     d_eadaf008cb87750823de:
         @BridgeAbi\Pointer: arg_session
     d_eb24bf9ba3ef8f54197b:
-        @BridgeAbi\Pointer: arg_tls
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_tls arg_data
         @BridgeAbi\NativeValue: arg_data_length
         return: @BridgeAbi\NativeValue
     d_eb97a243a1b1b295f439:
@@ -2811,10 +2091,7 @@ C99SignatureData_databases_mongo_c_driver:
     d_ebf3d0305883964bab74:
         @BridgeAbi\Pointer: arg_set
         @BridgeAbi\NativeValue: arg_optype
-        @BridgeAbi\Pointer: arg_topology
-        @BridgeAbi\Pointer: arg_read_pref
-        @BridgeAbi\Pointer: arg_must_use_primary
-        @BridgeAbi\Pointer: arg_ds
+        @BridgeAbi\Pointer: arg_topology arg_read_pref arg_must_use_primary arg_ds
         i64: arg_local_threshold_ms
     d_ec29d0965c743f0d7542:
         @BridgeAbi\Pointer: arg_mongoc_insert_one_opts
@@ -2822,92 +2099,67 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_params
         i64: arg_timeout
     d_ec7f750f1b7d16de6229:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_dbName
-        @BridgeAbi\Pointer: arg_collName
-        @BridgeAbi\Pointer: arg_encryptedFields
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_dbName arg_collName arg_encryptedFields arg_error
         return: _Bool
     d_ed2265aad99dd3ae76b1:
         @BridgeAbi\Pointer: arg_mem
     d_eea3da4e01ce308b7bc3:
-        @BridgeAbi\Pointer: arg_stream
-        @BridgeAbi\Pointer: arg_events
-        @BridgeAbi\Pointer: arg_ctx
+        @BridgeAbi\Pointer: arg_stream arg_events arg_ctx
         @BridgeAbi\NativeValue: arg_deadline
         @BridgeAbi\Pointer: arg_error
         return: int
     d_eeca58cbe70fc9f64f92:
-        @BridgeAbi\Pointer: arg_topology
-        @BridgeAbi\Pointer: arg_opts
+        @BridgeAbi\Pointer: arg_topology arg_opts
     d_ef6cf107573c1f8e37ed:
         @BridgeAbi\Pointer: arg_scram
     d_efad80b1d34703b5752c:
-        @BridgeAbi\Pointer: arg_prev_td
-        @BridgeAbi\Pointer: arg_new_td
-        @BridgeAbi\Pointer: arg_log_and_monitor
+        @BridgeAbi\Pointer: arg_prev_td arg_new_td arg_log_and_monitor
     d_f045ee40355f3556dba6:
         @BridgeAbi\Pointer: arg_cluster
     d_f050e1258dd84f9d94e7:
-        @BridgeAbi\Pointer: arg_pool
-        @BridgeAbi\Pointer: arg_visit_userdata
+        @BridgeAbi\Pointer: arg_pool arg_visit_userdata
         @BridgeAbi\Callback: arg_visitor
     d_f08f980fb89df4a54f07:
-        @BridgeAbi\Pointer: arg_ptr
-        @BridgeAbi\Pointer: arg_pointee
+        @BridgeAbi\Pointer: arg_ptr arg_pointee
         @BridgeAbi\Callback: arg_deleter
     d_f0acf714599c5080d000:
-        @BridgeAbi\Pointer: arg_cursor
-        @BridgeAbi\Pointer: arg_response
+        @BridgeAbi\Pointer: arg_cursor arg_response
         return: _Bool
     d_f11d2a76080c75db4405:
-        @BridgeAbi\Pointer: arg_uri
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_uri arg_error
         return: _Bool
     d_f186d867b41ae323f1e5:
-        @BridgeAbi\Pointer: arg_read_prefs
-        @BridgeAbi\Pointer: arg_server_stream
-        @BridgeAbi\Pointer: arg_query_bson
+        @BridgeAbi\Pointer: arg_read_prefs arg_server_stream arg_query_bson
         i32: arg_initial_flags
         @BridgeAbi\Pointer: arg_result
     d_f1ea1aa4843344d7fa80:
-        @BridgeAbi\Pointer: arg_ts
-        @BridgeAbi\Pointer: arg_copy_into
+        @BridgeAbi\Pointer: arg_ts arg_copy_into
     d_f2d9c2cc1f5429d6ba9d:
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_key
+        @BridgeAbi\Pointer: arg_iter arg_key
         u32: arg_type_code
         @BridgeAbi\Pointer: arg_data
     d_f3be7d5d778e943a551a:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_userdata
+        @BridgeAbi\Pointer: arg_self arg_userdata
     d_f3c49ace7d075836fff3:
-        @BridgeAbi\Pointer: arg_rpc
-        @BridgeAbi\Pointer: arg_reply
+        @BridgeAbi\Pointer: arg_rpc arg_reply
         return: _Bool
     d_f4c1172417efbfc73973:
-        @BridgeAbi\Pointer: arg_crypto
-        @BridgeAbi\Pointer: arg_input
+        @BridgeAbi\Pointer: arg_crypto arg_input
         @BridgeAbi\NativeValue: arg_input_len
         @BridgeAbi\Pointer: arg_hash_out
         return: _Bool
     d_f4f1665a0d3c345e18f6:
-        @BridgeAbi\Pointer: arg_td
-        @BridgeAbi\Pointer: arg_bson
-        @BridgeAbi\NativeValue: arg_flags
-        @BridgeAbi\NativeValue: arg_servers_flags
+        @BridgeAbi\Pointer: arg_td arg_bson
+        @BridgeAbi\NativeValue: arg_flags arg_servers_flags
         return: _Bool
     d_f52a04ec8c6c9c09f296:
-        @BridgeAbi\Pointer: arg_cs
-        @BridgeAbi\Pointer: arg_reply
+        @BridgeAbi\Pointer: arg_cs arg_reply
     d_f53de3b91796c91d6172:
-        @BridgeAbi\Pointer: arg_cursor
-        @BridgeAbi\Pointer: arg_command
+        @BridgeAbi\Pointer: arg_cursor arg_command
     d_f5975ada02b6f5eaddaf:
         @BridgeAbi\Pointer: arg_mongoc_change_stream_opts
     d_f60533efe161410066b1:
-        @BridgeAbi\Pointer: arg_ts
-        @BridgeAbi\Pointer: arg_host
+        @BridgeAbi\Pointer: arg_ts arg_host
         u32: arg_id
         _Bool: arg_hello_ok
     d_f6116658a29196ce3f8a:
@@ -2916,39 +2168,28 @@ C99SignatureData_databases_mongo_c_driver:
     d_f68a5e35faac0cf11590:
         @BridgeAbi\Pointer: arg_rpc
         i32: arg_error_api_version
-        @BridgeAbi\Pointer: arg_error
-        @BridgeAbi\Pointer: arg_error_doc
+        @BridgeAbi\Pointer: arg_error arg_error_doc
         return: _Bool
     d_f6e49a7297cce88ab252:
         @BridgeAbi\Pointer: arg_td
         return: _Bool
     d_f76ab03721615ca10640:
-        @BridgeAbi\Pointer: arg_kms_providers
-        @BridgeAbi\Pointer: arg_schema_map
-        @BridgeAbi\Pointer: arg_encrypted_fields_map
-        @BridgeAbi\Pointer: arg_tls_opts
-        @BridgeAbi\Pointer: arg_crypt_shared_lib_path
-        _Bool: arg_crypt_shared_lib_required
-        _Bool: arg_bypass_auto_encryption
-        _Bool: arg_bypass_query_analysis
-        @BridgeAbi\NativeValue: arg_creds_cb
-        @BridgeAbi\NativeValue: arg_cache_expiration_ms
+        @BridgeAbi\Pointer: arg_kms_providers arg_schema_map arg_encrypted_fields_map arg_tls_opts arg_crypt_shared_lib_path
+        _Bool: arg_crypt_shared_lib_required arg_bypass_auto_encryption arg_bypass_query_analysis
+        @BridgeAbi\NativeValue: arg_creds_cb arg_cache_expiration_ms
         @BridgeAbi\Pointer: arg_error
         return: @BridgeAbi\Pointer
     d_f789decd0b3f62d6cfe1:
         @BridgeAbi\Pointer: arg_mongoc_bulk_insert_opts
     d_f7d4aa40677fae42257b:
-        @BridgeAbi\Pointer: arg_topology
-        @BridgeAbi\Pointer: arg_reply
+        @BridgeAbi\Pointer: arg_topology arg_reply
     d_f80197d3783d1b2bfc5c:
         @BridgeAbi\Pointer: arg_params
         i32: arg_version
     d_f8260c82702c478118ce:
         @BridgeAbi\Pointer: arg_request
     d_f88153e08a1205d52659:
-        @BridgeAbi\Pointer: arg_op
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_db_name
+        @BridgeAbi\Pointer: arg_op arg_client arg_db_name
         @BridgeAbi\NativeValue: arg_user_query_flags
         @BridgeAbi\Pointer: arg_command_body
     d_f8ef493ee1f5c9377601:
@@ -2957,67 +2198,43 @@ C99SignatureData_databases_mongo_c_driver:
     d_f911079726faa720a0a3:
         @BridgeAbi\Pointer: arg_sasl
     d_f92a38aea3bacedd69e7:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_reply
-        @BridgeAbi\Pointer: arg_opts
+        @BridgeAbi\Pointer: arg_client arg_reply arg_opts
         return: @BridgeAbi\Pointer
     d_f93550c126d5873f4103:
         @BridgeAbi\Pointer: arg_ts
         _Bool: arg_obey_cooldown
     d_f940327e63a5c1dca3d0:
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_key
-        @BridgeAbi\Pointer: arg_v_oid
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_iter arg_key arg_v_oid arg_data
         return: _Bool
     d_f951e935175d8d32642e:
         @BridgeAbi\Pointer: arg_appname
         return: _Bool
     d_f9bfe87192333900d074:
-        @BridgeAbi\Pointer: arg_cursor
-        @BridgeAbi\Pointer: arg_ns
+        @BridgeAbi\Pointer: arg_cursor arg_ns
         u32: arg_nslen
     d_f9c875289f79848f4c94:
-        @BridgeAbi\Pointer: arg_iter
-        @BridgeAbi\Pointer: arg_key
-        @BridgeAbi\Pointer: arg_v_regex
-        @BridgeAbi\Pointer: arg_v_options
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_iter arg_key arg_v_regex arg_v_options arg_data
         return: _Bool
     d_f9cb6fccf612e9242945:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_host
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_client arg_host arg_error
         return: @BridgeAbi\Pointer
     d_fa19aa76840b8b790317:
-        @BridgeAbi\Pointer: arg_event
-        @BridgeAbi\Pointer: arg_command
-        @BridgeAbi\Pointer: arg_database_name
-        @BridgeAbi\Pointer: arg_command_name
-        i64: arg_request_id
-        i64: arg_operation_id
+        @BridgeAbi\Pointer: arg_event arg_command arg_database_name arg_command_name
+        i64: arg_request_id arg_operation_id
         @BridgeAbi\Pointer: arg_host
         u32: arg_server_id
         @BridgeAbi\Pointer: arg_service_id
         i64: arg_server_connection_id
-        @BridgeAbi\Pointer: arg_is_redacted
-        @BridgeAbi\Pointer: arg_context
+        @BridgeAbi\Pointer: arg_is_redacted arg_context
     d_fbcf19c2f33b18ef2950:
-        @BridgeAbi\Pointer: arg_sasl
-        @BridgeAbi\Pointer: arg_service_name
+        @BridgeAbi\Pointer: arg_sasl arg_service_name
     d_fbf8a8ad40905a24570e:
         @BridgeAbi\Pointer: arg_arg1
     d_fc47cf4890eb497b79b9:
         u16: arg_v
         return: @BridgeAbi\NativeValue
     d_fcb1dcbbd9ac42c85397:
-        @BridgeAbi\Pointer: arg_client
-        @BridgeAbi\Pointer: arg_db_and_coll
-        @BridgeAbi\Pointer: arg_cmd
-        @BridgeAbi\Pointer: arg_opts
-        @BridgeAbi\Pointer: arg_user_prefs
-        @BridgeAbi\Pointer: arg_default_prefs
-        @BridgeAbi\Pointer: arg_read_concern
+        @BridgeAbi\Pointer: arg_client arg_db_and_coll arg_cmd arg_opts arg_user_prefs arg_default_prefs arg_read_concern
         return: @BridgeAbi\Pointer
     d_fd6f48b7aff7c08ff20d:
         @BridgeAbi\Pointer: arg_interrupt
@@ -3025,26 +2242,22 @@ C99SignatureData_databases_mongo_c_driver:
         @BridgeAbi\Pointer: arg_self
         @BridgeAbi\NativeValue: arg_d
     d_fdde07a9d3d9b65a28fb:
-        u64: arg_min
-        u64: arg_max
+        u64: arg_min arg_max
         @BridgeAbi\Callback: arg_rand
         return: u64
     d_fe406399a0308a404294:
-        @BridgeAbi\Pointer: arg_buffer
-        @BridgeAbi\Pointer: arg_stream
+        @BridgeAbi\Pointer: arg_buffer arg_stream
         @BridgeAbi\NativeValue: arg_size
         i64: arg_timeout_msec
         @BridgeAbi\Pointer: arg_error
         return: _Bool
     d_ff2b1048306b08b41269:
         _Bool: arg_cmd_ret
-        @BridgeAbi\Pointer: arg_cmd_err
-        @BridgeAbi\Pointer: arg_reply
+        @BridgeAbi\Pointer: arg_cmd_err arg_reply
         return: _Bool
     d_ff8983449ccb90ca2e9c:
         u32: arg_id
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_data arg_error
     d_ffc0089565558608bf17:
         @BridgeAbi\Pointer: arg_buf
         int: arg_num

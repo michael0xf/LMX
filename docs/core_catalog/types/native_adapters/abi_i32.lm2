@@ -5,11 +5,11 @@ BridgeAbiI32Read:
     return: int32_t
     read:
         throws: BridgeAbiError
-        []char: text source\decimal
-        @: fields sys\descriptor(text)
-        @char: bytes (cast: (@char) \(fields\storage))
-        int32_t: value 0
-        int: status c.lmx_abi_read_i32(bytes, length(text), (@value))
+        []char: text := source\[]char\decimal
+        @: fields := sys\descriptor(text)
+        @char: bytes := (cast: (@char) \(fields\storage))
+        int32_t: value := 0
+        int: status := c.lmx_abi_read_i32(bytes, length(text), (@value))
         if: status != 0
             throw: BridgeAbiError(status "Integer does not fit int32_t")
         return: value
@@ -19,21 +19,21 @@ BridgeAbiI32Write:
     return: @BridgeAbi\Integer
     write:
         throws: BridgeAbiError
-        size_t: capacity c.lmx_abi_integer_text_capacity()
+        size_t: capacity := c.lmx_abi_integer_text_capacity()
         if: capacity = 0
             throw: BridgeAbiError(3 "Integer text capacity overflow")
-        @char: bytes (cast: (@char) c.malloc(capacity))
+        @char: bytes := (cast: (@char) c.malloc(capacity))
         if: bytes = 0
             throw: BridgeAbiError(1 "Integer text allocation failed")
         finally:
             c.free(bytes)
-        size_t: written 0
-        int: status c.lmx_abi_write_i32(value, bytes, capacity, (@written))
+        size_t: written := 0
+        int: status := c.lmx_abi_write_i32(value, bytes, capacity, (@written))
         if: status != 0
             throw: BridgeAbiError(status "Integer text conversion failed")
-        @: text ([]char: [])
+        @: text := ([]char: [])
         sys\resize(text written)
-        size_t: i 0
+        size_t: i := 0
         while: i < written
             text[i] := bytes[i]
             i += 1

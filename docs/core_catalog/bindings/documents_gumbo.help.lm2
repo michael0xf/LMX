@@ -1,96 +1,108 @@
 C99Help_documents_gumbo:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "documents:gumbo"
-    []char: revision "2026-12-06"
-    []char: adapterFile "document.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/documents_gumbo.lmx"
-    []char: methodGuide "help/documents_gumbo.md#method-capi_cafcbfab56552dae"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "documents:gumbo"
+        revision := "2026-12-06"
+        adapterFile := "document.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/documents_gumbo.lmx"
+        methodGuide := "help/documents_gumbo.md#method-capi_cafcbfab56552dae"
     Brief:
-        []char: title "Gumbo HTML parsing"
-        []char: summary "HTML5 document parsing and bounded string/vector helpers. GumboStringPiece borrows its byte range; parse trees are freed with the matching options allocator."
-        []char: operation "Compare two separately owned three-byte slices containing abc."
-        []char: nativeSymbol "gumbo_string_equals"
-        []char: cDeclaration "bool gumbo_string_equals ( const GumboStringPiece * str1 , const GumboStringPiece * str2 )"
-        []char: nativeResult "bool"
-        []char: resultModel "native_bool"
-        []char: adapterResult "native_bool"
-        []char: version "v0.10.1"
-        []char: license "Apache-2.0"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "Gumbo HTML parsing"
+            summary := "HTML5 document parsing and bounded string/vector helpers. GumboStringPiece borrows its byte range; parse trees are freed with the matching options allocator."
+            operation := "Compare two separately owned three-byte slices containing abc."
+            nativeSymbol := "gumbo_string_equals"
+            cDeclaration := "bool gumbo_string_equals ( const GumboStringPiece * str1 , const GumboStringPiece * str2 )"
+            nativeResult := "bool"
+            resultModel := "native_bool"
+            adapterResult := "native_bool"
+            version := "v0.10.1"
+            license := "Apache-2.0"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "Gumbo — разбор HTML"
-            []char: summary "Разбор HTML5 и операции над ограниченными строками и векторами. GumboStringPiece заимствует диапазон байтов; дерево освобождается аллокатором из соответствующих настроек."
-            []char: operation "Сравнение двух независимых трёхбайтовых срезов с содержимым abc."
+            []char:
+                title := "Gumbo — разбор HTML"
+                summary := "Разбор HTML5 и операции над ограниченными строками и векторами. GumboStringPiece заимствует диапазон байтов; дерево освобождается аллокатором из соответствующих настроек."
+                operation := "Сравнение двух независимых трёхбайтовых срезов с содержимым abc."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
     ---
     Fixture:
-        []char: entry "capi_cafcbfab56552dae"
-        []char: adapter "document\\markup\\gumbo_string_equals"
-        []char: call "document\\markup\\gumbo_string_equals"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_cafcbfab56552dae"
+            adapter := "document\\markup\\gumbo_string_equals"
+            call := "document\\markup\\gumbo_string_equals"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "str1"
-            []char: meaning "A GumboStringPiece with length 3 and readable bytes abc."
+            []char:
+                name := "str1"
+                meaning := "A GumboStringPiece with length 3 and readable bytes abc."
         argument01:
-            []char: name "str2"
-            []char: meaning "A second GumboStringPiece with length 3 and readable bytes abc at a different allocation."
+            []char:
+                name := "str2"
+                meaning := "A second GumboStringPiece with length 3 and readable bytes abc at a different allocation."
     ---
     Examples:
         usage:
-            const: @document\markup\gumbo\GumboStringPiece: str1
-            const: @document\markup\gumbo\GumboStringPiece: str2
+            const: @document\markup\gumbo\GumboStringPiece: str1 str2
             return: native_bool
             run:
                 return: document\markup\gumbo_string_equals(str1 str2)
     ---
     Tests:
-        []char: file "documents_gumbo.help.lm2"
-        []char: entry "C99Help_documents_gumbo\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_documents_gumbo\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "Compare two separately owned three-byte slices containing abc."
+        []char:
+            file := "documents_gumbo.help.lm2"
+            entry := "C99Help_documents_gumbo\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_documents_gumbo\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "Compare two separately owned three-byte slices containing abc."
         behavior:
-            const: @document\markup\gumbo\GumboStringPiece: str1
-            const: @document\markup\gumbo\GumboStringPiece: str2
+            const: @document\markup\gumbo\GumboStringPiece: str1 str2
             return: int
             check:
-                const: @document\markup\gumbo\GumboStringPiece: input00_00 str1
-                const: @document\markup\gumbo\GumboStringPiece: input00_01 str2
-                native_bool: actual00 C99Help_documents_gumbo\Examples\usage\run(input00_00 input00_01)
+                const: @document\markup\gumbo\GumboStringPiece:
+                    input00_00 := str1
+                    input00_01 := str2
+                native_bool: actual00 := C99Help_documents_gumbo\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/gumbo/src/string_piece.c"
-            int: line 30
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Returns true only when lengths match and memcmp finds equal bytes."
-            []char: sha256 "08a92fb76160f82e5b6a0a2229892057903ec4b76dbce08c8723b6479de1b0e9"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/gumbo/src/string_piece.c"
+            int: line := 30
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Returns true only when lengths match and memcmp finds equal bytes."
+                sha256 := "08a92fb76160f82e5b6a0a2229892057903ec4b76dbce08c8723b6479de1b0e9"
         upstream000:
-            []char: url "https://codeload.github.com/google/gumbo-parser/tar.gz/3973c58d759574f2899528d2b3379e17d66dbcad"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://codeload.github.com/google/gumbo-parser/tar.gz/3973c58d759574f2899528d2b3379e17d66dbcad"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char: url "https://github.com/google/gumbo-parser"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/google/gumbo-parser"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream002:
-            []char: url "https://github.com/google/gumbo-parser/releases/tag/v0.10.1"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/google/gumbo-parser/releases/tag/v0.10.1"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/gumbo/src/string_piece.c"
-            int: line 30
-            []char: kind "c_source"
-            []char: symbol "gumbo_string_equals"
-            []char: sha256 "08a92fb76160f82e5b6a0a2229892057903ec4b76dbce08c8723b6479de1b0e9"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=en#line-30"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=ru#line-30"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/gumbo/src/string_piece.c"
+            int: line := 30
+            []char:
+                kind := "c_source"
+                symbol := "gumbo_string_equals"
+                sha256 := "08a92fb76160f82e5b6a0a2229892057903ec4b76dbce08c8723b6479de1b0e9"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=en#line-30"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=ru#line-30"

@@ -4,8 +4,7 @@ include: "../bindings/standard.lm2"
 MoreSystemsCircleContact:
     return: int
     run:
-        geo\collision\cute_c2\c2Circle: a
-        geo\collision\cute_c2\c2Circle: b
+        geo\collision\cute_c2\c2Circle: a b
         geo\collision\cute_c2\c2Manifold: contact
         a\p\x := 0
         a\p\y := 0

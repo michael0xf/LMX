@@ -570,6 +570,17 @@ def audit(root: Path, *, sources_only: bool = False) -> dict:
                                 fail(publication_path, f"{stem}: stale total in comparison column {column}")
             observed_table = [row for row in table_rows(comparison)
                               if not all(re.fullmatch(r":?-+:?", value) for value in row)]
+            # The reader links each label to its case. Verify the path before
+            # comparing the visible label and every value with the model.
+            for summary_row in observed_table:
+                if len(summary_row) < 2 or not summary_row[0].isdigit():
+                    continue
+                link = re.fullmatch(r"\[(.*)\]\(([^)]+)\)", summary_row[1])
+                if link:
+                    expected_page = by_id.get(int(summary_row[0]), {}).get("source")
+                    if link[2] != expected_page:
+                        fail(comparison_path, f"Wrong comparison target: {link[2]} != {expected_page}")
+                    summary_row[1] = link[1]
             if not expected_table or observed_table != expected_table:
                 fail(comparison_path, "Summary tables differ from the publication model")
             if Counter(publication_ids) != Counter(by_id.keys()):

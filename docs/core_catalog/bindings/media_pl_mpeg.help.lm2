@@ -1,44 +1,50 @@
 C99Help_media_pl_mpeg:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "media:pl_mpeg"
-    []char: revision "2026-12-06"
-    []char: adapterFile "video.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/media_pl_mpeg.lmx"
-    []char: methodGuide "help/media_pl_mpeg.md#method-capi_c159a44fbad96ea6"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "media:pl_mpeg"
+        revision := "2026-12-06"
+        adapterFile := "video.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/media_pl_mpeg.lmx"
+        methodGuide := "help/media_pl_mpeg.md#method-capi_c159a44fbad96ea6"
     Brief:
-        []char: title "MPEG input buffer accounting"
-        []char: summary "Demultiplex and decode MPEG streams through explicit buffers and callbacks."
-        []char: operation "A fresh fixed-memory buffer with four bytes has four bytes remaining."
-        []char: nativeSymbol "plm_buffer_get_remaining"
-        []char: cDeclaration "size_t plm_buffer_get_remaining ( plm_buffer_t * self )"
-        []char: nativeResult "size_t"
-        []char: resultModel "size_t"
-        []char: adapterResult "size_t"
-        []char: version "c871f2be022ece7ef4f64230b4fb8e1fb9eb6023"
-        []char: license "MIT"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "MPEG input buffer accounting"
+            summary := "Demultiplex and decode MPEG streams through explicit buffers and callbacks."
+            operation := "A fresh fixed-memory buffer with four bytes has four bytes remaining."
+            nativeSymbol := "plm_buffer_get_remaining"
+            cDeclaration := "size_t plm_buffer_get_remaining ( plm_buffer_t * self )"
+            nativeResult := "size_t"
+            resultModel := "size_t"
+            adapterResult := "size_t"
+            version := "c871f2be022ece7ef4f64230b4fb8e1fb9eb6023"
+            license := "MIT"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "Учёт входного буфера MPEG"
-            []char: summary "Демультиплексирование и декодирование потоков MPEG через явно заданные буферы и обработчики."
-            []char: operation "В новом буфере фиксированной памяти из четырёх байтов остаются все четыре байта."
+            []char:
+                title := "Учёт входного буфера MPEG"
+                summary := "Демультиплексирование и декодирование потоков MPEG через явно заданные буферы и обработчики."
+                operation := "В новом буфере фиксированной памяти из четырёх байтов остаются все четыре байта."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-        []char: condition00 "Destroy the buffer after the call; because free_when_done=0, the fixture retains ownership of its four bytes."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+            condition00 := "Destroy the buffer after the call; because free_when_done=0, the fixture retains ownership of its four bytes."
     ---
     Fixture:
-        []char: entry "capi_c159a44fbad96ea6"
-        []char: adapter "video\\plm_buffer_get_remaining"
-        []char: call "video\\plm_buffer_get_remaining"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_c159a44fbad96ea6"
+            adapter := "video\\plm_buffer_get_remaining"
+            call := "video\\plm_buffer_get_remaining"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "self"
-            []char: meaning "Live plm_buffer_t created by plm_buffer_create_with_memory over four caller-owned bytes [0,0,1,179], length=4, free_when_done=0, with no bits consumed yet."
+            []char:
+                name := "self"
+                meaning := "Live plm_buffer_t created by plm_buffer_create_with_memory over four caller-owned bytes [0,0,1,179], length=4, free_when_done=0, with no bits consumed yet."
     ---
     Examples:
         usage:
@@ -48,47 +54,53 @@ C99Help_media_pl_mpeg:
                 return: video\plm_buffer_get_remaining(self)
     ---
     Tests:
-        []char: file "media_pl_mpeg.help.lm2"
-        []char: entry "C99Help_media_pl_mpeg\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_media_pl_mpeg\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "A fresh fixed-memory buffer with four bytes has four bytes remaining."
+        []char:
+            file := "media_pl_mpeg.help.lm2"
+            entry := "C99Help_media_pl_mpeg\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_media_pl_mpeg\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "A fresh fixed-memory buffer with four bytes has four bytes remaining."
         behavior:
             @video\pl_mpeg\plm_buffer_t: self
             return: int
             check:
-                @video\pl_mpeg\plm_buffer_t: input00_00 self
-                size_t: actual00 C99Help_media_pl_mpeg\Examples\usage\run(input00_00)
+                @video\pl_mpeg\plm_buffer_t: input00_00 := self
+                size_t: actual00 := C99Help_media_pl_mpeg\Examples\usage\run(input00_00)
                 if: actual00 != (4)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
-            int: line 1482
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Memory-buffer construction stores length and initializes bit_index to zero."
-            []char: sha256 "3a8cb30c83c2a1147719c30fe0c8b93da2987aa43140077c575b39aaa75fc2c9"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            int: line := 1482
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Memory-buffer construction stores length and initializes bit_index to zero."
+                sha256 := "3a8cb30c83c2a1147719c30fe0c8b93da2987aa43140077c575b39aaa75fc2c9"
         local001:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
-            int: line 1531
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Remaining bytes equal length minus the integer byte portion of bit_index."
-            []char: sha256 "3a8cb30c83c2a1147719c30fe0c8b93da2987aa43140077c575b39aaa75fc2c9"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            int: line := 1531
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Remaining bytes equal length minus the integer byte portion of bit_index."
+                sha256 := "3a8cb30c83c2a1147719c30fe0c8b93da2987aa43140077c575b39aaa75fc2c9"
         upstream000:
-            []char: url "https://codeload.github.com/phoboslab/pl_mpeg/tar.gz/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://codeload.github.com/phoboslab/pl_mpeg/tar.gz/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char: url "https://github.com/phoboslab/pl_mpeg"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/phoboslab/pl_mpeg"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
-            int: line 1531
-            []char: kind "header_implementation"
-            []char: symbol "plm_buffer_get_remaining"
-            []char: sha256 "3a8cb30c83c2a1147719c30fe0c8b93da2987aa43140077c575b39aaa75fc2c9"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1531"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1531"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            int: line := 1531
+            []char:
+                kind := "header_implementation"
+                symbol := "plm_buffer_get_remaining"
+                sha256 := "3a8cb30c83c2a1147719c30fe0c8b93da2987aa43140077c575b39aaa75fc2c9"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1531"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1531"

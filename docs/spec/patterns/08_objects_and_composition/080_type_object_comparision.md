@@ -24,11 +24,11 @@ Operations:
     @: item
     return: int
     damage:
-        return: item\@\kind\damage
+        return: item\@\kind\int\damage
     demo:
-        TypeData\damage := 2
+        TypeData\int\damage := 2
         int: before := damage(item := @First)
-        TypeData\damage := 3
+        TypeData\int\damage := 3
         return: before * 10 + damage(item := @Second)
 ```
 
@@ -90,7 +90,7 @@ def demo():
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 229 | 16 |
+| LMX | 251 | 16 |
 | Java | 283 | 11 |
 | Python | 265 | 14 |
 

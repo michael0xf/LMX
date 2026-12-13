@@ -1,2 +1,1 @@
-int: observed astro\erfa\eraEpv00(date1 date2 pvh pvb)
-int: matches observed = expected
+int: observed := astro\erfa\eraEpv00(date1 date2 pvh pvb), matches := observed = expected

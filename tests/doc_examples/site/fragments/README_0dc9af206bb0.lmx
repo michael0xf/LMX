@@ -1,0 +1,6 @@
+@size_t: place := reserve_query\find(arena item)
+if: place = 0
+    \result := length(item)
+else:
+    \result := \place
+return: 0

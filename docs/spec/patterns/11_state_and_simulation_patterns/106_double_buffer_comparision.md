@@ -26,8 +26,9 @@ C++ показывает явное владение двумя массивам
 
 ```lmx
 Buffers:
-    @: current := 0
-    @: next := 0
+    @:
+        current := 0
+        next := 0
 
 BufferMake:
     []int: cells
@@ -42,12 +43,11 @@ BufferMake:
             if: cells[i] != 0 && cells[i] != 1
                 throw: InvalidCell()
             i += 1
-        []int: current := [copy(cells)]
-        []int: next := []
+        []int: current := [copy(cells)], next := []
         sys\resize(next, length(cells))
-        @: state := (@: current := 0; @: next := 0)
-        state\current := @current
-        state\next := @next
+        @: state := (merge(@Buffers, ()))
+        state\@\current := @current
+        state\@\next := @next
         return: state
 
 Ring:
@@ -55,9 +55,8 @@ Ring:
     int: index
     return: int
     value:
-        @: source := state\current
-        int: left := index - 1
-        int: right := index + 1
+        @: source := state\@\current
+        int: left := index - 1, right := index + 1
         if: left < 0
             left := length(source) - 1
         if: right = length(source)
@@ -68,7 +67,7 @@ Publish:
     @Buffers: state
     return: @
     swap:
-        (state\current state\next) := (state\next state\current)
+        (state\@\current state\@\next) := (state\@\next state\@\current)
         return: state
 ```
 
@@ -88,11 +87,11 @@ Evolve:
         while: tick < steps
             int: i := 0
             while: i < length(cells)
-                state\next[i] := Ring\value(state i)
+                state\@\next[i] := Ring\value(state i)
                 i += 1
             Publish\swap(state)
             tick += 1
-        return: state\current
+        return: state\@\current
 ```
 
 [Процедурный клиент](examples/lmx/procedural/106_double_buffer.lm3) + [общая часть](examples/lmx/shared/106_double_buffer.lm3).
@@ -105,7 +104,7 @@ Fill:
     int: index
     return: @
     cell:
-        state\next[index] := Ring\value(state index)
+        state\@\next[index] := Ring\value(state index)
         return: state
 
 Generation:
@@ -114,7 +113,7 @@ Generation:
     return: @
     advance:
         throws: copy(@foldl\throws) copy(@range\throws)
-        foldl(range(0, length(state\current)), state, @Fill\cell)
+        foldl(range(0, length(state\@\current)), state, @Fill\cell)
         return: Publish\swap(state)
 
 Evolve:
@@ -123,9 +122,10 @@ Evolve:
     return: @
     run:
         throws: copy(@BufferMake\make\throws) copy(@foldl\throws) copy(@range\throws)
-        @: initial := BufferMake\make(cells steps)
-        @: state := foldl(range(0 steps), initial, @Generation\advance)
-        return: state\current
+        @:
+            initial := BufferMake\make(cells steps)
+            state := foldl(range(0 steps), initial, @Generation\advance)
+        return: state\@\current
 ```
 
 [Функциональный клиент](examples/lmx/106_double_buffer.lm3) + [общая часть](examples/lmx/shared/106_double_buffer.lm3).
@@ -223,8 +223,8 @@ func evolve(cells []int, steps int) ([]int, error) {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 915 | 58 |
-| LMX — функциональный | 1163 | 66 |
+| LMX — процедурный | 947 | 57 |
+| LMX — функциональный | 1193 | 66 |
 | C++ | 516 | 19 |
 | Go | <span style="color:#176233"><u>478</u></span> | 28 |
 

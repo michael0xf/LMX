@@ -1,0 +1,10 @@
+AccountMessage:
+    int: amount balance := 10
+    return: int
+    withdraw:
+        if: amount < 0 || read() < amount
+            return: 0
+        node\int\balance -= amount
+        return: 1
+    read:
+        return: node\int\balance

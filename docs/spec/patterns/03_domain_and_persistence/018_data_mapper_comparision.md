@@ -13,10 +13,6 @@
 ## LMX
 
 ```lmx
-independent: AccountData:
-    int: id := 0
-    int: cents := 0
-
 Mapper:
     @: rowStore
     int: id
@@ -24,16 +20,13 @@ Mapper:
     return: @
     load:
         @: row := rowStore\read(id)
-        @: result := (int: id := 0; int: cents := 0)
-        result\int\id := row[0]
-        result\int\cents := row[1]
-        return: result
+        return: (int: id := row[0], cents := row[1])
     save:
         rowStore\write(account\int\id account\int\cents)
         return: account
 ```
 
-rowStore.read(id) возвращает массив из двух int; write(id,cents) сохраняет такую строку. AccountData — independent-шаблон готовых примитивных полей. load копирует его и явно записывает id/cents в слоты результата; доменный объект не содержит rowStore.
+`load` собирает из строки новую запись с именованными полями. `save` преобразует запись обратно в значения двух колонок.
 
 [Отдельный листинг](examples/lmx/018_data_mapper.lm3)
 
@@ -87,7 +80,7 @@ public sealed class Mapper(IRows rows) {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 244 | 17 |
+| LMX | 172 | 11 |
 | Python | 260 | 13 |
 | C# | 302 | 15 |
 

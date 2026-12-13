@@ -4,38 +4,33 @@ API operations return a context for continuing a readable sequence.
 
 ## Example
 
-In one expression, configure count=3 and price=7 through operands that return the same context, then obtain the product.
+Set the count to 3 and the price to 7 in one chain of calls, then obtain their product.
 
 **Result** — 21; both setters return the original object.
 
-Exactly two binary setters and one sequential owner are compared. This is shared mutable configuration; a persistent builder and an arbitrary number of right-hand arguments are not promised. The example becomes more expressive even if the header increases the character count.
+One owner updates the settings sequentially. Both methods return the address of the same object.
 
 ## LMX
 
 ```lmx
 Options:
-    copy: sys\OPERANDS_TEMPLATE
-    int: count := 0
-    int: price := 0
+    int: value count price
     return: @
     withCount:
-        @: target := \left
-        target\int\count := \right
-        return: target
+        node\int\count := value
+        return: @node
     withPrice:
-        @: target := \left
-        target\int\price := \right
-        return: target
+        node\int\price := value
+        return: @node
 
 Demo:
     return: int
     run:
-        import: Options
-        @: options := (@Options withCount 3) withPrice 7
+        @: options := Options\withCount(3)\withPrice(7)
         return: options\int\count * options\int\price
 ```
 
-Call `Demo\run()`. sys\OPERANDS_TEMPLATE is a supplied DATA fragment from the Interpreter example; the copy line is counted. Mode 0 passes the prepared target and number. Each setter uses exactly one right-hand argument and returns the same reference; parentheses explicitly specify left grouping.
+The first input is `value`. Both methods update fields through `node` and return the address of `Options`.
 
 [Standalone listing](examples/lmx/079_fluent_interface.lm3)
 
@@ -80,17 +75,17 @@ External call: demo(); all classes and functions shown are included in the measu
 
 ## LMX analysis
 
-withCount and withPrice are ordinary methods with a shared DATA header obtained through copy: sys\OPERANDS_TEMPLATE. \left receives a reference to Options, and \right receives the setting value. Returning target links two actual operand applications into a chain; this is neither special setter syntax nor a hidden configuration library.
+The first input is `value`. Both methods update fields through `node` and return the address of `Options`.
 
 ## Comparison
 
-LMX now shows the fluent chain itself in an expression; Java and Python use a method chain. All three mutate and return the same object instead of creating independent configuration variants. The shared operand header is counted through the copy line.
+In all three versions the second method receives the object returned by the first. Reading the fields completes the LMX example.
 
 ## Source size
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 280 | 19 |
+| LMX | 226 | 14 |
 | Java | 251 | 9 |
 | Python | 220 | 11 |
 

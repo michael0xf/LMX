@@ -1,3 +1,4 @@
-float: threshold 0.6
-float: level 0.8
-float: high math\linear\cglm\step(threshold level)
+float:
+    threshold := 0.6
+    level := 0.8
+    high := math\linear\cglm\step(threshold level)

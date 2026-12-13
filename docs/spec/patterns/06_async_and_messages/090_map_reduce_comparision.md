@@ -15,9 +15,7 @@
 ```lmx
 MapperMessage:
     int: value
-    @: even
-    @: odd
-    @: barrier
+    @: even odd barrier
     map:
         @: reducer := even
         if: value % 2 = 1
@@ -89,7 +87,7 @@ LMX выражает shuffle явным выбором Message-владельц�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 216 | 22 |
+| LMX | 224 | 20 |
 | Go | 290 | 16 |
 | Erlang | 267 | 7 |
 

@@ -1,2 +1,1 @@
-float: observed image\gpu\sokol\sapp_widthf()
-float: difference observed - reference
+float: observed := image\gpu\sokol\sapp_widthf(), difference := observed - reference

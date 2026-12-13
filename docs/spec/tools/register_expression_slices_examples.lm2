@@ -13,8 +13,7 @@ include: "<stdio.h>" "<stdlib.h>" "<string.h>" "<limits.h>"
 
 rs_buf_put:
     @@char: data
-    @size_t: len
-    @size_t: cap
+    @size_t: len cap
     @char: text
     size_t: n
     return: int
@@ -38,8 +37,7 @@ end: rs_buf_put
 
 rs_buf_str:
     @@char: data
-    @size_t: len
-    @size_t: cap
+    @size_t: len cap
     @char: text
     return: int
     run:
@@ -68,8 +66,7 @@ rs_utf8_valid:
         while: i < n
             unsigned: lead := rs_b\run(b, i)
             size_t: need := 0U
-            unsigned: lo := 0x80U
-            unsigned: hi := 0xBFU
+            unsigned: lo := 0x80U, hi := 0xBFU
             if: lead < 0x80U
                 i := i + 1U
             else:
@@ -132,9 +129,10 @@ rs_suffix_lm3:
     @char: s
     return: int
     run:
-        size_t: n := c.strlen(s)
-        size_t: base := 0U
-        size_t: i := 0U
+        size_t:
+            n := c.strlen(s)
+            base := 0U
+            i := 0U
         @char: ref := ".lm3"
         if: n < 4U
             return: 0
@@ -162,13 +160,13 @@ rs_read_text:
     return: int
     run:
         @c.FILE: f := os_file_open(path, "rb")
-        @char: raw := 0
-        @char: grown := 0
-        size_t: cap := 4096U
-        size_t: n := 0U
-        size_t: got := 0U
-        size_t: i := 0U
-        size_t: w := 0U
+        @char: raw := 0, grown := 0
+        size_t:
+            cap := 4096U
+            n := 0U
+            got := 0U
+            i := 0U
+            w := 0U
         @char: buf := 0
         if: f = 0
             return: 1
@@ -341,8 +339,7 @@ rs_count_lf:
     size_t: n
     return: size_t
     run:
-        size_t: k := 0U
-        size_t: i := 0U
+        size_t: k := 0U, i := 0U
         while: i < n
             unsigned: b := rs_b\run(text, i)
             if: b = 10U || b = 11U || b = 12U || b = 28U || b = 29U || b = 30U
@@ -365,13 +362,11 @@ end: rs_count_lf
 
 rs_csv_field:
     @@char: data
-    @size_t: len
-    @size_t: cap
+    @size_t: len cap
     @char: field
     return: int
     run:
-        size_t: n := c.strlen(field)
-        size_t: i := 0U
+        size_t: n := c.strlen(field), i := 0U
         int: quote := 0
         while: i < n
             int: special := 0
@@ -408,8 +403,7 @@ end: rs_csv_field
 
 rs_csv_row:
     @@char: data
-    @size_t: len
-    @size_t: cap
+    @size_t: len cap
     @@char: fields
     size_t: count
     return: int
@@ -512,8 +506,7 @@ rs_mkdir_of:
     return: int
     run:
         @char: copy := txt_dup(path)
-        size_t: n := c.strlen(copy)
-        size_t: i := 1U
+        size_t: n := c.strlen(copy), i := 1U
         if: copy = 0
             return: 1
         while: i < n
@@ -535,9 +528,10 @@ rs_prog_name:
     return: @char
     run:
         @char: full := os_self\run()
-        size_t: n := 0U
-        size_t: i := 0U
-        size_t: at := 0U
+        size_t:
+            n := 0U
+            i := 0U
+            at := 0U
         if: full = 0
             return: txt_dup("register_expression_slices_examples")
         ---
@@ -553,8 +547,7 @@ rs_prog_name:
 end: rs_prog_name
 
 rs_compare_or_write:
-    @char: path
-    @char: content
+    @char: path content
     size_t: content_len
     int: check_flag
     @@char: changed
@@ -633,8 +626,7 @@ rs_find_begin:
     size_t: n
     return: size_t
     run:
-        size_t: mark_len := c.strlen("<!-- generated-source-blocks:start -->")
-        size_t: i := 0U
+        size_t: mark_len := c.strlen("<!-- generated-source-blocks:start -->"), i := 0U
         while: i + mark_len <= n
             if: c.memcmp(text + i, "<!-- generated-source-blocks:start -->", mark_len) = 0
                 return: i
@@ -649,18 +641,18 @@ rs_run:
     int: check_flag
     return: int
     run:
-        @char: prog := rs_prog_name\run()
-        @char: spec_dir := os_path_dirname(tools_dir)
-        @char: docs_dir := os_path_dirname(spec_dir)
-        @char: examples_dir := txt_cat3(spec_dir, "/examples/expression_slices", "")
-        @char: catalog_dir := txt_cat3(examples_dir, "/doc_examples", "")
-        @char: readme_path := txt_cat3(examples_dir, "/README.md", "")
+        @char:
+            prog := rs_prog_name\run()
+            spec_dir := os_path_dirname(tools_dir)
+            docs_dir := os_path_dirname(spec_dir)
+            examples_dir := txt_cat3(spec_dir, "/examples/expression_slices", "")
+            catalog_dir := txt_cat3(examples_dir, "/doc_examples", "")
+            readme_path := txt_cat3(examples_dir, "/README.md", "")
         @@char: names := 0
         @unsigned: kinds := 0
         size_t: found := 0U
         @@char: sorted := 0
-        size_t: cases := 0U
-        size_t: i := 0U
+        size_t: cases := 0U, i := 0U
         @@char: codes := 0
         @size_t: code_lens := 0
         @@char: hexes := 0
@@ -668,25 +660,21 @@ rs_run:
         @@char: stems := 0
         @size_t: expected_idx := 0
         @char: rm_data := 0
-        size_t: rm_len := 0U
-        size_t: rm_cap := 0U
+        size_t: rm_len := 0U, rm_cap := 0U
         @char: readme_raw := 0
-        size_t: readme_len := 0U
-        size_t: begin_at := 0U
+        size_t: readme_len := 0U, begin_at := 0U
         @char: head := 0
         size_t: head_len := 0U
         @char: ix_data := 0
-        size_t: ix_len := 0U
-        size_t: ix_cap := 0U
+        size_t: ix_len := 0U, ix_cap := 0U
         @char: pl_data := 0
-        size_t: pl_len := 0U
-        size_t: pl_cap := 0U
+        size_t: pl_len := 0U, pl_cap := 0U
         @char: js_data := 0
-        size_t: js_len := 0U
-        size_t: js_cap := 0U
-        @@char: row := c.calloc(9U, sizeof(@char))
-        @@char: prow := c.calloc(5U, sizeof(@char))
-        @@char: changed := c.calloc(24U, sizeof(@char))
+        size_t: js_len := 0U, js_cap := 0U
+        @@char:
+            row := c.calloc(9U, sizeof(@char))
+            prow := c.calloc(5U, sizeof(@char))
+            changed := c.calloc(24U, sizeof(@char))
         size_t: changed_n := 0U
         if: spec_dir = 0 || docs_dir = 0 || examples_dir = 0 || catalog_dir = 0 || readme_path = 0 || row = 0 || prow = 0 || changed = 0
             c.fprintf(c.stderr, "%s: error: cannot resolve the working directories\n", prog)
@@ -708,8 +696,7 @@ rs_run:
         i := 0U
         while: i < found
             if: rs_suffix_lm3\run(names[i]) != 0
-                size_t: k := 0U
-                size_t: at := 0U
+                size_t: k := 0U, at := 0U
                 while: k < cases && c.strcmp(sorted[k], names[i]) < 0
                     k := k + 1U
                 ---
@@ -728,13 +715,10 @@ rs_run:
         while: i < cases
             @char: path := txt_cat3(examples_dir, "/", sorted[i])
             size_t: raw_len := 0U
-            @char: raw := 0
-            @char: norm := 0
-            size_t: norm_len := 0U
-            size_t: nl := c.strlen(sorted[i])
+            @char: raw := 0, norm := 0
+            size_t: norm_len := 0U, nl := c.strlen(sorted[i])
             @char: stem := txt_ndup(sorted[i], nl - 4U)
-            size_t: j := 0U
-            size_t: ej := 0U
+            size_t: j := 0U, ej := 0U
             int: known := 0
             if: rs_read_text\run(path, @ raw, @ raw_len) != 0
                 c.fprintf(c.stderr, "%s: error: cannot read %s\n", prog, path)
@@ -853,9 +837,10 @@ rs_run:
         ---
         i := 0U
         while: i < cases
-            @char: src_doc := txt_cat3("docs/spec/examples/expression_slices/", sorted[i], "")
-            @char: num := txt_int((cast: (int) (i + 1U)))
-            @char: line_num := txt_int((cast: (int) first_lines[i]))
+            @char:
+                src_doc := txt_cat3("docs/spec/examples/expression_slices/", sorted[i], "")
+                num := txt_int((cast: (int) (i + 1U)))
+                line_num := txt_int((cast: (int) first_lines[i]))
             prow[0] := txt_cat3("expression_slices__", stems[i], "")
             prow[1] := src_doc
             prow[2] := "file"
@@ -876,8 +861,9 @@ rs_run:
             c.free(line_num)
             i := i + 1U
         ---
-        @char: ex_n := txt_int((cast: (int) cases))
-        @char: pl_n := txt_int((cast: (int) (2U * cases)))
+        @char:
+            ex_n := txt_int((cast: (int) cases))
+            pl_n := txt_int((cast: (int) (2U * cases)))
         if: rs_buf_str\run(@ js_data, @ js_len, @ js_cap, "{\n  \"revision\": \"2026-12-13\",\n  \"status\": \"SOURCE_MD_SYNC_PASS\",\n  \"historical_reports\": [\n    \"validation/expression_slices_examples_20261202_v5.json\",\n    \"validation/expression_slices_examples_20261127.json\"\n  ],\n  \"scope\": \"Additive expression_slices cohort; no production execution\",\n  \"examples\": ") != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, ex_n) != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, ",\n  \"places\": ") != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, pl_n) != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, ",\n  \"normalization\": \"LF and exactly one final LF; all other bytes retained\",\n") != 0
             return: 1
         ---
@@ -891,9 +877,10 @@ rs_run:
             ---
             i := 0U
             while: i < cases
-                @char: src_doc := txt_cat3("spec/examples/expression_slices/", sorted[i], "")
-                @char: num := txt_int((cast: (int) (i + 1U)))
-                @char: line_num := txt_int((cast: (int) first_lines[i]))
+                @char:
+                    src_doc := txt_cat3("spec/examples/expression_slices/", sorted[i], "")
+                    num := txt_int((cast: (int) (i + 1U)))
+                    line_num := txt_int((cast: (int) first_lines[i]))
                 if: rs_buf_str\run(@ js_data, @ js_len, @ js_cap, "    {\n      \"id\": \"") != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, txt_cat3("expression_slices__", stems[i], "")) != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, "\",\n      \"source\": \"") != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, src_doc) != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, "\",\n      \"sha256\": \"") != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, hexes[i]) != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, "\",\n      \"markdown\": \"spec/examples/expression_slices/README.md\",\n      \"block\": ") != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, num) != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, ",\n      \"line\": ") != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, line_num) != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, ",\n      \"source_markdown_sync\": \"PASS\",\n      \"expected\": ") != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, rs_case_expected\run(expected_idx[i])) != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, ",\n      \"production_p0\": \"NOT_RUN\",\n      \"production_translator\": \"NOT_RUN\",\n      \"lmx_runtime\": \"NOT_RUN\"\n    }") != 0
                     return: 1
                 ---
@@ -913,9 +900,10 @@ rs_run:
         ---
         i := 0U
         while: i < cases
-            @char: out_path := txt_cat3(catalog_dir, "/src/", txt_cat3("expression_slices__", stems[i], ""))
-            @char: out_path2 := txt_cat3(out_path, ".lm3", "")
-            @char: rel := txt_cat3("spec/examples/expression_slices/doc_examples/src/", txt_cat3("expression_slices__", stems[i], ""), ".lm3")
+            @char:
+                out_path := txt_cat3(catalog_dir, "/src/", txt_cat3("expression_slices__", stems[i], ""))
+                out_path2 := txt_cat3(out_path, ".lm3", "")
+                rel := txt_cat3("spec/examples/expression_slices/doc_examples/src/", txt_cat3("expression_slices__", stems[i], ""), ".lm3")
             if: rs_compare_or_write\run(out_path2, codes[i], code_lens[i], check_flag, changed, @ changed_n, rel) != 0
                 return: 1
             ---
@@ -935,8 +923,9 @@ rs_run:
         if: rs_compare_or_write\run(pl_path, pl_data, pl_len, check_flag, changed, @ changed_n, "spec/examples/expression_slices/doc_examples/places.tsv") != 0
             return: 1
         ---
-        @char: crm := rs_catalog_readme\run()
-        @char: crm_path := txt_cat3(catalog_dir, "/README.md", "")
+        @char:
+            crm := rs_catalog_readme\run()
+            crm_path := txt_cat3(catalog_dir, "/README.md", "")
         if: rs_compare_or_write\run(crm_path, crm, c.strlen(crm), check_flag, changed, @ changed_n, "spec/examples/expression_slices/doc_examples/README.md") != 0
             return: 1
         ---
@@ -1024,10 +1013,8 @@ rs_cli:
             c.fprintf(c.stderr, "Cannot resolve the executable path.\n")
             return: 1
         ---
-        @char: tools_dir := os_path_dirname(full)
-        @char: prog := rs_prog_name\run()
-        int: check_flag := 0
-        int: i := 1
+        @char: tools_dir := os_path_dirname(full), prog := rs_prog_name\run()
+        int: check_flag := 0, i := 1
         @@char: extras := c.calloc((cast: (size_t) argc) + 1U, sizeof(@char))
         size_t: extras_n := 0U
         int: after_dd := 0
@@ -1205,8 +1192,7 @@ os:
         os_self:
             return: @char
             run:
-                unsigned: cap := 260U
-                unsigned: n := 0U
+                unsigned: cap := 260U, n := 0U
                 @c.WCHAR: w := 0
                 @char: s := 0
                 while: cap < 65536U

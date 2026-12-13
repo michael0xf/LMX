@@ -14,27 +14,25 @@ The parent-child hierarchy alone does not compute the joined result. A stuck, un
 
 ```lmx
 ScopeMessage:
-    int: childId
-    int: ok
-    int: value
+    int: childId ok value
     []int: seen := [0 0]
-    int: remaining := 2
-    int: failed := 0
-    int: total := 0
-    @: lifecycle
-    @: result
+    int:
+        remaining := 2
+        failed := 0
+        total := 0
+    @: lifecycle result
     stopped:
         if: node\[]int\seen[childId] = 1
             return
         node\[]int\seen[childId] := 1
         if: ok = 0
-            node\int\failed := 1
+            node\[3]int\failed := 1
             lifecycle\requestStopChildren()
         if: ok = 1
-            node\int\total += value
-        node\int\remaining -= 1
-        if: node\int\remaining = 0
-            result\finish(1 - node\int\failed, node\int\total)
+            node\[3]int\total += value
+        node\[3]int\remaining -= 1
+        if: node\[3]int\remaining = 0
+            result\finish(1 - node\[3]int\failed, node\[3]int\total)
 ```
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
@@ -111,7 +109,7 @@ LMX uses the Message hierarchy already described and adds an explicit result bar
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 316 | 22 |
+| LMX | 360 | 20 |
 | Go | 517 | 20 |
 | Erlang | 602 | 18 |
 

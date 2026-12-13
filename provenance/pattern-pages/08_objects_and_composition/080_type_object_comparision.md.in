@@ -14,7 +14,7 @@
 
 {{listing:LMX}}
 
-Вызов `Operations\demo()`. TypeData — пользовательский доменный объект, не физический type code записи и не замена typeof.
+Вызов `Operations\demo()`. TypeData — пользовательский доменный объект, не физический type code записи и не замена type.
 
 [Отдельный листинг](examples/lmx/080_type_object.lm3)
 

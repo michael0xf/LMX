@@ -32,9 +32,10 @@ Demo:
     run:
         First\int\value := 0
         Second\int\value := 0
-        @: a := Registry\get(key := 0)
-        @: b := Registry\get(key := 0)
-        @: c := Registry\get(key := 1)
+        @:
+            a := Registry\get(key := 0)
+            b := Registry\get(key := 0)
+            c := Registry\get(key := 1)
         a\int\value := 7
         return: b\int\value * 10 + c\int\value
 ```
@@ -97,7 +98,7 @@ def demo():
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 246 | 21 |
+| LMX | 272 | 22 |
 | Java | 283 | 13 |
 | Python | 291 | 13 |
 

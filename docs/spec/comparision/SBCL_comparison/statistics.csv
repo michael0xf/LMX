@@ -1,0 +1,85 @@
+scope,id,title,language,comparison_status,characters_nonwhitespace,characters_all,nonblank_lines,utf8_bytes,sha256
+client,S01,MAPCAR: калибровка измерений и итог,lmx_procedural,complete_pair,261,445,17,445,b4d12d69ba6dfa26e199159d88206cafc18a59a69305e2737418734cf45f6420
+client,S01,MAPCAR: калибровка измерений и итог,lmx_functional,complete_pair,120,174,7,174,021c5a2439f777e84331b0d4a1fefe870f87f635423e3f864cf032c74a6deb81
+client,S01,MAPCAR: калибровка измерений и итог,foreign,complete_pair,143,172,3,172,2c9fc7f0162c85ab582cde9b661cd4c9be44db81aa9e734a457a29fbdd20eaa7
+client,S02,REMOVE-IF-NOT: допуск заявок и сводка отказов,lmx_procedural,complete_pair,320,574,21,574,136bd9a9e14cc69df5d3e9c8ae85c4254cc57be7e762f7541766351e419594ae
+client,S02,REMOVE-IF-NOT: допуск заявок и сводка отказов,lmx_functional,complete_pair,296,398,13,398,dad9e6c7a5cb63c532fec94359671827f57be09426c0b79d7e12741bbb165337
+client,S02,REMOVE-IF-NOT: допуск заявок и сводка отказов,foreign,complete_pair,165,207,4,207,4a1e5797b0eb43cb4080f8622defdf20adc3cce35e77fdd6e639e546cf5adc10
+client,S03,REDUCE: последовательное распределение бюджета,lmx_procedural,complete_pair,219,437,18,437,b927b123d0ca24d8f6e8f4ddfd302ad0b7d7b7e73c90fb7c37b46bbe7078474a
+client,S03,REDUCE: последовательное распределение бюджета,lmx_functional,complete_pair,313,487,19,487,6fb0f1d332b19f007010cfa626f49ca0426eb2478ab1cc65d72823d48355de91
+client,S03,REDUCE: последовательное распределение бюджета,foreign,complete_pair,239,348,7,348,4e72e435e27cb11b9b396f5b804b0147227e9516d9d2ddf419621b1967fe49a0
+client,S04,MAPCAR по двум спискам: строки счёта и непарные позиции,lmx_procedural,complete_pair,347,568,19,568,af534901ecbf47d364623c12927fdbe7a76f0d161b7e50f3ffaf0614a8086538
+client,S04,MAPCAR по двум спискам: строки счёта и непарные позиции,lmx_functional,complete_pair,224,299,8,299,584fea8f8be8df7e110e19bed56f29b5406ef98c8fb67628fdfc747adb8abf98
+client,S04,MAPCAR по двум спискам: строки счёта и непарные позиции,foreign,complete_pair,188,241,5,241,f069ae3e344bcc9b78767f15195c85ec510ff131a33908bf96a591724019ca5f
+client,S05,SOME и EVERY: короткое замыкание,lmx_procedural,complete_pair,218,365,16,365,44a073fc70c8bdc17766cd1e0ae202bd2f6cef638204237be1911620915da71f
+client,S05,SOME и EVERY: короткое замыкание,lmx_functional,complete_pair,298,492,20,492,7ed9d7d36c31abc3588ffd36e5024f0292771a98e60be640d611c9bb6ac984fe
+client,S05,SOME и EVERY: короткое замыкание,foreign,complete_pair,211,271,5,271,830001fb798378093fa66c6fd179b4bb1de06265e58868e260d6ac7314ce1e7b
+client,S06,POSITION-IF: полезный префикс до первой ошибки,lmx_procedural,complete_pair,297,532,20,532,0dcf8f10a57af9c3bf83ebd9d0a3000dfc7cfd36408b2b0b4fab578b49837bb9
+client,S06,POSITION-IF: полезный префикс до первой ошибки,lmx_functional,complete_pair,326,509,19,509,342432fd5e16fad6f086e4149a0f00bed5b298d19d921665b5a9409621cbdbb3
+client,S06,POSITION-IF: полезный префикс до первой ошибки,foreign,complete_pair,161,202,4,202,ba99e35b2f7cd030898ef4c8887f4190a80f59158947a4e4c2e3398e0ad52286
+client,S07,STABLE-SORT: приоритетная очередь с квотой,lmx_procedural,complete_pair,388,709,25,709,e41ec80a8c6adbb6f8ce83d41a0ffa301f21c001ceba3f0ce48f83ffdd11a744
+client,S07,STABLE-SORT: приоритетная очередь с квотой,lmx_functional,complete_pair,258,397,16,397,5c649e9d61223891e2ed5fa20492ff5bdf98bbd7112f0bbe0a6ad1e9d95c2a71
+client,S07,STABLE-SORT: приоритетная очередь с квотой,foreign,complete_pair,183,225,4,225,b69fe3e95e5da1228e3b81859a8150d87bde0dcad1f35267c4734e358d9e66b2
+client,S08,REMOVE-DUPLICATES: подготовка очереди новых работ,lmx_procedural,complete_pair,496,984,33,984,e7c5fcd981fb4ae6288c7c66420902f03107a2a0ec8fcbc00b4962b0ef54f05a
+client,S08,REMOVE-DUPLICATES: подготовка очереди новых работ,lmx_functional,complete_pair,234,322,9,322,fce069ba2f81d4bee086af7194690f2a0b3d1c40d61fe61be11fac5f442a5d66
+client,S08,REMOVE-DUPLICATES: подготовка очереди новых работ,foreign,complete_pair,234,293,5,293,834104f44ea4047c99aeb17d8e062064f0f369db2d773def0ea6e0dac0816c3e
+client,S09,REPLACE: изменение остатков и отчёт о правке,lmx_procedural,complete_pair,346,608,22,608,47635253490a89be1dc54fd4b5f8e2a696fdb67adc9f4c62118007bb05ba7d2a
+client,S09,REPLACE: изменение остатков и отчёт о правке,lmx_functional,complete_pair,234,318,10,318,3ba37c25ef6a4e86048f9024bdc56d5a15ee55ec93fe0dd5ffed70d7ba00356f
+client,S09,REPLACE: изменение остатков и отчёт о правке,foreign,complete_pair,207,255,4,255,914976c44a934189bb103a27ba060bd767ad609bb2e4afac513e934f650e4e6b
+client,S10,Замыкание add5,lmx_procedural,complete_pair,280,441,20,441,4469d4971c2e522897c3b2d19d8078b3b060212ed1f2c613282bb2fdf70df7ec
+client,S10,Замыкание add5,lmx_functional,complete_pair,166,250,12,250,e573fbdff7dbc2642ee9d84c7b4a4f3a0c40a3de42ebdbacd31f038535d7c233
+client,S10,Замыкание add5,foreign,complete_pair,119,146,5,146,81e4419ccfe896ffdc448439f2ec3d5e845192d25a831e91d53941e9f09eb0d2
+client,S11,APPLY: обороты и итоговый баланс,lmx_procedural,complete_pair,262,452,20,452,fd02e5500587d5af9f3d57d44fd1a9e499bcf424d026c374583b531e0151ed05
+client,S11,APPLY: обороты и итоговый баланс,lmx_functional,complete_pair,158,242,9,242,a4062453b663614ca15a4e46e2de2ece8d47a816fc35252bd81e1f94d05f45dd
+client,S11,APPLY: обороты и итоговый баланс,foreign,complete_pair,146,182,4,182,7419cef9adc439662301af0df262da164b0861173d3a837d45d1afecb2b64202
+client,S12,Ключевые аргументы и значение по умолчанию,lmx_procedural,complete_pair,166,255,12,255,2e7411e733b3a9bd475e8cf243d646ca6faeeeafc598f0410de7c8096bb05a2d
+client,S12,Ключевые аргументы и значение по умолчанию,lmx_functional,complete_pair,166,255,12,255,2e7411e733b3a9bd475e8cf243d646ca6faeeeafc598f0410de7c8096bb05a2d
+client,S12,Ключевые аргументы и значение по умолчанию,foreign,complete_pair,128,164,5,164,469367ff6810cb5bc28b779b8806a43dc92f7291790616c61f4df79df1b7485a
+client,S13,Динамическая переменная SPECIAL,lmx_procedural,complete_pair,217,333,17,333,636a48b92332301d7446449153ea77c6fb3fa83e7d7cdb239fefcb021427a940
+client,S13,Динамическая переменная SPECIAL,lmx_functional,complete_pair,217,333,17,333,636a48b92332301d7446449153ea77c6fb3fa83e7d7cdb239fefcb021427a940
+client,S13,Динамическая переменная SPECIAL,foreign,complete_pair,153,188,6,188,46402b22f9c5c422ac2e0c8dc78a0fe9d4dabcf2ae14e3888d9472983ed807a5
+client,S14,LABELS: локальная рекурсия,lmx_procedural,complete_pair,148,283,14,283,fec57660e39a0b4ce1a0457dccde7552d01a1189cc0d4cb3d6d1775b5a8c7ebe
+client,S14,LABELS: локальная рекурсия,lmx_functional,complete_pair,148,283,14,283,fec57660e39a0b4ce1a0457dccde7552d01a1189cc0d4cb3d6d1775b5a8c7ebe
+client,S14,LABELS: локальная рекурсия,foreign,complete_pair,71,107,4,107,9f72a1c34edeee8e033fff1cd6babdf9081c3659e21765b865451c703c3bc53f
+client,S15,MULTIPLE-VALUE-BIND: план упаковки,lmx_procedural,complete_pair,191,342,13,342,3a353caa798fa35f0e6f50f371cc02103dc304be5b2ed88bd78d583e05b60d49
+client,S15,MULTIPLE-VALUE-BIND: план упаковки,lmx_functional,complete_pair,159,244,8,244,595e48af3cc274f7c5b4836ed6c3f383e519cab4511ccae4635e98c8cea46e4b
+client,S15,MULTIPLE-VALUE-BIND: план упаковки,foreign,complete_pair,166,209,4,209,9abbecddff806ac532f4a9532eafa17a54d885c185cf26735f84a13bb1397405
+client,S16,DESTRUCTURING-BIND: вложенная форма,lmx_procedural,complete_pair,77,121,6,121,385dc24e5a151f3988e566f2c85834757438b3ec7b681e23d865676d956c9a7f
+client,S16,DESTRUCTURING-BIND: вложенная форма,lmx_functional,complete_pair,77,121,6,121,385dc24e5a151f3988e566f2c85834757438b3ec7b681e23d865676d956c9a7f
+client,S16,DESTRUCTURING-BIND: вложенная форма,foreign,complete_pair,60,79,3,79,7203ef873b7afdcae2db9cfb6f08f974a9b722172202461ee841a5a684368bcf
+client,S17,LOOP: условное накопление,lmx_procedural,complete_pair,136,285,13,285,36665b11e6b1b567dd03fb50d1a8db6017e1f1fd5670954cc973285ce3896ea4
+client,S17,LOOP: условное накопление,lmx_functional,complete_pair,123,182,7,182,19fc5688ab0d1864949e581fd6637ca2cb2eafd468e5e5e42fc46e07ae5e0d88
+client,S17,LOOP: условное накопление,foreign,complete_pair,57,74,2,74,43cc3a270eaa1ea537ac044b8ce1e5267c5e7a94b06271990e0db417f50f5c7a
+client,S18,CLOS: общий вызов для разных объектов,lmx_procedural,complete_pair,393,590,24,590,a6a20952f5bc3a4237c90edf8eff087873881929b72c4cde75a25195542e111e
+client,S18,CLOS: общий вызов для разных объектов,lmx_functional,complete_pair,393,590,24,590,a6a20952f5bc3a4237c90edf8eff087873881929b72c4cde75a25195542e111e
+client,S18,CLOS: общий вызов для разных объектов,foreign,complete_pair,389,489,13,489,e106c995104fd841f35bb11ebaa5746abcf0be0180d14673a8fda3e77f6b785b
+client,S19,CLOS: изменяемый слот и сохранение полей,lmx_procedural,complete_pair,326,467,17,467,d037297f953594ff203076ecdeb085fb7943231d4cd923e9f89c3abe67007921
+client,S19,CLOS: изменяемый слот и сохранение полей,lmx_functional,complete_pair,326,467,17,467,d037297f953594ff203076ecdeb085fb7943231d4cd923e9f89c3abe67007921
+client,S19,CLOS: изменяемый слот и сохранение полей,foreign,complete_pair,281,337,7,337,7f7c0763bdd6aaf1dd261c92a4ef96371d9582be6a3ed5a63e43d52fbd5ceb04
+client,S20,Макрос: вычислить форму ровно один раз,lmx_procedural,complete_pair,230,345,16,345,dcf6c6fe58bd4273d9c93cef5ebc4e48864bd114abaaa6101618597b928dcf98
+client,S20,Макрос: вычислить форму ровно один раз,lmx_functional,complete_pair,210,313,15,313,95203a10974d1137ddd765a3df07a6ce250e8fe8c85d368c3557f506d7d3baa6
+client,S20,Макрос: вычислить форму ровно один раз,foreign,complete_pair,169,215,6,215,4ec3a3576e65bfac9963cb9a791a50a9509abfdb6b136076659466079ea6be4d
+client,S21,Условие и HANDLER-CASE,lmx_procedural,complete_pair,186,321,16,321,f77ae64faca171fc393a6fe1a6feeda497a894e131e4f6e206615eb7ff49fcca
+client,S21,Условие и HANDLER-CASE,lmx_functional,complete_pair,354,523,24,523,2fb9a784ac761884854ee479f734fecde9d845c74e9a9d32ea21668f141881ef
+client,S21,Условие и HANDLER-CASE,foreign,complete_pair,178,214,7,214,1fbc4a74edda7182a3c0b6ed9d1fa21032ed263c4ba18b4c2567fef9ac64f8e1
+client,S22,UNWIND-PROTECT: полный жизненный цикл,lmx_procedural,complete_pair,527,863,36,863,0887f1513d074e87cd56168be2fc147260574d4ad7f8126e3355044bcd8bc162
+client,S22,UNWIND-PROTECT: полный жизненный цикл,lmx_functional,complete_pair,830,1257,49,1257,7b5682b1be424d23258762ee7b7cdbb1a0533f7713001f88f34d0b8b84f36b71
+client,S22,UNWIND-PROTECT: полный жизненный цикл,foreign,complete_pair,532,881,19,881,19860fb591082981075917ae3751e3ff9624d1f607bc16e307edbc102c49b26f
+client,S23,Мемоизация через HASH-TABLE,lmx_procedural,complete_pair,374,722,25,722,b0cb1553df4791aa88411497681a98314b97fb4289c0a9f04e004d691f96c3b0
+client,S23,Мемоизация через HASH-TABLE,lmx_functional,complete_pair,242,358,15,358,065795c8139e882bb935816dc7ef886368ca53afa72135f7decfb5e8dcfdc75b
+client,S23,Мемоизация через HASH-TABLE,foreign,complete_pair,231,353,8,353,9c41bb2782bfd49cc244e0b1199c5e3c0420ebb0281a0c696ac8e8b05ceec858
+client,S24,SBCL: очередь сообщений и отдельный поток,lmx_procedural,related_analogy,445,853,39,853,ab9de8f1b7a0cebb4369de0e6f4fd9e62cb433469f80d28ae0492b05e7e87d12
+client,S24,SBCL: очередь сообщений и отдельный поток,lmx_functional,related_analogy,584,1042,45,1042,b73b7347d9422e474478032a48c11e73cd05554066f3c31c7009acc47cf800a0
+client,S24,SBCL: очередь сообщений и отдельный поток,foreign,related_analogy,251,305,8,305,4084b5d7d8a484fe73fbcb34f7a1b6162f0c7e6bfefa57f3546d117894e0d4e3
+implementation,SI01,"Обходы, фильтрация и свёртка",lmx,separate_implementation,2047,3146,91,3146,806ffbad589fe03bc3ae81a70d01e103960827573a0ffa40d4b14c834f569f25
+implementation,SI01,"Обходы, фильтрация и свёртка",foreign,separate_implementation,1503,1912,47,1912,2f96cb07b8bc2d2fce2ad7803549bbd672b3c371814b7e8f253093277b9d9054
+implementation,SI02,"Короткие предикаты, первый индекс и запись значения",lmx,separate_implementation,1430,2301,83,2301,823813284792855b9a41ba3fa32253237d1440ab52a8f7e536457968795f95d1
+implementation,SI02,"Короткие предикаты, первый индекс и запись значения",foreign,separate_implementation,674,843,24,843,b358526a394e08621b5f266ec9bf40934f02a0845703d71a3f0d98c64330f5ae
+implementation,SI03,Устойчивая сортировка и первые уникальные элементы,lmx,separate_implementation,1648,3185,84,3185,8de85b884fe89e76064ce68f8c3783cffb18d7c58d66b166dc1e6fab4ddcd0d8
+implementation,SI03,Устойчивая сортировка и первые уникальные элементы,foreign,separate_implementation,1218,1845,43,1845,b36345a5482df1946db9a0780815787aebde75e08f434ccfbdfdfd57073f943b
+implementation,SI04,Замена диапазона и сохранение target,lmx,separate_implementation,1723,2667,62,2667,0778870fb8bfb2d8eaa44c58d9ae55f0f9ccb8621bd309512b5fba6f68388429
+implementation,SI04,Замена диапазона и сохранение target,foreign,separate_implementation,1262,1732,38,1732,30d159f9203002449d40aee4996a6e75ce97f5c40a8ed781b02b6906a1b80114
+implementation,SI05,Частичное применение произвольной конечной функции,lmx,separate_implementation,501,693,16,693,46ff65e0ecf3bd001e395c89cd1649262878c47de7948203e908deff3ecdfc21
+implementation,SI05,Частичное применение произвольной конечной функции,foreign,separate_implementation,454,573,13,573,75423c721463033849635be993cbca5d4c0ce088e943e59333e6878e952af5ca
+implementation,SI06,Мемоизация с явным равенством полного ключа,lmx,separate_implementation,1172,1718,50,1718,d68d4eb43b313df6c090d38ec10897058c5b5fc8a819c3b27daebd24d60cef0d
+implementation,SI06,Мемоизация с явным равенством полного ключа,foreign,separate_implementation,508,680,15,680,6f70992f945e7acaa5c98a2c72cffcab15a7020693c16b48a8802db943b690bb

@@ -14,8 +14,7 @@
 
 ```lmx
 ValueMessage:
-    int: newValue
-    int: value := 10
+    int: newValue value := 10
     return: int
     read:
         return: node\int\value
@@ -76,7 +75,7 @@ impl Value {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 107 | 9 |
+| LMX | 113 | 8 |
 | Java | 348 | 14 |
 | Rust | 239 | 10 |
 

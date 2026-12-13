@@ -110,7 +110,7 @@ LMX-fence-блоки, для которых этот запуск установ
 
 ```sh
 python docs/spec/patterns/tools/refresh_statistics.py --metadata-only
-python docs/spec/patterns/examples/tools/refresh_examples_statistics.py
+python docs/spec/comparision/tools/refresh_examples_statistics.py
 python docs/spec/patterns/tools/build_publication_data.py --text
 ```
 

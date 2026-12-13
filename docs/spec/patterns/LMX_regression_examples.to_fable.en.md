@@ -1,7 +1,7 @@
 # LMX: renewed examples and regression cases for Fable
 
-**Date:** 21 November 2026; receiving-binding revision 29 November 2026.  
-**Purpose:** give Fable concrete programs, expected observations, negative controls, and execution checks for the current language revision.  
+**Revision of 13 December 2026.** The cases cover per-call formal places, typed graph paths, source operations, operator use and the original acceptance scenarios.
+
 **Verification status:** the examples have been reviewed against the attached documents and their stated arithmetic/state transitions checked. They have **not** been executed on an LMX kernel. These are acceptance inputs and expected results, not passing implementation receipts.
 
 ## Contents and coverage
@@ -28,7 +28,7 @@ This corpus updates the earlier discussions of `add5`, defaults and free inputs,
 
 ### Governing sources
 
-The normative model is the supplied `docs/` packet. The current author's operand-template convenience is applied to P23. Pattern guides are companion examples of that model; a stale example does not establish a competing rule. The stream requirement fixes `import`, `copy` and `merge` as ordinary CODE-argument consumers in every placement.
+The normative model is the supplied `docs/` packet. P23 follows the same operator rules as OP01. Pattern guides are companion examples of that model; a stale example does not establish a competing rule. The stream requirement fixes `import`, `copy` and `merge` as ordinary CODE-argument consumers in every placement.
 
 | Code used below | Document / package path | Role |
 |---|---|---|
@@ -72,28 +72,16 @@ An explicitly superseded statement is different: apply the accepted replacement 
 
 An executable Structure uses its actual parent as data. A call does not substitute another data graph. `Name :: Data` creates a positional signature requirement, not an executable function. Named actuals through that requirement use its public labels and then map by position to the real candidate.
 
-Only a receiving `dynamic` declaration enables caller namespace precedence over the callee's lexical source. Unmarked receiving names use their ordinary own/lexical context. Reading and autofill need no modifier on the caller source. A dynamic write to the selected caller place additionally requires dynamic on that source field and all ordinary lexical write/admission constraints. Explicit paths/references keep their usual access rules; own places remain own, without copy-back. Typed and computed-type dynamic declarations are full declarations: in actual DATA they are formals; in CODE they create own locals. An own input or local receives explicit/default/permitted autofill data in its own place. An external reference to a visible dynamic declaration above the actual DATA can select an immediate caller place; retained transitive fallback remains an own value. B-03–B-05 deliberately distinguish those write destinations. Ordinary pattern helpers and mutable state use explicit arguments. [The common binding rule](../LMX_semantics.en.md#dynamic-lexical-overlay)
+Only a receiving `dynamic` declaration enables caller namespace precedence over the callee's lexical source. Unmarked receiving names use their ordinary own/lexical context. Reading and autofill need no modifier on the caller source. A dynamic write to the selected caller place additionally requires dynamic on that source field and all ordinary lexical write/admission constraints. Explicit paths/references keep their usual access rules; own places remain own, without copy-back. Typed and computed-type dynamic declarations are full declarations: in actual DATA they are formals; in CODE they create own locals. An own input or local receives explicit/default/permitted autofill data in its own place. An external reference to a visible dynamic declaration above the actual DATA can select an immediate caller place; retained transitive fallback remains an own value. B-03–B-05 deliberately distinguish those write destinations. The pattern cases distinguish explicitly passed references, free lexical names and graph state. [The common binding rule](../LMX_semantics.en.md#dynamic-lexical-overlay)
 
-An executed Structure `C` has `D = parent(C)`, possibly zero. Every ordinary
-invocation reuses the active frame of its exact DATA owner or creates one
-when none is active. Same-DATA sibling methods and recursion share those
-formal places; CODE locals, control and result remain separate. Full actual
-evaluation/grouping/binding/admission/required processing repeats on every entry:
-explicit actuals update shared places and omissions keep ready retained values
-without replaying defaults. Return does not restore or copy back DATA. Save any
-earlier value needed after a nested call in an explicit CODE local first.
-Calls into deeper DATA retain active frames of the callee's lexical DATA
-ancestors at arbitrary depth; external lexical
-reads and permitted writes use those same live owner places. Traversing an
-inactive intermediate DATA does not initialize it. The source DATA node and
-its activation are distinct identities.
+For executable `C`, `D = parent(C)` describes its inputs. Each invocation gets its own formal places, including sibling and recursive calls sharing that header. Explicit actuals fill the current call's places. An omitted input may receive a value from an active lexical frame. Writing that own input never rewrites the suspended call's formal. A free lexical name can select an active outer owner's place directly. A path such as `node\int\value` selects a graph field. Calls can also share the target of an explicit reference.
 
 Executing CODE contains no lexical function declarations, so a non-dynamic
 CODE local cannot be a callee's hidden lexical environment. A returned CODE
 reference does not keep a completed activation alive; G12 stores explicit
 graph state, while `partial` stores its explicit captured values. Raw graph
 `\`/`[]` access still follows ordinary Structure/Array rules and does not expose
-an activation's local bindings. See the [normative retained-DATA rule](../LMX_semantics.en.md#retained-data-frame)
+an activation's local bindings. See the [per-call and lexical binding rules](../LMX_semantics.en.md#retained-data-frame)
 and the separate [DATA-frame fixture](../examples/data_frames/README.md).
 That additional fixture is not included in the 94 families counted above.
 
@@ -101,7 +89,7 @@ A source primitive without a value is a code-only `uninit:T` record with `sizeof
 
 `copy` creates distinct result slots containing the stored addresses; addressed records and their parents remain shared. `merge` instead constructs a deep graph composition through one common copy map, preserving internal sharing and cycles and remapping copied internal parents under its existing independent/immutable rules. The receiving DATA is not an implicit merge source. Independent mutable state uses fresh declarations or explicit multi-source `merge`; duplicate same-level variable declarations are rejected. [Storage and assignment](../ARRAY_STORAGE.en.md).
 
-An explicitly supplied ordinary structural template keeps all its written requirements. A named `Name :: DATA` requirement instead compares the ordered input types and result contract. Behavior is checked by ordinary checker code. The direct checker programs and the phase-specific cases in Q01 exercise separate parts of the documented admission process.
+An ordinary structural template retains all its fields. The consumer determines which nested fields require checking. A named `Name :: DATA` requirement instead compares the ordered input types and result contract. Behavior is checked by ordinary checker code. The direct checker programs and the phase-specific cases in Q01 exercise separate parts of the documented admission process.
 
 ### Earlier discussion → current regression case
 
@@ -135,8 +123,9 @@ B-01–B-13 cover binding/callables, D-01–D-04 cover declaration arguments and
 
 ```lmx
 Addition:
-    int: x
-    int: y
+    int:
+        x
+        y
     return: int
     add:
         return: x + y
@@ -145,20 +134,20 @@ Checks:
     return: int
     demo:
         int: y := 100
-        @: fiveContext := (merge(@Addition, (int: y := 5)))
-        @: add5 := fiveContext\add
-        int: omitted := add5(1)
-        int: overridden := add5(1, y := 25)
-        int: zero := add5(1, y := 0)
+        @: fiveContext := (merge(@Addition, (int: y := 5))), add5 := @fiveContext\add
+        int:
+            omitted := add5(1)
+            overridden := add5(1, y := 25)
+            zero := add5(1, y := 0)
         return: omitted * 10000 + overridden * 100 + zero
 ```
-Run `Checks\demo()`. Expect **62601**, encoding `6`, `26`, `1`. The copied data still declares both `x` and `y`; explicit `y := 25` remains admissible. The caller's `y = 100` cannot replace the ready default 5. Zero is explicitly supplied, not omitted. The original `Addition\y` remains uninitialized; changing the copied default must not initialize it.
+Run `Checks\demo()`. Expect **62601**, encoding `6`, `26`, `1`. The copied data still declares both `x` and `y`; explicit `y := 25` remains admissible. The caller's `y = 100` cannot replace the ready default 5. Zero is explicitly supplied, not omitted. The original `Addition\int\y` remains uninitialized; changing the copied default must not initialize it.
 
 This replaces the historical ambiguous `merge(add; y: 5)` illustration: here the source explicitly composes the data containing the formal, and then selects its nested implementation. It does not compose a body and silently invent an input.
 
 **Basis:** [own places and autofill](../LMX_semantics.en.md#binding-autofill); [parent and composition](../LMX_semantics.en.md#structural-call); [S] §20 (model slots and callable parts). Optional formal positions remain part of a signature: [the positional branch of `satisfies`](../LMX_semantics.en.md#fn-satisfies).
 
-### B-02 — External dynamic input and explicit lexical input after `copy`
+### B-02 — External dynamic input and explicit lexical input after `merge`
 
 ```lmx
 Source:
@@ -170,19 +159,20 @@ Source:
             return: x + y
         lexical:
             @: owner := parent()
-            return: x + owner\dynamic\y
+            return: x + owner\dynamic\int\y
 
 Checks:
     return: int
     demo:
-        @: copied := (copy(@Source))
-        Source\dynamic\y := 8
-        int: y := 25
-        int: a := copied\methods\contextual(1)
-        int: b := copied\methods\lexical(1)
+        @: copied := (merge(@Source, ()))
+        Source\dynamic\int\y := 8
+        int:
+            y := 25
+            a := copied\methods\contextual(1)
+            b := copied\methods\lexical(1)
         return: a * 100 + b
 ```
-With a fresh source, `Checks\demo()` returns **2606**. The dynamic declaration belongs to `Source`, above the actual DATA `methods`, so contextual's external `y` selects the ordinary caller-local 25. The lexical method obtains the owner of its actual DATA with `parent()` and explicitly reads the copy's `owner\dynamic\y = 5`. Afterwards the source field is 8 and the copied field remains 5. The written dynamic receiver remains in the graph path.
+With a fresh source, `Checks\demo()` returns **2606**. The dynamic declaration belongs to `Source`, above the actual DATA `methods`, so contextual's external `y` selects the ordinary caller-local 25. The lexical method obtains the owner of its actual DATA with `parent()` and explicitly reads the copy's `owner\dynamic\int\y = 5`. Afterwards the source field is 8 and the copied field remains 5. The written dynamic receiver remains in the graph path.
 
 Reject `copied\methods\contextual(1, y := 25)` as an explicit call with an unknown formal: methods declares only `x`. Placing the full declaration `dynamic: y` in methods would add an ordinary computed-type formal; placing it in CODE would create an own computed-type local. The current external declaration does neither. No unmarked computed-type declaration alternative is introduced.
 
@@ -277,11 +267,11 @@ Checks:
     demo:
         dynamic: @: selected := @First
         Actions\Methods\replace()
-        return: selected\marker
+        return: selected\int\marker
 ```
-Expect **9**. The dynamic declaration is in `Actions`, above the actual DATA `Methods`, so `replace` uses an external place. The caller also declares the selected source field dynamic, authorizing this dynamic write under ordinary lexical write/admission rules. `selected` remains an ordinary reference variable in LMX; the hidden native address must address that variable's cell, not merely the previously selected Structure. `First\marker` remains 4. A second fixture giving `replace` an own declared `selected` input must leave the caller pointing at `First`.
+Expect **9**. The dynamic declaration is in `Actions`, above the actual DATA `Methods`, so `replace` uses an external place. The caller also declares the selected source field dynamic, authorizing this dynamic write under ordinary lexical write/admission rules. `selected` remains an ordinary reference variable in LMX; the hidden native address must address that variable's cell, not merely the previously selected Structure. `First\int\marker` remains 4. A second fixture giving `replace` an own declared `selected` input must leave the caller pointing at `First`.
 
-**Negative write control:** with plain `@: selected := First` in the caller, dynamic lookup may read the reference but the retargeting write is refused; the caller still refers to First. An explicit argument that fills an own formal and an explicit reference/path keep their ordinary ownership/access contracts.
+**Negative write control:** with plain `@: selected := @First` in the caller, dynamic lookup may read the reference but the retargeting write is refused; the caller still refers to First. An explicit argument that fills an own formal and an explicit reference/path keep their ordinary ownership/access contracts.
 
 **Basis:** [own place and caller's place](../LMX_semantics.en.md#binding-places); [the transparent caller place](../LMX_semantics.en.md#binding-caller-place); the [observation B06](../LMX_semantics.en.md#binding-observations).
 
@@ -328,7 +318,7 @@ Producer:
     int: calls := 0
     return: int
     make:
-        node\calls += 1
+        node\int\calls += 1
         return: 9
 
 LocalCode:
@@ -338,9 +328,9 @@ LocalCode:
         i := 12
         return: i
 ```
-Starting with `Producer\calls = 0`, run `LocalCode\demo()` twice. Both calls return **12** and the persistent counter becomes **2**. The source declaration in `LocalCode\demo` continues to contain the call `Producer\make()`. Neither call publishes 12 into the source code or replaces the initializer. The second call must therefore still execute `make` once.
+Starting with `Producer\int\calls = 0`, run `LocalCode\demo()` twice. Both calls return **12** and the persistent counter becomes **2**. The source declaration in `LocalCode\demo` continues to contain the call `Producer\make()`. Neither call publishes 12 into the source code or replaces the initializer. The second call must therefore still execute `make` once.
 
-Compare the written code occurrences, initializer expression and their reference identities before and after the two runs using the existing graph inspector. Do not recursively equate all external pointee state: the explicitly mutated `Producer\calls` is an expected change. If serialization traverses that external graph, compare the relevant syntax fragment rather than asserting equality of the whole serialization. No dirty flags, writeback phase, automatic initializer destruction, or extra source graph is required to explain the behavior.
+Compare the written code occurrences, initializer expression and their reference identities before and after the two runs using the existing graph inspector. Do not recursively equate all external pointee state: the explicitly mutated `Producer\int\calls` is an expected change. If serialization traverses that external graph, compare the relevant syntax fragment rather than asserting equality of the whole serialization. No dirty flags, writeback phase, automatic initializer destruction, or extra source graph is required to explain the behavior.
 
 This is the current analogue of the earlier `int: i := findValue()` concern. The new accepted semantics make it an activation-local computation; its assignment no longer edits the code occurrence.
 
@@ -353,7 +343,7 @@ Producer:
     int: calls := 0
     return: int
     make:
-        node\calls += 1
+        node\int\calls += 1
         return: 9
 
 Deferred:
@@ -366,7 +356,7 @@ Deferred:
 ```
 Run these as independent cases from counter 0:
 
-| Call | Result | `Producer\calls` afterwards |
+| Call | Result | `Producer\int\calls` afterwards |
 |---|---:|---:|
 | `Deferred\ignore()` | 4 | 0 |
 | `Deferred\twice(value := 6)` | 12 | 0 |
@@ -401,11 +391,10 @@ Also compare direct `Original\read()` with the unambiguous explicit dispatcher f
 ### B-10 — Named-signature external labels map by position, even when candidate names are swapped
 
 ```lmx
-PairSignature :: (int: left; int: right; return: int)
+PairSignature :: (int: left right; return: int)
 
 Backend:
-    int: right
-    int: left
+    int: right left
     return: int
     encode:
         return: right * 10 + left
@@ -437,8 +426,7 @@ Checks:
     return: int
     demo:
         @ValueSignature: chosen := @Backend\read
-        int: a := chosen()
-        int: b := chosen(publicValue := 0)
+        int: a := chosen(), b := chosen(publicValue := 0)
         return: a * 10 + b
 ```
 Expect **80**. The first call uses the candidate's default 8; the second explicitly supplies 0. The default 1 in the named signature description is not installed in the candidate. Reject `chosen(actualValue := 3)` as an unknown external label, while direct `Backend\read(actualValue := 3)` returns 3.
@@ -476,7 +464,7 @@ This is a compatibility test, not an assertion that two algorithms with the same
 
 **Basis:** [the positional branch of `satisfies`](../LMX_semantics.en.md#fn-satisfies) and [public labels](../LMX_semantics.en.md#fn-public-labels).
 
-### B-13 — Whole-Structure and field-expansion selection
+### B-13 — A field stream and a whole Structure
 
 ```lmx
 Arg:
@@ -488,34 +476,27 @@ Numeric:
     read:
         return: x
 
-Model:
-    int: x
-
 Structural:
-    @: object := @Model
+    @: object
     return: int
     read:
-        return: object\x
+        return: object\int\x
 ```
-| Call | Selection and expected result |
+
+| Call | Expected observation |
 |---|---|
-| `Numeric\read(Arg)` | W cannot supply a Structure to int; E supplies its single `x = 9`; result 9 |
-| `Numeric\read(x := Arg)` | Explicit supply disables E; reject incompatible whole Structure |
-| `Structural\read(object := Arg)` | W only; accept whole Arg; result 9 |
-| `Structural\read(Arg)` | W accepts whole Arg; E has no matching input `x`; result 9 |
+| `Numeric\read(Arg\int\x)` | The selected integer is 9. |
+| `Numeric\read(x := @Arg)` | Reject the structural pointer for an integer formal. |
+| `Structural\read(object := @Arg)` | The whole structure supplies a compatible field. The result is 9. |
+| `Structural\read(@Arg)` | The positional call receives the same pointer and returns 9. |
 
-At invocation, use the already selected map. Do not expand the chosen actual a second time.
-
-**Harness-level ambiguity fixtures:** additionally construct exactly the situations the [required selection examples](../LMX_semantics.en.md#selection-examples) describe, without introducing an undocumented overload syntax. When W and E both fit one declaration, reject; when they fit different declarations, reject. A callable `C` whose whole value fits `call(code)` and whose fields fit `call(args code)` must make `call(C)` ambiguous. `call(code := C)` excludes E and selects only the one-argument form. This last assertion concerns selection; the harness must separately supply an executable body when it also wants to test the subsequent execution.
-
-**Basis:** [declaration selection](../LMX_semantics.en.md#declaration-selection) and its [examples](../LMX_semantics.en.md#selection-examples); [structural call](../LMX_semantics.en.md#structural-call).
+A consumer of `copy(@Arg\int)` receives the fields of the selected type branch. No second whole-versus-expanded candidate is tried. See [composition](../LMX_semantics.en.md#composition).
 
 ### D-01 — Repeated declaration arguments: negative, zero and positive elements
 
 ```lmx
 cycles:
-    @: iteration
-    @: body
+    @: iteration body
     iterate:
         while: 1
             iteration()
@@ -530,16 +511,16 @@ stream:
     return: int
     next:
         throws: Stop
-        node\calls += 1
-        if: node\calls = 1
+        node\int\calls += 1
+        if: node\int\calls = 1
             return: -2
-        if: node\calls = 2
+        if: node\int\calls = 2
             return: 0
-        if: node\calls = 3
+        if: node\int\calls = 3
             return: 4
         throw: Stop()
     demo:
-        node\calls := 0
+        node\int\calls := 0
         int: total := 0
         cycles\iterate: int: item := stream\next()
             item += 3
@@ -547,7 +528,7 @@ stream:
             total += item
         return: total
 ```
-Run `stream\demo()`. Expect **22** and `stream\calls = 4`.
+Run `stream\demo()`. Expect **22** and `stream\int\calls = 4`.
 
 | Step | `next` result | Body's `item` after `+= 3` | Added to `total` |
 |---|---:|---:|---:|
@@ -569,7 +550,7 @@ Reuse D-01 and replace only its loop invocation with:
 ```lmx
 cycles\iterate(
     body := (item += 3; total += item; total += item),
-    iteration := int(item stream\next())
+    iteration := int: item := stream\next()
 )
 ```
 Expect the same **22**, four `next()` calls and three body executions. Passing `body` first does not execute it first; `iterate` controls that order.
@@ -577,17 +558,17 @@ Expect the same **22**, four `next()` calls and three body executions. Passing `
 The following on-position named actual followed by a positional actual is also admissible:
 
 ```lmx
-cycles\iterate(iteration := int(item stream\next()), (item += 3; total += item; total += item))
+cycles\iterate(iteration := int: item := stream\next(), (item += 3; total += item; total += item))
 ```
 Reject this off-position named actual followed by an unnamed actual:
 
 ```lmx
-cycles\iterate(body := (), int(item stream\next()))
+cycles\iterate(body := (), int: item := stream\next())
 ```
 The rejection precedes initializer execution. With the valid empty-body variant below, expect four `next()` calls and no body effects; empty Structure is a supplied value:
 
 ```lmx
-cycles\iterate(body := (), iteration := int(item stream\next()))
+cycles\iterate(body := (), iteration := int: item := stream\next())
 ```
 **Basis:** [positional counter](../LMX_semantics.en.md#named-actuals) and the [named record of the same call](../LMX_semantics.en.md#declaration-arguments).
 
@@ -598,7 +579,7 @@ Producer:
     int: calls := 0
     return: int
     make:
-        node\calls += 1
+        node\int\calls += 1
         return: 7
 
 Receiver:
@@ -657,7 +638,7 @@ Negative fixtures directly reading bare `mutableValue` or `selected` in `Use\dem
 
 Multi-source variant: supply another Structure containing `const: int: bias := 2`, replace the import with `import(@Library @Extra)`, and add `bias` to the final expression. Expect `17`, with the original imported parents preserved. Exercise the import both in `Use`'s DATA and as reached code in `demo`; its source arguments use ordinary CODE processing in both placements. The written import record stays in the source graph.
 
-In a nested-consumer harness, `f(import(@Library @Extra))` supplies its stream to `f` only; it must not also install the imported names in the caller as an extra effect. For a one-written-source fixture whose W and E readings both admit the sources, require ordinary ambiguity, not an import-specific preference for W. The multi-source example above is not such an ambiguity fixture.
+In a nested-consumer harness, `f(import(@Library @Extra))` supplies its stream to `f` only; it must not also install the imported names in the caller as an extra effect.
 
 **Basis:** [import of a model, a named signature and an implementation](../LMX_semantics.en.md#import-model-signature); the [observations I01–I09](../LMX_semantics.en.md#declaration-observations); [import](../LMX_semantics.en.md#import-receiver); [streams and expression grouping](../LMX_semantics.en.md#composition).
 
@@ -671,8 +652,7 @@ Worker:
     work:
         int: x := 5
         if: x = 5
-            int: missing
-            int: seen := missing
+            int: missing seen := missing
         return: x
 ```
 
@@ -687,24 +667,26 @@ These are current LMX analogues of the earlier typing discussion. They test expl
 
 ```lmx
 CoordinateModel:
-    int: x
-    int: y
+    int:
+        x
+        y
 
 Scrambled:
-    int: y := 7
-    int: extra := 91
-    int: x := 4
+    int:
+        y := 7
+        extra := 91
+        x := 4
 
 CoordinateProbe:
     return: int
     run:
         @CoordinateModel: view := @Scrambled
-        int: before := view\x * 10 + view\y
-        view\x := 9
-        return: before * 100 + view\x * 10 + view\y
+        int: before := view\int\x * 10 + view\int\y
+        view\int\x := 9
+        return: before * 100 + view\int\x * 10 + view\int\y
 ```
 Run `CoordinateProbe\run()` from the written initial graph. Expect **4797**.
-Afterward `Scrambled\x = 9`, `Scrambled\y = 7`, and `Scrambled\extra = 91`.
+Afterward `Scrambled\int\x = 9`, `Scrambled\int\y = 7`, and `Scrambled\int\extra = 91`.
 The typed reference transports the same candidate, without an implicit copy.
 
 The harness must inspect the established correspondence: model `x` resolves to
@@ -747,10 +729,10 @@ Checker:
 BehaviorProbe:
     return: int
     run:
-        @UnaryNumber: first := @Increment\apply
-        @UnaryNumber: second := @Decrement\apply
-        int: good := Checker\at_zero(candidate := first)
-        int: bad := Checker\at_zero(candidate := second)
+        @UnaryNumber: first := @Increment\apply, second := @Decrement\apply
+        int:
+            good := Checker\at_zero(candidate := first)
+            bad := Checker\at_zero(candidate := second)
         return: good * 10 + bad
 ```
 Run `BehaviorProbe\run()`. Expect **10**. Both reference initializations satisfy
@@ -776,16 +758,18 @@ Minimal:
     int: x
 
 Richer:
-    int: x
-    int: y
+    int:
+        x
+        y
 
 OnlyX:
     int: x := 12
 
 Both:
-    int: y := 5
-    int: x := 12
-    int: spare := 100
+    int:
+        y := 5
+        x := 12
+        spare := 100
 ```
 Invoke `satisfies` explicitly in the harness. `ConsumerReadingOnlyX` uses `x`; `ConsumerReadingXAndY` uses both `x` and `y`. Pass the Structures by address and distinguish success from the implementation's representation of its result:
 
@@ -813,14 +797,15 @@ Point:
     int: x := 12
 
 LargerPoint:
-    int: unused := 99
-    int: x := 27
+    int:
+        unused := 99
+        x := 27
 
 XReader:
     @: object
     return: int
     read:
-        return: object\x
+        return: object\int\x
 
 UseProbe:
     return: int
@@ -867,7 +852,7 @@ results are respectively **0, 1, 1, 0**. Explicitly supplied zero is initialized
 explicit nil is supplied and must not be replaced through omitted-input autofill.
 
 `Presence\require_value(value := 0)` returns **0**. Calling `require_value()`
-reaches `required: value` and refuses even if dynamic binding or retained DATA
+reaches `required: value` and refuses even if dynamic binding or a lexical source
 has already initialized value: this call supplied no explicit actual. The
 reached CODE check observes supply, not initialization. Explicit nil counts as
 supply for `required`; returning it as int has its separate ordinary admission.
@@ -917,31 +902,38 @@ Identity:
 Supply the `int` descriptor and an int in one call. In another call supply the `double` descriptor and a double. Each result must preserve that call's declared type. A nested call must leave the suspended call's `T` intact. For a second independent requirement declare `lmx: T2`. A Message-wide implicit binding by spelling would fail this test.
 
 See [computed declarations](../LMX_semantics.en.md#computed-type-head).
-
+<a id="operands"></a>
 ## OP. Operands, expression evaluation, and argument boundaries
 
-These cases use three operator shapes: infix `left, depth, right`, prefix
-`depth, right`, and suffix `left, depth`. The grouper selects source occurrences
-without executing them. The selected operation consumes each as a value, place,
-or unevaluated expression according to its contract. `right` is one actual,
-possibly a whole group or Array; there is no variadic transport vector or mode
-field. A bilateral template is checked before unilateral templates. `linear`
-uses the same selection and consumption rules in left-to-right order.
+One DATA template covers prefix, suffix and infix use. The first input is an
+`lmx` of any name. The field `operatorPriority` separates at most one left
+input from at most one right input. The names and types of these inputs are
+chosen by the author. A whole group or array occupies one position.
 
-For any `lmx` value, including a computed result, an operator binds its declared sides. A link to data preserves its target group as one occurrence. `@Struct` passes an ordinary pointer to the entire target.
-The pending expectations below are not an LMX runtime execution receipt.
+The grouper selects occurrences without executing them. It determines the
+common operation type under the ordinary conversion rules and supplies its
+descriptor first. The internal left count is then one and the external count
+is zero. An explicit depth alone adds a final named argument `depth := val`.
+Each consumer requests a value, place or source expression. `linear` changes
+grouping order and retains these argument rules.
+
+Each missing side receives `nil` on each application and remains unsupplied
+for `required`. A written zero counts as supplied. The examples with
+`required: left right` therefore require infix use. OP16 varies that contract.
+These are expected observations pending execution on a kernel.
 
 ### OP01 — An ordinary method acquires operand use from its actual DATA
 
 ```lmx
 numeric_ops:
-    @int: left
-    int: depth
-    @int: right
-    const: int: PRIORITY := sys\priority("+")
+    lmx: T
+    T: left
+    operatorPriority: "+"
+    T: right
+    required: left right
     return: int
     subtract:
-        return: \left - \right
+        return: left - right
 
 arithmetic:
     return: int
@@ -968,10 +960,11 @@ Source: [operand discovery](../LMX_semantics.en.md#operand-receiver); [prepared 
 
 ```lmx
 several_ops:
+    lmx: T
     @int: left
-    int: depth
+    operatorPriority: "+"
     @: right
-    const: int: PRIORITY := sys\priority("+")
+    required: left right
     return: int
     weighted:
         @: digits := \right
@@ -984,9 +977,9 @@ several:
         return: 2 weighted (3 5 7)
 ```
 
-`several\demo()` is expected to return **2357**. There are three service inputs:
-`left` addresses `2`, `depth` is absent, and `right` addresses the single whole
-group `(3 5 7)`. The `weighted` body chooses to inspect that group's members.
+`several\demo()` is expected to return **2357**. After the type descriptor,
+`left` addresses `2` and `right` addresses the whole group `(3 5 7)`.
+The `weighted` body chooses to inspect that group's members.
 The spelling `2 weighted 3 5 7` does not give this operation three right inputs.
 
 | Application | Left actual | Right actual |
@@ -994,12 +987,12 @@ The spelling `2 weighted 3 5 7` does not give this operation three right inputs.
 | `(a b) op (c d)` | One whole anonymous group | One whole anonymous group |
 | `(a b) op ((c d))` | One whole anonymous group | The nested group as written; no sole-right flatten rule |
 | `a op [c d]` | Scalar `a` | One typed Array |
-| `prefixOp (c d)` | No left formal | One whole group |
-| `(a b) suffixOp` | One whole group | No right formal |
+| `prefixOp (c d)` | Missing (`nil` if declared) | One whole group |
+| `(a b) suffixOp` | One whole group | Missing (`nil` if declared) |
 | `a op @S` | Scalar `a` | One explicit pointer |
 | `f(S)` where nonoperator `S` is an `lmx` link to `2 7` | Not an operator application | S retains the group `(2 7)`; the receiving DATA contract determines its consumption |
 | `f(produce())` where the demanded result is such an `lmx` | Not an operator application | The result retains its group boundary without replaying `produce()` |
-| `Name :: (int: a; int: b; return: int)` | Declaration name | One DATA group |
+| `Name :: (int: a b; return: int)` | Declaration name | One DATA group |
 
 Grouping does not execute an unselected branch to inspect a possible result.
 Static material is grouped ahead of consumption; a demanded computed array
@@ -1027,27 +1020,28 @@ meter:
     int: calls := 0
     return: int
     next:
-        node\calls += 1
-        return: node\calls
+        node\int\calls += 1
+        return: node\int\calls
 
 prepared_ops:
-    @int: left
-    int: depth
-    @int: right
-    const: int: PRIORITY := sys\priority("+")
+    lmx: T
+    T: left
+    operatorPriority: "+"
+    T: right
+    required: left right
     return: int
     twice:
-        return: \left + \left
+        return: left + left
 
 raw_ops:
+    lmx: T
     @: left
-    int: depth
+    operatorPriority: "+"
     @: right
-    const: int: PRIORITY := sys\priority("+")
+    required: left right
     return: int
     twice:
-        int: first := sys\eval(left)
-        int: second := sys\eval(left)
+        int: first := sys\eval(left), second := sys\eval(left)
         return: first + second
 
 evaluation:
@@ -1059,7 +1053,7 @@ evaluation:
         import: raw_ops
         return: (meter\next() twice 0)
 ```
-| Sequence, beginning with `meter\calls = 0` | Returned values | Final calls |
+| Sequence, beginning with `meter\int\calls = 0` | Returned values | Final calls |
 |---|---|---:|
 | `evaluation\prepared()` twice | `2`, then `4` | 2 |
 | `evaluation\raw()` twice, in a fresh fixture | `3`, then `7` | 4 |
@@ -1078,19 +1072,21 @@ meter:
     int: calls := 0
     return: int
     next:
-        node\calls += 1
-        return: node\calls
+        node\int\calls += 1
+        return: node\int\calls
 
 selection_ops:
+    lmx: T
     @: left
-    int: depth
+    operatorPriority: "+"
     @: right
-    const: int: PRIORITY := sys\priority("+")
+    required: left right
     return: int
     select_value:
+        @: alternatives := \right
         if: sys\eval(left)
-            return: sys\eval(right[0])
-        return: sys\eval(right[1])
+            return: sys\eval(alternatives[0])
+        return: sys\eval(alternatives[1])
 
 selection:
     return: int
@@ -1102,8 +1098,9 @@ selection:
         return: 0 select_value (meter\next() 23)
 ```
 `selection\first()` returns **19**; `selection\second()` returns **23**.
-Both leave `meter\calls = 0`. The unused right occurrence remains unexecuted,
-including when a walker later visits its physical record.
+Both leave `meter\int\calls = 0`. The operator receives one right group.
+Only its selected member is evaluated. A later walk over the other member
+does not invoke it.
 
 Source: [original occurrences](../LMX_semantics.en.md#raw-operands) and [`sys\eval`](../LMX_semantics.en.md#expression-eval); [short-circuiting](../LMX_semantics.en.md#assignment-inside-expression).
 
@@ -1118,13 +1115,14 @@ helpers:
         return: sys\eval(fragment)
 
 origin_ops:
+    lmx: T
     @: left
-    int: depth
+    operatorPriority: "+"
     @: right
-    const: int: PRIORITY := sys\priority("+")
-    int: n := 700
+    required: left right
     return: int
     original:
+        int: n := 700
         return: helpers\evaluate(fragment := right)
 
 origin:
@@ -1151,10 +1149,11 @@ Source: [`sys\eval` and the source context](../LMX_semantics.en.md#expression-ev
 
 ```lmx
 reference_ops:
+    lmx: T
     @int: left
-    int: depth
+    operatorPriority: "+"
     @int: right
-    const: int: PRIORITY := sys\priority("+")
+    required: left right
     return: @
     keep_left:
         return: left
@@ -1171,10 +1170,10 @@ is a reference to the prepared left value. The operand application must not
 automatically turn a `return: @` into an arbitrary logical value, nor add a second
 reference layer absent from an ordinary call of the same method.
 
-The harness should also invoke `keep_left` directly with equivalent prepared
-`left` and `right` reference fixtures. The returned logical type and addressed
-value must match the operator application. Do not rewrite it as `keep_left(17 99)`:
-the second service input is optional integer depth and the third is one right occurrence reference.
+In a fresh fixture declare `int: x := 17` and `int: y := 99`. Call
+`keep_left(type(x) @x @y)` directly after importing `reference_ops`.
+Compare the result type and addressed value with the operator application.
+Neither invocation supplies a depth.
 
 Source: [prepared values](../LMX_semantics.en.md#prepared-operands); [references and storage](../LMX_semantics.en.md#operand-storage).
 
@@ -1185,15 +1184,14 @@ actions:
     int: calls := 0
     return: int
     next:
-        node\calls += 1
-        return: node\calls
+        node\int\calls += 1
+        return: node\int\calls
     demo:
         @: selected := @next
-        int: before := node\calls
-        int: result := selected()
+        int: before := node\int\calls, result := selected()
         return: before * 100 + result
 ```
-With a fresh graph, `actions\demo()` returns **1** and `actions\calls` becomes
+With a fresh graph, `actions\demo()` returns **1** and `actions\int\calls` becomes
 **1**. Capturing the reference performs no first call. An ordinary dereference
 of a callable reference likewise does not execute its body.
 
@@ -1214,8 +1212,7 @@ arithmetic on ordinary L3 references.
 
 ```lmx
 sink:
-    int: x
-    int: scratch := 100
+    int: x scratch := 100
     return: int
     inspect:
         return: x * 100 + scratch
@@ -1267,12 +1264,11 @@ source:
     int: reads := 0
     return: int
     next:
-        node\reads += 1
-        return: node\reads
+        node\int\reads += 1
+        return: node\int\reads
 
 sink:
-    int: x
-    int: scratch := 100
+    int: x scratch := 100
     return: int
     inspect:
         return: x * 100 + scratch
@@ -1283,7 +1279,7 @@ demand:
         return: sink\inspect(10 * scratch := source\next() + 3)
 ```
 From a fresh graph, two successive `demand\demo()` calls return **4004** and
-**5005**; `source\reads` becomes **2**. Each call calculates its whole assignment
+**5005**; `source\int\reads` becomes **2**. Each call calculates its whole assignment
 RHS, records `4` or `5`, and supplies `40` or `50` as its one positional actual.
 Neither late walker traversal nor native lowering repeats the source call.
 
@@ -1296,14 +1292,13 @@ effects:
     int: calls := 0
     return: int
     tick:
-        node\calls += 1
+        node\int\calls += 1
         return: 1
     demo:
-        int: a := 0 && tick()
-        int: b := 1 || tick()
+        int: a := 0 && tick(), b := 1 || tick()
         return: a * 10 + b
 ```
-`effects\demo()` returns **1**, leaving `effects\calls = 0`.
+`effects\demo()` returns **1**, leaving `effects\int\calls = 0`.
 
 Add two source-level expression cases with an existing local `x = 8`:
 
@@ -1325,19 +1320,18 @@ stream:
     int: reads := 0
     return: int
     next:
-        node\reads += 1
-        if: node\reads <= 3
-            return: node\reads * 5
+        node\int\reads += 1
+        if: node\int\reads <= 3
+            return: node\int\reads * 5
         return: -1
 
 scanning:
     return: int
     demo:
-        int: c := 0
-        int: total := 0
+        int: c := 0, total := 0
         while: (c := stream\next()) != -1
             total += c
-        return: total * 100 + stream\reads * 10 + (c = -1)
+        return: total * 100 + stream\int\reads * 10 + (c = -1)
 ```
 With a fresh stream, `scanning\demo()` returns **3041**:
 three body executions add `5 + 10 + 15 = 30`; four condition evaluations call
@@ -1443,17 +1437,18 @@ Start with OP01 and apply one mutation per independent fixture:
 | --- | --- |
 | Remove `operatorPriority` | No complete operator template; no hidden priority |
 | Make the required priority unavailable | Diagnose when needed, without executing unrelated arguments |
-| Remove `right` and provide a suffix consumer | Match `left, depth` after checking the bilateral template |
-| Remove `left` and provide a prefix consumer | Match `depth, right` after checking the bilateral template |
-| Keep both sides | Try the bilateral template first |
-| Rename `left/right` to `lhs/rhs` | Positional callable compatibility does not create named operator fields |
+| Remove the initial `lmx` input and replace both side types with `int` | No operator template |
+| Use `required: left` | Suffix and infix use are admitted |
+| Use `required: right` | Prefix and infix use are admitted |
+| Remove `required` | All three forms pass the input check. Test with a body that handles missing sides |
+| Rename both sides throughout DATA and CODE | The positions and requirements are unchanged |
 | Remove the result contract but demand a numeric result | An operator header alone does not supply a result |
 | Repeat a variable declaration at the same level | Reject; no last-declaration-wins rule |
 | Declare two same-named structures | Retain both; select the intended occurrence explicitly by index |
 
 ```lmx
-OperandPair :: (@: first; @: second; return: int)
-SamePair :: (@: a; @: b; return: int)
+OperandPair :: (@: first second; return: int)
+SamePair :: (@: a b; return: int)
 WithInitializer :: (int: x := source\next(); return: int)
 PlainInput :: (int: y; return: int)
 ```
@@ -1469,7 +1464,8 @@ A named call maps actuals into the target's already established DATA slots in
 their recorded order. It never chooses another same-named target by trying a
 different expression interpretation. A same-position named actual advances the
 positional cursor; an out-of-position named actual disables later positional
-supply. Omitted inputs retain the established active-DATA/default behavior.
+supply. An omitted ordinary input follows the call-frame rules. An absent
+operator side receives a fresh `nil` even if a previous value is visible.
 
 Source: [signatures](../LMX_semantics.en.md#fn-signature); [call frame](../LMX_semantics.en.md#call-frame-20261115).
 
@@ -1582,21 +1578,21 @@ SamplingCheck:
     int: calls := 0
     return: int
     fixed_read:
-        node\calls += 1
+        node\int\calls += 1
         return: 7
     check:
-        node\calls := 0
+        node\int\calls := 0
         int: result := candidate(gain := 4, read := fixed_read)
-        return: result = 28 && node\calls = 1
+        return: result = 28 && node\int\calls = 1
 ```
-| Direct invocation | Verdict | `SamplingCheck\calls` afterward |
+| Direct invocation | Verdict | `SamplingCheck\int\calls` afterward |
 |---|---:|---:|
 | `SamplingCheck\check(candidate := Measurement\sample)` | 1 | 1 |
 | `SamplingCheck\check(candidate := Measurement\biased)` | 0 | 1 |
 | `SamplingCheck\check(candidate := Measurement\reads_twice)` | 0 | 2 |
 | Repeat the first call | 1 | 1 |
 
-The actual candidate is invoked. The checker explicitly supplies `read := fixed_read` and `gain := 4`; no local exists only to provide a matching dynamic name. The mock's count is explicit stored state accessed through `node\calls`; the test does not depend on an accidental transitive writable alias.
+The actual candidate is invoked. The checker explicitly supplies `read := fixed_read` and `gain := 4`; no local exists only to provide a matching dynamic name. The mock's count is explicit stored state accessed through `node\int\calls`; the test does not depend on an accidental transitive writable alias.
 
 The third candidate deliberately returns the correct number while doing the wrong amount of work. Checking the return value alone would miss it. The checker does not replace the candidate with a mock candidate; it replaces a dependency of that candidate.
 
@@ -1637,38 +1633,40 @@ The requested scenario is: turn the indicator on, observe it on, turn it off, ob
 
 ```lmx
 Indicator:
-    int: command
-    int: fault := 0
-    int: commanded := 0
-    int: sensed := 0
-    int: writes := 0
-    int: reads := 0
-    int: trace := 0
+    int:
+        command
+        fault := 0
+        commanded := 0
+        sensed := 0
+        writes := 0
+        reads := 0
+        trace := 0
     return: int
     set:
-        node\commanded := command
-        node\writes += 1
-        node\trace := node\trace * 10 + command
-        if: node\fault = 0
-            node\sensed := command
-        if: node\fault = 1
-            node\sensed := 0
-        if: node\fault = 2
-            node\sensed := 1
+        node\int\commanded := command
+        node\int\writes += 1
+        node\int\trace := node\int\trace * 10 + command
+        if: node\int\fault = 0
+            node\int\sensed := command
+        if: node\int\fault = 1
+            node\int\sensed := 0
+        if: node\int\fault = 2
+            node\int\sensed := 1
         return: 1
     observe:
-        node\reads += 1
-        node\trace := node\trace * 10 + 2
-        return: node\sensed
+        node\int\reads += 1
+        node\int\trace := node\int\trace * 10 + 2
+        return: node\int\sensed
 
 Commissioning:
     @: candidate
     return: int
     check:
-        int: on_ack := candidate\set(command := 1)
-        int: on_seen := candidate\observe()
-        int: off_ack := candidate\set(command := 0)
-        int: off_seen := candidate\observe()
+        int:
+            on_ack := candidate\set(command := 1)
+            on_seen := candidate\observe()
+            off_ack := candidate\set(command := 0)
+            off_seen := candidate\observe()
         return: on_ack = 1 && on_seen = 1 && off_ack = 1 && off_seen = 0
 ```
 For each row, create a fresh candidate with `@: device := (merge(@Indicator, (int: fault := F)))`, where F is the row's fault value, and call `Commissioning\check(candidate := device)` with that reference.
@@ -1719,19 +1717,20 @@ Each program is independent and gives a new scenario, entry, and exact expected 
 
 ```lmx
 EvenSamples:
-    int: position := 0
-    int: requests := 0
+    int:
+        position := 0
+        requests := 0
     return: int
     next:
         throws: Stop
-        node\requests += 1
+        node\int\requests += 1
         if: node\int\position >= 3
             throw: Stop()
         node\int\position += 1
         return: node\int\position - 1
     demo:
         node\int\position := 0
-        node\requests := 0
+        node\int\requests := 0
         int: total := 0
         LoopTools\iterate: int: item := EvenSamples\next()
             item *= 2
@@ -1739,8 +1738,7 @@ EvenSamples:
         return: total
 
 LoopTools:
-    @: iteration
-    @: body
+    @: iteration body
     iterate:
         while: 1
             iteration()
@@ -1757,7 +1755,7 @@ LoopTools:
 ```lmx
 Pricing:
     int: amount
-    @: operation := @twice
+    lmx: operation := @twice
     return: int
     twice:
         return: amount * 2
@@ -1766,13 +1764,14 @@ Pricing:
     apply:
         return: operation(amount)
     demo:
-        @: operation := @thrice
-        int: ordinary := apply(4)
-        int: explicit := apply(4 operation)
-        int: ordinary_again := apply(4)
+        lmx: selected := @thrice
+        int:
+            ordinary := apply(4)
+            explicit := apply(4 selected)
+            ordinary_again := apply(4)
         return: ordinary * 100 + explicit * 10 + ordinary_again
 ```
-**Entry:** `Pricing\demo()` → **932**, encoding results **8, 12, 12**. The caller's CODE-local `operation=thrice` affects only the explicit actual. The first omission uses the ready `twice` default. The explicit second call updates operation in the common active DATA, and the third omission retains that `thrice` value. There is no restore/copy-back on return; the source graph default remains twice. A new independent demo activation repeats 932. **Basis:** [P1] §2; binding directive §6.1.
+**Entry:** `Pricing\demo()` → **928**, encoding **8, 12, 8**. Passing `thrice` affects only the middle call. The last call again uses `twice` because the suspended caller's formal remains unchanged. **Basis:** [P1] §2; binding directive §6.1.
 
 ### P03 — Factory Method: retained products outlive prototype changes
 
@@ -1785,10 +1784,10 @@ Packet:
     create:
         return: Packet
         small:
-            Packet\payload := 6
+            Packet\int\payload := 6
             return: (merge(@Packet, ()))
         large:
-            Packet\payload := 14
+            Packet\int\payload := 14
             return: (merge(@Packet, ()))
 
 PacketClient:
@@ -1797,10 +1796,9 @@ PacketClient:
     consume:
         return: product\read() + 1
     demo:
-        import: Packet
-        @: first := create\small()
-        @: second := create\large()
-        Packet\payload := 99
+        import: @Packet
+        @: first := create\small(), second := create\large()
+        Packet\int\payload := 99
         return: consume(first) + consume(second)
 ```
 **Entry:** `PacketClient\demo()` → **22**. The retained products read **6** and **14**, despite the prototype's final payload **99**; another demo call repeats the same result. **Basis:** [P1] §3; explicit store before copy, ordinary const-declaration import.
@@ -1809,21 +1807,18 @@ PacketClient:
 
 ```lmx
 OldDifference:
-    int: subtrahend
-    int: minuend
+    int: subtrahend minuend
     return: int
     calculate:
         return: minuend - subtrahend
 
 Difference:
-    int: minuend
-    int: subtrahend
+    int: minuend subtrahend
     return: int
     calculate:
         return: OldDifference\calculate(subtrahend minuend)
     demo:
-        int: adapted := calculate(13 5)
-        int: direct := OldDifference\calculate(13 5)
+        int: adapted := calculate(13 5), direct := OldDifference\calculate(13 5)
         return: adapted * 10 + direct
 ```
 **Entry:** `Difference\demo()` → **72**, from adapted **8** and direct **−8**. The adapter delegates with reverse actual positions; it must not be optimized into forwarding the original positional list unchanged. **Basis:** [P1] §4.
@@ -1832,34 +1827,36 @@ Difference:
 
 ```lmx
 Events:
-    int: value
-    int: last := 0
-    int: total := 0
-    @: first := @remember
-    @: second := @accumulate
-    int: deliveries := 0
+    int:
+        value
+        last := 0
+        total := 0
+        deliveries := 0
+    lmx:
+        first := @remember
+        second := @accumulate
     return: int
     remember:
-        node\deliveries += 1
-        node\last := value
+        node\int\deliveries += 1
+        node\int\last := value
     accumulate:
-        node\deliveries += 1
-        node\total += value
+        node\int\deliveries += 1
+        node\int\total += value
     notify:
-        first(value)
-        second(value)
+        node\lmx\first(value)
+        node\lmx\second(value)
     demo:
-        node\last := 0
-        node\total := 0
-        node\deliveries := 0
-        node\first := @remember
-        node\second := @accumulate
+        node\int\last := 0
+        node\int\total := 0
+        node\int\deliveries := 0
+        node\lmx\first := @remember
+        node\lmx\second := @accumulate
         notify(-2)
         notify(5)
-        int: subtotal := node\total
-        node\second := @remember
+        int: subtotal := node\int\total
+        node\lmx\second := @remember
         notify(7)
-        return: subtotal * 100 + node\last * 10 + node\total
+        return: subtotal * 100 + node\int\last * 10 + node\int\total
 ```
 **Entry:** `Events\demo()` → **373**. After the first two events, `(last,total,deliveries)=(5,3,4)`; after notifying two stored `remember` references, the final state is **(7,3,6)**. There is no implicit deduplication of equal callable references. **Basis:** [P1] §5.
 
@@ -1881,37 +1878,35 @@ Filters:
 ```
 **Entry:** `Filters\demo()` → **54**; `Filters\finish(4)` → **27**. Each chain yields **8 → 9 → 27**, using explicit numeric arguments, with no publication of activation-local `sample` into the graph. **Basis:** [P1] §6.
 
-### P07 — Command: explicit mutable state through an intermediary
+### P07 — Command through an intermediary
 
 ```lmx
-EditState:
-    int: value := 5
-
 Edits:
-    @: state
-    @: command := @add_two
+    int: value := 5
     return: int
-    add_two:
-        state\value += 2
-    twice:
-        state\value *= 2
-    invoke:
-        command(state)
+    actions:
+        lmx: command := @add_two
+        add_two:
+            value += 2
+        twice:
+            value *= 2
+        invoke:
+            command()
     demo:
-        @: state := (merge(@EditState, ()))
-        invoke(state)
-        invoke(state, @twice)
-        return: state\value
+        actions\invoke()
+        actions\invoke(@actions\twice)
+        return: value
 ```
-**Entry:** `Edits\demo()` → **14**, again on repeat. One explicitly supplied `state\value` changes **5 → 7 → 14**. The intermediary forwards the same state reference; each demo creates a fresh state. **Basis:** [P1] §7; binding directive §§6.2–6.4.
+**Entry:** `Edits\demo()` → **14**, again on repeat. The actions use the free lexical name `value` in the active `demo` frame. It changes **5 → 7 → 14**. Each invocation of `demo` gets its own initial value. **Basis:** [P1] §7; binding directive §§6.2–6.4.
 
 ### P08 — Template Method: replace one step, preserve the sequence
 
 ```lmx
 Transform:
     int: value
-    @: prepare
-    @: finish
+    lmx:
+        prepare
+        finish
     return: int
     increment:
         return: value + 1
@@ -1948,8 +1943,7 @@ Nodes:
             return: on_number()
     ---
     Pair:
-        int: left := 2
-        int: right := 7
+        int: left := 2, right := 7
         return: int
         accept:
             throws: NoAction
@@ -1979,44 +1973,43 @@ Summing:
 ### P10 — State: the current behavior belongs to explicit state
 
 ```lmx
-GateState:
-    @: current := @Gate\closed
-
 Gate:
-    @: state
     return: int
     closed:
-        state\current := @opened
+        node\lmx\state := @opened
         return: 0
     opened:
-        state\current := @closed
+        node\lmx\state := @closed
         return: 1
+    lmx: state := @closed
     demo:
-        @: state := (merge(@GateState, ()))
-        int: result := state\current(state)
-        result += state\current(state)
-        result += state\current(state)
-        result += state\current(state)
+        @: m := (merge(@Gate, ()))
+        int: result := m\lmx\state()
+        result += m\lmx\state()
+        result += m\lmx\state()
+        result += m\lmx\state()
         return: result
 ```
-**Entry:** `Gate\demo()` → **2**. Four separate calls yield **0,1,0,1**, and `state\current` ends at `closed`; another demo has a fresh state object and repeats the sequence. **Basis:** [P2] §10.
+**Entry:** `Gate\demo()` → **2**. The calls yield **0, 1, 0, 1**. The copy's `closed` and `opened` methods update the same `node\lmx\state` field. Each read through `m\lmx\state` reaches the same copied `lmx` branch. The final state selects `closed` again. **Basis:** [P2] §10.
 
 ### P11 — Chain of Responsibility: prove the skipped call
 
 ```lmx
 Router:
-    int: value
-    @: first := @negative
-    @: second := @even
-    int: trace := 0
+    int:
+        value
+        trace := 0
+    lmx:
+        first := @negative
+        second := @even
     return: int
     negative:
-        node\trace := node\trace * 10 + 1
+        node\int\trace := node\int\trace * 10 + 1
         if: value < 0
             return: 1
         return: 0
     even:
-        node\trace := node\trace * 10 + 2
+        node\int\trace := node\int\trace * 10 + 2
         if: value % 2 = 0
             return: 2
         return: 0
@@ -2026,13 +2019,14 @@ Router:
             return: result
         return: second(value)
     demo:
-        node\trace := 0
-        int: a := dispatch(-6)
-        int: b := dispatch(-6, @even, @negative)
-        int: c := dispatch(7)
+        node\int\trace := 0
+        int:
+            a := dispatch(-6)
+            b := dispatch(-6, first := @even, second := @negative)
+            c := dispatch(7)
         return: a * 100 + b * 10 + c
 ```
-**Entry:** `Router\demo()` → **120**, encoding **1,2,0**; final stored trace is **1221**. The first two requests enter only their first selected handler. The second call explicitly swaps first/second in the common active DATA; the final call omits them and retains that order, so it visits even and then negative. **Basis:** [P2] §11.
+**Entry:** `Router\demo()` → **120**, encoding **1,2,0**; final stored trace is **1212**. The first two requests stop at their first selected handler. The second call swaps its own handlers. The third request again tries `negative` and then `even`. **Basis:** [P2] §11.
 
 ### P12 — Composite: changing the original leaf does not change the tree
 
@@ -2044,21 +2038,23 @@ Weight:
         return: value
 
 Bundle:
-    @: left
-    @: right
+    @:
+        left
+        right
     return: int
     total:
         return: left\total() + right\total()
     demo:
-        @: a := (merge(@Weight, (int: value := 1)))
-        @: b := (merge(@Weight, (int: value := 4)))
-        @: c := (merge(@Weight, (int: value := 6)))
-        c := parent(c\total)
-        @: inner := (merge(@Bundle, (@: left := b; @: right := c)))
-        @: tree := (merge(@Bundle, (@: left := a; @: right := inner)))
-        c\value := 100
+        @:
+            a := (merge(@Weight, (int: value := 1)))
+            b := (merge(@Weight, (int: value := 4)))
+            c := (merge(@Weight, (int: value := 6)))
+            inner := (merge(@Bundle, (@: left := b, right := c)))
+            tree := (merge(@Bundle, (@: left := a, right := inner)))
+        c\int\value := 100
         return: tree\total()
 ```
+**Entry:** `Bundle\demo()` → **11**. The copied tree retains 1, 4 and 6 after the original third leaf changes to 100. **Basis:** [P2] §12.
 
 `copy` creates distinct result slots containing the stored addresses; addressed records and their parents remain shared. `merge` instead constructs a deep graph composition through one common copy map, preserving internal sharing and cycles and remapping copied internal parents under its existing independent/immutable rules. The receiving DATA is not an implicit merge source. Independent mutable state uses fresh declarations or explicit multi-source `merge`; duplicate same-level variable declarations are rejected. [Storage and assignment](../ARRAY_STORAGE.en.md).
 
@@ -2066,21 +2062,21 @@ Bundle:
 
 ```lmx
 Requests:
-    int: value
-    int: real_calls := 0
+    int:
+        value
+        real_calls := 0
     return: int
     real:
-        node\real_calls += 1
+        node\int\real_calls += 1
         return: value * 2
     proxy:
         if: value < 0
             return: 0
         return: real(value)
     demo:
-        node\real_calls := 0
-        @: request := @proxy
-        int: denied := request(-4)
-        int: allowed := request(6)
+        node\int\real_calls := 0
+        lmx: request := @proxy
+        int: denied := request(-4), allowed := request(6)
         request := @real
         return: denied + allowed + request(-4)
 ```
@@ -2090,10 +2086,7 @@ Requests:
 
 ```lmx
 DeliveryQuote:
-    int: quantity
-    int: price
-    int: weight
-    int: zone
+    int: quantity price weight zone
     return: int
     subtotal:
         return: quantity * price
@@ -2111,8 +2104,9 @@ DeliveryQuote:
 
 ```lmx
 Panel:
-    int: width := 0
-    int: height := 0
+    int:
+        width := 0
+        height := 0
     return: int
     area:
         return: width * height
@@ -2120,9 +2114,9 @@ Panel:
         int: value
         return: Panel
         set_width:
-            node\width := value
+            Panel\int\width := value
         set_height:
-            node\height := value
+            Panel\int\height := value
         finish:
             return: (merge(@Panel, ()))
     ---
@@ -2136,48 +2130,47 @@ Panel:
         builder\set_width(99)
         return: first\area() + second\area()
 ```
-**Entry:** `Panel\demo()` → **29**, from retained areas **14** and **15**. The workpiece ends at width99, height3; its own area297 must not replace either result's area. **Basis:** [P2] §15.
+**Entry:** `Panel\demo()` → **29**, from retained areas **14** and **15**. The workpiece ends with width 99 and height 3. Its area of 297 must not replace either saved area. **Basis:** [P2] §15.
 
 ### P16 — Prototype: original and replica diverge in both directions
 
 ```lmx
 Coordinate:
-    int: x := 2
-    int: y := 8
+    int:
+        x := 2
+        y := 8
     return: int
     score:
         return: x * 10 + y
     demo:
-        @: original := (merge(@Coordinate, ()))
-        original := parent(original\score)
-        @: replica := (merge(original, ()))
-        replica := parent(replica\score)
-        replica\y := 1
-        original\x := 9
+        @: original := (merge(@Coordinate, ())), replica := (merge(original, ()))
+        replica\int\y := 1
+        original\int\x := 9
         return: original\score() + replica\score()
 ```
-**Entry:** `Coordinate\demo()` → **119**. The original ends at **(9,8)** and returns98; the replica ends at **(2,1)** and returns21; source `Coordinate` remains **(2,8)**. **Basis:** [P2] §16.
+**Entry:** `Coordinate\demo()` → **119**. The original ends at **(9,8)** and returns 98; the replica ends at **(2,1)** and returns 21; source `Coordinate` remains **(2,8)**. **Basis:** [P2] §16.
 
-The self-contained prototype is serialized and reconstructed explicitly. The new graph contains its own scalar records and internal method parents; this is the source-codec construction contract, not the behavior of copy. External resources and live/native addresses are not cloned by this example.
+Each merge copies the scalar records and remaps the method parents. The score methods read the integer fields of their respective copies. External resources and live/native addresses are not cloned by this example.
 
 ### P17 — Memento: restore in reverse order
 
 ```lmx
 Cursor:
-    int: value
-    int: state := 0
+    int:
+        value
+        state := 0
     return: int
     set:
-        node\state := value
+        node\int\state := value
     read:
-        return: node\state
+        return: node\int\state
     history:
         @: snapshot
         return: Cursor
         save:
             return: (merge(@Cursor, ()))
         restore:
-            node\state := snapshot\state
+            Cursor\int\state := snapshot\int\state
     ---
     demo:
         set(4)
@@ -2190,14 +2183,14 @@ Cursor:
         history\restore(snapshot := first)
         return: restored_second * 10 + read()
 ```
-**Entry:** `Cursor\demo()` → **84**; final source state is4. Restoring the second snapshot produces8, then the first produces4; the snapshots retain their saved4 and8 rather than following later source writes. read explicitly uses node\state, the same graph place written by set/restore, instead of a previously received state value in the retained DATA frame. **Basis:** [P2] §17.
+**Entry:** `Cursor\demo()` → **84**; final source state is 4. Restoring the second snapshot produces 8, then the first produces 4. The snapshots preserve the saved values 4 and 8. read explicitly uses node\int\state, the same graph place written by set/restore, instead of a value in the current call frame. **Basis:** [P2] §17.
 
 ### P18 — Bridge: independently vary both selected behaviors
 
 ```lmx
 Audio:
     int: level
-    @: output
+    lmx: output
     return: int
     radio:
         return: level * 2
@@ -2209,17 +2202,16 @@ Audio:
         level += 1
         return: output(level)
     demo:
-        @: control := @basic
-        @: output := @radio
-        int: total := control(2 output)
-        output := @speaker
-        total += control(2 output)
+        lmx: control := @basic, selected := @radio
+        int: total := control(2 selected)
+        selected := @speaker
+        total += control(2 selected)
         control := @boost
-        total += control(2 output)
-        output := @radio
-        return: total + control(2 output)
+        total += control(2 selected)
+        selected := @radio
+        return: total + control(2 selected)
 ```
-**Entry:** `Audio\demo()` → **25**, from **4,6,9,6**. The four calls supply level2 separately; boost modifies its own local value, and replacing one selected behavior does not replace the other. **Basis:** [P2] §18.
+**Entry:** `Audio\demo()` → **25**, from **4,6,9,6**. The four calls supply level 2 separately; boost modifies its own local value, and replacing one selected behavior does not replace the other. **Basis:** [P2] §18.
 
 ### P19 — Singleton: both references observe direct writes
 
@@ -2228,19 +2220,18 @@ Configuration:
     int: value := 0
     return: @
     get:
-        return: Configuration
+        return: @Configuration
 
 SharedConfiguration:
     return: int
     demo:
-        @: first := Configuration\get()
-        @: second := Configuration\get()
-        first\value := 11
-        int: seen_from_second := second\value
-        second\value := 4
-        return: seen_from_second * 10 + first\value
+        @: first := Configuration\get(), second := Configuration\get()
+        first\int\value := 11
+        int: seen_from_second := second\int\value
+        second\int\value := 4
+        return: seen_from_second * 10 + first\int\value
 ```
-**Entry:** `SharedConfiguration\demo()` → **114**, from observations11 and4; source `Configuration\value` ends at4. Returning and storing the reference does not implicitly copy its referent. **Basis:** [P3] §19; one provider in one Message is the fixture's scope.
+**Entry:** `SharedConfiguration\demo()` → **114**, from observations 11 and 4; source `Configuration\int\value` ends at 4. Returning and storing the reference does not implicitly copy its referent. **Basis:** [P3] §19; one provider in one Message is the fixture's scope.
 
 ### P20 — Abstract Factory: family selection and independent products
 
@@ -2276,19 +2267,17 @@ Screen:
     @: factory
     return: int
     render:
-        @: badge := factory\badge()
-        @: border := factory\border()
+        @: badge := factory\badge(), border := factory\border()
         return: border\render(badge := badge)
     demo:
         int: total := render(factory := @Day) + render(factory := @Night)
-        @: first := Day\badge()
-        @: second := Day\badge()
-        first\value := 9
-        if: second\value != 3
+        @: first := Day\badge(), second := Day\badge()
+        first\int\value := 9
+        if: second\int\value != 3
             return: -1
         return: total
 ```
-**Entry:** `Screen\demo()` → **77**, from Day33 and Night44. Two retained Day badges start at3; explicitly changing the first to9 leaves the second at3. **Basis:** [P3] §20.
+**Entry:** `Screen\demo()` → **77**, from Day 33 and Night 44. Two retained Day badges start at 3; explicitly changing the first to 9 leaves the second at 3. **Basis:** [P3] §20.
 
 ### P21 — Flyweight: shared intrinsic data, distinct use positions
 
@@ -2300,21 +2289,22 @@ Glyphs:
     immutable: thick: int: width := 3
     get:
         if: kind = 0
-            return: thin
-        return: thick
+            return: @thin
+        return: @thick
     drawing:
         @: glyph
         int: position
         return: int
         render:
-            return: glyph\width * 10 + position
+            return: glyph\int\width * 10 + position
         demo:
-            @: first := get(0)
-            @: second := get(0)
-            @: third := get(1)
+            @:
+                first := get(0)
+                second := get(0)
+                third := get(1)
             return: render(first, -1) + render(second 4) + render(third 2)
 ```
-**Entry:** `Glyphs\drawing\demo()` → **75**, from **19,24,32**. `first` and `second` have the same referent, `third` has a different one; a separate negative fixture attempting `first\width := 99` must be rejected by the immutable contract. **Basis:** [P3] §21; negative position is ordinary arithmetic, not an array index.
+**Entry:** `Glyphs\drawing\demo()` → **75**, from **19,24,32**. `first` and `second` have the same referent, `third` has a different one; a separate negative fixture attempting `first\int\width := 99` must be rejected by the immutable contract. **Basis:** [P3] §21; negative position is ordinary arithmetic, not an array index.
 
 ### P22 — Mediator: copied wiring and two independent rooms
 
@@ -2323,66 +2313,74 @@ Room:
     control:
         int: enabled := 0
         toggle:
-            node\enabled := 1 - node\enabled
+            node\int\enabled := 1 - node\int\enabled
             notify(event := 1)
     ---
     fan:
         int: running := 0
         stop:
-            node\running := 0
+            node\int\running := 0
             notify(event := 2)
     ---
     int: event
     notify:
         if: event = 1
-            fan\running := control\enabled
+            fan\int\running := control\int\enabled
         if: event = 2
-            control\enabled := 0
+            control\int\enabled := 0
 
 Rooms:
     return: int
     demo:
-        @: first := (merge(@Room, ()))
-        @: second := (merge(@Room, ()))
+        @: first := (merge(@Room, ())), second := (merge(@Room, ()))
         first\control\toggle()
-        int: on := first\control\enabled * 10 + first\fan\running
+        int: on := first\control\int\enabled * 10 + first\fan\int\running
         first\control\toggle()
         first\fan\stop()
-        if: second\control\enabled != 0 || second\fan\running != 0
+        if: second\control\int\enabled != 0 || second\fan\int\running != 0
             return: -1
         return: on
 ```
 **Entry:** `Rooms\demo()` → **11**. First room flags are **(1,1)** after the first toggle and **(0,0)** after the second and stop; second room and prototype remain **(0,0)**. Mediator path stores cause no new notifications or recursive notification loop. **Basis:** [P3] §22.
 
-### P23 — Interpreter: copied header, one expression, several activation contexts
+### P23 — Interpreter with one expression in several activation contexts
 
-The [Interpreter comparison](23_interpreter_comparison.md) shows the supplied `sys\OPERANDS_TEMPLATE` DATA fragment separately. It supplies generic `left`, optional `int: depth`, `right` inputs in that order and the ready constant priority, with **no result declaration**. The concrete parent below declares `return: int` once. For this independent fixture, provide that same DATA fragment; neither an extra result occurrence nor a general DATA last-declaration-wins rule is implied.
+As in the [Interpreter comparison](23_interpreter_comparison.md), the parent
+declares the common type input, two required sides and the result type once.
 
 ```lmx
 Operands:
-    copy: sys\OPERANDS_TEMPLATE
-    return: int
+    lmx: T
+    T: left
+    operatorPriority: "+"
+    T: right
+    required: left right
+    return: T
     add:
-        return: \left + \right
+        return: left + right
     Calculation:
         int: n
         return: int
         calculate:
             return: (n add 4) add n
         demo:
-            int: zero := calculate(0)
-            int: negative := calculate(-3)
-            int: positive := calculate(8)
-            int: repeated := calculate(8)
+            int:
+                zero := calculate(0)
+                negative := calculate(-3)
+                positive := calculate(8)
+                repeated := calculate(8)
             if: positive != repeated
                 return: -999
             return: zero + negative + positive
 ```
 **Entry:** `Operands\Calculation\demo()` → **22**. The calls yield **4, −2, 20, 20**. The calculated expression is the regression variant `(n + 4) + n`; the compact comparison's `(n + 3) + n` with inputs `2` and `5` yields `7 + 13 = 20`.
 
-The nested calculation finds `add` through the ordinary lexical namespace. `copy` consumes the header reference through the same CODE-source algorithm as elsewhere and contributes its fields through namespace; its written record remains in the source graph. The numeric consumer obtains demanded values once and reads their typed places. `left` is the left reference; `right` is the single right reference; explicit dereferencing obtains their values. There is no separate operand registration and no permanent cache of one activation's `n` in the expression graph.
+The nested calculation finds `add` through the ordinary lexical namespace.
+Each addition first receives the common type descriptor, then the two operand
+values. Check that each demanded value is prepared once and that the second
+call uses its own `n`. The expression graph retains no cached activation value.
 
-Also check the effective operand DATA: exactly one concrete result declaration, the ordered `left`, `depth`, `right` inputs, a single `right` actual and the addition priority. OP01–OP16 deliberately retain expanded headers because their tests mutate or inspect individual properties. **Basis:** [P3] §23; [operand discovery](../LMX_semantics.en.md#operand-receiver); [composition](../LMX_semantics.en.md#composition).
+**Basis:** [P3] §23 and [operator discovery](../LMX_semantics.en.md#operand-receiver).
 
 
 <a id="graph"></a>
@@ -2399,8 +2397,8 @@ ReadSource:
     int: calls := 0
     return: int
     next:
-        node\calls += 1
-        return: 40 + node\calls
+        node\int\calls += 1
+        return: 40 + node\int\calls
 
 ComputedInput:
     int: value := ReadSource\next()
@@ -2413,14 +2411,13 @@ ComputedInput:
 ComputedProbe:
     return: int
     run:
-        ReadSource\calls := 0
-        int: first := ComputedInput\changeLocal()
-        int: second := ComputedInput\changeLocal()
+        ReadSource\int\calls := 0
+        int: first := ComputedInput\changeLocal(), second := ComputedInput\changeLocal()
         return: first * 100 + second
 ```
 **Invoke:** `ComputedProbe\run()`.
 
-**Expected:** `4142`; `ReadSource\calls = 2`. Each call has its own `value`. The written initializer `ReadSource\next()` remains in the source graph, and neither local assignment stores `99` into that initializer. Compare the written declaration, executable bodies and their source reference identities before and after. A serializer may follow the reference to `ReadSource`, whose counter intentionally changes: do not require equality of that entire reachable serialization. Ignore native registration metadata when comparing source forms.
+**Expected:** `4142`; `ReadSource\int\calls = 2`. Each call has its own `value`. The written initializer `ReadSource\next()` remains in the source graph, and neither local assignment stores `99` into that initializer. Compare the written declaration, executable bodies and their source reference identities before and after. A serializer may follow the reference to `ReadSource`, whose counter intentionally changes: do not require equality of that entire reachable serialization. Ignore native registration metadata when comparing source forms.
 
 **Distinguishing mutation:** publish the local `value` back into the declaration on return. The second invocation would cease to evaluate the original initializer; this test must catch that.
 
@@ -2432,7 +2429,7 @@ ComputedProbe:
 LocalInitialization:
     return: int
     run:
-        ReadSource\calls := 0
+        ReadSource\int\calls := 0
         int: i
         i := ReadSource\next()
         i += 3
@@ -2451,15 +2448,16 @@ SharedValue:
     int: value := 7
 
 SharedPair:
-    @: left := @SharedValue
-    @: right := @SharedValue
+    @:
+        left := @SharedValue
+        right := @SharedValue
 
 SharingProbe:
     return: int
     run:
         @: copied := (copy(@SharedPair))
-        copied\left\value := 21
-        return: copied\right\value * 100 + SharedValue\value
+        copied\@\left\int\value := 21
+        return: copied\@\right\int\value * 100 + SharedValue\int\value
 ```
 **Expected:** `SharingProbe\run()` returns `2121`. The new storage slots hold
 the same target addresses as the source. Both copied fields and `SharedValue`
@@ -2479,10 +2477,10 @@ Ring:
 RingProbe:
     return: int
     run:
-        Ring\self := @Ring
+        Ring\@\self := @Ring
         @: copied := (copy(@Ring))
-        copied\self\value := 8
-        return: copied\self\value * 10 + Ring\value
+        copied\@\self\int\value := 8
+        return: copied\@\self\int\value * 10 + Ring\int\value
 ```
 **Expected:** `RingProbe\run()` returns `88`. The stored self pointer still
 addresses `Ring`; the write changes the original pointed value to `8`.
@@ -2497,18 +2495,20 @@ traversing the cycle.
 
 ```lmx
 RecordModel:
-    int: width := 2
-    int: height := 3
+    int:
+        width := 2
+        height := 3
 
 RecordPatch:
-    int: height := 5
-    int: depth := 7
+    int:
+        height := 5
+        depth := 7
 
 RecordProbe:
     return: int
     run:
         @: result := (merge(@RecordModel, @RecordPatch))
-        return: result\width * 100 + result\height * 10 + result\depth
+        return: result\int\width * 100 + result\int\height * 10 + result\int\depth
 ```
 **Expected:** `RecordProbe\run()` returns `257`; the original fields remain `2`, `3`, `5`, and `7` in their respective source Structures. In the composed model, `width` retains its model position, `height` replaces the matching model field, and `depth` is appended. There is no second competing `height` created by the override.
 
@@ -2584,7 +2584,7 @@ For a selected Thread, add a same-platform restart case for its serializable cal
 
 **Kind:** source fixture observation; use G01. **Sources:** [SEM] §12, `computed-field-address`; [L2] §11.
 
-In one active call to `ComputedInput\changeLocal`, obtain `@value`; separately obtain `@ComputedInput\value` from an external inspection call before executing the producer.
+In one active call to `ComputedInput\changeLocal`, obtain `@value`; separately obtain `@ComputedInput\int\value` from an external inspection call before executing the producer.
 
 **Expected:** under the [numeric-address rule](../LMX_semantics.en.md#method-reference-assignment) the explicit `@` operation produces a numeric address. In the first observation that address identifies the selected activation-local integer place, obtaining its value under the ordinary demand rules. In the second it identifies the written source declaration, not the result of `ReadSource\next()`, and does not run that producer. These address observations must not be relabelled as implicit ordinary reference construction. A native local is tested through its declared place/type contract; do not inspect four bytes before an arbitrary C local as if it were an arena record.
 
@@ -2599,30 +2599,31 @@ AdderPrototype:
         int: x
         return: int
         add:
-            return: x + node\saved
+            @: owner := parent()
+            return: x + owner\int\saved
 
 AdderFactory:
     int: increment
     return: @
     create:
-        AdderPrototype\saved := increment
+        AdderPrototype\int\saved := increment
         @: instance := (merge(@AdderPrototype, ()))
-        return: instance\inputs\add
+        return: @instance\inputs\add
 
 ReturnedMethodProbe:
     return: int
     run:
-        @: plus5 := AdderFactory\create(5)
-        @: plus9 := AdderFactory\create(9)
-        AdderPrototype\saved := 99
-        int: saved := 1000
-        int: a := plus5(1)
-        int: b := plus9(1)
+        @: plus5 := AdderFactory\create(5), plus9 := AdderFactory\create(9)
+        AdderPrototype\int\saved := 99
+        int:
+            saved := 1000
+            a := plus5(1)
+            b := plus9(1)
         return: a * 100 + b
 ```
-**Expected:** `ReturnedMethodProbe\run()` returns `610`, encoding `6` and `10`. The two returned CODE references retain their respective explicitly reconstructed graph owners after both factory activations have ended; neither retains a completed factory frame. The prototype now holds `99`, and the caller's unrelated `saved = 1000` does not override explicit `node\saved`.
+**Expected:** `ReturnedMethodProbe\run()` returns `610`, encoding `6` and `10`. The two returned CODE references retain their respective explicitly reconstructed graph owners after both factory activations have ended; neither retains a completed factory frame. The prototype now holds `99`, and the caller's unrelated `saved = 1000` does not override explicit `owner\int\saved`.
 
-`saved` is outside the methods' immediate input data. Consequently `plus5(1, saved := 40)` is an unknown-explicit-input rejection, unlike the true formal-default example B-01. The reference returned by `create` is not an address of its temporary local variable `instance`. The state entered the serialized source through `AdderPrototype\saved := increment`. Reconstruction creates a new self-contained graph; no factory activation is captured.
+`saved` is outside the methods' immediate input data. Consequently `plus5(1, saved := 40)` is an unknown-explicit-input rejection, unlike the true formal-default example B-01. The reference returned by `create` is not an address of its temporary local variable `instance`. The factory initializes the source through `AdderPrototype\int\saved := increment`. Each merge creates a separate owner. Neither method captures a completed factory activation.
 
 <a id="uninit-graph"></a>
 ### G13 — Literal graph, zero-payload uninit, and the refused graph write
@@ -2631,10 +2632,12 @@ ReturnedMethodProbe:
 
 ```lmx
 UninitializedGraph:
-    int: novalue
-    @: noReference
-    int: zero := 0
-    @: nullReference := 0
+    int:
+        novalue
+        zero := 0
+    @:
+        noReference
+        nullReference := 0
     return: int
     numberReady:
         return: novalue != nil
@@ -2645,9 +2648,9 @@ UninitializedGraph:
         noReference := 0
         return: novalue
     storeGraph:
-        node\novalue := 5
-        node\noReference := 0
-        return: node\novalue
+        node\int\novalue := 5
+        node\@\noReference := 0
+        return: node\int\novalue
     requireNumber:
         required: novalue
         return: novalue
@@ -2665,14 +2668,14 @@ The harness invokes the listed methods without supplying unrelated same-named ca
 | Call `checkZero()` and `checkNull()` | Both return **1**: the integer zero and null reference are initialized values, distinct from typed absence. |
 | Call `localWrite()` | Returns **5**. Its local integer is 5 and its local reference is null; the two source declarations remain their original zero-payload uninitialized records. |
 | Call `numberReady()` and `referenceReady()` again | Both still return **0**; neither assignment was published on return. |
-| Translate or interpret `storeGraph()` | Rejected by the translator and the interpreter: `node\novalue := 5` and `node\noReference := 0` write into the clean graph into records without a value place. The two source declarations stay their original zero-payload uninitialized records. |
+| Translate or interpret `storeGraph()` | Rejected by the translator and the interpreter: `node\int\novalue := 5` and `node\@\noReference := 0` write into the clean graph into records without a value place. The two source declarations stay their original zero-payload uninitialized records. |
 | Call `numberReady()`, `referenceReady()`, and `requireNumber()` afterward | `numberReady()` and `referenceReady()` return **0**, and `requireNumber()` refuses at the reached `required`. `zero` and `nullReference` remain their original initialized zeros. |
 
 On a fresh graph, `numberReady(novalue := 0)` returns **1**, while `numberReady(novalue := nil)` returns **0**; neither explicit actual initializes the source field. A fresh `requireNumber()` refuses at the reached CODE `required`; `requireNumber(novalue := 0)` succeeds and returns **0**, while explicit `nil` satisfies the explicit-supply check but is rejected when consumed as the int result. Likewise `referenceReady(noReference := 0)` returns **1** without initializing the source reference.
 
 Inspect the source record's code and value-payload extent through the existing representation fixture. `sizeof(value) = 0` is the payload-size oracle, not a claim that a type code occupies zero bytes or a proposed new spelling of a public `sizeof` receiver. A native frame's local value is tested through the local-place contract; it is not required to contain an arena record before its machine storage.
 
-The clean graph keeps the written declaration and executable forms, with the ordinary terminal primitive representation `{type value}`. A write into the clean graph stores a value only into a record that has a value place: with `int: i := -1`, `S\i := 0`. Only the physical write by index replaces a reference in `storage`. The author's clarification of 2026-11-30 withdraws the former fragment replacement of an uninitialized record; this case does not leave it open.
+The clean graph keeps the written declaration and executable forms, with the ordinary terminal primitive representation `{type value}`. A write into the clean graph stores a value only into a record that has a value place: with `int: i := -1`, `S\int\i := 0`. Only the physical write by index replaces a reference in `storage`. The author's clarification of 2026-11-30 withdraws the former fragment replacement of an uninitialized record; this case does not leave it open.
 
 Add a graph fixture with two distinct Lmx structure cells initially pointing at the same `{uninit_int}` fragment. A write into the clean graph through either path is rejected, and both cells still refer to `{uninit_int}`. A physical write by index into one cell replaces only that cell's reference. This guards the copied-owner fixes in P12/P16 and G04.
 
@@ -2688,8 +2691,8 @@ EditableBranch:
     return: int
     act:
         if: 1
-            node\ticks += 1
-        return: node\ticks
+            node\int\ticks += 1
+        return: node\int\ticks
 ```
 On a fresh graph, `EditableBranch\act()` returns **1**. In a separate fresh fixture, replace the written `if` occurrence in `act` with the terminal integer fragment `{int 5}` through the ordinary graph operations. The whole selected fragment is now that integer; the old conditional and increment are absent at that position. After the normal explicit compilation and reset/endturn restart for the changed unit, `act()` returns **0**, because an ordinary standalone integer statement does not increment `ticks`. There is no rule that reserves graph replacement for a separate narrow debugger-only API or forbids replacing a receiver merely because it used to be executable.
 
@@ -2860,7 +2863,7 @@ V05 instruments these distinct events rather than assigning one global count to 
 | Inline-local initialization left as an open choice or based on old answer R106 | C-01 explicitly has no available source for missing: ordinary int admission rejects uninit; empty source records do not cancel active lexical bindings |
 | Nested/preallocated T storage under uninit, in-place retagging, or a stable raw address after graph initialization | Author clarification: code-only `uninit:T`, zero value payload; local writes stay local, explicit graph assignment replaces the fragment; G13 |
 | Old automatic-test scheduling question | Current separated phases, V05 and Q01 |
-| User operands require a private registry or an input-template result type | Ordinary method/header discovery; P23 copies the shared header and declares its concrete result once |
+| Operators require a private registry or a fixed result type | P23 declares the first `lmx` input, the priority separator and a single result of type `T` |
 | Grouping a copied stream forces its wrapper to be the source-root copy | The wrapper has new storage slots holding the original target addresses; target parent links and cycles are retained; G04/G13 |
 
 An explicit structural model checks used fields at every nesting level explicitly accessed by Consumer. A named `Name :: DATA` requirement compares ordered input types and the result. Both use the common `satisfies` mechanism, followed by a specified `test`; its result is cached. Compiled L2 runs subsequent `satisfies` only when explicitly called in user code; the interpreter and native L3 perform maximal checks.
@@ -2899,17 +2902,17 @@ These SHA-256 values identify the bundled normative documents used for this revi
 
 | Bundled source document | SHA-256 |
 |---|---|
-| [CORE.md](../CORE.md) | `a1bd40c16303ddb368335f6dc8ce36b5b97fb80b0db11f413455e94ecc2fdb6c` |
-| [L2_L3_CODING_INSTRUCTION.md](../L2_L3_CODING_INSTRUCTION.md) | `21d848ca8469c1a841380947c8a5ec2f63f66535a1c06d1489fd43585e5d7810` |
-| [L2_spec_en.md](../L2_spec_en.md) | `fae448565904f3602d999e3e05a5f8b774b123a1ac05ff813fed8874106a93b1` |
-| [LMX_grammar.en.md](../LMX_grammar.en.md) | `a09f46cfbbc9a2135aa5ffba88e61ad489b15a7f5fbf7aaa8241a6210ee9af7d` |
-| [LMX_semantics.en.md](../LMX_semantics.en.md) | `a4cba3b213fd383b274be4e547816bccbd43703cba396428a6f3a0f2dc5a8741` |
-| [LMX_semantics_guide.en.md](../LMX_semantics_guide.en.md) | `d88aa052d208c8d962b49126b803e7b910e2407926ea905ebf89eae44e493459` |
-| [README.md](../README.md) | `13caa6dbe3ec29afab17cebec3f04a26c6c707d7aeb55fef3a38a3427980dc6e` |
-| [REVIEW_NOTES.md](../REVIEW_NOTES.md) | `95310dd90b1ef5379359728eb0b3a3450a94c9103f37ab616279a94681279fa3` |
-| [implementation-notes.en.md](../implementation-notes.en.md) | `a8891acb7e4636c33a8c9c798121fd3f38154074adea26efa641330aa0c01e70` |
-| [kernel-implementation.en.md](../kernel-implementation.en.md) | `ee49134e1c41dd675fe8f37b3049c01a5faa4fc2a6a4a7a88eb8d121a6d3c2b5` |
-| [source-comparison.en.md](../source-comparison.en.md) | `0f97c42f17912ce4c5bf88eef2a5114943a27717d36b2602f1eb34d9d36b2b91` |
+| [CORE.md](../CORE.md) | `642e0d32fab85dab587f8ac1cfc38ae497e8c3fa96d2f854342afdd49da242b2` |
+| [L2_L3_CODING_INSTRUCTION.md](../L2_L3_CODING_INSTRUCTION.md) | `a0633b471a12852b7fc449a5bc19e7fdd39c8db94e57d9a700a021ddb587a185` |
+| [L2_spec_en.md](../L2_spec_en.md) | `488d63369ca3d6f0d70e45fc3348bedd616f5dfe1323ad173ce86c2d7e5016d9` |
+| [LMX_grammar.en.md](../LMX_grammar.en.md) | `8cbc3f46eb38728ff4c39c71409adf8f134a1cbb88767e1b19190787659d8de5` |
+| [LMX_semantics.en.md](../LMX_semantics.en.md) | `f0ca55081d7899d3375f422542d3a8f8628fa6d164a587e21edad1ec549478bc` |
+| [LMX_semantics_guide.en.md](../LMX_semantics_guide.en.md) | `8606737f8f2dd7e35ea588fbc88ce4fc6dfc979c593c583be4271d4b971c02a0` |
+| [README.md](../README.md) | `4b307dbcd03a615cc2bf1fd7c461cecbc276c8b7d7d318b0d845db1cba8fd136` |
+| [REVIEW_NOTES.md](../REVIEW_NOTES.md) | `0d4490dec511eed2d1077d602b2b45de65a245df37126c2b125101a3665bb454` |
+| [implementation-notes.en.md](../implementation-notes.en.md) | `f0f83488f6cb808a9db08766297e2f03607e296f88a0c4f4785d5ce053b7bbcc` |
+| [kernel-implementation.en.md](../kernel-implementation.en.md) | `8d6b89d8270d04d143ca78bf5062f50f51140e2d20fc88492a5f8a802f0367af` |
+| [source-comparison.en.md](../source-comparison.en.md) | `c33d38ffdb938e2b01e4e86c8a59be3638a056fc7422afbdb93f328e7f728053` |
 
 <!-- Relative source links for the package layout. -->
 [P1]: LMX_Design_Patterns.en.md

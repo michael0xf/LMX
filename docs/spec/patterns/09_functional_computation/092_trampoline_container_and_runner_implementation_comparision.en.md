@@ -15,15 +15,16 @@ Clients: [083. Trampoline](083_trampoline_comparision.en.md). One core body serv
 ```lmx
 FxBounce:
     int: done := 0
-    @: value := 0
-    @: next := 0
+    @:
+        value := 0
+        next := 0
 
 FxDone:
     @: value
     return: @FxBounce
     done:
-        @: result := (int: done := 0; @: value := 0; @: next := 0)
-        result\done := 1
+        @: result := (merge(@FxBounce, ()))
+        result\int\done := 1
         result\@\value := value
         return: result
 
@@ -35,7 +36,7 @@ FxMore:
         @: shape := FxKernel\signature(subject := thunk)
         if: length(shape\inputTypes) != 0
             throw: FxArity()
-        @: result := (int: done := 0; @: value := 0; @: next := 0)
+        @: result := (merge(@FxBounce, ()))
         result\@\next := thunk
         return: result
 
@@ -45,7 +46,7 @@ FxTrampoline:
     trampoline:
         throws: copy(@FxThrows\call)
         @: empty := (copy(()))
-        while: current\done = 0
+        while: current\int\done = 0
             @: record := FxApply\apply(current\@\next empty)
             current := \record
         return: current\@\value
@@ -101,7 +102,7 @@ object Bounce {
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — shared implementation | 559 | 33 |
+| LMX — shared implementation | 575 | 34 |
 | Haskell | <span style="color:#176233"><u>198</u></span> | 9 |
 | Scala | 303 | 13 |
 

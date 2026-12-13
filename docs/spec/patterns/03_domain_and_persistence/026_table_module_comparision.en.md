@@ -17,11 +17,10 @@ OrderTable:
     []@: rows
     return: int
     total:
-        int: result := 0
-        int: i := 0
+        int: result := 0, i := 0
         while: i < length(rows)
             @: row := rows[i]
-            result += row\quantity * row\price
+            result += row\int\quantity * row\int\price
             i += 1
         return: result
 ```
@@ -68,7 +67,7 @@ LMX and Python iterate over the rows; C# uses a loop with the same multiplicatio
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 131 | 11 |
+| LMX | 142 | 10 |
 | Python | 142 | 7 |
 | C# | 224 | 9 |
 

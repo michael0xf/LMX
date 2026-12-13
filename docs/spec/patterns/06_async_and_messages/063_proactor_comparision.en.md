@@ -14,11 +14,8 @@ The provider must actually support operation completion: simulating the read in 
 
 ```lmx
 ProactorMessage:
-    int: token
-    int: bytes
-    @: io
-    @: completionTarget
-    @: sink
+    int: token bytes
+    @: io completionTarget sink
     begin:
         io\submitRead(3 7 completionTarget)
     completed:
@@ -69,7 +66,7 @@ The distinction from Reactor is when I/O takes place and what the notification c
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 138 | 11 |
+| LMX | 130 | 8 |
 | Go | 214 | 8 |
 | Erlang | 106 | 3 |
 

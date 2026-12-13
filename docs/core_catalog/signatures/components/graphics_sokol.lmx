@@ -19,31 +19,24 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_arg4
         return: int
     d_0202ab97f9ae9126cf05:
-        float: arg_x
-        float: arg_y
-        float: arg_z
-        float: arg_w
+        float: arg_x arg_y arg_z arg_w
         return: @BridgeAbi\NativeValue
     d_02b467d65bb93ea46f6f:
         @BridgeAbi\Pointer: arg_procName
         return: @BridgeAbi\NativeValue
     d_02b99a246f3c4f82ea90:
-        @BridgeAbi\Pointer: arg_cb
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_cb arg_desc
     d_02d0e996d0989c486b36:
         u32: arg_bg_idx
         @BridgeAbi\Pointer: arg_bg
         return: @BridgeAbi\NativeValue
     d_02f83fbf6f1a90fc27b6:
         @BridgeAbi\NativeValue: arg_cursor
-        _Bool: arg_shown
-        _Bool: arg_skip_area_test
+        _Bool: arg_shown arg_skip_area_test
         return: @BridgeAbi\NativeValue
     d_0320ae7f7acf21c64d89:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pIndexBuffer
-        @BridgeAbi\NativeValue: arg_Format
-        @BridgeAbi\NativeValue: arg_Offset
+        @BridgeAbi\Pointer: arg_self arg_pIndexBuffer
+        @BridgeAbi\NativeValue: arg_Format arg_Offset
     d_037d168ea4589f257cb4:
         @BridgeAbi\Pointer: arg_buf
         int: arg_offset
@@ -60,12 +53,10 @@ C99SignatureData_graphics_sokol:
         u32: arg_ctx_id
         return: @BridgeAbi\Pointer
     d_04dff5d76ef829832e1e:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pDstResource
+        @BridgeAbi\Pointer: arg_self arg_pDstResource
         @BridgeAbi\NativeValue: arg_DstSubresource
         @BridgeAbi\Pointer: arg_pSrcResource
-        @BridgeAbi\NativeValue: arg_SrcSubresource
-        @BridgeAbi\NativeValue: arg_Format
+        @BridgeAbi\NativeValue: arg_SrcSubresource arg_Format
     d_04fb72e9efcec75f5c13:
         @BridgeAbi\Pointer: arg_desc
         return: @BridgeAbi\NativeValue
@@ -78,18 +69,14 @@ C99SignatureData_graphics_sokol:
     d_06a0e31846736c8a2b51:
         @BridgeAbi\Pointer: arg_pool
     d_072b3426bdc63c4c543e:
-        @BridgeAbi\Pointer: arg_src_buf
-        @BridgeAbi\Pointer: arg_dst_img
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_src_buf arg_dst_img arg_desc
     d_073e61246f8d56da47bd:
-        @BridgeAbi\NativeValue: arg_cmd_buf
-        @BridgeAbi\NativeValue: arg_vkimg
+        @BridgeAbi\NativeValue: arg_cmd_buf arg_vkimg
         int: arg_pass_access
         @BridgeAbi\NativeValue: arg_vk_old_layout
         return: @BridgeAbi\NativeValue
     d_076fb9edf2f7d5c7713f:
-        @BridgeAbi\Pointer: arg_shd
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_shd arg_desc
         return: @BridgeAbi\NativeValue
     d_0795643e7eae8e34be75:
         @BridgeAbi\NativeValue: arg_prim_type
@@ -101,13 +88,10 @@ C99SignatureData_graphics_sokol:
         int: arg_has_focus
         return: @BridgeAbi\NativeValue
     d_094692ea164592999f06:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pDepthStencilDesc
-        @BridgeAbi\Pointer: arg_ppDepthStencilState
+        @BridgeAbi\Pointer: arg_self arg_pDepthStencilDesc arg_ppDepthStencilState
         return: @BridgeAbi\NativeValue
     d_095278338b96bd307568:
-        @BridgeAbi\NativeValue: arg_type
-        @BridgeAbi\NativeValue: arg_key
+        @BridgeAbi\NativeValue: arg_type arg_key
         _Bool: arg_repeat
         u32: arg_mod
         return: @BridgeAbi\NativeValue
@@ -123,8 +107,7 @@ C99SignatureData_graphics_sokol:
         _Bool: arg_lock
         return: @BridgeAbi\NativeValue
     d_0a5ff48b04ff92bda7ed:
-        @BridgeAbi\Pointer: arg_ptr
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_ptr arg_user_data
     d_0a6503f0245215e189c8:
         @BridgeAbi\Pointer: arg_bnd
         return: @BridgeAbi\NativeValue
@@ -135,13 +118,10 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\NativeValue: arg_img
         @BridgeAbi\Pointer: arg_user_data
     d_0d300936667ff539a87f:
-        float: arg_v
-        float: arg_lo
-        float: arg_hi
+        float: arg_v arg_lo arg_hi
         return: float
     d_0d5d64dd51cffdeb0d21:
-        @BridgeAbi\Pointer: arg_buf
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_buf arg_desc
         _Bool: arg_first_time_in_frame
     d_0d5e5c2c4b5203be46e3:
         @BridgeAbi\NativeValue: arg_buf
@@ -152,29 +132,19 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_user_data
     d_109194478d9c716b2b10:
         @BridgeAbi\Pointer: arg_dst
-        float: arg_a
-        float: arg_x
-        float: arg_y
-        float: arg_z
+        float: arg_a arg_x arg_y arg_z
     d_10e2386aced9ea8bf7f6:
-        int: arg_x
-        int: arg_y
-        int: arg_mods
+        int: arg_x arg_y arg_mods
         return: @BridgeAbi\NativeValue
     d_11cf9bdada3eafe95b1e:
         @BridgeAbi\Pointer: arg_ctx
         return: int
     d_122ee18bdef925d7acd0:
         @BridgeAbi\NativeValue: arg_fmt
-        int: arg_bytes_per_row
-        int: arg_bytes_per_slice
-        int: arg_width
-        int: arg_height
-        int: arg_num_slices
+        int: arg_bytes_per_row arg_bytes_per_slice arg_width arg_height arg_num_slices
         return: @BridgeAbi\NativeValue
     d_1237ef2e7b1913f18207:
-        @BridgeAbi\Pointer: arg_activity
-        @BridgeAbi\Pointer: arg_queue
+        @BridgeAbi\Pointer: arg_activity arg_queue
         return: @BridgeAbi\NativeValue
     d_1254d831276052b13ea9:
         @BridgeAbi\Pointer: arg_ev
@@ -189,24 +159,13 @@ C99SignatureData_graphics_sokol:
     d_14d95b5cf717145ebe09:
         @BridgeAbi\Pointer: arg_name
     d_1587b3d5497d52219ec8:
-        @BridgeAbi\Pointer: arg_img
-        @BridgeAbi\Pointer: arg_src_ptr
-        size_t: arg_src_size
-        size_t: arg_src_offset
-        int: arg_src_bytes_per_row
-        int: arg_src_bytes_per_slice
-        int: arg_mip_level
-        int: arg_x
-        int: arg_y
-        int: arg_slice
-        int: arg_width
-        int: arg_height
-        int: arg_num_slices
+        @BridgeAbi\Pointer: arg_img arg_src_ptr
+        size_t: arg_src_size arg_src_offset
+        int: arg_src_bytes_per_row arg_src_bytes_per_slice arg_mip_level arg_x arg_y arg_slice arg_width arg_height arg_num_slices
         _Bool: arg_initial_wait
         return: @BridgeAbi\NativeValue
     d_15ee90b2304d57b39105:
-        int: arg_fd
-        int: arg_events
+        int: arg_fd arg_events
         @BridgeAbi\Pointer: arg_data
         return: @BridgeAbi\NativeValue
     d_161c12e766091a4e92d0:
@@ -223,16 +182,10 @@ C99SignatureData_graphics_sokol:
         int: arg_interval
         return: @BridgeAbi\NativeValue
     d_1821ad8c9bc152c394e2:
-        int: arg_base_element
-        int: arg_num_elements
-        int: arg_num_instances
-        int: arg_base_vertex
-        int: arg_base_instance
+        int: arg_base_element arg_num_elements arg_num_instances arg_base_vertex arg_base_instance
         @BridgeAbi\Pointer: arg_user_data
     d_18a305e493da3a7333bf:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pSamplerDesc
-        @BridgeAbi\Pointer: arg_ppSamplerState
+        @BridgeAbi\Pointer: arg_self arg_pSamplerDesc arg_ppSamplerState
         return: @BridgeAbi\NativeValue
     d_194b4fb140ec6d8c3901:
         @BridgeAbi\Pointer: arg_str
@@ -244,37 +197,30 @@ C99SignatureData_graphics_sokol:
     d_1a3126a198a65d9dff61:
         @BridgeAbi\NativeValue: arg_type
         u8: arg_wgpu_binding
-        u32: arg_id
-        u32: arg_uninit_count
+        u32: arg_id arg_uninit_count
         return: @BridgeAbi\NativeValue
     d_1a9395598f697e7273b9:
         @BridgeAbi\Pointer: arg_pip
         return: @BridgeAbi\NativeValue
     d_1aa946fd783a353ea60b:
         @BridgeAbi\Pointer: arg_shbuf
-        u32: arg_size
-        u32: arg_align
+        u32: arg_size arg_align
         @BridgeAbi\NativeValue: arg_mem_type
         @BridgeAbi\Pointer: arg_label
         return: @BridgeAbi\NativeValue
     d_1ab65c4b1268ed741955:
-        @BridgeAbi\Pointer: arg_pool
-        @BridgeAbi\Pointer: arg_request
+        @BridgeAbi\Pointer: arg_pool arg_request
         return: @BridgeAbi\NativeValue
     d_1abf603d9b46fa4a6cf0:
         @BridgeAbi\Pointer: arg_cb
         u32: arg_pip_id
     d_1b33edb968abc30e49fc:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pResource
-        @BridgeAbi\NativeValue: arg_Subresource
-        @BridgeAbi\NativeValue: arg_MapType
-        @BridgeAbi\NativeValue: arg_MapFlags
+        @BridgeAbi\Pointer: arg_self arg_pResource
+        @BridgeAbi\NativeValue: arg_Subresource arg_MapType arg_MapFlags
         @BridgeAbi\Pointer: arg_pMappedResource
         return: @BridgeAbi\NativeValue
     d_1b6f7f6d25df418c2c0f:
-        @BridgeAbi\Pointer: arg_item
-        @BridgeAbi\Pointer: arg_slot
+        @BridgeAbi\Pointer: arg_item arg_slot
         int: arg_active_slot
         return: @BridgeAbi\NativeValue
     d_1bd7d0d8072984d8373b:
@@ -282,8 +228,7 @@ C99SignatureData_graphics_sokol:
         int: arg_arg2
         return: @BridgeAbi\Pointer
     d_1cadf7873c1d44cfb2d4:
-        @BridgeAbi\Pointer: arg_desired
-        @BridgeAbi\Pointer: arg_alternatives
+        @BridgeAbi\Pointer: arg_desired arg_alternatives
         int: arg_count
         return: @BridgeAbi\Pointer
     d_1cb791f514662ae5cc9b:
@@ -293,28 +238,21 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\NativeValue: arg_f
         return: @BridgeAbi\NativeValue
     d_1d1a935d1b26afc37290:
-        @BridgeAbi\Pointer: arg_pool
-        @BridgeAbi\Pointer: arg_slot
+        @BridgeAbi\Pointer: arg_pool arg_slot
         int: arg_slot_index
         return: @BridgeAbi\NativeValue
     d_1d3fe213fef6d97dba24:
-        int: arg_x
-        int: arg_y
-        int: arg_width
-        int: arg_height
+        int: arg_x arg_y arg_width arg_height
         _Bool: arg_origin_top_left
         @BridgeAbi\Pointer: arg_user_data
     d_1d751187864f5347ca1b:
         @BridgeAbi\Pointer: arg_procname
         return: @BridgeAbi\Pointer
     d_1dfc663e70c1e43dd87b:
-        float: arg_a
-        float: arg_b
-        float: arg_amount
+        float: arg_a arg_b arg_amount
         return: float
     d_1eb15413c06fab44fa17:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_p arg_desc
         return: @BridgeAbi\NativeValue
     d_1f1e0b356eac50266f18:
         float: arg_x
@@ -334,8 +272,7 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\NativeValue: arg_FeatureSupportDataSize
         return: @BridgeAbi\NativeValue
     d_20bfc9117971c0f6ea1f:
-        u32: arg_val
-        u32: arg_align
+        u32: arg_val arg_align
         return: @BridgeAbi\NativeValue
     d_210da1938e6b91602dc7:
         u32: arg_slot_id
@@ -348,51 +285,36 @@ C99SignatureData_graphics_sokol:
         u32: arg_index
         return: @BridgeAbi\NativeValue
     d_21b6eb338866e9709202:
-        @BridgeAbi\Pointer: arg_state
-        @BridgeAbi\Pointer: arg_params
-        float: arg_pos_y
-        float: arg_norm_y
-        float: arg_du
-        float: arg_v
+        @BridgeAbi\Pointer: arg_state arg_params
+        float: arg_pos_y arg_norm_y arg_du arg_v
         @BridgeAbi\Pointer: arg_rand_seed
     d_2259c0dc2bfbfddb3574:
-        @BridgeAbi\Pointer: arg_func
-        @BridgeAbi\Pointer: arg_label
-        @BridgeAbi\Pointer: arg_label_ext
-        @BridgeAbi\Pointer: arg_res
+        @BridgeAbi\Pointer: arg_func arg_label arg_label_ext arg_res
         return: @BridgeAbi\NativeValue
     d_22c3e1aa562113a55ed2:
         int: arg_emsc_type
-        @BridgeAbi\Pointer: arg_emsc_event
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_emsc_event arg_user_data
         return: @BridgeAbi\NativeValue
     d_22f7af89965a95b0e191:
         @BridgeAbi\NativeValue: arg_img_id
-        @BridgeAbi\Pointer: arg_desc
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_desc arg_user_data
     d_23538943193ca4948ca3:
         u8: arg_glsl_binding_n
         unsigned: arg_buffer
-        int: arg_offset
-        int: arg_buf_size
+        int: arg_offset arg_buf_size
         return: @BridgeAbi\NativeValue
     d_237bfad3890ebcc3c3cf:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pDepthStencilState
+        @BridgeAbi\Pointer: arg_self arg_pDepthStencilState
         @BridgeAbi\NativeValue: arg_StencilRef
     d_245234aa16c2837142a6:
-        @BridgeAbi\Pointer: arg_src
-        @BridgeAbi\Pointer: arg_dst
+        @BridgeAbi\Pointer: arg_src arg_dst
         size_t: arg_dst_buf_len
         return: @BridgeAbi\NativeValue
     d_247b1e2f83a533bbfcd3:
         @BridgeAbi\Pointer: arg_data
         return: @BridgeAbi\NativeValue
     d_251a6cdca829170787e0:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pResource
-        @BridgeAbi\Pointer: arg_pDesc
-        @BridgeAbi\Pointer: arg_ppRTView
+        @BridgeAbi\Pointer: arg_self arg_pResource arg_pDesc arg_ppRTView
         return: @BridgeAbi\NativeValue
     d_25f6bc20144d2f89c444:
         @BridgeAbi\Pointer: arg_rb
@@ -403,8 +325,7 @@ C99SignatureData_graphics_sokol:
         return: @BridgeAbi\NativeValue
     d_2749cd136170cd24e99f:
         @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\NativeValue: arg_Buffer
-        @BridgeAbi\NativeValue: arg_riid
+        @BridgeAbi\NativeValue: arg_Buffer arg_riid
         @BridgeAbi\Pointer: arg_ppSurface
         return: @BridgeAbi\NativeValue
     d_286c08ca4e367b3b4b2d:
@@ -417,35 +338,25 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_cb
         _Bool: arg_val
     d_29738e7577b05a0da14a:
-        @BridgeAbi\Pointer: arg_buf
-        @BridgeAbi\Pointer: arg_src_data
-        size_t: arg_src_offset
-        size_t: arg_dst_offset
-        size_t: arg_copy_size
+        @BridgeAbi\Pointer: arg_buf arg_src_data
+        size_t: arg_src_offset arg_dst_offset arg_copy_size
         return: @BridgeAbi\NativeValue
     d_2982a50b788fb9c45000:
-        @BridgeAbi\Pointer: arg_buf
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_buf arg_desc
     d_29e860e8be754bf2a41f:
         @BridgeAbi\Pointer: arg_smp
     d_29ec4fa9df6e5e8b98a9:
         @BridgeAbi\Pointer: arg_self
         @BridgeAbi\NativeValue: arg_NumViews
-        @BridgeAbi\Pointer: arg_ppRenderTargetViews
-        @BridgeAbi\Pointer: arg_pDepthStencilView
+        @BridgeAbi\Pointer: arg_ppRenderTargetViews arg_pDepthStencilView
     d_2a26430c4cb93e4d9bbc:
-        float: arg_r
-        float: arg_g
-        float: arg_b
-        float: arg_a
+        float: arg_r arg_g arg_b arg_a
         return: u32
     d_2af5cc86be841c0eb8e9:
-        @BridgeAbi\NativeValue: arg_type
-        @BridgeAbi\NativeValue: arg_btn
+        @BridgeAbi\NativeValue: arg_type arg_btn
         return: @BridgeAbi\NativeValue
     d_2bc9cae116643ee0b703:
-        @BridgeAbi\Pointer: arg_activity
-        @BridgeAbi\Pointer: arg_out_size
+        @BridgeAbi\Pointer: arg_activity arg_out_size
         return: @BridgeAbi\Pointer
     d_2bf7a8c2cba44383e3b7:
         int: arg_scancode
@@ -454,11 +365,9 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_ds_img
         return: @BridgeAbi\NativeValue
     d_2e15554fbc463a3f96ee:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pShaderBytecode
+        @BridgeAbi\Pointer: arg_self arg_pShaderBytecode
         @BridgeAbi\NativeValue: arg_BytecodeLength
-        @BridgeAbi\Pointer: arg_pClassLinkage
-        @BridgeAbi\Pointer: arg_ppPixelShader
+        @BridgeAbi\Pointer: arg_pClassLinkage arg_ppPixelShader
         return: @BridgeAbi\NativeValue
     d_2f2a78fa7a1c68520951:
         @BridgeAbi\NativeValue: arg_mem_type
@@ -468,8 +377,7 @@ C99SignatureData_graphics_sokol:
         unsigned: arg_texture
         return: @BridgeAbi\NativeValue
     d_2f7f65303b98d09abfb2:
-        @BridgeAbi\NativeValue: arg_pip_id
-        @BridgeAbi\NativeValue: arg_prim_type
+        @BridgeAbi\NativeValue: arg_pip_id arg_prim_type
         return: @BridgeAbi\NativeValue
     d_2fddf5dbdfc57c16a36c:
         u32: arg_type_filter
@@ -479,8 +387,7 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\NativeValue: arg_window_rect
         return: @BridgeAbi\NativeValue
     d_309c15ae06bd326ee5d7:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_ppResource
+        @BridgeAbi\Pointer: arg_self arg_ppResource
     d_313122e70feed2fb1567:
         @BridgeAbi\Pointer: arg_visual_or_null
         int: arg_depth
@@ -502,38 +409,28 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\NativeValue: arg_shd
         @BridgeAbi\Pointer: arg_user_data
     d_32370fa4957f23c3f5bd:
-        @BridgeAbi\Pointer: arg_ptr
-        @BridgeAbi\Pointer: arg_out_val
+        @BridgeAbi\Pointer: arg_ptr arg_out_val
         return: @BridgeAbi\Pointer
     d_32d4a7319beafb4ce4bc:
         @BridgeAbi\NativeArray: arg_v
     d_344feb4d7eb6faeb6af8:
         @BridgeAbi\NativeValue: arg_type
-        int: arg_a
-        int: arg_b
-        int: arg_c
-        int: arg_d
-        int: arg_e
+        int: arg_a arg_b arg_c arg_d arg_e
         return: @BridgeAbi\NativeValue
     d_34ea5bf9d34c0bdc368f:
         @BridgeAbi\NativeValue: arg_cmd_buf
-        @BridgeAbi\Pointer: arg_pass
-        @BridgeAbi\Pointer: arg_atts
+        @BridgeAbi\Pointer: arg_pass arg_atts
         return: @BridgeAbi\NativeValue
     d_355888fcbca20a3da979:
         @BridgeAbi\NativeValue: arg_extra_device_flags
         return: @BridgeAbi\NativeValue
     d_35faed27e7cc18f10373:
-        @BridgeAbi\Pointer: arg_wgpu_att
-        @BridgeAbi\Pointer: arg_action
-        @BridgeAbi\NativeValue: arg_color_view
-        @BridgeAbi\NativeValue: arg_resolve_view
+        @BridgeAbi\Pointer: arg_wgpu_att arg_action
+        @BridgeAbi\NativeValue: arg_color_view arg_resolve_view
         u32: arg_depth_slice
         return: @BridgeAbi\NativeValue
     d_3665a5a98fd1690d2e09:
-        @BridgeAbi\Pointer: arg_src_img
-        @BridgeAbi\Pointer: arg_dst_img
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_src_img arg_dst_img arg_desc
         return: @BridgeAbi\NativeValue
     d_3763f4cdb8466a010be6:
         @BridgeAbi\Pointer: arg_buf
@@ -543,14 +440,11 @@ C99SignatureData_graphics_sokol:
         u64: arg_offset
         return: @BridgeAbi\NativeValue
     d_38e53fae6c87add193f8:
-        @BridgeAbi\Pointer: arg_stats
-        @BridgeAbi\Pointer: arg_pool
+        @BridgeAbi\Pointer: arg_stats arg_pool
         return: @BridgeAbi\NativeValue
     d_38fad8d657efdae4ca3e:
-        @BridgeAbi\NativeValue: arg_log_type
-        @BridgeAbi\NativeValue: arg_msg
-        @BridgeAbi\Pointer: arg_ud1
-        @BridgeAbi\Pointer: arg_ud2
+        @BridgeAbi\NativeValue: arg_log_type arg_msg
+        @BridgeAbi\Pointer: arg_ud1 arg_ud2
         return: @BridgeAbi\NativeValue
     d_3918c6ead47fb27b9a7d:
         @BridgeAbi\Pointer: arg_pool
@@ -560,12 +454,10 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_arg
         return: @BridgeAbi\Pointer
     d_39987fcd6fbaf1abd76c:
-        @BridgeAbi\Pointer: arg_a
-        @BridgeAbi\Pointer: arg_b
+        @BridgeAbi\Pointer: arg_a arg_b
         return: @BridgeAbi\NativeValue
     d_39ef163d5f64ca903a63:
-        @BridgeAbi\NativeValue: arg_cmd_buf
-        @BridgeAbi\NativeValue: arg_vkimg
+        @BridgeAbi\NativeValue: arg_cmd_buf arg_vkimg
         int: arg_pass_access
         _Bool: arg_present
         return: @BridgeAbi\NativeValue
@@ -574,27 +466,17 @@ C99SignatureData_graphics_sokol:
         return: @BridgeAbi\Pointer
     d_3a9d463d5f2407807446:
         @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\NativeValue: arg_IndexCount
-        @BridgeAbi\NativeValue: arg_StartIndexLocation
-        @BridgeAbi\NativeValue: arg_BaseVertexLocation
+        @BridgeAbi\NativeValue: arg_IndexCount arg_StartIndexLocation arg_BaseVertexLocation
     d_3ad6a3ff41754f5bae2a:
-        @BridgeAbi\Pointer: arg_src_img
-        @BridgeAbi\Pointer: arg_dst_img
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_src_img arg_dst_img arg_desc
     d_3b2c2781170f13921e67:
-        @BridgeAbi\NativeValue: arg_hWnd
-        @BridgeAbi\NativeValue: arg_uMsg
-        @BridgeAbi\NativeValue: arg_wParam
-        @BridgeAbi\NativeValue: arg_lParam
+        @BridgeAbi\NativeValue: arg_hWnd arg_uMsg arg_wParam arg_lParam
         return: @BridgeAbi\NativeValue
     d_3b365495e1101d0e1f43:
-        int: arg_num_elements
-        int: arg_num_instances
+        int: arg_num_elements arg_num_instances
         return: @BridgeAbi\NativeValue
     d_3b548fc495a299c9d49b:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pPixelShader
-        @BridgeAbi\Pointer: arg_ppClassInstances
+        @BridgeAbi\Pointer: arg_self arg_pPixelShader arg_ppClassInstances
         @BridgeAbi\NativeValue: arg_NumClassInstances
     d_3b5e8019d21f026d38bd:
         @BridgeAbi\Pointer: arg_ctx
@@ -605,8 +487,7 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\NativeValue: arg_result
         @BridgeAbi\Pointer: arg_user_data
     d_3ce0fb0c4befd11c90fb:
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_src
+        @BridgeAbi\Pointer: arg_dst arg_src
         return: @BridgeAbi\NativeValue
     d_3cf6bf37260d7532cb31:
         @BridgeAbi\Pointer: arg_state
@@ -623,8 +504,7 @@ C99SignatureData_graphics_sokol:
     d_3f1d4b034334a2c11b42:
         @BridgeAbi\Pointer: arg_self
     d_3fb7ab68e99e71539101:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pRenderTargetView
+        @BridgeAbi\Pointer: arg_self arg_pRenderTargetView
         @BridgeAbi\NativeArray: arg_ColorRGBA
     d_3fc12f73ae9cb6961573:
         @BridgeAbi\Pointer: arg_str
@@ -634,8 +514,7 @@ C99SignatureData_graphics_sokol:
         int: arg_num_slots
         return: @BridgeAbi\NativeValue
     d_407646c9f1005306cb1d:
-        @BridgeAbi\Pointer: arg_fb
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_fb arg_desc
         return: _Bool
     d_40cbfa1450ce4c89b86f:
         @BridgeAbi\Pointer: arg_input
@@ -646,24 +525,18 @@ C99SignatureData_graphics_sokol:
         return: @BridgeAbi\NativeValue
     d_41a2ab7df4d9be264124:
         @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\NativeValue: arg_arg2
-        @BridgeAbi\NativeValue: arg_arg3
-        @BridgeAbi\NativeValue: arg_arg4
+        @BridgeAbi\NativeValue: arg_arg2 arg_arg3 arg_arg4
         @BridgeAbi\Pointer: arg_arg5
         return: @BridgeAbi\NativeValue
     d_41a7e41122e31fc78b46:
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_name arg_user_data
     d_41d73ff36c62d943d25d:
         @BridgeAbi\Pointer: arg_img
         return: @BridgeAbi\NativeValue
     d_4213b2331c485b240e1c:
         @BridgeAbi\Pointer: arg_user_data
     d_4317965f223f38cf9e4a:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pResource
-        @BridgeAbi\Pointer: arg_pDesc
-        @BridgeAbi\Pointer: arg_ppSRView
+        @BridgeAbi\Pointer: arg_self arg_pResource arg_pDesc arg_ppSRView
         return: @BridgeAbi\NativeValue
     d_447ad3ab33ed54e96e42:
         @BridgeAbi\Pointer: arg_keysyms
@@ -674,10 +547,7 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_src
         return: @BridgeAbi\NativeValue
     d_46218f8a513cf54a47bb:
-        int: arg_x
-        int: arg_y
-        int: arg_w
-        int: arg_h
+        int: arg_x arg_y arg_w arg_h
         _Bool: arg_origin_top_left
         return: @BridgeAbi\NativeValue
     d_4648851161a5a2808f48:
@@ -686,14 +556,10 @@ C99SignatureData_graphics_sokol:
         return: @BridgeAbi\NativeValue
     d_46c9cb521f0e34b0a8cb:
         @BridgeAbi\Pointer: arg_dst
-        float: arg_x
-        float: arg_y
-        float: arg_z
+        float: arg_x arg_y arg_z
     d_46f023eed9ad4c351142:
         @BridgeAbi\NativeValue: arg_fmt
-        int: arg_width
-        int: arg_height
-        int: arg_row_align
+        int: arg_width arg_height arg_row_align
         return: @BridgeAbi\NativeValue
     d_46f2470558ea4a8b0d02:
         @BridgeAbi\NativeValue: arg_w_command_line
@@ -701,29 +567,24 @@ C99SignatureData_graphics_sokol:
         return: @BridgeAbi\Pointer
     d_47257dc5b702e5a3103c:
         int: arg_event_type
-        @BridgeAbi\Pointer: arg_ui_event
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_ui_event arg_user_data
         return: @BridgeAbi\NativeValue
     d_476d5aaa1b295079df60:
-        unsigned: arg_fb_target
-        unsigned: arg_gl_att_type
+        unsigned: arg_fb_target arg_gl_att_type
         @BridgeAbi\Pointer: arg_img
-        int: arg_mip_level
-        int: arg_slice
+        int: arg_mip_level arg_slice
         return: @BridgeAbi\NativeValue
     d_479d459ad51178194487:
         u32: arg_id
         return: int
     d_47e7151067f6d91d8bcd:
-        @BridgeAbi\Pointer: arg_func
-        @BridgeAbi\Pointer: arg_label
+        @BridgeAbi\Pointer: arg_func arg_label
         return: @BridgeAbi\NativeValue
     d_47f7d5535e5f3ff511e4:
         int: arg_ub_slot
         @BridgeAbi\Pointer: arg_data
     d_486831be3b07d37f8fcb:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pBlendState
+        @BridgeAbi\Pointer: arg_self arg_pBlendState
         @BridgeAbi\NativeArray: arg_BlendFactor
         @BridgeAbi\NativeValue: arg_SampleMask
     d_48bfc9c4319dcfb99f59:
@@ -731,8 +592,7 @@ C99SignatureData_graphics_sokol:
         return: @BridgeAbi\NativeValue
     d_496f2e092bbeb5e803ed:
         @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\NativeValue: arg_arg2
-        @BridgeAbi\NativeValue: arg_arg3
+        @BridgeAbi\NativeValue: arg_arg2 arg_arg3
         @BridgeAbi\Pointer: arg_arg4
         return: @BridgeAbi\NativeValue
     d_499c9fe9bd258f773d12:
@@ -741,11 +601,9 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_cb
         u32: arg_val
     d_4a1f5859a775ab0cd584:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
     d_4a250804fa261b250296:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pInputElementDescs
+        @BridgeAbi\Pointer: arg_self arg_pInputElementDescs
         @BridgeAbi\NativeValue: arg_NumElements
         @BridgeAbi\Pointer: arg_pShaderBytecodeWithInputSignature
         @BridgeAbi\NativeValue: arg_BytecodeLength
@@ -757,35 +615,24 @@ C99SignatureData_graphics_sokol:
         return: _Bool
     d_4a4799db02628a89617b:
         @BridgeAbi\Pointer: arg_dst
-        float: arg_left
-        float: arg_right
-        float: arg_bottom
-        float: arg_top
-        float: arg_znear
-        float: arg_zfar
+        float: arg_left arg_right arg_bottom arg_top arg_znear arg_zfar
     d_4a5c37983f7b9993897f:
-        _Bool: arg_has_colorbuffer_float
-        _Bool: arg_has_texture_float_linear
-        _Bool: arg_has_float_blend
+        _Bool: arg_has_colorbuffer_float arg_has_texture_float_linear arg_has_float_blend
         return: @BridgeAbi\NativeValue
     d_4aba85002383590791f3:
-        @BridgeAbi\Pointer: arg_view
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_view arg_desc
         return: @BridgeAbi\NativeValue
     d_4b17d0802b17cb1efc72:
         @BridgeAbi\Pointer: arg_pool
         int: arg_num
     d_4b4da892c8f84efa3f7e:
-        @BridgeAbi\Pointer: arg_src_buf
-        @BridgeAbi\Pointer: arg_dst_img
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_src_buf arg_dst_img arg_desc
         return: @BridgeAbi\NativeValue
     d_4b5ae08f49758bf721cb:
         @BridgeAbi\Pointer: arg_self
         return: @BridgeAbi\NativeValue
     d_4d06986d175a20d0a130:
-        u32: arg_slices
-        u32: arg_stacks
+        u32: arg_slices arg_stacks
         return: u32
     d_4d7bfb4ef02100291ccd:
         @BridgeAbi\Pointer: arg_img
@@ -793,8 +640,7 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_cb
         u8: arg_val
     d_4dbd8e13734d2f064d94:
-        @BridgeAbi\Pointer: arg_cmn
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_cmn arg_desc
         return: @BridgeAbi\NativeValue
     d_4ed49b0abc1e870844b4:
         @BridgeAbi\Pointer: arg_arg1
@@ -802,26 +648,19 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_arg3
         return: @BridgeAbi\Pointer
     d_4f35ccde989422339e08:
-        u32: arg_index
-        u32: arg_gen_ctr
+        u32: arg_index arg_gen_ctr
         return: @BridgeAbi\NativeValue
     d_4faeb6039920c8f0c782:
         @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\NativeValue: arg_WindowHandle
-        @BridgeAbi\NativeValue: arg_Flags
+        @BridgeAbi\NativeValue: arg_WindowHandle arg_Flags
         return: @BridgeAbi\NativeValue
     d_4fdcc942a984ddfdebcd:
-        @BridgeAbi\Pointer: arg_img
-        @BridgeAbi\Pointer: arg_src_data
+        @BridgeAbi\Pointer: arg_img arg_src_data
         _Bool: arg_initial_wait
         return: @BridgeAbi\NativeValue
     d_5025f75f5d605b49040a:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pDstResource
-        @BridgeAbi\NativeValue: arg_DstSubresource
-        @BridgeAbi\NativeValue: arg_DstX
-        @BridgeAbi\NativeValue: arg_DstY
-        @BridgeAbi\NativeValue: arg_DstZ
+        @BridgeAbi\Pointer: arg_self arg_pDstResource
+        @BridgeAbi\NativeValue: arg_DstSubresource arg_DstX arg_DstY arg_DstZ
         @BridgeAbi\Pointer: arg_pSrcResource
         @BridgeAbi\NativeValue: arg_SrcSubresource
         @BridgeAbi\Pointer: arg_pSrcBox
@@ -831,22 +670,17 @@ C99SignatureData_graphics_sokol:
         return: @BridgeAbi\NativeValue
     d_511034bb6217b25dd901:
         int: arg_ub_index
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_data arg_user_data
     d_5113f16bad0a6e06d896:
-        float: arg_x
-        float: arg_y
+        float: arg_x arg_y
         u32: arg_mods
         return: @BridgeAbi\NativeValue
     d_51e38dd2d98d6e678f5a:
         @BridgeAbi\Pointer: arg_action
         return: @BridgeAbi\NativeValue
     d_529bd12f399731feab1f:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pDepthStencilView
-        @BridgeAbi\NativeValue: arg_ClearFlags
-        @BridgeAbi\NativeValue: arg_Depth
-        @BridgeAbi\NativeValue: arg_Stencil
+        @BridgeAbi\Pointer: arg_self arg_pDepthStencilView
+        @BridgeAbi\NativeValue: arg_ClearFlags arg_Depth arg_Stencil
     d_52ee400eeb3a2c21ad3e:
         @BridgeAbi\NativeValue: arg_smp
         @BridgeAbi\Pointer: arg_user_data
@@ -867,19 +701,14 @@ C99SignatureData_graphics_sokol:
         unsigned: arg_prog
         return: @BridgeAbi\NativeValue
     d_541cb692f2bf31c517d7:
-        @BridgeAbi\Pointer: arg_cmn
-        @BridgeAbi\Pointer: arg_desc
-        @BridgeAbi\Pointer: arg_img
+        @BridgeAbi\Pointer: arg_cmn arg_desc arg_img
         return: @BridgeAbi\NativeValue
     d_54218fbc5fad8fec89e2:
         size_t: arg_size
         @BridgeAbi\Pointer: arg_user_data
         return: @BridgeAbi\Pointer
     d_54554640be6de465ee66:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pDesc
-        @BridgeAbi\Pointer: arg_pInitialData
-        @BridgeAbi\Pointer: arg_ppTexture3D
+        @BridgeAbi\Pointer: arg_self arg_pDesc arg_pInitialData arg_ppTexture3D
         return: @BridgeAbi\NativeValue
     d_549409cb1bf687518c93:
         @BridgeAbi\Pointer: arg_ctx
@@ -888,33 +717,25 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_arg1
         @BridgeAbi\NativeValue: arg_arg2
     d_556df175c80d99a7c3a8:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pBufferForArgs
+        @BridgeAbi\Pointer: arg_self arg_pBufferForArgs
         @BridgeAbi\NativeValue: arg_AlignedByteOffsetForArgs
     d_559d9f4ef4fa39dc61e8:
         @BridgeAbi\NativeValue: arg_mouse_pos
         _Bool: arg_clear_dxdy
         return: @BridgeAbi\NativeValue
     d_56141b3f2e46f2425364:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pDesc
-        @BridgeAbi\Pointer: arg_pInitialData
-        @BridgeAbi\Pointer: arg_ppBuffer
+        @BridgeAbi\Pointer: arg_self arg_pDesc arg_pInitialData arg_ppBuffer
         return: @BridgeAbi\NativeValue
     d_561efba3690e16124215:
-        _Bool: arg_b0
-        _Bool: arg_b1
-        _Bool: arg_b2
+        _Bool: arg_b0 arg_b1 arg_b2
         return: @BridgeAbi\NativeValue
     d_5735446636a613aec70f:
-        @BridgeAbi\Pointer: arg_bindings
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_bindings arg_user_data
     d_573e3ed1fd68711a2e3b:
         @BridgeAbi\Pointer: arg_ts
         return: @BridgeAbi\NativeValue
     d_5751e85faa27bb6da7e6:
-        @BridgeAbi\Pointer: arg_pass
-        @BridgeAbi\Pointer: arg_atts
+        @BridgeAbi\Pointer: arg_pass arg_atts
         return: @BridgeAbi\NativeValue
     d_57d30fc4dc3c0a801567:
         @BridgeAbi\NativeValue: arg_cmd_buf
@@ -922,14 +743,11 @@ C99SignatureData_graphics_sokol:
         int: arg_new_access
         return: @BridgeAbi\NativeValue
     d_57d78c01ea199d905b73:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pComputeShader
-        @BridgeAbi\Pointer: arg_ppClassInstances
+        @BridgeAbi\Pointer: arg_self arg_pComputeShader arg_ppClassInstances
         @BridgeAbi\NativeValue: arg_NumClassInstances
     d_5818a720f899970335e6:
         @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\NativeValue: arg_StartSlot
-        @BridgeAbi\NativeValue: arg_NumViews
+        @BridgeAbi\NativeValue: arg_StartSlot arg_NumViews
         @BridgeAbi\Pointer: arg_ppShaderResourceViews
     d_590b5502ab95afdddd27:
         @BridgeAbi\Pointer: arg_m
@@ -939,17 +757,8 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_img
         @BridgeAbi\NativeValue: arg_mtl_tex
         @BridgeAbi\Pointer: arg_src_ptr
-        size_t: arg_src_size
-        size_t: arg_src_offset
-        int: arg_src_bytes_per_row
-        int: arg_src_bytes_per_slice
-        int: arg_mip_level
-        int: arg_x
-        int: arg_y
-        int: arg_slice
-        int: arg_width
-        int: arg_height
-        int: arg_num_slices
+        size_t: arg_src_size arg_src_offset
+        int: arg_src_bytes_per_row arg_src_bytes_per_slice arg_mip_level arg_x arg_y arg_slice arg_width arg_height arg_num_slices
         return: @BridgeAbi\NativeValue
     d_596fa9b04b9f089c3b8a:
         @BridgeAbi\NativeValue: arg_cmd_buf
@@ -957,21 +766,15 @@ C99SignatureData_graphics_sokol:
         return: @BridgeAbi\NativeValue
     d_59bf01dda4be4e943a2c:
         @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\NativeValue: arg_VertexCount
-        @BridgeAbi\NativeValue: arg_StartVertexLocation
+        @BridgeAbi\NativeValue: arg_VertexCount arg_StartVertexLocation
     d_5a29dc55c2aac8c7854d:
         @BridgeAbi\NativeValue: arg_result
         @BridgeAbi\Pointer: arg_user_data
     d_5a67fb32aa26766745f0:
-        _Bool: arg_has_normals
-        _Bool: arg_has_texcoords
-        _Bool: arg_has_colors
+        _Bool: arg_has_normals arg_has_texcoords arg_has_colors
         return: u32
     d_5a778861263822e92feb:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pDesc
-        @BridgeAbi\Pointer: arg_pInitialData
-        @BridgeAbi\Pointer: arg_ppTexture2D
+        @BridgeAbi\Pointer: arg_self arg_pDesc arg_pInitialData arg_ppTexture2D
         return: @BridgeAbi\NativeValue
     d_5b89c529e95fddf4258a:
         @BridgeAbi\Pointer: arg_shbuf
@@ -996,40 +799,33 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\NativeValue: arg_pip_id
         @BridgeAbi\Pointer: arg_user_data
     d_5ed751187575f4d6a012:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pShaderBytecode
+        @BridgeAbi\Pointer: arg_self arg_pShaderBytecode
         @BridgeAbi\NativeValue: arg_BytecodeLength
-        @BridgeAbi\Pointer: arg_pClassLinkage
-        @BridgeAbi\Pointer: arg_ppComputeShader
+        @BridgeAbi\Pointer: arg_pClassLinkage arg_ppComputeShader
         return: @BridgeAbi\NativeValue
     d_5f03fe48c9ebbaa221e1:
         @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\NativeValue: arg_arg2
-        @BridgeAbi\NativeValue: arg_arg3
+        @BridgeAbi\NativeValue: arg_arg2 arg_arg3
         return: @BridgeAbi\NativeValue
     d_5f14091c281f0418a162:
         @BridgeAbi\Pointer: arg_pool
         int: arg_slot_index
     d_5f9cd24e4517c3ea591c:
-        @BridgeAbi\NativeValue: arg_prim_type
-        @BridgeAbi\NativeValue: arg_idx_type
+        @BridgeAbi\NativeValue: arg_prim_type arg_idx_type
         return: @BridgeAbi\NativeValue
     d_600df42631f600c2128d:
-        @BridgeAbi\NativeValue: arg_type
-        @BridgeAbi\NativeValue: arg_key
+        @BridgeAbi\NativeValue: arg_type arg_key
         _Bool: arg_repeat
         u32: arg_mods
         return: @BridgeAbi\NativeValue
     d_60ca64077226462d486c:
-        int: arg_width
-        int: arg_height
+        int: arg_width arg_height
         @BridgeAbi\NativeValue: arg_fmt
         int: arg_sample_count
         @BridgeAbi\Pointer: arg_label
         return: @BridgeAbi\NativeValue
     d_615f93bd3fbd2bffcf79:
-        @BridgeAbi\Pointer: arg_smp
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_smp arg_desc
         return: @BridgeAbi\NativeValue
     d_626bd31c008fc6f377ee:
         @BridgeAbi\Pointer: arg_ctx
@@ -1039,27 +835,20 @@ C99SignatureData_graphics_sokol:
     d_633cfdbf1fefd4b28106:
         @BridgeAbi\Pointer: arg_shd
     d_63aa4c4597afd8859664:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pBlendStateDesc
-        @BridgeAbi\Pointer: arg_ppBlendState
+        @BridgeAbi\Pointer: arg_self arg_pBlendStateDesc arg_ppBlendState
         return: @BridgeAbi\NativeValue
     d_6420c7c4bd00f908c9ac:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pShaderBytecode
+        @BridgeAbi\Pointer: arg_self arg_pShaderBytecode
         @BridgeAbi\NativeValue: arg_BytecodeLength
-        @BridgeAbi\Pointer: arg_pClassLinkage
-        @BridgeAbi\Pointer: arg_ppVertexShader
+        @BridgeAbi\Pointer: arg_pClassLinkage arg_ppVertexShader
         return: @BridgeAbi\NativeValue
     d_64558431f5b2b741d8ad:
         float: arg_f
         return: @BridgeAbi\NativeValue
     d_6490b4f13cf85e89b4e7:
-        @BridgeAbi\Pointer: arg_pass
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_pass arg_user_data
     d_64c2ac7919707f0b25a1:
-        int: arg_index
-        int: arg_success
-        int: arg_error_code
+        int: arg_index arg_success arg_error_code
         @BridgeAbi\Callback: arg_callback
         u32: arg_fetched_size
         @BridgeAbi\Pointer: arg_buf_ptr
@@ -1067,8 +856,7 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_user_data
         return: @BridgeAbi\NativeValue
     d_65576b92f51b6dfdb13e:
-        unsigned: arg_target
-        unsigned: arg_buffer
+        unsigned: arg_target arg_buffer
         return: @BridgeAbi\NativeValue
     d_655bfc28db4e21683a69:
         @BridgeAbi\Pointer: arg_self
@@ -1090,16 +878,11 @@ C99SignatureData_graphics_sokol:
         return: @BridgeAbi\NativeValue
     d_67320bd7227e5584c7dd:
         @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\NativeValue: arg_SyncInterval
-        @BridgeAbi\NativeValue: arg_Flags
+        @BridgeAbi\NativeValue: arg_SyncInterval arg_Flags
         return: @BridgeAbi\NativeValue
     d_67737b57b45e1a110973:
         @BridgeAbi\Pointer: arg_cb
-        int: arg_base_element
-        int: arg_num_elements
-        int: arg_num_instances
-        int: arg_base_vertex
-        int: arg_base_instance
+        int: arg_base_element arg_num_elements arg_num_instances arg_base_vertex arg_base_instance
     d_67cf5634a1102bd62580:
         @BridgeAbi\Pointer: arg_track
         u32: arg_id
@@ -1109,26 +892,20 @@ C99SignatureData_graphics_sokol:
         return: @BridgeAbi\NativeValue
     d_6899da44a29e5b0aedbe:
         @BridgeAbi\Pointer: arg_dst
-        float: arg_fovy
-        float: arg_aspect
-        float: arg_znear
-        float: arg_zfar
+        float: arg_fovy arg_aspect arg_znear arg_zfar
     d_68a009b29bcf02c69f20:
         @BridgeAbi\Pointer: arg_view_or_null
         return: @BridgeAbi\NativeValue
     d_68d64df1b1d6cbb7677b:
         @BridgeAbi\NativeValue: arg_cmd_buf
-        @BridgeAbi\Pointer: arg_pass
-        @BridgeAbi\Pointer: arg_atts
+        @BridgeAbi\Pointer: arg_pass arg_atts
         _Bool: arg_is_compute_pass
         return: @BridgeAbi\NativeValue
     d_68e36efafa8defe758f9:
-        @BridgeAbi\Pointer: arg_buf
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_buf arg_desc
         return: @BridgeAbi\NativeValue
     d_69019c965092153af473:
-        @BridgeAbi\Pointer: arg_activity
-        @BridgeAbi\Pointer: arg_window
+        @BridgeAbi\Pointer: arg_activity arg_window
         return: @BridgeAbi\NativeValue
     d_69b31f2524dae9ff4fd4:
         int: arg_event_type
@@ -1136,8 +913,7 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_out_event
         return: @BridgeAbi\NativeValue
     d_6a14aedcd21fc296128f:
-        unsigned: arg_tex
-        unsigned: arg_smp
+        unsigned: arg_tex arg_smp
         return: @BridgeAbi\NativeValue
     d_6a48ef72ffc9f6df47c1:
         @BridgeAbi\Pointer: arg_icon_desc
@@ -1145,9 +921,7 @@ C99SignatureData_graphics_sokol:
         return: @BridgeAbi\NativeValue
     d_6a6536c113f297bc3557:
         @BridgeAbi\Pointer: arg_cb
-        int: arg_base_element
-        int: arg_num_elements
-        int: arg_num_instances
+        int: arg_base_element arg_num_elements arg_num_instances
     d_6a6fbe61189bbfafc8c5:
         @BridgeAbi\NativeValue: arg_type
         return: @BridgeAbi\NativeValue
@@ -1161,24 +935,18 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_queue
         return: @BridgeAbi\NativeValue
     d_6c290a29d73c22dc24e7:
-        i64: arg_value
-        i64: arg_numer
-        i64: arg_denom
+        i64: arg_value arg_numer arg_denom
         return: @BridgeAbi\NativeValue
     d_6c72c3ce52d996ce44ec:
         @BridgeAbi\NativeValue: arg_dxgi_fmt
         return: @BridgeAbi\NativeValue
     d_6c8ff5e24c18bc02251b:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2 arg_arg3
         return: @BridgeAbi\NativeValue
     d_6d01fb537c41e5063a77:
         @BridgeAbi\Pointer: arg_dev
-        @BridgeAbi\NativeValue: arg_reason
-        @BridgeAbi\NativeValue: arg_msg
-        @BridgeAbi\Pointer: arg_ud1
-        @BridgeAbi\Pointer: arg_ud2
+        @BridgeAbi\NativeValue: arg_reason arg_msg
+        @BridgeAbi\Pointer: arg_ud1 arg_ud2
         return: @BridgeAbi\NativeValue
     d_6d22d82c7aa767472694:
         @BridgeAbi\NativeValue: arg_key_code
@@ -1209,19 +977,14 @@ C99SignatureData_graphics_sokol:
         return: @BridgeAbi\NativeValue
     d_70d00ffa13ce5c66658b:
         @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\NativeValue: arg_StartSlot
-        @BridgeAbi\NativeValue: arg_NumBuffers
+        @BridgeAbi\NativeValue: arg_StartSlot arg_NumBuffers
         @BridgeAbi\Pointer: arg_ppConstantBuffers
     d_713721fb60bfe42d85b5:
         @BridgeAbi\NativeValue: arg_fmt
         int: arg_height
         return: @BridgeAbi\NativeValue
     d_713c596043b13c4b1a39:
-        int: arg_base_element
-        int: arg_num_elements
-        int: arg_num_instances
-        int: arg_base_vertex
-        int: arg_base_instance
+        int: arg_base_element arg_num_elements arg_num_instances arg_base_vertex arg_base_instance
         return: @BridgeAbi\NativeValue
     d_72436420b1cc16e56dc5:
         _Bool: arg_from_winproc
@@ -1231,13 +994,11 @@ C99SignatureData_graphics_sokol:
         u32: arg_slot_id
         return: @BridgeAbi\NativeValue
     d_729db798733ca0dceee5:
-        @BridgeAbi\NativeValue: arg_bits
-        @BridgeAbi\NativeValue: arg_stage
+        @BridgeAbi\NativeValue: arg_bits arg_stage
         u8: arg_slot
         return: @BridgeAbi\NativeValue
     d_72a6c07497ee3b370d13:
-        int: arg_x11_window_width
-        int: arg_x11_window_height
+        int: arg_x11_window_width arg_x11_window_height
         return: @BridgeAbi\NativeValue
     d_72f8f4e688a5a190fda0:
         @BridgeAbi\NativeValue: arg_t
@@ -1258,8 +1019,7 @@ C99SignatureData_graphics_sokol:
         return: @BridgeAbi\NativeValue
     d_75832be16107aced8972:
         @BridgeAbi\NativeValue: arg_buf_id
-        @BridgeAbi\Pointer: arg_desc
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_desc arg_user_data
     d_761dd00b3da6206c15be:
         @BridgeAbi\Pointer: arg_self
         @BridgeAbi\NativeValue: arg_riid
@@ -1293,19 +1053,14 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\NativeValue: arg_view
         @BridgeAbi\Pointer: arg_user_data
     d_7a59c388c96be9a91a8a:
-        @BridgeAbi\NativeValue: arg_window
-        @BridgeAbi\NativeValue: arg_property
-        @BridgeAbi\NativeValue: arg_type
+        @BridgeAbi\NativeValue: arg_window arg_property arg_type
         @BridgeAbi\Pointer: arg_value
         return: @BridgeAbi\NativeValue
     d_7aae8c89987beafc3726:
-        @BridgeAbi\NativeValue: arg_hWnd
-        @BridgeAbi\NativeValue: arg_proposed_win_rect
+        @BridgeAbi\NativeValue: arg_hWnd arg_proposed_win_rect
         return: @BridgeAbi\NativeValue
     d_7b0bc8f52d6396a2428f:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_a
-        @BridgeAbi\Pointer: arg_b
+        @BridgeAbi\Pointer: arg_p arg_a arg_b
     d_7b1393d8401c3c309bfe:
         @BridgeAbi\Pointer: arg_p
         return: @BridgeAbi\NativeValue
@@ -1316,11 +1071,9 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_usg
         return: @BridgeAbi\NativeValue
     d_7bda70672470e773c922:
-        @BridgeAbi\Pointer: arg_img
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_img arg_desc
     d_7bec117484ba45db0f87:
-        float: arg_x
-        float: arg_y
+        float: arg_x arg_y
         return: @BridgeAbi\NativeValue
     d_7bf82f18f2a1d099be34:
         @BridgeAbi\NativeValue: arg_future
@@ -1332,11 +1085,8 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\NativeValue: arg_pip_id
         return: @BridgeAbi\NativeValue
     d_7c8311a0d4964f9a5d4d:
-        @BridgeAbi\NativeValue: arg_status
-        @BridgeAbi\NativeValue: arg_device
-        @BridgeAbi\NativeValue: arg_msg
-        @BridgeAbi\Pointer: arg_userdata1
-        @BridgeAbi\Pointer: arg_userdata2
+        @BridgeAbi\NativeValue: arg_status arg_device arg_msg
+        @BridgeAbi\Pointer: arg_userdata1 arg_userdata2
         return: @BridgeAbi\NativeValue
     d_7c8b0cab66109070be59:
         u32: arg_x11_mods
@@ -1353,11 +1103,7 @@ C99SignatureData_graphics_sokol:
     d_7e62ec5580a9559ac912:
         @BridgeAbi\NativeValue: arg_pip_id
     d_7f3f70b37ddeb138a1eb:
-        int: arg_base_element
-        int: arg_num_elements
-        int: arg_num_instances
-        int: arg_base_vertex
-        int: arg_base_instance
+        int: arg_base_element arg_num_elements arg_num_instances arg_base_vertex arg_base_instance
     d_814bdba72ecde3ab0364:
         u32: arg_buf_id
         return: @BridgeAbi\Pointer
@@ -1365,8 +1111,7 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_name
         return: @BridgeAbi\NativeValue
     d_8338ea41a885c98b62ec:
-        int: arg_val
-        int: arg_of
+        int: arg_val arg_of
         return: @BridgeAbi\NativeValue
     d_846f6fe18e56251e2912:
         @BridgeAbi\Pointer: arg_cb
@@ -1380,25 +1125,18 @@ C99SignatureData_graphics_sokol:
         u32: arg_slot_id
         return: @BridgeAbi\NativeValue
     d_85da140655e47d544110:
-        float: arg_x
-        float: arg_y
-        float: arg_z
-        float: arg_w
+        float: arg_x arg_y arg_z arg_w
         return: u32
     d_86887bb5ebb6c9d0b691:
         return: @BridgeAbi\Pointer
     d_86dbf6b4f074e18ed02f:
-        @BridgeAbi\Pointer: arg_src_img
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_src_img arg_desc
         return: @BridgeAbi\NativeValue
     d_87725d6fb075d3e9ebfe:
-        @BridgeAbi\Pointer: arg_fbselect
-        @BridgeAbi\Pointer: arg_desired
-        @BridgeAbi\Pointer: arg_current
+        @BridgeAbi\Pointer: arg_fbselect arg_desired arg_current
         return: @BridgeAbi\NativeValue
     d_87769ec770c9e7b38385:
-        u64: arg_val
-        u64: arg_round_to
+        u64: arg_val arg_round_to
         return: @BridgeAbi\NativeValue
     d_87e47a124e513ee33c60:
         @BridgeAbi\NativeValue: arg_cmp
@@ -1412,10 +1150,7 @@ C99SignatureData_graphics_sokol:
         int: arg_offset
     d_894f1661fded71c158e7:
         @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\NativeValue: arg_VertexCountPerInstance
-        @BridgeAbi\NativeValue: arg_InstanceCount
-        @BridgeAbi\NativeValue: arg_StartVertexLocation
-        @BridgeAbi\NativeValue: arg_StartInstanceLocation
+        @BridgeAbi\NativeValue: arg_VertexCountPerInstance arg_InstanceCount arg_StartVertexLocation arg_StartInstanceLocation
     d_895a239242c330c59fe0:
         @BridgeAbi\Pointer: arg_name
         @BridgeAbi\Callback: arg_wgl_getprocaddress
@@ -1431,8 +1166,7 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\NativeValue: arg_s
         return: @BridgeAbi\NativeValue
     d_89ce9f6bb4db4597192d:
-        int: arg_base_dim
-        int: arg_mip_level
+        int: arg_base_dim arg_mip_level
         return: @BridgeAbi\NativeValue
     d_8a58e86b3523fc2561cb:
         @BridgeAbi\Pointer: arg_p
@@ -1444,8 +1178,7 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_slot
         return: @BridgeAbi\NativeValue
     d_8b6b43142af460a53179:
-        @BridgeAbi\Pointer: arg_ext
-        @BridgeAbi\Pointer: arg_extensions
+        @BridgeAbi\Pointer: arg_ext arg_extensions
         return: @BridgeAbi\NativeValue
     d_8c4f53670ee0eb46fe37:
         int: arg_scan_code
@@ -1478,16 +1211,10 @@ C99SignatureData_graphics_sokol:
         return: @BridgeAbi\NativeValue
     d_91359c5d05d95578dc9b:
         @BridgeAbi\Pointer: arg_cb
-        int: arg_x
-        int: arg_y
-        int: arg_width
-        int: arg_height
+        int: arg_x arg_y arg_width arg_height
         _Bool: arg_origin_top_left
     d_91bb72e713654102c0c7:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pResource
-        @BridgeAbi\Pointer: arg_pDesc
-        @BridgeAbi\Pointer: arg_ppUAVView
+        @BridgeAbi\Pointer: arg_self arg_pResource arg_pDesc arg_ppUAVView
         return: @BridgeAbi\NativeValue
     d_9223b80dcf1357b0deca:
         @BridgeAbi\Pointer: arg_bnd
@@ -1496,32 +1223,24 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\NativeValue: arg_v
         return: @BridgeAbi\NativeValue
     d_928207c4896e555df2c4:
-        float: arg_v
-        float: arg_low
-        float: arg_high
+        float: arg_v arg_low arg_high
         return: float
     d_93cfd43df11b1cfb92c7:
-        @BridgeAbi\NativeValue: arg_cmd_buf
-        @BridgeAbi\NativeValue: arg_queue
+        @BridgeAbi\NativeValue: arg_cmd_buf arg_queue
         return: @BridgeAbi\NativeValue
     d_94900a652202bfaa1400:
         double: arg_external_now
         return: @BridgeAbi\NativeValue
     d_94bf35e83bf7edd3f6ad:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_p arg_desc
     d_94dc653939d85ffb7d3b:
-        u8: arg_x
-        u8: arg_y
-        u8: arg_z
-        u8: arg_w
+        u8: arg_x arg_y arg_z arg_w
         return: u32
     d_95391da66351ea8942d7:
         @BridgeAbi\Pointer: arg_state
     d_9576f582c80da7db70d5:
         @BridgeAbi\NativeValue: arg_type
-        @BridgeAbi\Pointer: arg_touches
-        @BridgeAbi\Pointer: arg_event
+        @BridgeAbi\Pointer: arg_touches arg_event
         return: @BridgeAbi\NativeValue
     d_959c5207857a05ac07c7:
         @BridgeAbi\NativeValue: arg_fmt
@@ -1530,18 +1249,15 @@ C99SignatureData_graphics_sokol:
         u32: arg_pip_id
         return: @BridgeAbi\NativeValue
     d_96f41cc6ceab82587702:
-        @BridgeAbi\Pointer: arg_pip
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_pip arg_desc
         return: @BridgeAbi\NativeValue
     d_9754f9c3d57bb9505940:
-        @BridgeAbi\Pointer: arg_fb
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_fb arg_desc
     d_98017f8f8ff19b099e5e:
         @BridgeAbi\Pointer: arg_listener
         return: @BridgeAbi\NativeValue
     d_985ef1617bbbdf0bf2c4:
-        int: arg_val
-        int: arg_round_to
+        int: arg_val arg_round_to
         return: @BridgeAbi\NativeValue
     d_98d4241fdc17b45b531f:
         @BridgeAbi\Pointer: arg_pool
@@ -1551,14 +1267,12 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\NativeValue: arg_arg2
         return: @BridgeAbi\Pointer
     d_99d26cc6eddd57384df9:
-        @BridgeAbi\Pointer: arg_font_desc
-        @BridgeAbi\Pointer: arg_out_pixels
+        @BridgeAbi\Pointer: arg_font_desc arg_out_pixels
     d_9a8377f1dec7853c2301:
         @BridgeAbi\Pointer: arg_window
         return: @BridgeAbi\NativeValue
     d_9aeaee84d1a7d25a19ed:
-        @BridgeAbi\Pointer: arg_src
-        @BridgeAbi\Pointer: arg_dst
+        @BridgeAbi\Pointer: arg_src arg_dst
         int: arg_dst_num_bytes
         return: @BridgeAbi\NativeValue
     d_9b3977d94397f8c59a37:
@@ -1568,15 +1282,11 @@ C99SignatureData_graphics_sokol:
         u8: arg_btn_mask
         return: @BridgeAbi\NativeValue
     d_9c875f1c33709464172f:
-        @BridgeAbi\NativeValue: arg_type
-        @BridgeAbi\NativeValue: arg_btn
+        @BridgeAbi\NativeValue: arg_type arg_btn
         u32: arg_mods
         return: @BridgeAbi\NativeValue
     d_9c8d099f9359318ad2b6:
-        int: arg_x
-        int: arg_y
-        int: arg_width
-        int: arg_height
+        int: arg_x arg_y arg_width arg_height
         _Bool: arg_origin_top_left
         return: @BridgeAbi\NativeValue
     d_9cc06a514927f9631830:
@@ -1593,15 +1303,13 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_atts_ptrs
         return: @BridgeAbi\NativeValue
     d_9fb9eae8383bd198ad00:
-        @BridgeAbi\Pointer: arg_img
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_img arg_desc
         return: @BridgeAbi\NativeValue
     d_a072143faf3944087133:
         size_t: arg_sokol_bindslot
         return: @BridgeAbi\NativeValue
     d_a10511a6997da2ebea80:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pStats
+        @BridgeAbi\Pointer: arg_self arg_pStats
         return: @BridgeAbi\NativeValue
     d_a115b1df9ddd5516c774:
         @BridgeAbi\Pointer: arg_shbuf
@@ -1611,30 +1319,24 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\NativeValue: arg_cursor
         return: @BridgeAbi\NativeValue
     d_a1bf296c5a0a110ca4f6:
-        @BridgeAbi\Pointer: arg_img
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_img arg_desc
         _Bool: arg_first_time_in_frame
     d_a1fae1c2669ba747ffc4:
-        u32: arg_sides
-        u32: arg_rings
+        u32: arg_sides arg_rings
         return: u32
     d_a246d4b50e5a0422e214:
         @BridgeAbi\NativeValue: arg_smp_id
-        @BridgeAbi\Pointer: arg_desc
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_desc arg_user_data
     d_a252ff9a413e23b5eccd:
         @BridgeAbi\NativeValue: arg_arg
         return: @BridgeAbi\NativeValue
     d_a2d5ba2f8afd896cdba3:
         i8: arg_gl_tex_slot
-        unsigned: arg_target
-        unsigned: arg_texture
-        unsigned: arg_sampler
+        unsigned: arg_target arg_texture arg_sampler
         return: @BridgeAbi\NativeValue
     d_a3d0bc4d18f937e282d8:
         int: arg_emsc_type
-        @BridgeAbi\Pointer: arg_reserved
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_reserved arg_user_data
         return: @BridgeAbi\NativeValue
     d_a427dc6105b14e0f400c:
         _Bool: arg_enable
@@ -1645,12 +1347,9 @@ C99SignatureData_graphics_sokol:
     d_a523253a87b14bae89be:
         @BridgeAbi\Pointer: arg_self
         @BridgeAbi\NativeValue: arg_NumViews
-        @BridgeAbi\Pointer: arg_ppRenderTargetViews
-        @BridgeAbi\Pointer: arg_pDepthStencilView
-        @BridgeAbi\NativeValue: arg_UAVStartSlot
-        @BridgeAbi\NativeValue: arg_NumUAVs
-        @BridgeAbi\Pointer: arg_ppUnorderedAccessViews
-        @BridgeAbi\Pointer: arg_pUAVInitialCounts
+        @BridgeAbi\Pointer: arg_ppRenderTargetViews arg_pDepthStencilView
+        @BridgeAbi\NativeValue: arg_UAVStartSlot arg_NumUAVs
+        @BridgeAbi\Pointer: arg_ppUnorderedAccessViews arg_pUAVInitialCounts
     d_a5642f51411e5942bb52:
         @BridgeAbi\Pointer: arg_self
         @BridgeAbi\NativeValue: arg_Format
@@ -1658,29 +1357,20 @@ C99SignatureData_graphics_sokol:
         return: @BridgeAbi\NativeValue
     d_a610bd21f52fba870743:
         @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\NativeValue: arg_StartSlot
-        @BridgeAbi\NativeValue: arg_NumBuffers
-        @BridgeAbi\Pointer: arg_ppVertexBuffers
-        @BridgeAbi\Pointer: arg_pStrides
-        @BridgeAbi\Pointer: arg_pOffsets
+        @BridgeAbi\NativeValue: arg_StartSlot arg_NumBuffers
+        @BridgeAbi\Pointer: arg_ppVertexBuffers arg_pStrides arg_pOffsets
     d_a630a5590ca8f464c32a:
         @BridgeAbi\NativeValue: arg_fbconfig
         int: arg_attrib
         return: @BridgeAbi\NativeValue
     d_a63d3c9d634ffe2a3190:
-        int: arg_x
-        int: arg_y
-        int: arg_w
-        int: arg_h
-        int: arg_clip_width
-        int: arg_clip_height
+        int: arg_x arg_y arg_w arg_h arg_clip_width arg_clip_height
         return: @BridgeAbi\NativeValue
     d_a65425cda354e3836ce6:
         int: arg_slot_index
         return: @BridgeAbi\NativeValue
     d_a78913c8d417d75f918e:
-        @BridgeAbi\Pointer: arg_activity
-        @BridgeAbi\Pointer: arg_saved_state
+        @BridgeAbi\Pointer: arg_activity arg_saved_state
         size_t: arg_saved_state_size
         return: @BridgeAbi\NativeValue
     d_a81e6904c685fdb5f4c3:
@@ -1691,12 +1381,9 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_desc
         return: @BridgeAbi\NativeValue
     d_aa88c9fc444569dd79a1:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pRasterizerState
+        @BridgeAbi\Pointer: arg_self arg_pRasterizerState
     d_aa9fc34766512d208c69:
-        @BridgeAbi\NativeValue: arg_min_f
-        @BridgeAbi\NativeValue: arg_mag_f
-        @BridgeAbi\NativeValue: arg_mipmap_f
+        @BridgeAbi\NativeValue: arg_min_f arg_mag_f arg_mipmap_f
         _Bool: arg_comparison
         u32: arg_max_anisotropy
         return: @BridgeAbi\NativeValue
@@ -1704,27 +1391,22 @@ C99SignatureData_graphics_sokol:
         u32: arg_cb_id
         return: @BridgeAbi\Pointer
     d_ab0cb7b7ee3b067550b7:
-        @BridgeAbi\Pointer: arg_item
-        @BridgeAbi\Pointer: arg_slot
-        int: arg_active_slot
-        int: arg_offset
+        @BridgeAbi\Pointer: arg_item arg_slot
+        int: arg_active_slot arg_offset
         return: @BridgeAbi\NativeValue
     d_ab4b0dd5deae565ef08a:
         @BridgeAbi\Pointer: arg_tag
-        u32: arg_log_level
-        u32: arg_log_item_id
+        u32: arg_log_level arg_log_item_id
         @BridgeAbi\Pointer: arg_message_or_null
         u32: arg_line_nr
-        @BridgeAbi\Pointer: arg_filename_or_null
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_filename_or_null arg_user_data
     d_abadcaaa0c1c94a22353:
         @BridgeAbi\NativeValue: arg_type
         int: arg_vk
         _Bool: arg_repeat
         return: @BridgeAbi\NativeValue
     d_abe3b55bd64e020d89b9:
-        @BridgeAbi\Pointer: arg_desc
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_desc arg_user_data
     d_ac199d60cc107843f896:
         _Bool: arg_shown
         return: @BridgeAbi\NativeValue
@@ -1734,30 +1416,21 @@ C99SignatureData_graphics_sokol:
     d_ac66350e0b12a8646858:
         @BridgeAbi\Pointer: arg_surf
         @BridgeAbi\NativeValue: arg_format
-        u32: arg_width
-        u32: arg_height
-        @BridgeAbi\NativeValue: arg_sample_count_flags
-        @BridgeAbi\NativeValue: arg_usage
-        @BridgeAbi\NativeValue: arg_aspect_mask
-        @BridgeAbi\Pointer: arg_image_debug_label
-        @BridgeAbi\Pointer: arg_view_debug_label
+        u32: arg_width arg_height
+        @BridgeAbi\NativeValue: arg_sample_count_flags arg_usage arg_aspect_mask
+        @BridgeAbi\Pointer: arg_image_debug_label arg_view_debug_label
         return: @BridgeAbi\NativeValue
     d_ac77133896fcf0756b53:
-        @BridgeAbi\Pointer: arg_pass
-        @BridgeAbi\Pointer: arg_atts
+        @BridgeAbi\Pointer: arg_pass arg_atts
     d_ad197c0ed373a612366a:
         @BridgeAbi\NativeValue: arg_shd_id
-        @BridgeAbi\Pointer: arg_desc
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_desc arg_user_data
     d_ade3e1542d75f524878a:
-        @BridgeAbi\Pointer: arg_visual
-        @BridgeAbi\Pointer: arg_depth
+        @BridgeAbi\Pointer: arg_visual arg_depth
         return: @BridgeAbi\NativeValue
     d_ae1c9f7472e5219618ce:
         @BridgeAbi\Pointer: arg_state
-        u16: arg_i0
-        u16: arg_i1
-        u16: arg_i2
+        u16: arg_i0 arg_i1 arg_i2
     d_ae1cd42a8cea6589404a:
         u32: arg_x
         @BridgeAbi\Pointer: arg_buf
@@ -1767,15 +1440,11 @@ C99SignatureData_graphics_sokol:
         size_t: arg_size
         return: @BridgeAbi\NativeValue
     d_af0c5e78e9e3327e54b5:
-        @BridgeAbi\NativeValue: arg_mip_slice
-        @BridgeAbi\NativeValue: arg_array_slice
-        @BridgeAbi\NativeValue: arg_mip_levels
+        @BridgeAbi\NativeValue: arg_mip_slice arg_array_slice arg_mip_levels
         return: @BridgeAbi\NativeValue
     d_af24170272ece4ead160:
         @BridgeAbi\Pointer: arg_state
-        @BridgeAbi\NativeValue: arg_pos
-        @BridgeAbi\NativeValue: arg_norm
-        @BridgeAbi\NativeValue: arg_uv
+        @BridgeAbi\NativeValue: arg_pos arg_norm arg_uv
         u32: arg_color
     d_af9e7af97e4e994492a3:
         @BridgeAbi\NativeValue: arg_keysym
@@ -1784,24 +1453,18 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_state
         return: u16
     d_b01b31a3bcf1a2520d9a:
-        @BridgeAbi\NativeValue: arg_message_severity
-        @BridgeAbi\NativeValue: arg_message_types
-        @BridgeAbi\Pointer: arg_cb_data
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\NativeValue: arg_message_severity arg_message_types
+        @BridgeAbi\Pointer: arg_cb_data arg_user_data
         return: @BridgeAbi\NativeValue
     d_b0e8ae16fe5091a1b38e:
         @BridgeAbi\Pointer: arg_img
         unsigned: arg_tgt
-        int: arg_mip_index
-        int: arg_w
-        int: arg_h
-        int: arg_depth
+        int: arg_mip_index arg_w arg_h arg_depth
         @BridgeAbi\Pointer: arg_data_ptr
         int: arg_data_size
         return: @BridgeAbi\NativeValue
     d_b101dc05f1d17e89199d:
-        int: arg_pixel_format
-        int: arg_attrib
+        int: arg_pixel_format arg_attrib
         return: @BridgeAbi\NativeValue
     d_b1c5e4a08276e491ec18:
         u32: arg_image_index
@@ -1812,8 +1475,7 @@ C99SignatureData_graphics_sokol:
         return: @BridgeAbi\NativeValue
     d_b2c4a6ad17bdd7585748:
         @BridgeAbi\NativeValue: arg_pip_id
-        @BridgeAbi\Pointer: arg_in_desc
-        @BridgeAbi\Pointer: arg_ctx_desc
+        @BridgeAbi\Pointer: arg_in_desc arg_ctx_desc
     d_b2f60f930460882112f9:
         @BridgeAbi\NativeValue: arg_ctx_id
         @BridgeAbi\Pointer: arg_in_desc
@@ -1828,8 +1490,7 @@ C99SignatureData_graphics_sokol:
     d_b7a4e388bf8296a6dd52:
         @BridgeAbi\Pointer: arg_img
         @BridgeAbi\NativeValue: arg_vk_buf
-        @BridgeAbi\Pointer: arg_region
-        @BridgeAbi\Pointer: arg_copy_info
+        @BridgeAbi\Pointer: arg_region arg_copy_info
         return: @BridgeAbi\NativeValue
     d_b7af20e6156929d0fd54:
         @BridgeAbi\NativeValue: arg_obj_type
@@ -1838,30 +1499,20 @@ C99SignatureData_graphics_sokol:
         return: @BridgeAbi\NativeValue
     d_b7dcdff7ba7897c65c1b:
         @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\NativeValue: arg_BufferCount
-        @BridgeAbi\NativeValue: arg_Width
-        @BridgeAbi\NativeValue: arg_Height
-        @BridgeAbi\NativeValue: arg_NewFormat
-        @BridgeAbi\NativeValue: arg_SwapChainFlags
+        @BridgeAbi\NativeValue: arg_BufferCount arg_Width arg_Height arg_NewFormat arg_SwapChainFlags
         return: @BridgeAbi\NativeValue
     d_b9a0157a53364652006a:
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_m
+        @BridgeAbi\Pointer: arg_dst arg_m
     d_ba4c29c5c13953b62f24:
         @BridgeAbi\Pointer: arg_ctx
         int: arg_layer_id
     d_ba8dea348d449ce74b2f:
-        @BridgeAbi\Pointer: arg_shd
-        @BridgeAbi\Pointer: arg_bnd
-        @BridgeAbi\Pointer: arg_atts
+        @BridgeAbi\Pointer: arg_shd arg_bnd arg_atts
         return: @BridgeAbi\NativeValue
     d_bb5bb1b3a77487eecdeb: ()
     d_bc33d461c54dc87c39f7:
-        @BridgeAbi\NativeValue: arg_status
-        @BridgeAbi\NativeValue: arg_adapter
-        @BridgeAbi\NativeValue: arg_msg
-        @BridgeAbi\Pointer: arg_userdata1
-        @BridgeAbi\Pointer: arg_userdata2
+        @BridgeAbi\NativeValue: arg_status arg_adapter arg_msg
+        @BridgeAbi\Pointer: arg_userdata1 arg_userdata2
         return: @BridgeAbi\NativeValue
     d_bc4e6329374234023feb:
         @BridgeAbi\Pointer: arg_rb
@@ -1880,9 +1531,7 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_ctx
         return: @BridgeAbi\NativeValue
     d_bf05c7e3d9f815dec678:
-        @BridgeAbi\Pointer: arg_src_buf
-        @BridgeAbi\Pointer: arg_dst_buf
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_src_buf arg_dst_buf arg_desc
     d_bf647084801a174a64fa:
         @BridgeAbi\NativeValue: arg_type
         int: arg_array_count
@@ -1892,8 +1541,7 @@ C99SignatureData_graphics_sokol:
         _Bool: arg_wants_srgb
         return: @BridgeAbi\NativeValue
     d_c113f9559df8332a798d:
-        @BridgeAbi\Pointer: arg_desc
-        @BridgeAbi\Pointer: arg_ctx_desc
+        @BridgeAbi\Pointer: arg_desc arg_ctx_desc
         return: @BridgeAbi\NativeValue
     d_c1db058cf2a5608e2739:
         @BridgeAbi\Pointer: arg_ptr
@@ -1905,16 +1553,14 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_event
         return: @BridgeAbi\NativeValue
     d_c326ab8c4b4a5f48436e:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pAdapter
+        @BridgeAbi\Pointer: arg_self arg_pAdapter
         return: @BridgeAbi\NativeValue
     d_c35c1d217cac9d2711ea:
         u64: arg_hash
         u32: arg_bg_id
         return: @BridgeAbi\NativeValue
     d_c46e9eab9423acd7815d:
-        @BridgeAbi\Pointer: arg_pool
-        @BridgeAbi\Pointer: arg_slot
+        @BridgeAbi\Pointer: arg_pool arg_slot
         int: arg_slot_index
         return: u32
     d_c4f7cddf1acc71f8dff8:
@@ -1939,16 +1585,13 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\NativeValue: arg_op
         return: @BridgeAbi\NativeValue
     d_c7937d7677bddbe99fb2:
-        int: arg_num_groups_x
-        int: arg_num_groups_y
-        int: arg_num_groups_z
+        int: arg_num_groups_x arg_num_groups_y arg_num_groups_z
         @BridgeAbi\Pointer: arg_user_data
     d_c896135e1e3e5738de39:
         @BridgeAbi\Pointer: arg_src
         return: @BridgeAbi\NativeValue
     d_c89b5ae9f03c01516404:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pResource
+        @BridgeAbi\Pointer: arg_self arg_pResource
         @BridgeAbi\NativeValue: arg_Subresource
     d_c945511cbce57144f17c:
         size_t: arg_count
@@ -1961,64 +1604,42 @@ C99SignatureData_graphics_sokol:
         return: @BridgeAbi\NativeValue
     d_ca8b22d1e8acf89dcd82:
         @BridgeAbi\NativeValue: arg_fmt
-        int: arg_width
-        int: arg_row_align
+        int: arg_width arg_row_align
         return: @BridgeAbi\NativeValue
     d_cb5be23a58229f98fd42:
         u32: arg_ctx_id
         return: @BridgeAbi\NativeValue
     d_cc9bd0456bbcf4df95ad:
         @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\NativeValue: arg_ThreadGroupCountX
-        @BridgeAbi\NativeValue: arg_ThreadGroupCountY
-        @BridgeAbi\NativeValue: arg_ThreadGroupCountZ
+        @BridgeAbi\NativeValue: arg_ThreadGroupCountX arg_ThreadGroupCountY arg_ThreadGroupCountZ
     d_cd252c63a52b6be3c117:
-        u32: arg_val
-        u32: arg_round_to
+        u32: arg_val arg_round_to
         return: @BridgeAbi\NativeValue
     d_cdac1936c6234aa8bf86:
         float: arg_v
         return: float
     d_cea1f296c5043a931be8:
-        @BridgeAbi\Pointer: arg_shbuf
-        @BridgeAbi\Pointer: arg_src_ptr
+        @BridgeAbi\Pointer: arg_shbuf arg_src_ptr
         u32: arg_num_bytes
         return: @BridgeAbi\NativeValue
     d_cf2db5ab5dcce610d579:
         @BridgeAbi\NativeValue: arg_cursor
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_theme
+        @BridgeAbi\Pointer: arg_name arg_theme
         int: arg_size
         u32: arg_fallback_native
         return: @BridgeAbi\NativeValue
     d_cf577b39f067ed2b74c0:
-        @BridgeAbi\Pointer: arg_buf
-        @BridgeAbi\Pointer: arg_src_data
-        size_t: arg_src_offset
-        size_t: arg_dst_offset
-        size_t: arg_copy_size
+        @BridgeAbi\Pointer: arg_buf arg_src_data
+        size_t: arg_src_offset arg_dst_offset arg_copy_size
         _Bool: arg_initial_wait
         return: @BridgeAbi\NativeValue
     d_cf63ad5752f173684aaf:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pDevice
-        @BridgeAbi\Pointer: arg_pDesc
-        @BridgeAbi\Pointer: arg_ppSwapChain
+        @BridgeAbi\Pointer: arg_self arg_pDevice arg_pDesc arg_ppSwapChain
         return: @BridgeAbi\NativeValue
     d_cfb527ad1e8fe2308c80:
-        @BridgeAbi\Pointer: arg_img
-        @BridgeAbi\Pointer: arg_src_ptr
-        size_t: arg_src_size
-        size_t: arg_src_offset
-        int: arg_src_bytes_per_row
-        int: arg_src_bytes_per_slice
-        int: arg_mip_level
-        int: arg_x
-        int: arg_y
-        int: arg_slice
-        int: arg_width
-        int: arg_height
-        int: arg_num_slices
+        @BridgeAbi\Pointer: arg_img arg_src_ptr
+        size_t: arg_src_size arg_src_offset
+        int: arg_src_bytes_per_row arg_src_bytes_per_slice arg_mip_level arg_x arg_y arg_slice arg_width arg_height arg_num_slices
         return: @BridgeAbi\NativeValue
     d_cff24b934584ed6b323b:
         @BridgeAbi\Pointer: arg_atts
@@ -2033,16 +1654,13 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\NativeValue: arg_res
         return: @BridgeAbi\NativeValue
     d_d085c58ea42fc3355721:
-        @BridgeAbi\NativeValue: arg_min_f
-        @BridgeAbi\NativeValue: arg_mipmap_f
+        @BridgeAbi\NativeValue: arg_min_f arg_mipmap_f
         return: @BridgeAbi\NativeValue
     d_d110af1a30a5f039ae5c:
         u32: arg_tiles
         return: u32
     d_d1ada4bc5453e193fc94:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pVertexShader
-        @BridgeAbi\Pointer: arg_ppClassInstances
+        @BridgeAbi\Pointer: arg_self arg_pVertexShader arg_ppClassInstances
         @BridgeAbi\NativeValue: arg_NumClassInstances
     d_d206d1a64923c57cb709:
         @BridgeAbi\Pointer: arg_ptr
@@ -2062,52 +1680,35 @@ C99SignatureData_graphics_sokol:
         return: @BridgeAbi\NativeValue
     d_d33bff8f5a8b024c529b:
         @BridgeAbi\Pointer: arg_dev
-        @BridgeAbi\NativeValue: arg_err_type
-        @BridgeAbi\NativeValue: arg_msg
-        @BridgeAbi\Pointer: arg_ud1
-        @BridgeAbi\Pointer: arg_ud2
+        @BridgeAbi\NativeValue: arg_err_type arg_msg
+        @BridgeAbi\Pointer: arg_ud1 arg_ud2
         return: @BridgeAbi\NativeValue
     d_d364cd44a265f77c56a3:
         @BridgeAbi\NativeValue: arg_smp_id
         @BridgeAbi\Pointer: arg_user_data
     d_d39e0c11a1be07bf7b22:
         @BridgeAbi\Pointer: arg_dst
-        float: arg_eye_x
-        float: arg_eye_y
-        float: arg_eye_z
-        float: arg_center_x
-        float: arg_center_y
-        float: arg_center_z
-        float: arg_up_x
-        float: arg_up_y
-        float: arg_up_z
+        float: arg_eye_x arg_eye_y arg_eye_z arg_center_x arg_center_y arg_center_z arg_up_x arg_up_y arg_up_z
     d_d433cd28d3c310e9f45e:
         @BridgeAbi\NativeValue: arg_pip_id
-        @BridgeAbi\Pointer: arg_desc
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_desc arg_user_data
     d_d49fb80f3c0d049d8f08:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pInputLayout
+        @BridgeAbi\Pointer: arg_self arg_pInputLayout
     d_d4ecbe5d8578871756e2:
-        @BridgeAbi\Pointer: arg_cb
-        @BridgeAbi\Pointer: arg_ptr
+        @BridgeAbi\Pointer: arg_cb arg_ptr
         size_t: arg_size
     d_d529ad59da907f9509c6:
         @BridgeAbi\Pointer: arg_ptr
         size_t: arg_size
     d_d5a347cd5ce08f127fbd:
-        int: arg_base_element
-        int: arg_num_elements
-        int: arg_num_instances
+        int: arg_base_element arg_num_elements arg_num_instances
         return: @BridgeAbi\NativeValue
     d_d5b596c4d9470329e825:
         @BridgeAbi\NativeValue: arg_ctx_id
         return: _Bool
     d_d62a24042c5c688344aa:
-        int: arg_pixel_format
-        int: arg_num_attribs
-        @BridgeAbi\Pointer: arg_attribs
-        @BridgeAbi\Pointer: arg_results
+        int: arg_pixel_format arg_num_attribs
+        @BridgeAbi\Pointer: arg_attribs arg_results
         return: @BridgeAbi\NativeValue
     d_d63b24b9ed4271253303:
         _Bool: arg_force
@@ -2128,31 +1729,24 @@ C99SignatureData_graphics_sokol:
         _Bool: arg_is_compute_pass
         return: @BridgeAbi\NativeValue
     d_d7157df104f3a0d7735c:
-        @BridgeAbi\Pointer: arg_sref0
-        @BridgeAbi\Pointer: arg_sref1
+        @BridgeAbi\Pointer: arg_sref0 arg_sref1
         return: @BridgeAbi\NativeValue
     d_d7368f0aa49c41646cdd:
         @BridgeAbi\Pointer: arg_bindings
         return: @BridgeAbi\NativeValue
     d_d744414d64ea5156dd40:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pDstResource
+        @BridgeAbi\Pointer: arg_self arg_pDstResource
         @BridgeAbi\NativeValue: arg_DstSubresource
-        @BridgeAbi\Pointer: arg_pDstBox
-        @BridgeAbi\Pointer: arg_pSrcData
-        @BridgeAbi\NativeValue: arg_SrcRowPitch
-        @BridgeAbi\NativeValue: arg_SrcDepthPitch
+        @BridgeAbi\Pointer: arg_pDstBox arg_pSrcData
+        @BridgeAbi\NativeValue: arg_SrcRowPitch arg_SrcDepthPitch
     d_d771324b2165d549d1e5:
         @BridgeAbi\Pointer: arg_pfi
         return: @BridgeAbi\NativeValue
     d_d7d8e5077d21d9e1ebca:
-        @BridgeAbi\Pointer: arg_src_buf
-        @BridgeAbi\Pointer: arg_dst_buf
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_src_buf arg_dst_buf arg_desc
         return: @BridgeAbi\NativeValue
     d_d7fbb119ff82365d9f85:
-        @BridgeAbi\Pointer: arg_cb
-        @BridgeAbi\Pointer: arg_bindings
+        @BridgeAbi\Pointer: arg_cb arg_bindings
     d_d83969a9efb3444edb77:
         @BridgeAbi\Pointer: arg_new_listener
         return: @BridgeAbi\NativeValue
@@ -2166,10 +1760,8 @@ C99SignatureData_graphics_sokol:
         return: @BridgeAbi\NativeValue
     d_da2f34380a96b866e1bb:
         @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\NativeValue: arg_StartSlot
-        @BridgeAbi\NativeValue: arg_NumUAVs
-        @BridgeAbi\Pointer: arg_ppUnorderedAccessViews
-        @BridgeAbi\Pointer: arg_pUAVInitialCounts
+        @BridgeAbi\NativeValue: arg_StartSlot arg_NumUAVs
+        @BridgeAbi\Pointer: arg_ppUnorderedAccessViews arg_pUAVInitialCounts
     d_da3cd8ab0ef0e9f5c8e0:
         int: arg_index
         return: @BridgeAbi\Pointer
@@ -2178,63 +1770,42 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_presses
         return: @BridgeAbi\NativeValue
     d_db4b909961ad4c2f5552:
-        @BridgeAbi\Pointer: arg_img
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_img arg_desc
         _Bool: arg_first_time_in_frame
         return: @BridgeAbi\NativeValue
     d_db543a45d7dcf5d6de62:
-        @BridgeAbi\NativeArray: arg_v1
-        @BridgeAbi\NativeArray: arg_v2
-        @BridgeAbi\NativeArray: arg_res
+        @BridgeAbi\NativeArray: arg_v1 arg_v2 arg_res
     d_db668398bc03aec01033:
         @BridgeAbi\Pointer: arg_ext
         return: @BridgeAbi\NativeValue
     d_db9782722dbe3d12c037:
         @BridgeAbi\NativeArray: arg_image_descs
-        int: arg_num_images
-        int: arg_width
-        int: arg_height
+        int: arg_num_images arg_width arg_height
         return: @BridgeAbi\NativeValue
     d_dc2c9d561404bdd39a5b:
         @BridgeAbi\Pointer: arg_atts
     d_dc998553cf069e559c78:
         @BridgeAbi\NativeValue: arg_view_id
-        @BridgeAbi\Pointer: arg_desc
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_desc arg_user_data
     d_dddb67886553735284cd:
-        @BridgeAbi\Pointer: arg_info
-        @BridgeAbi\Pointer: arg_action
+        @BridgeAbi\Pointer: arg_info arg_action
         @BridgeAbi\NativeValue: arg_ds_view
         return: @BridgeAbi\NativeValue
     d_de2bb1accc17ce292806:
-        @BridgeAbi\Pointer: arg_cmn
-        @BridgeAbi\Pointer: arg_desc
-        @BridgeAbi\Pointer: arg_shd
+        @BridgeAbi\Pointer: arg_cmn arg_desc arg_shd
         return: @BridgeAbi\NativeValue
     d_dec3762a4007653b530f:
         @BridgeAbi\Pointer: arg_pool
         int: arg_num
         return: @BridgeAbi\NativeValue
     d_df00b8c23b6fe3aba49c:
-        @BridgeAbi\Pointer: arg_img
-        @BridgeAbi\Pointer: arg_d3d11_res
-        @BridgeAbi\Pointer: arg_src_ptr
-        size_t: arg_src_size
-        size_t: arg_src_offset
-        int: arg_src_bytes_per_row
-        int: arg_src_bytes_per_slice
-        int: arg_mip_level
-        int: arg_x
-        int: arg_y
-        int: arg_slice
-        int: arg_width
-        int: arg_height
-        int: arg_num_slices
+        @BridgeAbi\Pointer: arg_img arg_d3d11_res arg_src_ptr
+        size_t: arg_src_size arg_src_offset
+        int: arg_src_bytes_per_row arg_src_bytes_per_slice arg_mip_level arg_x arg_y arg_slice arg_width arg_height arg_num_slices
         return: @BridgeAbi\NativeValue
     d_df1bf5d9e4d650ba6aa4:
         @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\NativeValue: arg_StartSlot
-        @BridgeAbi\NativeValue: arg_NumSamplers
+        @BridgeAbi\NativeValue: arg_StartSlot arg_NumSamplers
         @BridgeAbi\Pointer: arg_ppSamplers
     d_df4cddb6916dcab79b1d:
         _Bool: arg_fullscreen
@@ -2245,45 +1816,34 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_data
         return: @BridgeAbi\NativeValue
     d_df7fe30241edc02ceb9e:
-        int: arg_width
-        int: arg_height
+        int: arg_width arg_height
         return: @BridgeAbi\NativeValue
     d_e04961827667363bf192:
-        @BridgeAbi\Pointer: arg_sref
-        @BridgeAbi\Pointer: arg_slot
+        @BridgeAbi\Pointer: arg_sref arg_slot
         return: @BridgeAbi\NativeValue
     d_e191d7cc1c0d21de2198:
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_src
+        @BridgeAbi\Pointer: arg_dst arg_src
     d_e2628e653ea93dd5efe0:
         @BridgeAbi\Pointer: arg_userdata
     d_e2a668df70739e0d380f:
-        @BridgeAbi\Pointer: arg_ptr
-        @BridgeAbi\Pointer: arg_out_cmd
+        @BridgeAbi\Pointer: arg_ptr arg_out_cmd
         return: @BridgeAbi\Pointer
     d_e2c9649dad6d32a93ad9:
         @BridgeAbi\Pointer: arg_state
-        u32: arg_num_vertices
-        u32: arg_num_indices
+        u32: arg_num_vertices arg_num_indices
         return: _Bool
     d_e2e1fa748ab0b615710b:
         @BridgeAbi\Pointer: arg_buf
         return: @BridgeAbi\NativeValue
     d_e3f1704cf2a640ccd605:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pRasterizerDesc
-        @BridgeAbi\Pointer: arg_ppRasterizerState
+        @BridgeAbi\Pointer: arg_self arg_pRasterizerDesc arg_ppRasterizerState
         return: @BridgeAbi\NativeValue
     d_e3f6a61610d8f689a4e6:
         _Bool: arg_called_from_resize
         return: @BridgeAbi\NativeValue
     d_e46ea4611a7176d25908:
         @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\NativeValue: arg_IndexCountPerInstance
-        @BridgeAbi\NativeValue: arg_InstanceCount
-        @BridgeAbi\NativeValue: arg_StartIndexLocation
-        @BridgeAbi\NativeValue: arg_BaseVertexLocation
-        @BridgeAbi\NativeValue: arg_StartInstanceLocation
+        @BridgeAbi\NativeValue: arg_IndexCountPerInstance arg_InstanceCount arg_StartIndexLocation arg_BaseVertexLocation arg_StartInstanceLocation
     d_e4c0a1bcf12e0192a8f0:
         @BridgeAbi\Pointer: arg_src
         size_t: arg_src_len
@@ -2291,13 +1851,11 @@ C99SignatureData_graphics_sokol:
         size_t: arg_dst_buf_len
         return: @BridgeAbi\NativeValue
     d_e4ce7622a42939a6f9a5:
-        u64: arg_val
-        u64: arg_of
+        u64: arg_val arg_of
         return: @BridgeAbi\NativeValue
     d_e54d147aa8016bfcf043:
         @BridgeAbi\NativeValue: arg_log_item
-        u32: arg_log_level
-        u32: arg_line_nr
+        u32: arg_log_level arg_line_nr
     d_e5607483d95bc6762670:
         @BridgeAbi\Pointer: arg_fb
         return: _Bool
@@ -2305,16 +1863,13 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_usage
         return: @BridgeAbi\NativeValue
     d_e6d463f108dfd72cd4be:
-        @BridgeAbi\Pointer: arg_key
-        @BridgeAbi\Pointer: arg_bnd
+        @BridgeAbi\Pointer: arg_key arg_bnd
         return: @BridgeAbi\NativeValue
     d_e74799e42d4b63abe491:
         size_t: arg_size
         return: @BridgeAbi\Pointer
     d_e7ff29eb3dcc01b51043:
-        int: arg_base_element
-        int: arg_num_elements
-        int: arg_num_instances
+        int: arg_base_element arg_num_elements arg_num_instances
         @BridgeAbi\Pointer: arg_user_data
     d_e8039782344783a06a9e:
         @BridgeAbi\NativeValue: arg_ctx_id
@@ -2332,37 +1887,26 @@ C99SignatureData_graphics_sokol:
         _Bool: arg_has_colorbuffer_half_float
         return: @BridgeAbi\NativeValue
     d_e9372e8893d9f6990a72:
-        int: arg_x
-        int: arg_y
+        int: arg_x arg_y
         _Bool: arg_clear_dxdy
         return: @BridgeAbi\NativeValue
     d_ea1f3ddfa4b4fd29f36d:
-        int: arg_num_groups_x
-        int: arg_num_groups_y
-        int: arg_num_groups_z
+        int: arg_num_groups_x arg_num_groups_y arg_num_groups_z
     d_eb534d11c749117a0ee1:
         @BridgeAbi\NativeValue: arg_cm
         return: @BridgeAbi\NativeValue
     d_ebb7fd68bcc4c6aec0f2:
-        @BridgeAbi\Pointer: arg_k0
-        @BridgeAbi\Pointer: arg_k1
+        @BridgeAbi\Pointer: arg_k0 arg_k1
         return: @BridgeAbi\NativeValue
     d_ebde42e1ab53087633ce:
         int: arg_f
         return: @BridgeAbi\NativeValue
     d_ec033e43bdbdead21beb:
         @BridgeAbi\Pointer: arg_ctx
-        float: arg_x
-        float: arg_y
-        float: arg_z
-        float: arg_u
-        float: arg_v
+        float: arg_x arg_y arg_z arg_u arg_v
         u32: arg_rgba
     d_ec341705d1455bf49e74:
-        int: arg_x
-        int: arg_y
-        int: arg_w
-        int: arg_h
+        int: arg_x arg_y arg_w arg_h
         _Bool: arg_origin_top_left
     d_ec59c6979372c1c160b5:
         @BridgeAbi\NativeValue: arg_type
@@ -2375,10 +1919,7 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\NativeValue: arg_m
         return: @BridgeAbi\NativeValue
     d_ed017d99666861b0d37e:
-        @BridgeAbi\NativeValue: arg_hInstance
-        @BridgeAbi\NativeValue: arg_hPrevInstance
-        @BridgeAbi\NativeValue: arg_lpCmdLine
-        @BridgeAbi\NativeValue: arg_nCmdShow
+        @BridgeAbi\NativeValue: arg_hInstance arg_hPrevInstance arg_lpCmdLine arg_nCmdShow
         return: @BridgeAbi\NativeValue
     d_ee1e304d322381648558:
         u32: arg_img_id
@@ -2388,27 +1929,18 @@ C99SignatureData_graphics_sokol:
         return: @BridgeAbi\NativeValue
     d_eefa3f7eb8cf3424be92:
         @BridgeAbi\Pointer: arg_cb
-        int: arg_num_groups_x
-        int: arg_num_groups_y
-        int: arg_num_groups_z
+        int: arg_num_groups_x arg_num_groups_y arg_num_groups_z
     d_efd29322f457c7bbfdcb:
         @BridgeAbi\NativeValue: arg_lParam
         return: @BridgeAbi\NativeValue
     d_f0dd93b9141e1248e725:
-        @BridgeAbi\Pointer: arg_cmn
-        @BridgeAbi\Pointer: arg_desc
-        @BridgeAbi\Pointer: arg_buf
+        @BridgeAbi\Pointer: arg_cmn arg_desc arg_buf
         return: @BridgeAbi\NativeValue
     d_f0df1019580d81fe5b7a:
-        u8: arg_r
-        u8: arg_g
-        u8: arg_b
-        u8: arg_a
+        u8: arg_r arg_g arg_b arg_a
         return: u32
     d_f1070526d7a1e2a725cb:
-        int: arg_num_groups_x
-        int: arg_num_groups_y
-        int: arg_num_groups_z
+        int: arg_num_groups_x arg_num_groups_y arg_num_groups_z
         return: @BridgeAbi\NativeValue
     d_f108ffe40e4b1d3b742d:
         @BridgeAbi\Pointer: arg_ctx
@@ -2428,8 +1960,7 @@ C99SignatureData_graphics_sokol:
         _Bool: arg_is_compute_pass
         return: @BridgeAbi\NativeValue
     d_f398bb780e1feafaa79c:
-        @BridgeAbi\NativeValue: arg_view
-        @BridgeAbi\NativeValue: arg_a
+        @BridgeAbi\NativeValue: arg_view arg_a
         return: @BridgeAbi\NativeValue
     d_f431e569844abe009e5c:
         u32: arg_frame_index
@@ -2440,18 +1971,14 @@ C99SignatureData_graphics_sokol:
         u64: arg_dst_offset
         @BridgeAbi\Pointer: arg_src_data_ptr
         size_t: arg_src_data_size
-        u64: arg_src_offset
-        u64: arg_copy_size
+        u64: arg_src_offset arg_copy_size
         return: @BridgeAbi\NativeValue
     d_f93cfab598cc19e5e080:
-        @BridgeAbi\Pointer: arg_img
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_img arg_data
         return: @BridgeAbi\NativeValue
     d_f93d4a56cb26eac0d7d0:
-        @BridgeAbi\Pointer: arg_info
-        @BridgeAbi\Pointer: arg_action
-        @BridgeAbi\NativeValue: arg_color_view
-        @BridgeAbi\NativeValue: arg_resolve_view
+        @BridgeAbi\Pointer: arg_info arg_action
+        @BridgeAbi\NativeValue: arg_color_view arg_resolve_view
         return: @BridgeAbi\NativeValue
     d_fa80a774e37f593e2dc5:
         @BridgeAbi\NativeValue: arg_key
@@ -2465,23 +1992,19 @@ C99SignatureData_graphics_sokol:
     d_fbf8a8ad40905a24570e:
         @BridgeAbi\Pointer: arg_arg1
     d_fbf91b2888d127b724e3:
-        @BridgeAbi\Pointer: arg_mtl_desc
-        @BridgeAbi\Pointer: arg_img
+        @BridgeAbi\Pointer: arg_mtl_desc arg_img
         _Bool: arg_has_initial_data
         return: @BridgeAbi\NativeValue
     d_fc842df4ebbc92f23797:
-        @BridgeAbi\NativeValue: arg_type
-        @BridgeAbi\NativeValue: arg_btn
+        @BridgeAbi\NativeValue: arg_type arg_btn
         u32: arg_mod
         return: @BridgeAbi\NativeValue
     d_fcb3b8786a2b335dd9eb:
-        @BridgeAbi\Pointer: arg_buf
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_buf arg_desc
         _Bool: arg_first_time_in_frame
         return: @BridgeAbi\NativeValue
     d_fcc22eb444adaececf70:
-        @BridgeAbi\Pointer: arg_dst_img
-        @BridgeAbi\Pointer: arg_desc
+        @BridgeAbi\Pointer: arg_dst_img arg_desc
         return: @BridgeAbi\NativeValue
     d_fd95210937a8899b34cf:
         @BridgeAbi\NativeValue: arg_a
@@ -2491,16 +2014,11 @@ C99SignatureData_graphics_sokol:
         int: arg_ub_slot
         return: @BridgeAbi\NativeValue
     d_fdc7b9e2ba051b830597:
-        @BridgeAbi\Pointer: arg_wgpu_att
-        @BridgeAbi\Pointer: arg_action
-        @BridgeAbi\NativeValue: arg_fmt
-        @BridgeAbi\NativeValue: arg_view
+        @BridgeAbi\Pointer: arg_wgpu_att arg_action
+        @BridgeAbi\NativeValue: arg_fmt arg_view
         return: @BridgeAbi\NativeValue
     d_fdd77cc169bac1738380:
-        @BridgeAbi\Pointer: arg_cmn
-        @BridgeAbi\Pointer: arg_desc
-        @BridgeAbi\Pointer: arg_buf
-        @BridgeAbi\Pointer: arg_img
+        @BridgeAbi\Pointer: arg_cmn arg_desc arg_buf arg_img
         return: @BridgeAbi\NativeValue
     d_fe2ffd8d4ad4e21c6213:
         @BridgeAbi\NativeValue: arg_cursor
@@ -2510,9 +2028,7 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\Pointer: arg_item
         return: @BridgeAbi\NativeValue
     d_fe79d47d524ff2799985:
-        @BridgeAbi\Pointer: arg_str
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_end
+        @BridgeAbi\Pointer: arg_str arg_dst arg_end
         return: @BridgeAbi\Pointer
     d_fe80db464a67d5c4a538:
         @BridgeAbi\NativeValue: arg_mode
@@ -2520,8 +2036,7 @@ C99SignatureData_graphics_sokol:
     d_fed088c6914faf33e021:
         @BridgeAbi\Pointer: arg_cb
     d_fed6428287f3c892c132:
-        @BridgeAbi\Pointer: arg_display
-        @BridgeAbi\Pointer: arg_event
+        @BridgeAbi\Pointer: arg_display arg_event
         return: @BridgeAbi\NativeValue
     d_ff499e2f5853c9eb7333:
         @BridgeAbi\NativeValue: arg_mem
@@ -2536,10 +2051,7 @@ C99SignatureData_graphics_sokol:
         @BridgeAbi\NativeValue: arg_img_id
         @BridgeAbi\Pointer: arg_user_data
     d_fff548fb7fae2237718f:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_pResource
-        @BridgeAbi\Pointer: arg_pDesc
-        @BridgeAbi\Pointer: arg_ppDepthStencilView
+        @BridgeAbi\Pointer: arg_self arg_pResource arg_pDesc arg_ppDepthStencilView
         return: @BridgeAbi\NativeValue
 
 C99Signatures_graphics_sokol:

@@ -14,8 +14,7 @@ A single sequential owner; a concurrent miss requires coordination. The applicat
 
 ```lmx
 Session:
-    @: cache
-    @: load
+    @: cache load
     int: id
     return: @
     get:
@@ -68,7 +67,7 @@ Python's dictionary, C# Dictionary, and the LMX map store references themselves.
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 98 | 9 |
+| LMX | 96 | 8 |
 | Python | 148 | 6 |
 | C# | 245 | 12 |
 

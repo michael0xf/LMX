@@ -1,44 +1,50 @@
 C99Help_netsurf_extra_libcss:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "netsurf_extra:libcss"
-    []char: revision "2026-12-06"
-    []char: adapterFile "document.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/netsurf_extra_libcss.lmx"
-    []char: methodGuide "help/netsurf_extra_libcss.md#method-capi_d727ee68b3b0352c"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "netsurf_extra:libcss"
+        revision := "2026-12-06"
+        adapterFile := "document.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/netsurf_extra_libcss.lmx"
+        methodGuide := "help/netsurf_extra_libcss.md#method-capi_d727ee68b3b0352c"
     Brief:
-        []char: title "CSS fixed-point values"
-        []char: summary "Parse and select CSS using fixed-point numeric representations for supported CSS values."
-        []char: operation "Integer 2 becomes fixed-point payload 2048 with ten fractional bits."
-        []char: nativeSymbol "css_int_to_fixed"
-        []char: cDeclaration "static inline css_fixed css_int_to_fixed ( const int a )"
-        []char: nativeResult "css_fixed"
-        []char: resultModel "css_fixed"
-        []char: adapterResult "css_fixed"
-        []char: version "0.9.2"
-        []char: license "MIT"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "CSS fixed-point values"
+            summary := "Parse and select CSS using fixed-point numeric representations for supported CSS values."
+            operation := "Integer 2 becomes fixed-point payload 2048 with ten fractional bits."
+            nativeSymbol := "css_int_to_fixed"
+            cDeclaration := "static inline css_fixed css_int_to_fixed ( const int a )"
+            nativeResult := "css_fixed"
+            resultModel := "css_fixed"
+            adapterResult := "css_fixed"
+            version := "0.9.2"
+            license := "MIT"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "Значения CSS с фиксированной точкой"
-            []char: summary "Разбор CSS и подбор стилей с представлением поддерживаемых числовых значений в формате с фиксированной точкой."
-            []char: operation "Целое 2 преобразуется в значение 2048 с десятью дробными битами."
+            []char:
+                title := "Значения CSS с фиксированной точкой"
+                summary := "Разбор CSS и подбор стилей с представлением поддерживаемых числовых значений в формате с фиксированной точкой."
+                operation := "Целое 2 преобразуется в значение 2048 с десятью дробными битами."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
     ---
     Fixture:
-        []char: entry "capi_d727ee68b3b0352c"
-        []char: adapter "document\\css\\css_int_to_fixed"
-        []char: call "document\\css\\css_int_to_fixed"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_d727ee68b3b0352c"
+            adapter := "document\\css\\css_int_to_fixed"
+            call := "document\\css\\css_int_to_fixed"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "a"
-            []char: meaning "Integer source value."
-            []char: valueNotation "2"
+            []char:
+                name := "a"
+                meaning := "Integer source value."
+                valueNotation := "2"
     ---
     Examples:
         usage:
@@ -48,44 +54,49 @@ C99Help_netsurf_extra_libcss:
                 return: document\css\css_int_to_fixed(a)
     ---
     Tests:
-        []char: file "netsurf_extra_libcss.help.lm2"
-        []char: entry "C99Help_netsurf_extra_libcss\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_netsurf_extra_libcss\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "Integer 2 becomes fixed-point payload 2048 with ten fractional bits."
+        []char:
+            file := "netsurf_extra_libcss.help.lm2"
+            entry := "C99Help_netsurf_extra_libcss\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_netsurf_extra_libcss\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "Integer 2 becomes fixed-point payload 2048 with ten fractional bits."
         behavior:
             const: int: a
             return: int
             check:
-                const: int: input00_00 a
-                document\css\libcss\css_fixed: actual00 C99Help_netsurf_extra_libcss\Examples\usage\run(input00_00)
+                const: int: input00_00 := a
+                document\css\libcss\css_fixed: actual00 := C99Help_netsurf_extra_libcss\Examples\usage\run(input00_00)
                 if: actual00 != (2048)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/libcss/include/libcss/fpmath.h"
-            int: line 20
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "css_fixed is int32_t with CSS_RADIX_POINT=10."
-            []char: sha256 "1c9ea4105579586484943a6f38e79d3878b5c40ea218aebe0b8ca53956ea8fb0"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/libcss/include/libcss/fpmath.h"
+            int: line := 20
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "css_fixed is int32_t with CSS_RADIX_POINT=10."
+                sha256 := "1c9ea4105579586484943a6f38e79d3878b5c40ea218aebe0b8ca53956ea8fb0"
         local001:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/libcss/include/libcss/fpmath.h"
-            int: line 80
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "The conversion multiplies by 1<<10 and saturates only outside the int range."
-            []char: sha256 "1c9ea4105579586484943a6f38e79d3878b5c40ea218aebe0b8ca53956ea8fb0"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/libcss/include/libcss/fpmath.h"
+            int: line := 80
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "The conversion multiplies by 1<<10 and saturates only outside the int range."
+                sha256 := "1c9ea4105579586484943a6f38e79d3878b5c40ea218aebe0b8ca53956ea8fb0"
         upstream000:
-            []char: url "https://github.com/netsurf-browser/libcss/tree/0c4f51901a152ae551987aabdb7881c4f55cdc08"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/netsurf-browser/libcss/tree/0c4f51901a152ae551987aabdb7881c4f55cdc08"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/libcss/include/libcss/fpmath.h"
-            int: line 81
-            []char: kind "header_inline"
-            []char: symbol "css_int_to_fixed"
-            []char: sha256 "1c9ea4105579586484943a6f38e79d3878b5c40ea218aebe0b8ca53956ea8fb0"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-81"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-81"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/libcss/include/libcss/fpmath.h"
+            int: line := 81
+            []char:
+                kind := "header_inline"
+                symbol := "css_int_to_fixed"
+                sha256 := "1c9ea4105579586484943a6f38e79d3878b5c40ea218aebe0b8ca53956ea8fb0"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-81"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-81"

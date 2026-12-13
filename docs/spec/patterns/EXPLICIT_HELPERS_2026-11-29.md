@@ -25,7 +25,7 @@
 ## Аналогичная семья Execute Around
 
 В [084 Execute Around](09_functional_computation/084_execute_around_comparision.md)
-и [P24](examples/perl_comparison/P24_comparision.md) обнаружен тот же
+и [P24](../comparision/perl_comparison/P24_comparision.md) обнаружен тот же
 временный `x`, созданный только для передачи номера события в общий helper.
 В обоих стилях общие методы собраны в `Trace\lib` с явными входами `x` и
 `failureMode`: acquire вызывает `lib\code(1 2)`, action — `lib\code(2 1)`,
@@ -75,7 +75,7 @@ python3 docs/spec/patterns/tools/build_publication_data.py --text --changed-only
 группы 09, а для P24 были выполнены 36 проверок исходников, mirrors и статистики.
 Эти исторические результаты не утверждают исполнение обновлённых исходников. Сведения находятся
 в [отчёте 09](09_functional_computation/validation_2026-11-29.json) и
-[отчёте P24](examples/perl_comparison/validation/p24_trace_revision_20261129.json).
+[отчёте P24](../comparision/perl_comparison/validation/p24_trace_revision_20261129.json).
 Связанные PDF/XLSX публикуются из одного `PUBLICATION_DATA.json`, после чего
 проверяются значения, формулы, выделение минимумов и вид изменённых страниц.
 

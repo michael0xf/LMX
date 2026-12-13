@@ -14,8 +14,7 @@ This is a minimal credit protocol, not a complete Reactive Streams implementatio
 
 ```lmx
 ProducerMessage:
-    int: value
-    int: credit := 0
+    int: value credit := 0
     @: consumer
     return: int
     grant:
@@ -78,7 +77,7 @@ Credit limits transmission before downstream fills up, rather than merely reject
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 187 | 17 |
+| LMX | 201 | 16 |
 | Go | 194 | 6 |
 | C# | 166 | 8 |
 

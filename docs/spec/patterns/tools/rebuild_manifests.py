@@ -55,9 +55,13 @@ def rebuild_revision(report_path, baseline_spec):
         files=files(PACKAGE, {'MANIFEST.json'}),
     )
     write(PACKAGE / 'MANIFEST.json', package)
-    sbcl = PATTERNS / 'examples/SBCL_comparison'
+    comparision = SPEC / 'comparision'
+    sbcl = comparision / 'SBCL_comparison'
     sbcl_files = files(sbcl, {'MANIFEST.sha256'})
     (sbcl / 'MANIFEST.sha256').write_text(''.join(f"{r['sha256']}  {r['path']}\n" for r in sbcl_files))
+    comparison_files = files(comparision, {'MANIFEST.sha256'})
+    (comparision / 'MANIFEST.sha256').write_text(''.join(
+        f"{row['sha256']}  {row['path']}\n" for row in comparison_files), encoding='utf-8', newline='\n')
     pattern_files = files(PATTERNS, {'MANIFEST.sha256'})
     (PATTERNS / 'MANIFEST.sha256').write_text(''.join(f"{r['sha256']}  {r['path']}\n" for r in pattern_files))
     spec_files = files(SPEC, {'ARCHIVE_MANIFEST.json'})
@@ -123,9 +127,13 @@ def main():
         'runtime_executed': False, 'manifest_self_excluded': True,
         'files': package_files,
     })
-    sbcl = PATTERNS / 'examples/SBCL_comparison'
+    comparision = SPEC / 'comparision'
+    sbcl = comparision / 'SBCL_comparison'
     sbcl_files = files(sbcl, {'MANIFEST.sha256'})
     (sbcl / 'MANIFEST.sha256').write_text(''.join(f"{row['sha256']}  {row['path']}\n" for row in sbcl_files), encoding='utf-8', newline='\n')
+    comparison_files = files(comparision, {'MANIFEST.sha256'})
+    (comparision / 'MANIFEST.sha256').write_text(''.join(
+        f"{row['sha256']}  {row['path']}\n" for row in comparison_files), encoding='utf-8', newline='\n')
     pattern_files = files(PATTERNS, {'MANIFEST.sha256'})
     (PATTERNS / 'MANIFEST.sha256').write_text(''.join(f"{row['sha256']}  {row['path']}\n" for row in pattern_files), encoding='utf-8', newline='\n')
     spec_files = files(SPEC, {'ARCHIVE_MANIFEST.json'})

@@ -1,2 +1,0 @@
-@: result trampoline(first)
-int: answer \result

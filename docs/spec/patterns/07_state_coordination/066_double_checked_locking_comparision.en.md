@@ -15,8 +15,9 @@ Equal fast-path cost is not promised: an LMX client sends a request. A reentrant
 ```lmx
 LazyMessage:
     @: build
-    int: ready := 0
-    int: value := 0
+    int:
+        ready := 0
+        value := 0
     return: int
     get:
         if: node\int\ready = 0
@@ -76,7 +77,7 @@ LMX does not need a double check because concurrent clients are serialized at th
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 117 | 10 |
+| LMX | 133 | 11 |
 | Java | 292 | 15 |
 | Rust | 179 | 8 |
 

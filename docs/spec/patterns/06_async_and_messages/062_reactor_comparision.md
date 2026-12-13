@@ -15,8 +15,7 @@
 ```lmx
 ReactorMessage:
     int: fd
-    @: io
-    @: sink
+    @: io sink
     ready:
         int: n := io\readReady(fd)
         if: n > 0
@@ -69,7 +68,7 @@ reactor(ReadReady, Unregister, Write) ->
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 100 | 10 |
+| LMX | 100 | 9 |
 | Go | 157 | 8 |
 | Erlang | 168 | 8 |
 

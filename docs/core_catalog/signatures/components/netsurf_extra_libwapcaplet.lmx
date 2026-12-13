@@ -6,8 +6,7 @@ C99SignatureData_netsurf_extra_libwapcaplet:
         @BridgeAbi\Pointer: arg_str
         return: @BridgeAbi\NativeValue
     d_6e2159693252690ea570:
-        @BridgeAbi\Pointer: arg_str
-        @BridgeAbi\Pointer: arg_pw
+        @BridgeAbi\Pointer: arg_str arg_pw
 
 C99Signatures_netsurf_extra_libwapcaplet:
     Facades:

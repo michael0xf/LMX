@@ -10,19 +10,15 @@ C99SignatureData_archives_lzma_sdk:
         @BridgeAbi\NativeValue: arg_arg2
     d_07e02c15ed42a55ba6f7:
         @BridgeAbi\NativeValue: arg_p
-        @BridgeAbi\Pointer: arg_buf
-        @BridgeAbi\Pointer: arg_size
+        @BridgeAbi\Pointer: arg_buf arg_size
         return: int
     d_0fa749ac8b9b2fd39d10:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_props
+        @BridgeAbi\Pointer: arg_p arg_props
         size_t: arg_propSize
         @BridgeAbi\NativeValue: arg_alloc
         return: int
     d_1670e56c10216ffa138e:
-        @BridgeAbi\NativeValue: arg_p
-        @BridgeAbi\NativeValue: arg_inSize
-        @BridgeAbi\NativeValue: arg_outSize
+        @BridgeAbi\NativeValue: arg_p arg_inSize arg_outSize
         return: int
     d_37fe36e465ddabe368d5:
         @BridgeAbi\Pointer: arg_p
@@ -34,8 +30,7 @@ C99SignatureData_archives_lzma_sdk:
         return: @BridgeAbi\NativeValue
     d_52f2d85970381f48155b:
         @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\NativeValue: arg_size
-        @BridgeAbi\NativeValue: arg_pc
+        @BridgeAbi\NativeValue: arg_size arg_pc
         @BridgeAbi\Pointer: arg_state
         return: @BridgeAbi\Pointer
     d_54da7da34d659267af2e:
@@ -54,8 +49,7 @@ C99SignatureData_archives_lzma_sdk:
         return: @BridgeAbi\Pointer
     d_5ad2809c8cab309a5e90:
         @BridgeAbi\Pointer: arg_p
-        unsigned: arg_coderIndex
-        unsigned: arg_outBufIndex
+        unsigned: arg_coderIndex arg_outBufIndex
         @BridgeAbi\Pointer: arg_src
         size_t: arg_srcSize
         int: arg_finished
@@ -75,11 +69,7 @@ C99SignatureData_archives_lzma_sdk:
     d_8a58e86b3523fc2561cb:
         @BridgeAbi\Pointer: arg_p
     d_8edd3cc6435bc084253c:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_dest
-        @BridgeAbi\Pointer: arg_destLen
-        @BridgeAbi\Pointer: arg_src
-        @BridgeAbi\Pointer: arg_srcLen
+        @BridgeAbi\Pointer: arg_p arg_dest arg_destLen arg_src arg_srcLen
         int: arg_srcWasFinished
         @BridgeAbi\NativeValue: arg_finishMode
         @BridgeAbi\Pointer: arg_status
@@ -94,16 +84,14 @@ C99SignatureData_archives_lzma_sdk:
         unsigned: arg_outBufIndex
         return: int
     d_a3d4f6d988c48f07d61c:
-        @BridgeAbi\Pointer: arg_aes
-        @BridgeAbi\Pointer: arg_key
+        @BridgeAbi\Pointer: arg_aes arg_key
         unsigned: arg_keySize
     d_a46abf4c275edf2e9327:
         @BridgeAbi\Pointer: arg_object
         return: @BridgeAbi\NativeValue
     d_b3afc94d63b65aac6308:
         @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\NativeValue: arg_folderIndex
-        @BridgeAbi\NativeValue: arg_indexInFolder
+        @BridgeAbi\NativeValue: arg_folderIndex arg_indexInFolder
         return: @BridgeAbi\NativeValue
     d_b45fda6d8e36031f0b8b:
         @BridgeAbi\NativeValue: arg_p
@@ -115,31 +103,25 @@ C99SignatureData_archives_lzma_sdk:
         @BridgeAbi\Pointer: arg_src
         size_t: arg_srcSize
         int: arg_srcFinished
-        @BridgeAbi\Pointer: arg_inCodePos
-        @BridgeAbi\Pointer: arg_outCodePos
-        @BridgeAbi\Pointer: arg_stop
+        @BridgeAbi\Pointer: arg_inCodePos arg_outCodePos arg_stop
         return: int
     d_b8cd28c34ef4ac93143b:
-        @BridgeAbi\Pointer: arg_object
-        @BridgeAbi\Pointer: arg_distances
+        @BridgeAbi\Pointer: arg_object arg_distances
         return: @BridgeAbi\Pointer
     d_bb5bb1b3a77487eecdeb: ()
     d_c4c0af0c7c3c2323d7ee:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_p arg_data
         @BridgeAbi\NativeValue: arg_size
         return: @BridgeAbi\NativeValue
     d_c58c146dda4e7d8cdbe8:
         @BridgeAbi\Pointer: arg_arg1
         return: @BridgeAbi\NativeValue
     d_cef7cfe7b101b32c1325:
-        @BridgeAbi\Pointer: arg_ivAes
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_ivAes arg_data
         size_t: arg_numBlocks
     d_e8505f9845405f6d18d8:
         @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\NativeValue: arg_size
-        @BridgeAbi\NativeValue: arg_pc
+        @BridgeAbi\NativeValue: arg_size arg_pc
         return: @BridgeAbi\Pointer
     d_f95f7385ea880fbbbbec:
         @BridgeAbi\Pointer: arg_buffer
@@ -156,8 +138,7 @@ C99SignatureData_archives_lzma_sdk:
         @BridgeAbi\Pointer: arg_src
         size_t: arg_srcSize
         int: arg_isCross
-        @BridgeAbi\Pointer: arg_needContinue
-        @BridgeAbi\Pointer: arg_canRecode
+        @BridgeAbi\Pointer: arg_needContinue arg_canRecode
         return: int
 
 C99Signatures_archives_lzma_sdk:

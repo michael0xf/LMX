@@ -3,5 +3,5 @@ FirstTag:
     const: @document\binary\qcbor\QCBORItem: item
     return: uint64_t
     run:
-        uint32_t: index 0
+        uint32_t: index := 0
         return: document\binary\qcbor\QCBORDecode_GetNthTag(context item index)

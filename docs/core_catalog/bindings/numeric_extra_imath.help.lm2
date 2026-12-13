@@ -1,44 +1,50 @@
 C99Help_numeric_extra_imath:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "numeric_extra:imath"
-    []char: revision "2026-12-06"
-    []char: adapterFile "number.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/numeric_extra_imath.lmx"
-    []char: methodGuide "help/numeric_extra_imath.md#method-capi_c005a5e48cc4df6e"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "numeric_extra:imath"
+        revision := "2026-12-06"
+        adapterFile := "number.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/numeric_extra_imath.lmx"
+        methodGuide := "help/numeric_extra_imath.md#method-capi_c005a5e48cc4df6e"
     Brief:
-        []char: title "imath: signed arbitrary-precision integer"
-        []char: summary "Arbitrary-precision integer and rational arithmetic with explicit native initialization and clearing."
-        []char: operation "Compare an initialized arbitrary-precision integer containing 42 with zero."
-        []char: nativeSymbol "mp_int_compare_zero"
-        []char: cDeclaration "int mp_int_compare_zero ( mp_int z )"
-        []char: nativeResult "int"
-        []char: resultModel "int"
-        []char: adapterResult "int"
-        []char: version "snapshot b7271d046214"
-        []char: license "MIT"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "imath: signed arbitrary-precision integer"
+            summary := "Arbitrary-precision integer and rational arithmetic with explicit native initialization and clearing."
+            operation := "Compare an initialized arbitrary-precision integer containing 42 with zero."
+            nativeSymbol := "mp_int_compare_zero"
+            cDeclaration := "int mp_int_compare_zero ( mp_int z )"
+            nativeResult := "int"
+            resultModel := "int"
+            adapterResult := "int"
+            version := "snapshot b7271d046214"
+            license := "MIT"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "imath — знаковое целое произвольной точности"
-            []char: summary "Целая и рациональная арифметика произвольной точности с явной нативной инициализацией и освобождением."
-            []char: operation "Сравнение инициализированного целого произвольной точности со значением 42 с нулём."
+            []char:
+                title := "imath — знаковое целое произвольной точности"
+                summary := "Целая и рациональная арифметика произвольной точности с явной нативной инициализацией и освобождением."
+                operation := "Сравнение инициализированного целого произвольной точности со значением 42 с нулём."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-        []char: condition00 "The fixture owns the initialized mpz_t and clears it after the borrowed comparison; an mp_int is not a raw machine integer."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+            condition00 := "The fixture owns the initialized mpz_t and clears it after the borrowed comparison; an mp_int is not a raw machine integer."
     ---
     Fixture:
-        []char: entry "capi_c005a5e48cc4df6e"
-        []char: adapter "number\\bigint\\mp_int_compare_zero"
-        []char: call "number\\bigint\\mp_int_compare_zero"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_c005a5e48cc4df6e"
+            adapter := "number\\bigint\\mp_int_compare_zero"
+            call := "number\\bigint\\mp_int_compare_zero"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "z"
-            []char: meaning "An initialized mp_int whose numeric value is +42, for example from successful mp_int_init_value."
+            []char:
+                name := "z"
+                meaning := "An initialized mp_int whose numeric value is +42, for example from successful mp_int_init_value."
     ---
     Examples:
         usage:
@@ -48,44 +54,49 @@ C99Help_numeric_extra_imath:
                 return: number\bigint\mp_int_compare_zero(z)
     ---
     Tests:
-        []char: file "numeric_extra_imath.help.lm2"
-        []char: entry "C99Help_numeric_extra_imath\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_numeric_extra_imath\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "Compare an initialized arbitrary-precision integer containing 42 with zero."
+        []char:
+            file := "numeric_extra_imath.help.lm2"
+            entry := "C99Help_numeric_extra_imath\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_numeric_extra_imath\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "Compare an initialized arbitrary-precision integer containing 42 with zero."
         behavior:
             number\bigint\imath\mp_int: z
             return: int
             check:
-                number\bigint\imath\mp_int: input00_00 z
-                int: actual00 C99Help_numeric_extra_imath\Examples\usage\run(input00_00)
+                number\bigint\imath\mp_int: input00_00 := z
+                int: actual00 := C99Help_numeric_extra_imath\Examples\usage\run(input00_00)
                 if: actual00 != (1)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/imath/imath.h"
-            int: line 240
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Pinned declaration for mp_int_compare_zero."
-            []char: sha256 "f0a061c9da98592014f0ad943343f973c8e351d1d0c384bc0eda76281140a2ba"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/imath/imath.h"
+            int: line := 240
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Pinned declaration for mp_int_compare_zero."
+                sha256 := "f0a061c9da98592014f0ad943343f973c8e351d1d0c384bc0eda76281140a2ba"
         local001:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/imath/imath.c"
-            int: line 966
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Returns 0 for zero, 1 for a positive nonzero value, and -1 for a negative value."
-            []char: sha256 "40be5ae117dfc90b6a901e157b1236fa2d64cdcbb9164fd167078f96790de5b3"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/imath/imath.c"
+            int: line := 966
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Returns 0 for zero, 1 for a positive nonzero value, and -1 for a negative value."
+                sha256 := "40be5ae117dfc90b6a901e157b1236fa2d64cdcbb9164fd167078f96790de5b3"
         upstream000:
-            []char: url "https://codeload.github.com/creachadair/imath/tar.gz/b7271d04621449a07355b9b7272335fd5030b0ae"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://codeload.github.com/creachadair/imath/tar.gz/b7271d04621449a07355b9b7272335fd5030b0ae"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/imath/imath.c"
-            int: line 966
-            []char: kind "c_source"
-            []char: symbol "mp_int_compare_zero"
-            []char: sha256 "40be5ae117dfc90b6a901e157b1236fa2d64cdcbb9164fd167078f96790de5b3"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-966"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-966"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/imath/imath.c"
+            int: line := 966
+            []char:
+                kind := "c_source"
+                symbol := "mp_int_compare_zero"
+                sha256 := "40be5ae117dfc90b6a901e157b1236fa2d64cdcbb9164fd167078f96790de5b3"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-966"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-966"

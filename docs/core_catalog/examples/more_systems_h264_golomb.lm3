@@ -12,8 +12,9 @@ MoreSystemsH264Golomb:
         stream\bitPosInWord := 0
         stream\strmBuffSize := 1
         stream\strmBuffReadBits := 0
-        uint: value := 99
-        uint: expected := 0
+        uint:
+            value := 99
+            expected := 0
         while: expected < 3
             Standard\assert(video\h264bsd\h264bsdDecodeExpGolombUnsigned(@stream @value) = H264bsdNative\HANTRO_OK())
             Standard\assert(value = expected)

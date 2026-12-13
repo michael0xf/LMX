@@ -16,20 +16,21 @@ This is a minimal breaker based on consecutive failures. Windowed statistics, co
 BreakerMessage:
     int: now
     @: request
-    int: failures := 0
-    int: until := 0
+    int:
+        failures := 0
+        until := 0
     return: int
     invoke:
-        if: now < node\int\until
+        if: now < node\[1]int\until
             return: -1
         int: ok := request()
         if: ok = 1
-            node\int\failures := 0
-            node\int\until := 0
+            node\[1]int\failures := 0
+            node\[1]int\until := 0
             return: 1
-        node\int\failures += 1
-        if: node\int\failures >= 2
-            node\int\until := now + 5
+        node\[1]int\failures += 1
+        if: node\[1]int\failures >= 2
+            node\[1]int\until := now + 5
         return: 0
 ```
 
@@ -83,7 +84,7 @@ LMX expresses the state machine through Message state; Go and C# use instance st
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 216 | 18 |
+| LMX | 260 | 19 |
 | Go | 205 | 8 |
 | C# | 200 | 10 |
 

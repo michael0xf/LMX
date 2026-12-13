@@ -14,18 +14,14 @@ Added item 86. The invariant is limited to a single transactional database; an i
 
 ```lmx
 InboxMessage:
-    @: db
-    @: broker
-    int: subscriber
-    int: eventId
-    int: delta
+    @: db broker
+    int: subscriber eventId delta
     apply:
         if: db\tryInsert(subscriber eventId)
             db\addBalance(delta)
     ---
     receiveEvent:
-        throws: copy(@partial\throws)
-        db\atomic(body := partial(@apply, (db; broker; subscriber; eventId; delta)))
+        db\atomic(@apply)
         broker\ack(eventId)
 ```
 
@@ -86,7 +82,7 @@ All variants tie a durable marker to the business change in one transaction. An 
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 251 | 14 |
+| LMX | 161 | 10 |
 | Java | 337 | 14 |
 | Go | 405 | 17 |
 

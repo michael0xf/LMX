@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2136) | Аутентифицированное шифрование, хеширование и защищённая память. |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L9986) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2219) | Аутентифицированное шифрование, хеширование и защищённая память. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L10101) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
 | Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L7) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
 
 ## Связанные группы
@@ -57,7 +57,7 @@
 
 `ctx` — CTR-DRBG context, который free очищает и освобождает.
 
-- [`crypto\mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L23374)
+- [`crypto\mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L23692)
 
   Эта function сбрасывает context CTR_DRBG в состояние сразу после первоначального вызова mbedtls_ctr_drbg_init().
 
@@ -79,7 +79,7 @@
 
   Первый аргумент задаёт путь к выходному файлу. Существующий файл будет перезаписан. Лицензия примера — Apache-2.0.
 
-  **Форма вызова [`mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L23374):**
+  **Форма вызова [`mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L23692):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_free(input_ctx)
@@ -100,7 +100,7 @@
 
   **Реализация C:** [ctr_drbg.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-93)
 
-  Источник: [ctr_drbg.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-352) · [Адаптер LMX: crypto.lm2:23369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23369) · [ctr_drbg.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-358) · [Адаптер LMX: crypto.lm2:23369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23369)
+  Источник: [ctr_drbg.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-352) · [Адаптер LMX: crypto.lm2:23687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23687) · [ctr_drbg.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-358) · [Адаптер LMX: crypto.lm2:23687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_455beb97ea308731).
 
@@ -112,7 +112,7 @@
 
 `ctx` — выделенное место под CTR-DRBG context; init подготавливает его к последующему seed.
 
-- [`crypto\mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L23381)
+- [`crypto\mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L23699)
 
   Эта function инициализирует context CTR_DRBG и подготавливает его для mbedtls_ctr_drbg_seed() или mbedtls_ctr_drbg_free().
 
@@ -136,7 +136,7 @@
 
   Первый аргумент задаёт путь к выходному файлу. Существующий файл будет перезаписан. Лицензия примера — Apache-2.0.
 
-  **Форма вызова [`mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L23381):**
+  **Форма вызова [`mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L23699):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_init(input_ctx)
@@ -168,7 +168,7 @@
 
   **Реализация C:** [ctr_drbg.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-73)
 
-  Источник: [ctr_drbg.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-70) · [ctr_drbg.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-233) · [Адаптер LMX: crypto.lm2:23369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23369)
+  Источник: [ctr_drbg.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-70) · [ctr_drbg.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-233) · [Адаптер LMX: crypto.lm2:23687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b8598684b6849903).
 
@@ -185,7 +185,7 @@
 | `additional`, `add_len`, `custom`, `len`, `seed`, `seed_size`, `perso`, `perso_size`, `data` | Дополнительные данные, `seed` и данные персонализации передаются отдельными буферами и длинами в байтах. |
 | `path`, `verbose` | `path` выбирает файл `seed`; `verbose` включает вывод результатов самопроверки. |
 
-- [`crypto\mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L12961)
+- [`crypto\mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L13274)
 
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_CTR_DRBG_ENTROPY_SOURCE_FAILED или
@@ -211,7 +211,7 @@
 
   Первый аргумент задаёт путь к выходному файлу. Существующий файл будет перезаписан. Лицензия примера — Apache-2.0.
 
-  **Форма вызова [`mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L12961):**
+  **Форма вызова [`mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L13274):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_random(input_p_rng input_output input_output_len)
@@ -219,13 +219,13 @@
 
   **Реализация C:** [ctr_drbg.c:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-696)
 
-  Источник: [ctr_drbg.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-536) · [Адаптер LMX: crypto.lm2:12950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12950) · [ctr_drbg.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-546) · [Адаптер LMX: crypto.lm2:12950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12950)
+  Источник: [ctr_drbg.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-536) · [Адаптер LMX: crypto.lm2:13263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13263) · [ctr_drbg.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-546) · [Адаптер LMX: crypto.lm2:13263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13263)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cb40f2de2dc3a458).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L13004)
+- [`crypto\mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L13317)
 
   Эта function обновляет instance CTR_DRBG дополнительными данными и использует их для генерации случайных данных.
 
@@ -233,7 +233,7 @@
   #MBEDTLS_ERR_CTR_DRBG_ENTROPY_SOURCE_FAILED или
   #MBEDTLS_ERR_CTR_DRBG_REQUEST_TOO_BIG в случае сбоя.
 
-  **Форма вызова [`mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L13004):**
+  **Форма вызова [`mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L13317):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_random_with_add(input_p_rng input_output input_output_len input_additional input_add_len)
@@ -261,20 +261,20 @@
 
   **Реализация C:** [ctr_drbg.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-609)
 
-  Источник: [ctr_drbg.c:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-590) · [ctr_drbg.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-487) · [Адаптер LMX: crypto.lm2:12985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12985)
+  Источник: [ctr_drbg.c:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-590) · [ctr_drbg.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-487) · [Адаптер LMX: crypto.lm2:13298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13298)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_67b65cc06449db03).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L16098)
+- [`crypto\mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L16394)
 
   Эта function повторно заполняет context CTR_DRBG, то есть извлекает данные из источника энтропии.
 
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_CTR_DRBG_ENTROPY_SOURCE_FAILED в случае сбоя.
 
-  **Форма вызова [`mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L16098):**
+  **Форма вызова [`mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L16394):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_reseed(input_ctx input_additional input_len)
@@ -289,13 +289,13 @@
 
   **Реализация C:** [ctr_drbg.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-504)
 
-  Источник: [ctr_drbg.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-440) · [Адаптер LMX: crypto.lm2:16086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16086) · [ctr_drbg.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-460) · [Адаптер LMX: crypto.lm2:16086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16086)
+  Источник: [ctr_drbg.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-440) · [Адаптер LMX: crypto.lm2:16382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16382) · [ctr_drbg.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-460) · [Адаптер LMX: crypto.lm2:16382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16382)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d9a2dc150e1dbf82).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L16147)
+- [`crypto\mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L16443)
 
   - string `custom`.
 
@@ -322,7 +322,7 @@
 
   Первый аргумент задаёт путь к выходному файлу. Существующий файл будет перезаписан. Лицензия примера — Apache-2.0.
 
-  **Форма вызова [`mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L16147):**
+  **Форма вызова [`mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L16443):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_seed(input_ctx input_f_entropy input_p_entropy input_custom input_len)
@@ -351,20 +351,20 @@
 
   **Реализация C:** [ctr_drbg.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-535)
 
-  Источник: [ctr_drbg.c:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-524) · [ctr_drbg.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-301) · [Адаптер LMX: crypto.lm2:16126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16126)
+  Источник: [ctr_drbg.c:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-524) · [ctr_drbg.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-301) · [Адаптер LMX: crypto.lm2:16422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16422)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cc8321f9037746a5).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10200)
+- [`crypto\mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10319)
 
   Процедура проверки CTR_DRBG.
 
   **Результат:** `0` об успехе.
   `1` при сбое.
 
-  **Форма вызова [`mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10200):**
+  **Форма вызова [`mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10319):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_self_test(input_verbose)
@@ -379,20 +379,20 @@
 
   **Реализация C:** [ctr_drbg.c:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-949)
 
-  Источник: [ctr_drbg.c:946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-946) · [ctr_drbg.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-582) · [Адаптер LMX: crypto.lm2:10144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10144)
+  Источник: [ctr_drbg.c:946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-946) · [ctr_drbg.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-582) · [Адаптер LMX: crypto.lm2:10263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10263)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_663ce0def68a6e3f).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L16082)
+- [`crypto\mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L16378)
 
   Эта function обновляет состояние context CTR_DRBG.
 
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_CTR_DRBG_INPUT_TOO_BIG, если ошибка базового шифра AES при сбое.
 
-  **Форма вызова [`mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L16082):**
+  **Форма вызова [`mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L16378):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_update(input_ctx input_additional input_add_len)
@@ -423,13 +423,13 @@
 
   **Реализация C:** [ctr_drbg.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-411)
 
-  Источник: [ctr_drbg.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-399) · [ctr_drbg.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-463) · [Адаптер LMX: crypto.lm2:16070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16070)
+  Источник: [ctr_drbg.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-399) · [ctr_drbg.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-463) · [Адаптер LMX: crypto.lm2:16366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16366)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e8fd8b71cf39b6f7).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16056)
+- [`crypto\mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16352)
 
   Эта function читает и обновляет исходный файл. К этому instance добавляется начальное число.
 
@@ -458,7 +458,7 @@
 
   Первый аргумент задаёт путь к выходному файлу. Существующий файл будет перезаписан. Лицензия примера — Apache-2.0.
 
-  **Форма вызова [`mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16056):**
+  **Форма вызова [`mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16352):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_update_seed_file(input_ctx input_path)
@@ -466,13 +466,13 @@
 
   **Реализация C:** [ctr_drbg.c:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-753)
 
-  Источник: [ctr_drbg.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-563) · [Адаптер LMX: crypto.lm2:16045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16045) · [ctr_drbg.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-577) · [Адаптер LMX: crypto.lm2:16045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16045)
+  Источник: [ctr_drbg.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-563) · [Адаптер LMX: crypto.lm2:16341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16341) · [ctr_drbg.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-577) · [Адаптер LMX: crypto.lm2:16341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16341)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_fbb736e56d7f8197).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16065)
+- [`crypto\mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16361)
 
   Эта function записывает исходный файл.
 
@@ -500,7 +500,7 @@
 
   Первый аргумент задаёт путь к выходному файлу. Существующий файл будет перезаписан. Лицензия примера — Apache-2.0.
 
-  **Форма вызова [`mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16065):**
+  **Форма вызова [`mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16361):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_write_seed_file(input_ctx input_path)
@@ -508,17 +508,17 @@
 
   **Реализация C:** [ctr_drbg.c:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-720)
 
-  Источник: [ctr_drbg.h:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-550) · [Адаптер LMX: crypto.lm2:16045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16045) · [ctr_drbg.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-561) · [Адаптер LMX: crypto.lm2:16045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16045)
+  Источник: [ctr_drbg.h:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-550) · [Адаптер LMX: crypto.lm2:16341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16341) · [ctr_drbg.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-561) · [Адаптер LMX: crypto.lm2:16341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16341)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e0a1a9b275276649).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L13035)
+- [`crypto\mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L13348)
 
   callback энтропийного опроса для конкретной платформы
 
-  **Форма вызова [`mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L13035):**
+  **Форма вызова [`mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L13348):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_entropy_poll(input_data input_output input_len input_olen)
@@ -526,13 +526,13 @@
 
   **Реализация C — варианты исходников:** [entropy_poll.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy_poll.c&lang=ru#line-45) · [entropy_poll.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy_poll.c&lang=ru#line-152)
 
-  Источник: [entropy.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fentropy.h&lang=ru#line-123) · [Адаптер LMX: crypto.lm2:13022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13022) · [entropy.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fentropy.h&lang=ru#line-126) · [Адаптер LMX: crypto.lm2:13022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13022)
+  Источник: [entropy.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fentropy.h&lang=ru#line-123) · [Адаптер LMX: crypto.lm2:13335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13335) · [entropy.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fentropy.h&lang=ru#line-126) · [Адаптер LMX: crypto.lm2:13335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13335)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9cfbd6f0266d0cf5).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L11847)
+- [`crypto\mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L12162)
 
   Внесите начальное начальное значение энтропии для генератора случайных чисел в безопасное storage.
 
@@ -542,7 +542,7 @@
   #PSA_ERROR_STORAGE_FAILURE Произошла ошибка чтения или записи из storage.
   #PSA_ERROR_NOT_PERMITTED Библиотека уже инициализирована. Вызов этой function больше невозможен.
 
-  **Форма вызова [`mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L11847):**
+  **Форма вызова [`mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L12162):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_inject_entropy(input_seed input_seed_size)
@@ -582,13 +582,13 @@
 
   **Реализация C:** [psa_crypto.c:8116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8116)
 
-  Источник: [crypto_extra.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-283) · [Адаптер LMX: crypto.lm2:11832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11832) · [crypto_extra.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-352) · [Адаптер LMX: crypto.lm2:11832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11832)
+  Источник: [crypto_extra.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-283) · [Адаптер LMX: crypto.lm2:12147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12147) · [crypto_extra.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-352) · [Адаптер LMX: crypto.lm2:12147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12147)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_97fc0a479c49ae6a).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L21814)
+- [`crypto\psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L22073)
 
   Генерировать случайные byte.
 
@@ -602,7 +602,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Наличие этого кода при ошибке инициализации зависит от реализации.
 
-  **Форма вызова [`psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L21814):**
+  **Форма вызова [`psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L22073):**
 
   ```lm2
   crypto\mbedtls\psa_generate_random(input_output input_output_size)
@@ -631,13 +631,13 @@
 
   **Реализация C:** [psa_crypto.c:8098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8098)
 
-  Источник: [crypto.h:4172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4172) · [Адаптер LMX: crypto.lm2:21800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21800) · [crypto.h:4196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4196) · [Адаптер LMX: crypto.lm2:21800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21800)
+  Источник: [crypto.h:4172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4172) · [Адаптер LMX: crypto.lm2:22059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22059) · [crypto.h:4196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4196) · [Адаптер LMX: crypto.lm2:22059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22059)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f1c3ad50ee95cf3c).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографически стойкий генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8_%D1%81%D1%82%D0%BE%D0%B9%D0%BA%D0%B8%D0%B9_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L22034)
+- [`crypto\psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L22293)
 
   Принудительно перезадайте генератор случайных чисел PSA при следующем его использовании.
 
@@ -646,7 +646,7 @@
   #PSA_ERROR_NOT_SUPPORTED
   PSA использует внешний генератор случайных чисел, поскольку включена опция компиляции #MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG. Эта конфигурация не поддерживает явное повторное заполнение.
 
-  **Форма вызова [`psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L22034):**
+  **Форма вызова [`psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L22293):**
 
   ```lm2
   crypto\mbedtls\psa_random_deplete()
@@ -670,13 +670,13 @@
 
   **Реализация C:** [psa_crypto.c:8043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8043)
 
-  Источник: [crypto_extra.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-577) · [Адаптер LMX: crypto.lm2:22014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22014) · [crypto_extra.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-607) · [Адаптер LMX: crypto.lm2:22014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22014)
+  Источник: [crypto_extra.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-577) · [Адаптер LMX: crypto.lm2:22273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22273) · [crypto_extra.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-607) · [Адаптер LMX: crypto.lm2:22273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22273)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0aa06343d132812b).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографически стойкий генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8_%D1%81%D1%82%D0%BE%D0%B9%D0%BA%D0%B8%D0%B9_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L11828)
+- [`crypto\psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L12143)
 
   Принудительно перезапустите генератор случайных чисел PSA.
 
@@ -686,7 +686,7 @@
   PSA использует внешний генератор случайных чисел, поскольку включена опция компиляции #MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG. Эта конфигурация не поддерживает явное повторное заполнение.
   #PSA_ERROR_INSUFFICIENT_ENTROPY Ошибка источника энтропии.
 
-  **Форма вызова [`psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L11828):**
+  **Форма вызова [`psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L12143):**
 
   ```lm2
   crypto\mbedtls\psa_random_reseed(input_perso input_perso_size)
@@ -722,7 +722,7 @@
 
   **Реализация C:** [psa_crypto.c:8021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8021)
 
-  Источник: [crypto_extra.h:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-505) · [Адаптер LMX: crypto.lm2:11813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11813) · [crypto_extra.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-575) · [Адаптер LMX: crypto.lm2:11813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11813)
+  Источник: [crypto_extra.h:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-505) · [Адаптер LMX: crypto.lm2:12128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12128) · [crypto_extra.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-575) · [Адаптер LMX: crypto.lm2:12128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12128)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_86feaa9e93d6bd2e).
 
@@ -737,11 +737,11 @@
 | `ctx`, `len` | Context выбирает CTR-DRBG; `len` задаёт длину entropy или nonce в байтах для соответствующего setter. |
 | `resistance`, `enabled`, `interval` | Prediction `resistance` включает reseed перед генерацией; `interval` задаёт число запросов между автоматическими reseed. |
 
-- [`crypto\mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L16177)
+- [`crypto\mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L16473)
 
   Эта function устанавливает количество энтропии, захватываемой каждым начальным или повторным начальным числом.
 
-  **Форма вызова [`mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L16177):**
+  **Форма вызова [`mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L16473):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_set_entropy_len(input_ctx input_len)
@@ -764,13 +764,13 @@
 
   **Реализация C:** [ctr_drbg.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-121)
 
-  Источник: [ctr_drbg.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-376) · [Адаптер LMX: crypto.lm2:16169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16169) · [ctr_drbg.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-400) · [Адаптер LMX: crypto.lm2:16169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16169)
+  Источник: [ctr_drbg.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-376) · [Адаптер LMX: crypto.lm2:16465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16465) · [ctr_drbg.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-400) · [Адаптер LMX: crypto.lm2:16465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16465)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a342b96698870ca3).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L16165)
+- [`crypto\mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L16461)
 
   Эта function устанавливает количество полученной энтропии в качестве nonce для первоначального заполнения.
 
@@ -778,7 +778,7 @@
   #MBEDTLS_ERR_CTR_DRBG_INPUT_TOO_BIG, если `len` больше, чем #MBEDTLS_CTR_DRBG_MAX_SEED_INPUT.
   #MBEDTLS_ERR_CTR_DRBG_ENTROPY_SOURCE_FAILED, если первоначальный разсев уже состоялся.
 
-  **Форма вызова [`mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L16165):**
+  **Форма вызова [`mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L16461):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(input_ctx input_len)
@@ -790,8 +790,9 @@
   Проверим, успешно ли завершился вызов `mbedtls_ctr_drbg_set_nonce_len`.
 
   ```lm2
-  int: status := crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(ctx len)
-  int: succeeded := status = 0
+  int:
+      status := crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(ctx len)
+      succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -805,13 +806,13 @@
 
   **Реализация C:** [ctr_drbg.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-127)
 
-  Источник: [ctr_drbg.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-403) · [Адаптер LMX: crypto.lm2:16152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16152) · [ctr_drbg.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-422) · [Адаптер LMX: crypto.lm2:16152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16152)
+  Источник: [ctr_drbg.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-403) · [Адаптер LMX: crypto.lm2:16448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16448) · [ctr_drbg.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-422) · [Адаптер LMX: crypto.lm2:16448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16448)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_949a89670e975fe7).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L16121)
+- [`crypto\mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L16417)
 
   Эта function включает или выключает сопротивление прогнозированию. Значение по умолчанию выключено.
 
@@ -835,7 +836,7 @@
 
   Первый аргумент задаёт путь к выходному файлу. Существующий файл будет перезаписан. Лицензия примера — Apache-2.0.
 
-  **Форма вызова [`mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L16121):**
+  **Форма вызова [`mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L16417):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_set_prediction_resistance(input_ctx input_resistance)
@@ -851,17 +852,17 @@
 
   **Реализация C:** [ctr_drbg.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-115)
 
-  Источник: [ctr_drbg.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-360) · [Адаптер LMX: crypto.lm2:16114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16114) · [ctr_drbg.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-373) · [Адаптер LMX: crypto.lm2:16114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16114)
+  Источник: [ctr_drbg.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-360) · [Адаптер LMX: crypto.lm2:16410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16410) · [ctr_drbg.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-373) · [Адаптер LMX: crypto.lm2:16410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16410)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_746ac519950cc840).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L16110)
+- [`crypto\mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L16406)
 
   Эта function устанавливает интервал повторного заполнения.
 
-  **Форма вызова [`mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L16110):**
+  **Форма вызова [`mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L16406):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_set_reseed_interval(input_ctx input_interval)
@@ -878,13 +879,13 @@
 
   **Реализация C:** [ctr_drbg.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-155)
 
-  Источник: [ctr_drbg.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-425) · [Адаптер LMX: crypto.lm2:16103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16103) · [ctr_drbg.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-437) · [Адаптер LMX: crypto.lm2:16103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16103)
+  Источник: [ctr_drbg.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-425) · [Адаптер LMX: crypto.lm2:16399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16399) · [ctr_drbg.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=ru#line-437) · [Адаптер LMX: crypto.lm2:16399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16399)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_308279c8d539fe6b).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L24307)
+- [`crypto\psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L24628)
 
   Включите или отключите сопротивление прогнозированию в генераторе случайных чисел PSA.
 
@@ -895,7 +896,7 @@
   PSA использует внешний генератор случайных чисел, поскольку включена опция компиляции #MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG.
   Или генератор случайных чисел имеет только энергонезависимое начальное значение, но не имеет источника энтропии, и запрошена устойчивость к прогнозированию.
 
-  **Форма вызова [`psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L24307):**
+  **Форма вызова [`psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L24628):**
 
   ```lm2
   crypto\mbedtls\psa_random_set_prediction_resistance(input_enabled)
@@ -926,7 +927,7 @@
 
   **Реализация C:** [psa_crypto.c:8062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8062)
 
-  Источник: [crypto_extra.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-609) · [Адаптер LMX: crypto.lm2:24296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24296) · [crypto_extra.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-652) · [Адаптер LMX: crypto.lm2:24296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24296)
+  Источник: [crypto_extra.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-609) · [Адаптер LMX: crypto.lm2:24617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24617) · [crypto_extra.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-652) · [Адаптер LMX: crypto.lm2:24617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_07f3fe407b0b91ce).
 
@@ -941,7 +942,7 @@
 | `context`, `p_rng` | Состояние источника случайных байтов, требуемое соответствующим callback-интерфейсом PSA/Mbed TLS. |
 | `output`, `output_size`, `output_length` | Буфер для случайных байтов, его ёмкость и выходной указатель фактически записанной длины. |
 
-- [`crypto\mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L19046)
+- [`crypto\mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L19321)
 
   function внешнего генератора случайных чисел, реализованная платформой.
 
@@ -951,7 +952,7 @@
   #PSA_ERROR_INSUFFICIENT_ENTROPY, если нет возможности получить энтропию без блокировки на неопределенный срок.
   #PSA_ERROR_HARDWARE_FAILURE Сбой оборудования генератора случайных чисел, не описанный в #PSA_ERROR_INSUFFICIENT_ENTROPY.
 
-  **Форма вызова [`mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L19046):**
+  **Форма вызова [`mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L19321):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_external_get_random(input_context input_output input_output_size input_output_length)
@@ -966,13 +967,13 @@
 
   </details>
 
-  Источник: [crypto_extra.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-461) · [Адаптер LMX: crypto.lm2:19025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19025) · [crypto_extra.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-500) · [Адаптер LMX: crypto.lm2:19025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19025)
+  Источник: [crypto_extra.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-461) · [Адаптер LMX: crypto.lm2:19300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19300) · [crypto_extra.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-500) · [Адаптер LMX: crypto.lm2:19300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19300)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_da1c18af70c51ad9).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L12980)
+- [`crypto\mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L13293)
 
   function генератора случайных чисел для подсистемы PSA.
 
@@ -980,7 +981,7 @@
   При ошибке — `MBEDTLS_ERR_ENTROPY_xxx`, `MBEDTLS_ERR_PLATFORM_xxx`,
   `MBEDTLS_ERR_CTR_DRBG_xxx` или `MBEDTLS_ERR_HMAC_DRBG_xxx`.
 
-  **Форма вызова [`mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L12980):**
+  **Форма вызова [`mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L13293):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_get_random(input_p_rng input_output input_output_size)
@@ -992,8 +993,9 @@
   Проверим, успешно ли завершился вызов `mbedtls_psa_get_random`.
 
   ```lm2
-  int: status := crypto\mbedtls\mbedtls_psa_get_random(p_rng output output_size)
-  int: succeeded := status = 0
+  int:
+      status := crypto\mbedtls\mbedtls_psa_get_random(p_rng output output_size)
+      succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1018,7 +1020,7 @@
 
   **Реализация C:** [psa_util.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=ru#line-348)
 
-  Источник: [psa_util.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=ru#line-342) · [psa_util.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpsa_util.h&lang=ru#line-26) · [Адаптер LMX: crypto.lm2:12965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12965)
+  Источник: [psa_util.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=ru#line-342) · [psa_util.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpsa_util.h&lang=ru#line-26) · [Адаптер LMX: crypto.lm2:13278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13278)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_dc98c576d164b73a).
 
@@ -1039,13 +1041,13 @@
 | `data`, `data_size`, `data_length`, `lifetime`, `slot_number` | Выходы получают параметры группы или сведения о хранилище ключа. `data_size` — ёмкость в байтах, `data_length` — записанная длина. |
 | `f`, `modes`, `types`, `oid`, `desc`, `stats` | APR crypto context `f` определяет доступные `modes`/`types`; `oid` преобразуется в описание `desc`. `stats` принимает статистику PSA. |
 
-- [`crypto\crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L314)
+- [`crypto\crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L336)
 
   Получите hash table ключевых режимов, связанную с именем режима и pointer на apr_crypto_block_key_mode_t, который, в свою очередь, начинается с integer.
 
   **Результат:** APR_SUCCESS для успеха
 
-  **Форма вызова [`apr_crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L314):**
+  **Форма вызова [`apr_crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L336):**
 
   ```lm2
   crypto\apr_util\crypto_get_block_key_modes(input_modes input_f)
@@ -1053,19 +1055,19 @@
 
   **Реализация C:** [apr_crypto.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-421)
 
-  Источник: [apr_crypto.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-285) · [Адаптер LMX: crypto.lm2:304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-304) · [apr_crypto.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-294) · [Адаптер LMX: crypto.lm2:304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-304)
+  Источник: [apr_crypto.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-285) · [Адаптер LMX: crypto.lm2:326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-326) · [apr_crypto.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-294) · [Адаптер LMX: crypto.lm2:326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-326)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_1287284031c59b07).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`crypto\crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L328)
+- [`crypto\crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L350)
 
   Получите hash table type ключей, основанную на имени type и pointer на apr_crypto_block_key_type_t, который, в свою очередь, начинается с integer.
 
   **Результат:** APR_SUCCESS для успеха
 
-  **Форма вызова [`apr_crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L328):**
+  **Форма вызова [`apr_crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L350):**
 
   ```lm2
   crypto\apr_util\crypto_get_block_key_types(input_types input_f)
@@ -1073,19 +1075,19 @@
 
   **Реализация C:** [apr_crypto.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-406)
 
-  Источник: [apr_crypto.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-273) · [Адаптер LMX: crypto.lm2:318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-318) · [apr_crypto.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-282) · [Адаптер LMX: crypto.lm2:318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-318)
+  Источник: [apr_crypto.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-273) · [Адаптер LMX: crypto.lm2:340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-340) · [apr_crypto.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-282) · [Адаптер LMX: crypto.lm2:340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-340)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_34fe1c2bd4bccf18).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`crypto\mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L13116)
+- [`crypto\mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L13428)
 
   Перевести расширенное использование ключа OID в описание
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова [`mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L13116):**
+  **Форма вызова [`mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L13428):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_extended_key_usage(input_oid input_desc)
@@ -1093,17 +1095,17 @@
 
   **Реализация через макрос:** [oid.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-350) · [тело макроса: oid.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
 
-  Источник: [oid.h:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=ru#line-664) · [Адаптер LMX: crypto.lm2:13099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13099) · [oid.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=ru#line-672) · [Адаптер LMX: crypto.lm2:13099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13099)
+  Источник: [oid.h:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=ru#line-664) · [Адаптер LMX: crypto.lm2:13411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13411) · [oid.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=ru#line-672) · [Адаптер LMX: crypto.lm2:13411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13411)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_50c33fcb7711d644).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L23892)
+- [`crypto\mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L24209)
 
   Получите статистику потребления ресурсов, связанных с хранилищем ключей PSA.
 
-  **Форма вызова [`mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L23892):**
+  **Форма вызова [`mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L24209):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_get_stats(input_stats)
@@ -1118,13 +1120,13 @@
 
   **Реализация C:** [psa_crypto_slot_management.c:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_slot_management.c&lang=ru#line-1097)
 
-  Источник: [crypto_extra.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-274) · [Адаптер LMX: crypto.lm2:23886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23886) · [crypto_extra.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-281) · [Адаптер LMX: crypto.lm2:23886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23886)
+  Источник: [crypto_extra.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-274) · [Адаптер LMX: crypto.lm2:24203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24203) · [crypto_extra.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-281) · [Адаптер LMX: crypto.lm2:24203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24203)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b396f17e8d85c3cc).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L12714)
+- [`crypto\mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L13027)
 
   function платформы для получения местоположения и номера слота встроенного ключа.
 
@@ -1135,7 +1137,7 @@
   К частым ошибкам относятся:
   - #PSA_ERROR_NOT_PERMITTED: ключ существует, но запрошенному владельцу не разрешен доступ к нему.
 
-  **Форма вызова [`mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L12714):**
+  **Форма вызова [`mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L13027):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_platform_get_builtin_key(input_key_id input_lifetime input_slot_number)
@@ -1155,39 +1157,39 @@
 
   </details>
 
-  Источник: [crypto_extra.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-702) · [Адаптер LMX: crypto.lm2:12694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12694) · [crypto_extra.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-746) · [Адаптер LMX: crypto.lm2:12694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12694)
+  Источник: [crypto_extra.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-702) · [Адаптер LMX: crypto.lm2:13007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13007) · [crypto_extra.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-746) · [Адаптер LMX: crypto.lm2:13007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13007)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_360db81ae8f258fa).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L11497)
+- [`crypto\mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L11800)
 
   Проверьте, является ли идентификатор ключа нулевым.
 
   **Результат:** Ненулевое значение, если идентификатор ключа равен нулю, в противном случае — ноль.
 
-  **Форма вызова [`mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L11497):**
+  **Форма вызова [`mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L11800):**
 
   ```lm2
   crypto\mbedtls\mbedtls_svc_key_id_is_null(input_key)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [crypto_values.h:2473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2473) · [Адаптер LMX: crypto.lm2:11490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11490) · [crypto_values.h:2516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2516) · [Адаптер LMX: crypto.lm2:11490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11490)
+  **Реализация в заголовке — варианты исходников:** [crypto_values.h:2473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2473) · [Адаптер LMX: crypto.lm2:11793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11793) · [crypto_values.h:2516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2516) · [Адаптер LMX: crypto.lm2:11793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11793)
 
-  Источник: [crypto_values.h:2467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2467) · [Адаптер LMX: crypto.lm2:11490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11490) · [crypto_values.h:2473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2473) · [Адаптер LMX: crypto.lm2:11490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11490)
+  Источник: [crypto_values.h:2467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2467) · [Адаптер LMX: crypto.lm2:11793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11793) · [crypto_values.h:2473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2473) · [Адаптер LMX: crypto.lm2:11793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11793)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3a0af4db5208e93b).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L23017)
+- [`crypto\psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L23335)
 
   Получите политику алгоритма из ключевых атрибутов.
 
   **Результат:** Алгоритм хранится в structure атрибутов.
 
-  **Форма вызова [`psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L23017):**
+  **Форма вызова [`psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L23335):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_algorithm(input_attributes)
@@ -1200,15 +1202,15 @@
 
   </details>
 
-  **Реализация в заголовке:** [crypto_struct.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-413) · [Адаптер LMX: crypto.lm2:23010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23010)
+  **Реализация в заголовке:** [crypto_struct.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-413) · [Адаптер LMX: crypto.lm2:23328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23328)
 
-  Источник: [crypto.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-293) · [Адаптер LMX: crypto.lm2:23010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23010) · [crypto.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-303) · [Адаптер LMX: crypto.lm2:23010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23010)
+  Источник: [crypto.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-293) · [Адаптер LMX: crypto.lm2:23328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23328) · [crypto.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-303) · [Адаптер LMX: crypto.lm2:23328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23328)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0008358dd250b106).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L12665)
+- [`crypto\psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L12978)
 
   Получить атрибуты ключа.
 
@@ -1243,7 +1245,7 @@
 
   Лицензия примера — Apache-2.0.
 
-  **Форма вызова [`psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L12665):**
+  **Форма вызова [`psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L12978):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_attributes(input_key input_attributes)
@@ -1263,13 +1265,13 @@
 
   **Реализация C:** [psa_crypto.c:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-1430)
 
-  Источник: [psa_crypto.c:1428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-1428) · [crypto.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-365) · [Адаптер LMX: crypto.lm2:12650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12650)
+  Источник: [psa_crypto.c:1428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-1428) · [crypto.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-365) · [Адаптер LMX: crypto.lm2:12963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12963)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_114826106d358049).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L23092)
+- [`crypto\psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L23410)
 
   Получите размер ключа из ключевых атрибутов.
 
@@ -1295,7 +1297,7 @@
 
   Лицензия примера — Apache-2.0.
 
-  **Форма вызова [`psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L23092):**
+  **Форма вызова [`psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L23410):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_bits(input_attributes)
@@ -1308,21 +1310,21 @@
 
   </details>
 
-  **Реализация в заголовке:** [crypto_struct.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-441) · [Адаптер LMX: crypto.lm2:23085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23085)
+  **Реализация в заголовке:** [crypto_struct.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-441) · [Адаптер LMX: crypto.lm2:23403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23403)
 
-  Источник: [crypto.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-353) · [Адаптер LMX: crypto.lm2:23085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23085) · [crypto.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-363) · [Адаптер LMX: crypto.lm2:23085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23085)
+  Источник: [crypto.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-353) · [Адаптер LMX: crypto.lm2:23403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23403) · [crypto.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-363) · [Адаптер LMX: crypto.lm2:23403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23403)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3415b31f41f77440).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L14607)
+- [`crypto\psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L14910)
 
   Получите parameter домена для ключа.
 
   **Результат:** #PSA_SUCCESS \emptydescription
 
-  **Форма вызова [`psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L14607):**
+  **Форма вызова [`psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L14910):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_domain_parameters(input_attributes input_data input_data_size input_data_length)
@@ -1336,42 +1338,42 @@
 
   </details>
 
-  **Реализация в заголовке:** [crypto_compat.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-206) · [Адаптер LMX: crypto.lm2:14594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14594)
+  **Реализация в заголовке:** [crypto_compat.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-206) · [Адаптер LMX: crypto.lm2:14897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14897)
 
-  Источник: [crypto_compat.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-192) · [Адаптер LMX: crypto.lm2:14594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14594) · [crypto_compat.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-206) · [Адаптер LMX: crypto.lm2:14594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14594)
+  Источник: [crypto_compat.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-192) · [Адаптер LMX: crypto.lm2:14897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14897) · [crypto_compat.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-206) · [Адаптер LMX: crypto.lm2:14897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14897)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e2aff8b879fbd621).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L23024)
+- [`crypto\psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L23342)
 
   Получите политику алгоритма регистрации из ключевых атрибутов.
 
   **Результат:** Алгоритм регистрации хранится в structure атрибутов.
 
-  **Форма вызова [`psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L23024):**
+  **Форма вызова [`psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L23342):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_enrollment_algorithm(input_attributes)
   ```
 
-  **Реализация в заголовке:** [crypto_extra.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-100) · [Адаптер LMX: crypto.lm2:23010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23010)
+  **Реализация в заголовке:** [crypto_extra.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-100) · [Адаптер LMX: crypto.lm2:23328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23328)
 
-  Источник: [crypto_extra.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-94) · [Адаптер LMX: crypto.lm2:23010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23010) · [crypto_extra.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-100) · [Адаптер LMX: crypto.lm2:23010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23010)
+  Источник: [crypto_extra.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-94) · [Адаптер LMX: crypto.lm2:23328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23328) · [crypto_extra.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-100) · [Адаптер LMX: crypto.lm2:23328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23328)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_48abba759adff268).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L23006)
+- [`crypto\psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L23324)
 
   Получите идентификатор ключа из ключевых атрибутов.
 
   **Результат:** Постоянный идентификатор, хранящийся в structure атрибута.
   Это значение не указано, если structure атрибута объявляет ключ как изменчивый.
 
-  **Форма вызова [`psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L23006):**
+  **Форма вызова [`psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L23324):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_id(input_attributes)
@@ -1384,21 +1386,21 @@
 
   </details>
 
-  **Реализация в заголовке:** [crypto_struct.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-350) · [Адаптер LMX: crypto.lm2:22998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22998)
+  **Реализация в заголовке:** [crypto_struct.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-350) · [Адаптер LMX: crypto.lm2:23316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23316)
 
-  Источник: [crypto.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-199) · [Адаптер LMX: crypto.lm2:22998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22998) · [crypto.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-211) · [Адаптер LMX: crypto.lm2:22998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22998)
+  Источник: [crypto.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-199) · [Адаптер LMX: crypto.lm2:23316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23316) · [crypto.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-211) · [Адаптер LMX: crypto.lm2:23316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23316)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ed98d8deed84af08).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L23035)
+- [`crypto\psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L23353)
 
   Получите lifetime по ключевым атрибутам.
 
   **Результат:** Значение lifetime, хранящееся в structure атрибута.
 
-  **Форма вызова [`psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L23035):**
+  **Форма вызова [`psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L23353):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_lifetime(input_attributes)
@@ -1411,15 +1413,15 @@
 
   </details>
 
-  **Реализация в заголовке:** [crypto_struct.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-377) · [Адаптер LMX: crypto.lm2:23028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23028)
+  **Реализация в заголовке:** [crypto_struct.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-377) · [Адаптер LMX: crypto.lm2:23346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23346)
 
-  Источник: [crypto.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-214) · [Адаптер LMX: crypto.lm2:23028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23028) · [crypto.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-224) · [Адаптер LMX: crypto.lm2:23028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23028)
+  Источник: [crypto.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-214) · [Адаптер LMX: crypto.lm2:23346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23346) · [crypto.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-224) · [Адаптер LMX: crypto.lm2:23346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23346)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_380511cdc0eb3f2d).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L14589)
+- [`crypto\psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L14892)
 
   Получите номер слота, в котором хранится ключ.
 
@@ -1428,7 +1430,7 @@
   Mbed TLS в настоящее время не возвращает эту ошибку.
   #PSA_ERROR_INVALID_ARGUMENT Ключ не находится в защищенном элементе.
 
-  **Форма вызова [`psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L14589):**
+  **Форма вызова [`psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L14892):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_slot_number(input_attributes input_slot_number)
@@ -1445,13 +1447,13 @@
 
   **Реализация C:** [psa_crypto.c:1456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-1456)
 
-  Источник: [crypto_extra.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-108) · [Адаптер LMX: crypto.lm2:14578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14578) · [crypto_extra.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-130) · [Адаптер LMX: crypto.lm2:14578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14578)
+  Источник: [crypto_extra.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-108) · [Адаптер LMX: crypto.lm2:14881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14881) · [crypto_extra.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-130) · [Адаптер LMX: crypto.lm2:14881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14881)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_97b8b9f83e47237b).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L23046)
+- [`crypto\psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L23364)
 
   Получите type ключа из ключевых атрибутов.
 
@@ -1477,7 +1479,7 @@
 
   Лицензия примера — Apache-2.0.
 
-  **Форма вызова [`psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L23046):**
+  **Форма вызова [`psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L23364):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_type(input_attributes)
@@ -1490,21 +1492,21 @@
 
   </details>
 
-  **Реализация в заголовке:** [crypto_struct.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-425) · [Адаптер LMX: crypto.lm2:23039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23039)
+  **Реализация в заголовке:** [crypto_struct.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-425) · [Адаптер LMX: crypto.lm2:23357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23357)
 
-  Источник: [crypto.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-341) · [Адаптер LMX: crypto.lm2:23039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23039) · [crypto.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-351) · [Адаптер LMX: crypto.lm2:23039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23039)
+  Источник: [crypto.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-341) · [Адаптер LMX: crypto.lm2:23357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23357) · [crypto.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-351) · [Адаптер LMX: crypto.lm2:23357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23357)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e05df7dde1aac9a1).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L23057)
+- [`crypto\psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L23375)
 
   Получите flag использования из ключевых атрибутов.
 
   **Результат:** flag использования хранятся в structure атрибутов.
 
-  **Форма вызова [`psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L23057):**
+  **Форма вызова [`psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L23375):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_usage_flags(input_attributes)
@@ -1517,42 +1519,42 @@
 
   </details>
 
-  **Реализация в заголовке:** [crypto_struct.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-401) · [Адаптер LMX: crypto.lm2:23050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23050)
+  **Реализация в заголовке:** [crypto_struct.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-401) · [Адаптер LMX: crypto.lm2:23368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23368)
 
-  Источник: [crypto.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-246) · [Адаптер LMX: crypto.lm2:23050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23050) · [crypto.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-256) · [Адаптер LMX: crypto.lm2:23050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23050)
+  Источник: [crypto.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-246) · [Адаптер LMX: crypto.lm2:23368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23368) · [crypto.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-256) · [Адаптер LMX: crypto.lm2:23368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23368)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0809f35f1fac463b).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L22300)
+- [`crypto\psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L22585)
 
   Проверьте, является ли handle нулевым.
 
   **Результат:** Ненулевое значение, если handle имеет значение null, и ноль в противном случае.
 
-  **Форма вызова [`psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L22300):**
+  **Форма вызова [`psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L22585):**
 
   ```lm2
   crypto\mbedtls\psa_key_handle_is_null(input_handle)
   ```
 
-  **Реализация в заголовке:** [crypto_compat.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:22293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22293)
+  **Реализация в заголовке:** [crypto_compat.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:22578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22578)
 
-  Источник: [crypto_compat.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:22293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22293) · [crypto_compat.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:22293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22293)
+  Источник: [crypto_compat.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:22578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22578) · [crypto_compat.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:22578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22578)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_72f6dfe1f4d67421).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L22336)
+- [`crypto\psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L22623)
 
   Проверьте, принадлежит ли идентификатор ключа встроенному диапазону ключей.
 
   **Результат:** 1 Идентификатор ключа является встроенным идентификатором ключа.
   0 Идентификатор ключа не является встроенным идентификатором ключа.
 
-  **Форма вызова [`psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L22336):**
+  **Форма вызова [`psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L22623):**
 
   ```lm2
   crypto\mbedtls\psa_key_id_is_builtin(input_key_id)
@@ -1564,17 +1566,16 @@
   Сохраним ответ `psa_key_id_is_builtin` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0
-  int: flag := crypto\mbedtls\psa_key_id_is_builtin(key_id)
+  int: matches := 0, flag := crypto\mbedtls\psa_key_id_is_builtin(key_id)
   if: flag
       matches += 1
   ```
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
-  **Реализация в заголовке:** [crypto_extra.h:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-696) · [Адаптер LMX: crypto.lm2:22329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22329)
+  **Реализация в заголовке:** [crypto_extra.h:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-696) · [Адаптер LMX: crypto.lm2:22616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22616)
 
-  Источник: [crypto_extra.h:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-687) · [Адаптер LMX: crypto.lm2:22329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22329) · [crypto_extra.h:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-696) · [Адаптер LMX: crypto.lm2:22329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22329)
+  Источник: [crypto_extra.h:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-687) · [Адаптер LMX: crypto.lm2:22616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22616) · [crypto_extra.h:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-696) · [Адаптер LMX: crypto.lm2:22616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22616)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6d432b0170e1b2c7).
 
@@ -1592,14 +1593,14 @@
 | `id1`, `id2`, `unused`, `usage_flags` | ID сравниваются как идентификаторы ключа/владельца; `usage_flags` задаёт разрешённые операции. |
 | APR: `key`, `rec`, `f`, `p` | `rec` описывает создаваемый ключ, `f` выбирает crypto context, `p` — pool; `key` принимает объект APR `key`. |
 
-- [`crypto\crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L277)
+- [`crypto\crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L299)
 
   Создайте ключ на основе предоставленного секретного кода или фразы-пароля. Ключ очищается при очистке context и может быть повторно использован в нескольких операциях шифрования или дешифрования.
 
   **Результат:** Возвращает APR_ENOKEY, если парольная фраза отсутствует или пуста, или если при создании ключа произошла внутренняя ошибка. APR_ENOCIPHER, если type или режим не поддерживается конкретной серверной частью. APR_EKEYTYPE, если type ключа неизвестен. APR_EPADDING, если заполнение было запрошено, но не поддерживается.
   APR_ENOTIMPL, если не реализовано.
 
-  **Форма вызова [`apr_crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L277):**
+  **Форма вызова [`apr_crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L299):**
 
   ```lm2
   crypto\apr_util\crypto_key(input_key input_rec input_f input_p)
@@ -1615,33 +1616,33 @@
 
   **Реализация C:** [apr_crypto.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-443)
 
-  Источник: [apr_crypto.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-297) · [Адаптер LMX: crypto.lm2:260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-260) · [apr_crypto.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-313) · [Адаптер LMX: crypto.lm2:260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-260)
+  Источник: [apr_crypto.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-297) · [Адаптер LMX: crypto.lm2:282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-282) · [apr_crypto.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-313) · [Адаптер LMX: crypto.lm2:282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-282)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_e6b57c375184449b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`crypto\mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L10846)
+- [`crypto\mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L11052)
 
   Сравните два идентификатора владельца ключа.
 
   **Результат:** Ненулевое значение, если два идентификатора владельца ключа равны, в противном случае — ноль.
 
-  **Форма вызова [`mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L10846):**
+  **Форма вызова [`mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L11052):**
 
   ```lm2
   crypto\mbedtls\mbedtls_key_owner_id_equal(input_id1 input_id2)
   ```
 
-  **Реализация в заголовке:** [crypto_platform.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_platform.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:10837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10837)
+  **Реализация в заголовке:** [crypto_platform.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_platform.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:11044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11044)
 
-  Источник: [crypto_platform.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_platform.h&lang=ru#line-50) · [Адаптер LMX: crypto.lm2:10837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10837) · [crypto_platform.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_platform.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:10837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10837)
+  Источник: [crypto_platform.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_platform.h&lang=ru#line-50) · [Адаптер LMX: crypto.lm2:11044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11044) · [crypto_platform.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_platform.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:11044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11044)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2856c5b742064b40).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L23081)
+- [`crypto\mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L23399)
 
   Зарегистрируйте ключ, который уже присутствует в защищенном элементе.
 
@@ -1660,7 +1661,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Наличие этого кода при ошибке инициализации зависит от реализации.
 
-  **Форма вызова [`mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L23081):**
+  **Форма вызова [`mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L23399):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_register_se_key(input_attributes)
@@ -1679,55 +1680,55 @@
 
   **Реализация C:** [psa_crypto.c:2168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2168)
 
-  Источник: [crypto_extra.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-177) · [Адаптер LMX: crypto.lm2:23061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23061) · [crypto_extra.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-225) · [Адаптер LMX: crypto.lm2:23061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23061)
+  Источник: [crypto_extra.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-177) · [Адаптер LMX: crypto.lm2:23379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23379) · [crypto_extra.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-225) · [Адаптер LMX: crypto.lm2:23379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23379)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_17204c5a05764cda).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L11486)
+- [`crypto\mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L11789)
 
   Сравните два ключевых идентификатора.
 
   **Результат:** Ненулевое значение, если два идентификатора ключа равны, в противном случае — ноль.
 
-  **Форма вызова [`mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L11486):**
+  **Форма вызова [`mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L11789):**
 
   ```lm2
   crypto\mbedtls\mbedtls_svc_key_id_equal(input_id1 input_id2)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [crypto_values.h:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2461) · [Адаптер LMX: crypto.lm2:11477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11477) · [crypto_values.h:2503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2503) · [Адаптер LMX: crypto.lm2:11477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11477)
+  **Реализация в заголовке — варианты исходников:** [crypto_values.h:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2461) · [Адаптер LMX: crypto.lm2:11781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11781) · [crypto_values.h:2503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2503) · [Адаптер LMX: crypto.lm2:11781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11781)
 
-  Источник: [crypto_values.h:2454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2454) · [Адаптер LMX: crypto.lm2:11477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11477) · [crypto_values.h:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2461) · [Адаптер LMX: crypto.lm2:11477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11477)
+  Источник: [crypto_values.h:2454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2454) · [Адаптер LMX: crypto.lm2:11781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11781) · [crypto_values.h:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2461) · [Адаптер LMX: crypto.lm2:11781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11781)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2d8d2f0ed911306f).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L21892)
+- [`crypto\mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L22151)
 
   Утилита для инициализации идентификатора ключа во время выполнения.
 
-  **Форма вызова [`mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L21892):**
+  **Форма вызова [`mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L22151):**
 
   ```lm2
   crypto\mbedtls\mbedtls_svc_key_id_make(input_unused input_key_id)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [crypto_values.h:2446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2446) · [Адаптер LMX: crypto.lm2:21884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21884) · [crypto_values.h:2489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2489) · [Адаптер LMX: crypto.lm2:21884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21884)
+  **Реализация в заголовке — варианты исходников:** [crypto_values.h:2446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2446) · [Адаптер LMX: crypto.lm2:22143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22143) · [crypto_values.h:2489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2489) · [Адаптер LMX: crypto.lm2:22143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22143)
 
-  Источник: [crypto_values.h:2441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2441) · [Адаптер LMX: crypto.lm2:21884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21884) · [crypto_values.h:2446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2446) · [Адаптер LMX: crypto.lm2:21884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21884)
+  Источник: [crypto_values.h:2441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2441) · [Адаптер LMX: crypto.lm2:22143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22143) · [crypto_values.h:2446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2446) · [Адаптер LMX: crypto.lm2:22143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22143)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d339486c2b186c34).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L24081)
+- [`crypto\psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L24398)
 
   Удалите атрибут номера слота из structure ключевых атрибутов.
 
-  **Форма вызова [`psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L24081):**
+  **Форма вызова [`psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L24398):**
 
   ```lm2
   crypto\mbedtls\psa_clear_key_slot_number(input_attributes)
@@ -1740,15 +1741,15 @@
 
   </details>
 
-  **Реализация в заголовке:** [crypto_extra.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-171) · [Адаптер LMX: crypto.lm2:24076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24076)
+  **Реализация в заголовке:** [crypto_extra.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-171) · [Адаптер LMX: crypto.lm2:24393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24393)
 
-  Источник: [crypto_extra.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-165) · [Адаптер LMX: crypto.lm2:24076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24076) · [crypto_extra.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-171) · [Адаптер LMX: crypto.lm2:24076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24076)
+  Источник: [crypto_extra.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-165) · [Адаптер LMX: crypto.lm2:24393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24393) · [crypto_extra.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-171) · [Адаптер LMX: crypto.lm2:24393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24393)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7ba8dea76774ea30).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L12622)
+- [`crypto\psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L12935)
 
   Сделайте копию ключа.
 
@@ -1768,7 +1769,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Наличие этого кода при ошибке инициализации зависит от реализации.
 
-  **Форма вызова [`psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L12622):**
+  **Форма вызова [`psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L12935):**
 
   ```lm2
   crypto\mbedtls\psa_copy_key(input_source_key input_attributes input_target_key)
@@ -1807,13 +1808,13 @@
 
   **Реализация C:** [psa_crypto.c:2214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2214)
 
-  Источник: [crypto.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-439) · [Адаптер LMX: crypto.lm2:12595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12595) · [crypto.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-527) · [Адаптер LMX: crypto.lm2:12595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12595)
+  Источник: [crypto.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-439) · [Адаптер LMX: crypto.lm2:12908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12908) · [crypto.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-527) · [Адаптер LMX: crypto.lm2:12908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12908)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_56379ca82025008b).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L12741)
+- [`crypto\psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L13054)
 
   Экспортируйте ключ в двоичном format.
 
@@ -1832,7 +1833,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Наличие этого кода при ошибке инициализации зависит от реализации.
 
-  **Форма вызова [`psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L12741):**
+  **Форма вызова [`psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L13054):**
 
   ```lm2
   crypto\mbedtls\psa_export_key(input_key input_data input_data_size input_data_length)
@@ -1882,13 +1883,13 @@
 
   **Реализация C:** [psa_crypto.c:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-1507)
 
-  Источник: [crypto.h:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-668) · [Адаптер LMX: crypto.lm2:12719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12719) · [crypto.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-756) · [Адаптер LMX: crypto.lm2:12719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12719)
+  Источник: [crypto.h:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-668) · [Адаптер LMX: crypto.lm2:13032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13032) · [crypto.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-756) · [Адаптер LMX: crypto.lm2:13032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13032)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_36428e07a814dc8a).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L12759)
+- [`crypto\psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L13072)
 
   Экспортируйте public key или открытую часть key pair в двоичном format.
 
@@ -1907,7 +1908,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Наличие этого кода при ошибке инициализации зависит от реализации.
 
-  **Форма вызова [`psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L12759):**
+  **Форма вызова [`psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L13072):**
 
   ```lm2
   crypto\mbedtls\psa_export_public_key(input_key input_data input_data_size input_data_length)
@@ -1948,29 +1949,29 @@
 
   **Реализация C:** [psa_crypto.c:1622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-1622)
 
-  Источник: [crypto.h:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-761) · [Адаптер LMX: crypto.lm2:12719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12719) · [crypto.h:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-831) · [Адаптер LMX: crypto.lm2:12719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12719)
+  Источник: [crypto.h:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-761) · [Адаптер LMX: crypto.lm2:13032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13032) · [crypto.h:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-831) · [Адаптер LMX: crypto.lm2:13032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13032)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3f32d77fd54bfc62).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L24112)
+- [`crypto\psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L24429)
 
-  **Форма вызова [`psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L24112):**
+  **Форма вызова [`psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L24429):**
 
   ```lm2
   crypto\mbedtls\psa_extend_key_usage_flags(input_usage_flags)
   ```
 
-  **Реализация в заголовке:** [crypto_struct.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-383) · [Адаптер LMX: crypto.lm2:24107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24107)
+  **Реализация в заголовке:** [crypto_struct.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-383) · [Адаптер LMX: crypto.lm2:24424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24424)
 
-  Источник: [crypto_struct.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-383) · [Адаптер LMX: crypto.lm2:24107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24107)
+  Источник: [crypto_struct.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-383) · [Адаптер LMX: crypto.lm2:24424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24424)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0c6d82173d48f20e).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L14459)
+- [`crypto\psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L14762)
 
   Создайте ключ или key pair.
 
@@ -1991,7 +1992,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Наличие этого кода при ошибке инициализации зависит от реализации.
 
-  **Форма вызова [`psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L14459):**
+  **Форма вызова [`psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L14762):**
 
   ```lm2
   crypto\mbedtls\psa_generate_key(input_attributes input_key)
@@ -2029,13 +2030,13 @@
 
   **Реализация C:** [psa_crypto.c:8361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8361)
 
-  Источник: [crypto.h:4199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4199) · [Адаптер LMX: crypto.lm2:14440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14440) · [crypto.h:4247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4247) · [Адаптер LMX: crypto.lm2:14440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14440)
+  Источник: [crypto.h:4199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4199) · [Адаптер LMX: crypto.lm2:14743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14743) · [crypto.h:4247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4247) · [Адаптер LMX: crypto.lm2:14743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14743)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5eab350cca19aac6).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L14405)
+- [`crypto\psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L14708)
 
   Создайте ключ или key pair, используя пользовательские производственные parameter.
 
@@ -2056,7 +2057,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Наличие этого кода при ошибке инициализации зависит от реализации.
 
-  **Форма вызова [`psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L14405):**
+  **Форма вызова [`psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L14708):**
 
   ```lm2
   crypto\mbedtls\psa_generate_key_custom(input_attributes input_custom input_custom_data input_custom_data_length input_key)
@@ -2077,13 +2078,13 @@
 
   **Реализация C:** [psa_crypto.c:8258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8258)
 
-  Источник: [crypto.h:4250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4250) · [Адаптер LMX: crypto.lm2:14378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14378) · [crypto.h:4300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4300) · [Адаптер LMX: crypto.lm2:14378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14378)
+  Источник: [crypto.h:4250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4250) · [Адаптер LMX: crypto.lm2:14681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14681) · [crypto.h:4300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4300) · [Адаптер LMX: crypto.lm2:14681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14681)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d3d09de78b4b7f7a).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14435)
+- [`crypto\psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14738)
 
   Создайте ключ или key pair, используя пользовательские производственные parameter.
 
@@ -2104,7 +2105,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Наличие этого кода при ошибке инициализации зависит от реализации.
 
-  **Форма вызова [`psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14435):**
+  **Форма вызова [`psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14738):**
 
   ```lm2
   crypto\mbedtls\psa_generate_key_ext(input_attributes input_params input_params_data_length input_key)
@@ -2124,13 +2125,13 @@
 
   **Реализация C:** [psa_crypto.c:8349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8349)
 
-  Источник: [crypto.h:4312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4312) · [Адаптер LMX: crypto.lm2:14410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14410) · [crypto.h:4357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4357) · [Адаптер LMX: crypto.lm2:14410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14410)
+  Источник: [crypto.h:4312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4312) · [Адаптер LMX: crypto.lm2:14713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14713) · [crypto.h:4357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4357) · [Адаптер LMX: crypto.lm2:14713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14713)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f6ddab44e2b96875).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L14373)
+- [`crypto\psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L14676)
 
   Импортируйте ключ в двоичном format.
 
@@ -2170,7 +2171,7 @@
 
   Лицензия примера — Apache-2.0.
 
-  **Форма вызова [`psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L14373):**
+  **Форма вызова [`psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L14676):**
 
   ```lm2
   crypto\mbedtls\psa_import_key(input_attributes input_data input_data_length input_key)
@@ -2196,13 +2197,13 @@
 
   **Реализация C:** [psa_crypto.c:2077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2077)
 
-  Источник: [crypto.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-590) · [Адаптер LMX: crypto.lm2:14343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14343) · [crypto.h:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-661) · [Адаптер LMX: crypto.lm2:14343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14343)
+  Источник: [crypto.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-590) · [Адаптер LMX: crypto.lm2:14646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14646) · [crypto.h:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-661) · [Адаптер LMX: crypto.lm2:14646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14646)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8a9a7e5029f3f69e).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L12689)
+- [`crypto\psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L13002)
 
   Откройте handle существующего постоянного ключа.
 
@@ -2219,7 +2220,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Наличие этого кода при ошибке инициализации зависит от реализации.
 
-  **Форма вызова [`psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L12689):**
+  **Форма вызова [`psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L13002):**
 
   ```lm2
   crypto\mbedtls\psa_open_key(input_key input_handle)
@@ -2246,13 +2247,13 @@
 
   **Реализация C:** [psa_crypto_slot_management.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_slot_management.c&lang=ru#line-993)
 
-  Источник: [crypto_compat.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-46) · [Адаптер LMX: crypto.lm2:12670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12670) · [crypto_compat.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-106) · [Адаптер LMX: crypto.lm2:12670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12670)
+  Источник: [crypto_compat.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-46) · [Адаптер LMX: crypto.lm2:12983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12983) · [crypto_compat.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-106) · [Адаптер LMX: crypto.lm2:12983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12983)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_175459306a2ac958).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L11528)
+- [`crypto\psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L11831)
 
   Удалите из memory несущественные копии ключевого материала.
 
@@ -2261,7 +2262,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Наличие этого кода при ошибке инициализации зависит от реализации.
 
-  **Форма вызова [`psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L11528):**
+  **Форма вызова [`psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L11831):**
 
   ```lm2
   crypto\mbedtls\psa_purge_key(input_key)
@@ -2280,7 +2281,7 @@
 
   **Реализация C:** [psa_crypto_slot_management.c:1062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_slot_management.c&lang=ru#line-1062)
 
-  Источник: [crypto.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-416) · [Адаптер LMX: crypto.lm2:11501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11501) · [crypto.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-437) · [Адаптер LMX: crypto.lm2:11501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11501)
+  Источник: [crypto.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-416) · [Адаптер LMX: crypto.lm2:11804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11804) · [crypto.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-437) · [Адаптер LMX: crypto.lm2:11804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11804)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b3272164aee9fc17).
 
@@ -2296,11 +2297,11 @@
 | `alg`, `alg2`, `bits`, `type`, `usage_flags` | Алгоритмы, разрядность ключа в битах, тип и разрешённые операции задаются соответствующими PSA constants. |
 | `lifetime`, `slot_number`, `data`, `data_length` | `lifetime`/slot выбирают хранилище; параметры группы передаются буфером с длиной в байтах. |
 
-- [`crypto\mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L20325)
+- [`crypto\mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L20593)
 
   Установите идентификатор владельца ключа.
 
-  **Форма вызова [`mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L20325):**
+  **Форма вызова [`mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L20593):**
 
   ```lm2
   crypto\mbedtls\mbedtls_set_key_owner_id(input_attributes input_owner)
@@ -2315,15 +2316,15 @@
 
   </details>
 
-  **Реализация в заголовке:** [crypto_struct.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-357) · [Адаптер LMX: crypto.lm2:20318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20318)
+  **Реализация в заголовке:** [crypto_struct.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-357) · [Адаптер LMX: crypto.lm2:20586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20586)
 
-  Источник: [crypto.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-152) · [Адаптер LMX: crypto.lm2:20318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20318) · [crypto.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-166) · [Адаптер LMX: crypto.lm2:20318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20318)
+  Источник: [crypto.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-152) · [Адаптер LMX: crypto.lm2:20586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20586) · [crypto.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-166) · [Адаптер LMX: crypto.lm2:20586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20586)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_921becc629760384).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L20362)
+- [`crypto\psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L20630)
 
   Объявите разрешенную политику алгоритма для ключа.
 
@@ -2347,7 +2348,7 @@
 
   Лицензия примера — Apache-2.0.
 
-  **Форма вызова [`psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L20362):**
+  **Форма вызова [`psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L20630):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_algorithm(input_attributes input_alg)
@@ -2369,15 +2370,15 @@
 
   </details>
 
-  **Реализация в заголовке:** [crypto_struct.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-407) · [Адаптер LMX: crypto.lm2:20355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20355)
+  **Реализация в заголовке:** [crypto_struct.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-407) · [Адаптер LMX: crypto.lm2:20623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20623)
 
-  Источник: [crypto.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-259) · [Адаптер LMX: crypto.lm2:20355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20355) · [crypto.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-289) · [Адаптер LMX: crypto.lm2:20355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20355)
+  Источник: [crypto.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-259) · [Адаптер LMX: crypto.lm2:20623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20623) · [crypto.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-289) · [Адаптер LMX: crypto.lm2:20623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20623)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6308fe37ce21fcce).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L20442)
+- [`crypto\psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L20710)
 
   Объявите размер ключа.
 
@@ -2401,7 +2402,7 @@
 
   Лицензия примера — Apache-2.0.
 
-  **Форма вызова [`psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L20442):**
+  **Форма вызова [`psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L20710):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_bits(input_attributes input_bits)
@@ -2416,22 +2417,22 @@
 
   </details>
 
-  **Реализация в заголовке:** [crypto_struct.h:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-431) · [Адаптер LMX: crypto.lm2:20434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20434)
+  **Реализация в заголовке:** [crypto_struct.h:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-431) · [Адаптер LMX: crypto.lm2:20702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20702)
 
-  Источник: [crypto.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-324) · [Адаптер LMX: crypto.lm2:20434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20434) · [crypto.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-338) · [Адаптер LMX: crypto.lm2:20434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20434)
+  Источник: [crypto.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-324) · [Адаптер LMX: crypto.lm2:20702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20702) · [crypto.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-338) · [Адаптер LMX: crypto.lm2:20702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20702)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b1f5095376cf0030).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L20417)
+- [`crypto\psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L20685)
 
   Установите parameter домена для ключа.
 
   **Результат:** #PSA_SUCCESS \emptydescription
   #PSA_ERROR_NOT_SUPPORTED \emptydescription
 
-  **Форма вызова [`psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L20417):**
+  **Форма вызова [`psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L20685):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_domain_parameters(input_attributes input_type input_data input_data_length)
@@ -2445,19 +2446,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [crypto_compat.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-180) · [Адаптер LMX: crypto.lm2:20404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20404)
+  **Реализация в заголовке:** [crypto_compat.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-180) · [Адаптер LMX: crypto.lm2:20672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20672)
 
-  Источник: [crypto_compat.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-164) · [Адаптер LMX: crypto.lm2:20404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20404) · [crypto_compat.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-180) · [Адаптер LMX: crypto.lm2:20404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20404)
+  Источник: [crypto_compat.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-164) · [Адаптер LMX: crypto.lm2:20672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20672) · [crypto_compat.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-180) · [Адаптер LMX: crypto.lm2:20672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20672)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a8ee265c43da89e3).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L20351)
+- [`crypto\psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L20619)
 
   Объявите алгоритм регистрации ключа.
 
-  **Форма вызова [`psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L20351):**
+  **Форма вызова [`psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L20619):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_enrollment_algorithm(input_attributes input_alg2)
@@ -2472,19 +2473,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [crypto_extra.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-87) · [Адаптер LMX: crypto.lm2:20343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20343)
+  **Реализация в заголовке:** [crypto_extra.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-87) · [Адаптер LMX: crypto.lm2:20611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20611)
 
-  Источник: [crypto_extra.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-68) · [Адаптер LMX: crypto.lm2:20343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20343) · [crypto_extra.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-87) · [Адаптер LMX: crypto.lm2:20343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20343)
+  Источник: [crypto_extra.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-68) · [Адаптер LMX: crypto.lm2:20611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20611) · [crypto_extra.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-87) · [Адаптер LMX: crypto.lm2:20611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20611)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0c721f788f7ae8d9).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L20338)
+- [`crypto\psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L20606)
 
   Объявите ключ как постоянный и установите его идентификатор ключа.
 
-  **Форма вызова [`psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L20338):**
+  **Форма вызова [`psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L20606):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_id(input_attributes input_key)
@@ -2504,19 +2505,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [crypto_struct.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-335) · [Адаптер LMX: crypto.lm2:20330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20330)
+  **Реализация в заголовке:** [crypto_struct.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-335) · [Адаптер LMX: crypto.lm2:20598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20598)
 
-  Источник: [crypto.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-124) · [Адаптер LMX: crypto.lm2:20330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20330) · [crypto.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-148) · [Адаптер LMX: crypto.lm2:20330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20330)
+  Источник: [crypto.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-124) · [Адаптер LMX: crypto.lm2:20598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20598) · [crypto.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-148) · [Адаптер LMX: crypto.lm2:20598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20598)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5ffebab96f87c574).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L20375)
+- [`crypto\psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L20643)
 
   Установите местоположение постоянного ключа.
 
-  **Форма вызова [`psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L20375):**
+  **Форма вызова [`psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L20643):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_lifetime(input_attributes input_lifetime)
@@ -2537,19 +2538,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [crypto_struct.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-364) · [Адаптер LMX: crypto.lm2:20367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20367)
+  **Реализация в заголовке:** [crypto_struct.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-364) · [Адаптер LMX: crypto.lm2:20635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20635)
 
-  Источник: [crypto.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-170) · [Адаптер LMX: crypto.lm2:20367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20367) · [crypto.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-196) · [Адаптер LMX: crypto.lm2:20367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20367)
+  Источник: [crypto.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-170) · [Адаптер LMX: crypto.lm2:20635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20635) · [crypto.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-196) · [Адаптер LMX: crypto.lm2:20635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20635)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_78a813d9f2ede865).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L20387)
+- [`crypto\psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L20655)
 
   Выберите номер слота, в котором хранится ключ.
 
-  **Форма вызова [`psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L20387):**
+  **Форма вызова [`psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L20655):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_slot_number(input_attributes input_slot_number)
@@ -2583,15 +2584,15 @@
 
   </details>
 
-  **Реализация в заголовке:** [crypto_extra.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-157) · [Адаптер LMX: crypto.lm2:20380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20380)
+  **Реализация в заголовке:** [crypto_extra.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-157) · [Адаптер LMX: crypto.lm2:20648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20648)
 
-  Источник: [crypto_extra.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-134) · [Адаптер LMX: crypto.lm2:20380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20380) · [crypto_extra.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-157) · [Адаптер LMX: crypto.lm2:20380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20380)
+  Источник: [crypto_extra.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-134) · [Адаптер LMX: crypto.lm2:20648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20648) · [crypto_extra.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-157) · [Адаптер LMX: crypto.lm2:20648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20648)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8f3143edf734a7dc).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L20399)
+- [`crypto\psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L20667)
 
   Объявите type ключа.
 
@@ -2615,7 +2616,7 @@
 
   Лицензия примера — Apache-2.0.
 
-  **Форма вызова [`psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L20399):**
+  **Форма вызова [`psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L20667):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_type(input_attributes input_type)
@@ -2630,15 +2631,15 @@
 
   </details>
 
-  **Реализация в заголовке:** [crypto_struct.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-419) · [Адаптер LMX: crypto.lm2:20392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20392)
+  **Реализация в заголовке:** [crypto_struct.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-419) · [Адаптер LMX: crypto.lm2:20660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20660)
 
-  Источник: [crypto.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-306) · [Адаптер LMX: crypto.lm2:20392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20392) · [crypto.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-320) · [Адаптер LMX: crypto.lm2:20392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20392)
+  Источник: [crypto.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-306) · [Адаптер LMX: crypto.lm2:20660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20660) · [crypto.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-320) · [Адаптер LMX: crypto.lm2:20660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20660)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2f72625e999e0a93).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L20429)
+- [`crypto\psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L20697)
 
   Объявите flag использования для ключа.
 
@@ -2662,7 +2663,7 @@
 
   Лицензия примера — Apache-2.0.
 
-  **Форма вызова [`psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L20429):**
+  **Форма вызова [`psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L20697):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_usage_flags(input_attributes input_usage_flags)
@@ -2679,9 +2680,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [crypto_struct.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-394) · [Адаптер LMX: crypto.lm2:20422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20422)
+  **Реализация в заголовке:** [crypto_struct.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-394) · [Адаптер LMX: crypto.lm2:20690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20690)
 
-  Источник: [crypto.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-227) · [Адаптер LMX: crypto.lm2:20422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20422) · [crypto.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-243) · [Адаптер LMX: crypto.lm2:20422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20422)
+  Источник: [crypto.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-227) · [Адаптер LMX: crypto.lm2:20690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20690) · [crypto.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-243) · [Адаптер LMX: crypto.lm2:20690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20690)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7c563c077f97f186).
 
@@ -2693,7 +2694,7 @@
 
 `handle` закрывается через `psa_close_key`; `key` уничтожается через `psa_destroy_key`. Это разные операции над `handle` и самим ключом.
 
-- [`crypto\psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L22314)
+- [`crypto\psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L22599)
 
   Закройте ручку-ключ.
 
@@ -2704,7 +2705,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Наличие этого кода при ошибке инициализации зависит от реализации.
 
-  **Форма вызова [`psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L22314):**
+  **Форма вызова [`psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L22599):**
 
   ```lm2
   crypto\mbedtls\psa_close_key(input_handle)
@@ -2743,13 +2744,13 @@
 
   **Реализация C:** [psa_crypto_slot_management.c:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_slot_management.c&lang=ru#line-1021)
 
-  Источник: [crypto_compat.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-109) · [Адаптер LMX: crypto.lm2:22304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22304) · [crypto_compat.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-147) · [Адаптер LMX: crypto.lm2:22304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22304)
+  Источник: [crypto_compat.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-109) · [Адаптер LMX: crypto.lm2:22589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22589) · [crypto_compat.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-147) · [Адаптер LMX: crypto.lm2:22589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22589)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_dfd2c111724eb6f1).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L11519)
+- [`crypto\psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L11822)
 
   Уничтожьте ключ.
 
@@ -2784,7 +2785,7 @@
 
   Лицензия примера — Apache-2.0.
 
-  **Форма вызова [`psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L11519):**
+  **Форма вызова [`psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L11822):**
 
   ```lm2
   crypto\mbedtls\psa_destroy_key(input_key)
@@ -2807,7 +2808,7 @@
 
   **Реализация C:** [psa_crypto.c:1280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-1280)
 
-  Источник: [crypto.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-532) · [Адаптер LMX: crypto.lm2:11501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11501) · [crypto.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-582) · [Адаптер LMX: crypto.lm2:11501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11501)
+  Источник: [crypto.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-532) · [Адаптер LMX: crypto.lm2:11804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11804) · [crypto.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-582) · [Адаптер LMX: crypto.lm2:11804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11804)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9d116f3a57e2e9c8).
 
@@ -2819,11 +2820,11 @@
 
 Init-функции не принимают аргументов и возвращают пустое значение `attributes`/policy. `attributes` в reset — изменяемый объект, чьи свойства сбрасываются.
 
-- [`crypto\psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L21975)
+- [`crypto\psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L22234)
 
   Возвращает начальное значение для structure ключевых атрибутов.
 
-  **Форма вызова [`psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L21975):**
+  **Форма вызова [`psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L22234):**
 
   ```lm2
   crypto\mbedtls\psa_key_attributes_init()
@@ -2843,35 +2844,35 @@ Init-функции не принимают аргументов и возвра
 
   При вызове `run` получим значение типа `psa_key_attributes_t`. Его можно передать следующему методу с таким же типом входа.
 
-  **Реализация в заголовке:** [crypto_struct.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-329) · [Адаптер LMX: crypto.lm2:21969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21969)
+  **Реализация в заголовке:** [crypto_struct.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-329) · [Адаптер LMX: crypto.lm2:22228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22228)
 
-  Источник: [crypto.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-120) · [Адаптер LMX: crypto.lm2:21969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21969) · [crypto.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-122) · [Адаптер LMX: crypto.lm2:21969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21969)
+  Источник: [crypto.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-120) · [Адаптер LMX: crypto.lm2:22228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22228) · [crypto.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-122) · [Адаптер LMX: crypto.lm2:22228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22228)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_25848a56a473e3c9).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L22063)
+- [`crypto\psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L22322)
 
-  **Форма вызова [`psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L22063):**
+  **Форма вызова [`psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L22322):**
 
   ```lm2
   crypto\mbedtls\psa_key_policy_init()
   ```
 
-  **Реализация в заголовке:** [crypto_struct.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-276) · [Адаптер LMX: crypto.lm2:22058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22058)
+  **Реализация в заголовке:** [crypto_struct.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-276) · [Адаптер LMX: crypto.lm2:22317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22317)
 
-  Источник: [crypto_struct.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-276) · [Адаптер LMX: crypto.lm2:22058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22058)
+  Источник: [crypto_struct.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-276) · [Адаптер LMX: crypto.lm2:22317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_498dc6b67f4b294c).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L24087)
+- [`crypto\psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L24404)
 
   Сбросьте structure ключевого атрибута в свежеинициализированное состояние.
 
-  **Форма вызова [`psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L24087):**
+  **Форма вызова [`psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L24404):**
 
   ```lm2
   crypto\mbedtls\psa_reset_key_attributes(input_attributes)
@@ -2888,7 +2889,7 @@ Init-функции не принимают аргументов и возвра
 
   **Реализация C:** [psa_crypto_client.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_client.c&lang=ru#line-17)
 
-  Источник: [crypto.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-396) · [Адаптер LMX: crypto.lm2:24076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24076) · [crypto.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-408) · [Адаптер LMX: crypto.lm2:24076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24076)
+  Источник: [crypto.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-396) · [Адаптер LMX: crypto.lm2:24393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24393) · [crypto.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-408) · [Адаптер LMX: crypto.lm2:24393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24393)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_51fc337a8a649b25).
 
@@ -2908,9 +2909,9 @@ Encapsulation получает общий секрет и передаваемо
 | `seed` | `seed` задаёт детерминированное создание пары или encapsulation; его размер зависит от выбранного варианта и операции. |
 | publickeybytes / secretkeybytes / ciphertextbytes / sharedsecretbytes / seedbytes | Эти запросы вызываются без аргументов и возвращают число байтов для своего семейства. |
 
-- [`crypto\crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7525)
+- [`crypto\crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7560)
 
-  **Форма вызова [`crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7525):**
+  **Форма вызова [`crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7560):**
 
   ```lm2
   crypto\libsodium\crypto_kem_ciphertextbytes()
@@ -2918,15 +2919,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [crypto_kem.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-16)
 
-  Источник: [crypto_kem.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
+  Источник: [crypto_kem.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ed5b587a38202c0c).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L4069)
+- [`crypto\crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L4170)
 
-  **Форма вызова [`crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L4069):**
+  **Форма вызова [`crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L4170):**
 
   ```lm2
   crypto\libsodium\crypto_kem_dec(input_ss input_ct input_sk)
@@ -2934,15 +2935,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [crypto_kem.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-59)
 
-  Источник: [crypto_kem.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-62) · [Адаптер LMX: crypto.lm2:4059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4059)
+  Источник: [crypto_kem.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-62) · [Адаптер LMX: crypto.lm2:4161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4161)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_cf7dc0358fbc897f).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4943)
+- [`crypto\crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L5028)
 
-  **Форма вызова [`crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4943):**
+  **Форма вызова [`crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L5028):**
 
   ```lm2
   crypto\libsodium\crypto_kem_enc(input_ct input_ss input_pk)
@@ -2950,15 +2951,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [crypto_kem.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-53)
 
-  Источник: [crypto_kem.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:4933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4933)
+  Источник: [crypto_kem.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:5019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5019)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_2ce5feaa4a4b782f).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8630)
+- [`crypto\crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8664)
 
-  **Форма вызова [`crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8630):**
+  **Форма вызова [`crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8664):**
 
   ```lm2
   crypto\libsodium\crypto_kem_keypair(input_pk input_sk)
@@ -2966,15 +2967,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [crypto_kem.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-47)
 
-  Источник: [crypto_kem.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-53) · [Адаптер LMX: crypto.lm2:8599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8599)
+  Источник: [crypto_kem.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-53) · [Адаптер LMX: crypto.lm2:8634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8634)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5de46926a51e1e7f).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7530)
+- [`crypto\crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7565)
 
-  **Форма вызова [`crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7530):**
+  **Форма вызова [`crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7565):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_ciphertextbytes()
@@ -2982,15 +2983,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [kem_mlkem768.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-17)
 
-  Источник: [crypto_kem_mlkem768.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
+  Источник: [crypto_kem_mlkem768.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b748aa34f98f4f3d).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6377)
+- [`crypto\crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6426)
 
-  **Форма вызова [`crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6377):**
+  **Форма вызова [`crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6426):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_dec(input_ss input_ct input_sk)
@@ -2998,15 +2999,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [kem_mlkem768.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-60)
 
-  Источник: [crypto_kem_mlkem768.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-61) · [Адаптер LMX: crypto.lm2:6365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6365)
+  Источник: [crypto_kem_mlkem768.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-61) · [Адаптер LMX: crypto.lm2:6415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6415)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7a6c23682ed7acc3).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6312)
+- [`crypto\crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6366)
 
-  **Форма вызова [`crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6312):**
+  **Форма вызова [`crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6366):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_enc(input_ct input_ss input_pk)
@@ -3014,15 +3015,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [kem_mlkem768.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-47)
 
-  Источник: [crypto_kem_mlkem768.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6300)
+  Источник: [crypto_kem_mlkem768.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6355)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_73cc8b943eab5831).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6331)
+- [`crypto\crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6383)
 
-  **Форма вызова [`crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6331):**
+  **Форма вызова [`crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6383):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_enc_deterministic(input_ct input_ss input_pk input_seed)
@@ -3030,15 +3031,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [kem_mlkem768.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-53)
 
-  Источник: [crypto_kem_mlkem768.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:6317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6317)
+  Источник: [crypto_kem_mlkem768.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:6371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6371)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_103a5f7c66edaf53).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6360)
+- [`crypto\crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6410)
 
-  **Форма вызова [`crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6360):**
+  **Форма вызова [`crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6410):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_keypair(input_pk input_sk)
@@ -3046,15 +3047,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [kem_mlkem768.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-41)
 
-  Источник: [crypto_kem_mlkem768.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:6352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6352)
+  Источник: [crypto_kem_mlkem768.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:6403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6403)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0fdce1470adf3ae8).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7535)
+- [`crypto\crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7570)
 
-  **Форма вызова [`crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7535):**
+  **Форма вызова [`crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7570):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_publickeybytes()
@@ -3062,15 +3063,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [kem_mlkem768.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-5)
 
-  Источник: [crypto_kem_mlkem768.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
+  Источник: [crypto_kem_mlkem768.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5c8c3cd9a31e69ae).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7540)
+- [`crypto\crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7575)
 
-  **Форма вызова [`crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7540):**
+  **Форма вызова [`crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7575):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_secretkeybytes()
@@ -3078,15 +3079,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [kem_mlkem768.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-11)
 
-  Источник: [crypto_kem_mlkem768.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
+  Источник: [crypto_kem_mlkem768.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b8596708f69e6302).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6347)
+- [`crypto\crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6398)
 
-  **Форма вызова [`crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6347):**
+  **Форма вызова [`crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6398):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_seed_keypair(input_pk input_sk input_seed)
@@ -3094,15 +3095,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [kem_mlkem768.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-35)
 
-  Источник: [crypto_kem_mlkem768.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:6336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6336)
+  Источник: [crypto_kem_mlkem768.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:6388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6388)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f34c612a1c149b22).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7545)
+- [`crypto\crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7580)
 
-  **Форма вызова [`crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7545):**
+  **Форма вызова [`crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7580):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_seedbytes()
@@ -3110,15 +3111,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [kem_mlkem768.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-29)
 
-  Источник: [crypto_kem_mlkem768.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
+  Источник: [crypto_kem_mlkem768.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_96bec7459757ed16).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7550)
+- [`crypto\crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7585)
 
-  **Форма вызова [`crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7550):**
+  **Форма вызова [`crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7585):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_sharedsecretbytes()
@@ -3126,15 +3127,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [kem_mlkem768.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-23)
 
-  Источник: [crypto_kem_mlkem768.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
+  Источник: [crypto_kem_mlkem768.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b0608a8673f2283a).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6653)
+- [`crypto\crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6688)
 
-  **Форма вызова [`crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6653):**
+  **Форма вызова [`crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6688):**
 
   ```lm2
   crypto\libsodium\crypto_kem_primitive()
@@ -3142,15 +3143,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [crypto_kem.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-34)
 
-  Источник: [crypto_kem.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-45) · [Адаптер LMX: crypto.lm2:6623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6623)
+  Источник: [crypto_kem.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-45) · [Адаптер LMX: crypto.lm2:6658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6658)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_60c050c7625725ca).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7555)
+- [`crypto\crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7590)
 
-  **Форма вызова [`crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7555):**
+  **Форма вызова [`crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7590):**
 
   ```lm2
   crypto\libsodium\crypto_kem_publickeybytes()
@@ -3158,15 +3159,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [crypto_kem.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-4)
 
-  Источник: [crypto_kem.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
+  Источник: [crypto_kem.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_26e1642efecc152f).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7560)
+- [`crypto\crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7595)
 
-  **Форма вызова [`crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7560):**
+  **Форма вызова [`crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7595):**
 
   ```lm2
   crypto\libsodium\crypto_kem_secretkeybytes()
@@ -3174,15 +3175,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [crypto_kem.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-10)
 
-  Источник: [crypto_kem.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
+  Источник: [crypto_kem.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b4c08504ed965d12).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4986)
+- [`crypto\crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5070)
 
-  **Форма вызова [`crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4986):**
+  **Форма вызова [`crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5070):**
 
   ```lm2
   crypto\libsodium\crypto_kem_seed_keypair(input_pk input_sk input_seed)
@@ -3190,15 +3191,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [crypto_kem.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-40)
 
-  Источник: [crypto_kem.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-48) · [Адаптер LMX: crypto.lm2:4947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4947)
+  Источник: [crypto_kem.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-48) · [Адаптер LMX: crypto.lm2:5032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5032)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_4b8e12107d1e6f3b).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7565)
+- [`crypto\crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7600)
 
-  **Форма вызова [`crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7565):**
+  **Форма вызова [`crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7600):**
 
   ```lm2
   crypto\libsodium\crypto_kem_seedbytes()
@@ -3210,23 +3211,22 @@ Encapsulation получает общий секрет и передаваемо
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_kem_seedbytes()` байтов?
 
   ```lm2
-  size_t: bytes := crypto\libsodium\crypto_kem_seedbytes()
-  size_t: hexDigits := bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_kem_seedbytes(), hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
 
   **Реализация C:** [crypto_kem.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-28)
 
-  Источник: [crypto_kem.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
+  Источник: [crypto_kem.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_baa304d239a9b5b6).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7570)
+- [`crypto\crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7605)
 
-  **Форма вызова [`crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7570):**
+  **Форма вызова [`crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7605):**
 
   ```lm2
   crypto\libsodium\crypto_kem_sharedsecretbytes()
@@ -3234,15 +3234,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [crypto_kem.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-22)
 
-  Источник: [crypto_kem.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-37) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
+  Источник: [crypto_kem.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-37) · [Адаптер LMX: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_386499b5508372e1).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7575)
+- [`crypto\crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7610)
 
-  **Форма вызова [`crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7575):**
+  **Форма вызова [`crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7610):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_ciphertextbytes()
@@ -3250,15 +3250,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [kem_xwing.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-66)
 
-  Источник: [crypto_kem_xwing.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
+  Источник: [crypto_kem_xwing.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_bf8bf6376330ead4).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6457)
+- [`crypto\crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6500)
 
-  **Форма вызова [`crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6457):**
+  **Форма вызова [`crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6500):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_dec(input_ss input_ct input_sk)
@@ -3266,15 +3266,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [kem_xwing.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-170)
 
-  Источник: [crypto_kem_xwing.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-60) · [Адаптер LMX: crypto.lm2:6445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6445)
+  Источник: [crypto_kem_xwing.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-60) · [Адаптер LMX: crypto.lm2:6489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6489)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e249b994dbd2e30a).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6393)
+- [`crypto\crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6441)
 
-  **Форма вызова [`crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6393):**
+  **Форма вызова [`crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6441):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_enc(input_ct input_ss input_pk)
@@ -3282,15 +3282,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [kem_xwing.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-155)
 
-  Источник: [crypto_kem_xwing.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6382)
+  Источник: [crypto_kem_xwing.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6431)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c14754f4454be148).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6411)
+- [`crypto\crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6457)
 
-  **Форма вызова [`crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6411):**
+  **Форма вызова [`crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6457):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_enc_deterministic(input_ct input_ss input_pk input_seed)
@@ -3298,15 +3298,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [kem_xwing.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-118)
 
-  Источник: [crypto_kem_xwing.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-53) · [Адаптер LMX: crypto.lm2:6398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6398)
+  Источник: [crypto_kem_xwing.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-53) · [Адаптер LMX: crypto.lm2:6446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6446)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_083a3b5cf25a3772).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6440)
+- [`crypto\crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6484)
 
-  **Форма вызова [`crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6440):**
+  **Форма вызова [`crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6484):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_keypair(input_pk input_sk)
@@ -3314,15 +3314,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [kem_xwing.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-105)
 
-  Источник: [crypto_kem_xwing.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:6432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6432)
+  Источник: [crypto_kem_xwing.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:6477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6477)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_955b1af980cf9e49).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7580)
+- [`crypto\crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7615)
 
-  **Форма вызова [`crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7580):**
+  **Форма вызова [`crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7615):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_publickeybytes()
@@ -3330,15 +3330,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [kem_xwing.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-54)
 
-  Источник: [crypto_kem_xwing.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
+  Источник: [crypto_kem_xwing.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5f5bcde4486fcaab).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7585)
+- [`crypto\crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7620)
 
-  **Форма вызова [`crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7585):**
+  **Форма вызова [`crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7620):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_secretkeybytes()
@@ -3346,15 +3346,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [kem_xwing.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-60)
 
-  Источник: [crypto_kem_xwing.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
+  Источник: [crypto_kem_xwing.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_384428c86de8222f).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6427)
+- [`crypto\crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6472)
 
-  **Форма вызова [`crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6427):**
+  **Форма вызова [`crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6472):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_seed_keypair(input_pk input_sk input_seed)
@@ -3362,15 +3362,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [kem_xwing.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-84)
 
-  Источник: [crypto_kem_xwing.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:6416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6416)
+  Источник: [crypto_kem_xwing.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:6462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6462)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c44e11a3866f420b).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7590)
+- [`crypto\crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7625)
 
-  **Форма вызова [`crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7590):**
+  **Форма вызова [`crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7625):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_seedbytes()
@@ -3378,15 +3378,15 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [kem_xwing.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-78)
 
-  Источник: [crypto_kem_xwing.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
+  Источник: [crypto_kem_xwing.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_93c3381bc75052d7).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7595)
+- [`crypto\crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7630)
 
-  **Форма вызова [`crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7595):**
+  **Форма вызова [`crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7630):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_sharedsecretbytes()
@@ -3394,7 +3394,7 @@ Encapsulation получает общий секрет и передаваемо
 
   **Реализация C:** [kem_xwing.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-72)
 
-  Источник: [crypto_kem_xwing.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
+  Источник: [crypto_kem_xwing.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_39ab17741e8e32c1).
 
@@ -3412,11 +3412,11 @@ Key wrapping защищает материал ключа для хранени�
 | `output`, `out_size`, `out_len` | Выходной буфер имеет `out_size` байтов; `out_len` принимает длину полученного ключевого материала или упаковки. |
 | `verbose` | Ненулевое значение включает вывод результатов самопроверки. |
 
-- [`crypto\mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L23769)
+- [`crypto\mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L24086)
 
   Эта function освобождает и очищает указанный context переноса ключа и базовый подконтекст шифрования.
 
-  **Форма вызова [`mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L23769):**
+  **Форма вызова [`mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L24086):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_free(input_ctx)
@@ -3431,17 +3431,17 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [nist_kw.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-103)
 
-  Источник: [nist_kw.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-100) · [nist_kw.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=ru#line-91) · [Адаптер LMX: crypto.lm2:23764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23764)
+  Источник: [nist_kw.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-100) · [nist_kw.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=ru#line-91) · [Адаптер LMX: crypto.lm2:24081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24081)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_fec3a4431fd517da).
 
   **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L23776)
+- [`crypto\mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L24093)
 
   Эта function инициализирует указанный context переноса ключей, чтобы сделать ссылки действительными и подготовить context для mbedtls_nist_kw_setkey() или mbedtls_nist_kw_free().
 
-  **Форма вызова [`mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L23776):**
+  **Форма вызова [`mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L24093):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_init(input_ctx)
@@ -3456,20 +3456,20 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [nist_kw.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-46)
 
-  Источник: [nist_kw.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-43) · [nist_kw.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=ru#line-59) · [Адаптер LMX: crypto.lm2:23764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23764)
+  Источник: [nist_kw.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-43) · [nist_kw.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=ru#line-59) · [Адаптер LMX: crypto.lm2:24081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24081)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4348fb2694c57fc2).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10263)
+- [`crypto\mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10382)
 
   Процедура проверки упаковки ключей.
 
   **Результат:** `0` об успехе.
   `1` при сбое.
 
-  **Форма вызова [`mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10263):**
+  **Форма вызова [`mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10382):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_self_test(input_verbose)
@@ -3481,22 +3481,23 @@ Key wrapping защищает материал ключа для хранени�
   Проверим `NIST_KW` без промежуточного вывода.
 
   ```lm2
-  int: verbose := 0
-  int: status := crypto\mbedtls\mbedtls_nist_kw_self_test(verbose)
-  int: passed := status = 0
+  int:
+      verbose := 0
+      status := crypto\mbedtls\mbedtls_nist_kw_self_test(verbose)
+      passed := status = 0
   ```
 
   Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
 
   **Реализация C:** [nist_kw.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-584)
 
-  Источник: [nist_kw.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=ru#line-153) · [Адаптер LMX: crypto.lm2:10144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10144) · [nist_kw.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=ru#line-159) · [Адаптер LMX: crypto.lm2:10144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10144)
+  Источник: [nist_kw.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=ru#line-153) · [Адаптер LMX: crypto.lm2:10263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10263) · [nist_kw.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=ru#line-159) · [Адаптер LMX: crypto.lm2:10263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10263)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e823aa7929f9da55).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L18545)
+- [`crypto\mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L18823)
 
   Эта function инициализирует context переноса ключей, заданный в parameter ctx, и устанавливает cryptographic key.
 
@@ -3505,7 +3506,7 @@ Key wrapping защищает материал ключа для хранени�
   `MBEDTLS_ERR_CIPHER_FEATURE_UNAVAILABLE` для битовых блочных шифров 128, которые не поддерживаются.
   специфичный для шифрования error code при сбое базового шифра.
 
-  **Форма вызова [`mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L18545):**
+  **Форма вызова [`mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L18823):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_setkey(input_ctx input_cipher input_key input_keybits input_is_wrap)
@@ -3513,13 +3514,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [nist_kw.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-51)
 
-  Источник: [nist_kw.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=ru#line-69) · [Адаптер LMX: crypto.lm2:18528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18528) · [nist_kw.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=ru#line-85) · [Адаптер LMX: crypto.lm2:18528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18528)
+  Источник: [nist_kw.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=ru#line-69) · [Адаптер LMX: crypto.lm2:18806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18806) · [nist_kw.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=ru#line-85) · [Адаптер LMX: crypto.lm2:18806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18806)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_829d6f6424cb7fd6).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L18575)
+- [`crypto\mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L18853)
 
   Эта function расшифровывает buffer, используя перенос ключей.
 
@@ -3528,7 +3529,7 @@ Key wrapping защищает материал ключа для хранени�
   `MBEDTLS_ERR_CIPHER_AUTH_FAILED` — ошибка проверки зашифрованного текста.
   специфичный для шифрования error code при сбое базового шифра.
 
-  **Форма вызова [`mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L18575):**
+  **Форма вызова [`mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L18853):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_unwrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
@@ -3544,13 +3545,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [nist_kw.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-323)
 
-  Источник: [nist_kw.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-319) · [nist_kw.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=ru#line-124) · [Адаптер LMX: crypto.lm2:18550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18550)
+  Источник: [nist_kw.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-319) · [nist_kw.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=ru#line-124) · [Адаптер LMX: crypto.lm2:18828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18828)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ca0270b9300e4117).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L18593)
+- [`crypto\mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L18871)
 
   Эта function шифрует buffer, используя перенос ключей.
 
@@ -3558,7 +3559,7 @@ Key wrapping защищает материал ключа для хранени�
   `MBEDTLS_ERR_CIPHER_BAD_INPUT_DATA` — недопустимая длина ввода.
   специфичный для шифрования error code при сбое базового шифра.
 
-  **Форма вызова [`mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L18593):**
+  **Форма вызова [`mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L18871):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_wrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
@@ -3574,7 +3575,7 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [nist_kw.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-129)
 
-  Источник: [nist_kw.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-125) · [nist_kw.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=ru#line-99) · [Адаптер LMX: crypto.lm2:18550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18550)
+  Источник: [nist_kw.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-125) · [nist_kw.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=ru#line-99) · [Адаптер LMX: crypto.lm2:18828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18828)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d87a0427be11e322).
 
@@ -3598,7 +3599,7 @@ Key wrapping защищает материал ключа для хранени�
 | `swap`, `r`, `ret`, `verbose` | `swap` управляет conditional `swap`; r/`ret` принимает результат отдельных проверок, `verbose` включает вывод результатов самопроверки. |
 | `count`, `p`, `fout` | `count` — число битов сдвига MPI. В `write_file` строка `p` задаёт префикс, `fout` — поток вывода; при `fout = NULL` используется стандартный вывод. |
 
-- [`crypto\mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L18233)
+- [`crypto\mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L18518)
 
   Выполните unsigned сложение MPI: X = |A| + |Б|
 
@@ -3606,7 +3607,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L18233):**
+  **Форма вызова [`mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L18518):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_add_abs(input_X input_A input_B)
@@ -3621,13 +3622,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1005)
 
-  Источник: [bignum.c:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1002) · [bignum.h:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-685) · [Адаптер LMX: crypto.lm2:18221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18221)
+  Источник: [bignum.c:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1002) · [bignum.h:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-685) · [Адаптер LMX: crypto.lm2:18507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18507)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_fcea906db8a0f111).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L18155)
+- [`crypto\mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L18443)
 
   Выполните signed сложение MPI и integer: X = A + b.
 
@@ -3635,7 +3636,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L18155):**
+  **Форма вызова [`mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L18443):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_add_int(input_X input_A input_b)
@@ -3650,13 +3651,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:1166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1166)
 
-  Источник: [bignum.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1163) · [bignum.h:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-742) · [Адаптер LMX: crypto.lm2:18143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18143)
+  Источник: [bignum.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1163) · [bignum.h:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-742) · [Адаптер LMX: crypto.lm2:18431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18431)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_748c10f26a48f6fa).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18243)
+- [`crypto\mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18528)
 
   Выполните signed сложение MPI: X = A + B.
 
@@ -3664,7 +3665,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18243):**
+  **Форма вызова [`mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18528):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_add_mpi(input_X input_A input_B)
@@ -3679,19 +3680,19 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1150)
 
-  Источник: [bignum.c:1147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1147) · [bignum.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-714) · [Адаптер LMX: crypto.lm2:18221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18221)
+  Источник: [bignum.c:1147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1147) · [bignum.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-714) · [Адаптер LMX: crypto.lm2:18507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18507)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f1373396492825af).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L22861)
+- [`crypto\mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L23180)
 
   Возвращает количество bit до старшего bit значения `1.` включительно.
 
   **Результат:** Число bit до старшего bit значения `1.` включительно.
 
-  **Форма вызова [`mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L22861):**
+  **Форма вызова [`mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L23180):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_bitlen(input_X)
@@ -3720,13 +3721,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-478)
 
-  Источник: [bignum.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-475) · [bignum.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-430) · [Адаптер LMX: crypto.lm2:22854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22854)
+  Источник: [bignum.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-475) · [bignum.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-430) · [Адаптер LMX: crypto.lm2:23173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5feb1e07ff2962e4).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L22842)
+- [`crypto\mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L23161)
 
   Сравните абсолютные значения двух MPI.
 
@@ -3734,7 +3735,7 @@ Key wrapping защищает материал ключа для хранени�
   \c -1, если `|X|` меньше, чем `|Y|`.
   `0` , если `|X|` равен `|Y|`.
 
-  **Форма вызова [`mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L22842):**
+  **Форма вызова [`mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L23161):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_cmp_abs(input_X input_Y)
@@ -3749,20 +3750,20 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-899)
 
-  Источник: [bignum.c:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-896) · [bignum.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-631) · [Адаптер LMX: crypto.lm2:22833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22833)
+  Источник: [bignum.c:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-896) · [bignum.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-631) · [Адаптер LMX: crypto.lm2:23153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23153)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_355462bba370480f).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L13886)
+- [`crypto\mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L14197)
 
   Сравните MPI с integer.
 
   **Результат:** `1`, если `X` больше, чем `z.` \c -1, если `X` меньше, чем `z.`
   `0` , если `X` равен `z.`
 
-  **Форма вызова [`mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L13886):**
+  **Форма вызова [`mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L14197):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_cmp_int(input_X input_z)
@@ -3777,20 +3778,20 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-989)
 
-  Источник: [bignum.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-986) · [bignum.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-673) · [Адаптер LMX: crypto.lm2:13877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13877)
+  Источник: [bignum.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-986) · [bignum.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-673) · [Адаптер LMX: crypto.lm2:14188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14188)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7a36eed3e5225042).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L22850)
+- [`crypto\mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L23169)
 
   Сравните два MPI.
 
   **Результат:** `1`, если `X` больше, чем `Y.` \c -1, если `X` меньше, чем `Y.`
   `0` , если `X` равен `Y.`
 
-  **Форма вызова [`mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L22850):**
+  **Форма вызова [`mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L23169):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_cmp_mpi(input_X input_Y)
@@ -3805,13 +3806,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-940)
 
-  Источник: [bignum.c:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-937) · [bignum.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-643) · [Адаптер LMX: crypto.lm2:22833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22833)
+  Источник: [bignum.c:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-937) · [bignum.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-643) · [Адаптер LMX: crypto.lm2:23153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23153)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_11dec85cdef97aea).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L18138)
+- [`crypto\mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L18426)
 
   Сделайте копию MPI.
 
@@ -3819,7 +3820,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова [`mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L18138):**
+  **Форма вызова [`mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L18426):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_copy(input_X input_Y)
@@ -3840,13 +3841,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-307)
 
-  Источник: [bignum.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-299) · [bignum.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-293) · [Адаптер LMX: crypto.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18128)
+  Источник: [bignum.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-299) · [bignum.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-293) · [Адаптер LMX: crypto.lm2:18416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18416)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d339b68b0049f6d8).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L18359)
+- [`crypto\mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L18640)
 
   Выполните деление с остатком MPI на integer: A = Q * b + R.
 
@@ -3855,7 +3856,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_DIVISION_BY_ZERO, если `b` равен нулю.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L18359):**
+  **Форма вызова [`mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L18640):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_div_int(input_Q input_R input_A input_b)
@@ -3870,13 +3871,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:1521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1521)
 
-  Источник: [bignum.c:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1518) · [bignum.h:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-823) · [Адаптер LMX: crypto.lm2:18343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18343)
+  Источник: [bignum.c:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1518) · [bignum.h:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-823) · [Адаптер LMX: crypto.lm2:18625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18625)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0aa474c5b82a2387).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18380)
+- [`crypto\mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18659)
 
   Выполните деление с остатком двух MPI: A = Q * B + R.
 
@@ -3885,7 +3886,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_DIVISION_BY_ZERO, если `B` равен нулю.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18380):**
+  **Форма вызова [`mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18659):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_div_mpi(input_Q input_R input_A input_B)
@@ -3900,13 +3901,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:1398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1398)
 
-  Источник: [bignum.c:1395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1395) · [bignum.h:802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-802) · [Адаптер LMX: crypto.lm2:18364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18364)
+  Источник: [bignum.c:1395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1395) · [bignum.h:802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-802) · [Адаптер LMX: crypto.lm2:18645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18645)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_95c298c7455e792f).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L18320)
+- [`crypto\mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L18602)
 
   Выполните модульное возведение в степень: X = A^E mod N
 
@@ -3915,7 +3916,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_BAD_INPUT_DATA, если `N` отрицательное или четное значение, или если `E` отрицательное значение.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L18320):**
+  **Форма вызова [`mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L18602):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_exp_mod(input_X input_A input_E input_N input_prec_RR)
@@ -3923,13 +3924,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:1737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1737)
 
-  Источник: [bignum.h:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-883) · [Адаптер LMX: crypto.lm2:18298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18298) · [bignum.h:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-910) · [Адаптер LMX: crypto.lm2:18298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18298)
+  Источник: [bignum.h:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-883) · [Адаптер LMX: crypto.lm2:18582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18582) · [bignum.h:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-910) · [Адаптер LMX: crypto.lm2:18582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18582)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_dfe2b618e3f3969d).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L18488)
+- [`crypto\mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L18766)
 
   Заполните MPI количеством случайных byte.
 
@@ -3937,7 +3938,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при сбое.
 
-  **Форма вызова [`mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L18488):**
+  **Форма вызова [`mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L18766):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_fill_random(input_X input_size input_f_rng input_p_rng)
@@ -3954,13 +3955,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:1881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1881)
 
-  Источник: [bignum.h:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-914) · [Адаптер LMX: crypto.lm2:18474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18474) · [bignum.h:931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-931) · [Адаптер LMX: crypto.lm2:18474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18474)
+  Источник: [bignum.h:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-914) · [Адаптер LMX: crypto.lm2:18752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18752) · [bignum.h:931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-931) · [Адаптер LMX: crypto.lm2:18752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18752)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f937120edb841216).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L18200)
+- [`crypto\mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L18487)
 
   Вычислите наибольший общий делитель: G = НОД(A, B)
 
@@ -3968,7 +3969,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L18200):**
+  **Форма вызова [`mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L18487):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_gcd(input_G input_A input_B)
@@ -3983,13 +3984,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:1825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1825)
 
-  Источник: [bignum.c:1821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1821) · [bignum.h:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-973) · [Адаптер LMX: crypto.lm2:18187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18187)
+  Источник: [bignum.c:1821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1821) · [bignum.h:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-973) · [Адаптер LMX: crypto.lm2:18475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18475)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d0883fb0a8ea18b6).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L18469)
+- [`crypto\mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L18747)
 
   Создайте простое число.
 
@@ -3997,7 +3998,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   #MBEDTLS_ERR_MPI_BAD_INPUT_DATA, если `nbits` не находится между
 
-  **Форма вызова [`mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L18469):**
+  **Форма вызова [`mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L18747):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_gen_prime(input_X input_nbits input_flags input_f_rng input_p_rng)
@@ -4012,13 +4013,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:2278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-2278)
 
-  Источник: [bignum.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-1050) · [Адаптер LMX: crypto.lm2:18451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18451) · [bignum.h:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-1069) · [Адаптер LMX: crypto.lm2:18451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18451)
+  Источник: [bignum.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-1050) · [Адаптер LMX: crypto.lm2:18729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18729) · [bignum.h:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-1069) · [Адаптер LMX: crypto.lm2:18729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18729)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_35b605587a604d9c).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L18437)
+- [`crypto\mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L18715)
 
   Увеличьте MPI до указанного количества конечностей.
 
@@ -4026,7 +4027,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова [`mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L18437):**
+  **Форма вызова [`mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L18715):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_grow(input_X input_nblimbs)
@@ -4043,13 +4044,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-209)
 
-  Источник: [bignum.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-206) · [bignum.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-261) · [Адаптер LMX: crypto.lm2:18427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18427)
+  Источник: [bignum.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-206) · [bignum.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-261) · [Адаптер LMX: crypto.lm2:18705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18705)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e415d9c160193b5d).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L18293)
+- [`crypto\mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L18577)
 
   Вычислите обратное модульное выражение: X = A^-1 mod N
 
@@ -4058,7 +4059,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_BAD_INPUT_DATA, если `N` меньше или равно единице.
   #MBEDTLS_ERR_MPI_NOT_ACCEPTABLE, если `A` не имеет обратного модуля по отношению к `N.`.
 
-  **Форма вызова [`mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L18293):**
+  **Форма вызова [`mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L18577):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_inv_mod(input_X input_A input_N)
@@ -4075,19 +4076,19 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:2042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-2042)
 
-  Источник: [bignum.c:2037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-2037) · [bignum.h:988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-988) · [Адаптер LMX: crypto.lm2:18277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18277)
+  Источник: [bignum.c:2037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-2037) · [bignum.h:988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-988) · [Адаптер LMX: crypto.lm2:18562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18562)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_39abd6dfe857908b).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L22868)
+- [`crypto\mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L23187)
 
   Возвращает количество bit значения `0` перед младшим bit значения `1.`.
 
   **Результат:** Количество bit значения `0` перед младшим bit значения `1` в `X.`.
 
-  **Форма вызова [`mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L22868):**
+  **Форма вызова [`mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L23187):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_lsb(input_X)
@@ -4104,20 +4105,20 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-462)
 
-  Источник: [bignum.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-459) · [bignum.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-416) · [Адаптер LMX: crypto.lm2:22854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22854)
+  Источник: [bignum.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-459) · [bignum.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-416) · [Адаптер LMX: crypto.lm2:23173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_402fde8346fad707).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L13905)
+- [`crypto\mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L14215)
 
   Проверьте, меньше ли MPI другого за постоянное время.
 
   **Результат:** 0 об успехе.
   MBEDTLS_ERR_MPI_BAD_INPUT_DATA, если выделенная длина двух входных MPI не одинакова.
 
-  **Форма вызова [`mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L13905):**
+  **Форма вызова [`mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L14215):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_lt_mpi_ct(input_X input_Y input_ret)
@@ -4135,13 +4136,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-57)
 
-  Источник: [bignum.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-54) · [bignum.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-655) · [Адаптер LMX: crypto.lm2:13891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13891)
+  Источник: [bignum.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-54) · [bignum.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-655) · [Адаптер LMX: crypto.lm2:14202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14202)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e81ccefa0a9816b7).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L18523)
+- [`crypto\mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L18801)
 
   Выполните модульное сокращение относительно integer. г = мод b
 
@@ -4151,7 +4152,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_NEGATIVE_VALUE, если `b` отрицательный.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L18523):**
+  **Форма вызова [`mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L18801):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_mod_int(input_r input_A input_b)
@@ -4166,13 +4167,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:1565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1565)
 
-  Источник: [bignum.c:1562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1562) · [bignum.h:864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-864) · [Адаптер LMX: crypto.lm2:18510](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18510)
+  Источник: [bignum.c:1562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1562) · [bignum.h:864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-864) · [Адаптер LMX: crypto.lm2:18788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18788)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3e41074092fd2a68).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18217)
+- [`crypto\mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18503)
 
   Выполните модульное сокращение. R = мод B
 
@@ -4182,7 +4183,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_NEGATIVE_VALUE, если `B` отрицательный.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18217):**
+  **Форма вызова [`mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18503):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_mod_mpi(input_R input_A input_B)
@@ -4197,13 +4198,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:1539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1539)
 
-  Источник: [bignum.c:1536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1536) · [bignum.h:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-844) · [Адаптер LMX: crypto.lm2:18204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18204)
+  Источник: [bignum.c:1536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1536) · [bignum.h:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-844) · [Адаптер LMX: crypto.lm2:18491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18491)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_69b8f440943f256d).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L18182)
+- [`crypto\mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L18470)
 
   Выполните умножение MPI на integer без знака: X = A * b.
 
@@ -4211,7 +4212,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L18182):**
+  **Форма вызова [`mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L18470):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_mul_int(input_X input_A input_b)
@@ -4226,13 +4227,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:1258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1258)
 
-  Источник: [bignum.c:1255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1255) · [bignum.h:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-786) · [Адаптер LMX: crypto.lm2:18170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18170)
+  Источник: [bignum.c:1255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1255) · [bignum.h:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-786) · [Адаптер LMX: crypto.lm2:18458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18458)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7ea1952a7d2e5e40).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18253)
+- [`crypto\mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18538)
 
   Выполните умножение двух MPI: X = A * B.
 
@@ -4240,7 +4241,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18253):**
+  **Форма вызова [`mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18538):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_mul_mpi(input_X input_A input_B)
@@ -4255,13 +4256,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:1198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1198)
 
-  Источник: [bignum.c:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1195) · [bignum.h:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-771) · [Адаптер LMX: crypto.lm2:18221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18221)
+  Источник: [bignum.c:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1195) · [bignum.h:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-771) · [Адаптер LMX: crypto.lm2:18507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18507)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f5c3a1b797c2bb96).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L18123)
+- [`crypto\mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L18411)
 
   Генерируйте случайное число равномерно в диапазоне.
 
@@ -4271,7 +4272,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_NOT_ACCEPTABLE, если реализации не удалось найти подходящее значение за ограниченное количество попыток. Вероятность этого незначительна, если `N` значительно больше, чем `min`, что справедливо для всех обычных криптографических приложений.
   Еще один отрицательный error code при сбое.
 
-  **Форма вызова [`mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L18123):**
+  **Форма вызова [`mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L18411):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_random(input_X input_min input_N input_f_rng input_p_rng)
@@ -4294,13 +4295,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:1900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1900)
 
-  Источник: [bignum.h:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-935) · [Адаптер LMX: crypto.lm2:18103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18103) · [bignum.h:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-967) · [Адаптер LMX: crypto.lm2:18103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18103)
+  Источник: [bignum.h:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-935) · [Адаптер LMX: crypto.lm2:18391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18391) · [bignum.h:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-967) · [Адаптер LMX: crypto.lm2:18391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18391)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8d0004d38eab3071).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L18040)
+- [`crypto\mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L18328)
 
   Импортируйте MPI из двоичных данных без знака с прямым порядком байтов.
 
@@ -4308,7 +4309,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L18040):**
+  **Форма вызова [`mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L18328):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_read_binary(input_X input_buf input_buflen)
@@ -4327,13 +4328,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-825)
 
-  Источник: [bignum.c:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-819) · [bignum.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-539) · [Адаптер LMX: crypto.lm2:18028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18028)
+  Источник: [bignum.c:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-819) · [bignum.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-539) · [Адаптер LMX: crypto.lm2:18316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18316)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c99ded3319ba39eb).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L18050)
+- [`crypto\mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L18338)
 
   Импортировать X из unsigned двоичных данных, с прямым порядком байтов.
 
@@ -4341,7 +4342,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L18050):**
+  **Форма вызова [`mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L18338):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_read_binary_le(input_X input_buf input_buflen)
@@ -4360,13 +4361,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-798)
 
-  Источник: [bignum.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-792) · [bignum.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-554) · [Адаптер LMX: crypto.lm2:18028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18028)
+  Источник: [bignum.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-792) · [bignum.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-554) · [Адаптер LMX: crypto.lm2:18316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18316)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c41d10f3b4b15ba4).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L18083)
+- [`crypto\mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L18371)
 
   Прочитайте MPI из строки открытого файла.
 
@@ -4374,7 +4375,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_BUFFER_TOO_SMALL, если buffer чтения файла слишком мал.
   Еще один отрицательный error code при сбое.
 
-  **Форма вызова [`mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L18083):**
+  **Форма вызова [`mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L18371):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_read_file(input_X input_radix input_fin)
@@ -4395,20 +4396,20 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-705)
 
-  Источник: [bignum.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-702) · [bignum.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-497) · [Адаптер LMX: crypto.lm2:18071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18071)
+  Источник: [bignum.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-702) · [bignum.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-497) · [Адаптер LMX: crypto.lm2:18359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18359)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f1d0d0f622aa706d).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L18066)
+- [`crypto\mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L18354)
 
   Импортируйте MPI из string ASCII.
 
   **Результат:** `0` в случае успеха.
   При ошибке возвращает отрицательный код.
 
-  **Форма вызова [`mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L18066):**
+  **Форма вызова [`mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L18354):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_read_string(input_X input_radix input_s)
@@ -4423,13 +4424,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-518)
 
-  Источник: [bignum.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-515) · [bignum.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-459) · [Адаптер LMX: crypto.lm2:18055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18055)
+  Источник: [bignum.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-515) · [bignum.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-459) · [Адаптер LMX: crypto.lm2:18343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18343)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_eda49634a1978efa).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L18398)
+- [`crypto\mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L18676)
 
   Выполните безопасную условную замену, которая не показывает, было ли условие истинным или нет.
 
@@ -4437,7 +4438,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова [`mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L18398):**
+  **Форма вызова [`mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L18676):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_safe_cond_swap(input_X input_Y input_swap)
@@ -4457,19 +4458,19 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-149)
 
-  Источник: [bignum.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-143) · [bignum.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-346) · [Адаптер LMX: crypto.lm2:18385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18385)
+  Источник: [bignum.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-143) · [bignum.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-346) · [Адаптер LMX: crypto.lm2:18664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18664)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6df9453e93f4c975).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10256)
+- [`crypto\mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10375)
 
   План осмотра
 
   **Результат:** 0 в случае успеха или 1, если тест не пройден.
 
-  **Форма вызова [`mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10256):**
+  **Форма вызова [`mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10375):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_self_test(input_verbose)
@@ -4477,13 +4478,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:2412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-2412)
 
-  Источник: [bignum.c:2409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-2409) · [bignum.h:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-1075) · [Адаптер LMX: crypto.lm2:10144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10144)
+  Источник: [bignum.c:2409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-2409) · [bignum.h:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-1075) · [Адаптер LMX: crypto.lm2:10263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10263)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b1aae2e1518969bf).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L18414)
+- [`crypto\mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L18692)
 
   Выполните сдвиг влево на счете MPI: X <<=
 
@@ -4491,7 +4492,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L18414):**
+  **Форма вызова [`mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L18692):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_shift_l(input_X input_count)
@@ -4506,13 +4507,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-866)
 
-  Источник: [bignum.c:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-863) · [bignum.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-605) · [Адаптер LMX: crypto.lm2:18403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18403)
+  Источник: [bignum.c:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-863) · [bignum.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-605) · [Адаптер LMX: crypto.lm2:18681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18681)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a92c77cf6ad3d8c6).
 
   **По теме:** [DevDocs: Арифметические и битовые операции C: по теме](https://devdocs.io/c/language/operator_arithmetic) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L18423)
+- [`crypto\mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L18701)
 
   Выполните сдвиг вправо на MPI: X >>= count
 
@@ -4520,7 +4521,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L18423):**
+  **Форма вызова [`mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L18701):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_shift_r(input_X input_count)
@@ -4535,13 +4536,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-888)
 
-  Источник: [bignum.c:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-885) · [bignum.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-619) · [Адаптер LMX: crypto.lm2:18403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18403)
+  Источник: [bignum.c:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-885) · [bignum.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-619) · [Адаптер LMX: crypto.lm2:18681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18681)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_03df24a06517df84).
 
   **По теме:** [DevDocs: Арифметические и битовые операции C: по теме](https://devdocs.io/c/language/operator_arithmetic) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L18446)
+- [`crypto\mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L18724)
 
   Эта function изменяет размер MPI вниз, сохраняя по крайней мере указанное количество конечностей.
 
@@ -4549,7 +4550,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory (это может произойти только при увеличении размера).
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова [`mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L18446):**
+  **Форма вызова [`mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L18724):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_shrink(input_X input_nblimbs)
@@ -4566,20 +4567,20 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-240)
 
-  Источник: [bignum.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-236) · [bignum.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-276) · [Адаптер LMX: crypto.lm2:18427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18427)
+  Источник: [bignum.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-236) · [bignum.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-276) · [Адаптер LMX: crypto.lm2:18705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18705)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_91bb33584b4ca1fd).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L18263)
+- [`crypto\mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L18548)
 
   Выполните unsigned вычитание MPI: X = |A| - |Б|
 
   **Результат:** `0` в случае успеха.
   #MBEDTLS_ERR_MPI_NEGATIVE_VALUE, если `B` больше, чем `A.`. Еще один отрицательный error code при различных видах сбоев.
 
-  **Форма вызова [`mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L18263):**
+  **Форма вызова [`mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L18548):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_sub_abs(input_X input_A input_B)
@@ -4594,13 +4595,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1066)
 
-  Источник: [bignum.c:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1063) · [bignum.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-699) · [Адаптер LMX: crypto.lm2:18221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18221)
+  Источник: [bignum.c:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1063) · [bignum.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-699) · [Адаптер LMX: crypto.lm2:18507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18507)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_12bf815d3a417183).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L18165)
+- [`crypto\mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L18453)
 
   Выполните signed вычитание MPI и integer: X = A - b.
 
@@ -4608,7 +4609,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L18165):**
+  **Форма вызова [`mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L18453):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_sub_int(input_X input_A input_b)
@@ -4623,13 +4624,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:1182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1182)
 
-  Источник: [bignum.c:1179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1179) · [bignum.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-756) · [Адаптер LMX: crypto.lm2:18143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18143)
+  Источник: [bignum.c:1179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1179) · [bignum.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-756) · [Адаптер LMX: crypto.lm2:18431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18431)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_45056d62ff61be83).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18273)
+- [`crypto\mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18558)
 
   Выполните signed вычитание MPI: X = A - B.
 
@@ -4637,7 +4638,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18273):**
+  **Форма вызова [`mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18558):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_sub_mpi(input_X input_A input_B)
@@ -4652,17 +4653,17 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1158)
 
-  Источник: [bignum.c:1155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1155) · [bignum.h:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-728) · [Адаптер LMX: crypto.lm2:18221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18221)
+  Источник: [bignum.c:1155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1155) · [bignum.h:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-728) · [Адаптер LMX: crypto.lm2:18507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18507)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4cf3d2014a6af0f9).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L23743)
+- [`crypto\mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L24060)
 
   Поменяйте местами содержимое двух MPI.
 
-  **Форма вызова [`mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L23743):**
+  **Форма вызова [`mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L24060):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_swap(input_X input_Y)
@@ -4677,20 +4678,20 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-349)
 
-  Источник: [bignum.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-346) · [bignum.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-308) · [Адаптер LMX: crypto.lm2:23736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23736)
+  Источник: [bignum.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-346) · [bignum.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-308) · [Адаптер LMX: crypto.lm2:24054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24054)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_495c914916ec23a3).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L13923)
+- [`crypto\mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L14233)
 
   Экспортируйте X в unsigned двоичные данные, с прямым порядком байтов. Всегда заполняет весь buffer, который начинается с нулей, если число меньше.
 
   **Результат:** `0` в случае успеха.
   #MBEDTLS_ERR_MPI_BUFFER_TOO_SMALL, если размер `buf` недостаточно велик для хранения значения `X.`. Еще один отрицательный error code при различных видах сбоев.
 
-  **Форма вызова [`mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L13923):**
+  **Форма вызова [`mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L14233):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_write_binary(input_X input_buf input_buflen)
@@ -4707,20 +4708,20 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-857)
 
-  Источник: [bignum.c:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-854) · [bignum.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-569) · [Адаптер LMX: crypto.lm2:13910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13910)
+  Источник: [bignum.c:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-854) · [bignum.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-569) · [Адаптер LMX: crypto.lm2:14220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14220)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3eee7ac833f79937).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L13934)
+- [`crypto\mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L14244)
 
   Экспортируйте X в unsigned двоичные данные с прямым порядком байтов. Всегда заполняет весь buffer, который заканчивается нулями, если число меньше.
 
   **Результат:** `0` в случае успеха.
   #MBEDTLS_ERR_MPI_BUFFER_TOO_SMALL, если размер `buf` недостаточно велик для хранения значения `X.`. Еще один отрицательный error code при различных видах сбоев.
 
-  **Форма вызова [`mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L13934):**
+  **Форма вызова [`mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L14244):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_write_binary_le(input_X input_buf input_buflen)
@@ -4737,20 +4738,20 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-848)
 
-  Источник: [bignum.c:845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-845) · [bignum.h:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-587) · [Адаптер LMX: crypto.lm2:13910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13910)
+  Источник: [bignum.c:845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-845) · [bignum.h:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-587) · [Адаптер LMX: crypto.lm2:14220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14220)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_04ff0c35135e84d1).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L11644)
+- [`crypto\mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L11960)
 
   Экспортируйте MPI в открытый файл.
 
   **Результат:** `0` в случае успеха.
   При ошибке возвращает отрицательный код.
 
-  **Форма вызова [`mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L11644):**
+  **Форма вызова [`mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L11960):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_write_file(input_p input_X input_radix input_fout)
@@ -4765,13 +4766,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-750)
 
-  Источник: [bignum.c:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-747) · [bignum.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-520) · [Адаптер LMX: crypto.lm2:11630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11630)
+  Источник: [bignum.c:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-747) · [bignum.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-520) · [Адаптер LMX: crypto.lm2:11946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11946)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_93d7c3d5d675dfa3).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L13850)
+- [`crypto\mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L14161)
 
   Экспортируйте MPI в string ASCII.
 
@@ -4780,7 +4781,7 @@ Key wrapping защищает материал ключа для хранени�
   В этом случае `*olen`, тем не менее, обновляется и содержит размер `buf`, необходимый для успешного вызова.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова [`mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L13850):**
+  **Форма вызова [`mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L14161):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_write_string(input_X input_radix input_buf input_buflen input_olen)
@@ -4797,7 +4798,7 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-620)
 
-  Источник: [bignum.c:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-617) · [bignum.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-471) · [Адаптер LMX: crypto.lm2:13832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13832)
+  Источник: [bignum.c:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-617) · [bignum.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-471) · [Адаптер LMX: crypto.lm2:14143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14143)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f8b6b4045787fa3d).
 
@@ -4809,11 +4810,11 @@ Key wrapping защищает материал ключа для хранени�
 
 `X` — MPI-объект, память которого освобождается `mbedtls_mpi_free`.
 
-- [`crypto\mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L23753)
+- [`crypto\mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L24070)
 
   Эта function освобождает компоненты context MPI.
 
-  **Форма вызова [`mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L23753):**
+  **Форма вызова [`mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L24070):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_free(input_X)
@@ -4841,7 +4842,7 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-191)
 
-  Источник: [bignum.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-188) · [bignum.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-252) · [Адаптер LMX: crypto.lm2:23747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23747)
+  Источник: [bignum.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-188) · [bignum.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-252) · [Адаптер LMX: crypto.lm2:24064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24064)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_45da6e3acb2b9ed0).
 
@@ -4856,14 +4857,14 @@ Key wrapping защищает материал ключа для хранени�
 | `X`, `pos` | `X` — проверяемое целое; get_bit возвращает бит с номером `pos`, size — размер двоичного представления в байтах. |
 | `rounds`, `f_rng`, `p_rng` | Проверка простоты использует заданное число раундов и RNG с его состоянием. |
 
-- [`crypto\mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L13949)
+- [`crypto\mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L14259)
 
   Получите конкретный bit из MPI.
 
   **Результат:** `0` или `1` в случае успеха, в зависимости от того, установлен ли bit `pos` в `X`.
   При ошибке возвращает отрицательный код.
 
-  **Форма вызова [`mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L13949):**
+  **Форма вызова [`mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L14259):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_get_bit(input_X input_pos)
@@ -4878,13 +4879,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-395)
 
-  Источник: [bignum.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-392) · [bignum.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-387) · [Адаптер LMX: crypto.lm2:13939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13939)
+  Источник: [bignum.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-392) · [bignum.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-387) · [Адаптер LMX: crypto.lm2:14249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14249)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e4d914bf8d041c59).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13872)
+- [`crypto\mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14183)
 
   Критерий простоты Миллера-Рабина.
 
@@ -4893,7 +4894,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_NOT_ACCEPTABLE, если `X` не является простым числом.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова [`mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13872):**
+  **Форма вызова [`mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14183):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_is_prime_ext(input_X input_rounds input_f_rng input_p_rng)
@@ -4910,19 +4911,19 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:2240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-2240)
 
-  Источник: [bignum.h:1009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-1009) · [Адаптер LMX: crypto.lm2:13855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13855) · [bignum.h:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-1036) · [Адаптер LMX: crypto.lm2:13855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13855)
+  Источник: [bignum.h:1009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-1009) · [Адаптер LMX: crypto.lm2:14166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14166) · [bignum.h:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-1036) · [Адаптер LMX: crypto.lm2:14166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14166)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_59541f0c106566e3).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L22875)
+- [`crypto\mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L23194)
 
   Возвращает общий размер значения MPI в byte.
 
   **Результат:** Наименьшее количество byte, способное хранить абсолютное значение `X.`.
 
-  **Форма вызова [`mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L22875):**
+  **Форма вызова [`mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L23194):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_size(input_X)
@@ -4952,7 +4953,7 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-486)
 
-  Источник: [bignum.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-483) · [bignum.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-444) · [Адаптер LMX: crypto.lm2:22854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22854)
+  Источник: [bignum.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-483) · [bignum.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-444) · [Адаптер LMX: crypto.lm2:23173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_565d48b2b8aca765).
 
@@ -4964,11 +4965,11 @@ Key wrapping защищает материал ключа для хранени�
 
 `X` — выделенное место под MPI-объект; init подготавливает пустое целое.
 
-- [`crypto\mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L23759)
+- [`crypto\mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L24076)
 
   Инициализируйте context MPI.
 
-  **Форма вызова [`mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L23759):**
+  **Форма вызова [`mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L24076):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_init(input_X)
@@ -4998,7 +4999,7 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-181)
 
-  Источник: [bignum.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-178) · [bignum.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-242) · [Адаптер LMX: crypto.lm2:23747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23747)
+  Источник: [bignum.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-178) · [bignum.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-242) · [Адаптер LMX: crypto.lm2:24064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-24064)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c25b4836965862f6).
 
@@ -5013,7 +5014,7 @@ Key wrapping защищает материал ключа для хранени�
 | `X`, `z` | Lset записывает целочисленное значение `z` в MPI `X`. |
 | `pos`, `val` | `set_bit` задаёт бит `X` с номером `pos`; `val` равен 0 или 1. |
 
-- [`crypto\mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L18098)
+- [`crypto\mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L18386)
 
   Сохраните integer значение в MPI.
 
@@ -5021,7 +5022,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова [`mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L18098):**
+  **Форма вызова [`mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L18386):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_lset(input_X input_z)
@@ -5033,8 +5034,7 @@ Key wrapping защищает материал ключа для хранени�
   Проверим, успешно ли завершился вызов `mbedtls_mpi_lset`.
 
   ```lm2
-  int: status := crypto\mbedtls\mbedtls_mpi_lset(X z)
-  int: succeeded := status = 0
+  int: status := crypto\mbedtls\mbedtls_mpi_lset(X z), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -5048,13 +5048,13 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-377)
 
-  Источник: [bignum.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-374) · [bignum.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-375) · [Адаптер LMX: crypto.lm2:18088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18088)
+  Источник: [bignum.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-374) · [bignum.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-375) · [Адаптер LMX: crypto.lm2:18376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18376)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e9ebac3da49ab2a5).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L18505)
+- [`crypto\mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L18783)
 
   Измените определенный bit в MPI.
 
@@ -5062,7 +5062,7 @@ Key wrapping защищает материал ключа для хранени�
   #MBEDTLS_ERR_MPI_ALLOC_FAILED, если не удалось выделить memory.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова [`mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L18505):**
+  **Форма вызова [`mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L18783):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_set_bit(input_X input_pos input_val)
@@ -5079,7 +5079,7 @@ Key wrapping защищает материал ключа для хранени�
 
   **Реализация C:** [bignum.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-407)
 
-  Источник: [bignum.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-404) · [bignum.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-399) · [Адаптер LMX: crypto.lm2:18493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18493)
+  Источник: [bignum.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-404) · [bignum.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=ru#line-399) · [Адаптер LMX: crypto.lm2:18771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18771)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2ace67c2b0a3affe).
 
@@ -5090,11 +5090,11 @@ Key wrapping защищает материал ключа для хранени�
 
 Чтобы сравнить идентификаторы двух сеансов TLS, сначала узнайте длину каждого. Для доступа к самим байтам передайте методу `session_id_bytes` адрес сеанса `session`. Если идентификатор понадобится после закрытия сеанса, скопируйте его заранее.
 
-- [`crypto\mbedtls\session_id_bytes`](../../docs/core_catalog/bindings/typed/session.lm2#L20)
+- [`crypto\mbedtls\session_id_bytes`](../../docs/core_catalog/bindings/typed/session.lm2#L21)
 
   Возвращает адрес первого байта идентификатора сеанса TLS. Буфер принадлежит сеансу. Копируйте только байты в пределах длины, которую вернул `mbedtls_ssl_session_get_id_len`.
 
-  **Форма вызова [`session_id_bytes`](../../docs/core_catalog/bindings/typed/session.lm2#L20):**
+  **Форма вызова [`session_id_bytes`](../../docs/core_catalog/bindings/typed/session.lm2#L21):**
 
   ```lm2
   crypto\mbedtls\session_id_bytes(input_session)
@@ -5107,13 +5107,14 @@ Key wrapping защищает материал ключа для хранени�
 
   ```lm2
   const: @uchar: data := crypto\mbedtls\session_id_bytes(session)
-  size_t: used := net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
-  size_t: digits := used * 2
+  size_t:
+      used := net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
+      digits := used * 2
   ```
 
   В буфере 32 байта, но длина может быть меньше. При длине 12 достаточно 24 знаков. При нулевой длине читать `data` не нужно.
 
-  **Реализация C** [session_id.h:8 (lmx_session_id_bytes)](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftyped%2Fsession_id.h&lang=ru#line-8) · [Адаптер LMX: session.lm2:17](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftyped%2Fsession.lm2&lang=ru#line-17)
+  **Реализация C** [session_id.h:8 (lmx_session_id_bytes)](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftyped%2Fsession_id.h&lang=ru#line-8) · [Адаптер LMX: session.lm2:18](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftyped%2Fsession.lm2&lang=ru#line-18)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_217fa96c0d098830).
 

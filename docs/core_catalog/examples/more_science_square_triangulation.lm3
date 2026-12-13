@@ -17,14 +17,16 @@ SquareTriangulation:
         double: area := 0
         int: i := 0
         while: i < count
-            int: a := indices[3 * i]
-            int: b := indices[3 * i + 1]
-            int: third := indices[3 * i + 2]
+            int:
+                a := indices[3 * i]
+                b := indices[3 * i + 1]
+                third := indices[3 * i + 2]
             Standard\assert(a != LibTess2Native\undefinedIndex() && b != LibTess2Native\undefinedIndex() && third != LibTess2Native\undefinedIndex())
-            double: ux := vertices[2 * b] - vertices[2 * a]
-            double: uy := vertices[2 * b + 1] - vertices[2 * a + 1]
-            double: vx := vertices[2 * third] - vertices[2 * a]
-            double: vy := vertices[2 * third + 1] - vertices[2 * a + 1]
+            double:
+                ux := vertices[2 * b] - vertices[2 * a]
+                uy := vertices[2 * b + 1] - vertices[2 * a + 1]
+                vx := vertices[2 * third] - vertices[2 * a]
+                vy := vertices[2 * third + 1] - vertices[2 * a + 1]
             area := area + 0.5 * math\fabs(ux * vy - uy * vx)
             i := i + 1
         Standard\assert(math\fabs(area - 4) < 1e-6)

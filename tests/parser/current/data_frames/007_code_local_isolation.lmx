@@ -4,22 +4,16 @@ ReadArgument:
     read:
         return: value
 
-Object:
-    int: value := 0
-
 WriteObject:
     @: state
-    return: int
     write:
         state\int\value := 7
-        return: state\int\value
 
 Positive:
     return: @
     run:
-        int: local := 9
-        int: received := ReadArgument\read(local)
-        @: object := (merge(@Object, ()))
+        int: local := 9, received := ReadArgument\read(local)
+        @: object := (int: value := 0)
         WriteObject\write(object)
         return: (local received object\int\value)
 

@@ -14,8 +14,9 @@ The example has one writer and FIFO delivery without losses or duplicates. A dur
 
 ```lmx
 WriteMessage:
-    int: balance := 0
-    int: amount
+    int:
+        balance := 0
+        amount
     @: transport
     add:
         throws: Amount
@@ -25,8 +26,9 @@ WriteMessage:
         node\@\transport\publish(node\int\balance)
 
 ReadMessage:
-    int: visible := 0
-    int: snapshot
+    int:
+        visible := 0
+        snapshot
     return: int
     apply:
         node\int\visible := snapshot
@@ -89,7 +91,7 @@ All listings show handlers for two sequential owners and a delivery port; startu
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 257 | 19 |
+| LMX | 271 | 21 |
 | Java | 395 | 16 |
 | Go | 347 | 12 |
 

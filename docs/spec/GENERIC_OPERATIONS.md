@@ -86,12 +86,13 @@
 
 `FxAsOperand` сохраняет выбранный callable, результат и приоритет. Для исходника с нулём или одним входом он требует правую сторону. Для двух и более входов обязательны обе стороны. Разобрать правую группу может сам адаптер. Служебные тип и глубина не переходят к исходному callable.
 
-Ниже общий **библиотечный контейнер двух представлений**, а не новое ключевое слово. Он хранит настоящий обычный callable и построенный операнд; указатели присваиваются после `copy`.
+Метод `FxForms\make` строит обе формы операции по модели `FxOperationForms`. Вызов `merge(@FxOperationForms, ())` создаёт отдельные изменяемые поля. В `forms\@\call` метод записывает исходную цель, в `forms\@\operand` — её операторную форму.
 
 ```lmx
 FxOperationForms:
-    @: call := 0
-    @: operand := 0
+    @:
+        call := 0
+        operand := 0
 
 FxForms:
     @: operation
@@ -99,9 +100,9 @@ FxForms:
     return: @
     make:
         throws: copy(@FxThrows\selection)
-        @: forms := (@: call := 0; @: operand := 0)
-        forms\call := operation
-        forms\operand := FxAsOperand\asOperand(operation priority)
+        @: forms := (merge(@FxOperationForms, ()))
+        forms\@\call := operation
+        forms\@\operand := FxAsOperand\asOperand(operation priority)
         return: forms
 ```
 
@@ -112,7 +113,7 @@ StandardForms:
     const: @: unique := FxForms\make(@FxUnique\unique, sys\priority("+"))
 ```
 
-Этот фрагмент показывает создание записей `FxOperationForms`. `StandardForms\unique` — **описание двух входов**, не автоматически исполнимая замена публичного `unique`. Реальные публичные формы подключаются по следующему пункту. Для специальных принимающих ролей, например `type`, далее дан собственный точный вход, который переиспользует общий захват значения.
+Поле `StandardForms\const\@\unique` содержит обе формы операции. Обычный вызов можно выполнить напрямую через `FxUnique\unique(xs)`. Правила публикации обеих форм под одним именем приведены ниже.
 
 <a id="32-публикация-под-одним-именем-и-пересечение-перегрузок"></a>
 ### 3.2. Публикация и явный выбор метода
@@ -121,7 +122,7 @@ StandardForms:
 
 Maybe, Result и последовательности сохраняют отдельные библиотечные контракты. Нужный метод указывается квалифицированным именем, подготовленным указателем или явным индексом одноимённой структуры. Контекст может заранее публиковать выбранное определение, но совпадение фактического Array-layout не создаёт скрытого type-directed overload. Пробное исполнение callback/конвертера ради выбора цели запрещено.
 
-FxOperationForms — обычный контейнер двух представлений. Он не вводит отдельный языковой механизм перегрузок. После выбора метода его DATA-места уже определены, и один массив actual заполняет их по позиционным/именованным правилам. Переиспользование активного DATA сохраняется.
+После выбора метода его шапка задаёт порядок входов. Каждый вызов получает свои места. Пропущенный вход может получить значение из активного кадра по общим правилам подстановки.
 
 ### 3.3. Роли, которые нельзя смешивать
 
@@ -185,7 +186,7 @@ RAW-потребитель сохраняет исходный граф и ко�
 
 ```lmx
 f :: (int -> (int int))
-g :: (int: first; int: second; return: int)
+g :: (int: first second; return: int)
 h :: (int: x := makeInitial(); return: int)
 ```
 
@@ -212,20 +213,19 @@ Array-bind соединяет результаты продолжения ров
 
 ```lmx
 FxSequenceDifference:
-    @: first
-    @: second
-    @: same := 0
-    int: firstStart := 0
-    int: count
-    int: secondStart := 0
+    @: first second same := 0
+    int:
+        firstStart := 0
+        count
+        secondStart := 0
     return: int
     find:
         throws: copy(@FxThrows\predicate)
-        @: heldFirst := first
-        @: heldSecond := second
-        int: heldFirstStart := firstStart
-        int: heldCount := count
-        int: heldSecondStart := secondStart
+        @: heldFirst := first, heldSecond := second
+        int:
+            heldFirstStart := firstStart
+            heldCount := count
+            heldSecondStart := secondStart
         FxSeqInfo\get(heldFirst)
         FxSeqInfo\get(heldSecond)
         if: heldFirstStart < 0 || heldSecondStart < 0 || heldCount < 0
@@ -249,9 +249,7 @@ FxSequenceDifference:
         return: -1
 
 FxEqualFields:
-    @: first
-    @: second
-    @: same := 0
+    @: first second same := 0
     return: int
     equalFields:
         throws: copy(@FxThrows\predicate)
@@ -277,23 +275,17 @@ FxEqualFields:
 
 ```lmx
 FxKeyIndex:
-    @: source
-    @: key
-    @: same := 0
-    int: stride := 1
-    int: field := -1
+    @: source key same := 0
+    int: stride := 1, field := -1
     return: int
     find:
         throws: copy(@FxThrows\predicate) FxShape
         @: heldSource := source
-        int: heldStride := stride
-        int: size := FxKeyShape\count(heldSource heldStride)
+        int: heldStride := stride, size := FxKeyShape\count(heldSource heldStride)
         if: size = 0
             return: -1
-        @: heldKey := key
-        @: heldSame := same
-        int: heldField := field
-        int: i := 0
+        @: heldKey := key, heldSame := same
+        int: heldField := field, i := 0
         while: i < size
             @: candidate := FxSeqRead\read(heldSource i)
             int: usable := 1
@@ -332,21 +324,24 @@ FxKeyIndex:
 
 ```lmx
 RxSourceDomain:
-    @: literalUnits := 0
-    @: rangeUnit := 0
-    @: slice := 0
+    @:
+        literalUnits := 0
+        rangeUnit := 0
+        slice := 0
 
 RxPreparedSource:
-    @: view := 0
-    @: units := 0
+    @:
+        view := 0
+        units := 0
+        profile := 0
     @RxSourceDomain: domain := 0
-    @: profile := 0
 
 Pattern :: (@RxPreparedSource: source; int: position; @: captures; return: @)
 
 ArrayView:
-    @: items := 0
-    @: prepare := @RxArrayPrepare\make
+    @:
+        items := 0
+        prepare := @RxArrayPrepare\make
 
 RxArrayProfile:
 
@@ -356,27 +351,25 @@ RxArrayView:
     arrayView:
         throws: copy(@FxThrows\pattern)
         FxSeqInfo\get(items)
-        @: view := (@: items := 0; @: prepare := @RxArrayPrepare\make)
-        view\items := items
+        @: view := (merge(@ArrayView, ()))
+        view\@\items := items
         return: view
 
 RxSourceMake:
-    @: view
-    @: units
+    @: view units
     @RxSourceDomain: domain
     @: profile
     return: @
     make:
-        @: source := (@: view := 0; @: units := 0; @RxSourceDomain: domain := 0; @: profile := 0)
-        source\view := view
-        source\units := units
-        source\domain := domain
-        source\profile := profile
+        @: source := (merge(@RxPreparedSource, ()))
+        source\@\view := view
+        source\@\units := units
+        source\@RxSourceDomain\domain := domain
+        source\@\profile := profile
         return: source
 
 RxArrayLiteralUnits:
-    @: value
-    @: profile
+    @: value profile
     return: @
     make:
         throws: copy(@FxThrows\pattern)
@@ -390,28 +383,30 @@ RxTextLiteralUnits:
     make:
         throws: copy(@FxThrows\pattern)
         []char: text := \value
-        @: prepared := RxTextBuild\make(text profile\profile)
-        return: prepared\units
+        @: prepared := RxTextBuild\make(text profile\int\profile)
+        return: prepared\[]int\units
 
 RxArrayDomain:
-    @: literalUnits := @RxArrayLiteralUnits\make
-    @: rangeUnit := @RxArrayRangeUnit\get
-    @: slice := @RxArraySourceSlice\copyValue
+    @:
+        literalUnits := @RxArrayLiteralUnits\make
+        rangeUnit := @RxArrayRangeUnit\get
+        slice := @RxArraySourceSlice\copyValue
 
 RxTextDomain:
-    @: literalUnits := @RxTextLiteralUnits\make
-    @: rangeUnit := @RxTextRangeUnit\get
-    @: slice := @RxTextSourceSlice\copyValue
+    @:
+        literalUnits := @RxTextLiteralUnits\make
+        rangeUnit := @RxTextRangeUnit\get
+        slice := @RxTextSourceSlice\copyValue
 
 RxArrayPrepare:
     @ArrayView: source
     return: @
     make:
         throws: copy(@FxThrows\pattern)
-        FxSeqInfo\get(source\items)
+        FxSeqInfo\get(source\@\items)
         return: RxSourceMake\make(
             source,
-            source\items,
+            source\@\items,
             @RxArrayDomain,
             @RxArrayProfile
         )
@@ -422,7 +417,7 @@ RxTextPrepareSource:
     make:
         throws: copy(@FxThrows\pattern)
         @: text := RxPrepare\make(source)
-        return: RxSourceMake\make(source, text\units, @RxTextDomain, text)
+        return: RxSourceMake\make(source, text\[]int\units, @RxTextDomain, text)
 ```
 
 `units` у Array указывает на исходную типизированную последовательность; преобразование всех элементов в `int` или все плотные Arrays в `[]@` не выполняется. `int position` — координата, а не тип содержимого. Пустой `RxArrayProfile` — явное состояние профиля, а не отсутствие источника.
@@ -450,16 +445,16 @@ RxLiteralProbe:
     return: int
     probe:
         throws: copy(@FxThrows\pattern)
-        @: heldPayload := payload
-        @: heldSource := source
+        @: heldPayload := payload, heldSource := source
         int: heldPosition := position
-        @: heldCaptures := captures
-        @: prepare := heldSource\domain\literalUnits
-        @: part := prepare(value := heldPayload, profile := heldSource\profile)
+        @:
+            heldCaptures := captures
+            prepare := heldSource\@RxSourceDomain\domain\@\literalUnits
+            part := prepare(value := heldPayload, profile := heldSource\@\profile)
         int: count := length(part)
-        if: count > length(heldSource\units) - heldPosition
+        if: count > length(heldSource\@\units) - heldPosition
             return: -1
-        if: FxSequenceDifference\find(heldSource\units part 0 heldPosition count) >= 0
+        if: FxSequenceDifference\find(heldSource\@\units part 0 heldPosition count) >= 0
             return: -1
         return: heldPosition + count
 ```
@@ -483,13 +478,12 @@ RxElementProbe:
     return: int
     probe:
         throws: copy(@FxThrows\pattern)
-        @: heldPayload := payload
-        @: heldSource := source
+        @: heldPayload := payload, heldSource := source
         int: heldPosition := position
         @: heldCaptures := captures
-        if: heldPosition = length(heldSource\units)
+        if: heldPosition = length(heldSource\@\units)
             return: -1
-        if: FxValueSame\test(FxSeqRead\read(heldSource\units heldPosition), heldPayload) = 0
+        if: FxValueSame\test(FxSeqRead\read(heldSource\@\units heldPosition), heldPayload) = 0
             return: -1
         return: heldPosition + 1
 ```
@@ -538,14 +532,14 @@ RxPredicateProbe:
     return: int
     probe:
         throws: copy(@FxThrows\pattern)
-        @: heldPayload := payload
-        @: heldSource := source
+        @: heldPayload := payload, heldSource := source
         int: heldPosition := position
         @: heldCaptures := captures
-        if: heldPosition = length(heldSource\units)
+        if: heldPosition = length(heldSource\@\units)
             return: -1
-        @: item := FxSeqRead\read(heldSource\units heldPosition)
-        @: accepted := FxApply\apply(heldPayload, FxOne\make(item))
+        @:
+            item := FxSeqRead\read(heldSource\@\units heldPosition)
+            accepted := FxApply\apply(heldPayload, FxOne\make(item))
         if: FxSeqPredicate\truth(accepted) = 0
             return: -1
         return: heldPosition + 1
@@ -567,9 +561,9 @@ RxClassMake:
     int: inverted
     return: @
     make:
-        @: config := (@: values := 0; int: inverted := 0)
-        config\values := values
-        config\inverted := inverted
+        @: config := (merge(@RxClassConfig, ()))
+        config\@\values := values
+        config\int\inverted := inverted
         return: RxPrimitiveMake\make(@RxClassProbe\probe, config)
 
 RxMembers:
@@ -588,15 +582,15 @@ RxClassProbe:
     return: int
     probe:
         throws: copy(@FxThrows\pattern)
-        @: heldPayload := payload
-        @: heldSource := source
+        @: heldPayload := payload, heldSource := source
         int: heldPosition := position
-        @: heldCaptures := captures
-        @: prepare := heldSource\domain\literalUnits
-        @: values := prepare(value := heldPayload\values, profile := heldSource\profile)
-        if: heldPosition = length(heldSource\units)
+        @:
+            heldCaptures := captures
+            prepare := heldSource\@RxSourceDomain\domain\@\literalUnits
+            values := prepare(value := heldPayload\@\values, profile := heldSource\@\profile)
+        if: heldPosition = length(heldSource\@\units)
             return: -1
-        @: item := FxSeqRead\read(heldSource\units heldPosition)
+        @: item := FxSeqRead\read(heldSource\@\units heldPosition)
         int: found := FxKeyIndex\find(values item) >= 0
         if: found = heldPayload\inverted
             return: -1
@@ -669,8 +663,7 @@ then(patterns := @Patterns)
 ```lmx
 FxStdCycle:
     @: items
-    int: count
-    int: rejectNegative := 0
+    int: count rejectNegative := 0
     return: @
     cycle:
         throws: copy(@FxThrows\sequence)
@@ -679,7 +672,7 @@ FxStdCycle:
         @: info := FxSeqInfo\get(items)
         if: count <= 0 || length(items) = 0
             return: FxSeqEmpty\make(items)
-        if: count > info\maxLength / length(items)
+        if: count > info\int\maxLength / length(items)
             throw: SequenceSize()
         return: FxSeqConcat\concat(FxStdReplicate\replicate(items count))
 ```

@@ -6,6 +6,8 @@ import importlib.util
 import json
 from pathlib import Path
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -118,6 +120,15 @@ class SourceIdentityTests(unittest.TestCase):
         self.assertEqual(manifest['distinct_fixtures'], 1)
         self.assertEqual([(o['doc'], o['block']) for o in manifest['fixtures'][0]['origins']],
                          [('docs/spec/Example.en.md', 2), ('docs/spec/Example.ru.md', 1)])
+
+    def test_cli_check_preserves_current_revision_without_a_flag(self):
+        self.prepare()
+        sync.synchronize(self.root, self.base, 'reviewed-snapshot')
+        checked = subprocess.run(
+            [sys.executable, '-B', str(HERE / 'sync_from_sources.py'),
+             '--root', str(self.root), '--baseline', str(self.base), '--check'],
+            text=True, capture_output=True, check=True)
+        self.assertEqual(json.loads(checked.stdout)['changed'], [])
 
     def test_rerun_is_stable_and_later_change_keeps_intermediate_history(self):
         self.prepare()

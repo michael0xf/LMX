@@ -1,6 +1,5 @@
 ProducerMessage:
-    int: value
-    int: credit := 0
+    int: value credit := 0
     @: consumer
     return: int
     grant:

@@ -3,8 +3,7 @@
 
 C99SignatureData_numeric_extra_libtomfloat:
     d_a256c1a902706d9a092b:
-        @BridgeAbi\Pointer: arg_a
-        @BridgeAbi\Pointer: arg_str
+        @BridgeAbi\Pointer: arg_a arg_str
         @BridgeAbi\NativeValue: arg_radix
         return: int
     d_ed8e197dab848976bd55:

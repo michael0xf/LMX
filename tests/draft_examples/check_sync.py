@@ -94,8 +94,16 @@ def direct_data(lines, nodes, parent):
         else:
             match = FIELD.fullmatch(stripped)
             if match and match["type"] not in NON_FIELD:
-                fields.append({"name": match["name"], "type": match["type"],
-                               "initializer": match["initializer"]})
+                names = [match["name"]]
+                initializer = match["initializer"]
+                if initializer and initializer.startswith(":="):
+                    initializer = initializer[2:].strip()
+                elif initializer and re.fullmatch(r"[A-Za-z_]\w*(?:\s+[A-Za-z_]\w*)*", initializer):
+                    # Consecutive uninitialized inputs share the type head.
+                    names.extend(initializer.split())
+                    initializer = None
+                fields.extend({"name": name, "type": match["type"], "initializer": initializer}
+                              for name in names)
     return {"declared_inputs": fields, "declared_arity": len(fields),
             "required_inputs": required, "declared_return": result}
 
@@ -164,9 +172,9 @@ def check(project: Path, bundle: Path):
             signature_count += 1
         lines, nodes = outline(raw)
         for alias in source.get("aliases", []):
-            parent, field = alias["entry"].rsplit("\\", 1)
+            parent, head, field = alias["entry"].rsplit("\\", 2)
             declarations = direct_data(lines, nodes, parent)["declared_inputs"]
-            matches = [v for v in declarations if v["name"] == field]
+            matches = [v for v in declarations if v["type"] == head and v["name"] == field]
             require(len(matches) == 1 and matches[0]["initializer"] == alias["written_target"],
                     "alias declaration changed: " + alias["entry"])
             written_target = alias["written_target"]

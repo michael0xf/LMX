@@ -132,8 +132,8 @@ for i in ORIGINAL_IDS:
         failed(lambda:n['RangeQuery'](200,100).execute(db),ValueError);assert len(calls)==1
     elif i==31:
         f=n['build']();assert [f(x) for x in [-1,50,100]]==[False,True,False]
-        calls=[];f=COMPARISON_MODULES[95].all_of([lambda x:False,lambda x:calls.append(x)]);assert not f(1) and not calls
-        nested=COMPARISON_MODULES[95].all_of([n['build'](),lambda x:x%2==0])
+        calls=[];f=COMPARISON_MODULES[95].both(lambda x:False,lambda x:calls.append(x));assert not f(1) and not calls
+        nested=COMPARISON_MODULES[95].both(n['build'](),lambda x:x%2==0)
         assert [nested(x) for x in [50,51,-2]]==[True,False,False]
         assert nested(50) and nested(50)
     elif i==32:
@@ -169,18 +169,16 @@ for i in ORIGINAL_IDS:
         assert e.release(7,1,41)==1 and e.acquire(7,2)==42
         assert e.save(7,1,41,99)==0 and e.save(7,2,42,150)==1 and saved==[150]
     RESULTS.append({'id':i,'language':'Python','source_sha256':source_hash(code),'implementation_ids':p.get('implementation_ids',[]),'check':'bounded scenario with explicit in-memory fixtures','result':'pass'})
-# Generic edge cases of the standalone comparison implementations.
-first=COMPARISON_MODULES[94].find_first
-assert first([None,3],lambda x:x is None)==(True,None)
-assert first([],lambda x:True)==(False,None)
-all_of=COMPARISON_MODULES[95].all_of
-assert all_of([])(1,2,unused=3)
-assert all_of([lambda a,b:a<b,lambda a,b:b<9])(2,4)
-failed(lambda:all_of([None]),TypeError)
-equal_fields=COMPARISON_MODULES[96].equal_fields
-assert equal_fields(['a','b'],['a','b'],lambda a,b:a==b)
-assert equal_fields([],[],lambda a,b:False)
-assert not equal_fields([1],[1,2],lambda *x:(_ for _ in ()).throw(AssertionError('length mismatch called comparator')))
+# Exercise the same public interfaces as the three standalone listings.
+first=COMPARISON_MODULES[94].find_by_id
+rows=[SimpleNamespace(id=7), SimpleNamespace(id=7)]
+assert first(rows,7) is rows[0]
+assert first(rows,9) is None and first([],7) is None
+both=COMPARISON_MODULES[95].both
+check=both(lambda x:x>=0,lambda x:x<100)
+assert [check(x) for x in (-1,0,99,100)]==[False,True,True,False]
+failed(lambda:both(None,check)(5),TypeError)
+same=COMPARISON_MODULES[96].same
 Money=COMPARISON_MODULES[96].Money
 a,b,c=Money(),Money(),Money(currency=978)
 assert a==b and not a!=b and a!=c and hash(a)==hash(b)

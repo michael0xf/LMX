@@ -1,18 +1,19 @@
 TopoState:
-    @: graph := 0
-    int: n := 0
-    @: degree := 0
-    @: queue := 0
-    int: head := 0
-    int: tail := 0
+    @:
+        graph := 0
+        degree := 0
+        queue := 0
+    int:
+        n := 0
+        head := 0
+        tail := 0
 
 Topological:
-    @: graph
-    @: traverse
+    @: graph traverse
     return: @FxMaybe
     run:
         throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) copy(@FxApply\apply\throws) FxRecordArity
-        @: state := (@: graph := 0; int: n := 0; @: degree := 0; @: queue := 0; int: head := 0; int: tail := 0)
+        @: state := (merge(@TopoState, ()))
         state\@\graph := graph
         state\int\n := length(graph)
         state\@\degree := AlgorithmArray\make([]int, state\int\n, (0 record))
@@ -24,8 +25,7 @@ Topological:
 
 TopoCount:
     @: state
-    int: ignored
-    int: vertex
+    int: ignored vertex
     return: int
     run:
         throws: ReceiverIndex
@@ -45,8 +45,7 @@ TopoEnqueue:
 
 TopoRemove:
     @: state
-    int: tail
-    int: vertex
+    int: tail vertex
     return: int
     run:
         throws: ReceiverIndex

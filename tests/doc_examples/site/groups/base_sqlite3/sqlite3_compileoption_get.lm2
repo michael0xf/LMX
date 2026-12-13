@@ -1,2 +1,2 @@
-const: @char: address db\sql\sqlite3\compileoption_get(N)
-int: hasAddress address != 0
+const: @char: address := db\sql\sqlite3\compileoption_get(N)
+int: hasAddress := address != 0

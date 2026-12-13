@@ -1,45 +1,51 @@
 C99Help_pdf_extra_pdfio:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "pdf_extra:pdfio"
-    []char: revision "2026-12-06"
-    []char: adapterFile "document.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/pdf_extra_pdfio.lmx"
-    []char: methodGuide "help/pdf_extra_pdfio.md#method-capi_98004f45defe6c26"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "pdf_extra:pdfio"
+        revision := "2026-12-06"
+        adapterFile := "document.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/pdf_extra_pdfio.lmx"
+        methodGuide := "help/pdf_extra_pdfio.md#method-capi_98004f45defe6c26"
     Brief:
-        []char: title "PDFio: PDF array length"
-        []char: summary "PDF reading and writing with file-owned dictionaries, arrays, objects and streams."
-        []char: operation "Count two numeric values in a PDF array."
-        []char: nativeSymbol "pdfioArrayGetSize"
-        []char: cDeclaration "extern size_t pdfioArrayGetSize ( pdfio_array_t * a ) _PDFIO_PUBLIC"
-        []char: nativeResult "size_t"
-        []char: resultModel "size_t"
-        []char: adapterResult "size_t"
-        []char: version "1.6.6"
-        []char: license "Apache-2.0 with optional exceptions; embedded MD5 Zlib-style and SHA-256 BSD-3-Clause notices; CC0-1.0 ICC data"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "PDFio: PDF array length"
+            summary := "PDF reading and writing with file-owned dictionaries, arrays, objects and streams."
+            operation := "Count two numeric values in a PDF array."
+            nativeSymbol := "pdfioArrayGetSize"
+            cDeclaration := "extern size_t pdfioArrayGetSize ( pdfio_array_t * a ) _PDFIO_PUBLIC"
+            nativeResult := "size_t"
+            resultModel := "size_t"
+            adapterResult := "size_t"
+            version := "1.6.6"
+            license := "Apache-2.0 with optional exceptions; embedded MD5 Zlib-style and SHA-256 BSD-3-Clause notices; CC0-1.0 ICC data"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "PDFio — длина PDF-массива"
-            []char: summary "Чтение и запись PDF. Словари, массивы, объекты и потоки принадлежат файлу."
-            []char: operation "Подсчёт двух числовых значений в PDF-массиве."
+            []char:
+                title := "PDFio — длина PDF-массива"
+                summary := "Чтение и запись PDF. Словари, массивы, объекты и потоки принадлежат файлу."
+                operation := "Подсчёт двух числовых значений в PDF-массиве."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-        []char: condition00 "Use an isolated in-memory or disposable output fixture and verify both append operations before calling the accessor."
-        []char: condition01 "The array belongs to its PDFio file; keep that file open through the call and release the file through PDFio after the test."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+            condition00 := "Use an isolated in-memory or disposable output fixture and verify both append operations before calling the accessor."
+            condition01 := "The array belongs to its PDFio file; keep that file open through the call and release the file through PDFio after the test."
     ---
     Fixture:
-        []char: entry "capi_98004f45defe6c26"
-        []char: adapter "document\\pdf\\pdfioArrayGetSize"
-        []char: call "document\\pdf\\pdfioArrayGetSize"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_98004f45defe6c26"
+            adapter := "document\\pdf\\pdfioArrayGetSize"
+            call := "document\\pdf\\pdfioArrayGetSize"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "a"
-            []char: meaning "A pdfio_array_t created in a live fixture-owned pdfio_file_t, with two successful pdfioArrayAppendNumber operations for 1 and 2."
+            []char:
+                name := "a"
+                meaning := "A pdfio_array_t created in a live fixture-owned pdfio_file_t, with two successful pdfioArrayAppendNumber operations for 1 and 2."
     ---
     Examples:
         usage:
@@ -49,53 +55,61 @@ C99Help_pdf_extra_pdfio:
                 return: document\pdf\pdfioArrayGetSize(a)
     ---
     Tests:
-        []char: file "pdf_extra_pdfio.help.lm2"
-        []char: entry "C99Help_pdf_extra_pdfio\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_pdf_extra_pdfio\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "Count two numeric values in a PDF array."
+        []char:
+            file := "pdf_extra_pdfio.help.lm2"
+            entry := "C99Help_pdf_extra_pdfio\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_pdf_extra_pdfio\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "Count two numeric values in a PDF array."
         behavior:
             @document\pdf\pdfio\pdfio_array_t: a
             return: int
             check:
-                @document\pdf\pdfio\pdfio_array_t: input00_00 a
-                size_t: actual00 C99Help_pdf_extra_pdfio\Examples\usage\run(input00_00)
+                @document\pdf\pdfio\pdfio_array_t: input00_00 := a
+                size_t: actual00 := C99Help_pdf_extra_pdfio\Examples\usage\run(input00_00)
                 if: actual00 != (2)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
-            int: line 151
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Pinned declaration for pdfioArrayGetSize."
-            []char: sha256 "8faea3206b1f8e0e4e59a540f789ee58a5507273a79964e105702b3a9f038751"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/pdfio/pdfio.h"
+            int: line := 151
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Pinned declaration for pdfioArrayGetSize."
+                sha256 := "8faea3206b1f8e0e4e59a540f789ee58a5507273a79964e105702b3a9f038751"
         local001:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c"
-            int: line 545
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Returns the array's num_values; this nonnull two-element fixture therefore returns 2."
-            []char: sha256 "2c340ba287a28b3605031daf6031c9866d799a67bedf8dfa59ed340a95d60478"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c"
+            int: line := 545
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Returns the array's num_values; this nonnull two-element fixture therefore returns 2."
+                sha256 := "2c340ba287a28b3605031daf6031c9866d799a67bedf8dfa59ed340a95d60478"
         upstream000:
-            []char: url "https://www.msweet.org/pdfio/"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://www.msweet.org/pdfio/"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char: url "https://github.com/michaelrsweet/pdfio/releases/tag/v1.6.6"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/michaelrsweet/pdfio/releases/tag/v1.6.6"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream002:
-            []char: url "https://github.com/michaelrsweet/pdfio/tree/fb05e16bb2ae8cf1b1101669b236401dcb36c906"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/michaelrsweet/pdfio/tree/fb05e16bb2ae8cf1b1101669b236401dcb36c906"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream003:
-            []char: url "https://codeload.github.com/michaelrsweet/pdfio/tar.gz/fb05e16bb2ae8cf1b1101669b236401dcb36c906"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://codeload.github.com/michaelrsweet/pdfio/tar.gz/fb05e16bb2ae8cf1b1101669b236401dcb36c906"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c"
-            int: line 545
-            []char: kind "c_source"
-            []char: symbol "pdfioArrayGetSize"
-            []char: sha256 "2c340ba287a28b3605031daf6031c9866d799a67bedf8dfa59ed340a95d60478"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=en#line-545"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-545"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c"
+            int: line := 545
+            []char:
+                kind := "c_source"
+                symbol := "pdfioArrayGetSize"
+                sha256 := "2c340ba287a28b3605031daf6031c9866d799a67bedf8dfa59ed340a95d60478"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=en#line-545"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-545"

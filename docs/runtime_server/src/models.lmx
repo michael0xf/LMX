@@ -20,8 +20,8 @@ LmxServerStage:
 # No-result, suspension, failure and turn-ended outcomes retain their distinct
 # actual payloads under the provider contract and are never replaced by @0.
 LmxServerReceipt:
-    int: ok 0
-    @: payload 0
+    int: ok := 0
+    @: payload := 0
 
 LmxServerModelAnswer:
     int: complete
@@ -29,33 +29,32 @@ LmxServerModelAnswer:
     @: details
 
 LmxServerDecision:
-    int: finished 0
-    @: observation 0
+    int: finished := 0
+    @: observation := 0
 
 LmxServerEvent:
-    []char: kind ""
-    @: payload 0
+    []char: kind := ""
+    @: payload := 0
 
 LmxServerSourceDiagnostic:
-    int: sourceKind 0
-    @: source 0
+    int: sourceKind := 0
+    @: source := 0
 
 # kind="question": payload is the original question record.
 # kind="observation": payload is the actual runtime Receipt.
 # previous is an explicit finite history link, not a queue or scheduler.
 LmxServerExchange:
-    []char: kind ""
-    @: payload 0
-    @: previous 0
+    []char: kind := ""
+    @: payload := 0, previous := 0
 
 LmxServerReceiptMake:
     int: ok
     @: payload
     return: @LmxServerReceipt
     make:
-        @: result (merge(@LmxServerReceipt, ()))
-        result\ok := ok
-        result\payload := payload
+        @: result := (merge(@LmxServerReceipt, ()))
+        result\int\ok := ok
+        result\@\payload := payload
         return: result
 
 LmxServerDecide:
@@ -63,20 +62,19 @@ LmxServerDecide:
     @: observation
     return: @LmxServerDecision
     make:
-        @: result (merge(@LmxServerDecision, ()))
-        result\finished := finished
-        result\observation := observation
+        @: result := (merge(@LmxServerDecision, ()))
+        result\int\finished := finished
+        result\@\observation := observation
         return: result
 
 LmxServerExchangeMake:
     []char: kind
-    @: payload
-    @: previous
+    @: payload previous
     return: @LmxServerExchange
     make:
-        @: result (merge(@LmxServerExchange, ()))
-        sys\resize(result\kind, length(kind))
-        result\kind := kind
-        result\payload := payload
-        result\previous := previous
+        @: result := (merge(@LmxServerExchange, ()))
+        sys\resize(result\[]char\kind, length(kind))
+        result\[]char\kind := kind
+        result\@\payload := payload
+        result\@\previous := previous
         return: result

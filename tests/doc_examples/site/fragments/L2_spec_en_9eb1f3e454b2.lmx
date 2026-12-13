@@ -1,0 +1,3 @@
+SumSignature :: (int: a b; return: int)
+SameSignature :: (int: first := 7, second := defaultValue(); return: int)
+f :: (int -> (int int))

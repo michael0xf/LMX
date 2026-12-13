@@ -5,10 +5,7 @@ RetainTinyIncrement:
     return: int
     run:
         number\real\libbf\bf_context_t: context
-        number\real\libbf\bf_t: one
-        number\real\libbf\bf_t: epsilon
-        number\real\libbf\bf_t: sum
-        number\real\libbf\bf_t: difference
+        number\real\libbf\bf_t: one epsilon sum difference
         number\real\context_init(@context LibBfNative\reallocator() 0)
         number\real\init(@context @one)
         number\real\init(@context @epsilon)

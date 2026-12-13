@@ -8,4 +8,4 @@ TinycthreadNative:
             return: c.thrd_success
     ---
     thrd_successCallSignature :: thrd_successCall
-    @thrd_successCallSignature: thrd_success thrd_successCall\run
+    @thrd_successCallSignature: thrd_success := thrd_successCall\run

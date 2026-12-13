@@ -195,7 +195,7 @@ FRESULT f_chdir ( const TCHAR * path )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_chdir`](../fs.lm2#L1906):**
+**Call shape [`f_chdir`](../fs.lm2#L1962):**
 
 ```lm2
 fs\fatfs\f_chdir(input_path)
@@ -203,7 +203,7 @@ fs\fatfs\f_chdir(input_path)
 
 **C implementation:** [ff.c:4362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4362)
 
-Source: [ff.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-341) · [LMX adapter: fs.lm2:1900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1900) · [ff.c:4363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4363)
+Source: [ff.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-341) · [LMX adapter: fs.lm2:1956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1956) · [ff.c:4363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4363)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -227,7 +227,7 @@ FRESULT f_chdrive ( const TCHAR * path )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_chdrive`](../fs.lm2#L1912):**
+**Call shape [`f_chdrive`](../fs.lm2#L1968):**
 
 ```lm2
 fs\fatfs\f_chdrive(input_path)
@@ -235,7 +235,7 @@ fs\fatfs\f_chdrive(input_path)
 
 **C implementation:** [ff.c:4340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4340)
 
-Source: [ff.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-342) · [LMX adapter: fs.lm2:1900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1900) · [ff.c:4341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4341)
+Source: [ff.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-342) · [LMX adapter: fs.lm2:1956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1956) · [ff.c:4341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4341)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -261,7 +261,7 @@ FRESULT f_chmod ( const TCHAR * path , BYTE attr , BYTE mask )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_chmod`](../fs.lm2#L1733):**
+**Call shape [`f_chmod`](../fs.lm2#L1790):**
 
 ```lm2
 fs\fatfs\f_chmod(input_path input_attr input_mask)
@@ -269,7 +269,7 @@ fs\fatfs\f_chmod(input_path input_attr input_mask)
 
 **C implementation:** [ff.c:5390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5390)
 
-Source: [ff.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-339) · [LMX adapter: fs.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1723) · [ff.c:5392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5392) · [ff.c:5393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5393) · [ff.c:5391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5391)
+Source: [ff.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-339) · [LMX adapter: fs.lm2:1781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1781) · [ff.c:5392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5392) · [ff.c:5393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5393) · [ff.c:5391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5391)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -293,7 +293,7 @@ FRESULT f_close ( FIL * fp )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_close`](../fs.lm2#L1861):**
+**Call shape [`f_close`](../fs.lm2#L1918):**
 
 ```lm2
 fs\fatfs\f_close(input_fp)
@@ -316,7 +316,7 @@ Calling `run` yields a `FRESULT` value that another method of the same input typ
 
 **C implementation:** [ff.c:4304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4304)
 
-Source: [ff.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-324) · [LMX adapter: fs.lm2:1855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1855) · [ff.c:4305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4305)
+Source: [ff.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-324) · [LMX adapter: fs.lm2:1912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1912) · [ff.c:4305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4305)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -340,7 +340,7 @@ FRESULT f_closedir ( DIR * dp )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_closedir`](../fs.lm2#L1850):**
+**Call shape [`f_closedir`](../fs.lm2#L1907):**
 
 ```lm2
 fs\fatfs\f_closedir(input_dp)
@@ -348,7 +348,7 @@ fs\fatfs\f_closedir(input_dp)
 
 **C implementation:** [ff.c:4786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4786)
 
-Source: [ff.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-331) · [LMX adapter: fs.lm2:1844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1844) · [ff.c:4787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4787)
+Source: [ff.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-331) · [LMX adapter: fs.lm2:1901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1901) · [ff.c:4787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4787)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -374,7 +374,7 @@ FRESULT f_expand ( FIL * fp , FSIZE_t fsz , BYTE opt )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_expand`](../fs.lm2#L1624):**
+**Call shape [`f_expand`](../fs.lm2#L1682):**
 
 ```lm2
 fs\fatfs\f_expand(input_fp input_fsz input_opt)
@@ -382,7 +382,7 @@ fs\fatfs\f_expand(input_fp input_fsz input_opt)
 
 **C implementation:** [ff.c:5731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5731)
 
-Source: [ff.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-348) · [LMX adapter: fs.lm2:1614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1614) · [ff.c:5732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5732) · [ff.c:5733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5733) · [ff.c:5734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5734)
+Source: [ff.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-348) · [LMX adapter: fs.lm2:1672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1672) · [ff.c:5732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5732) · [ff.c:5733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5733) · [ff.c:5734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5734)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -408,7 +408,7 @@ FRESULT f_fdisk ( BYTE pdrv , const LBA_t ptbl [ ] , void * work )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_fdisk`](../fs.lm2#L1492):**
+**Call shape [`f_fdisk`](../fs.lm2#L1551):**
 
 ```lm2
 fs\fatfs\f_fdisk(input_pdrv input_ptbl input_work)
@@ -416,7 +416,7 @@ fs\fatfs\f_fdisk(input_pdrv input_ptbl input_work)
 
 **C implementation:** [ff.c:6554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6554)
 
-Source: [ff.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-351) · [LMX adapter: fs.lm2:1482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1482) · [ff.c:6555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6555) · [ff.c:6556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6556) · [ff.c:6557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6557)
+Source: [ff.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-351) · [LMX adapter: fs.lm2:1541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1541) · [ff.c:6555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6555) · [ff.c:6556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6556) · [ff.c:6557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6557)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -443,7 +443,7 @@ FRESULT f_findfirst ( DIR * dp , FILINFO * fno , const TCHAR * path , const TCHA
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_findfirst`](../fs.lm2#L1568):**
+**Call shape [`f_findfirst`](../fs.lm2#L1626):**
 
 ```lm2
 fs\fatfs\f_findfirst(input_dp input_fno input_path input_pattern)
@@ -451,7 +451,7 @@ fs\fatfs\f_findfirst(input_dp input_fno input_path input_pattern)
 
 **C implementation:** [ff.c:4880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4880)
 
-Source: [ff.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-333) · [LMX adapter: fs.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1556) · [ff.c:4881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4881) · [ff.c:4882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4882) · [ff.c:4883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4883) · [ff.c:4884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4884)
+Source: [ff.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-333) · [LMX adapter: fs.lm2:1615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1615) · [ff.c:4881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4881) · [ff.c:4882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4882) · [ff.c:4883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4883) · [ff.c:4884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4884)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -476,7 +476,7 @@ FRESULT f_findnext ( DIR * dp , FILINFO * fno )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_findnext`](../fs.lm2#L1544):**
+**Call shape [`f_findnext`](../fs.lm2#L1603):**
 
 ```lm2
 fs\fatfs\f_findnext(input_dp input_fno)
@@ -484,7 +484,7 @@ fs\fatfs\f_findnext(input_dp input_fno)
 
 **C implementation:** [ff.c:4855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4855)
 
-Source: [ff.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-334) · [LMX adapter: fs.lm2:1536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1536) · [ff.c:4856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4856) · [ff.c:4857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4857)
+Source: [ff.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-334) · [LMX adapter: fs.lm2:1595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1595) · [ff.c:4856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4856) · [ff.c:4857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4857)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -511,7 +511,7 @@ FRESULT f_forward ( FIL * fp , UINT ( * func ) ( const BYTE * , UINT ) , UINT bt
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_forward`](../fs.lm2#L1658):**
+**Call shape [`f_forward`](../fs.lm2#L1716):**
 
 ```lm2
 fs\fatfs\f_forward(input_fp input_func input_btf input_bf)
@@ -519,7 +519,7 @@ fs\fatfs\f_forward(input_fp input_func input_btf input_bf)
 
 **C implementation:** [ff.c:5827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5827)
 
-Source: [ff.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-347) · [LMX adapter: fs.lm2:1646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1646) · [ff.c:5831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5831) · [ff.c:5830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5830) · [ff.c:5828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5828) · [ff.c:5829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5829)
+Source: [ff.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-347) · [LMX adapter: fs.lm2:1704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1704) · [ff.c:5831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5831) · [ff.c:5830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5830) · [ff.c:5828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5828) · [ff.c:5829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5829)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -544,7 +544,7 @@ FRESULT f_getcwd ( TCHAR * buff , UINT len )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_getcwd`](../fs.lm2#L1703):**
+**Call shape [`f_getcwd`](../fs.lm2#L1761):**
 
 ```lm2
 fs\fatfs\f_getcwd(input_buff input_len)
@@ -552,7 +552,7 @@ fs\fatfs\f_getcwd(input_buff input_len)
 
 **C implementation:** [ff.c:4424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4424)
 
-Source: [ff.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-343) · [LMX adapter: fs.lm2:1695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1695) · [ff.c:4425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4425) · [ff.c:4426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4426)
+Source: [ff.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-343) · [LMX adapter: fs.lm2:1753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1753) · [ff.c:4425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4425) · [ff.c:4426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4426)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -578,7 +578,7 @@ FRESULT f_getfree ( const TCHAR * path , DWORD * nclst , FATFS * * fatfs )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_getfree`](../fs.lm2#L1748):**
+**Call shape [`f_getfree`](../fs.lm2#L1805):**
 
 ```lm2
 fs\fatfs\f_getfree(input_path input_nclst input_fatfs)
@@ -586,7 +586,7 @@ fs\fatfs\f_getfree(input_path input_nclst input_fatfs)
 
 **C implementation:** [ff.c:4944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4944)
 
-Source: [ff.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-344) · [LMX adapter: fs.lm2:1738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1738) · [ff.c:4947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4947) · [ff.c:4946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4946) · [ff.c:4945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4945)
+Source: [ff.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-344) · [LMX adapter: fs.lm2:1795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1795) · [ff.c:4947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4947) · [ff.c:4946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4946) · [ff.c:4945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4945)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -612,7 +612,7 @@ FRESULT f_getlabel ( const TCHAR * path , TCHAR * label , DWORD * vsn )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_getlabel`](../fs.lm2#L1789):**
+**Call shape [`f_getlabel`](../fs.lm2#L1846):**
 
 ```lm2
 fs\fatfs\f_getlabel(input_path input_label input_vsn)
@@ -620,7 +620,7 @@ fs\fatfs\f_getlabel(input_path input_label input_vsn)
 
 **C implementation:** [ff.c:5507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5507)
 
-Source: [ff.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-345) · [LMX adapter: fs.lm2:1779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1779) · [ff.c:5509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5509) · [ff.c:5508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5508) · [ff.c:5510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5510)
+Source: [ff.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-345) · [LMX adapter: fs.lm2:1836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1836) · [ff.c:5509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5509) · [ff.c:5508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5508) · [ff.c:5510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5510)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -646,7 +646,7 @@ TCHAR * f_gets ( TCHAR * buff , int len , FIL * fp )
 
 **Native result:** `TCHAR *`.
 
-**Call shape [`f_gets`](../fs.lm2#L1718):**
+**Call shape [`f_gets`](../fs.lm2#L1776):**
 
 ```lm2
 fs\fatfs\f_gets(input_buff input_len input_fp)
@@ -654,7 +654,7 @@ fs\fatfs\f_gets(input_buff input_len input_fp)
 
 **C implementation:** [ff.c:6594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6594)
 
-Source: [ff.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-356) · [LMX adapter: fs.lm2:1708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1708) · [ff.c:6595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6595) · [ff.c:6597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6597) · [ff.c:6596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6596)
+Source: [ff.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-356) · [LMX adapter: fs.lm2:1766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1766) · [ff.c:6595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6595) · [ff.c:6597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6597) · [ff.c:6596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6596)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -679,7 +679,7 @@ FRESULT f_lseek ( FIL * fp , FSIZE_t ofs )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_lseek`](../fs.lm2#L1609):**
+**Call shape [`f_lseek`](../fs.lm2#L1667):**
 
 ```lm2
 fs\fatfs\f_lseek(input_fp input_ofs)
@@ -687,7 +687,7 @@ fs\fatfs\f_lseek(input_fp input_ofs)
 
 **C implementation:** [ff.c:4560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4560)
 
-Source: [ff.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-327) · [LMX adapter: fs.lm2:1601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1601) · [ff.c:4561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4561) · [ff.c:4562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4562)
+Source: [ff.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-327) · [LMX adapter: fs.lm2:1659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1659) · [ff.c:4561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4561) · [ff.c:4562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4562)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -711,7 +711,7 @@ FRESULT f_mkdir ( const TCHAR * path )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_mkdir`](../fs.lm2#L1918):**
+**Call shape [`f_mkdir`](../fs.lm2#L1974):**
 
 ```lm2
 fs\fatfs\f_mkdir(input_path)
@@ -719,7 +719,7 @@ fs\fatfs\f_mkdir(input_path)
 
 **C implementation:** [ff.c:5181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5181)
 
-Source: [ff.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-335) · [LMX adapter: fs.lm2:1900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1900) · [ff.c:5182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5182)
+Source: [ff.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-335) · [LMX adapter: fs.lm2:1956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1956) · [ff.c:5182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5182)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -746,7 +746,7 @@ FRESULT f_mkfs ( const TCHAR * path , const MKFS_PARM * opt , void * work , UINT
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_mkfs`](../fs.lm2#L1819):**
+**Call shape [`f_mkfs`](../fs.lm2#L1876):**
 
 ```lm2
 fs\fatfs\f_mkfs(input_path input_opt input_work input_len)
@@ -754,7 +754,7 @@ fs\fatfs\f_mkfs(input_path input_opt input_work input_len)
 
 **C implementation:** [ff.c:6048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6048)
 
-Source: [ff.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-350) · [LMX adapter: fs.lm2:1807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1807) · [ff.c:6052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6052) · [ff.c:6050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6050) · [ff.c:6049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6049) · [ff.c:6051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6051)
+Source: [ff.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-350) · [LMX adapter: fs.lm2:1864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1864) · [ff.c:6052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6052) · [ff.c:6050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6050) · [ff.c:6049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6049) · [ff.c:6051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6051)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -780,7 +780,7 @@ FRESULT f_mount ( FATFS * fs , const TCHAR * path , BYTE opt )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_mount`](../fs.lm2#L1596):**
+**Call shape [`f_mount`](../fs.lm2#L1654):**
 
 ```lm2
 fs\fatfs\f_mount(input_fs input_path input_opt)
@@ -788,7 +788,7 @@ fs\fatfs\f_mount(input_fs input_path input_opt)
 
 **C implementation:** [ff.c:3744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-3744)
 
-Source: [ff.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-349) · [LMX adapter: fs.lm2:1586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1586) · [ff.c:3745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-3745) · [ff.c:3747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-3747) · [ff.c:3746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-3746)
+Source: [ff.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-349) · [LMX adapter: fs.lm2:1644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1644) · [ff.c:3745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-3745) · [ff.c:3747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-3747) · [ff.c:3746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-3746)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -814,7 +814,7 @@ FRESULT f_open ( FIL * fp , const TCHAR * path , BYTE mode )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_open`](../fs.lm2#L1690):**
+**Call shape [`f_open`](../fs.lm2#L1748):**
 
 ```lm2
 fs\fatfs\f_open(input_fp input_path input_mode)
@@ -822,7 +822,7 @@ fs\fatfs\f_open(input_fp input_path input_mode)
 
 **C implementation:** [ff.c:3804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-3804)
 
-Source: [ff.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-323) · [LMX adapter: fs.lm2:1680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1680) · [ff.c:3805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-3805) · [ff.c:3807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-3807) · [ff.c:3806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-3806)
+Source: [ff.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-323) · [LMX adapter: fs.lm2:1738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1738) · [ff.c:3805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-3805) · [ff.c:3807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-3807) · [ff.c:3806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-3806)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -847,7 +847,7 @@ FRESULT f_opendir ( DIR * dp , const TCHAR * path )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_opendir`](../fs.lm2#L1581):**
+**Call shape [`f_opendir`](../fs.lm2#L1639):**
 
 ```lm2
 fs\fatfs\f_opendir(input_dp input_path)
@@ -855,7 +855,7 @@ fs\fatfs\f_opendir(input_dp input_path)
 
 **C implementation:** [ff.c:4724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4724)
 
-Source: [ff.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-330) · [LMX adapter: fs.lm2:1573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1573) · [ff.c:4725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4725) · [ff.c:4726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4726)
+Source: [ff.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-330) · [LMX adapter: fs.lm2:1631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1631) · [ff.c:4725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4725) · [ff.c:4726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4726)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -912,7 +912,7 @@ int f_putc ( TCHAR c , FIL * fp )
 
 **Native result:** `int`.
 
-**Call shape [`f_putc`](../fs.lm2#L1518):**
+**Call shape [`f_putc`](../fs.lm2#L1577):**
 
 ```lm2
 fs\fatfs\f_putc(input_c input_fp)
@@ -920,7 +920,7 @@ fs\fatfs\f_putc(input_c input_fp)
 
 **C implementation:** [ff.c:6900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6900)
 
-Source: [ff.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-353) · [LMX adapter: fs.lm2:1510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1510) · [ff.c:6901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6901) · [ff.c:6902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6902)
+Source: [ff.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-353) · [LMX adapter: fs.lm2:1569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1569) · [ff.c:6901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6901) · [ff.c:6902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6902)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -945,7 +945,7 @@ int f_puts ( const TCHAR * str , FIL * cp )
 
 **Native result:** `int`.
 
-**Call shape [`f_puts`](../fs.lm2#L1761):**
+**Call shape [`f_puts`](../fs.lm2#L1818):**
 
 ```lm2
 fs\fatfs\f_puts(input_str input_cp)
@@ -953,7 +953,7 @@ fs\fatfs\f_puts(input_str input_cp)
 
 **C implementation:** [ff.c:6920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6920)
 
-Source: [ff.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-354) · [LMX adapter: fs.lm2:1753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1753) · [ff.c:6922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6922) · [ff.c:6921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6921)
+Source: [ff.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-354) · [LMX adapter: fs.lm2:1810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1810) · [ff.c:6922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6922) · [ff.c:6921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6921)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -980,7 +980,7 @@ FRESULT f_read ( FIL * fp , void * buff , UINT btr , UINT * br )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_read`](../fs.lm2#L1675):**
+**Call shape [`f_read`](../fs.lm2#L1733):**
 
 ```lm2
 fs\fatfs\f_read(input_fp input_buff input_btr input_br)
@@ -988,7 +988,7 @@ fs\fatfs\f_read(input_fp input_buff input_btr input_br)
 
 **C implementation:** [ff.c:4001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4001)
 
-Source: [ff.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-325) · [LMX adapter: fs.lm2:1663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1663) · [ff.c:4005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4005) · [ff.c:4004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4004) · [ff.c:4003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4003) · [ff.c:4002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4002)
+Source: [ff.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-325) · [LMX adapter: fs.lm2:1721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1721) · [ff.c:4005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4005) · [ff.c:4004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4004) · [ff.c:4003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4003) · [ff.c:4002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4002)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -1013,7 +1013,7 @@ FRESULT f_readdir ( DIR * dp , FILINFO * fno )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_readdir`](../fs.lm2#L1551):**
+**Call shape [`f_readdir`](../fs.lm2#L1610):**
 
 ```lm2
 fs\fatfs\f_readdir(input_dp input_fno)
@@ -1021,7 +1021,7 @@ fs\fatfs\f_readdir(input_dp input_fno)
 
 **C implementation:** [ff.c:4816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4816)
 
-Source: [ff.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-332) · [LMX adapter: fs.lm2:1536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1536) · [ff.c:4817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4817) · [ff.c:4818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4818)
+Source: [ff.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-332) · [LMX adapter: fs.lm2:1595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1595) · [ff.c:4817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4817) · [ff.c:4818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4818)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -1046,7 +1046,7 @@ FRESULT f_rename ( const TCHAR * path_old , const TCHAR * path_new )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_rename`](../fs.lm2#L1896):**
+**Call shape [`f_rename`](../fs.lm2#L1952):**
 
 ```lm2
 fs\fatfs\f_rename(input_path_old input_path_new)
@@ -1054,7 +1054,7 @@ fs\fatfs\f_rename(input_path_old input_path_new)
 
 **C implementation:** [ff.c:5266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5266)
 
-Source: [ff.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-337) · [LMX adapter: fs.lm2:1888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1888) · [ff.c:5268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5268) · [ff.c:5267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5267)
+Source: [ff.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-337) · [LMX adapter: fs.lm2:1945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1945) · [ff.c:5268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5268) · [ff.c:5267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5267)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -1078,7 +1078,7 @@ FRESULT f_setcp ( WORD cp )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_setcp`](../fs.lm2#L1435):**
+**Call shape [`f_setcp`](../fs.lm2#L1492):**
 
 ```lm2
 fs\fatfs\f_setcp(input_cp)
@@ -1086,7 +1086,7 @@ fs\fatfs\f_setcp(input_cp)
 
 **C implementation:** [ff.c:7232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-7232)
 
-Source: [ff.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-352) · [LMX adapter: fs.lm2:1429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1429) · [ff.c:7233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-7233)
+Source: [ff.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-352) · [LMX adapter: fs.lm2:1486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1486) · [ff.c:7233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-7233)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -1110,7 +1110,7 @@ FRESULT f_setlabel ( const TCHAR * label )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_setlabel`](../fs.lm2#L1884):**
+**Call shape [`f_setlabel`](../fs.lm2#L1941):**
 
 ```lm2
 fs\fatfs\f_setlabel(input_label)
@@ -1118,7 +1118,7 @@ fs\fatfs\f_setlabel(input_label)
 
 **C implementation:** [ff.c:5608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5608)
 
-Source: [ff.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-346) · [LMX adapter: fs.lm2:1878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1878) · [ff.c:5609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5609)
+Source: [ff.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-346) · [LMX adapter: fs.lm2:1935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1935) · [ff.c:5609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5609)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -1143,7 +1143,7 @@ FRESULT f_stat ( const TCHAR * path , FILINFO * fno )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_stat`](../fs.lm2#L1774):**
+**Call shape [`f_stat`](../fs.lm2#L1831):**
 
 ```lm2
 fs\fatfs\f_stat(input_path input_fno)
@@ -1151,7 +1151,7 @@ fs\fatfs\f_stat(input_path input_fno)
 
 **C implementation:** [ff.c:4907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4907)
 
-Source: [ff.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-338) · [LMX adapter: fs.lm2:1766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1766) · [ff.c:4909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4909) · [ff.c:4908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4908)
+Source: [ff.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-338) · [LMX adapter: fs.lm2:1823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1823) · [ff.c:4909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4909) · [ff.c:4908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4908)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -1175,7 +1175,7 @@ FRESULT f_sync ( FIL * fp )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_sync`](../fs.lm2#L1867):**
+**Call shape [`f_sync`](../fs.lm2#L1924):**
 
 ```lm2
 fs\fatfs\f_sync(input_fp)
@@ -1183,7 +1183,7 @@ fs\fatfs\f_sync(input_fp)
 
 **C implementation:** [ff.c:4223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4223)
 
-Source: [ff.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-329) · [LMX adapter: fs.lm2:1855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1855) · [ff.c:4224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4224)
+Source: [ff.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-329) · [LMX adapter: fs.lm2:1912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1912) · [ff.c:4224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4224)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -1207,7 +1207,7 @@ FRESULT f_truncate ( FIL * fp )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_truncate`](../fs.lm2#L1873):**
+**Call shape [`f_truncate`](../fs.lm2#L1930):**
 
 ```lm2
 fs\fatfs\f_truncate(input_fp)
@@ -1215,7 +1215,7 @@ fs\fatfs\f_truncate(input_fp)
 
 **C implementation:** [ff.c:5041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5041)
 
-Source: [ff.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-328) · [LMX adapter: fs.lm2:1855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1855) · [ff.c:5042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5042)
+Source: [ff.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-328) · [LMX adapter: fs.lm2:1912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1912) · [ff.c:5042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5042)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -1239,7 +1239,7 @@ FRESULT f_unlink ( const TCHAR * path )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_unlink`](../fs.lm2#L1924):**
+**Call shape [`f_unlink`](../fs.lm2#L1980):**
 
 ```lm2
 fs\fatfs\f_unlink(input_path)
@@ -1247,7 +1247,7 @@ fs\fatfs\f_unlink(input_path)
 
 **C implementation:** [ff.c:5092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5092)
 
-Source: [ff.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-336) · [LMX adapter: fs.lm2:1900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1900) · [ff.c:5093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5093)
+Source: [ff.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-336) · [LMX adapter: fs.lm2:1956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1956) · [ff.c:5093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5093)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -1272,7 +1272,7 @@ FRESULT f_utime ( const TCHAR * path , const FILINFO * fno )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_utime`](../fs.lm2#L1802):**
+**Call shape [`f_utime`](../fs.lm2#L1859):**
 
 ```lm2
 fs\fatfs\f_utime(input_path input_fno)
@@ -1280,7 +1280,7 @@ fs\fatfs\f_utime(input_path input_fno)
 
 **C implementation:** [ff.c:5439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5439)
 
-Source: [ff.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-340) · [LMX adapter: fs.lm2:1794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1794) · [ff.c:5441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5441) · [ff.c:5440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5440)
+Source: [ff.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-340) · [LMX adapter: fs.lm2:1851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1851) · [ff.c:5441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5441) · [ff.c:5440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5440)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -1307,7 +1307,7 @@ FRESULT f_write ( FIL * fp , const void * buff , UINT btw , UINT * bw )
 
 **Native result:** `FRESULT`.
 
-**Call shape [`f_write`](../fs.lm2#L1641):**
+**Call shape [`f_write`](../fs.lm2#L1699):**
 
 ```lm2
 fs\fatfs\f_write(input_fp input_buff input_btw input_bw)
@@ -1315,7 +1315,7 @@ fs\fatfs\f_write(input_fp input_buff input_btw input_bw)
 
 **C implementation:** [ff.c:4102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4102)
 
-Source: [ff.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-326) · [LMX adapter: fs.lm2:1629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1629) · [ff.c:4105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4105) · [ff.c:4104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4104) · [ff.c:4106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4106) · [ff.c:4103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4103)
+Source: [ff.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-326) · [LMX adapter: fs.lm2:1687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1687) · [ff.c:4105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4105) · [ff.c:4104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4104) · [ff.c:4106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4106) · [ff.c:4103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4103)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -1380,7 +1380,7 @@ void * ff_memalloc ( UINT msize )
 
 **Native result:** `void *`.
 
-**Call shape [`ff_memalloc`](../fs.lm2#L1404):**
+**Call shape [`ff_memalloc`](../fs.lm2#L1457):**
 
 ```lm2
 fs\fatfs\ff_memalloc(input_msize)
@@ -1388,7 +1388,7 @@ fs\fatfs\ff_memalloc(input_msize)
 
 **C implementation:** [ffsystem.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-17)
 
-Source: [ff.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-394) · [LMX adapter: fs.lm2:1398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1398) · [ffsystem.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-18)
+Source: [ff.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-394) · [LMX adapter: fs.lm2:1451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1451) · [ffsystem.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-18)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -1410,7 +1410,7 @@ void ff_memfree ( void * mblock )
 
 **Native result:** `void`.
 
-**Call shape [`ff_memfree`](../fs.lm2#L1839):**
+**Call shape [`ff_memfree`](../fs.lm2#L1896):**
 
 ```lm2
 fs\fatfs\ff_memfree(input_mblock)
@@ -1418,7 +1418,7 @@ fs\fatfs\ff_memfree(input_mblock)
 
 **C implementation:** [ffsystem.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-25)
 
-Source: [ff.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-395) · [LMX adapter: fs.lm2:1834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1834) · [ffsystem.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-26)
+Source: [ff.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-395) · [LMX adapter: fs.lm2:1891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1891) · [ffsystem.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-26)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -1442,7 +1442,7 @@ int ff_mutex_create ( int vol )
 
 **Native result:** `int`.
 
-**Call shape [`ff_mutex_create`](../fs.lm2#L1456):**
+**Call shape [`ff_mutex_create`](../fs.lm2#L1515):**
 
 ```lm2
 fs\fatfs\ff_mutex_create(input_vol)
@@ -1450,7 +1450,7 @@ fs\fatfs\ff_mutex_create(input_vol)
 
 **C implementation:** [ffsystem.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-79)
 
-Source: [ff.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-398) · [LMX adapter: fs.lm2:1450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1450) · [ffsystem.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-80)
+Source: [ff.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-398) · [LMX adapter: fs.lm2:1509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1509) · [ffsystem.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-80)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -1472,7 +1472,7 @@ void ff_mutex_delete ( int vol )
 
 **Native result:** `void`.
 
-**Call shape [`ff_mutex_delete`](../fs.lm2#L1471):**
+**Call shape [`ff_mutex_delete`](../fs.lm2#L1530):**
 
 ```lm2
 fs\fatfs\ff_mutex_delete(input_vol)
@@ -1480,7 +1480,7 @@ fs\fatfs\ff_mutex_delete(input_vol)
 
 **C implementation:** [ffsystem.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-120)
 
-Source: [ff.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-399) · [LMX adapter: fs.lm2:1466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1466) · [ffsystem.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-121)
+Source: [ff.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-399) · [LMX adapter: fs.lm2:1525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1525) · [ffsystem.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-121)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -1502,7 +1502,7 @@ void ff_mutex_give ( int vol )
 
 **Native result:** `void`.
 
-**Call shape [`ff_mutex_give`](../fs.lm2#L1477):**
+**Call shape [`ff_mutex_give`](../fs.lm2#L1536):**
 
 ```lm2
 fs\fatfs\ff_mutex_give(input_vol)
@@ -1510,7 +1510,7 @@ fs\fatfs\ff_mutex_give(input_vol)
 
 **C implementation:** [ffsystem.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-185)
 
-Source: [ff.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-401) · [LMX adapter: fs.lm2:1466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1466) · [ffsystem.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-186)
+Source: [ff.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-401) · [LMX adapter: fs.lm2:1525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1525) · [ffsystem.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-186)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -1534,7 +1534,7 @@ int ff_mutex_take ( int vol )
 
 **Native result:** `int`.
 
-**Call shape [`ff_mutex_take`](../fs.lm2#L1462):**
+**Call shape [`ff_mutex_take`](../fs.lm2#L1521):**
 
 ```lm2
 fs\fatfs\ff_mutex_take(input_vol)
@@ -1542,7 +1542,7 @@ fs\fatfs\ff_mutex_take(input_vol)
 
 **C implementation:** [ffsystem.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-152)
 
-Source: [ff.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-400) · [LMX adapter: fs.lm2:1450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1450) · [ffsystem.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-153)
+Source: [ff.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-400) · [LMX adapter: fs.lm2:1509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1509) · [ffsystem.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-153)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -1567,7 +1567,7 @@ WCHAR ff_oem2uni ( WCHAR oem , WORD cp )
 
 **Native result:** `WCHAR`.
 
-**Call shape [`ff_oem2uni`](../fs.lm2#L1531):**
+**Call shape [`ff_oem2uni`](../fs.lm2#L1590):**
 
 ```lm2
 fs\fatfs\ff_oem2uni(input_oem input_cp)
@@ -1575,7 +1575,7 @@ fs\fatfs\ff_oem2uni(input_oem input_cp)
 
 **C implementation:** [ffunicode.c:10758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10758)
 
-Source: [ff.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-382) · [LMX adapter: fs.lm2:1523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1523) · [ff.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-385) · [LMX adapter: fs.lm2:1523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1523) · [ffunicode.c:10760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10760) · [ffunicode.c:10759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10759)
+Source: [ff.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-382) · [LMX adapter: fs.lm2:1582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1582) · [ff.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-385) · [LMX adapter: fs.lm2:1582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1582) · [ffunicode.c:10760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10760) · [ffunicode.c:10759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10759)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -1600,7 +1600,7 @@ WCHAR ff_uni2oem ( DWORD uni , WORD cp )
 
 **Native result:** `WCHAR`.
 
-**Call shape [`ff_uni2oem`](../fs.lm2#L1505):**
+**Call shape [`ff_uni2oem`](../fs.lm2#L1564):**
 
 ```lm2
 fs\fatfs\ff_uni2oem(input_uni input_cp)
@@ -1608,7 +1608,7 @@ fs\fatfs\ff_uni2oem(input_uni input_cp)
 
 **C implementation:** [ffunicode.c:10735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10735)
 
-Source: [ff.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-386) · [LMX adapter: fs.lm2:1497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1497) · [ffunicode.c:10737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10737) · [ffunicode.c:10736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10736)
+Source: [ff.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-386) · [LMX adapter: fs.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1556) · [ffunicode.c:10737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10737) · [ffunicode.c:10736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10736)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -1632,7 +1632,7 @@ DWORD ff_wtoupper ( DWORD uni )
 
 **Native result:** `DWORD`.
 
-**Call shape [`ff_wtoupper`](../fs.lm2#L1303):**
+**Call shape [`ff_wtoupper`](../fs.lm2#L1338):**
 
 ```lm2
 fs\fatfs\ff_wtoupper(input_uni)
@@ -1640,7 +1640,7 @@ fs\fatfs\ff_wtoupper(input_uni)
 
 **C implementation:** [ffunicode.c:10780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10780)
 
-Source: [ff.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-387) · [LMX adapter: fs.lm2:1297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1297) · [ffunicode.c:10781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10781)
+Source: [ff.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-387) · [LMX adapter: fs.lm2:1332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1332) · [ffunicode.c:10781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10781)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
@@ -1662,12 +1662,12 @@ DWORD get_fattime ( void )
 
 **Native result:** `DWORD`.
 
-**Call shape [`get_fattime`](../fs.lm2#L1829):**
+**Call shape [`get_fattime`](../fs.lm2#L1886):**
 
 ```lm2
 fs\fatfs\get_fattime()
 ```
 
-Source: [ff.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-376) · [LMX adapter: fs.lm2:1823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1823) · [ff.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-378) · [LMX adapter: fs.lm2:1823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1823)
+Source: [ff.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-376) · [LMX adapter: fs.lm2:1880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1880) · [ff.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-378) · [LMX adapter: fs.lm2:1880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1880)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)

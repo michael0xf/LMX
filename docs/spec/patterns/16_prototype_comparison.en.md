@@ -13,15 +13,17 @@ The call `Point\demo()` returns **153**.
 <!-- counted-lmx: primary -->
 ```lmx
 Point:
-    int: x := 3
-    int: y := 4
+    int:
+        x := 3
+        y := 4
     return: int
     score:
         return: x * 10 + y
     demo:
         throws: ReceiverParent
-        @: original := bindFields(@Point\score, (int: x := 7))
-        @: replica := bindFields(original, (int: y := 9))
+        @:
+            original := bindFields(@Point\score, (int: x := 7))
+            replica := bindFields(original, (int: y := 9))
         return: original() + replica()
 ```
 
@@ -30,8 +32,9 @@ Point:
 <!-- uncounted-lmx: procedural -->
 ```lmx
 Point:
-    int: x := 3
-    int: y := 4
+    int:
+        x := 3
+        y := 4
     return: int
     score:
         return: x * 10 + y
@@ -52,8 +55,7 @@ This excerpt comes from the [library](LMX_Fn_Receivers/src/structures.lmx). The 
 <!-- uncounted-lmx: library-implementation -->
 ```lmx
 RxComposeData:
-    @: code
-    @: overlay
+    @: code overlay
     return: @
     composeData:
         throws: ReceiverParent
@@ -65,8 +67,7 @@ RxComposeData:
         return: composed[bodyIndex]
 
 RxBindFields:
-    @: operation
-    @: bindings
+    @: operation bindings
     return: @
     bindFields:
         throws: ReceiverParent
@@ -260,14 +261,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 180 | 275 | 11 | 1.00× |
-| Python | 209 | 304 | 16 | 1.16× |
-| Java | 280 | 507 | 24 | 1.56× |
-| C++ | 165 | 249 | 15 | 0.92× |
-| C# | 273 | 457 | 21 | 1.52× |
-| TypeScript | 219 | 311 | 16 | 1.22× |
-| Go | 199 | 275 | 17 | 1.11× |
-| Rust | 225 | 327 | 19 | 1.25× |
+| LMX | 187 | 314 | 13 | 1.00× |
+| Python | 209 | 304 | 16 | 1.12× |
+| Java | 280 | 507 | 24 | 1.50× |
+| C++ | 165 | 249 | 15 | 0.88× |
+| C# | 273 | 457 | 21 | 1.46× |
+| TypeScript | 219 | 311 | 16 | 1.17× |
+| Go | 199 | 275 | 17 | 1.06× |
+| Rust | 225 | 327 | 19 | 1.20× |
 
 The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
 

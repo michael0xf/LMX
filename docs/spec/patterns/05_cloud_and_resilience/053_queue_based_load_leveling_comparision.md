@@ -15,8 +15,7 @@
 ```lmx
 BufferMessage:
     int: job
-    @: queue
-    @: process
+    @: queue process
     accept:
         queue\push(job)
     tick:
@@ -66,7 +65,7 @@ LMX inbox служит доставке, а прикладной буфер и �
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 113 | 10 |
+| LMX | 113 | 9 |
 | Go | 189 | 6 |
 | C# | 202 | 7 |
 

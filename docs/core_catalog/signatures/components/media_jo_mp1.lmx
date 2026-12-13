@@ -3,8 +3,7 @@
 
 C99SignatureData_media_jo_mp1:
     d_fc2f23a5bcfcc38a1a67:
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_at
+        @BridgeAbi\Pointer: arg_data arg_at
         int: arg_num
         return: unsigned
 

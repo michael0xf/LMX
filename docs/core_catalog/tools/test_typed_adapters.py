@@ -27,13 +27,13 @@ class TypedAdapterTypeTests(unittest.TestCase):
                 "source": "vendor/demo.h", "line": 1, "arguments": {"resource": [], "text": [], "values": []}}}))
             source = root / "bindings/typed/demo.lm2"
             source.write_text(
-                'api:\n    demo:\n        Thing:\n            []char: cType "Thing"\n'
+                'api:\n    demo:\n        Thing:\n            []char: cType := "Thing"\n'
                 '        Args:\n            const: @Thing: resource\n            const: @@@char: text\n'
                 '            @[]char: values\n'
                 '            return: const: @char\n            # method help #method-fixture\n'
                 '            consume:\n                return: c.consume(resource, text, sys\\storage(values))\n'
                 '        Signature :: api\\demo\\Args\n'
-                '        @Signature: consume api\\demo\\Args\\consume\n')
+                '        @Signature: consume := api\\demo\\Args\\consume\n')
             result = load_adapters(root)["fixture"]
             self.assertEqual(result["data"], [{"name": "resource", "type": "const: @Thing"},
                                                {"name": "text", "type": "const: @@@char"},
@@ -41,11 +41,24 @@ class TypedAdapterTypeTests(unittest.TestCase):
             self.assertEqual(result["return"], "const: @char")
             self.assertEqual(result["call"], "c.consume(resource, text, sys\\storage(values))")
             valid = source.read_text()
+            grouped = valid.replace("resource\n            const: @@@char: text", "resource text").replace(
+                "@Signature: consume :=", "@Signature:\n            consume :=")
+            source.write_text(grouped)
+            parsed = load_adapters(root)["fixture"]
+            self.assertEqual(parsed["data"], [{"name": "resource", "type": "const: @Thing"},
+                                              {"name": "text", "type": "const: @Thing"},
+                                              {"name": "values", "type": "@[]char"}])
+            self.assertEqual(parsed["call"], result["call"])
+            source.write_text(grouped.replace("resource text", "text resource"))
+            with self.assertRaisesRegex(ValueError, "Review typed adapter parameters"):
+                load_adapters(root)
             source.write_text(valid.replace("sys\\storage(values)", "values"))
             with self.assertRaisesRegex(ValueError, "Check C call"):
                 load_adapters(root)
-            source.write_text(valid)
-            source.write_text(source.read_text().replace("const: @Thing: resource", "const: @Missing: resource"))
+            source.write_text(valid.replace("consume := ", "consume "))
+            with self.assertRaisesRegex(ValueError, "alias differs"):
+                load_adapters(root)
+            source.write_text(valid.replace("const: @Thing: resource", "const: @Missing: resource"))
             with self.assertRaisesRegex(ValueError, "Unknown LMX type"):
                 load_adapters(root)
 

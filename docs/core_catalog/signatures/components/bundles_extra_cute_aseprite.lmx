@@ -3,14 +3,11 @@
 
 C99SignatureData_bundles_extra_cute_aseprite:
     d_0b6999d019eee4b800d5:
-        @BridgeAbi\NativeValue: arg_src
-        @BridgeAbi\NativeValue: arg_dst
+        @BridgeAbi\NativeValue: arg_src arg_dst
         u8: arg_opacity
         return: @BridgeAbi\NativeValue
     d_122001933305980edc3a:
-        @BridgeAbi\Pointer: arg_path
-        @BridgeAbi\Pointer: arg_size
-        @BridgeAbi\Pointer: arg_mem_ctx
+        @BridgeAbi\Pointer: arg_path arg_size arg_mem_ctx
         return: @BridgeAbi\Pointer
     d_18d79e31d98c412fd565:
         @BridgeAbi\Pointer: arg_s
@@ -22,8 +19,7 @@ C99SignatureData_bundles_extra_cute_aseprite:
         @BridgeAbi\Pointer: arg_ase
         int: arg_num_bytes
     d_32873de35c7d13c9685d:
-        int: arg_a
-        int: arg_b
+        int: arg_a arg_b
         return: int
     d_3cafc5f6d8d16d6cf754:
         u32: arg_a
@@ -32,17 +28,14 @@ C99SignatureData_bundles_extra_cute_aseprite:
         @BridgeAbi\Pointer: arg_s
         return: u16
     d_5a84634a13bd3f293115:
-        @BridgeAbi\Pointer: arg_s
-        @BridgeAbi\Pointer: arg_tree
-        @BridgeAbi\Pointer: arg_lens
+        @BridgeAbi\Pointer: arg_s arg_tree arg_lens
         int: arg_sym_count
         return: u32
     d_8416a272ed902b2710d4:
         @BridgeAbi\Pointer: arg_s
         return: int
     d_ac23f65b8eada51b51ad:
-        @BridgeAbi\Pointer: arg_s
-        @BridgeAbi\Pointer: arg_tree
+        @BridgeAbi\Pointer: arg_s arg_tree
         int: arg_hi
         return: int
     d_b25dc9db06666ac7f986:
@@ -56,8 +49,7 @@ C99SignatureData_bundles_extra_cute_aseprite:
         @BridgeAbi\Pointer: arg_mem_ctx
         return: int
     d_b9499283bb09691e0468:
-        @BridgeAbi\Pointer: arg_s
-        @BridgeAbi\Pointer: arg_bytes
+        @BridgeAbi\Pointer: arg_s arg_bytes
         int: arg_num_bytes
     d_c3e9d931984e22bf4824:
         @BridgeAbi\Pointer: arg_s
@@ -81,8 +73,7 @@ C99SignatureData_bundles_extra_cute_aseprite:
         int: arg_num_bits
         return: int
     d_fad3d2e6690d7570be79:
-        @BridgeAbi\Pointer: arg_ase
-        @BridgeAbi\Pointer: arg_src
+        @BridgeAbi\Pointer: arg_ase arg_src
         int: arg_index
         return: @BridgeAbi\NativeValue
 

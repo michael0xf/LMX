@@ -3,16 +3,13 @@
 
 C99SignatureData_nnom_nnom:
     d_05c5a569f622f5f63e9d:
-        @BridgeAbi\Pointer: arg_method
-        @BridgeAbi\Pointer: arg_in1
-        @BridgeAbi\Pointer: arg_in2
+        @BridgeAbi\Pointer: arg_method arg_in1 arg_in2
         return: @BridgeAbi\Pointer
     d_213373afe0b95e608ebb:
         @BridgeAbi\Pointer: arg_layer
         return: @BridgeAbi\NativeValue
     d_31d85ed5398e179d6549:
-        @BridgeAbi\Pointer: arg_curr
-        @BridgeAbi\Pointer: arg_last
+        @BridgeAbi\Pointer: arg_curr arg_last
         return: @BridgeAbi\Pointer
     d_405ccd79d462cdc74fac:
         @BridgeAbi\Pointer: arg_cell
@@ -20,19 +17,16 @@ C99SignatureData_nnom_nnom:
     d_86887bb5ebb6c9d0b691:
         return: @BridgeAbi\Pointer
     d_9912014b2b30f1200192:
-        i32: arg_value
-        i32: arg_bit
+        i32: arg_value arg_bit
         return: int
     d_b5d02407e7033619c30a:
-        @BridgeAbi\Pointer: arg_act
-        @BridgeAbi\Pointer: arg_target_layer
+        @BridgeAbi\Pointer: arg_act arg_target_layer
         return: @BridgeAbi\Pointer
     d_c58c146dda4e7d8cdbe8:
         @BridgeAbi\Pointer: arg_arg1
         return: @BridgeAbi\NativeValue
     d_f2bc0bbfbb4e0bb07adc:
-        @BridgeAbi\Pointer: arg_m
-        @BridgeAbi\Pointer: arg_layer
+        @BridgeAbi\Pointer: arg_m arg_layer
         return: @BridgeAbi\NativeValue
 
 C99Signatures_nnom_nnom:

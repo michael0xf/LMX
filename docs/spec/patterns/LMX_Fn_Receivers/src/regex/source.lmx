@@ -1,19 +1,22 @@
 # General finite typed sources for the single Pattern engine.
 
 RxSourceDomain:
-    @: literalUnits := 0
-    @: rangeUnit := 0
-    @: slice := 0
+    @:
+        literalUnits := 0
+        rangeUnit := 0
+        slice := 0
 
 RxPreparedSource:
-    @: view := 0
-    @: units := 0
+    @:
+        view := 0
+        units := 0
+        profile := 0
     @RxSourceDomain: domain := 0
-    @: profile := 0
 
 ArrayView:
-    @: items := 0
-    @: prepare := @RxArrayPrepare\make
+    @:
+        items := 0
+        prepare := @RxArrayPrepare\make
 RxArrayProfile:
 
 RxArrayView:
@@ -22,18 +25,17 @@ RxArrayView:
     arrayView:
         throws: copy(@FxThrows\pattern)
         FxSeqInfo\get(items)
-        @: view := (@: items := 0; @: prepare := @RxArrayPrepare\make)
+        @: view := (merge(@ArrayView, ()))
         view\@\items := items
         return: view
 
 RxSourceMake:
-    @: view
-    @: units
+    @: view units
     @RxSourceDomain: domain
     @: profile
     return: @
     make:
-        @: source := (@: view := 0; @: units := 0; @RxSourceDomain: domain := 0; @: profile := 0)
+        @: source := (merge(@RxPreparedSource, ()))
         source\@\view := view
         source\@\units := units
         source\@RxSourceDomain\domain := domain
@@ -41,8 +43,7 @@ RxSourceMake:
         return: source
 
 RxArrayLiteralUnits:
-    @: value
-    @: profile
+    @: value profile
     return: @
     make:
         throws: copy(@FxThrows\pattern)
@@ -57,16 +58,18 @@ RxTextLiteralUnits:
         throws: copy(@FxThrows\pattern)
         []char: text := \value
         @: prepared := RxTextBuild\make(text profile\int\profile)
-        return: prepared\units
+        return: prepared\[]int\units
 
 RxArrayDomain:
-    @: literalUnits := @RxArrayLiteralUnits\make
-    @: rangeUnit := @RxArrayRangeUnit\get
-    @: slice := @RxArraySourceSlice\copyValue
+    @:
+        literalUnits := @RxArrayLiteralUnits\make
+        rangeUnit := @RxArrayRangeUnit\get
+        slice := @RxArraySourceSlice\copyValue
 RxTextDomain:
-    @: literalUnits := @RxTextLiteralUnits\make
-    @: rangeUnit := @RxTextRangeUnit\get
-    @: slice := @RxTextSourceSlice\copyValue
+    @:
+        literalUnits := @RxTextLiteralUnits\make
+        rangeUnit := @RxTextRangeUnit\get
+        slice := @RxTextSourceSlice\copyValue
 RxArrayPrepare:
     @ArrayView: source
     return: @
@@ -86,7 +89,7 @@ RxTextPrepareSource:
     make:
         throws: copy(@FxThrows\pattern)
         @: text := RxPrepare\make(source)
-        return: RxSourceMake\make(source, text\units, @RxTextDomain, text)
+        return: RxSourceMake\make(source, text\[]int\units, @RxTextDomain, text)
 
 # Public views explicitly carry their preparing operation. No classification by
 # guessed field contents and no global source-domain registry is used.
@@ -95,12 +98,11 @@ RxPrepareSource:
     return: @
     make:
         throws: copy(@FxThrows\pattern)
-        @: prepare := source\prepare
+        @: prepare := source\@\prepare
         return: prepare(source := source)
 
 RxArrayRangeUnit:
-    @: value
-    @: profile
+    @: value profile
     return: @
     get:
         return: value
@@ -118,8 +120,7 @@ RxTextRangeUnit:
 
 RxArraySourceSlice:
     @RxPreparedSource: source
-    int: begin
-    int: end
+    int: begin end
     return: @
     copyValue:
         throws: copy(@FxThrows\pattern)
@@ -127,8 +128,7 @@ RxArraySourceSlice:
 
 RxTextSourceSlice:
     @RxPreparedSource: source
-    int: begin
-    int: end
+    int: begin end
     return: @
     copyValue:
         throws: copy(@FxThrows\pattern)
@@ -139,29 +139,26 @@ RxTextSourceSlice:
 
 RxSourceSlice:
     @RxPreparedSource: source
-    int: begin
-    int: end
+    int: begin end
     return: @
     copyValue:
         throws: copy(@FxThrows\pattern)
-        @: slice := source\@RxSourceDomain\domain\slice
+        @: slice := source\@RxSourceDomain\domain\@\slice
         return: slice(source := source, begin := begin, end := end)
 
 RxSourceAppend:
-    @: target
-    @: fragment
+    @: target fragment
     @RxPreparedSource: source
     append:
         throws: copy(@FxThrows\pattern)
-        @: validate := source\@RxSourceDomain\domain\literalUnits
+        @: validate := source\@RxSourceDomain\domain\@\literalUnits
         validate(value := fragment, profile := source\@\profile)
         FxSeqAppend\append(target fragment)
 
 RxSourceAppendSpan:
     @: target
     @RxPreparedSource: source
-    int: begin
-    int: end
+    int: begin end
     append:
         throws: copy(@FxThrows\pattern)
         FxSeqAppend\append(target, RxSourceSlice\copyValue(source begin end))
@@ -169,8 +166,9 @@ RxSourceAppendSpan:
 # A public replacement is accepted in the chosen literal/callable role before
 # matching. These two adapters are ordinary actor-context entries.
 RxReplacementInput:
-    @: literal := 0
-    @: operation := 0
+    @:
+        literal := 0
+        operation := 0
 
 RxReplacementLiteral:
     @: value
@@ -178,7 +176,7 @@ RxReplacementLiteral:
     accept:
         throws: copy(@FxThrows\pattern)
         FxSeqInfo\get(value)
-        @: result := (@: literal := 0; @: operation := 0)
+        @: result := (merge(@RxReplacementInput, ()))
         result\@\literal := value
         return: result
 
@@ -190,7 +188,7 @@ RxReplacementCallable:
         @: shape := FxKernel\signature(operation)
         if: length(shape\inputTypes) != 1 || shape\hasResult = 0
             throw: FxArity()
-        @: result := (@: literal := 0; @: operation := 0)
+        @: result := (merge(@RxReplacementInput, ()))
         result\@\operation := operation
         return: result
 
@@ -204,6 +202,6 @@ RxReplacementValue:
         if: replacement\@\operation != 0
             result := FxApply\apply(replacement\@\operation, FxOne\make(matched))
         @RxPreparedSource: source := matched\@RxPreparedSource\prepared
-        @: validate := source\@RxSourceDomain\domain\literalUnits
+        @: validate := source\@RxSourceDomain\domain\@\literalUnits
         validate(value := result, profile := source\@\profile)
         return: result

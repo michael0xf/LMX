@@ -12,7 +12,7 @@ Create a window with dimensions and properties, then service events and update i
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L14076) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L14116) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Contents
 
@@ -37,14 +37,14 @@ Creation and initialization prepare working state; reset returns it to the start
 | `props` | The property set for CreateWindowWithProperties. |
 | `window` | The window for which an OpenGL context is created. |
 
-- [`ui\window\CreatePopupWindow`](../../docs/core_catalog/bindings/ui.lm2#L14827)
+- [`ui\window\CreatePopupWindow`](../../docs/core_catalog/bindings/ui.lm2#L14902)
 
   Create a child popup window of the specified parent window.
 
   **Result:** the window that was created or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreatePopupWindow`](../../docs/core_catalog/bindings/ui.lm2#L14827):**
+  **Call shape [`SDL_CreatePopupWindow`](../../docs/core_catalog/bindings/ui.lm2#L14902):**
 
   ```lm2
   ui\window\sdl\CreatePopupWindow(input_parent input_offset_x input_offset_y input_w input_h input_flags)
@@ -116,20 +116,20 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [SDL_video.c:2631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-2631)
 
-  Source: [SDL_video.h:1186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1186) · [LMX adapter: ui.lm2:14809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14809) · [SDL_video.h:1260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1260) · [LMX adapter: ui.lm2:14809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14809)
+  Source: [SDL_video.h:1186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1186) · [LMX adapter: ui.lm2:14887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14887) · [SDL_video.h:1260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1260) · [LMX adapter: ui.lm2:14887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14887)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b4a398f50981b274).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CreatePopupWindow](https://wiki.libsdl.org/SDL3/SDL_CreatePopupWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\CreateWindow`](../../docs/core_catalog/bindings/ui.lm2#L14604)
+- [`ui\window\CreateWindow`](../../docs/core_catalog/bindings/ui.lm2#L14687)
 
   Create a window with the specified dimensions and flags.
 
   **Result:** the window that was created or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateWindow`](../../docs/core_catalog/bindings/ui.lm2#L14604):**
+  **Call shape [`SDL_CreateWindow`](../../docs/core_catalog/bindings/ui.lm2#L14687):**
 
   ```lm2
   ui\window\sdl\CreateWindow(input_title input_w input_h input_flags)
@@ -219,20 +219,20 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [SDL_video.c:2616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-2616)
 
-  Source: [SDL_video.h:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1097) · [LMX adapter: ui.lm2:14591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14591) · [SDL_video.h:1184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1184) · [LMX adapter: ui.lm2:14591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14591)
+  Source: [SDL_video.h:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1097) · [LMX adapter: ui.lm2:14675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14675) · [SDL_video.h:1184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1184) · [LMX adapter: ui.lm2:14675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14675)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_023dfde9080721a9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CreateWindow](https://wiki.libsdl.org/SDL3/SDL_CreateWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\CreateWindowWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L14340)
+- [`ui\window\CreateWindowWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L14414)
 
   Create a window with the specified properties.
 
   **Result:** the window that was created or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateWindowWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L14340):**
+  **Call shape [`SDL_CreateWindowWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L14414):**
 
   ```lm2
   ui\window\sdl\CreateWindowWithProperties(input_props)
@@ -397,20 +397,20 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [SDL_video.c:2390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-2390)
 
-  Source: [SDL_video.h:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1262) · [LMX adapter: ui.lm2:14333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14333) · [SDL_video.h:1409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1409) · [LMX adapter: ui.lm2:14333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14333)
+  Source: [SDL_video.h:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1262) · [LMX adapter: ui.lm2:14407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14407) · [SDL_video.h:1409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1409) · [LMX adapter: ui.lm2:14407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14407)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_de01ce8c18a99101).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CreateWindowWithProperties](https://wiki.libsdl.org/SDL3/SDL_CreateWindowWithProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GL_CreateContext`](../../docs/core_catalog/bindings/ui.lm2#L15341)
+- [`ui\window\GL_CreateContext`](../../docs/core_catalog/bindings/ui.lm2#L15409)
 
   Create an OpenGL context for an OpenGL window, and make it current.
 
   **Result:** the OpenGL context associated with `window` or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GL_CreateContext`](../../docs/core_catalog/bindings/ui.lm2#L15341):**
+  **Call shape [`SDL_GL_CreateContext`](../../docs/core_catalog/bindings/ui.lm2#L15409):**
 
   ```lm2
   ui\window\sdl\GL_CreateContext(input_window)
@@ -444,7 +444,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [SDL_video.c:5425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5425)
 
-  Source: [SDL_video.h:3266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3266) · [LMX adapter: ui.lm2:15333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15333) · [SDL_video.h:3294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3294) · [LMX adapter: ui.lm2:15333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15333)
+  Source: [SDL_video.h:3266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3266) · [LMX adapter: ui.lm2:15401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15401) · [SDL_video.h:3294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3294) · [LMX adapter: ui.lm2:15401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15401)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8d535af6b551188c).
 
@@ -459,11 +459,11 @@ Completion operations close an exchange or release resources owned by an object.
 | `window`, `context` | The window, its surface or the OpenGL context released by the corresponding Destroy function. |
 | `displayID`, `w`, `h`, `refresh_rate`, `include_high_density_modes`, `closest` | The nearest-fullscreen-mode query takes a display, dimensions and refresh rate in hertz. The flag includes high-density modes; closest receives the found mode. |
 
-- [`ui\window\DestroyWindow`](../../docs/core_catalog/bindings/ui.lm2#L15580)
+- [`ui\window\DestroyWindow`](../../docs/core_catalog/bindings/ui.lm2#L15648)
 
   Destroy a window.
 
-  **Call shape [`SDL_DestroyWindow`](../../docs/core_catalog/bindings/ui.lm2#L15580):**
+  **Call shape [`SDL_DestroyWindow`](../../docs/core_catalog/bindings/ui.lm2#L15648):**
 
   ```lm2
   ui\window\sdl\DestroyWindow(input_window)
@@ -491,20 +491,20 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [SDL_video.c:4518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4518)
 
-  Source: [SDL_video.h:2998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2998) · [LMX adapter: ui.lm2:15575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15575) · [SDL_video.h:3018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3018) · [LMX adapter: ui.lm2:15575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15575)
+  Source: [SDL_video.h:2998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2998) · [LMX adapter: ui.lm2:15643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15643) · [SDL_video.h:3018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3018) · [LMX adapter: ui.lm2:15643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15643)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff413660a8ba1d71).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_DestroyWindow](https://wiki.libsdl.org/SDL3/SDL_DestroyWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\DestroyWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15454)
+- [`ui\window\DestroyWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15522)
 
   Destroy the surface associated with the window.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_DestroyWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15454):**
+  **Call shape [`SDL_DestroyWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15522):**
 
   ```lm2
   ui\window\sdl\DestroyWindowSurface(input_window)
@@ -524,20 +524,20 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [SDL_video.c:3777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3777)
 
-  Source: [SDL_video.h:2533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2533) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447) · [SDL_video.h:2547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2547) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447)
+  Source: [SDL_video.h:2533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2533) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515) · [SDL_video.h:2547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2547) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1e7403f779159b36).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_DestroyWindowSurface](https://wiki.libsdl.org/SDL3/SDL_DestroyWindowSurface) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GL_DestroyContext`](../../docs/core_catalog/bindings/ui.lm2#L14278)
+- [`ui\window\GL_DestroyContext`](../../docs/core_catalog/bindings/ui.lm2#L14342)
 
   Delete an OpenGL context.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GL_DestroyContext`](../../docs/core_catalog/bindings/ui.lm2#L14278):**
+  **Call shape [`SDL_GL_DestroyContext`](../../docs/core_catalog/bindings/ui.lm2#L14342):**
 
   ```lm2
   ui\window\sdl\GL_DestroyContext(input_context)
@@ -570,20 +570,20 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [SDL_video.c:5636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5636)
 
-  Source: [SDL_video.h:3473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3473) · [LMX adapter: ui.lm2:14271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14271) · [SDL_video.h:3486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3486) · [LMX adapter: ui.lm2:14271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14271)
+  Source: [SDL_video.h:3473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3473) · [LMX adapter: ui.lm2:14335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14335) · [SDL_video.h:3486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3486) · [LMX adapter: ui.lm2:14335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14335)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_841dc1780a6cd5c1).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_DestroyContext](https://wiki.libsdl.org/SDL3/SDL_GL_DestroyContext) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetClosestFullscreenDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14502)
+- [`ui\window\GetClosestFullscreenDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14587)
 
   Get the closest match to the requested display mode.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetClosestFullscreenDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14502):**
+  **Call shape [`SDL_GetClosestFullscreenDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14587):**
 
   ```lm2
   ui\window\sdl\GetClosestFullscreenDisplayMode(input_displayID input_w input_h input_refresh_rate input_include_high_density_modes input_closest)
@@ -610,7 +610,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [SDL_video.c:1373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-1373)
 
-  Source: [SDL_video.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-835) · [LMX adapter: ui.lm2:14484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14484) · [SDL_video.h:864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-864) · [LMX adapter: ui.lm2:14484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14484)
+  Source: [SDL_video.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-835) · [LMX adapter: ui.lm2:14570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14570) · [SDL_video.h:864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-864) · [LMX adapter: ui.lm2:14570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14570)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f060c7c63ad7d668).
 
@@ -622,13 +622,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedWindow takes no arguments and returns the grabbed window.
 
-- [`ui\window\GetGrabbedWindow`](../../docs/core_catalog/bindings/ui.lm2#L15267)
+- [`ui\window\GetGrabbedWindow`](../../docs/core_catalog/bindings/ui.lm2#L15336)
 
   Get the window that currently has an input grab enabled.
 
   **Result:** the window if input is grabbed or NULL otherwise.
 
-  **Call shape [`SDL_GetGrabbedWindow`](../../docs/core_catalog/bindings/ui.lm2#L15267):**
+  **Call shape [`SDL_GetGrabbedWindow`](../../docs/core_catalog/bindings/ui.lm2#L15336):**
 
   ```lm2
   ui\window\sdl\GetGrabbedWindow()
@@ -648,19 +648,19 @@ Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedW
 
   **C implementation:** [SDL_video.c:4092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4092)
 
-  Source: [SDL_video.h:2633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2633) · [LMX adapter: ui.lm2:15252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15252) · [SDL_video.h:2645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2645) · [LMX adapter: ui.lm2:15252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15252)
+  Source: [SDL_video.h:2633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2633) · [LMX adapter: ui.lm2:15321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15321) · [SDL_video.h:2645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2645) · [LMX adapter: ui.lm2:15321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15321)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0b5eaa71ae5abe42).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGrabbedWindow](https://wiki.libsdl.org/SDL3/SDL_GetGrabbedWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L15468)
+- [`ui\window\GetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L15536)
 
   Get a window's keyboard grab mode.
 
   **Result:** true if keyboard is grabbed, and false otherwise.
 
-  **Call shape [`SDL_GetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L15468):**
+  **Call shape [`SDL_GetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L15536):**
 
   ```lm2
   ui\window\sdl\GetWindowKeyboardGrab(input_window)
@@ -679,19 +679,19 @@ Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedW
 
   **C implementation:** [SDL_video.c:4080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4080)
 
-  Source: [SDL_video.h:2602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2602) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447) · [SDL_video.h:2614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2614) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447)
+  Source: [SDL_video.h:2602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2602) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515) · [SDL_video.h:2614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2614) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3e246742a18fbcf4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowKeyboardGrab](https://wiki.libsdl.org/SDL3/SDL_GetWindowKeyboardGrab) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L15475)
+- [`ui\window\GetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L15543)
 
   Get a window's mouse grab mode.
 
   **Result:** true if mouse is grabbed, and false otherwise.
 
-  **Call shape [`SDL_GetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L15475):**
+  **Call shape [`SDL_GetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L15543):**
 
   ```lm2
   ui\window\sdl\GetWindowMouseGrab(input_window)
@@ -727,20 +727,20 @@ Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedW
 
   **C implementation:** [SDL_video.c:4086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4086)
 
-  Source: [SDL_video.h:2616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2616) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447) · [SDL_video.h:2631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2631) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447)
+  Source: [SDL_video.h:2616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2616) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515) · [SDL_video.h:2631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2631) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_337f2c18ea84971a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowMouseGrab](https://wiki.libsdl.org/SDL3/SDL_GetWindowMouseGrab) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L15293)
+- [`ui\window\GetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L15362)
 
   Get parent of a window.
 
   **Result:** the parent of the window on success or NULL if the window has no
   parent.
 
-  **Call shape [`SDL_GetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L15293):**
+  **Call shape [`SDL_GetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L15362):**
 
   ```lm2
   ui\window\sdl\GetWindowParent(input_window)
@@ -759,7 +759,7 @@ Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedW
 
   **C implementation:** [SDL_video.c:2908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-2908)
 
-  Source: [SDL_video.h:1486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1486) · [LMX adapter: ui.lm2:15286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15286) · [SDL_video.h:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1499) · [LMX adapter: ui.lm2:15286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15286)
+  Source: [SDL_video.h:1486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1486) · [LMX adapter: ui.lm2:15355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15355) · [SDL_video.h:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1499) · [LMX adapter: ui.lm2:15355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15355)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8cca8153f89a9b5b).
 
@@ -774,14 +774,14 @@ The following methods operate on the selected family’s state and data.
 | `window` | The window to show, hide, minimize, maximize or raise. |
 | `x`, `y` | The input system-menu position in window-client coordinates. |
 
-- [`ui\window\HideWindow`](../../docs/core_catalog/bindings/ui.lm2#L15482)
+- [`ui\window\HideWindow`](../../docs/core_catalog/bindings/ui.lm2#L15550)
 
   Hide a window.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_HideWindow`](../../docs/core_catalog/bindings/ui.lm2#L15482):**
+  **Call shape [`SDL_HideWindow`](../../docs/core_catalog/bindings/ui.lm2#L15550):**
 
   ```lm2
   ui\window\sdl\HideWindow(input_window)
@@ -815,20 +815,20 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_video.c:3451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3451)
 
-  Source: [SDL_video.h:2201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2201) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447) · [SDL_video.h:2215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2215) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447)
+  Source: [SDL_video.h:2201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2201) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515) · [SDL_video.h:2215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2215) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_42b9e9b998bc06d6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HideWindow](https://wiki.libsdl.org/SDL3/SDL_HideWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\MaximizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15489)
+- [`ui\window\MaximizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15557)
 
   Request that the window be made as large as possible.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_MaximizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15489):**
+  **Call shape [`SDL_MaximizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15557):**
 
   ```lm2
   ui\window\sdl\MaximizeWindow(input_window)
@@ -866,20 +866,20 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_video.c:3499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3499)
 
-  Source: [SDL_video.h:2237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2237) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447) · [SDL_video.h:2269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2269) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447)
+  Source: [SDL_video.h:2237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2237) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515) · [SDL_video.h:2269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2269) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1e9fe59da07f791d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_MaximizeWindow](https://wiki.libsdl.org/SDL3/SDL_MaximizeWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\MinimizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15496)
+- [`ui\window\MinimizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15564)
 
   Request that the window be minimized to an iconic representation.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_MinimizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15496):**
+  **Call shape [`SDL_MinimizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15564):**
 
   ```lm2
   ui\window\sdl\MinimizeWindow(input_window)
@@ -912,20 +912,20 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_video.c:3522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3522)
 
-  Source: [SDL_video.h:2271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2271) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447) · [SDL_video.h:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2298) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447)
+  Source: [SDL_video.h:2271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2271) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515) · [SDL_video.h:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2298) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c9718a8ab7633345).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_MinimizeWindow](https://wiki.libsdl.org/SDL3/SDL_MinimizeWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\RaiseWindow`](../../docs/core_catalog/bindings/ui.lm2#L15503)
+- [`ui\window\RaiseWindow`](../../docs/core_catalog/bindings/ui.lm2#L15571)
 
   Request that a window be raised above other windows and gain the input focus.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RaiseWindow`](../../docs/core_catalog/bindings/ui.lm2#L15503):**
+  **Call shape [`SDL_RaiseWindow`](../../docs/core_catalog/bindings/ui.lm2#L15571):**
 
   ```lm2
   ui\window\sdl\RaiseWindow(input_window)
@@ -948,20 +948,20 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_video.c:3486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3486)
 
-  Source: [SDL_video.h:2217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2217) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447) · [SDL_video.h:2235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2235) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447)
+  Source: [SDL_video.h:2217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2217) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515) · [SDL_video.h:2235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2235) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e38566175c5660fc).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RaiseWindow](https://wiki.libsdl.org/SDL3/SDL_RaiseWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\RestoreWindow`](../../docs/core_catalog/bindings/ui.lm2#L15510)
+- [`ui\window\RestoreWindow`](../../docs/core_catalog/bindings/ui.lm2#L15578)
 
   Request that the size and position of a minimized or maximized window be restored.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RestoreWindow`](../../docs/core_catalog/bindings/ui.lm2#L15510):**
+  **Call shape [`SDL_RestoreWindow`](../../docs/core_catalog/bindings/ui.lm2#L15578):**
 
   ```lm2
   ui\window\sdl\RestoreWindow(input_window)
@@ -994,20 +994,20 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_video.c:3541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3541)
 
-  Source: [SDL_video.h:2300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2300) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447) · [SDL_video.h:2328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2328) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447)
+  Source: [SDL_video.h:2300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2300) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515) · [SDL_video.h:2328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2328) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d09e807a252ac5c0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RestoreWindow](https://wiki.libsdl.org/SDL3/SDL_RestoreWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\ShowWindow`](../../docs/core_catalog/bindings/ui.lm2#L15517)
+- [`ui\window\ShowWindow`](../../docs/core_catalog/bindings/ui.lm2#L15585)
 
   Show a window.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ShowWindow`](../../docs/core_catalog/bindings/ui.lm2#L15517):**
+  **Call shape [`SDL_ShowWindow`](../../docs/core_catalog/bindings/ui.lm2#L15585):**
 
   ```lm2
   ui\window\sdl\ShowWindow(input_window)
@@ -1027,20 +1027,20 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_video.c:3417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3417)
 
-  Source: [SDL_video.h:2185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2185) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447) · [SDL_video.h:2199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2199) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447)
+  Source: [SDL_video.h:2185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2185) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515) · [SDL_video.h:2199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2199) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f52ea02984bb1240).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ShowWindow](https://wiki.libsdl.org/SDL3/SDL_ShowWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\ShowWindowSystemMenu`](../../docs/core_catalog/bindings/ui.lm2#L14804)
+- [`ui\window\ShowWindowSystemMenu`](../../docs/core_catalog/bindings/ui.lm2#L14882)
 
   Display the system-level window menu.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ShowWindowSystemMenu`](../../docs/core_catalog/bindings/ui.lm2#L14804):**
+  **Call shape [`SDL_ShowWindowSystemMenu`](../../docs/core_catalog/bindings/ui.lm2#L14882):**
 
   ```lm2
   ui\window\sdl\ShowWindowSystemMenu(input_window input_x input_y)
@@ -1065,7 +1065,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_video.c:6146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6146)
 
-  Source: [SDL_video.h:2794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2794) · [LMX adapter: ui.lm2:14784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14784) · [SDL_video.h:2817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2817) · [LMX adapter: ui.lm2:14784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14784)
+  Source: [SDL_video.h:2794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2794) · [LMX adapter: ui.lm2:14863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14863) · [SDL_video.h:2817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2817) · [LMX adapter: ui.lm2:14863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14863)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4c67db06a54d9ca5).
 
@@ -1081,14 +1081,14 @@ Settings control subsequent work; a callback connects an event to an application
 | `focusable`, `grabbed`, `modal` | Enables focusability, input grabbing or window modality. |
 | `parent` | The new parent window. |
 
-- [`ui\window\SetWindowFocusable`](../../docs/core_catalog/bindings/ui.lm2#L14867)
+- [`ui\window\SetWindowFocusable`](../../docs/core_catalog/bindings/ui.lm2#L14942)
 
   Set whether the window may have input focus.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowFocusable`](../../docs/core_catalog/bindings/ui.lm2#L14867):**
+  **Call shape [`SDL_SetWindowFocusable`](../../docs/core_catalog/bindings/ui.lm2#L14942):**
 
   ```lm2
   ui\window\sdl\SetWindowFocusable(input_window input_focusable)
@@ -1105,20 +1105,20 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_video.c:3928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3928)
 
-  Source: [SDL_video.h:2779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2779) · [LMX adapter: ui.lm2:14858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14858) · [SDL_video.h:2791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2791) · [LMX adapter: ui.lm2:14858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14858)
+  Source: [SDL_video.h:2779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2779) · [LMX adapter: ui.lm2:14933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14933) · [SDL_video.h:2791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2791) · [LMX adapter: ui.lm2:14933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6e6043d29c43f9a9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowFocusable](https://wiki.libsdl.org/SDL3/SDL_SetWindowFocusable) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L14893)
+- [`ui\window\SetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L14968)
 
   Set a window's keyboard grab mode.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L14893):**
+  **Call shape [`SDL_SetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L14968):**
 
   ```lm2
   ui\window\sdl\SetWindowKeyboardGrab(input_window input_grabbed)
@@ -1154,20 +1154,20 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_video.c:4020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4020)
 
-  Source: [SDL_video.h:2549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2549) · [LMX adapter: ui.lm2:14884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14884) · [SDL_video.h:2580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2580) · [LMX adapter: ui.lm2:14884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14884)
+  Source: [SDL_video.h:2549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2549) · [LMX adapter: ui.lm2:14959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14959) · [SDL_video.h:2580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2580) · [LMX adapter: ui.lm2:14959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14959)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b7bc6ee5f30ebef7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowKeyboardGrab](https://wiki.libsdl.org/SDL3/SDL_SetWindowKeyboardGrab) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SetWindowModal`](../../docs/core_catalog/bindings/ui.lm2#L14914)
+- [`ui\window\SetWindowModal`](../../docs/core_catalog/bindings/ui.lm2#L14989)
 
   Toggle the state of the window as modal.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowModal`](../../docs/core_catalog/bindings/ui.lm2#L14914):**
+  **Call shape [`SDL_SetWindowModal`](../../docs/core_catalog/bindings/ui.lm2#L14989):**
 
   ```lm2
   ui\window\sdl\SetWindowModal(input_window input_modal)
@@ -1204,20 +1204,20 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_video.c:3859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3859)
 
-  Source: [SDL_video.h:2759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2759) · [LMX adapter: ui.lm2:14905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14905) · [SDL_video.h:2777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2777) · [LMX adapter: ui.lm2:14905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14905)
+  Source: [SDL_video.h:2759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2759) · [LMX adapter: ui.lm2:14980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14980) · [SDL_video.h:2777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2777) · [LMX adapter: ui.lm2:14980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14980)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0d2e4dc0d4be9370).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowModal](https://wiki.libsdl.org/SDL3/SDL_SetWindowModal) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L14901)
+- [`ui\window\SetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L14976)
 
   Set a window's mouse grab mode.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L14901):**
+  **Call shape [`SDL_SetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L14976):**
 
   ```lm2
   ui\window\sdl\SetWindowMouseGrab(input_window input_grabbed)
@@ -1240,20 +1240,20 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_video.c:4050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4050)
 
-  Source: [SDL_video.h:2582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2582) · [LMX adapter: ui.lm2:14884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14884) · [SDL_video.h:2600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2600) · [LMX adapter: ui.lm2:14884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14884)
+  Source: [SDL_video.h:2582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2582) · [LMX adapter: ui.lm2:14959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14959) · [SDL_video.h:2600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2600) · [LMX adapter: ui.lm2:14959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14959)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_69342061965229f2).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowMouseGrab](https://wiki.libsdl.org/SDL3/SDL_SetWindowMouseGrab) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L15306)
+- [`ui\window\SetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L15374)
 
   Set the window as a child of a parent window.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L15306):**
+  **Call shape [`SDL_SetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L15374):**
 
   ```lm2
   ui\window\sdl\SetWindowParent(input_window input_parent)
@@ -1290,7 +1290,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_video.c:3827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3827)
 
-  Source: [SDL_video.h:2725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2725) · [LMX adapter: ui.lm2:15297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15297) · [SDL_video.h:2757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2757) · [LMX adapter: ui.lm2:15297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15297)
+  Source: [SDL_video.h:2725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2725) · [LMX adapter: ui.lm2:15366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15366) · [SDL_video.h:2757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2757) · [LMX adapter: ui.lm2:15366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15366)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7a6a7646195ac319).
 
@@ -1314,14 +1314,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `top`, `left`, `bottom`, `right` | The output window-border sizes on four sides. |
 | `min_aspect`, `max_aspect` | The output minimum/maximum width-to-height ratios. |
 
-- [`ui\window\EGL_GetCurrentDisplay`](../../docs/core_catalog/bindings/ui.lm2#L15185)
+- [`ui\window\EGL_GetCurrentDisplay`](../../docs/core_catalog/bindings/ui.lm2#L15254)
 
   Get the currently active EGL display.
 
   **Result:** the currently active EGL display or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_EGL_GetCurrentDisplay`](../../docs/core_catalog/bindings/ui.lm2#L15185):**
+  **Call shape [`SDL_EGL_GetCurrentDisplay`](../../docs/core_catalog/bindings/ui.lm2#L15254):**
 
   ```lm2
   ui\window\sdl\EGL_GetCurrentDisplay()
@@ -1338,20 +1338,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:5532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5532)
 
-  Source: [SDL_video.h:3340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3340) · [LMX adapter: ui.lm2:15178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15178) · [SDL_video.h:3350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3350) · [LMX adapter: ui.lm2:15178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15178)
+  Source: [SDL_video.h:3340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3340) · [LMX adapter: ui.lm2:15247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15247) · [SDL_video.h:3350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3350) · [LMX adapter: ui.lm2:15247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15247)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_72faf260f4486b90).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_EGL_GetCurrentDisplay](https://wiki.libsdl.org/SDL3/SDL_EGL_GetCurrentDisplay) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetCurrentDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14149)
+- [`ui\window\GetCurrentDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14191)
 
   Get information about the current display mode.
 
   **Result:** a pointer to the desktop display mode or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetCurrentDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14149):**
+  **Call shape [`SDL_GetCurrentDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14191):**
 
   ```lm2
   ui\window\sdl\GetCurrentDisplayMode(input_displayID)
@@ -1376,20 +1376,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:1506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-1506)
 
-  Source: [SDL_video.h:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-887) · [LMX adapter: ui.lm2:14142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14142) · [SDL_video.h:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-906) · [LMX adapter: ui.lm2:14142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14142)
+  Source: [SDL_video.h:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-887) · [LMX adapter: ui.lm2:14184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14184) · [SDL_video.h:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-906) · [LMX adapter: ui.lm2:14184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14184)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e8b9fbc9d4969798).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetCurrentDisplayMode](https://wiki.libsdl.org/SDL3/SDL_GetCurrentDisplayMode) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetCurrentDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14097)
+- [`ui\window\GetCurrentDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14139)
 
   Get the orientation of a display.
 
   **Result:** the SDL_DisplayOrientation enum value of the display, or
   `SDL_ORIENTATION_UNKNOWN` if it isn't available.
 
-  **Call shape [`SDL_GetCurrentDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14097):**
+  **Call shape [`SDL_GetCurrentDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14139):**
 
   ```lm2
   ui\window\sdl\GetCurrentDisplayOrientation(input_displayID)
@@ -1408,20 +1408,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:1137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-1137)
 
-  Source: [SDL_video.h:765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-765) · [LMX adapter: ui.lm2:14089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14089) · [SDL_video.h:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-778) · [LMX adapter: ui.lm2:14089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14089)
+  Source: [SDL_video.h:765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-765) · [LMX adapter: ui.lm2:14131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14131) · [SDL_video.h:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-778) · [LMX adapter: ui.lm2:14131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14131)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_06e9a7ceab845cc1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetCurrentDisplayOrientation](https://wiki.libsdl.org/SDL3/SDL_GetCurrentDisplayOrientation) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetDesktopDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14156)
+- [`ui\window\GetDesktopDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14198)
 
   Get information about the desktop's display mode.
 
   **Result:** a pointer to the desktop display mode or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetDesktopDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14156):**
+  **Call shape [`SDL_GetDesktopDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14198):**
 
   ```lm2
   ui\window\sdl\GetDesktopDisplayMode(input_displayID)
@@ -1446,20 +1446,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:1480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-1480)
 
-  Source: [SDL_video.h:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-866) · [LMX adapter: ui.lm2:14142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14142) · [SDL_video.h:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-885) · [LMX adapter: ui.lm2:14142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14142)
+  Source: [SDL_video.h:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-866) · [LMX adapter: ui.lm2:14184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14184) · [SDL_video.h:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-885) · [LMX adapter: ui.lm2:14184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14184)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c700ef21b03addd8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDesktopDisplayMode](https://wiki.libsdl.org/SDL3/SDL_GetDesktopDisplayMode) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetDisplayBounds`](../../docs/core_catalog/bindings/ui.lm2#L14516)
+- [`ui\window\GetDisplayBounds`](../../docs/core_catalog/bindings/ui.lm2#L14601)
 
   Get the desktop area represented by a display.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetDisplayBounds`](../../docs/core_catalog/bindings/ui.lm2#L14516):**
+  **Call shape [`SDL_GetDisplayBounds`](../../docs/core_catalog/bindings/ui.lm2#L14601):**
 
   ```lm2
   ui\window\sdl\GetDisplayBounds(input_displayID input_rect)
@@ -1496,20 +1496,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:1062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-1062)
 
-  Source: [SDL_video.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-704) · [LMX adapter: ui.lm2:14507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14507) · [SDL_video.h:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-722) · [LMX adapter: ui.lm2:14507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14507)
+  Source: [SDL_video.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-704) · [LMX adapter: ui.lm2:14592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14592) · [SDL_video.h:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-722) · [LMX adapter: ui.lm2:14592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14592)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b8672daaaf9e86b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDisplayBounds](https://wiki.libsdl.org/SDL3/SDL_GetDisplayBounds) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetDisplayContentScale`](../../docs/core_catalog/bindings/ui.lm2#L14138)
+- [`ui\window\GetDisplayContentScale`](../../docs/core_catalog/bindings/ui.lm2#L14180)
 
   Get the content scale of a display.
 
   **Result:** the content scale of the display, or 0.0f on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetDisplayContentScale`](../../docs/core_catalog/bindings/ui.lm2#L14138):**
+  **Call shape [`SDL_GetDisplayContentScale`](../../docs/core_catalog/bindings/ui.lm2#L14180):**
 
   ```lm2
   ui\window\sdl\GetDisplayContentScale(input_displayID)
@@ -1540,20 +1540,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-1168)
 
-  Source: [SDL_video.h:780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-780) · [LMX adapter: ui.lm2:14131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14131) · [SDL_video.h:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-805) · [LMX adapter: ui.lm2:14131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14131)
+  Source: [SDL_video.h:780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-780) · [LMX adapter: ui.lm2:14173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14173) · [SDL_video.h:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-805) · [LMX adapter: ui.lm2:14173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14173)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_30355be41360f7d8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDisplayContentScale](https://wiki.libsdl.org/SDL3/SDL_GetDisplayContentScale) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetDisplayForPoint`](../../docs/core_catalog/bindings/ui.lm2#L15593)
+- [`ui\window\GetDisplayForPoint`](../../docs/core_catalog/bindings/ui.lm2#L15661)
 
   Get the display containing a point.
 
   **Result:** the instance ID of the display containing the point or 0 on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetDisplayForPoint`](../../docs/core_catalog/bindings/ui.lm2#L15593):**
+  **Call shape [`SDL_GetDisplayForPoint`](../../docs/core_catalog/bindings/ui.lm2#L15661):**
 
   ```lm2
   ui\window\sdl\GetDisplayForPoint(input_point)
@@ -1573,13 +1573,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:1667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-1667)
 
-  Source: [SDL_video.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-908) · [LMX adapter: ui.lm2:15585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15585) · [SDL_video.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-922) · [LMX adapter: ui.lm2:15585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15585)
+  Source: [SDL_video.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-908) · [LMX adapter: ui.lm2:15653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15653) · [SDL_video.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-922) · [LMX adapter: ui.lm2:15653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15653)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8cdd8d01abcbd90c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDisplayForPoint](https://wiki.libsdl.org/SDL3/SDL_GetDisplayForPoint) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetDisplayForRect`](../../docs/core_catalog/bindings/ui.lm2#L15606)
+- [`ui\window\GetDisplayForRect`](../../docs/core_catalog/bindings/ui.lm2#L15674)
 
   Get the display primarily containing a rect.
 
@@ -1587,7 +1587,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   closest to the center of the rect on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetDisplayForRect`](../../docs/core_catalog/bindings/ui.lm2#L15606):**
+  **Call shape [`SDL_GetDisplayForRect`](../../docs/core_catalog/bindings/ui.lm2#L15674):**
 
   ```lm2
   ui\window\sdl\GetDisplayForRect(input_rect)
@@ -1607,13 +1607,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:1677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-1677)
 
-  Source: [SDL_video.h:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-924) · [LMX adapter: ui.lm2:15598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15598) · [SDL_video.h:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-939) · [LMX adapter: ui.lm2:15598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15598)
+  Source: [SDL_video.h:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-924) · [LMX adapter: ui.lm2:15666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15666) · [SDL_video.h:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-939) · [LMX adapter: ui.lm2:15666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15666)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b97440953db9e8dd).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDisplayForRect](https://wiki.libsdl.org/SDL3/SDL_GetDisplayForRect) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetDisplayForWindow`](../../docs/core_catalog/bindings/ui.lm2#L15318)
+- [`ui\window\GetDisplayForWindow`](../../docs/core_catalog/bindings/ui.lm2#L15386)
 
   Get the display associated with a window.
 
@@ -1621,7 +1621,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   on success or 0 on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetDisplayForWindow`](../../docs/core_catalog/bindings/ui.lm2#L15318):**
+  **Call shape [`SDL_GetDisplayForWindow`](../../docs/core_catalog/bindings/ui.lm2#L15386):**
 
   ```lm2
   ui\window\sdl\GetDisplayForWindow(input_window)
@@ -1641,20 +1641,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:1779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-1779)
 
-  Source: [SDL_video.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-941) · [LMX adapter: ui.lm2:15310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15310) · [SDL_video.h:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-956) · [LMX adapter: ui.lm2:15310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15310)
+  Source: [SDL_video.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-941) · [LMX adapter: ui.lm2:15378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15378) · [SDL_video.h:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-956) · [LMX adapter: ui.lm2:15378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15378)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d616e9acb36dbb47).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDisplayForWindow](https://wiki.libsdl.org/SDL3/SDL_GetDisplayForWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetDisplayName`](../../docs/core_catalog/bindings/ui.lm2#L14127)
+- [`ui\window\GetDisplayName`](../../docs/core_catalog/bindings/ui.lm2#L14169)
 
   Get the name of a display in UTF-8 encoding.
 
   **Result:** the name of a display or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_GetDisplayName`](../../docs/core_catalog/bindings/ui.lm2#L14127):**
+  **Call shape [`SDL_GetDisplayName`](../../docs/core_catalog/bindings/ui.lm2#L14169):**
 
   ```lm2
   ui\window\sdl\GetDisplayName(input_displayID)
@@ -1673,20 +1673,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:1053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-1053)
 
-  Source: [SDL_video.h:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-689) · [LMX adapter: ui.lm2:14120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14120) · [SDL_video.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-702) · [LMX adapter: ui.lm2:14120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14120)
+  Source: [SDL_video.h:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-689) · [LMX adapter: ui.lm2:14162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14162) · [SDL_video.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-702) · [LMX adapter: ui.lm2:14162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14162)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a51d626bfb83376).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDisplayName](https://wiki.libsdl.org/SDL3/SDL_GetDisplayName) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetDisplayProperties`](../../docs/core_catalog/bindings/ui.lm2#L14116)
+- [`ui\window\GetDisplayProperties`](../../docs/core_catalog/bindings/ui.lm2#L14158)
 
   Get the properties associated with a display.
 
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetDisplayProperties`](../../docs/core_catalog/bindings/ui.lm2#L14116):**
+  **Call shape [`SDL_GetDisplayProperties`](../../docs/core_catalog/bindings/ui.lm2#L14158):**
 
   ```lm2
   ui\window\sdl\GetDisplayProperties(input_displayID)
@@ -1728,20 +1728,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:1041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-1041)
 
-  Source: [SDL_video.h:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-646) · [LMX adapter: ui.lm2:14109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14109) · [SDL_video.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-682) · [LMX adapter: ui.lm2:14109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14109)
+  Source: [SDL_video.h:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-646) · [LMX adapter: ui.lm2:14151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14151) · [SDL_video.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-682) · [LMX adapter: ui.lm2:14151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8f6bd8ae3306c463).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDisplayProperties](https://wiki.libsdl.org/SDL3/SDL_GetDisplayProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetDisplayUsableBounds`](../../docs/core_catalog/bindings/ui.lm2#L14524)
+- [`ui\window\GetDisplayUsableBounds`](../../docs/core_catalog/bindings/ui.lm2#L14609)
 
   Get the usable desktop area represented by a display, in screen coordinates.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetDisplayUsableBounds`](../../docs/core_catalog/bindings/ui.lm2#L14524):**
+  **Call shape [`SDL_GetDisplayUsableBounds`](../../docs/core_catalog/bindings/ui.lm2#L14609):**
 
   ```lm2
   ui\window\sdl\GetDisplayUsableBounds(input_displayID input_rect)
@@ -1769,13 +1769,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:1098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-1098)
 
-  Source: [SDL_video.h:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-724) · [LMX adapter: ui.lm2:14507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14507) · [SDL_video.h:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-748) · [LMX adapter: ui.lm2:14507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14507)
+  Source: [SDL_video.h:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-724) · [LMX adapter: ui.lm2:14592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14592) · [SDL_video.h:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-748) · [LMX adapter: ui.lm2:14592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14592)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f84fa401fe090958).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDisplayUsableBounds](https://wiki.libsdl.org/SDL3/SDL_GetDisplayUsableBounds) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetDisplays`](../../docs/core_catalog/bindings/ui.lm2#L15619)
+- [`ui\window\GetDisplays`](../../docs/core_catalog/bindings/ui.lm2#L15687)
 
   Get a list of currently connected displays.
 
@@ -1783,7 +1783,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   call SDL_GetError() for more information. This should be freed
   with SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetDisplays`](../../docs/core_catalog/bindings/ui.lm2#L15619):**
+  **Call shape [`SDL_GetDisplays`](../../docs/core_catalog/bindings/ui.lm2#L15687):**
 
   ```lm2
   ui\window\sdl\GetDisplays(input_count)
@@ -1800,13 +1800,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-952)
 
-  Source: [SDL_video.h:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-617) · [LMX adapter: ui.lm2:15611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15611) · [SDL_video.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-630) · [LMX adapter: ui.lm2:15611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15611)
+  Source: [SDL_video.h:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-617) · [LMX adapter: ui.lm2:15679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15679) · [SDL_video.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-630) · [LMX adapter: ui.lm2:15679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15679)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c2a5ec93014679e4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDisplays](https://wiki.libsdl.org/SDL3/SDL_GetDisplays) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetFullscreenDisplayModes`](../../docs/core_catalog/bindings/ui.lm2#L14539)
+- [`ui\window\GetFullscreenDisplayModes`](../../docs/core_catalog/bindings/ui.lm2#L14624)
 
   Get a list of fullscreen display modes available on a display.
 
@@ -1815,7 +1815,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   single allocation that should be freed with SDL_free() when it is
   no longer needed.
 
-  **Call shape [`SDL_GetFullscreenDisplayModes`](../../docs/core_catalog/bindings/ui.lm2#L14539):**
+  **Call shape [`SDL_GetFullscreenDisplayModes`](../../docs/core_catalog/bindings/ui.lm2#L14624):**
 
   ```lm2
   ui\window\sdl\GetFullscreenDisplayModes(input_displayID input_count)
@@ -1843,20 +1843,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:1337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-1337)
 
-  Source: [SDL_video.h:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-807) · [LMX adapter: ui.lm2:14529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14529) · [SDL_video.h:833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-833) · [LMX adapter: ui.lm2:14529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14529)
+  Source: [SDL_video.h:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-807) · [LMX adapter: ui.lm2:14614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14614) · [SDL_video.h:833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-833) · [LMX adapter: ui.lm2:14614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14614)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_491e4f3223c407fd).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetFullscreenDisplayModes](https://wiki.libsdl.org/SDL3/SDL_GetFullscreenDisplayModes) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetNaturalDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14105)
+- [`ui\window\GetNaturalDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14147)
 
   Get the orientation of a display when it is unrotated.
 
   **Result:** the SDL_DisplayOrientation enum value of the display, or
   `SDL_ORIENTATION_UNKNOWN` if it isn't available.
 
-  **Call shape [`SDL_GetNaturalDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14105):**
+  **Call shape [`SDL_GetNaturalDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14147):**
 
   ```lm2
   ui\window\sdl\GetNaturalDisplayOrientation(input_displayID)
@@ -1875,20 +1875,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-1123)
 
-  Source: [SDL_video.h:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-750) · [LMX adapter: ui.lm2:14089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14089) · [SDL_video.h:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-763) · [LMX adapter: ui.lm2:14089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14089)
+  Source: [SDL_video.h:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-750) · [LMX adapter: ui.lm2:14131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14131) · [SDL_video.h:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-763) · [LMX adapter: ui.lm2:14131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14131)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a592e68b39b081f0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetNaturalDisplayOrientation](https://wiki.libsdl.org/SDL3/SDL_GetNaturalDisplayOrientation) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetPrimaryDisplay`](../../docs/core_catalog/bindings/ui.lm2#L15165)
+- [`ui\window\GetPrimaryDisplay`](../../docs/core_catalog/bindings/ui.lm2#L15234)
 
   Return the primary display.
 
   **Result:** the instance ID of the primary display on success or 0 on failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetPrimaryDisplay`](../../docs/core_catalog/bindings/ui.lm2#L15165):**
+  **Call shape [`SDL_GetPrimaryDisplay`](../../docs/core_catalog/bindings/ui.lm2#L15234):**
 
   ```lm2
   ui\window\sdl\GetPrimaryDisplay()
@@ -1907,20 +1907,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-1000)
 
-  Source: [SDL_video.h:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-632) · [LMX adapter: ui.lm2:15157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15157) · [SDL_video.h:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-644) · [LMX adapter: ui.lm2:15157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15157)
+  Source: [SDL_video.h:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-632) · [LMX adapter: ui.lm2:15226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15226) · [SDL_video.h:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-644) · [LMX adapter: ui.lm2:15226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15226)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a746365da23e44b7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetPrimaryDisplay](https://wiki.libsdl.org/SDL3/SDL_GetPrimaryDisplay) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L15045)
+- [`ui\window\GetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L15119)
 
   Get the aspect ratio of a window's client area.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L15045):**
+  **Call shape [`SDL_GetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L15119):**
 
   ```lm2
   ui\window\sdl\GetWindowAspectRatio(input_window input_min_aspect input_max_aspect)
@@ -1939,20 +1939,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:3261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3261)
 
-  Source: [SDL_video.h:1939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1939) · [LMX adapter: ui.lm2:15034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15034) · [SDL_video.h:1956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1956) · [LMX adapter: ui.lm2:15034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15034)
+  Source: [SDL_video.h:1939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1939) · [LMX adapter: ui.lm2:15109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15109) · [SDL_video.h:1956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1956) · [LMX adapter: ui.lm2:15109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15109)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7db6c8d5bdb4fee9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowAspectRatio](https://wiki.libsdl.org/SDL3/SDL_GetWindowAspectRatio) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowBordersSize`](../../docs/core_catalog/bindings/ui.lm2#L15138)
+- [`ui\window\GetWindowBordersSize`](../../docs/core_catalog/bindings/ui.lm2#L15207)
 
   Get the size of a window's borders (decorations) around the client area.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetWindowBordersSize`](../../docs/core_catalog/bindings/ui.lm2#L15138):**
+  **Call shape [`SDL_GetWindowBordersSize`](../../docs/core_catalog/bindings/ui.lm2#L15207):**
 
   ```lm2
   ui\window\sdl\GetWindowBordersSize(input_window input_top input_left input_bottom input_right)
@@ -1984,20 +1984,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:3274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3274)
 
-  Source: [SDL_video.h:1958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1958) · [LMX adapter: ui.lm2:15123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15123) · [SDL_video.h:1993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1993) · [LMX adapter: ui.lm2:15123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15123)
+  Source: [SDL_video.h:1958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1958) · [LMX adapter: ui.lm2:15195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15195) · [SDL_video.h:1993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1993) · [LMX adapter: ui.lm2:15195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15195)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_77717943efe3a5b3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowBordersSize](https://wiki.libsdl.org/SDL3/SDL_GetWindowBordersSize) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowDisplayScale`](../../docs/core_catalog/bindings/ui.lm2#L15420)
+- [`ui\window\GetWindowDisplayScale`](../../docs/core_catalog/bindings/ui.lm2#L15488)
 
   Get the content display scale relative to a window's pixel size.
 
   **Result:** the display scale, or 0.0f on failure; call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_GetWindowDisplayScale`](../../docs/core_catalog/bindings/ui.lm2#L15420):**
+  **Call shape [`SDL_GetWindowDisplayScale`](../../docs/core_catalog/bindings/ui.lm2#L15488):**
 
   ```lm2
   ui\window\sdl\GetWindowDisplayScale(input_window)
@@ -2025,20 +2025,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:1888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-1888)
 
-  Source: [SDL_video.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-977) · [LMX adapter: ui.lm2:15413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15413) · [SDL_video.h:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-999) · [LMX adapter: ui.lm2:15413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15413)
+  Source: [SDL_video.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-977) · [LMX adapter: ui.lm2:15481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15481) · [SDL_video.h:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-999) · [LMX adapter: ui.lm2:15481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15481)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ff2bc7f845bb541).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowDisplayScale](https://wiki.libsdl.org/SDL3/SDL_GetWindowDisplayScale) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L15560)
+- [`ui\window\GetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L15628)
 
   Query the display mode to use when a window is visible at fullscreen.
 
   **Result:** a pointer to the exclusive fullscreen mode to use or NULL for
   borderless fullscreen desktop mode.
 
-  **Call shape [`SDL_GetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L15560):**
+  **Call shape [`SDL_GetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L15628):**
 
   ```lm2
   ui\window\sdl\GetWindowFullscreenMode(input_window)
@@ -2058,20 +2058,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:2175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-2175)
 
-  Source: [SDL_video.h:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1036) · [LMX adapter: ui.lm2:15553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15553) · [SDL_video.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1050) · [LMX adapter: ui.lm2:15553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15553)
+  Source: [SDL_video.h:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1036) · [LMX adapter: ui.lm2:15621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15621) · [SDL_video.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1050) · [LMX adapter: ui.lm2:15621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15621)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b12e3e45816fdc97).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowFullscreenMode](https://wiki.libsdl.org/SDL3/SDL_GetWindowFullscreenMode) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L15076)
+- [`ui\window\GetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L15149)
 
   Get the maximum size of a window's client area.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L15076):**
+  **Call shape [`SDL_GetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L15149):**
 
   ```lm2
   ui\window\sdl\GetWindowMaximumSize(input_window input_w input_h)
@@ -2091,20 +2091,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:3405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3405)
 
-  Source: [SDL_video.h:2071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2071) · [LMX adapter: ui.lm2:15065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15065) · [SDL_video.h:2089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2089) · [LMX adapter: ui.lm2:15065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15065)
+  Source: [SDL_video.h:2071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2071) · [LMX adapter: ui.lm2:15139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15139) · [SDL_video.h:2089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2089) · [LMX adapter: ui.lm2:15139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15139)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ce42093aaeb7f826).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowMaximumSize](https://wiki.libsdl.org/SDL3/SDL_GetWindowMaximumSize) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L15085)
+- [`ui\window\GetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L15158)
 
   Get the minimum size of a window's client area.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L15085):**
+  **Call shape [`SDL_GetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L15158):**
 
   ```lm2
   ui\window\sdl\GetWindowMinimumSize(input_window input_w input_h)
@@ -2124,20 +2124,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:3365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3365)
 
-  Source: [SDL_video.h:2033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2033) · [LMX adapter: ui.lm2:15065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15065) · [SDL_video.h:2051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2051) · [LMX adapter: ui.lm2:15065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15065)
+  Source: [SDL_video.h:2033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2033) · [LMX adapter: ui.lm2:15139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15139) · [SDL_video.h:2051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2051) · [LMX adapter: ui.lm2:15139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15139)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6904f77eef42e31e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowMinimumSize](https://wiki.libsdl.org/SDL3/SDL_GetWindowMinimumSize) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowPixelDensity`](../../docs/core_catalog/bindings/ui.lm2#L15435)
+- [`ui\window\GetWindowPixelDensity`](../../docs/core_catalog/bindings/ui.lm2#L15503)
 
   Get the pixel density of a window.
 
   **Result:** the pixel density or 0.0f on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetWindowPixelDensity`](../../docs/core_catalog/bindings/ui.lm2#L15435):**
+  **Call shape [`SDL_GetWindowPixelDensity`](../../docs/core_catalog/bindings/ui.lm2#L15503):**
 
   ```lm2
   ui\window\sdl\GetWindowPixelDensity(input_window)
@@ -2160,13 +2160,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:1874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-1874)
 
-  Source: [SDL_video.h:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-958) · [LMX adapter: ui.lm2:15413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15413) · [SDL_video.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-975) · [LMX adapter: ui.lm2:15413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15413)
+  Source: [SDL_video.h:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-958) · [LMX adapter: ui.lm2:15481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15481) · [SDL_video.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-975) · [LMX adapter: ui.lm2:15481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15481)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_65e799da9737669e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowPixelDensity](https://wiki.libsdl.org/SDL3/SDL_GetWindowPixelDensity) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowPixelFormat`](../../docs/core_catalog/bindings/ui.lm2#L15353)
+- [`ui\window\GetWindowPixelFormat`](../../docs/core_catalog/bindings/ui.lm2#L15421)
 
   Get the pixel format associated with the window.
 
@@ -2174,7 +2174,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   SDL_PIXELFORMAT_UNKNOWN on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetWindowPixelFormat`](../../docs/core_catalog/bindings/ui.lm2#L15353):**
+  **Call shape [`SDL_GetWindowPixelFormat`](../../docs/core_catalog/bindings/ui.lm2#L15421):**
 
   ```lm2
   ui\window\sdl\GetWindowPixelFormat(input_window)
@@ -2191,20 +2191,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:2196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-2196)
 
-  Source: [SDL_video.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1067) · [LMX adapter: ui.lm2:15345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15345) · [SDL_video.h:1079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1079) · [LMX adapter: ui.lm2:15345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15345)
+  Source: [SDL_video.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1067) · [LMX adapter: ui.lm2:15413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15413) · [SDL_video.h:1079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1079) · [LMX adapter: ui.lm2:15413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15413)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aba345eda646e2f8).
 
   **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowPixelFormat](https://wiki.libsdl.org/SDL3/SDL_GetWindowPixelFormat) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L15118)
+- [`ui\window\GetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L15190)
 
   Get the position of a window.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L15118):**
+  **Call shape [`SDL_GetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L15190):**
 
   ```lm2
   ui\window\sdl\GetWindowPosition(input_window input_x input_y)
@@ -2229,20 +2229,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:3065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3065)
 
-  Source: [SDL_video.h:1790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1790) · [LMX adapter: ui.lm2:15107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15107) · [SDL_video.h:1813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1813) · [LMX adapter: ui.lm2:15107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15107)
+  Source: [SDL_video.h:1790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1790) · [LMX adapter: ui.lm2:15180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15180) · [SDL_video.h:1813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1813) · [LMX adapter: ui.lm2:15180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15180)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d821793db4a89fb9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowPosition](https://wiki.libsdl.org/SDL3/SDL_GetWindowPosition) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L15094)
+- [`ui\window\GetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L15167)
 
   Get the size of a window's client area.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L15094):**
+  **Call shape [`SDL_GetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L15167):**
 
   ```lm2
   ui\window\sdl\GetWindowSize(input_window input_w input_h)
@@ -2268,20 +2268,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:3232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3232)
 
-  Source: [SDL_video.h:1852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1852) · [LMX adapter: ui.lm2:15065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15065) · [SDL_video.h:1874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1874) · [LMX adapter: ui.lm2:15065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15065)
+  Source: [SDL_video.h:1852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1852) · [LMX adapter: ui.lm2:15139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15139) · [SDL_video.h:1874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1874) · [LMX adapter: ui.lm2:15139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15139)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5fe9df4ba01957f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowSize](https://wiki.libsdl.org/SDL3/SDL_GetWindowSize) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowSizeInPixels`](../../docs/core_catalog/bindings/ui.lm2#L15103)
+- [`ui\window\GetWindowSizeInPixels`](../../docs/core_catalog/bindings/ui.lm2#L15176)
 
   Get the size of a window's client area, in pixels.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetWindowSizeInPixels`](../../docs/core_catalog/bindings/ui.lm2#L15103):**
+  **Call shape [`SDL_GetWindowSizeInPixels`](../../docs/core_catalog/bindings/ui.lm2#L15176):**
 
   ```lm2
   ui\window\sdl\GetWindowSizeInPixels(input_window input_w input_h)
@@ -2301,7 +2301,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:3303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3303)
 
-  Source: [SDL_video.h:1995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1995) · [LMX adapter: ui.lm2:15065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15065) · [SDL_video.h:2013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2013) · [LMX adapter: ui.lm2:15065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15065)
+  Source: [SDL_video.h:1995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1995) · [LMX adapter: ui.lm2:15139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15139) · [SDL_video.h:2013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2013) · [LMX adapter: ui.lm2:15139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15139)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f70f579b027cddee).
 
@@ -2318,14 +2318,14 @@ Settings control subsequent work; a callback connects an event to an application
 | `min_aspect`, `max_aspect` | Width-to-height ratio limits; 0 removes the corresponding limit. |
 | `bordered`, `fullscreen`, `mode`, `resizable` | Flags for borders, resizing and fullscreen. Mode selects the display’s fullscreen mode; NULL uses the desktop mode. |
 
-- [`ui\window\SetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L14720)
+- [`ui\window\SetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L14802)
 
   Request that the aspect ratio of a window's client area be set.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L14720):**
+  **Call shape [`SDL_SetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L14802):**
 
   ```lm2
   ui\window\sdl\SetWindowAspectRatio(input_window input_min_aspect input_max_aspect)
@@ -2366,20 +2366,20 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_video.c:3244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3244)
 
-  Source: [SDL_video.h:1898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1898) · [LMX adapter: ui.lm2:14709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14709) · [SDL_video.h:1937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1937) · [LMX adapter: ui.lm2:14709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14709)
+  Source: [SDL_video.h:1898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1898) · [LMX adapter: ui.lm2:14792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14792) · [SDL_video.h:1937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1937) · [LMX adapter: ui.lm2:14792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14792)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b05f5e9aa2251169).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowAspectRatio](https://wiki.libsdl.org/SDL3/SDL_SetWindowAspectRatio) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SetWindowBordered`](../../docs/core_catalog/bindings/ui.lm2#L14841)
+- [`ui\window\SetWindowBordered`](../../docs/core_catalog/bindings/ui.lm2#L14916)
 
   Set the border state of a window.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowBordered`](../../docs/core_catalog/bindings/ui.lm2#L14841):**
+  **Call shape [`SDL_SetWindowBordered`](../../docs/core_catalog/bindings/ui.lm2#L14916):**
 
   ```lm2
   ui\window\sdl\SetWindowBordered(input_window input_bordered)
@@ -2404,20 +2404,20 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_video.c:3114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3114)
 
-  Source: [SDL_video.h:2091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2091) · [LMX adapter: ui.lm2:14832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14832) · [SDL_video.h:2111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2111) · [LMX adapter: ui.lm2:14832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14832)
+  Source: [SDL_video.h:2091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2091) · [LMX adapter: ui.lm2:14907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14907) · [SDL_video.h:2111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2111) · [LMX adapter: ui.lm2:14907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14907)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9ee2552cbd3a9129).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowBordered](https://wiki.libsdl.org/SDL3/SDL_SetWindowBordered) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SetWindowFullscreen`](../../docs/core_catalog/bindings/ui.lm2#L14880)
+- [`ui\window\SetWindowFullscreen`](../../docs/core_catalog/bindings/ui.lm2#L14955)
 
   Request that the window's fullscreen state be changed.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowFullscreen`](../../docs/core_catalog/bindings/ui.lm2#L14880):**
+  **Call shape [`SDL_SetWindowFullscreen`](../../docs/core_catalog/bindings/ui.lm2#L14955):**
 
   ```lm2
   ui\window\sdl\SetWindowFullscreen(input_window input_fullscreen)
@@ -2452,20 +2452,20 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_video.c:3560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3560)
 
-  Source: [SDL_video.h:2330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2330) · [LMX adapter: ui.lm2:14871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14871) · [SDL_video.h:2360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2360) · [LMX adapter: ui.lm2:14871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14871)
+  Source: [SDL_video.h:2330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2330) · [LMX adapter: ui.lm2:14946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14946) · [SDL_video.h:2360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2360) · [LMX adapter: ui.lm2:14946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14946)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c9eb72915c3d087f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowFullscreen](https://wiki.libsdl.org/SDL3/SDL_SetWindowFullscreen) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L14997)
+- [`ui\window\SetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L15072)
 
   Set the display mode to use when a window is visible and fullscreen.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L14997):**
+  **Call shape [`SDL_SetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L15072):**
 
   ```lm2
   ui\window\sdl\SetWindowFullscreenMode(input_window input_mode)
@@ -2500,20 +2500,20 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_video.c:2137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-2137)
 
-  Source: [SDL_video.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1001) · [LMX adapter: ui.lm2:14986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14986) · [SDL_video.h:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1034) · [LMX adapter: ui.lm2:14986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14986)
+  Source: [SDL_video.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1001) · [LMX adapter: ui.lm2:15061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15061) · [SDL_video.h:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1034) · [LMX adapter: ui.lm2:15061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15061)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_266fbb9e25c78513).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowFullscreenMode](https://wiki.libsdl.org/SDL3/SDL_SetWindowFullscreenMode) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L14750)
+- [`ui\window\SetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L14831)
 
   Set the maximum size of a window's client area.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L14750):**
+  **Call shape [`SDL_SetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L14831):**
 
   ```lm2
   ui\window\sdl\SetWindowMaximumSize(input_window input_max_w input_max_h)
@@ -2533,20 +2533,20 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_video.c:3377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3377)
 
-  Source: [SDL_video.h:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2053) · [LMX adapter: ui.lm2:14739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14739) · [SDL_video.h:2069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2069) · [LMX adapter: ui.lm2:14739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14739)
+  Source: [SDL_video.h:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2053) · [LMX adapter: ui.lm2:14821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14821) · [SDL_video.h:2069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2069) · [LMX adapter: ui.lm2:14821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14821)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8df228192c58f725).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowMaximumSize](https://wiki.libsdl.org/SDL3/SDL_SetWindowMaximumSize) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L14765)
+- [`ui\window\SetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L14845)
 
   Set the minimum size of a window's client area.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L14765):**
+  **Call shape [`SDL_SetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L14845):**
 
   ```lm2
   ui\window\sdl\SetWindowMinimumSize(input_window input_min_w input_min_h)
@@ -2566,20 +2566,20 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_video.c:3338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3338)
 
-  Source: [SDL_video.h:2015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2015) · [LMX adapter: ui.lm2:14754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14754) · [SDL_video.h:2031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2031) · [LMX adapter: ui.lm2:14754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14754)
+  Source: [SDL_video.h:2015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2015) · [LMX adapter: ui.lm2:14835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14835) · [SDL_video.h:2031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2031) · [LMX adapter: ui.lm2:14835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14835)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5fdd4c63733202b4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowMinimumSize](https://wiki.libsdl.org/SDL3/SDL_SetWindowMinimumSize) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L14795)
+- [`ui\window\SetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L14873)
 
   Request that the window's position be set.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L14795):**
+  **Call shape [`SDL_SetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L14873):**
 
   ```lm2
   ui\window\sdl\SetWindowPosition(input_window input_x input_y)
@@ -2620,20 +2620,20 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_video.c:2987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-2987)
 
-  Source: [SDL_video.h:1749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1749) · [LMX adapter: ui.lm2:14784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14784) · [SDL_video.h:1788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1788) · [LMX adapter: ui.lm2:14784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14784)
+  Source: [SDL_video.h:1749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1749) · [LMX adapter: ui.lm2:14863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14863) · [SDL_video.h:1788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1788) · [LMX adapter: ui.lm2:14863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14863)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c898a040f733c627).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowPosition](https://wiki.libsdl.org/SDL3/SDL_SetWindowPosition) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SetWindowResizable`](../../docs/core_catalog/bindings/ui.lm2#L14940)
+- [`ui\window\SetWindowResizable`](../../docs/core_catalog/bindings/ui.lm2#L15015)
 
   Set the user-resizable state of a window.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowResizable`](../../docs/core_catalog/bindings/ui.lm2#L14940):**
+  **Call shape [`SDL_SetWindowResizable`](../../docs/core_catalog/bindings/ui.lm2#L15015):**
 
   ```lm2
   ui\window\sdl\SetWindowResizable(input_window input_resizable)
@@ -2658,20 +2658,20 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_video.c:3137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3137)
 
-  Source: [SDL_video.h:2113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2113) · [LMX adapter: ui.lm2:14931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14931) · [SDL_video.h:2133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2133) · [LMX adapter: ui.lm2:14931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14931)
+  Source: [SDL_video.h:2113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2113) · [LMX adapter: ui.lm2:15006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15006) · [SDL_video.h:2133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2133) · [LMX adapter: ui.lm2:15006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15006)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_21ed464e78fa040d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowResizable](https://wiki.libsdl.org/SDL3/SDL_SetWindowResizable) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L14780)
+- [`ui\window\SetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L14859)
 
   Request that the size of a window's client area be set.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L14780):**
+  **Call shape [`SDL_SetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L14859):**
 
   ```lm2
   ui\window\sdl\SetWindowSize(input_window input_w input_h)
@@ -2724,7 +2724,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_video.c:3184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3184)
 
-  Source: [SDL_video.h:1815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1815) · [LMX adapter: ui.lm2:14769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14769) · [SDL_video.h:1850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1850) · [LMX adapter: ui.lm2:14769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14769)
+  Source: [SDL_video.h:1815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1815) · [LMX adapter: ui.lm2:14849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14849) · [SDL_video.h:1850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1850) · [LMX adapter: ui.lm2:14849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14849)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c9520de41834a2f3).
 
@@ -2744,14 +2744,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `window` | The window whose flags, title, opacity, progress or surface is queried. GetSystemTheme takes no arguments. |
 | `vsync` | The output surface vertical-sync interval. |
 
-- [`ui\window\EGL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15329)
+- [`ui\window\EGL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15397)
 
   Get the EGL surface associated with the window.
 
   **Result:** the EGLSurface pointer associated with the window, or NULL on
   failure.
 
-  **Call shape [`SDL_EGL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15329):**
+  **Call shape [`SDL_EGL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15397):**
 
   ```lm2
   ui\window\sdl\EGL_GetWindowSurface(input_window)
@@ -2768,19 +2768,19 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:5568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5568)
 
-  Source: [SDL_video.h:3364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3364) · [LMX adapter: ui.lm2:15322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15322) · [SDL_video.h:3375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3375) · [LMX adapter: ui.lm2:15322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15322)
+  Source: [SDL_video.h:3364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3364) · [LMX adapter: ui.lm2:15390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15390) · [SDL_video.h:3375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3375) · [LMX adapter: ui.lm2:15390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15390)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0a1b1b4ad2988a0b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_EGL_GetWindowSurface](https://wiki.libsdl.org/SDL3/SDL_EGL_GetWindowSurface) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetSystemTheme`](../../docs/core_catalog/bindings/ui.lm2#L15205)
+- [`ui\window\GetSystemTheme`](../../docs/core_catalog/bindings/ui.lm2#L15274)
 
   Get the current system theme.
 
   **Result:** the current system theme, light, dark, or unknown.
 
-  **Call shape [`SDL_GetSystemTheme`](../../docs/core_catalog/bindings/ui.lm2#L15205):**
+  **Call shape [`SDL_GetSystemTheme`](../../docs/core_catalog/bindings/ui.lm2#L15274):**
 
   ```lm2
   ui\window\sdl\GetSystemTheme()
@@ -2797,19 +2797,19 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-787)
 
-  Source: [SDL_video.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-606) · [LMX adapter: ui.lm2:15198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15198) · [SDL_video.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-615) · [LMX adapter: ui.lm2:15198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15198)
+  Source: [SDL_video.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-606) · [LMX adapter: ui.lm2:15267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15267) · [SDL_video.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-615) · [LMX adapter: ui.lm2:15267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15267)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_90e5604348a9e346).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSystemTheme](https://wiki.libsdl.org/SDL3/SDL_GetSystemTheme) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowFlags`](../../docs/core_catalog/bindings/ui.lm2#L15387)
+- [`ui\window\GetWindowFlags`](../../docs/core_catalog/bindings/ui.lm2#L15455)
 
   Get the window flags.
 
   **Result:** a mask of the SDL_WindowFlags associated with `window`.
 
-  **Call shape [`SDL_GetWindowFlags`](../../docs/core_catalog/bindings/ui.lm2#L15387):**
+  **Call shape [`SDL_GetWindowFlags`](../../docs/core_catalog/bindings/ui.lm2#L15455):**
 
   ```lm2
   ui\window\sdl\GetWindowFlags(input_window)
@@ -2835,20 +2835,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:2925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-2925)
 
-  Source: [SDL_video.h:1668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1668) · [LMX adapter: ui.lm2:15380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15380) · [SDL_video.h:1687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1687) · [LMX adapter: ui.lm2:15380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15380)
+  Source: [SDL_video.h:1668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1668) · [LMX adapter: ui.lm2:15448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15448) · [SDL_video.h:1687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1687) · [LMX adapter: ui.lm2:15448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15448)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8584ef9c2878d3fc).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowFlags](https://wiki.libsdl.org/SDL3/SDL_GetWindowFlags) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L15428)
+- [`ui\window\GetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L15496)
 
   Get the opacity of a window.
 
   **Result:** the opacity, (0.0f - transparent, 1.0f - opaque), or -1.0f on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L15428):**
+  **Call shape [`SDL_GetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L15496):**
 
   ```lm2
   ui\window\sdl\GetWindowOpacity(input_window)
@@ -2870,20 +2870,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:3820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3820)
 
-  Source: [SDL_video.h:2707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2707) · [LMX adapter: ui.lm2:15413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15413) · [SDL_video.h:2723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2723) · [LMX adapter: ui.lm2:15413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15413)
+  Source: [SDL_video.h:2707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2707) · [LMX adapter: ui.lm2:15481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15481) · [SDL_video.h:2723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2723) · [LMX adapter: ui.lm2:15481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15481)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f8234fb42b6b755).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowOpacity](https://wiki.libsdl.org/SDL3/SDL_GetWindowOpacity) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L15365)
+- [`ui\window\GetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L15433)
 
   Get the state of the progress bar for the given window’s taskbar icon.
 
   **Result:** the progress state, or `SDL_PROGRESS_STATE_INVALID` on failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L15365):**
+  **Call shape [`SDL_GetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L15433):**
 
   ```lm2
   ui\window\sdl\GetWindowProgressState(input_window)
@@ -2900,20 +2900,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:4208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4208)
 
-  Source: [SDL_video.h:2957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2957) · [LMX adapter: ui.lm2:15357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15357) · [SDL_video.h:2968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2968) · [LMX adapter: ui.lm2:15357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15357)
+  Source: [SDL_video.h:2957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2957) · [LMX adapter: ui.lm2:15425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15425) · [SDL_video.h:2968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2968) · [LMX adapter: ui.lm2:15425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15425)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_826320b2e9fe1c91).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowProgressState](https://wiki.libsdl.org/SDL3/SDL_GetWindowProgressState) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L15443)
+- [`ui\window\GetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L15511)
 
   Get the value of the progress bar for the given window’s taskbar icon.
 
   **Result:** the progress value in the range of [0.0f - 1.0f], or -1.0f on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L15443):**
+  **Call shape [`SDL_GetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L15511):**
 
   ```lm2
   ui\window\sdl\GetWindowProgressValue(input_window)
@@ -2930,20 +2930,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:4234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4234)
 
-  Source: [SDL_video.h:2985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2985) · [LMX adapter: ui.lm2:15413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15413) · [SDL_video.h:2996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2996) · [LMX adapter: ui.lm2:15413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15413)
+  Source: [SDL_video.h:2985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2985) · [LMX adapter: ui.lm2:15481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15481) · [SDL_video.h:2996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2996) · [LMX adapter: ui.lm2:15481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15481)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dcb5a97fd6a402fa).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowProgressValue](https://wiki.libsdl.org/SDL3/SDL_GetWindowProgressValue) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowProperties`](../../docs/core_catalog/bindings/ui.lm2#L15376)
+- [`ui\window\GetWindowProperties`](../../docs/core_catalog/bindings/ui.lm2#L15444)
 
   Get the properties associated with a window.
 
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetWindowProperties`](../../docs/core_catalog/bindings/ui.lm2#L15376):**
+  **Call shape [`SDL_GetWindowProperties`](../../docs/core_catalog/bindings/ui.lm2#L15444):**
 
   ```lm2
   ui\window\sdl\GetWindowProperties(input_window)
@@ -3076,20 +3076,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:2915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-2915)
 
-  Source: [SDL_video.h:1501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1501) · [LMX adapter: ui.lm2:15369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15369) · [SDL_video.h:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1628) · [LMX adapter: ui.lm2:15369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15369)
+  Source: [SDL_video.h:1501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1501) · [LMX adapter: ui.lm2:15437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15437) · [SDL_video.h:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1628) · [LMX adapter: ui.lm2:15437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15437)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bef16e475916e914).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowProperties](https://wiki.libsdl.org/SDL3/SDL_GetWindowProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15549)
+- [`ui\window\GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15617)
 
   Get the SDL surface associated with the window.
 
   **Result:** the surface associated with the window, or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15549):**
+  **Call shape [`SDL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15617):**
 
   ```lm2
   ui\window\sdl\GetWindowSurface(input_window)
@@ -3122,20 +3122,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:3710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3710)
 
-  Source: [SDL_video.h:2408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2408) · [LMX adapter: ui.lm2:15542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15542) · [SDL_video.h:2435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2435) · [LMX adapter: ui.lm2:15542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15542)
+  Source: [SDL_video.h:2408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2408) · [LMX adapter: ui.lm2:15610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15610) · [SDL_video.h:2435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2435) · [LMX adapter: ui.lm2:15610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15610)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_27279b020fe1b8e5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowSurface](https://wiki.libsdl.org/SDL3/SDL_GetWindowSurface) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L15060)
+- [`ui\window\GetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L15134)
 
   Get VSync for the window surface.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L15060):**
+  **Call shape [`SDL_GetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L15134):**
 
   ```lm2
   ui\window\sdl\GetWindowSurfaceVSync(input_window input_vsync)
@@ -3168,20 +3168,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:3740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3740)
 
-  Source: [SDL_video.h:2466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2466) · [LMX adapter: ui.lm2:15050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15050) · [SDL_video.h:2481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2481) · [LMX adapter: ui.lm2:15050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15050)
+  Source: [SDL_video.h:2466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2466) · [LMX adapter: ui.lm2:15124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15124) · [SDL_video.h:2481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2481) · [LMX adapter: ui.lm2:15124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15124)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ebc3e4c6c462dd1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowSurfaceVSync](https://wiki.libsdl.org/SDL3/SDL_GetWindowSurfaceVSync) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L15409)
+- [`ui\window\GetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L15477)
 
   Get the title of a window.
 
   **Result:** the title of the window in UTF-8 format or "" if there is no
   title.
 
-  **Call shape [`SDL_GetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L15409):**
+  **Call shape [`SDL_GetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L15477):**
 
   ```lm2
   ui\window\sdl\GetWindowTitle(input_window)
@@ -3200,7 +3200,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:2957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-2957)
 
-  Source: [SDL_video.h:1707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1707) · [LMX adapter: ui.lm2:15402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15402) · [SDL_video.h:1720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1720) · [LMX adapter: ui.lm2:15402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15402)
+  Source: [SDL_video.h:1707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1707) · [LMX adapter: ui.lm2:15470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15470) · [SDL_video.h:1720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1720) · [LMX adapter: ui.lm2:15470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15470)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ad7fc5d66b525a2).
 
@@ -3217,14 +3217,14 @@ Settings control subsequent work; a callback connects an event to an application
 | `state`, `value` | SDL_ProgressState selects the system task-progress state; value supplies progress from 0 to 1. |
 | `vsync` | The surface vertical-sync interval: 0 disables waiting; 1 updates each refresh cycle. |
 
-- [`ui\window\SetWindowIcon`](../../docs/core_catalog/bindings/ui.lm2#L14968)
+- [`ui\window\SetWindowIcon`](../../docs/core_catalog/bindings/ui.lm2#L15043)
 
   Set the icon for a window.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowIcon`](../../docs/core_catalog/bindings/ui.lm2#L14968):**
+  **Call shape [`SDL_SetWindowIcon`](../../docs/core_catalog/bindings/ui.lm2#L15043):**
 
   ```lm2
   ui\window\sdl\SetWindowIcon(input_window input_icon)
@@ -3254,20 +3254,20 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_video.c:2964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-2964)
 
-  Source: [SDL_video.h:1722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1722) · [LMX adapter: ui.lm2:14959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14959) · [SDL_video.h:1747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1747) · [LMX adapter: ui.lm2:14959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14959)
+  Source: [SDL_video.h:1722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1722) · [LMX adapter: ui.lm2:15034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15034) · [SDL_video.h:1747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1747) · [LMX adapter: ui.lm2:15034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15034)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_44eebe73bcbbbac0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowIcon](https://wiki.libsdl.org/SDL3/SDL_SetWindowIcon) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L14690)
+- [`ui\window\SetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L14773)
 
   Set the opacity for a window.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L14690):**
+  **Call shape [`SDL_SetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L14773):**
 
   ```lm2
   ui\window\sdl\SetWindowOpacity(input_window input_opacity)
@@ -3291,20 +3291,20 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_video.c:3796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3796)
 
-  Source: [SDL_video.h:2686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2686) · [LMX adapter: ui.lm2:14681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14681) · [SDL_video.h:2705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2705) · [LMX adapter: ui.lm2:14681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14681)
+  Source: [SDL_video.h:2686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2686) · [LMX adapter: ui.lm2:14764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14764) · [SDL_video.h:2705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2705) · [LMX adapter: ui.lm2:14764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14764)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_891b9ba628659153).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowOpacity](https://wiki.libsdl.org/SDL3/SDL_SetWindowOpacity) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L14662)
+- [`ui\window\SetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L14745)
 
   Sets the state of the progress bar for the given window’s taskbar icon.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L14662):**
+  **Call shape [`SDL_SetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L14745):**
 
   ```lm2
   ui\window\sdl\SetWindowProgressState(input_window input_state)
@@ -3321,20 +3321,20 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_video.c:4188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4188)
 
-  Source: [SDL_video.h:2942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2942) · [LMX adapter: ui.lm2:14653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14653) · [SDL_video.h:2955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2955) · [LMX adapter: ui.lm2:14653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14653)
+  Source: [SDL_video.h:2942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2942) · [LMX adapter: ui.lm2:14736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14736) · [SDL_video.h:2955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2955) · [LMX adapter: ui.lm2:14736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14736)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dc31e7632f2bc450).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowProgressState](https://wiki.libsdl.org/SDL3/SDL_SetWindowProgressState) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L14704)
+- [`ui\window\SetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L14787)
 
   Sets the value of the progress bar for the given window’s taskbar icon.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L14704):**
+  **Call shape [`SDL_SetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L14787):**
 
   ```lm2
   ui\window\sdl\SetWindowProgressValue(input_window input_value)
@@ -3351,20 +3351,20 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_video.c:4216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4216)
 
-  Source: [SDL_video.h:2970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2970) · [LMX adapter: ui.lm2:14694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14694) · [SDL_video.h:2983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2983) · [LMX adapter: ui.lm2:14694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14694)
+  Source: [SDL_video.h:2970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2970) · [LMX adapter: ui.lm2:14777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14777) · [SDL_video.h:2983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2983) · [LMX adapter: ui.lm2:14777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14777)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9350cb957ccaf223).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowProgressValue](https://wiki.libsdl.org/SDL3/SDL_SetWindowProgressValue) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SetWindowShape`](../../docs/core_catalog/bindings/ui.lm2#L14981)
+- [`ui\window\SetWindowShape`](../../docs/core_catalog/bindings/ui.lm2#L15056)
 
   Set the shape of a transparent window.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowShape`](../../docs/core_catalog/bindings/ui.lm2#L14981):**
+  **Call shape [`SDL_SetWindowShape`](../../docs/core_catalog/bindings/ui.lm2#L15056):**
 
   ```lm2
   ui\window\sdl\SetWindowShape(input_window input_shape)
@@ -3394,20 +3394,20 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_video.c:6173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6173)
 
-  Source: [SDL_video.h:2900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2900) · [LMX adapter: ui.lm2:14972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14972) · [SDL_video.h:2926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2926) · [LMX adapter: ui.lm2:14972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14972)
+  Source: [SDL_video.h:2900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2900) · [LMX adapter: ui.lm2:15047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15047) · [SDL_video.h:2926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2926) · [LMX adapter: ui.lm2:15047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15047)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_38c675e045efb8d0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowShape](https://wiki.libsdl.org/SDL3/SDL_SetWindowShape) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L14734)
+- [`ui\window\SetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L14816)
 
   Toggle VSync for the window surface.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L14734):**
+  **Call shape [`SDL_SetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L14816):**
 
   ```lm2
   ui\window\sdl\SetWindowSurfaceVSync(input_window input_vsync)
@@ -3436,20 +3436,20 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_video.c:3730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3730)
 
-  Source: [SDL_video.h:2437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2437) · [LMX adapter: ui.lm2:14725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14725) · [SDL_video.h:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2461) · [LMX adapter: ui.lm2:14725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14725)
+  Source: [SDL_video.h:2437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2437) · [LMX adapter: ui.lm2:14807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14807) · [SDL_video.h:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2461) · [LMX adapter: ui.lm2:14807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14807)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4b964f5595c0ea8a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowSurfaceVSync](https://wiki.libsdl.org/SDL3/SDL_SetWindowSurfaceVSync) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L14676)
+- [`ui\window\SetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L14759)
 
   Set the title of a window.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L14676):**
+  **Call shape [`SDL_SetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L14759):**
 
   ```lm2
   ui\window\sdl\SetWindowTitle(input_window input_title)
@@ -3484,7 +3484,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_video.c:2932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-2932)
 
-  Source: [SDL_video.h:1689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1689) · [LMX adapter: ui.lm2:14667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14667) · [SDL_video.h:1705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1705) · [LMX adapter: ui.lm2:14667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14667)
+  Source: [SDL_video.h:1689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1689) · [LMX adapter: ui.lm2:14750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14750) · [SDL_video.h:1705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1705) · [LMX adapter: ui.lm2:14750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14750)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c88436d0a89c7f8c).
 
@@ -3499,14 +3499,14 @@ The following methods operate on the selected family’s state and data.
 | `window` | The window whose software surface is updated or checked. |
 | `rects`, `numrects` | The input array of numrects changed surface rectangles. |
 
-- [`ui\window\UpdateWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15531)
+- [`ui\window\UpdateWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15599)
 
   Copy the window surface to the screen.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_UpdateWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15531):**
+  **Call shape [`SDL_UpdateWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15599):**
 
   ```lm2
   ui\window\sdl\UpdateWindowSurface(input_window)
@@ -3531,20 +3531,20 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_video.c:3750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3750)
 
-  Source: [SDL_video.h:2483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2483) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447) · [SDL_video.h:2502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2502) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447)
+  Source: [SDL_video.h:2483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2483) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515) · [SDL_video.h:2502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2502) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1a3a37802ea5bbb2).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_UpdateWindowSurface](https://wiki.libsdl.org/SDL3/SDL_UpdateWindowSurface) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\UpdateWindowSurfaceRects`](../../docs/core_catalog/bindings/ui.lm2#L15029)
+- [`ui\window\UpdateWindowSurfaceRects`](../../docs/core_catalog/bindings/ui.lm2#L15104)
 
   Copy areas of the window surface to the screen.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_UpdateWindowSurfaceRects`](../../docs/core_catalog/bindings/ui.lm2#L15029):**
+  **Call shape [`SDL_UpdateWindowSurfaceRects`](../../docs/core_catalog/bindings/ui.lm2#L15104):**
 
   ```lm2
   ui\window\sdl\UpdateWindowSurfaceRects(input_window input_rects input_numrects)
@@ -3574,20 +3574,20 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_video.c:3763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3763)
 
-  Source: [SDL_video.h:2504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2504) · [LMX adapter: ui.lm2:15017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15017) · [SDL_video.h:2531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2531) · [LMX adapter: ui.lm2:15017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15017)
+  Source: [SDL_video.h:2504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2504) · [LMX adapter: ui.lm2:15092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15092) · [SDL_video.h:2531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2531) · [LMX adapter: ui.lm2:15092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15092)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_66b7a3606367d4e8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_UpdateWindowSurfaceRects](https://wiki.libsdl.org/SDL3/SDL_UpdateWindowSurfaceRects) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\WindowHasSurface`](../../docs/core_catalog/bindings/ui.lm2#L15538)
+- [`ui\window\WindowHasSurface`](../../docs/core_catalog/bindings/ui.lm2#L15606)
 
   Return whether the window has a surface associated with it.
 
   **Result:** true if there is a surface associated with the window, or false
   otherwise.
 
-  **Call shape [`SDL_WindowHasSurface`](../../docs/core_catalog/bindings/ui.lm2#L15538):**
+  **Call shape [`SDL_WindowHasSurface`](../../docs/core_catalog/bindings/ui.lm2#L15606):**
 
   ```lm2
   ui\window\sdl\WindowHasSurface(input_window)
@@ -3620,7 +3620,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_video.c:3703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3703)
 
-  Source: [SDL_video.h:2393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2393) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447) · [SDL_video.h:2406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2406) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447)
+  Source: [SDL_video.h:2393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2393) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515) · [SDL_video.h:2406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2406) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4b42b46f466d7ec0).
 
@@ -3645,14 +3645,14 @@ Settings control subsequent work; a callback connects an event to an application
 
 EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and control the system screen saver.
 
-- [`ui\window\DisableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L15235)
+- [`ui\window\DisableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L15304)
 
   Prevent the screen from being blanked by a screen saver.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_DisableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L15235):**
+  **Call shape [`SDL_DisableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L15304):**
 
   ```lm2
   ui\window\sdl\DisableScreenSaver()
@@ -3678,17 +3678,17 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   **C implementation:** [SDL_video.c:4656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4656)
 
-  Source: [SDL_video.h:3054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3054) · [LMX adapter: ui.lm2:15228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15228) · [SDL_video.h:3073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3073) · [LMX adapter: ui.lm2:15228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15228)
+  Source: [SDL_video.h:3054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3054) · [LMX adapter: ui.lm2:15297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15297) · [SDL_video.h:3073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3073) · [LMX adapter: ui.lm2:15297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15297)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5f7e30298aff23c2).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_DisableScreenSaver](https://wiki.libsdl.org/SDL3/SDL_DisableScreenSaver) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\EGL_SetAttributeCallbacks`](../../docs/core_catalog/bindings/ui.lm2#L14558)
+- [`ui\window\EGL_SetAttributeCallbacks`](../../docs/core_catalog/bindings/ui.lm2#L14642)
 
   Sets the callbacks for defining custom EGLAttrib arrays for EGL initialization.
 
-  **Call shape [`SDL_EGL_SetAttributeCallbacks`](../../docs/core_catalog/bindings/ui.lm2#L14558):**
+  **Call shape [`SDL_EGL_SetAttributeCallbacks`](../../docs/core_catalog/bindings/ui.lm2#L14642):**
 
   ```lm2
   ui\window\sdl\EGL_SetAttributeCallbacks(input_platformAttribCallback input_surfaceAttribCallback input_contextAttribCallback input_userdata)
@@ -3709,20 +3709,20 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   **C implementation:** [SDL_video.c:4951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4951)
 
-  Source: [SDL_video.h:3377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3377) · [LMX adapter: ui.lm2:14544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14544) · [SDL_video.h:3397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3397) · [LMX adapter: ui.lm2:14544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14544)
+  Source: [SDL_video.h:3377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3377) · [LMX adapter: ui.lm2:14629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14629) · [SDL_video.h:3397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3397) · [LMX adapter: ui.lm2:14629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14629)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_609bf7c5e3fe44b2).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_EGL_SetAttributeCallbacks](https://wiki.libsdl.org/SDL3/SDL_EGL_SetAttributeCallbacks) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\EnableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L15242)
+- [`ui\window\EnableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L15311)
 
   Allow the screen to be blanked by a screen saver.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_EnableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L15242):**
+  **Call shape [`SDL_EnableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L15311):**
 
   ```lm2
   ui\window\sdl\EnableScreenSaver()
@@ -3742,20 +3742,20 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   **C implementation:** [SDL_video.c:4640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4640)
 
-  Source: [SDL_video.h:3039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3039) · [LMX adapter: ui.lm2:15228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15228) · [SDL_video.h:3052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3052) · [LMX adapter: ui.lm2:15228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15228)
+  Source: [SDL_video.h:3039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3039) · [LMX adapter: ui.lm2:15297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15297) · [SDL_video.h:3052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3052) · [LMX adapter: ui.lm2:15297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15297)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58bc677efcf4c2a1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_EnableScreenSaver](https://wiki.libsdl.org/SDL3/SDL_EnableScreenSaver) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GL_SetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14572)
+- [`ui\window\GL_SetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14656)
 
   Set an OpenGL window attribute before window creation.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GL_SetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14572):**
+  **Call shape [`SDL_GL_SetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14656):**
 
   ```lm2
   ui\window\sdl\GL_SetAttribute(input_attr input_value)
@@ -3781,20 +3781,20 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   **C implementation:** [SDL_video.c:5026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5026)
 
-  Source: [SDL_video.h:3225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3225) · [LMX adapter: ui.lm2:14563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14563) · [SDL_video.h:3246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3246) · [LMX adapter: ui.lm2:14563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14563)
+  Source: [SDL_video.h:3225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3225) · [LMX adapter: ui.lm2:14647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14647) · [SDL_video.h:3246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3246) · [LMX adapter: ui.lm2:14647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14647)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ded2a9d2bd1e1228).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_SetAttribute](https://wiki.libsdl.org/SDL3/SDL_GL_SetAttribute) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GL_SetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L14479)
+- [`ui\window\GL_SetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L14565)
 
   Set the swap interval for the current OpenGL context.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GL_SetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L14479):**
+  **Call shape [`SDL_GL_SetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L14565):**
 
   ```lm2
   ui\window\sdl\GL_SetSwapInterval(input_interval)
@@ -3840,19 +3840,19 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   **C implementation:** [SDL_video.c:5589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5589)
 
-  Source: [SDL_video.h:3401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3401) · [LMX adapter: ui.lm2:14471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14471) · [SDL_video.h:3430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3430) · [LMX adapter: ui.lm2:14471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14471)
+  Source: [SDL_video.h:3401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3401) · [LMX adapter: ui.lm2:14557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14557) · [SDL_video.h:3430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3430) · [LMX adapter: ui.lm2:14557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14557)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0b81c4a5c435e9ca).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_SetSwapInterval](https://wiki.libsdl.org/SDL3/SDL_GL_SetSwapInterval) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\ScreenSaverEnabled`](../../docs/core_catalog/bindings/ui.lm2#L15249)
+- [`ui\window\ScreenSaverEnabled`](../../docs/core_catalog/bindings/ui.lm2#L15318)
 
   Check whether the screensaver is currently enabled.
 
   **Result:** true if the screensaver is enabled, false if it is disabled.
 
-  **Call shape [`SDL_ScreenSaverEnabled`](../../docs/core_catalog/bindings/ui.lm2#L15249):**
+  **Call shape [`SDL_ScreenSaverEnabled`](../../docs/core_catalog/bindings/ui.lm2#L15318):**
 
   ```lm2
   ui\window\sdl\ScreenSaverEnabled()
@@ -3876,20 +3876,20 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   **C implementation:** [SDL_video.c:4632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4632)
 
-  Source: [SDL_video.h:3021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3021) · [LMX adapter: ui.lm2:15228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15228) · [SDL_video.h:3037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3037) · [LMX adapter: ui.lm2:15228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15228)
+  Source: [SDL_video.h:3021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3021) · [LMX adapter: ui.lm2:15297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15297) · [SDL_video.h:3037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3037) · [LMX adapter: ui.lm2:15297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15297)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_11554770d5bea874).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ScreenSaverEnabled](https://wiki.libsdl.org/SDL3/SDL_ScreenSaverEnabled) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SetWindowAlwaysOnTop`](../../docs/core_catalog/bindings/ui.lm2#L14927)
+- [`ui\window\SetWindowAlwaysOnTop`](../../docs/core_catalog/bindings/ui.lm2#L15002)
 
   Set the window to always be above the others.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowAlwaysOnTop`](../../docs/core_catalog/bindings/ui.lm2#L14927):**
+  **Call shape [`SDL_SetWindowAlwaysOnTop`](../../docs/core_catalog/bindings/ui.lm2#L15002):**
 
   ```lm2
   ui\window\sdl\SetWindowAlwaysOnTop(input_window input_on_top)
@@ -3911,20 +3911,20 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   **C implementation:** [SDL_video.c:3161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3161)
 
-  Source: [SDL_video.h:2135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2135) · [LMX adapter: ui.lm2:14918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14918) · [SDL_video.h:2152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2152) · [LMX adapter: ui.lm2:14918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14918)
+  Source: [SDL_video.h:2135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2135) · [LMX adapter: ui.lm2:14993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14993) · [SDL_video.h:2152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2152) · [LMX adapter: ui.lm2:14993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14993)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8002cd5e2b4fe0c8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowAlwaysOnTop](https://wiki.libsdl.org/SDL3/SDL_SetWindowAlwaysOnTop) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SetWindowFillDocument`](../../docs/core_catalog/bindings/ui.lm2#L14854)
+- [`ui\window\SetWindowFillDocument`](../../docs/core_catalog/bindings/ui.lm2#L14929)
 
   Set the window to fill the current document space (Emscripten only).
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowFillDocument`](../../docs/core_catalog/bindings/ui.lm2#L14854):**
+  **Call shape [`SDL_SetWindowFillDocument`](../../docs/core_catalog/bindings/ui.lm2#L14929):**
 
   ```lm2
   ui\window\sdl\SetWindowFillDocument(input_window input_fill)
@@ -3958,20 +3958,20 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   **C implementation:** [SDL_video.c:3948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3948)
 
-  Source: [SDL_video.h:2154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2154) · [LMX adapter: ui.lm2:14845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14845) · [SDL_video.h:2183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2183) · [LMX adapter: ui.lm2:14845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14845)
+  Source: [SDL_video.h:2154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2154) · [LMX adapter: ui.lm2:14920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14920) · [SDL_video.h:2183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2183) · [LMX adapter: ui.lm2:14920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14920)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_104edc2e65daf1c1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowFillDocument](https://wiki.libsdl.org/SDL3/SDL_SetWindowFillDocument) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SetWindowHitTest`](../../docs/core_catalog/bindings/ui.lm2#L14648)
+- [`ui\window\SetWindowHitTest`](../../docs/core_catalog/bindings/ui.lm2#L14731)
 
   Provide a callback that decides if a window region has special properties.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowHitTest`](../../docs/core_catalog/bindings/ui.lm2#L14648):**
+  **Call shape [`SDL_SetWindowHitTest`](../../docs/core_catalog/bindings/ui.lm2#L14731):**
 
   ```lm2
   ui\window\sdl\SetWindowHitTest(input_window input_callback input_callback_data)
@@ -4017,20 +4017,20 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   **C implementation:** [SDL_video.c:6159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6159)
 
-  Source: [SDL_video.h:2856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2856) · [LMX adapter: ui.lm2:14637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14637) · [SDL_video.h:2898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2898) · [LMX adapter: ui.lm2:14637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14637)
+  Source: [SDL_video.h:2856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2856) · [LMX adapter: ui.lm2:14720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14720) · [SDL_video.h:2898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2898) · [LMX adapter: ui.lm2:14720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14720)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d1177b1ff1001b4c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowHitTest](https://wiki.libsdl.org/SDL3/SDL_SetWindowHitTest) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L15012)
+- [`ui\window\SetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L15087)
 
   Confines the cursor to the specified area of a window.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L15012):**
+  **Call shape [`SDL_SetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L15087):**
 
   ```lm2
   ui\window\sdl\SetWindowMouseRect(input_window input_rect)
@@ -4054,7 +4054,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   **C implementation:** [SDL_video.c:4102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4102)
 
-  Source: [SDL_video.h:2647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2647) · [LMX adapter: ui.lm2:15002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15002) · [SDL_video.h:2667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2667) · [LMX adapter: ui.lm2:15002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15002)
+  Source: [SDL_video.h:2647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2647) · [LMX adapter: ui.lm2:15077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15077) · [SDL_video.h:2667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2667) · [LMX adapter: ui.lm2:15077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15077)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c4bb81d29e0a1ca4).
 
@@ -4071,14 +4071,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `index`, `id`, `window` | Index selects a video driver; id is an SDL_WindowID used to find a window. Window selects the target for other queries. |
 | `size`, `rect`, `count` | ICCProfile writes the returned profile’s byte length through size. SafeArea fills rect; GetWindows writes the window count through count. |
 
-- [`ui\window\EGL_GetCurrentConfig`](../../docs/core_catalog/bindings/ui.lm2#L15175)
+- [`ui\window\EGL_GetCurrentConfig`](../../docs/core_catalog/bindings/ui.lm2#L15244)
 
   Get the currently active EGL config.
 
   **Result:** the currently active EGL config or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_EGL_GetCurrentConfig`](../../docs/core_catalog/bindings/ui.lm2#L15175):**
+  **Call shape [`SDL_EGL_GetCurrentConfig`](../../docs/core_catalog/bindings/ui.lm2#L15244):**
 
   ```lm2
   ui\window\sdl\EGL_GetCurrentConfig()
@@ -4095,20 +4095,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:5550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5550)
 
-  Source: [SDL_video.h:3352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3352) · [LMX adapter: ui.lm2:15168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15168) · [SDL_video.h:3362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3362) · [LMX adapter: ui.lm2:15168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15168)
+  Source: [SDL_video.h:3352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3352) · [LMX adapter: ui.lm2:15237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15237) · [SDL_video.h:3362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3362) · [LMX adapter: ui.lm2:15237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15237)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2c6d1553b07caaba).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_EGL_GetCurrentConfig](https://wiki.libsdl.org/SDL3/SDL_EGL_GetCurrentConfig) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\EGL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14447)
+- [`ui\window\EGL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14533)
 
   Get an EGL library function by name.
 
   **Result:** a pointer to the named EGL function. The returned pointer should
   be cast to the appropriate function signature.
 
-  **Call shape [`SDL_EGL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14447):**
+  **Call shape [`SDL_EGL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14533):**
 
   ```lm2
   ui\window\sdl\EGL_GetProcAddress(input_proc)
@@ -4131,20 +4131,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:4780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4780)
 
-  Source: [SDL_video.h:3160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3160) · [LMX adapter: ui.lm2:14439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14439) · [SDL_video.h:3177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3177) · [LMX adapter: ui.lm2:14439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14439)
+  Source: [SDL_video.h:3160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3160) · [LMX adapter: ui.lm2:14525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14525) · [SDL_video.h:3177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3177) · [LMX adapter: ui.lm2:14525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14525)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8628d86f9a1f5105).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_EGL_GetProcAddress](https://wiki.libsdl.org/SDL3/SDL_EGL_GetProcAddress) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GL_GetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14586)
+- [`ui\window\GL_GetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14670)
 
   Get the actual value for an attribute from the current context.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GL_GetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14586):**
+  **Call shape [`SDL_GL_GetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14670):**
 
   ```lm2
   ui\window\sdl\GL_GetAttribute(input_attr input_value)
@@ -4164,20 +4164,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:5144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5144)
 
-  Source: [SDL_video.h:3248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3248) · [LMX adapter: ui.lm2:14577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14577) · [SDL_video.h:3264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3264) · [LMX adapter: ui.lm2:14577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14577)
+  Source: [SDL_video.h:3248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3248) · [LMX adapter: ui.lm2:14661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14661) · [SDL_video.h:3264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3264) · [LMX adapter: ui.lm2:14661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14661)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_90a4b122207659ea).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_GetAttribute](https://wiki.libsdl.org/SDL3/SDL_GL_GetAttribute) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GL_GetCurrentContext`](../../docs/core_catalog/bindings/ui.lm2#L15195)
+- [`ui\window\GL_GetCurrentContext`](../../docs/core_catalog/bindings/ui.lm2#L15264)
 
   Get the currently active OpenGL context.
 
   **Result:** the currently active OpenGL context or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GL_GetCurrentContext`](../../docs/core_catalog/bindings/ui.lm2#L15195):**
+  **Call shape [`SDL_GL_GetCurrentContext`](../../docs/core_catalog/bindings/ui.lm2#L15264):**
 
   ```lm2
   ui\window\sdl\GL_GetCurrentContext()
@@ -4196,20 +4196,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:5523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5523)
 
-  Source: [SDL_video.h:3326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3326) · [LMX adapter: ui.lm2:15188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15188) · [SDL_video.h:3338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3338) · [LMX adapter: ui.lm2:15188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15188)
+  Source: [SDL_video.h:3326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3326) · [LMX adapter: ui.lm2:15257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15257) · [SDL_video.h:3338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3338) · [LMX adapter: ui.lm2:15257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15257)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0169c8e48f0b40a4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_GetCurrentContext](https://wiki.libsdl.org/SDL3/SDL_GL_GetCurrentContext) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GL_GetCurrentWindow`](../../docs/core_catalog/bindings/ui.lm2#L15260)
+- [`ui\window\GL_GetCurrentWindow`](../../docs/core_catalog/bindings/ui.lm2#L15329)
 
   Get the currently active OpenGL window.
 
   **Result:** the currently active OpenGL window on success or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GL_GetCurrentWindow`](../../docs/core_catalog/bindings/ui.lm2#L15260):**
+  **Call shape [`SDL_GL_GetCurrentWindow`](../../docs/core_catalog/bindings/ui.lm2#L15329):**
 
   ```lm2
   ui\window\sdl\GL_GetCurrentWindow()
@@ -4226,20 +4226,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:5514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5514)
 
-  Source: [SDL_video.h:3314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3314) · [LMX adapter: ui.lm2:15252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15252) · [SDL_video.h:3324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3324) · [LMX adapter: ui.lm2:15252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15252)
+  Source: [SDL_video.h:3314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3314) · [LMX adapter: ui.lm2:15321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15321) · [SDL_video.h:3324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3324) · [LMX adapter: ui.lm2:15321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15321)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ce73d5d4f9e35ceb).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_GetCurrentWindow](https://wiki.libsdl.org/SDL3/SDL_GL_GetCurrentWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14455)
+- [`ui\window\GL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14541)
 
   Get an OpenGL function by name.
 
   **Result:** a pointer to the named OpenGL function. The returned pointer
   should be cast to the appropriate function signature.
 
-  **Call shape [`SDL_GL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14455):**
+  **Call shape [`SDL_GL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14541):**
 
   ```lm2
   ui\window\sdl\GL_GetProcAddress(input_proc)
@@ -4298,20 +4298,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:4759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4759)
 
-  Source: [SDL_video.h:3105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3105) · [LMX adapter: ui.lm2:14439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14439) · [SDL_video.h:3158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3158) · [LMX adapter: ui.lm2:14439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14439)
+  Source: [SDL_video.h:3105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3105) · [LMX adapter: ui.lm2:14525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14525) · [SDL_video.h:3158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3158) · [LMX adapter: ui.lm2:14525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14525)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c3c4f5754bc13823).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_GetProcAddress](https://wiki.libsdl.org/SDL3/SDL_GL_GetProcAddress) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GL_GetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L15644)
+- [`ui\window\GL_GetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L15712)
 
   Get the swap interval for the current OpenGL context.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GL_GetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L15644):**
+  **Call shape [`SDL_GL_GetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L15712):**
 
   ```lm2
   ui\window\sdl\GL_GetSwapInterval(input_interval)
@@ -4347,20 +4347,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:5602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5602)
 
-  Source: [SDL_video.h:3432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3432) · [LMX adapter: ui.lm2:15635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15635) · [SDL_video.h:3451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3451) · [LMX adapter: ui.lm2:15635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15635)
+  Source: [SDL_video.h:3432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3432) · [LMX adapter: ui.lm2:15703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15703) · [SDL_video.h:3451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3451) · [LMX adapter: ui.lm2:15703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15703)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5b1d698fc2d70a54).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_GetSwapInterval](https://wiki.libsdl.org/SDL3/SDL_GL_GetSwapInterval) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetCurrentVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L15215)
+- [`ui\window\GetCurrentVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L15284)
 
   Get the name of the currently initialized video driver.
 
   **Result:** the name of the current video driver or NULL if no driver has been
   initialized.
 
-  **Call shape [`SDL_GetCurrentVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L15215):**
+  **Call shape [`SDL_GetCurrentVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L15284):**
 
   ```lm2
   ui\window\sdl\GetCurrentVideoDriver()
@@ -4384,19 +4384,19 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-760)
 
-  Source: [SDL_video.h:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-587) · [LMX adapter: ui.lm2:15208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15208) · [SDL_video.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-604) · [LMX adapter: ui.lm2:15208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15208)
+  Source: [SDL_video.h:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-587) · [LMX adapter: ui.lm2:15277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15277) · [SDL_video.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-604) · [LMX adapter: ui.lm2:15277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15277)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_36829273fa2d2295).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetCurrentVideoDriver](https://wiki.libsdl.org/SDL3/SDL_GetCurrentVideoDriver) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetNumVideoDrivers`](../../docs/core_catalog/bindings/ui.lm2#L15225)
+- [`ui\window\GetNumVideoDrivers`](../../docs/core_catalog/bindings/ui.lm2#L15294)
 
   Get the number of video drivers compiled into SDL.
 
   **Result:** the number of built in video drivers.
 
-  **Call shape [`SDL_GetNumVideoDrivers`](../../docs/core_catalog/bindings/ui.lm2#L15225):**
+  **Call shape [`SDL_GetNumVideoDrivers`](../../docs/core_catalog/bindings/ui.lm2#L15294):**
 
   ```lm2
   ui\window\sdl\GetNumVideoDrivers()
@@ -4415,20 +4415,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-577)
 
-  Source: [SDL_video.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-552) · [LMX adapter: ui.lm2:15218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15218) · [SDL_video.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-563) · [LMX adapter: ui.lm2:15218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15218)
+  Source: [SDL_video.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-552) · [LMX adapter: ui.lm2:15287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15287) · [SDL_video.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-563) · [LMX adapter: ui.lm2:15287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15287)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c5fc7f2d9f847bd3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetNumVideoDrivers](https://wiki.libsdl.org/SDL3/SDL_GetNumVideoDrivers) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L14467)
+- [`ui\window\GetVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L14553)
 
   Get the name of a built in video driver.
 
   **Result:** the name of the video driver with the given **index**, or NULL if
   index is out of bounds.
 
-  **Call shape [`SDL_GetVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L14467):**
+  **Call shape [`SDL_GetVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L14553):**
 
   ```lm2
   ui\window\sdl\GetVideoDriver(input_index)
@@ -4454,20 +4454,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-605)
 
-  Source: [SDL_video.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-565) · [LMX adapter: ui.lm2:14460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14460) · [SDL_video.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-585) · [LMX adapter: ui.lm2:14460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14460)
+  Source: [SDL_video.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-565) · [LMX adapter: ui.lm2:14546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14546) · [SDL_video.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-585) · [LMX adapter: ui.lm2:14546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14546)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_84f28b5566501b4a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetVideoDriver](https://wiki.libsdl.org/SDL3/SDL_GetVideoDriver) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowFromID`](../../docs/core_catalog/bindings/ui.lm2#L14412)
+- [`ui\window\GetWindowFromID`](../../docs/core_catalog/bindings/ui.lm2#L14498)
 
   Get a window from a stored ID.
 
   **Result:** the window associated with `id` or NULL if it doesn't exist; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetWindowFromID`](../../docs/core_catalog/bindings/ui.lm2#L14412):**
+  **Call shape [`SDL_GetWindowFromID`](../../docs/core_catalog/bindings/ui.lm2#L14498):**
 
   ```lm2
   ui\window\sdl\GetWindowFromID(input_id)
@@ -4489,13 +4489,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:2889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-2889)
 
-  Source: [SDL_video.h:1468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1468) · [LMX adapter: ui.lm2:14405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14405) · [SDL_video.h:1484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1484) · [LMX adapter: ui.lm2:14405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14405)
+  Source: [SDL_video.h:1468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1468) · [LMX adapter: ui.lm2:14491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14491) · [SDL_video.h:1484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1484) · [LMX adapter: ui.lm2:14491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14491)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6d24cf13e5e7c14b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowFromID](https://wiki.libsdl.org/SDL3/SDL_GetWindowFromID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowICCProfile`](../../docs/core_catalog/bindings/ui.lm2#L15153)
+- [`ui\window\GetWindowICCProfile`](../../docs/core_catalog/bindings/ui.lm2#L15222)
 
   Get the raw ICC profile data for the screen the window is currently on.
 
@@ -4503,7 +4503,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   SDL_GetError() for more information. This should be freed with
   SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetWindowICCProfile`](../../docs/core_catalog/bindings/ui.lm2#L15153):**
+  **Call shape [`SDL_GetWindowICCProfile`](../../docs/core_catalog/bindings/ui.lm2#L15222):**
 
   ```lm2
   ui\window\sdl\GetWindowICCProfile(input_window input_size)
@@ -4520,20 +4520,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:2187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-2187)
 
-  Source: [SDL_video.h:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1052) · [LMX adapter: ui.lm2:15143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15143) · [SDL_video.h:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1065) · [LMX adapter: ui.lm2:15143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15143)
+  Source: [SDL_video.h:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1052) · [LMX adapter: ui.lm2:15212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15212) · [SDL_video.h:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1065) · [LMX adapter: ui.lm2:15212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_877ea54c41c6826c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowICCProfile](https://wiki.libsdl.org/SDL3/SDL_GetWindowICCProfile) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowID`](../../docs/core_catalog/bindings/ui.lm2#L15398)
+- [`ui\window\GetWindowID`](../../docs/core_catalog/bindings/ui.lm2#L15466)
 
   Get the numeric ID of a window.
 
   **Result:** the ID of the window on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetWindowID`](../../docs/core_catalog/bindings/ui.lm2#L15398):**
+  **Call shape [`SDL_GetWindowID`](../../docs/core_catalog/bindings/ui.lm2#L15466):**
 
   ```lm2
   ui\window\sdl\GetWindowID(input_window)
@@ -4555,20 +4555,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:2882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-2882)
 
-  Source: [SDL_video.h:1450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1450) · [LMX adapter: ui.lm2:15391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15391) · [SDL_video.h:1466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1466) · [LMX adapter: ui.lm2:15391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15391)
+  Source: [SDL_video.h:1450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1450) · [LMX adapter: ui.lm2:15459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15459) · [SDL_video.h:1466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1466) · [LMX adapter: ui.lm2:15459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15459)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b663f1d6ea172c94).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowID](https://wiki.libsdl.org/SDL3/SDL_GetWindowID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L15571)
+- [`ui\window\GetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L15639)
 
   Get the mouse confinement rectangle of a window.
 
   **Result:** a pointer to the mouse confinement rectangle of a window, or NULL
   if there isn't one.
 
-  **Call shape [`SDL_GetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L15571):**
+  **Call shape [`SDL_GetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L15639):**
 
   ```lm2
   ui\window\sdl\GetWindowMouseRect(input_window)
@@ -4589,20 +4589,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:4123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4123)
 
-  Source: [SDL_video.h:2669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2669) · [LMX adapter: ui.lm2:15564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15564) · [SDL_video.h:2684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2684) · [LMX adapter: ui.lm2:15564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15564)
+  Source: [SDL_video.h:2669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2669) · [LMX adapter: ui.lm2:15632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15632) · [SDL_video.h:2684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2684) · [LMX adapter: ui.lm2:15632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15632)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_02f0415607aac07e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowMouseRect](https://wiki.libsdl.org/SDL3/SDL_GetWindowMouseRect) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindowSafeArea`](../../docs/core_catalog/bindings/ui.lm2#L14954)
+- [`ui\window\GetWindowSafeArea`](../../docs/core_catalog/bindings/ui.lm2#L15029)
 
   Get the safe area for this window.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetWindowSafeArea`](../../docs/core_catalog/bindings/ui.lm2#L14954):**
+  **Call shape [`SDL_GetWindowSafeArea`](../../docs/core_catalog/bindings/ui.lm2#L15029):**
 
   ```lm2
   ui\window\sdl\GetWindowSafeArea(input_window input_rect)
@@ -4626,13 +4626,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:4364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4364)
 
-  Source: [SDL_video.h:1876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1876) · [LMX adapter: ui.lm2:14945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14945) · [SDL_video.h:1896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1896) · [LMX adapter: ui.lm2:14945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14945)
+  Source: [SDL_video.h:1876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1876) · [LMX adapter: ui.lm2:15020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15020) · [SDL_video.h:1896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1896) · [LMX adapter: ui.lm2:15020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15020)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6348dcd7e8ad8df5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowSafeArea](https://wiki.libsdl.org/SDL3/SDL_GetWindowSafeArea) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GetWindows`](../../docs/core_catalog/bindings/ui.lm2#L15631)
+- [`ui\window\GetWindows`](../../docs/core_catalog/bindings/ui.lm2#L15699)
 
   Get a list of valid windows.
 
@@ -4641,7 +4641,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   allocation that should be freed with SDL_free() when it is no
   longer needed.
 
-  **Call shape [`SDL_GetWindows`](../../docs/core_catalog/bindings/ui.lm2#L15631):**
+  **Call shape [`SDL_GetWindows`](../../docs/core_catalog/bindings/ui.lm2#L15699):**
 
   ```lm2
   ui\window\sdl\GetWindows(input_count)
@@ -4658,7 +4658,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_video.c:2243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-2243)
 
-  Source: [SDL_video.h:1081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1081) · [LMX adapter: ui.lm2:15623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15623) · [SDL_video.h:1095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1095) · [LMX adapter: ui.lm2:15623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15623)
+  Source: [SDL_video.h:1081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1081) · [LMX adapter: ui.lm2:15691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15691) · [SDL_video.h:1095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-1095) · [LMX adapter: ui.lm2:15691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15691)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_501185f51fde4e7d).
 
@@ -4674,14 +4674,14 @@ The following methods operate on the selected family’s state and data.
 | `operation` | SDL_FlashOperation selects how to draw attention to the window. |
 | `extension`, `path` | Extension is the OpenGL extension name to test; path is the library to load, with NULL selecting the system default. |
 
-- [`ui\window\FlashWindow`](../../docs/core_catalog/bindings/ui.lm2#L14618)
+- [`ui\window\FlashWindow`](../../docs/core_catalog/bindings/ui.lm2#L14701)
 
   Request a window to demand attention from the user.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_FlashWindow`](../../docs/core_catalog/bindings/ui.lm2#L14618):**
+  **Call shape [`SDL_FlashWindow`](../../docs/core_catalog/bindings/ui.lm2#L14701):**
 
   ```lm2
   ui\window\sdl\FlashWindow(input_window input_operation)
@@ -4698,19 +4698,19 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_video.c:4176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4176)
 
-  Source: [SDL_video.h:2928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2928) · [LMX adapter: ui.lm2:14609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14609) · [SDL_video.h:2940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2940) · [LMX adapter: ui.lm2:14609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14609)
+  Source: [SDL_video.h:2928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2928) · [LMX adapter: ui.lm2:14692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14692) · [SDL_video.h:2940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2940) · [LMX adapter: ui.lm2:14692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14692)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_12e29b306a54150f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_FlashWindow](https://wiki.libsdl.org/SDL3/SDL_FlashWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GL_ExtensionSupported`](../../docs/core_catalog/bindings/ui.lm2#L14424)
+- [`ui\window\GL_ExtensionSupported`](../../docs/core_catalog/bindings/ui.lm2#L14510)
 
   Check if an OpenGL extension is supported for the current context.
 
   **Result:** true if the extension is supported, false otherwise.
 
-  **Call shape [`SDL_GL_ExtensionSupported`](../../docs/core_catalog/bindings/ui.lm2#L14424):**
+  **Call shape [`SDL_GL_ExtensionSupported`](../../docs/core_catalog/bindings/ui.lm2#L14510):**
 
   ```lm2
   ui\window\sdl\GL_ExtensionSupported(input_extension)
@@ -4738,20 +4738,20 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_video.c:4835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4835)
 
-  Source: [SDL_video.h:3190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3190) · [LMX adapter: ui.lm2:14417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14417) · [SDL_video.h:3211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3211) · [LMX adapter: ui.lm2:14417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14417)
+  Source: [SDL_video.h:3190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3190) · [LMX adapter: ui.lm2:14503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14503) · [SDL_video.h:3211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3211) · [LMX adapter: ui.lm2:14503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14503)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_becfacc3e4b47719).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_ExtensionSupported](https://wiki.libsdl.org/SDL3/SDL_GL_ExtensionSupported) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GL_LoadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L14435)
+- [`ui\window\GL_LoadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L14521)
 
   Dynamically load an OpenGL library.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GL_LoadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L14435):**
+  **Call shape [`SDL_GL_LoadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L14521):**
 
   ```lm2
   ui\window\sdl\GL_LoadLibrary(input_path)
@@ -4792,20 +4792,20 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_video.c:4731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4731)
 
-  Source: [SDL_video.h:3081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3081) · [LMX adapter: ui.lm2:14428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14428) · [SDL_video.h:3103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3103) · [LMX adapter: ui.lm2:14428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14428)
+  Source: [SDL_video.h:3081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3081) · [LMX adapter: ui.lm2:14514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14514) · [SDL_video.h:3103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3103) · [LMX adapter: ui.lm2:14514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14514)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bee34dcccf7ecdf6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_LoadLibrary](https://wiki.libsdl.org/SDL3/SDL_GL_LoadLibrary) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GL_MakeCurrent`](../../docs/core_catalog/bindings/ui.lm2#L14632)
+- [`ui\window\GL_MakeCurrent`](../../docs/core_catalog/bindings/ui.lm2#L14715)
 
   Set up an OpenGL context for rendering into an OpenGL window.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GL_MakeCurrent`](../../docs/core_catalog/bindings/ui.lm2#L14632):**
+  **Call shape [`SDL_GL_MakeCurrent`](../../docs/core_catalog/bindings/ui.lm2#L14715):**
 
   ```lm2
   ui\window\sdl\GL_MakeCurrent(input_window input_context)
@@ -4826,20 +4826,20 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_video.c:5478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5478)
 
-  Source: [SDL_video.h:3296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3296) · [LMX adapter: ui.lm2:14623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14623) · [SDL_video.h:3312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3312) · [LMX adapter: ui.lm2:14623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14623)
+  Source: [SDL_video.h:3296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3296) · [LMX adapter: ui.lm2:14706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14706) · [SDL_video.h:3312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3312) · [LMX adapter: ui.lm2:14706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14706)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6a0e855ab20ac364).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_MakeCurrent](https://wiki.libsdl.org/SDL3/SDL_GL_MakeCurrent) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\GL_SwapWindow`](../../docs/core_catalog/bindings/ui.lm2#L15461)
+- [`ui\window\GL_SwapWindow`](../../docs/core_catalog/bindings/ui.lm2#L15529)
 
   Update a window with OpenGL rendering.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GL_SwapWindow`](../../docs/core_catalog/bindings/ui.lm2#L15461):**
+  **Call shape [`SDL_GL_SwapWindow`](../../docs/core_catalog/bindings/ui.lm2#L15529):**
 
   ```lm2
   ui\window\sdl\GL_SwapWindow(input_window)
@@ -4863,20 +4863,20 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_video.c:5621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5621)
 
-  Source: [SDL_video.h:3453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3453) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447) · [SDL_video.h:3471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3471) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447)
+  Source: [SDL_video.h:3453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3453) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515) · [SDL_video.h:3471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3471) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a39e7e961937190).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_SwapWindow](https://wiki.libsdl.org/SDL3/SDL_GL_SwapWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`ui\window\SyncWindow`](../../docs/core_catalog/bindings/ui.lm2#L15524)
+- [`ui\window\SyncWindow`](../../docs/core_catalog/bindings/ui.lm2#L15592)
 
   Block until any pending window state is finalized.
 
   **Result:** true on success or false if the operation timed out before the
   window was in the requested state.
 
-  **Call shape [`SDL_SyncWindow`](../../docs/core_catalog/bindings/ui.lm2#L15524):**
+  **Call shape [`SDL_SyncWindow`](../../docs/core_catalog/bindings/ui.lm2#L15592):**
 
   ```lm2
   ui\window\sdl\SyncWindow(input_window)
@@ -4910,7 +4910,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_video.c:3595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-3595)
 
-  Source: [SDL_video.h:2362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2362) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447) · [SDL_video.h:2391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2391) · [LMX adapter: ui.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15447)
+  Source: [SDL_video.h:2362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2362) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515) · [SDL_video.h:2391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-2391) · [LMX adapter: ui.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ea0c17ac0015abe6).
 
@@ -4922,11 +4922,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
 No arguments. Resets attributes for newly created OpenGL contexts to their defaults.
 
-- [`ui\window\GL_ResetAttributes`](../../docs/core_catalog/bindings/ui.lm2#L15275)
+- [`ui\window\GL_ResetAttributes`](../../docs/core_catalog/bindings/ui.lm2#L15344)
 
   Reset all previously set OpenGL context attributes to their default values.
 
-  **Call shape [`SDL_GL_ResetAttributes`](../../docs/core_catalog/bindings/ui.lm2#L15275):**
+  **Call shape [`SDL_GL_ResetAttributes`](../../docs/core_catalog/bindings/ui.lm2#L15344):**
 
   ```lm2
   ui\window\sdl\GL_ResetAttributes()
@@ -4959,7 +4959,7 @@ No arguments. Resets attributes for newly created OpenGL contexts to their defau
 
   **C implementation:** [SDL_video.c:4965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4965)
 
-  Source: [SDL_video.h:3213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3213) · [LMX adapter: ui.lm2:15270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15270) · [SDL_video.h:3223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3223) · [LMX adapter: ui.lm2:15270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15270)
+  Source: [SDL_video.h:3213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3213) · [LMX adapter: ui.lm2:15339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15339) · [SDL_video.h:3223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3223) · [LMX adapter: ui.lm2:15339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15339)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c571ba5a39a02311).
 
@@ -4971,11 +4971,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 No arguments. Releases the OpenGL library loaded by SDL_GL_LoadLibrary.
 
-- [`ui\window\GL_UnloadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L15281)
+- [`ui\window\GL_UnloadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L15350)
 
   Unload the OpenGL library previously loaded by SDL_GL_LoadLibrary().
 
-  **Call shape [`SDL_GL_UnloadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L15281):**
+  **Call shape [`SDL_GL_UnloadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L15350):**
 
   ```lm2
   ui\window\sdl\GL_UnloadLibrary()
@@ -5007,7 +5007,7 @@ No arguments. Releases the OpenGL library loaded by SDL_GL_LoadLibrary.
 
   **C implementation:** [SDL_video.c:4804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4804)
 
-  Source: [SDL_video.h:3179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3179) · [LMX adapter: ui.lm2:15270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15270) · [SDL_video.h:3188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3188) · [LMX adapter: ui.lm2:15270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15270)
+  Source: [SDL_video.h:3179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3179) · [LMX adapter: ui.lm2:15339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15339) · [SDL_video.h:3188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_video.h&lang=en#line-3188) · [LMX adapter: ui.lm2:15339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-15339)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_55c7e2612ae9e3ce).
 

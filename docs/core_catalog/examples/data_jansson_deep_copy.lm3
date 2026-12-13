@@ -4,9 +4,10 @@ include: "../bindings/document.lm2"
 JanssonDeepCopy:
     return: int
     run:
-        []char: settingsJson := "{\"settings\":{\"retries\":3}}\0"
-        []char: settingsKey := "settings\0"
-        []char: retriesKey := "retries\0"
+        []char:
+            settingsJson := "{\"settings\":{\"retries\":3}}\0"
+            settingsKey := "settings\0"
+            retriesKey := "retries\0"
         @document\json\jansson\json_t: original := document\json\loads(@settingsJson[0], 0, 0)
         Standard\assert(original != 0)
         @document\json\jansson\json_t: copy := document\json\deep_copy(original)

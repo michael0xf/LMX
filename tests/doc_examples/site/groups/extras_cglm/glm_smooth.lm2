@@ -1,2 +1,1 @@
-float: t 0.5
-float: weight math\linear\cglm\smooth(t)
+float: t := 0.5, weight := math\linear\cglm\smooth(t)

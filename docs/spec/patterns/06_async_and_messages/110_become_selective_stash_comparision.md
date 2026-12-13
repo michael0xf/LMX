@@ -15,66 +15,66 @@
 ```lmx
 # Only queued work is deferred. Control, queries and replies keep their routes.
 SelectiveMessage:
-    int: requestId
-    int: value
-    int: mode
-    @: selfAddress
-    @: events
-    int: phase := 0
-    int: head := 0
-    int: count := 0
-    []int: ids := [0 0]
-    []int: values := [0 0]
+    int: requestId value mode
+    @: selfAddress events
+    int:
+        phase := 0
+        head := 0
+        count := 0
+    []int:
+        ids := [0 0]
+        values := [0 0]
     work:
-        if: node\int\phase = 2
+        if: node\[3]int\phase = 2
             events\rejected(requestId 2)
             return
-        if: node\int\phase = 1 && node\int\count = 0
+        if: node\[3]int\phase = 1 && node\[3]int\count = 0
             events\finished(requestId, value * 2)
             return
-        if: node\int\count = 2
+        if: node\[3]int\count = 2
             events\rejected(requestId 1)
             return
-        int: index := (node\int\head + node\int\count) % 2
+        int: index := (node\[3]int\head + node\[3]int\count) % 2
         node\[]int\ids[index] := requestId
         node\[]int\values[index] := value
-        node\int\count += 1
-        if: node\int\phase = 1
+        node\[3]int\count += 1
+        if: node\[3]int\phase = 1
             post:
                 ask:
                     selfAddress\pump()
     become:
-        if: node\int\phase = 2 || mode < 0 || mode > 1
+        if: node\[3]int\phase = 2 || mode < 0 || mode > 1
             return
-        node\int\phase := mode
-        if: node\int\phase = 1 && node\int\count > 0
+        node\[3]int\phase := mode
+        if: node\[3]int\phase = 1 && node\[3]int\count > 0
             post:
                 ask:
                     selfAddress\pump()
     pump:
-        if: node\int\phase != 1 || node\int\count = 0
+        if: node\[3]int\phase != 1 || node\[3]int\count = 0
             return
-        int: id := node\[]int\ids[node\int\head]
-        int: nextValue := node\[]int\values[node\int\head]
-        node\int\head := (node\int\head + 1) % 2
-        node\int\count -= 1
+        int:
+            id := node\[]int\ids[node\[3]int\head]
+            nextValue := node\[]int\values[node\[3]int\head]
+        node\[3]int\head := (node\[3]int\head + 1) % 2
+        node\[3]int\count -= 1
         events\finished(id, nextValue * 2)
-        if: node\int\count > 0
+        if: node\[3]int\count > 0
             post:
                 ask:
                     selfAddress\pump()
     reply:
         events\replySeen(requestId value)
     query:
-        events\status(node\int\phase node\int\count)
+        events\status(node\[3]int\phase node\[3]int\count)
     stop:
-        if: node\int\phase = 2
+        if: node\[3]int\phase = 2
             return
-        node\int\phase := 2
-        while: node\int\count > 0
-            int: id := node\[]int\ids[node\int\head]
-            node\int\head := (node\int\head + 1) % 2
-            node\int\count -= 1
+        node\[3]int\phase := 2
+        while: node\[3]int\count > 0
+            int: id := node\[]int\ids[node\[3]int\head]
+            node\[3]int\head := (node\[3]int\head + 1) % 2
+            node\[3]int\count -= 1
             events\rejected(id 2)
         events\stopped()
 ```
@@ -184,7 +184,7 @@ selective_loop(Observer, Phase, Queue) ->
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 1067 | 64 |
+| LMX | 1290 | 64 |
 | Go | 936 | 43 |
 | Erlang | 1120 | 36 |
 

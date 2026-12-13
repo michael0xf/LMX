@@ -3,8 +3,7 @@
 
 C99SignatureData_systems_lz4:
     d_62ec9c7af4d29c42992e:
-        @BridgeAbi\Pointer: arg_opaqueState
-        @BridgeAbi\Pointer: arg_address
+        @BridgeAbi\Pointer: arg_opaqueState arg_address
     d_f6066616f03ddffcdc8f:
         @BridgeAbi\Pointer: arg_opaqueState
         size_t: arg_size

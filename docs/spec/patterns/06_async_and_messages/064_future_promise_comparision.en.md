@@ -14,12 +14,12 @@ Errors, cancellation, lifetime, removal of lost clients, and distributed deliver
 
 ```lmx
 FutureMessage:
-    int: requestId
-    int: next
-    int: ready := 0
-    int: value := 0
-    @: waiters
-    @: replies
+    int:
+        requestId
+        next
+        ready := 0
+        value := 0
+    @: waiters replies
     reply:
         replies\send(requestId node\int\value)
     get:
@@ -86,7 +86,7 @@ LMX/Erlang retain waiters at the owner. In Go, close(done) both publishes the va
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 267 | 21 |
+| LMX | 277 | 21 |
 | Go | 256 | 7 |
 | Erlang | 292 | 11 |
 

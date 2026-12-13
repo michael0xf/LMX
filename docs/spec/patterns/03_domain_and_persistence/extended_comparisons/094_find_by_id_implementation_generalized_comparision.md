@@ -14,8 +14,7 @@
 
 ```lmx
 FxFindFirst:
-    @: items
-    @: accepts
+    @: items accepts
     return: @
     findFirst:
         throws: copy(@FxThrows\predicate)
@@ -27,8 +26,9 @@ FxFindFirst:
         @: heldAccepts := accepts
         int: i := 0
         while: i < count
-            @: value := FxSeqRead\read(heldItems i)
-            @: accepted := FxApply\apply(heldAccepts, FxOne\make(value))
+            @:
+                value := FxSeqRead\read(heldItems i)
+                accepted := FxApply\apply(heldAccepts, FxOne\make(value))
             if: FxSeqPredicate\truth(accepted) != 0
                 return: FxSome\some(value := value)
             i += 1
@@ -37,7 +37,7 @@ FxFindFirst:
 
 [Исходник](source/lmx/094_find_by_id_implementation_generalized.lm3)
 
-Точные общие определения FxFindFirst из текущего ядра. Общий договор сохраняет явно указанные типы, контекст вызова и отказы.
+Точные общие определения FxFindFirst из текущего ядра. Общий договор сохраняет явно указанные типы, контекст вызова и отказы. Копия обновляется из единственного исходника; runtime LMX — NOT_RUN.
 
 ## Python
 
@@ -77,7 +77,7 @@ public static class FirstMatch {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 392 |
+| LMX | 400 |
 | Python | 153 |
 | C# | 336 |
 

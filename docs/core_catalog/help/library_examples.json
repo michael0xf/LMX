@@ -13,10 +13,11 @@
       "HasRequiredJansson:",
       "    return: int",
       "    run:",
-      "        int: major := 2",
-      "        int: minor := 15",
-      "        int: patch := 1",
-      "        int: order := document\\json\\jansson\\jansson_version_cmp(major minor patch)",
+      "        int:",
+      "            major := 2",
+      "            minor := 15",
+      "            patch := 1",
+      "            order := document\\json\\jansson\\jansson_version_cmp(major minor patch)",
       "        return: order >= 0"
     ]
   },
@@ -182,8 +183,7 @@
       "NormalMidpoint:",
       "    return: double",
       "    run:",
-      "        double: offset := 0.0",
-      "        double: errorFunction := math\\cephes\\erf(offset)",
+      "        double: offset := 0.0, errorFunction := math\\cephes\\erf(offset)",
       "        return: (errorFunction + 1.0) / 2.0"
     ]
   },
@@ -207,8 +207,7 @@
       "    @math\\fit\\cmpfit\\mp_result: report",
       "    return: int",
       "    run:",
-      "        int: samples := 1",
-      "        int: parameterCount := 1",
+      "        int: samples := 1, parameterCount := 1",
       "        return: math\\fit\\cmpfit\\mpfit(residual samples parameterCount parameters limits options userData report)"
     ]
   },
@@ -226,11 +225,12 @@
       "WeightedValue:",
       "    return: double",
       "    run:",
-      "        double: point := 3.0",
-      "        double: centre := 1.0",
-      "        double: unused2 := 0.0",
-      "        double: unused3 := 0.0",
-      "        double: unused4 := 0.0",
+      "        double:",
+      "            point := 3.0",
+      "            centre := 1.0",
+      "            unused2 := 0.0",
+      "            unused3 := 0.0",
+      "            unused4 := 0.0",
       "        int: rule := 0",
       "        double: weight := math\\integrate\\cquadpack\\lmx_quadpack_dqwgtc(point centre unused2 unused3 unused4 rule)",
       "        return: weight * 8.0"
@@ -269,8 +269,7 @@
       "SavedFlag:",
       "    return: uint32_t",
       "    run:",
-      "        uint32_t: status := 5",
-      "        uint32_t: mask := 1",
+      "        uint32_t: status := 5, mask := 1",
       "        return: number\\decimal\\decnumber\\decContextTestSavedStatus(status mask)"
     ]
   },
@@ -288,8 +287,9 @@
       "PaddingForTransform:",
       "    return: int",
       "    run:",
-      "        int: samples := 17",
-      "        int: length := math\\transform\\kissfft\\kiss_fft_next_fast_size(samples)",
+      "        int:",
+      "            samples := 17",
+      "            length := math\\transform\\kissfft\\kiss_fft_next_fast_size(samples)",
       "        return: length - samples"
     ]
   },
@@ -307,8 +307,7 @@
       "UpperHalf:",
       "    return: double",
       "    run:",
-      "        double: offset := 0.0",
-      "        double: tail := seq\\klib\\kf_erfc(offset)",
+      "        double: offset := 0.0, tail := seq\\klib\\kf_erfc(offset)",
       "        return: tail / 2.0"
     ]
   },
@@ -454,8 +453,9 @@
       "GridPoints:",
       "    return: int",
       "    run:",
-      "        int: level := 3",
-      "        int: nodes := math\\integrate\\sparse_grid_hw\\lmx_sparse_cce_order(level)",
+      "        int:",
+      "            level := 3",
+      "            nodes := math\\integrate\\sparse_grid_hw\\lmx_sparse_cce_order(level)",
       "        return: nodes * nodes"
     ]
   },
@@ -491,9 +491,10 @@
       "PositiveRemainder:",
       "    return: int",
       "    run:",
-      "        int: dividend := -7",
-      "        int: divisor := 3",
-      "        int: quotient := image\\stb\\stb_div_eucl(dividend divisor)",
+      "        int:",
+      "            dividend := -7",
+      "            divisor := 3",
+      "            quotient := image\\stb\\stb_div_eucl(dividend divisor)",
       "        return: dividend - quotient * divisor"
     ]
   },
@@ -567,8 +568,7 @@
       "ScalePositions:",
       "    return: int",
       "    run:",
-      "        int: samples := 8",
-      "        int: scales := math\\transform\\wavelib\\getCWTScaleLength(samples)",
+      "        int: samples := 8, scales := math\\transform\\wavelib\\getCWTScaleLength(samples)",
       "        return: scales * samples"
     ]
   },
@@ -678,12 +678,10 @@
     ],
     "code": [
       "UnpackLetters:",
-      "    @: block",
-      "    @: letters",
+      "    @: block letters",
       "    return: int",
       "    run:",
-      "        int: packedBytes := 8",
-      "        int: capacity := 3",
+      "        int: packedBytes := 8, capacity := 3",
       "        return: image\\cute_png\\cp_inflate(block packedBytes letters capacity)"
     ]
   },
@@ -941,8 +939,7 @@
       "    @control\\pid\\PIDController: controller",
       "    return: float",
       "    run:",
-      "        float: desired := 3.0",
-      "        float: actual := 1.0",
+      "        float: desired := 3.0, actual := 1.0",
       "        return: control\\pid\\PIDController_Update(controller desired actual)"
     ]
   },
@@ -1230,8 +1227,7 @@
       "AnimatedPosition:",
       "    return: float",
       "    run:",
-      "        float: time := 0.5",
-      "        float: progress := math\\linear\\cglm\\glmc_ease_quad_in(time)",
+      "        float: time := 0.5, progress := math\\linear\\cglm\\glmc_ease_quad_in(time)",
       "        return: progress * 100.0"
     ]
   },
@@ -1327,8 +1323,9 @@
       "    @int: directoryLength",
       "    return: int",
       "    run:",
-      "        int: capacity := 0",
-      "        int: length := os\\path\\whereami\\wai_getExecutablePath(destination capacity directoryLength)",
+      "        int:",
+      "            capacity := 0",
+      "            length := os\\path\\whereami\\wai_getExecutablePath(destination capacity directoryLength)",
       "        if: length < 0",
       "            return: length",
       "        return: length + 1"
@@ -1366,19 +1363,14 @@
     "code": [
       "SamePlace:",
       "    const: @geo\\geodesic\\struct_geod_geodesic: earth",
-      "    @double: distance",
-      "    @double: azimuthA",
-      "    @double: azimuthB",
-      "    @double: reducedLength",
-      "    @double: scaleA",
-      "    @double: scaleB",
-      "    @double: area",
+      "    @double: distance azimuthA azimuthB reducedLength scaleA scaleB area",
       "    return: geo\\geodesic\\double_GEOD_DLL",
       "    run:",
-      "        double: latA := 0.0",
-      "        double: lonA := 0.0",
-      "        double: latB := 0.0",
-      "        double: lonB := 0.0",
+      "        double:",
+      "            latA := 0.0",
+      "            lonA := 0.0",
+      "            latB := 0.0",
+      "            lonB := 0.0",
       "        return: geo\\geodesic\\geod_geninverse(earth latA lonA latB lonB distance azimuthA azimuthB reducedLength scaleA scaleB area)"
     ]
   },
@@ -1546,8 +1538,7 @@
       "    @image\\msf_gif\\MsfGifState: encoder",
       "    return: int",
       "    run:",
-      "        int: width := 16",
-      "        int: height := 16",
+      "        int: width := 16, height := 16",
       "        return: image\\msf_gif\\msf_gif_begin(encoder width height)"
     ]
   },
@@ -1603,8 +1594,7 @@
       "    image\\olive\\Olivec_Canvas: canvas",
       "    return: native_bool",
       "    run:",
-      "        int: column := 1",
-      "        int: row := 2",
+      "        int: column := 1, row := 2",
       "        return: image\\olive\\olivec_in_bounds(canvas column row)"
     ]
   },
@@ -1624,8 +1614,7 @@
       "    @image\\qoi\\qoi_desc: descriptor",
       "    return: @",
       "    run:",
-      "        int: size := 22",
-      "        int: channels := 4",
+      "        int: size := 22, channels := 4",
       "        return: image\\qoi\\qoi_decode(data size descriptor channels)"
     ]
   },
@@ -1660,8 +1649,7 @@
       "ReadJpegHeader:",
       "    @image\\tjpgdec\\JDEC: decoder",
       "    image\\tjpgdec\\jd_prepare_infunc_callback: readBytes",
-      "    @: pool",
-      "    @: source",
+      "    @: pool source",
       "    return: image\\tjpgdec\\JRESULT",
       "    run:",
       "        size_t: capacity := 4096",
@@ -1681,8 +1669,7 @@
     "code": [
       "TryPng:",
       "    const: @uint8_t: signature",
-      "    @uint32_t: width",
-      "    @uint32_t: height",
+      "    @uint32_t: width height",
       "    return: @uint8_t",
       "    run:",
       "        uint32_t: size := 8",
@@ -1955,9 +1942,10 @@
       "    const: @char: filename",
       "    return: image\\jo_gif\\jo_gif_t",
       "    run:",
-      "        short: width := 16",
-      "        short: height := 16",
-      "        short: repeat := 0",
+      "        short:",
+      "            width := 16",
+      "            height := 16",
+      "            repeat := 0",
       "        int: colors := 32",
       "        return: image\\jo_gif\\jo_gif_start(filename width height repeat colors)"
     ]
@@ -1976,9 +1964,7 @@
       "CheckAudioHeader:",
       "    const: @: data",
       "    @@short: samples",
-      "    @int: sampleCount",
-      "    @int: rate",
-      "    @int: channels",
+      "    @int: sampleCount rate channels",
       "    return: native_bool",
       "    run:",
       "        int: length := 8",
@@ -2000,9 +1986,10 @@
       "    @FILE: file",
       "    const: @uchar: pixels",
       "    run:",
-      "        int: width := 16",
-      "        int: height := 16",
-      "        int: fps := 30",
+      "        int:",
+      "            width := 16",
+      "            height := 16",
+      "            fps := 30",
       "        video\\jo_mpeg\\jo_write_mpeg(file pixels width height fps)"
     ]
   },
@@ -2038,8 +2025,7 @@
       "UnchangedSample:",
       "    return: float",
       "    run:",
-      "        float: decibels := 0.0",
-      "        float: gain := audio\\miniaudio\\ma_volume_db_to_linear(decibels)",
+      "        float: decibels := 0.0, gain := audio\\miniaudio\\ma_volume_db_to_linear(decibels)",
       "        return: gain * 0.25"
     ]
   },
@@ -2056,8 +2042,7 @@
     "code": [
       "OddFrameWidth:",
       "    const: @video\\minih264\\H264E_create_param_t: options",
-      "    @int: stateSize",
-      "    @int: scratchSize",
+      "    @int: stateSize scratchSize",
       "    return: int",
       "    run:",
       "        return: video\\minih264\\H264E_sizeof(options stateSize scratchSize)"
@@ -2134,8 +2119,7 @@
       "PredictionLoss:",
       "    return: double",
       "    run:",
-      "        double: prediction := 3.0",
-      "        double: target := 1.0",
+      "        double: prediction := 3.0, target := 1.0",
       "        return: ml\\afan_neural_network\\compute_error(prediction target)"
     ]
   },
@@ -2229,8 +2213,7 @@
       "    @image\\libnsbmp\\ico_collection: icons",
       "    return: @image\\libnsbmp\\bmp_image",
       "    run:",
-      "        uint16_t: width := 32",
-      "        uint16_t: height := 32",
+      "        uint16_t: width := 32, height := 32",
       "        return: image\\libnsbmp\\ico_find(icons width height)"
     ]
   },
@@ -2292,8 +2275,7 @@
       "    return: image\\svg\\libsvgtiny\\svgtiny_code",
       "    run:",
       "        size_t: length := 108",
-      "        int: width := 16",
-      "        int: height := 8",
+      "        int: width := 16, height := 8",
       "        return: image\\svg\\libsvgtiny\\svgtiny_parse(diagram svg length url width height)"
     ]
   },
@@ -2573,8 +2555,9 @@
       "PaddingToPowerOfTwo:",
       "    return: int",
       "    run:",
-      "        int: samples := 17",
-      "        int: length := math\\transform\\pffft\\pffft_next_power_of_two(samples)",
+      "        int:",
+      "            samples := 17",
+      "            length := math\\transform\\pffft\\pffft_next_power_of_two(samples)",
       "        return: length - samples"
     ]
   },
@@ -2683,8 +2666,7 @@
       "SquarePerimeter:",
       "    return: double",
       "    run:",
-      "        double: area := 81.0",
-      "        double: side := math\\sdl\\sqrt(area)",
+      "        double: area := 81.0, side := math\\sdl\\sqrt(area)",
       "        return: side * 4.0"
     ]
   },
@@ -2738,8 +2720,7 @@
     "code": [
       "ExponentialDecay:",
       "    @math\\ode\\liblsoda\\struct_lsoda_context_t: solver",
-      "    @double: value",
-      "    @double: time",
+      "    @double: value time",
       "    return: int",
       "    run:",
       "        double: finish := 1.0",
@@ -3111,8 +3092,7 @@
       "BlockWithHeader:",
       "    return: int",
       "    run:",
-      "        int: sourceBytes := 10",
-      "        int: capacity := archive\\lz4\\compressBound(sourceBytes)",
+      "        int: sourceBytes := 10, capacity := archive\\lz4\\compressBound(sourceBytes)",
       "        if: capacity = 0",
       "            return: 0",
       "        return: capacity + 4"
@@ -3467,8 +3447,9 @@
       "    const: @char: second",
       "    return: int",
       "    run:",
-      "        int: mode := 2",
-      "        int: order := archive\\minizip\\unzStringFileNameCompare(first second mode)",
+      "        int:",
+      "            mode := 2",
+      "            order := archive\\minizip\\unzStringFileNameCompare(first second mode)",
       "        return: order = 0"
     ]
   },

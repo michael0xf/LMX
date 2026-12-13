@@ -16,8 +16,7 @@ C99SignatureData_archives_mpack:
         @BridgeAbi\Pointer: arg_tree
         @BridgeAbi\NativeValue: arg_error
     d_67d80d24c202e3e010ec:
-        @BridgeAbi\Pointer: arg_writer
-        @BridgeAbi\Pointer: arg_buffer
+        @BridgeAbi\Pointer: arg_writer arg_buffer
         size_t: arg_count
     d_692dd63fcb3b62a6b663:
         @BridgeAbi\Pointer: arg_writer
@@ -25,13 +24,11 @@ C99SignatureData_archives_mpack:
         @BridgeAbi\Pointer: arg_writer
         @BridgeAbi\NativeValue: arg_error
     d_bfe6f42d882c319186e1:
-        @BridgeAbi\Pointer: arg_tree
-        @BridgeAbi\Pointer: arg_buffer
+        @BridgeAbi\Pointer: arg_tree arg_buffer
         size_t: arg_count
         return: size_t
     d_c1bba874a9f790aaafbb:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_context arg_data
         size_t: arg_count
     d_d81851543a5c12a966f2:
         @BridgeAbi\Pointer: arg_reader
@@ -43,8 +40,7 @@ C99SignatureData_archives_mpack:
         u64: arg_value
         return: @BridgeAbi\NativeValue
     d_f749e138013692fe9105:
-        @BridgeAbi\Pointer: arg_reader
-        @BridgeAbi\Pointer: arg_buffer
+        @BridgeAbi\Pointer: arg_reader arg_buffer
         size_t: arg_count
         return: size_t
 

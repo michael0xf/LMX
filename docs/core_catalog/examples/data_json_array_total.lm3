@@ -4,8 +4,9 @@ include: "../bindings/document.lm2"
 JsonArrayTotal:
     return: int
     run:
-        []char: pricesJson := "{\"prices\":[12,18,7]}\0"
-        []char: pricesKey := "prices\0"
+        []char:
+            pricesJson := "{\"prices\":[12,18,7]}\0"
+            pricesKey := "prices\0"
         @document\json\cjson\cJSON: root := document\json\Parse(@pricesJson[0])
         Standard\assert(root != 0)
         @document\json\cjson\cJSON: prices := document\json\GetObjectItemCaseSensitive(root, @pricesKey[0])

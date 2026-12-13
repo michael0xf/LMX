@@ -15,13 +15,14 @@ Settings:
     int: value := 0
     return: @
     get:
-        return: Settings
+        return: @Settings
 
 Demo:
     return: int
     run:
-        @: first := Settings\get()
-        @: second := Settings\get()
+        @:
+            first := Settings\get()
+            second := Settings\get()
         first\int\value := 7
         return: second\int\value
 ```
@@ -204,14 +205,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 141 | 226 | 13 | 1.00× |
-| Python | 127 | 179 | 13 | 0.90× |
-| Java | 213 | 335 | 18 | 1.51× |
-| C++ | 155 | 215 | 16 | 1.10× |
-| C# | 224 | 349 | 18 | 1.59× |
-| TypeScript | 181 | 245 | 16 | 1.28× |
-| Go | 164 | 227 | 18 | 1.16× |
-| Rust | 274 | 351 | 20 | 1.94× |
+| LMX | 154 | 257 | 14 | 1.00× |
+| Python | 127 | 179 | 13 | 0.82× |
+| Java | 213 | 335 | 18 | 1.38× |
+| C++ | 155 | 215 | 16 | 1.01× |
+| C# | 224 | 349 | 18 | 1.45× |
+| TypeScript | 181 | 245 | 16 | 1.18× |
+| Go | 164 | 227 | 18 | 1.06× |
+| Rust | 274 | 351 | 20 | 1.78× |
 
 Общая таблица этой пятёрки доступна в [Excel](LMX_Comparison_19-23.xlsx) и [PDF](LMX_Comparison_19-23.pdf).
 

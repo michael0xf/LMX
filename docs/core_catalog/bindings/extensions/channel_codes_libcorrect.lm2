@@ -8,4 +8,4 @@ CorrectNative:
             return: c.correct_rs_primitive_polynomial_8_4_3_2_0
     ---
     correct_rs_primitive_polynomial_8_4_3_2_0CallSignature :: correct_rs_primitive_polynomial_8_4_3_2_0Call
-    @correct_rs_primitive_polynomial_8_4_3_2_0CallSignature: correct_rs_primitive_polynomial_8_4_3_2_0 correct_rs_primitive_polynomial_8_4_3_2_0Call\run
+    @correct_rs_primitive_polynomial_8_4_3_2_0CallSignature: correct_rs_primitive_polynomial_8_4_3_2_0 := correct_rs_primitive_polynomial_8_4_3_2_0Call\run

@@ -24,7 +24,7 @@ class WorkedExamplesTests(unittest.TestCase):
                     "c99": "docs/core_catalog/examples/sample.c", "lmx": "docs/core_catalog/examples/sample.lm3",
                     "build": {}, "stdout": ""}
         (self.project / self.row["c99"]).write_text("#include <assert.h>\nint main(void) { assert(1+2==3); return 0; }\n")
-        (self.project / self.row["lmx"]).write_text("int: result sample\\sum(1 2)\n")
+        (self.project / self.row["lmx"]).write_text("int: result := sample\\sum(1 2)\n")
         self.records = {"capi_sample": {"available": True, "component": "test:library", "binding_path": "sample\\sum"}}
         self.save()
 
@@ -34,11 +34,11 @@ class WorkedExamplesTests(unittest.TestCase):
     def test_both_editions_read_the_standalone_bytes_and_end_with_two_viewer_links(self):
         snapshots = {}
         example, = load_examples(self.catalog, self.records, snapshots)
-        self.assertEqual(snapshots[self.project / self.row["lmx"]], b"int: result sample\\sum(1 2)\n")
+        self.assertEqual(snapshots[self.project / self.row["lmx"]], b"int: result := sample\\sum(1 2)\n")
         for lang in ("ru", "en"):
             for document in ("docs/core_catalog/bindings/help/test_library.md", "html/operators/test.en.md"):
                 lines = render_example(example, lang, document)
-                self.assertIn("int: result sample\\sum(1 2)", lines)
+                self.assertIn("int: result := sample\\sum(1 2)", lines)
                 footer = lines[-2]
                 urls = re.findall(r"\]\(([^)]+)\)", footer)
                 self.assertEqual(len(urls), 2)
@@ -49,13 +49,13 @@ class WorkedExamplesTests(unittest.TestCase):
                     self.assertEqual(parsed.fragment, "line-1")
 
     def test_changed_standalone_code_cannot_keep_an_obsolete_method_association(self):
-        (self.project / self.row["lmx"]).write_text("int: result different\\operation(1 2)\n")
+        (self.project / self.row["lmx"]).write_text("int: result := different\\operation(1 2)\n")
         with self.assertRaisesRegex(ValueError, "does not call"):
             load_examples(self.catalog, self.records)
 
     def test_l3_rejects_a_foreign_door_but_allows_its_name_in_text(self):
         path = self.project / self.row["lmx"]
-        path.write_text('[]char: label "c.name"\nint: result sample\\sum(1 2)\n')
+        path.write_text('[]char: label := "c.name"\nint: result := sample\\sum(1 2)\n')
         self.assertEqual(len(load_examples(self.catalog, self.records)), 1)
         with path.open("a") as stream:
             stream.write("c.puts(label)\n")
@@ -68,7 +68,7 @@ class WorkedExamplesTests(unittest.TestCase):
         extension.write_text("SampleNative:\n    callback:\n        return: c.sample_callback\n")
         (self.project / self.row["lmx"]).write_text(
             'include: "../bindings/extensions/sample.lm2"\n'
-            'int: result sample\\sum(1 2)\n'
+            'int: result := sample\\sum(1 2)\n'
             'SampleNative\\callback()\n')
         self.row["methods"] = ["capi_callback"]
         self.records["capi_callback"] = {"available": True, "component": "test:library",

@@ -1,2 +1,1 @@
-int: status document\netcdf\pnetcdf\ncmpi_sync_numrecs(ncid)
-int: succeeded status = 0
+int: status := document\netcdf\pnetcdf\ncmpi_sync_numrecs(ncid), succeeded := status = 0

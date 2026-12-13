@@ -38,19 +38,19 @@ Local path compression and merging themselves form one shared mutable body. The 
 ```lmx
 DsuState:
     int: n := 0
-    @: pairs := 0
-    @: parent := 0
-    @: size := 0
-    @: labels := 0
+    @:
+        pairs := 0
+        parent := 0
+        size := 0
+        labels := 0
 
 UnionFind:
     int: n
-    @: pairs
-    @: traverse
+    @: pairs traverse
     return: @
     run:
         throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) copy(@FxApply\apply\throws)
-        @: state := (int: n := 0; @: pairs := 0; @: parent := 0; @: size := 0; @: labels := 0)
+        @: state := (merge(@DsuState, ()))
         state\int\n := n
         state\@\pairs := pairs
         state\@\parent := FxSeqAllocate\make([]int, n)
@@ -86,8 +86,7 @@ DsuJoin:
     return: int
     run:
         throws: copy(@DsuRoot\run\throws)
-        int: a := DsuRoot\run(state, pair[0])
-        int: b := DsuRoot\run(state, pair[1])
+        int: a := DsuRoot\run(state, pair[0]), b := DsuRoot\run(state, pair[1])
         if: a = b
             return: count
         if: state\@\size[a] < state\@\size[b]
@@ -117,16 +116,15 @@ DsuProcedural:
     run:
         throws: copy(@DsuInitialize\run\throws) copy(@DsuJoin\run\throws) copy(@DsuEmit\run\throws)
         int: vertex := 0
-        while: vertex < state\n
+        while: vertex < state\int\n
             DsuInitialize\run(state vertex)
             vertex += 1
-        int: count := state\n
-        int: i := 0
-        while: i < length(state\pairs)
-            count := DsuJoin\run(state, count, state\pairs[i])
+        int: count := state\int\n, i := 0
+        while: i < length(state\@\pairs)
+            count := DsuJoin\run(state, count, state\@\pairs[i])
             i += 1
         vertex := 0
-        while: vertex < state\n
+        while: vertex < state\int\n
             DsuEmit\run(state vertex)
             vertex += 1
         return: count
@@ -142,9 +140,9 @@ DsuFunctional:
     return: int
     run:
         throws: copy(@range\throws) copy(@map\throws) copy(@foldl\throws) copy(@partial\throws)
-        @: vertices := range(0 state\n)
+        @: vertices := range(0 state\int\n)
         map(vertices, partial(@DsuInitialize\run, (state)))
-        int: count := \foldl(state\pairs, (state\n record), partial(@DsuJoin\run, (state)))
+        int: count := \foldl(state\@\pairs, (state\int\n record), partial(@DsuJoin\run, (state)))
         map(vertices, partial(@DsuEmit\run, (state)))
         return: count
 ```
@@ -231,8 +229,8 @@ All fixed cases for this task from [cases.json](tests/cases.json) are shown belo
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 1719 | 91 |
-| LMX — functional | 1674 | 82 |
+| LMX — procedural | 1761 | 89 |
+| LMX — functional | 1711 | 81 |
 | C++ | <span style="color:#176233"><u>578</u></span> | 23 |
 | Java | 608 | 28 |
 

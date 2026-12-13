@@ -3,23 +3,15 @@
 
 C99SignatureData_geospatial_rtree:
     d_018524fd0900ddabadf3:
-        @BridgeAbi\Pointer: arg_item
-        @BridgeAbi\Pointer: arg_into
-        @BridgeAbi\Pointer: arg_udata
+        @BridgeAbi\Pointer: arg_item arg_into arg_udata
         return: _Bool
     d_021f7d00cedb3708ed20:
-        @BridgeAbi\Pointer: arg_min
-        @BridgeAbi\Pointer: arg_max
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_udata
+        @BridgeAbi\Pointer: arg_min arg_max arg_data arg_udata
         return: _Bool
     d_65108abf88c8ee8cd2f0:
-        @BridgeAbi\Pointer: arg_item
-        @BridgeAbi\Pointer: arg_udata
+        @BridgeAbi\Pointer: arg_item arg_udata
     d_a33b5022e89f40b7f5d1:
-        @BridgeAbi\Pointer: arg_a
-        @BridgeAbi\Pointer: arg_b
-        @BridgeAbi\Pointer: arg_udata
+        @BridgeAbi\Pointer: arg_a arg_b arg_udata
         return: int
     d_f3f4fbbb42c4b09a2d0d:
         size_t: arg_arg1

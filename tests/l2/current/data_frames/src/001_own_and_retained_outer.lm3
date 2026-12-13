@@ -14,8 +14,7 @@ Scope:
     end: Deep
     Main:
         x := 9
-        int: ownRead := C()
-        int: outerRead := Deep\read()
+        int: ownRead := C(), outerRead := Deep\read()
         return: ownRead * 10 + outerRead
     WriteMain:
         x := 9

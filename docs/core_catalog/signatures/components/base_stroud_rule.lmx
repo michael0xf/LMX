@@ -3,21 +3,17 @@
 
 C99SignatureData_base_stroud_rule:
     d_06365cec25e9bfce80a3:
-        int: arg_dim_num
-        int: arg_base
+        int: arg_dim_num arg_base
         @BridgeAbi\NativeArray: arg_a
         @BridgeAbi\Pointer: arg_more
     d_06c8d4920208a83cf708:
         @BridgeAbi\Callback: arg_func
-        double: arg_a
-        double: arg_b
-        @BridgeAbi\Callback: arg_fup
-        @BridgeAbi\Callback: arg_flo
+        double: arg_a arg_b
+        @BridgeAbi\Callback: arg_fup arg_flo
         return: double
     d_08c0dd88a5a6449325c0:
         @BridgeAbi\Callback: arg_func
-        double: arg_r1
-        double: arg_r2
+        double: arg_r1 arg_r2
         return: double
     d_09db3ae0b85d7642f17d:
         int: arg_n
@@ -26,8 +22,7 @@ C99SignatureData_base_stroud_rule:
         return: double
     d_0ba12a1e02bad09e96d5:
         int: arg_dim_num
-        double: arg_r
-        double: arg_h
+        double: arg_r arg_h
         return: double
     d_1182a0cb225447e1022a:
         int: arg_n
@@ -35,37 +30,27 @@ C99SignatureData_base_stroud_rule:
         @BridgeAbi\NativeArray: arg_expon
         return: double
     d_12510c2ea2279663567e:
-        @BridgeAbi\Pointer: arg_x
-        @BridgeAbi\Pointer: arg_y
+        @BridgeAbi\Pointer: arg_x arg_y
     d_12add1879cb37897435a:
         @BridgeAbi\Callback: arg_func
         int: arg_n
         @BridgeAbi\NativeArray: arg_center
-        double: arg_r1
-        double: arg_r2
+        double: arg_r1 arg_r2
         return: double
     d_1355b98589c25211b39a:
-        int: arg_dim_num
-        int: arg_point_num
-        @BridgeAbi\NativeArray: arg_x
-        @BridgeAbi\NativeArray: arg_expon
+        int: arg_dim_num arg_point_num
+        @BridgeAbi\NativeArray: arg_x arg_expon
         return: @BridgeAbi\Pointer
     d_13673031d7e18695f9fc:
-        int: arg_rule
-        int: arg_order
-        @BridgeAbi\NativeArray: arg_xtab
-        @BridgeAbi\NativeArray: arg_ytab
-        @BridgeAbi\NativeArray: arg_ztab
-        @BridgeAbi\NativeArray: arg_weight
+        int: arg_rule arg_order
+        @BridgeAbi\NativeArray: arg_xtab arg_ytab arg_ztab arg_weight
     d_13964042964fd5797532:
         @BridgeAbi\Callback: arg_func
         int: arg_n
-        double: arg_r1
-        double: arg_r2
+        double: arg_r1 arg_r2
         return: double
     d_1c1e766ceee14de523a7:
-        double: arg_r
-        double: arg_h
+        double: arg_r arg_h
         return: double
     d_1d3bc07db8b7bc33d1a0:
         int: arg_expon
@@ -76,10 +61,8 @@ C99SignatureData_base_stroud_rule:
         double: arg_r
         return: double
     d_215b718baa39d9ce1213:
-        int: arg_n
-        int: arg_o
-        @BridgeAbi\NativeArray: arg_x
-        @BridgeAbi\NativeArray: arg_w
+        int: arg_n arg_o
+        @BridgeAbi\NativeArray: arg_x arg_w
     d_29b431e20a40cffd12af:
         @BridgeAbi\Callback: arg_func
         int: arg_n
@@ -97,21 +80,15 @@ C99SignatureData_base_stroud_rule:
         int: arg_order
         return: double
     d_2dc7c555eba265841c18:
-        double: arg_radius1
-        double: arg_radius2
+        double: arg_radius1 arg_radius2
         return: double
     d_300cf2c4a67dd11f5488:
-        double: arg_a
-        double: arg_b
-        double: arg_c
-        double: arg_d
+        double: arg_a arg_b arg_c arg_d
         int: arg_order
-        @BridgeAbi\NativeArray: arg_x
-        @BridgeAbi\NativeArray: arg_w
+        @BridgeAbi\NativeArray: arg_x arg_w
     d_310fe380a5c78e3ada7a:
         int: arg_n
-        @BridgeAbi\NativeArray: arg_x
-        @BridgeAbi\NativeArray: arg_y
+        @BridgeAbi\NativeArray: arg_x arg_y
         return: double
     d_38afc3e109e662f26c4c:
         int: arg_n
@@ -119,60 +96,39 @@ C99SignatureData_base_stroud_rule:
         return: double
     d_3e0043072662b1933c4c:
         @BridgeAbi\Callback: arg_func
-        double: arg_a
-        double: arg_b
-        @BridgeAbi\Callback: arg_fup1
-        @BridgeAbi\Callback: arg_flo1
-        @BridgeAbi\Callback: arg_fup2
-        @BridgeAbi\Callback: arg_flo2
+        double: arg_a arg_b
+        @BridgeAbi\Callback: arg_fup1 arg_flo1 arg_fup2 arg_flo2
         return: double
     d_403e48a3b8298a137349:
-        int: arg_rule
-        int: arg_nr
-        int: arg_nt
-        int: arg_nc
-        @BridgeAbi\NativeArray: arg_ra
-        @BridgeAbi\NativeArray: arg_rw
-        @BridgeAbi\NativeArray: arg_ta
-        @BridgeAbi\NativeArray: arg_tw
+        int: arg_rule arg_nr arg_nt arg_nc
+        @BridgeAbi\NativeArray: arg_ra arg_rw arg_ta arg_tw
         @BridgeAbi\Pointer: arg_cw
     d_4237f05f87195a704204:
         @BridgeAbi\Callback: arg_func
-        @BridgeAbi\NativeArray: arg_a
-        @BridgeAbi\NativeArray: arg_b
+        @BridgeAbi\NativeArray: arg_a arg_b
         return: double
     d_4760c8ded95f9f17e354:
-        @BridgeAbi\NativeArray: arg_x
-        @BridgeAbi\NativeArray: arg_y
-        @BridgeAbi\NativeArray: arg_z
+        @BridgeAbi\NativeArray: arg_x arg_y arg_z
         return: double
     d_4a43db197cacab3a9af1:
         int: arg_n
         @BridgeAbi\NativeArray: arg_a
     d_4d0560ff2de76b48cb2f:
-        double: arg_r1
-        double: arg_r2
-        double: arg_r3
+        double: arg_r1 arg_r2 arg_r3
         return: double
     d_4f4e7f0d95b63ee93bb9:
         int: arg_n
         @BridgeAbi\NativeArray: arg_a
-        @BridgeAbi\Pointer: arg_more
-        @BridgeAbi\Pointer: arg_ncard
-        @BridgeAbi\Pointer: arg_iadd
+        @BridgeAbi\Pointer: arg_more arg_ncard arg_iadd
     d_55368ce025f9acddc637:
         int: arg_order
-        @BridgeAbi\NativeArray: arg_xtab
-        @BridgeAbi\NativeArray: arg_weight
+        @BridgeAbi\NativeArray: arg_xtab arg_weight
     d_5565f2468d2fa203290f:
         @BridgeAbi\Callback: arg_func
-        double: arg_a
-        double: arg_b
+        double: arg_a arg_b
         return: double
     d_58713e84ef9fc21f1f5f:
-        @BridgeAbi\Pointer: arg_n_data
-        @BridgeAbi\Pointer: arg_n
-        @BridgeAbi\Pointer: arg_area
+        @BridgeAbi\Pointer: arg_n_data arg_n arg_area
     d_58c2341ff847121ce910:
         int: arg_n
         @BridgeAbi\NativeArray: arg_expon
@@ -184,13 +140,9 @@ C99SignatureData_base_stroud_rule:
         return: double
     d_5910efbedd524a11508f:
         @BridgeAbi\Callback: arg_func
-        @BridgeAbi\NativeArray: arg_xval
-        @BridgeAbi\NativeArray: arg_yval
-        @BridgeAbi\NativeArray: arg_nsub
+        @BridgeAbi\NativeArray: arg_xval arg_yval arg_nsub
         int: arg_order
-        @BridgeAbi\NativeArray: arg_xtab
-        @BridgeAbi\NativeArray: arg_ytab
-        @BridgeAbi\NativeArray: arg_weight
+        @BridgeAbi\NativeArray: arg_xtab arg_ytab arg_weight
         return: double
     d_5928256b24970947fe79:
         double: arg_xx
@@ -200,47 +152,35 @@ C99SignatureData_base_stroud_rule:
         @BridgeAbi\NativeArray: arg_expon
         return: double
     d_5ba260a040ce4a7b5b30:
-        double: arg_a
-        double: arg_b
+        double: arg_a arg_b
         int: arg_n
         return: double
     d_5c861a08089a6163825c:
         double: arg_s
         return: double
     d_5d4f0d8385f98ddef5fd:
-        double: arg_a
-        double: arg_b
-        double: arg_c
-        double: arg_x
+        double: arg_a arg_b arg_c arg_x
         return: double
     d_5e5dd124c3f50b591c7c:
-        @BridgeAbi\Pointer: arg_n_data
-        @BridgeAbi\Pointer: arg_n
-        @BridgeAbi\Pointer: arg_volume
+        @BridgeAbi\Pointer: arg_n_data arg_n arg_volume
     d_5edd9d49280ba11c78ba:
         double: arg_alpha
         int: arg_expon
         return: double
     d_5ee180b2aaca53adf6e8:
         @BridgeAbi\Callback: arg_func
-        @BridgeAbi\NativeArray: arg_xval
-        @BridgeAbi\NativeArray: arg_yval
+        @BridgeAbi\NativeArray: arg_xval arg_yval
         int: arg_order
-        @BridgeAbi\NativeArray: arg_xtab
-        @BridgeAbi\NativeArray: arg_ytab
-        @BridgeAbi\NativeArray: arg_weight
+        @BridgeAbi\NativeArray: arg_xtab arg_ytab arg_weight
         return: double
     d_5ff692726be488d6f78b:
-        double: arg_alpha
-        double: arg_beta
+        double: arg_alpha arg_beta
         int: arg_expon
         return: double
     d_60805048e2474dcdf85d:
         @BridgeAbi\Callback: arg_func
         @BridgeAbi\NativeArray: arg_center
-        double: arg_radius
-        double: arg_theta1
-        double: arg_theta2
+        double: arg_radius arg_theta1 arg_theta2
         int: arg_nr
         return: double
     d_6108a3885efe0e3d63c8:
@@ -248,68 +188,48 @@ C99SignatureData_base_stroud_rule:
         double: arg_alpha
         return: int
     d_63137d867a1da13ac415:
-        int: arg_i1
-        int: arg_i2
+        int: arg_i1 arg_i2
         return: int
     d_6a7ebeac9d4232f813eb:
-        int: arg_i
-        int: arg_j
+        int: arg_i arg_j
         return: int
     d_6ad465247e0a189bc976:
         int: arg_n
-        @BridgeAbi\NativeArray: arg_a_lu
-        @BridgeAbi\NativeArray: arg_pivot
+        @BridgeAbi\NativeArray: arg_a_lu arg_pivot
         return: double
     d_6c162ff7f4b4111ba8c4:
         @BridgeAbi\Callback: arg_func
         @BridgeAbi\NativeArray: arg_center
-        double: arg_radius1
-        double: arg_radius2
+        double: arg_radius1 arg_radius2
         int: arg_nr
         return: double
     d_721f0afb533310fed730:
         int: arg_rule
-        @BridgeAbi\Pointer: arg_nr
-        @BridgeAbi\Pointer: arg_nt
-        @BridgeAbi\Pointer: arg_nc
+        @BridgeAbi\Pointer: arg_nr arg_nt arg_nc
     d_72c6b82e7c340dbd92bb:
         @BridgeAbi\Callback: arg_func
-        double: arg_r1
-        double: arg_r2
+        double: arg_r1 arg_r2
         int: arg_n
         return: double
     d_75426f43bc96e247aa0a:
-        int: arg_rule
-        int: arg_order
-        @BridgeAbi\NativeArray: arg_xtab
-        @BridgeAbi\NativeArray: arg_ytab
-        @BridgeAbi\NativeArray: arg_weight
+        int: arg_rule arg_order
+        @BridgeAbi\NativeArray: arg_xtab arg_ytab arg_weight
     d_780baf06827644a6c941:
-        @BridgeAbi\NativeArray: arg_xval
-        @BridgeAbi\NativeArray: arg_yval
+        @BridgeAbi\NativeArray: arg_xval arg_yval
         int: arg_order
-        @BridgeAbi\NativeArray: arg_xtab
-        @BridgeAbi\NativeArray: arg_ytab
-        @BridgeAbi\NativeArray: arg_weight
-        @BridgeAbi\NativeArray: arg_xtab2
-        @BridgeAbi\NativeArray: arg_ytab2
-        @BridgeAbi\NativeArray: arg_weight2
+        @BridgeAbi\NativeArray: arg_xtab arg_ytab arg_weight arg_xtab2 arg_ytab2 arg_weight2
     d_79294e85a10abab0d6a6:
         int: arg_n
-        double: arg_alpha
-        double: arg_beta
+        double: arg_alpha arg_beta
         return: int
     d_7cbaee55a4457fa9a09f:
         int: arg_n
-        @BridgeAbi\NativeArray: arg_a1
-        @BridgeAbi\NativeArray: arg_a2
+        @BridgeAbi\NativeArray: arg_a1 arg_a2
         return: double
     d_80eea7114ab3f4835bd9:
         @BridgeAbi\Callback: arg_func
         @BridgeAbi\NativeArray: arg_center
-        double: arg_r
-        double: arg_theta1
-        double: arg_theta2
+        double: arg_r arg_theta1 arg_theta2
         int: arg_order
         return: double
     d_8416a272ed902b2710d4:
@@ -317,9 +237,7 @@ C99SignatureData_base_stroud_rule:
         return: int
     d_846cbadd93366f376a17:
         @BridgeAbi\Callback: arg_func
-        @BridgeAbi\NativeArray: arg_x
-        @BridgeAbi\NativeArray: arg_y
-        @BridgeAbi\NativeArray: arg_z
+        @BridgeAbi\NativeArray: arg_x arg_y arg_z
         return: double
     d_86fa3fc1e838c4849b95:
         int: arg_i
@@ -328,39 +246,26 @@ C99SignatureData_base_stroud_rule:
         @BridgeAbi\Callback: arg_func
         return: double
     d_8d7976e791c51e993614:
-        int: arg_n
-        int: arg_o
-        double: arg_gamma0
-        double: arg_delta0
-        double: arg_c1
-        double: arg_volume_1d
-        @BridgeAbi\NativeArray: arg_x
-        @BridgeAbi\NativeArray: arg_w
+        int: arg_n arg_o
+        double: arg_gamma0 arg_delta0 arg_c1 arg_volume_1d
+        @BridgeAbi\NativeArray: arg_x arg_w
     d_911903256be061e0a99b:
-        double: arg_radius1
-        double: arg_radius2
-        double: arg_theta1
-        double: arg_theta2
+        double: arg_radius1 arg_radius2 arg_theta1 arg_theta2
         return: double
     d_93ec1f9845d05033b736:
         @BridgeAbi\Callback: arg_func
         int: arg_order
-        @BridgeAbi\NativeArray: arg_xtab
-        @BridgeAbi\NativeArray: arg_ytab
-        @BridgeAbi\NativeArray: arg_ztab
-        @BridgeAbi\NativeArray: arg_weight
+        @BridgeAbi\NativeArray: arg_xtab arg_ytab arg_ztab arg_weight
         return: double
     d_94704c8d32dd7cc3a502:
         int: arg_n
         @BridgeAbi\NativeArray: arg_a
         return: int
     d_9a103dcac87d14b3f23c:
-        double: arg_x
-        double: arg_y
+        double: arg_x arg_y
         return: double
     d_9b3156c6aec2e95b8dfd:
-        @BridgeAbi\NativeArray: arg_x
-        @BridgeAbi\NativeArray: arg_y
+        @BridgeAbi\NativeArray: arg_x arg_y
         return: double
     d_9d89570bb59fb7d41aa1:
         int: arg_n
@@ -372,56 +277,43 @@ C99SignatureData_base_stroud_rule:
         return: double
     d_a1aefce8e8aba0ab9d61:
         int: arg_n
-        double: arg_xlo
-        double: arg_xhi
+        double: arg_xlo arg_xhi
         int: arg_ival
         return: double
     d_a20c3ac6cbd3309081e8:
         @BridgeAbi\Callback: arg_func
-        @BridgeAbi\NativeArray: arg_x
-        @BridgeAbi\NativeArray: arg_y
-        @BridgeAbi\NativeArray: arg_z
+        @BridgeAbi\NativeArray: arg_x arg_y arg_z
         int: arg_order
-        @BridgeAbi\NativeArray: arg_xtab
-        @BridgeAbi\NativeArray: arg_ytab
-        @BridgeAbi\NativeArray: arg_ztab
-        @BridgeAbi\NativeArray: arg_weight
+        @BridgeAbi\NativeArray: arg_xtab arg_ytab arg_ztab arg_weight
         return: double
     d_a2fd5461a2e976e330b4:
         @BridgeAbi\Callback: arg_func
         @BridgeAbi\NativeArray: arg_center
         double: arg_radius
         int: arg_nr
-        @BridgeAbi\NativeArray: arg_ra
-        @BridgeAbi\NativeArray: arg_rw
+        @BridgeAbi\NativeArray: arg_ra arg_rw
         int: arg_nt
-        @BridgeAbi\NativeArray: arg_ta
-        @BridgeAbi\NativeArray: arg_tw
+        @BridgeAbi\NativeArray: arg_ta arg_tw
         double: arg_zw
         return: double
     d_a33210d4de2c15a7155e:
         @BridgeAbi\Callback: arg_func
-        int: arg_n
-        int: arg_nsub
+        int: arg_n arg_nsub
         return: double
     d_a3f647d5d176915e01a7:
         int: arg_n
-        double: arg_r1
-        double: arg_r2
+        double: arg_r1 arg_r2
         return: double
     d_a52ef2a8ea6bf19c6d4f:
         @BridgeAbi\Callback: arg_func
         int: arg_order
-        @BridgeAbi\NativeArray: arg_x
-        @BridgeAbi\NativeArray: arg_y
-        @BridgeAbi\NativeArray: arg_z
+        @BridgeAbi\NativeArray: arg_x arg_y arg_z
         return: double
     d_a912341a5f63a30ab6b0:
         int: arg_n
         double: arg_alpha
         int: arg_o
-        @BridgeAbi\NativeArray: arg_x
-        @BridgeAbi\NativeArray: arg_w
+        @BridgeAbi\NativeArray: arg_x arg_w
     d_b0fd43ef63a91c97cefc:
         int: arg_n
         @BridgeAbi\NativeArray: arg_x
@@ -434,9 +326,7 @@ C99SignatureData_base_stroud_rule:
         int: arg_nt
         return: @BridgeAbi\Pointer
     d_b3f74fb691615663cb9a:
-        int: arg_alpha
-        int: arg_beta
-        int: arg_gamma
+        int: arg_alpha arg_beta arg_gamma
         return: double
     d_b5e9eb959d3e546a4286:
         @BridgeAbi\Callback: arg_func
@@ -445,47 +335,32 @@ C99SignatureData_base_stroud_rule:
     d_bb1527a39799fa4be3e3:
         @BridgeAbi\Callback: arg_func
         int: arg_order
-        @BridgeAbi\NativeArray: arg_xtab
-        @BridgeAbi\NativeArray: arg_ytab
-        @BridgeAbi\NativeArray: arg_weight
+        @BridgeAbi\NativeArray: arg_xtab arg_ytab arg_weight
         return: double
     d_bbf741d1a5f84f863e87:
-        int: arg_n
-        int: arg_option
-        int: arg_o
-        @BridgeAbi\NativeArray: arg_x
-        @BridgeAbi\NativeArray: arg_w
+        int: arg_n arg_option arg_o
+        @BridgeAbi\NativeArray: arg_x arg_w
     d_bcb7a07e53c77d515f1e:
-        double: arg_r
-        double: arg_theta1
-        double: arg_theta2
+        double: arg_r arg_theta1 arg_theta2
         return: double
     d_c24757e3b43cc283fd2f:
         int: arg_nt
-        double: arg_theta1
-        double: arg_theta2
+        double: arg_theta1 arg_theta2
         return: @BridgeAbi\Pointer
     d_c6c7e0d19550c13b220c:
-        int: arg_n
-        int: arg_k
+        int: arg_n arg_k
         @BridgeAbi\NativeArray: arg_a
-        @BridgeAbi\Pointer: arg_in
-        @BridgeAbi\Pointer: arg_iout
+        @BridgeAbi\Pointer: arg_in arg_iout
     d_c82a78686112ca4403f4:
-        double: arg_x
-        double: arg_y
-        double: arg_z
+        double: arg_x arg_y arg_z
         return: double
     d_cbf14d292d4b9b32b7cd:
         double: arg_r
         return: double
     d_cfc9b1c87e2d88a3d004:
-        @BridgeAbi\Pointer: arg_x
-        @BridgeAbi\Pointer: arg_y
-        @BridgeAbi\Pointer: arg_z
+        @BridgeAbi\Pointer: arg_x arg_y arg_z
     d_d630e2f2da74969bee9f:
-        double: arg_r
-        double: arg_w
+        double: arg_r arg_w
         return: double
     d_d8d1c92ab044334e5555:
         int: arg_n
@@ -493,19 +368,13 @@ C99SignatureData_base_stroud_rule:
         @BridgeAbi\Pointer: arg_title
     d_d9ec8cde1715b1de826e:
         @BridgeAbi\Callback: arg_func
-        @BridgeAbi\NativeArray: arg_qa
-        @BridgeAbi\NativeArray: arg_qb
-        int: arg_n
-        int: arg_k
+        @BridgeAbi\NativeArray: arg_qa arg_qb
+        int: arg_n arg_k
     d_db2e3208f4e24c051eb6:
         @BridgeAbi\Callback: arg_func
-        @BridgeAbi\NativeArray: arg_xval
-        @BridgeAbi\NativeArray: arg_yval
-        int: arg_nsub
-        int: arg_order
-        @BridgeAbi\NativeArray: arg_xtab
-        @BridgeAbi\NativeArray: arg_ytab
-        @BridgeAbi\NativeArray: arg_weight
+        @BridgeAbi\NativeArray: arg_xval arg_yval
+        int: arg_nsub arg_order
+        @BridgeAbi\NativeArray: arg_xtab arg_ytab arg_weight
         return: double
     d_dff29ec929c15b3bf962:
         int: arg_dim_num
@@ -515,23 +384,19 @@ C99SignatureData_base_stroud_rule:
         return: int
     d_e38b07097c8416f6ad16:
         int: arg_n
-        double: arg_alpha
-        double: arg_beta
+        double: arg_alpha arg_beta
         @BridgeAbi\NativeArray: arg_expon
         return: double
     d_e6763033bbb7d30492bf:
         int: arg_n
-        double: arg_alpha
-        double: arg_beta
+        double: arg_alpha arg_beta
         int: arg_o
-        @BridgeAbi\NativeArray: arg_x
-        @BridgeAbi\NativeArray: arg_w
+        @BridgeAbi\NativeArray: arg_x arg_w
     d_e740bee3604b9b64434f:
         int: arg_expon
         return: double
     d_e7a6d69b913d1249dedf:
-        int: arg_n
-        int: arg_k
+        int: arg_n arg_k
         return: double
     d_e7c4508ffd005f4d3eac:
         double: arg_x
@@ -546,21 +411,16 @@ C99SignatureData_base_stroud_rule:
         return: double
     d_ed96ece2477bbb92c38c:
         int: arg_n
-        @BridgeAbi\NativeArray: arg_a
-        @BridgeAbi\NativeArray: arg_pivot
+        @BridgeAbi\NativeArray: arg_a arg_pivot
         return: int
     d_f03c30fec15f221a62c3:
         @BridgeAbi\Callback: arg_func
         @BridgeAbi\NativeArray: arg_center
-        double: arg_radius1
-        double: arg_radius2
-        double: arg_theta1
-        double: arg_theta2
+        double: arg_radius1 arg_radius2 arg_theta1 arg_theta2
         int: arg_nr
         return: double
     d_fa775c7cf53c8f1fc576:
-        double: arg_r1
-        double: arg_r2
+        double: arg_r1 arg_r2
         return: double
     d_fb80b00c048a153918c9:
         @BridgeAbi\Pointer: arg_seed
@@ -570,9 +430,7 @@ C99SignatureData_base_stroud_rule:
         @BridgeAbi\NativeArray: arg_center
         double: arg_r
         int: arg_order
-        @BridgeAbi\NativeArray: arg_xtab
-        @BridgeAbi\NativeArray: arg_ytab
-        @BridgeAbi\NativeArray: arg_weight
+        @BridgeAbi\NativeArray: arg_xtab arg_ytab arg_weight
         return: double
 
 C99Signatures_base_stroud_rule:

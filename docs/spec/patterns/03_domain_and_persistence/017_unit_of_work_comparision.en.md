@@ -14,10 +14,8 @@ The map preserves the order of first insertion. The atomic port guarantees commi
 
 ```lmx
 Work:
-    @: dirty
-    @: db
-    int: id
-    int: cents
+    @: dirty db
+    int: id cents
     mark:
         node\@\dirty\set(id cents)
     writeAll:
@@ -84,7 +82,7 @@ Python uses dict, C# uses Dictionary, and LMX uses the supplied map. In all thre
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 224 | 18 |
+| LMX | 242 | 16 |
 | Python | 233 | 11 |
 | C# | 339 | 14 |
 

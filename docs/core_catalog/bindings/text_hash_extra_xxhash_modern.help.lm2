@@ -1,52 +1,60 @@
 C99Help_text_hash_extra_xxhash_modern:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "text_hash_extra:xxhash_modern"
-    []char: revision "2026-12-06"
-    []char: adapterFile "hash.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/text_hash_extra_xxhash_modern.lmx"
-    []char: methodGuide "help/text_hash_extra_xxhash_modern.md#method-capi_327485432ae5d732"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "text_hash_extra:xxhash_modern"
+        revision := "2026-12-06"
+        adapterFile := "hash.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/text_hash_extra_xxhash_modern.lmx"
+        methodGuide := "help/text_hash_extra_xxhash_modern.md#method-capi_327485432ae5d732"
     Brief:
-        []char: title "xxHash: fixed seeded byte hash"
-        []char: summary "Fast noncryptographic checksums provide reproducible hashes of explicit byte spans."
-        []char: operation "Hash the three ASCII bytes abc with XXH32 seed zero."
-        []char: nativeSymbol "XXH32"
-        []char: cDeclaration "XXH_PUBLIC_API XXH_PUREF XXH32_hash_t XXH32 ( const void * input , size_t length , XXH32_hash_t seed )"
-        []char: nativeResult "XXH_PUREF XXH32_hash_t"
-        []char: resultModel "XXH_PUREF_XXH32_hash_t"
-        []char: adapterResult "XXH_PUREF_XXH32_hash_t"
-        []char: version "0.8.4"
-        []char: license "BSD-2-Clause"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "xxHash: fixed seeded byte hash"
+            summary := "Fast noncryptographic checksums provide reproducible hashes of explicit byte spans."
+            operation := "Hash the three ASCII bytes abc with XXH32 seed zero."
+            nativeSymbol := "XXH32"
+            cDeclaration := "XXH_PUBLIC_API XXH_PUREF XXH32_hash_t XXH32 ( const void * input , size_t length , XXH32_hash_t seed )"
+            nativeResult := "XXH_PUREF XXH32_hash_t"
+            resultModel := "XXH_PUREF_XXH32_hash_t"
+            adapterResult := "XXH_PUREF_XXH32_hash_t"
+            version := "0.8.4"
+            license := "BSD-2-Clause"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "xxHash — хеш байтов с seed"
-            []char: summary "Быстрые некриптографические контрольные суммы для воспроизводимого хеширования явных диапазонов байтов."
-            []char: operation "Хеширование трёх ASCII-байтов abc через XXH32 с seed 0."
+            []char:
+                title := "xxHash — хеш байтов с seed"
+                summary := "Быстрые некриптографические контрольные суммы для воспроизводимого хеширования явных диапазонов байтов."
+                operation := "Хеширование трёх ASCII-байтов abc через XXH32 с seed 0."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-        []char: condition00 "The one-shot function borrows input and retains no pointer or hashing state."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+            condition00 := "The one-shot function borrows input and retains no pointer or hashing state."
     ---
     Fixture:
-        []char: entry "capi_327485432ae5d732"
-        []char: adapter "hash\\XXH32"
-        []char: call "hash\\XXH32"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_327485432ae5d732"
+            adapter := "hash\\XXH32"
+            call := "hash\\XXH32"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "input"
-            []char: meaning "An admitted readable three-byte span containing ASCII abc."
+            []char:
+                name := "input"
+                meaning := "An admitted readable three-byte span containing ASCII abc."
         argument01:
-            []char: name "length"
-            []char: meaning "Input byte count."
-            []char: valueNotation "3"
+            []char:
+                name := "length"
+                meaning := "Input byte count."
+                valueNotation := "3"
         argument02:
-            []char: name "seed"
-            []char: meaning "An admitted XXH32_hash_t seed with numeric value zero."
-            []char: valueNotation "0"
+            []char:
+                name := "seed"
+                meaning := "An admitted XXH32_hash_t seed with numeric value zero."
+                valueNotation := "0"
     ---
     Examples:
         usage:
@@ -58,57 +66,64 @@ C99Help_text_hash_extra_xxhash_modern:
                 return: hash\XXH32(input length seed)
     ---
     Tests:
-        []char: file "text_hash_extra_xxhash_modern.help.lm2"
-        []char: entry "C99Help_text_hash_extra_xxhash_modern\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_text_hash_extra_xxhash_modern\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "Hash the three ASCII bytes abc with XXH32 seed zero."
+        []char:
+            file := "text_hash_extra_xxhash_modern.help.lm2"
+            entry := "C99Help_text_hash_extra_xxhash_modern\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_text_hash_extra_xxhash_modern\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "Hash the three ASCII bytes abc with XXH32 seed zero."
         behavior:
             const: @: input
             size_t: length
             hash\xxhash_modern\XXH32_hash_t: seed
             return: int
             check:
-                const: @: input00_00 input
-                size_t: input00_01 length
-                hash\xxhash_modern\XXH32_hash_t: input00_02 seed
-                hash\xxhash_modern\XXH_PUREF_XXH32_hash_t: actual00 C99Help_text_hash_extra_xxhash_modern\Examples\usage\run(input00_00 input00_01 input00_02)
+                const: @: input00_00 := input
+                size_t: input00_01 := length
+                hash\xxhash_modern\XXH32_hash_t: input00_02 := seed
+                hash\xxhash_modern\XXH_PUREF_XXH32_hash_t: actual00 := C99Help_text_hash_extra_xxhash_modern\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (852579327)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            int: line 644
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Pinned declaration for XXH32."
-            []char: sha256 "3dc8d161e867a62d3417f7885b55fdaded8b7b497e2f165d05c94f4fe24f2ca4"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            int: line := 644
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Pinned declaration for XXH32."
+                sha256 := "3dc8d161e867a62d3417f7885b55fdaded8b7b497e2f165d05c94f4fe24f2ca4"
         local001:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            int: line 644
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "The public one-shot API hashes exactly length bytes using an explicit 32-bit seed."
-            []char: sha256 "3dc8d161e867a62d3417f7885b55fdaded8b7b497e2f165d05c94f4fe24f2ca4"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            int: line := 644
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "The public one-shot API hashes exactly length bytes using an explicit 32-bit seed."
+                sha256 := "3dc8d161e867a62d3417f7885b55fdaded8b7b497e2f165d05c94f4fe24f2ca4"
         local002:
-            []char: file "../../../third_party/lmx_c99_compact/extensions/text_hash_extra/tests/xxhash_modern.c"
-            int: line 15
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "The retained tests also contain a zero-seed known-answer vector for empty input."
-            []char: sha256 "51849489dafdaf3187eb998c5d20f0289bf0cd89a0d226e5c1e768a0c78da81f"
+            []char: file := "../../../third_party/lmx_c99_compact/extensions/text_hash_extra/tests/xxhash_modern.c"
+            int: line := 15
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "The retained tests also contain a zero-seed known-answer vector for empty input."
+                sha256 := "51849489dafdaf3187eb998c5d20f0289bf0cd89a0d226e5c1e768a0c78da81f"
         upstream000:
-            []char: url "https://github.com/Cyan4973/xxHash"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/Cyan4973/xxHash"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char: url "https://codeload.github.com/Cyan4973/xxHash/tar.gz/refs/tags/v0.8.4"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://codeload.github.com/Cyan4973/xxHash/tar.gz/refs/tags/v0.8.4"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            int: line 3207
-            []char: kind "header_implementation"
-            []char: symbol "XXH32"
-            []char: sha256 "3dc8d161e867a62d3417f7885b55fdaded8b7b497e2f165d05c94f4fe24f2ca4"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-3207"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3207"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            int: line := 3207
+            []char:
+                kind := "header_implementation"
+                symbol := "XXH32"
+                sha256 := "3dc8d161e867a62d3417f7885b55fdaded8b7b497e2f165d05c94f4fe24f2ca4"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-3207"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3207"

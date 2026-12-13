@@ -10,23 +10,19 @@ C99SignatureData_base_sqlite3:
         int: arg_nByte
         @BridgeAbi\Pointer: arg_zErrMsg
     d_0eb64362e6f4dac3be71:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_zName
+        @BridgeAbi\Pointer: arg_arg1 arg_zName
         return: @BridgeAbi\Pointer
     d_11813065e4d9799db985:
         @BridgeAbi\Pointer: arg_pVTab
         return: int
     d_168949abb299be85c50b:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_zSymbol
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2 arg_zSymbol
         return: @BridgeAbi\Callback
     d_17c149f9ce0181a86af3:
         int: arg_arg1
         return: int
     d_18a7b1573ca04c096321:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_pAux
+        @BridgeAbi\Pointer: arg_arg1 arg_pAux
         @BridgeAbi\Callback: arg_xDelete
         return: int
     d_1bd7d0d8072984d8373b:
@@ -34,8 +30,7 @@ C99SignatureData_base_sqlite3:
         int: arg_arg2
         return: @BridgeAbi\Pointer
     d_207f37ba7e5498544d20:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_pnInst
+        @BridgeAbi\Pointer: arg_arg1 arg_pnInst
         return: int
     d_26253d64695061f2a4b7:
         @BridgeAbi\Pointer: arg_arg1
@@ -43,21 +38,17 @@ C99SignatureData_base_sqlite3:
         @BridgeAbi\Pointer: arg_arg3
     d_2fd37981a7ca8b59a819:
         @BridgeAbi\Pointer: arg_arg1
-        int: arg_offset
-        int: arg_n
-        int: arg_flags
+        int: arg_offset arg_n arg_flags
         return: int
     d_3212ddfa72f9eb00948d:
-        @BridgeAbi\Pointer: arg_pOut
-        @BridgeAbi\Pointer: arg_pData
+        @BridgeAbi\Pointer: arg_pOut arg_pData
         int: arg_nData
         return: int
     d_3307be3cb31f75683fbf:
         int: arg_arg1
         return: @BridgeAbi\Pointer
     d_3baa321ac5240c268921:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_pText
+        @BridgeAbi\Pointer: arg_arg1 arg_pText
         int: arg_nText
         @BridgeAbi\Pointer: arg_pLocale
         int: arg_nLocale
@@ -66,18 +57,14 @@ C99SignatureData_base_sqlite3:
         return: int
     d_40e6a75c5e7b6607ffd3:
         @BridgeAbi\Pointer: arg_arg1
-        int: arg_iPhrase
-        int: arg_iToken
-        @BridgeAbi\Pointer: arg_ppToken
-        @BridgeAbi\Pointer: arg_pnToken
+        int: arg_iPhrase arg_iToken
+        @BridgeAbi\Pointer: arg_ppToken arg_pnToken
         return: int
     d_417e96f50d1755f0e9b8:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_pnRow
+        @BridgeAbi\Pointer: arg_arg1 arg_pnRow
         return: int
     d_4a1f5859a775ab0cd584:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
     d_4a4930f4fb526af48ab3:
         @BridgeAbi\Pointer: arg_arg1
         int: arg_iPhrase
@@ -85,18 +72,14 @@ C99SignatureData_base_sqlite3:
         @BridgeAbi\Callback: arg_arg4
         return: int
     d_4ad050f1cd89c4c17e00:
-        @BridgeAbi\Pointer: arg_pCtx
-        @BridgeAbi\Pointer: arg_p
+        @BridgeAbi\Pointer: arg_pCtx arg_p
         return: int
     d_4c258119c88e730b6c62:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2 arg_arg3
         int: arg_arg4
         return: int
     d_4ca9b2914154417123b7:
-        @BridgeAbi\Pointer: arg_pVtab
-        @BridgeAbi\Pointer: arg_zNew
+        @BridgeAbi\Pointer: arg_pVtab arg_zNew
         return: int
     d_4cf1470c018a7bb4cff4:
         @BridgeAbi\Pointer: arg_arg1
@@ -106,34 +89,28 @@ C99SignatureData_base_sqlite3:
     d_4ee87087a62b96539d2e:
         @BridgeAbi\Pointer: arg_arg1
         int: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
-        @BridgeAbi\Pointer: arg_arg4
+        @BridgeAbi\Pointer: arg_arg3 arg_arg4
         return: int
     d_501b7f4525db17359705:
         @BridgeAbi\Pointer: arg_arg1
         int: arg_iIdx
-        @BridgeAbi\Pointer: arg_piPhrase
-        @BridgeAbi\Pointer: arg_piCol
-        @BridgeAbi\Pointer: arg_piOff
+        @BridgeAbi\Pointer: arg_piPhrase arg_piCol arg_piOff
         return: int
     d_51dc9d8ef933c774e1a5:
         return: int
     d_5d059ed470cf44f41ff5:
-        @BridgeAbi\Pointer: arg_pVTab
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_pVTab arg_arg2
         return: int
     d_5d22fd9639d7559fbf42:
         @BridgeAbi\Pointer: arg_arg1
         return: int
     d_6018c8e45b70a031a8c3:
-        @BridgeAbi\Pointer: arg_pCtx
-        @BridgeAbi\Pointer: arg_zTab
+        @BridgeAbi\Pointer: arg_pCtx arg_zTab
         return: int
     d_68731b66d86afa681555:
         @BridgeAbi\Pointer: arg_arg1
         int: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
-        @BridgeAbi\Pointer: arg_arg4
+        @BridgeAbi\Pointer: arg_arg3 arg_arg4
         @BridgeAbi\NativeValue: arg_arg5
     d_69d302a78202ca6dfaee:
         @BridgeAbi\Pointer: arg_arg1
@@ -148,23 +125,19 @@ C99SignatureData_base_sqlite3:
         @BridgeAbi\Pointer: arg_pArg
         return: int
     d_70898f08a0a0239fe820:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
         int: arg_iAmt
         @BridgeAbi\NativeValue: arg_iOfst
         return: int
     d_71bf52ad982dfc04500d:
-        @BridgeAbi\Pointer: arg_pIn
-        @BridgeAbi\Pointer: arg_pData
-        @BridgeAbi\Pointer: arg_pnData
+        @BridgeAbi\Pointer: arg_pIn arg_pData arg_pnData
         return: int
     d_71c3cdf6c550f414337d:
         @BridgeAbi\Pointer: arg_arg1
         int: arg_bClear
         return: @BridgeAbi\Pointer
     d_71de946a117e1848b338:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_zFilename
+        @BridgeAbi\Pointer: arg_arg1 arg_zFilename
         return: @BridgeAbi\Pointer
     d_7310652cac9ea67243a3:
         @BridgeAbi\Pointer: arg_arg1
@@ -176,57 +149,41 @@ C99SignatureData_base_sqlite3:
         @BridgeAbi\NativeValue: arg_arg2
         int: arg_arg3
     d_7a4428af7eae791b960e:
-        @BridgeAbi\Pointer: arg_pApi
-        @BridgeAbi\Pointer: arg_zName
-        @BridgeAbi\Pointer: arg_ppUserData
-        @BridgeAbi\Pointer: arg_ppTokenizer
+        @BridgeAbi\Pointer: arg_pApi arg_zName arg_ppUserData arg_ppTokenizer
         return: int
     d_7bc2222cea38a95e59ad:
         @BridgeAbi\Pointer: arg_arg1
         return: @BridgeAbi\Pointer
     d_810a35c8c3cb5d57cefc:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_pAux
+        @BridgeAbi\Pointer: arg_arg1 arg_pAux
         int: arg_argc
-        @BridgeAbi\Pointer: arg_argv
-        @BridgeAbi\Pointer: arg_ppVTab
-        @BridgeAbi\Pointer: arg_arg6
+        @BridgeAbi\Pointer: arg_argv arg_ppVTab arg_arg6
         return: int
     d_8cb2f25d3d741998fb85:
-        @BridgeAbi\Pointer: arg_pCtx
-        @BridgeAbi\Pointer: arg_db
+        @BridgeAbi\Pointer: arg_pCtx arg_db
         int: arg_op
-        @BridgeAbi\Pointer: arg_zDb
-        @BridgeAbi\Pointer: arg_zName
-        @BridgeAbi\NativeValue: arg_iKey1
-        @BridgeAbi\NativeValue: arg_iKey2
+        @BridgeAbi\Pointer: arg_zDb arg_zName
+        @BridgeAbi\NativeValue: arg_iKey1 arg_iKey2
     d_8dec3063ff4e74400c06:
         @BridgeAbi\Pointer: arg_arg1
         int: arg_deleteFlag
         return: int
     d_901ed7d1dcaea64e84ac:
-        @BridgeAbi\Pointer: arg_pVTab
-        @BridgeAbi\Pointer: arg_zSchema
-        @BridgeAbi\Pointer: arg_zTabName
+        @BridgeAbi\Pointer: arg_pVTab arg_zSchema arg_zTabName
         int: arg_mFlags
         @BridgeAbi\Pointer: arg_pzErr
         return: int
     d_91ec67eb76d23e710dbe:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_zName
+        @BridgeAbi\Pointer: arg_arg1 arg_zName
         @BridgeAbi\Callback: arg_arg3
         return: int
     d_92ba3d8d546c3124ab00:
         @BridgeAbi\Pointer: arg_arg1
-        int: arg_iIdx
-        int: arg_iToken
-        @BridgeAbi\Pointer: arg_arg4
-        @BridgeAbi\Pointer: arg_arg5
+        int: arg_iIdx arg_iToken
+        @BridgeAbi\Pointer: arg_arg4 arg_arg5
         return: int
     d_9891d3af18e4ba104a6a:
-        @BridgeAbi\Pointer: arg_pApi
-        @BridgeAbi\Pointer: arg_pFts
-        @BridgeAbi\Pointer: arg_pCtx
+        @BridgeAbi\Pointer: arg_pApi arg_pFts arg_pCtx
         int: arg_nVal
         @BridgeAbi\Pointer: arg_apVal
     d_9a336bf57bb9f8ec94a1:
@@ -237,56 +194,37 @@ C99SignatureData_base_sqlite3:
         @BridgeAbi\Pointer: arg_argv
         return: int
     d_9a33ae564eaaba5f0473:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_piCol
-        @BridgeAbi\Pointer: arg_piOff
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2 arg_piCol arg_piOff
     d_a28426bcc09781df285b:
         @BridgeAbi\Pointer: arg_arg1
         int: arg_iCol
-        @BridgeAbi\Pointer: arg_pz
-        @BridgeAbi\Pointer: arg_pn
+        @BridgeAbi\Pointer: arg_pz arg_pn
         return: int
     d_a608a171b908a351e5c6:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
         @BridgeAbi\NativeValue: arg_arg3
     d_a84b766384564ab9d3b4:
-        @BridgeAbi\Pointer: arg_pApi
-        @BridgeAbi\Pointer: arg_zName
-        @BridgeAbi\Pointer: arg_ppUserData
-        @BridgeAbi\Pointer: arg_pTokenizer
+        @BridgeAbi\Pointer: arg_pApi arg_zName arg_ppUserData arg_pTokenizer
         return: int
     d_a99a92dae8bd2299048b:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        unsigned: arg_arg3
-        unsigned: arg_arg4
-        unsigned: arg_arg5
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
+        unsigned: arg_arg3 arg_arg4 arg_arg5
         return: unsigned
     d_b4340d22dd4ef11d259f:
-        @BridgeAbi\Pointer: arg_pApi
-        @BridgeAbi\Pointer: arg_zName
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Callback: arg_xFunction
-        @BridgeAbi\Callback: arg_xDestroy
+        @BridgeAbi\Pointer: arg_pApi arg_zName arg_pUserData
+        @BridgeAbi\Callback: arg_xFunction arg_xDestroy
         return: int
     d_b6885b01640fb843027c:
         @BridgeAbi\Pointer: arg_arg1
         int: arg_iPhrase
-        @BridgeAbi\Pointer: arg_arg3
-        @BridgeAbi\Pointer: arg_arg4
-        @BridgeAbi\Pointer: arg_arg5
+        @BridgeAbi\Pointer: arg_arg3 arg_arg4 arg_arg5
         return: int
     d_b7db04e7633267df2163:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_pSize
+        @BridgeAbi\Pointer: arg_arg1 arg_pSize
         return: int
     d_bb5bb1b3a77487eecdeb: ()
     d_c72ae016c3a7945d700d:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_piCol
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2 arg_piCol
     d_c8c34c39f41ea9253876:
         @BridgeAbi\Pointer: arg_arg1
         int: arg_iPhrase
@@ -297,27 +235,21 @@ C99SignatureData_base_sqlite3:
         @BridgeAbi\Pointer: arg_p
         return: int
     d_c9be1a579474149eaa30:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_zName
+        @BridgeAbi\Pointer: arg_arg1 arg_zName
         int: arg_nOut
         @BridgeAbi\Pointer: arg_zOut
         return: int
     d_ca9f8a008723c9b588f2:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2 arg_arg3
         return: int
     d_caa467fe428c2842015e:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_pResOut
+        @BridgeAbi\Pointer: arg_arg1 arg_pResOut
         return: int
     d_caafa3b680e6d12f067a:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
         return: int
     d_cf07a016add5957077ae:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_zName
+        @BridgeAbi\Pointer: arg_arg1 arg_zName
         return: @BridgeAbi\NativeValue
     d_d4e78fd243ae29ef4db0:
         @BridgeAbi\Pointer: arg_arg1
@@ -327,52 +259,38 @@ C99SignatureData_base_sqlite3:
     d_d5e7184e441540f145fc:
         @BridgeAbi\Pointer: arg_pVtab
         int: arg_nArg
-        @BridgeAbi\Pointer: arg_zName
-        @BridgeAbi\Pointer: arg_pxFunc
-        @BridgeAbi\Pointer: arg_ppArg
+        @BridgeAbi\Pointer: arg_zName arg_pxFunc arg_ppArg
         return: int
     d_d68ca339ef8876f0e2dc:
         @BridgeAbi\Pointer: arg_arg1
         int: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
-        @BridgeAbi\Pointer: arg_arg4
-        @BridgeAbi\Pointer: arg_arg5
-        @BridgeAbi\Pointer: arg_arg6
+        @BridgeAbi\Pointer: arg_arg3 arg_arg4 arg_arg5 arg_arg6
         return: int
     d_df2dbd1e90682113257d:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_zName
+        @BridgeAbi\Pointer: arg_arg1 arg_zName
         int: arg_flags
         @BridgeAbi\Pointer: arg_pResOut
         return: int
     d_e1bada610ed31127cb44:
-        @BridgeAbi\Pointer: arg_pApi
-        @BridgeAbi\Pointer: arg_zName
-        @BridgeAbi\Pointer: arg_pUserData
-        @BridgeAbi\Pointer: arg_pTokenizer
+        @BridgeAbi\Pointer: arg_pApi arg_zName arg_pUserData arg_pTokenizer
         @BridgeAbi\Callback: arg_xDestroy
         return: int
     d_e479f3aeb580eb748fef:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
         int: arg_eTextRep
         @BridgeAbi\Pointer: arg_arg4
     d_e5345300030a21e40588:
         @BridgeAbi\Pointer: arg_arg1
         int: arg_iPhrase
-        @BridgeAbi\Pointer: arg_arg3
-        @BridgeAbi\Pointer: arg_arg4
+        @BridgeAbi\Pointer: arg_arg3 arg_arg4
         return: int
     d_e6459ec305ecc6f3da61:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
         int: arg_arg3
         return: int
     d_e974c0ba99dd032d3cf2:
         @BridgeAbi\Pointer: arg_arg1
-        int: arg_iPg
-        int: arg_pgsz
-        int: arg_arg4
+        int: arg_iPg arg_pgsz arg_arg4
         @BridgeAbi\Pointer: arg_arg5
         return: int
     d_ee0ed131b9176631fdec:
@@ -384,9 +302,7 @@ C99SignatureData_base_sqlite3:
         @BridgeAbi\Pointer: arg_arg1
         int: arg_arg2
         @BridgeAbi\Pointer: arg_arg3
-        int: arg_arg4
-        int: arg_arg5
-        int: arg_arg6
+        int: arg_arg4 arg_arg5 arg_arg6
         return: int
     d_f1918f3cd396ae6a6f1f:
         @BridgeAbi\Pointer: arg_arg1
@@ -398,9 +314,7 @@ C99SignatureData_base_sqlite3:
         return: int
     d_f918a0d4dc74052639f0:
         unsigned: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
-        @BridgeAbi\Pointer: arg_arg4
+        @BridgeAbi\Pointer: arg_arg2 arg_arg3 arg_arg4
         return: int
     d_fbee90d88c07fb2e9315:
         @BridgeAbi\Pointer: arg_arg1

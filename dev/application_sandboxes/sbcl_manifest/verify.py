@@ -18,7 +18,7 @@ import uuid
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-PACKAGE = ROOT / "docs/spec/patterns/examples/SBCL_comparison"
+PACKAGE = ROOT / "docs/spec/comparision/SBCL_comparison"
 PIN = json.loads((HERE / "toolchain.json").read_text(encoding="utf-8"))
 STAGE = ROOT / PIN["stage"]
 SETTINGS = json.loads((ROOT / "build2/lmx_dev/config.json").read_bytes())

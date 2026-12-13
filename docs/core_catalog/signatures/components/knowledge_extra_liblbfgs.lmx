@@ -3,21 +3,12 @@
 
 C99SignatureData_knowledge_extra_liblbfgs:
     d_c444deb7c23d359c7cd5:
-        @BridgeAbi\Pointer: arg_instance
-        @BridgeAbi\Pointer: arg_x
-        @BridgeAbi\Pointer: arg_g
-        @BridgeAbi\NativeValue: arg_fx
-        @BridgeAbi\NativeValue: arg_xnorm
-        @BridgeAbi\NativeValue: arg_gnorm
-        @BridgeAbi\NativeValue: arg_step
-        int: arg_n
-        int: arg_k
-        int: arg_ls
+        @BridgeAbi\Pointer: arg_instance arg_x arg_g
+        @BridgeAbi\NativeValue: arg_fx arg_xnorm arg_gnorm arg_step
+        int: arg_n arg_k arg_ls
         return: int
     d_d53ff46b5d377b90b44f:
-        @BridgeAbi\Pointer: arg_instance
-        @BridgeAbi\Pointer: arg_x
-        @BridgeAbi\Pointer: arg_g
+        @BridgeAbi\Pointer: arg_instance arg_x arg_g
         int: arg_n
         @BridgeAbi\NativeValue: arg_step
         return: @BridgeAbi\NativeValue

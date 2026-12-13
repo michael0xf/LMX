@@ -1,0 +1,106 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "SI01",
+      "language": "lmx",
+      "file": "source/implementations/lmx/SI01.lmx",
+      "sha256": "806ffbad589fe03bc3ae81a70d01e103960827573a0ffa40d4b14c834f569f25",
+      "status": "PASS",
+      "check": "source_json_markdown_equal"
+    },
+    {
+      "id": "SI01",
+      "language": "foreign",
+      "file": "source/implementations/common-lisp/SI01.lisp",
+      "sha256": "2f96cb07b8bc2d2fce2ad7803549bbd672b3c371814b7e8f253093277b9d9054",
+      "status": "PASS",
+      "check": "source_json_markdown_equal"
+    },
+    {
+      "id": "SI02",
+      "language": "lmx",
+      "file": "source/implementations/lmx/SI02.lmx",
+      "sha256": "823813284792855b9a41ba3fa32253237d1440ab52a8f7e536457968795f95d1",
+      "status": "PASS",
+      "check": "source_json_markdown_equal"
+    },
+    {
+      "id": "SI02",
+      "language": "foreign",
+      "file": "source/implementations/common-lisp/SI02.lisp",
+      "sha256": "b358526a394e08621b5f266ec9bf40934f02a0845703d71a3f0d98c64330f5ae",
+      "status": "PASS",
+      "check": "source_json_markdown_equal"
+    },
+    {
+      "id": "SI03",
+      "language": "lmx",
+      "file": "source/implementations/lmx/SI03.lmx",
+      "sha256": "8de85b884fe89e76064ce68f8c3783cffb18d7c58d66b166dc1e6fab4ddcd0d8",
+      "status": "PASS",
+      "check": "source_json_markdown_equal"
+    },
+    {
+      "id": "SI03",
+      "language": "foreign",
+      "file": "source/implementations/common-lisp/SI03.lisp",
+      "sha256": "b36345a5482df1946db9a0780815787aebde75e08f434ccfbdfdfd57073f943b",
+      "status": "PASS",
+      "check": "source_json_markdown_equal"
+    },
+    {
+      "id": "SI04",
+      "language": "lmx",
+      "file": "source/implementations/lmx/SI04.lmx",
+      "sha256": "0778870fb8bfb2d8eaa44c58d9ae55f0f9ccb8621bd309512b5fba6f68388429",
+      "status": "PASS",
+      "check": "source_json_markdown_equal"
+    },
+    {
+      "id": "SI04",
+      "language": "foreign",
+      "file": "source/implementations/common-lisp/SI04.lisp",
+      "sha256": "30d159f9203002449d40aee4996a6e75ce97f5c40a8ed781b02b6906a1b80114",
+      "status": "PASS",
+      "check": "source_json_markdown_equal"
+    },
+    {
+      "id": "SI05",
+      "language": "lmx",
+      "file": "source/implementations/lmx/SI05.lmx",
+      "sha256": "46ff65e0ecf3bd001e395c89cd1649262878c47de7948203e908deff3ecdfc21",
+      "status": "PASS",
+      "check": "source_json_markdown_equal"
+    },
+    {
+      "id": "SI05",
+      "language": "foreign",
+      "file": "source/implementations/common-lisp/SI05.lisp",
+      "sha256": "75423c721463033849635be993cbca5d4c0ce088e943e59333e6878e952af5ca",
+      "status": "PASS",
+      "check": "source_json_markdown_equal"
+    },
+    {
+      "id": "SI06",
+      "language": "lmx",
+      "file": "source/implementations/lmx/SI06.lmx",
+      "sha256": "d68d4eb43b313df6c090d38ec10897058c5b5fc8a819c3b27daebd24d60cef0d",
+      "status": "PASS",
+      "check": "source_json_markdown_equal"
+    },
+    {
+      "id": "SI06",
+      "language": "foreign",
+      "file": "source/implementations/common-lisp/SI06.lisp",
+      "sha256": "6f70992f945e7acaa5c98a2c72cffcab15a7020693c16b48a8802db943b690bb",
+      "status": "PASS",
+      "check": "source_json_markdown_equal"
+    }
+  ],
+  "external_boundaries": [
+    "FxKernel"
+  ],
+  "source_only_lmx": true,
+  "core_additions": []
+}

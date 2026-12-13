@@ -2,8 +2,8 @@
 
 Исходный скрипт проверял SHA-256 файлов реального пакета сравнения с SBCL
 и по `--spec-root` сверял ссылки на внешнюю спецификацию. После переноса
-в пакете опубликованы [исходник L2](../../../docs/spec/patterns/examples/SBCL_comparison/tools/verify_manifest.lm2)
-и его [исполняемый файл для Windows](../../../docs/spec/patterns/examples/SBCL_comparison/tools/verify_manifest.exe).
+в пакете опубликованы [исходник L2](../../../docs/spec/comparision/SBCL_comparison/tools/verify_manifest.lm2)
+и его [исполняемый файл для Windows](../../../docs/spec/comparision/SBCL_comparison/tools/verify_manifest.exe).
 Проверка манифеста выполняется в этом бинарнике. Python нужен сценарию
 сравнения, который запускает сохранённый старый скрипт из Git.
 

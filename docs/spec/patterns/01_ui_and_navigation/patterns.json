@@ -94,14 +94,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Model:\n    int: count := 5\n\nScreen:\n    int: shown := 0\n    int: value\n    show:\n        node\\int\\shown := value\n\nPresenter:\n    @: model := @Model\n    @: view := @Screen\n    int: delta\n    click:\n        model\\int\\count += delta\n        view\\show(value := model\\int\\count)\n\nDemo:\n    return: int\n    run:\n        Model\\int\\count := 5\n        Presenter\\click(delta := 2)\n        return: Model\\int\\count * 10 + Screen\\int\\shown\n",
+          "code": "Model:\n    int: count := 5\n\nScreen:\n    int:\n        shown := 0\n        value\n    show:\n        node\\int\\shown := value\n\nPresenter:\n    @: model := @Model, view := @Screen\n    int: delta\n    click:\n        model\\int\\count += delta\n        view\\show(value := model\\int\\count)\n\nDemo:\n    return: int\n    run:\n        Model\\int\\count := 5\n        Presenter\\click(delta := 2)\n        return: Model\\int\\count * 10 + Screen\\int\\shown\n",
           "notes_ru": "Вызов Demo\\run(). Screen не знает Model; все переходы координирует Presenter.",
           "notes_en": "Call Demo\\run(). Screen has no reference to Model; Presenter coordinates the changes.",
           "metrics": {
-            "characters": 286,
+            "characters": 281,
             "nonblank_lines": 20,
-            "utf8_bytes": 427,
-            "sha256": "0d6d238cdf14f16ad2af8b846e1d40f6788f390a6c821f6afca2cb9a696ceb9a"
+            "utf8_bytes": 428,
+            "sha256": "965fd2964089dfb0ae3be928ed72fc7afecb48a7b6d6dd101292dbbde460b088"
           }
         },
         {
@@ -158,14 +158,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Screen:\n    int: shown := 0\n    int: value\n    show:\n        node\\int\\shown := value\n\nViewModel:\n    int: count := 0\n    int: value\n    @: changed := @Screen\\show\n    set:\n        node\\int\\count := value\n        changed(value := node\\int\\count * 2)\n\nDemo:\n    return: int\n    run:\n        ViewModel\\set(value := 6)\n        return: Screen\\int\\shown\n",
+          "code": "Screen:\n    int:\n        shown := 0\n        value\n    show:\n        node\\int\\shown := value\n\nViewModel:\n    int:\n        count := 0\n        value\n    @: changed := @Screen\\show\n    set:\n        node\\int\\count := value\n        changed(value := node\\int\\count * 2)\n\nDemo:\n    return: int\n    run:\n        ViewModel\\set(value := 6)\n        return: Screen\\int\\shown\n",
           "notes_ru": "Вызов Demo\\run(). changed — явно передаваемая связь, а не встроенное автоматическое наблюдение произвольного графа.",
           "notes_en": "Call Demo\\run(). changed is an explicit binding, not automatic observation of arbitrary graph mutations.",
           "metrics": {
-            "characters": 230,
-            "nonblank_lines": 17,
-            "utf8_bytes": 348,
-            "sha256": "10e3b8aeea4b8f8a5a465cfc6d6ee893c0761caf5547231a9d7e7bffae738ca0"
+            "characters": 222,
+            "nonblank_lines": 19,
+            "utf8_bytes": 362,
+            "sha256": "ac2075929d5ca1f5d4c1e51db24dfe4cb9449226b44f2d24f897f991dca6343e"
           }
         },
         {
@@ -222,14 +222,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Reducer:\n    int: state\n    int: delta\n    return: int\n    reduce:\n        return: state + delta\n\nStore:\n    int: state := 0\n    int: delta\n    dispatch:\n        node\\int\\state := Reducer\\reduce(node\\int\\state delta)\n\nDemo:\n    return: int\n    run:\n        Store\\int\\state := 0\n        Store\\dispatch(delta := 2)\n        int: previous := Store\\int\\state\n        Store\\dispatch(delta := 3)\n        return: previous * 10 + Store\\int\\state\n",
+          "code": "Reducer:\n    int: state delta\n    return: int\n    reduce:\n        return: state + delta\n\nStore:\n    int:\n        state := 0\n        delta\n    dispatch:\n        node\\int\\state := Reducer\\reduce(node\\int\\state delta)\n\nDemo:\n    return: int\n    run:\n        Store\\int\\state := 0\n        Store\\dispatch(delta := 2)\n        int: previous := Store\\int\\state\n        Store\\dispatch(delta := 3)\n        return: previous * 10 + Store\\int\\state\n",
           "notes_ru": "Вызов Demo\\run(). Редуктор чист в данном примере; изменяется только ссылка/значение store. Состояние — скаляр, поэтому старое значение сохраняется обычным копированием.",
           "notes_en": "Call Demo\\run(). The reducer is pure in this example; only the store changes. Scalar state retains its previous value by ordinary value copying.",
           "metrics": {
-            "characters": 296,
+            "characters": 288,
             "nonblank_lines": 19,
-            "utf8_bytes": 437,
-            "sha256": "bba21acbdf0177c573092553f5c7ee2c80616d7a1cb6b418494fa26215d25c5c"
+            "utf8_bytes": 435,
+            "sha256": "845f3d61eec68d05a44f7b08e0a22c5a247c179b349fe3fd21160814faee5669"
           }
         },
         {
@@ -288,14 +288,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Front:\n    int: admitted\n    int: route\n    return: int\n    handle:\n        if: admitted = 0\n            return: 403\n        if: route = 1\n            return: 200\n        return: 404\n    demo:\n        return: handle(1 1)\n",
+          "code": "Front:\n    int: admitted route\n    return: int\n    handle:\n        if: admitted = 0\n            return: 403\n        if: route = 1\n            return: 200\n        return: 404\n    demo:\n        return: handle(1 1)\n",
           "notes_ru": "Вызов Front\\demo(). Это принимающее ядро HTTP-профиля: провайдер декодирует application/lmx в Message, нормализует endpoint/route и выполняет admission до вызова handle. Числа — результаты выбранного тестового response-mapping.",
           "notes_en": "Call Front\\demo(). This is the receiving core of the HTTP profile: its provider decodes application/lmx into a Message, normalizes endpoint/route, and performs admission before handle. Numbers are the test response mapping.",
           "metrics": {
-            "characters": 119,
-            "nonblank_lines": 12,
-            "utf8_bytes": 221,
-            "sha256": "9933945c2273214e112fc65f0ba49d81ae977110df1cb7e2d09461373ab497f7"
+            "characters": 115,
+            "nonblank_lines": 11,
+            "utf8_bytes": 212,
+            "sha256": "2e91fd58616438ecb887e2eab9957183242aacb4cd179f73b4b2a4fcd235e019"
           }
         },
         {
@@ -420,14 +420,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Navigation:\n    int: screen := 1\n    int: valid\n    return: int\n    submit:\n        if: node\\int\\screen = 1 && valid != 0\n            node\\int\\screen := 2\n        return: node\\int\\screen\n    demo:\n        node\\int\\screen := 1\n        return: submit(valid := 1)\n",
+          "code": "Navigation:\n    int:\n        screen := 1\n        valid\n    return: int\n    submit:\n        if: node\\int\\screen = 1 && valid != 0\n            node\\int\\screen := 2\n        return: node\\int\\screen\n    demo:\n        node\\int\\screen := 1\n        return: submit(valid := 1)\n",
           "notes_ru": "Вызов Navigation\\demo(). node\\screen хранит состояние конкретного владельца навигации; в многопользовательском сервисе это отдельный session Message, не глобальная переменная.",
           "notes_en": "Call Navigation\\demo(). node\\screen belongs to one navigation owner; a multi-user service uses a separate session Message, not a global variable.",
           "metrics": {
-            "characters": 166,
-            "nonblank_lines": 11,
-            "utf8_bytes": 261,
-            "sha256": "0841ea6aea4c841aabf947380d452a4bbf3d9092a77eda71bc1879318f1372dd"
+            "characters": 162,
+            "nonblank_lines": 12,
+            "utf8_bytes": 268,
+            "sha256": "9e56ee63459ea55451374dac3fbd07a51651271899ed050feb8cc4a9890b4ac8"
           }
         },
         {

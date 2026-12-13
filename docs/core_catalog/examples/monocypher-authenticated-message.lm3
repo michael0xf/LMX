@@ -6,10 +6,10 @@ MonocypherAuthenticatedMessage:
     run:
         [32]uint8_t: key
         [24]uint8_t: nonce
-        []uint8_t: header := [1 0 2 0]
-        []uint8_t: message := [108 97 117 110 99 104 32 97 116 32 100 97 119 110]
-        [14]uint8_t: ciphertext
-        [14]uint8_t: restored
+        []uint8_t:
+            header := [1 0 2 0]
+            message := [108 97 117 110 99 104 32 97 116 32 100 97 119 110]
+        [14]uint8_t: ciphertext restored
         [16]uint8_t: tag
         size_t: i := 0
         while: i < 32

@@ -6,18 +6,14 @@ C99SignatureData_graphics_nuklear:
         @BridgeAbi\Pointer: arg_list
         return: @BridgeAbi\Pointer
     d_0a5ff48b04ff92bda7ed:
-        @BridgeAbi\Pointer: arg_ptr
-        @BridgeAbi\Pointer: arg_user_data
+        @BridgeAbi\Pointer: arg_ptr arg_user_data
     d_0beb4cb5d59dc4372070:
         @BridgeAbi\Pointer: arg_img_memory
-        int: arg_img_width
-        int: arg_img_height
+        int: arg_img_width arg_img_height
         @BridgeAbi\NativeRecord: arg_img_dst
         @BridgeAbi\Pointer: arg_texture_data_mask
-        int: arg_tex_width
-        int: arg_tex_height
-        char: arg_white
-        char: arg_black
+        int: arg_tex_width arg_tex_height
+        char: arg_white arg_black
     d_11d657fe102a13a54dea:
         @BridgeAbi\Pointer: arg_data
         unsigned: arg_fontstart
@@ -31,8 +27,7 @@ C99SignatureData_graphics_nuklear:
         return: uchar
     d_153862c068b4c6c0a6c6:
         @BridgeAbi\Pointer: arg_ctx
-        float: arg_dx
-        float: arg_dy
+        float: arg_dx arg_dy
     d_15e5e130416ea8e57a13:
         @BridgeAbi\Pointer: arg_range
         int: arg_count
@@ -40,26 +35,20 @@ C99SignatureData_graphics_nuklear:
     d_176e313701e9132cf9c8:
         @BridgeAbi\Pointer: arg_v
         uchar: arg_type
-        int: arg_x
-        int: arg_y
-        int: arg_cx
-        int: arg_cy
+        int: arg_x arg_y arg_cx arg_cy
     d_196a8da5df121abcee15:
-        @BridgeAbi\Pointer: arg_attr
-        @BridgeAbi\Pointer: arg_vals
+        @BridgeAbi\Pointer: arg_attr arg_vals
         @BridgeAbi\Enum: arg_format
     d_1bcb1a0831c421f85394:
         @BridgeAbi\NativeValue: arg_handle
         float: arg_height
         @BridgeAbi\Pointer: arg_glyph
-        @BridgeAbi\NativeValue: arg_codepoint
-        @BridgeAbi\NativeValue: arg_next_codepoint
+        @BridgeAbi\NativeValue: arg_codepoint arg_next_codepoint
     d_1bcd100450e67d51d801:
         @BridgeAbi\Pointer: arg_font
         float: arg_pixel_height
         @BridgeAbi\NativeValue: arg_fallback_codepoint
-        @BridgeAbi\Pointer: arg_glyphs
-        @BridgeAbi\Pointer: arg_baked_font
+        @BridgeAbi\Pointer: arg_glyphs arg_baked_font
         @BridgeAbi\NativeValue: arg_atlas
     d_1f783f350859f82db19b:
         @BridgeAbi\Pointer: arg_b
@@ -69,10 +58,8 @@ C99SignatureData_graphics_nuklear:
         int: arg_glyph
         return: int
     d_20be314ad7b53e3a31a9:
-        @BridgeAbi\Pointer: arg_c
-        @BridgeAbi\Pointer: arg_first
-        int: arg_x0
-        int: arg_width
+        @BridgeAbi\Pointer: arg_c arg_first
+        int: arg_x0 arg_width
         @BridgeAbi\Pointer: arg_pwaste
         return: int
     d_217474a2547cf8bd0f1f:
@@ -88,20 +75,14 @@ C99SignatureData_graphics_nuklear:
     d_274cd5c52853c5b0678f:
         @BridgeAbi\Pointer: arg_out
         @BridgeAbi\NativeValue: arg_state
-        @BridgeAbi\Pointer: arg_style
-        @BridgeAbi\Pointer: arg_bounds
-        float: arg_min
-        float: arg_value
-        float: arg_max
+        @BridgeAbi\Pointer: arg_style arg_bounds
+        float: arg_min arg_value arg_max
         @BridgeAbi\Enum: arg_zero_direction
         float: arg_dead_zone_percent
     d_298445409bbb1d13c4eb:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_win
-        @BridgeAbi\Pointer: arg_id
+        @BridgeAbi\Pointer: arg_ctx arg_win arg_id
         int: arg_is_clicked
-        @BridgeAbi\NativeRecord: arg_header
-        @BridgeAbi\NativeRecord: arg_size
+        @BridgeAbi\NativeRecord: arg_header arg_size
         return: int
     d_2a4996da4419b032391e:
         @BridgeAbi\Pointer: arg_list
@@ -110,25 +91,15 @@ C99SignatureData_graphics_nuklear:
         @BridgeAbi\Pointer: arg_element
         return: int
     d_2d4a8b77eb2566ed26db:
-        @BridgeAbi\Pointer: arg_state
-        @BridgeAbi\Pointer: arg_out
+        @BridgeAbi\Pointer: arg_state arg_out
         @BridgeAbi\NativeRecord: arg_bounds
-        float: arg_min
-        float: arg_val
-        float: arg_max
-        float: arg_step
+        float: arg_min arg_val arg_max arg_step
         @BridgeAbi\Enum: arg_zero_direction
         float: arg_dead_zone_percent
-        @BridgeAbi\Pointer: arg_style
-        @BridgeAbi\Pointer: arg_in
+        @BridgeAbi\Pointer: arg_style arg_in
         return: float
     d_2dbedb2383a7f37a9898:
-        @BridgeAbi\NativeArray: arg_orig
-        @BridgeAbi\NativeArray: arg_ray
-        @BridgeAbi\NativeArray: arg_q0
-        @BridgeAbi\NativeArray: arg_q1
-        @BridgeAbi\NativeArray: arg_q2
-        @BridgeAbi\NativeArray: arg_hits
+        @BridgeAbi\NativeArray: arg_orig arg_ray arg_q0 arg_q1 arg_q2 arg_hits
         return: int
     d_2dee06ae40e770c487d4:
         char: arg_c
@@ -138,46 +109,31 @@ C99SignatureData_graphics_nuklear:
         int: arg_i
         return: char
     d_334a1d8042a447866432:
-        @BridgeAbi\Pointer: arg_state
-        @BridgeAbi\Pointer: arg_in
+        @BridgeAbi\Pointer: arg_state arg_in
         @BridgeAbi\NativeRecord: arg_bounds
-        float: arg_knob_min
-        float: arg_knob_max
-        float: arg_knob_value
-        float: arg_knob_step
-        float: arg_knob_steps
+        float: arg_knob_min arg_knob_max arg_knob_value arg_knob_step arg_knob_steps
         @BridgeAbi\Enum: arg_zero_direction
         float: arg_dead_zone_percent
         return: float
     d_34bd7cdddc01c84648f3:
         @BridgeAbi\Pointer: arg_edit
-        int: arg_line_start
-        int: arg_char_id
+        int: arg_line_start arg_char_id
         @BridgeAbi\Pointer: arg_font
         return: float
     d_35b5ee65c9891fc40c07:
         @BridgeAbi\Pointer: arg_b
     d_399195ae190f910d270e:
         @BridgeAbi\Pointer: arg_c
-        int: arg_width
-        int: arg_height
+        int: arg_width arg_height
         return: @BridgeAbi\NativeValue
     d_39987fcd6fbaf1abd76c:
-        @BridgeAbi\Pointer: arg_a
-        @BridgeAbi\Pointer: arg_b
+        @BridgeAbi\Pointer: arg_a arg_b
         return: @BridgeAbi\NativeValue
     d_3b64376c580e87548841:
-        @BridgeAbi\Pointer: arg_result
-        @BridgeAbi\Pointer: arg_pts
-        @BridgeAbi\Pointer: arg_wcount
+        @BridgeAbi\Pointer: arg_result arg_pts arg_wcount
         int: arg_windings
-        float: arg_scale_x
-        float: arg_scale_y
-        float: arg_shift_x
-        float: arg_shift_y
-        int: arg_off_x
-        int: arg_off_y
-        int: arg_invert
+        float: arg_scale_x arg_scale_y arg_shift_x arg_shift_y
+        int: arg_off_x arg_off_y arg_invert
         @BridgeAbi\Pointer: arg_userdata
     d_3cf6bf37260d7532cb31:
         @BridgeAbi\Pointer: arg_state
@@ -190,10 +146,7 @@ C99SignatureData_graphics_nuklear:
         @BridgeAbi\Pointer: arg_scanline
         int: arg_x
         @BridgeAbi\Pointer: arg_e
-        float: arg_x0
-        float: arg_y0
-        float: arg_x1
-        float: arg_y1
+        float: arg_x0 arg_y0 arg_x1 arg_y1
     d_420b8ea2346d4b7209d2:
         @BridgeAbi\NativeValue: arg_handle
         float: arg_height
@@ -201,12 +154,7 @@ C99SignatureData_graphics_nuklear:
         int: arg_len
         return: float
     d_430950bea50f02862a49:
-        @BridgeAbi\Pointer: arg_baker
-        @BridgeAbi\Pointer: arg_image_memory
-        @BridgeAbi\Pointer: arg_width
-        @BridgeAbi\Pointer: arg_height
-        @BridgeAbi\Pointer: arg_custom
-        @BridgeAbi\Pointer: arg_config_list
+        @BridgeAbi\Pointer: arg_baker arg_image_memory arg_width arg_height arg_custom arg_config_list
         int: arg_count
         @BridgeAbi\Pointer: arg_alloc
         return: int
@@ -223,17 +171,14 @@ C99SignatureData_graphics_nuklear:
     d_463e800c875e260310e3:
         @BridgeAbi\Pointer: arg_ctx
         @BridgeAbi\Enum: arg_type
-        @BridgeAbi\Pointer: arg_img
-        @BridgeAbi\Pointer: arg_title
+        @BridgeAbi\Pointer: arg_img arg_title
         @BridgeAbi\Enum: arg_initial_state
         @BridgeAbi\Pointer: arg_hash
-        int: arg_len
-        int: arg_line
+        int: arg_len arg_line
         return: int
     d_468bea84bc13a994c59e:
         @BridgeAbi\Pointer: arg_b
-        int: arg_key
-        int: arg_outcount
+        int: arg_key arg_outcount
         @BridgeAbi\Pointer: arg_out
     d_49cebb79d1666a932fa1:
         @BridgeAbi\Pointer: arg_info
@@ -248,8 +193,7 @@ C99SignatureData_graphics_nuklear:
         @BridgeAbi\Pointer: arg_arg1
         @BridgeAbi\NativeValue: arg_userdata
     d_5192962739f45b007069:
-        @BridgeAbi\Pointer: arg_r
-        @BridgeAbi\Pointer: arg_edit
+        @BridgeAbi\Pointer: arg_r arg_edit
         int: arg_line_start_id
         float: arg_row_height
         @BridgeAbi\Pointer: arg_font
@@ -258,43 +202,33 @@ C99SignatureData_graphics_nuklear:
         int: arg_idx
         return: int
     d_5609d8a7cf5057f316a4:
-        @BridgeAbi\Pointer: arg_hh
-        @BridgeAbi\Pointer: arg_p
+        @BridgeAbi\Pointer: arg_hh arg_p
     d_565f5e491dff54224d19:
         @BridgeAbi\Pointer: arg_state
-        int: arg_pos
-        int: arg_insert_len
-        int: arg_delete_len
+        int: arg_pos arg_insert_len arg_delete_len
         return: @BridgeAbi\Pointer
     d_58267bb82199de77aaf7:
-        @BridgeAbi\Pointer: arg_state
-        @BridgeAbi\Pointer: arg_out
+        @BridgeAbi\Pointer: arg_state arg_out
         @BridgeAbi\NativeRecord: arg_bounds
         @BridgeAbi\Pointer: arg_str
         int: arg_len
         @BridgeAbi\NativeValue: arg_align
         @BridgeAbi\Pointer: arg_value
         @BridgeAbi\Enum: arg_sym
-        @BridgeAbi\Pointer: arg_style
-        @BridgeAbi\Pointer: arg_in
-        @BridgeAbi\Pointer: arg_font
+        @BridgeAbi\Pointer: arg_style arg_in arg_font
         return: @BridgeAbi\NativeValue
     d_5a3973a4aea43f54812b:
         @BridgeAbi\Pointer: arg_edit
-        float: arg_x
-        float: arg_y
+        float: arg_x arg_y
         @BridgeAbi\Pointer: arg_font
         float: arg_row_height
         return: int
     d_5a84d739afdca1dd09d6:
         @BridgeAbi\Pointer: arg_pixels
-        int: arg_w
-        int: arg_h
-        int: arg_stride_in_bytes
+        int: arg_w arg_h arg_stride_in_bytes
         unsigned: arg_kernel_width
     d_5cecadb5fa78f65c7f98:
-        @BridgeAbi\Pointer: arg_a
-        @BridgeAbi\Pointer: arg_b
+        @BridgeAbi\Pointer: arg_a arg_b
         return: int
     d_5f0dc382140af1104ad4:
         @BridgeAbi\Pointer: arg_p
@@ -307,15 +241,11 @@ C99SignatureData_graphics_nuklear:
         return: @BridgeAbi\NativeValue
     d_6579095aecde21ec08e0:
         @BridgeAbi\Pointer: arg_canvas
-        short: arg_x
-        short: arg_y
-        ushort: arg_w
-        ushort: arg_h
+        short: arg_x arg_y
+        ushort: arg_w arg_h
         @BridgeAbi\NativeValue: arg_callback_data
     d_6624ca873d7fbdfac88f:
-        @BridgeAbi\Pointer: arg_temp
-        @BridgeAbi\Pointer: arg_glyph_count
-        @BridgeAbi\Pointer: arg_config_list
+        @BridgeAbi\Pointer: arg_temp arg_glyph_count arg_config_list
         int: arg_count
     d_67bfe652a9d4bc97d849:
         @BridgeAbi\Pointer: arg_font
@@ -328,8 +258,7 @@ C99SignatureData_graphics_nuklear:
         @BridgeAbi\Pointer: arg_i
         return: @BridgeAbi\Pointer
     d_6b3b59c7f481681f580b:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_win
+        @BridgeAbi\Pointer: arg_ctx arg_win
         @BridgeAbi\NativeRecord: arg_size
         @BridgeAbi\NativeValue: arg_is_clicked
         @BridgeAbi\NativeRecord: arg_header
@@ -343,16 +272,13 @@ C99SignatureData_graphics_nuklear:
         return: @BridgeAbi\NativeValue
     d_73ad59ac04bb77b1e17c:
         @BridgeAbi\Pointer: arg_context
-        int: arg_width
-        int: arg_height
+        int: arg_width arg_height
         return: @BridgeAbi\NativeValue
     d_74981e9b5aa4a9e2caa0:
         @BridgeAbi\Pointer: arg_fc
         unsigned: arg_nm
         @BridgeAbi\Pointer: arg_name
-        int: arg_nlen
-        int: arg_target_id
-        int: arg_next_id
+        int: arg_nlen arg_target_id arg_next_id
         return: int
     d_760c32a2eaf43e53db86:
         @BridgeAbi\Pointer: arg_s
@@ -378,18 +304,14 @@ C99SignatureData_graphics_nuklear:
         @BridgeAbi\Pointer: arg_i
         return: @BridgeAbi\NativeValue
     d_7b977debfe51eadeb389:
-        @BridgeAbi\Pointer: arg_baker
-        @BridgeAbi\Pointer: arg_image_memory
-        int: arg_width
-        int: arg_height
+        @BridgeAbi\Pointer: arg_baker arg_image_memory
+        int: arg_width arg_height
         @BridgeAbi\Pointer: arg_glyphs
         int: arg_glyphs_count
         @BridgeAbi\Pointer: arg_config_list
         int: arg_font_count
     d_7c09a2911e1f67594fa3:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_win
-        @BridgeAbi\Pointer: arg_g
+        @BridgeAbi\Pointer: arg_ctx arg_win arg_g
         float: arg_value
         int: arg_slot
         return: @BridgeAbi\NativeValue
@@ -400,12 +322,7 @@ C99SignatureData_graphics_nuklear:
     d_7c7e37b3fe072b3f6444:
         @BridgeAbi\Pointer: arg_c
         uchar: arg_type
-        int: arg_x
-        int: arg_y
-        int: arg_cx
-        int: arg_cy
-        int: arg_cx1
-        int: arg_cy1
+        int: arg_x arg_y arg_cx arg_cy arg_cx1 arg_cy1
     d_80d974740e1fb6f8165f:
         @BridgeAbi\Pointer: arg_list
         @BridgeAbi\NativeRecord: arg_clip
@@ -414,31 +331,26 @@ C99SignatureData_graphics_nuklear:
     d_81292c0c46c001a62df5:
         @BridgeAbi\Pointer: arg_ctx
         @BridgeAbi\Enum: arg_type
-        @BridgeAbi\Pointer: arg_img
-        @BridgeAbi\Pointer: arg_title
-        @BridgeAbi\Pointer: arg_state
+        @BridgeAbi\Pointer: arg_img arg_title arg_state
         return: int
     d_82e218b569e0951aa89a:
         @BridgeAbi\Pointer: arg_arg1
         @BridgeAbi\NativeValue: arg_unicode
         return: @BridgeAbi\NativeValue
     d_83cf331246ad89cc3fb8:
-        float: arg_x
-        float: arg_y
+        float: arg_x arg_y
         int: arg_nverts
         @BridgeAbi\Pointer: arg_verts
         return: int
     d_850e62fbb68655278dac:
         @BridgeAbi\Pointer: arg_ctx
-        int: arg_count
-        int: arg_item_height
+        int: arg_count arg_item_height
         return: float
     d_880068a8f7d3cb155841:
         @BridgeAbi\Pointer: arg_b
         int: arg_o
     d_88619fc774fbb77f8c78:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_font
+        @BridgeAbi\Pointer: arg_ctx arg_font
     d_8a723be38af8972af6ec:
         @BridgeAbi\NativeValue: arg_arg1
         @BridgeAbi\Pointer: arg_arg2
@@ -448,16 +360,12 @@ C99SignatureData_graphics_nuklear:
         int: arg_len
         @BridgeAbi\NativeRecord: arg_padding
         @BridgeAbi\NativeValue: arg_align
-        @BridgeAbi\Pointer: arg_font
-        @BridgeAbi\Pointer: arg_out_label
-        @BridgeAbi\Pointer: arg_out_glyph_width
+        @BridgeAbi\Pointer: arg_font arg_out_label arg_out_glyph_width
     d_95391da66351ea8942d7:
         @BridgeAbi\Pointer: arg_state
     d_9ac17b4f73a4d8415753:
-        @BridgeAbi\Pointer: arg_find
-        @BridgeAbi\Pointer: arg_state
-        int: arg_n
-        int: arg_single_line
+        @BridgeAbi\Pointer: arg_find arg_state
+        int: arg_n arg_single_line
         @BridgeAbi\Pointer: arg_font
         float: arg_row_height
     d_9da1b4d228b2673dc29c:
@@ -468,15 +376,13 @@ C99SignatureData_graphics_nuklear:
         return: int
     d_9f39949d9f11fcd2421d:
         @BridgeAbi\Pointer: arg_info
-        int: arg_glyph1
-        int: arg_glyph2
+        int: arg_glyph1 arg_glyph2
         return: int
     d_a080ce6852beec6ebf0d:
         @BridgeAbi\NativeValue: arg_handle
         float: arg_font_height
         @BridgeAbi\Pointer: arg_glyph
-        @BridgeAbi\NativeValue: arg_codepoint
-        @BridgeAbi\NativeValue: arg_next_codepoint
+        @BridgeAbi\NativeValue: arg_codepoint arg_next_codepoint
     d_a52ab2245492f0a06a42:
         @BridgeAbi\Pointer: arg_p
         int: arg_n
@@ -500,36 +406,18 @@ C99SignatureData_graphics_nuklear:
         int: arg_len
     d_a78e34ff1652c2a20453:
         @BridgeAbi\Pointer: arg_c
-        int: arg_x
-        int: arg_y
+        int: arg_x arg_y
     d_a8fce64389b7715be33f:
-        @BridgeAbi\Pointer: arg_points
-        @BridgeAbi\Pointer: arg_num_points
-        float: arg_x0
-        float: arg_y0
-        float: arg_x1
-        float: arg_y1
-        float: arg_x2
-        float: arg_y2
-        float: arg_x3
-        float: arg_y3
-        float: arg_objspace_flatness_squared
+        @BridgeAbi\Pointer: arg_points arg_num_points
+        float: arg_x0 arg_y0 arg_x1 arg_y1 arg_x2 arg_y2 arg_x3 arg_y3 arg_objspace_flatness_squared
         int: arg_n
     d_b3f84cf641f0a5932168:
-        @BridgeAbi\Pointer: arg_points
-        @BridgeAbi\Pointer: arg_num_points
-        float: arg_x0
-        float: arg_y0
-        float: arg_x1
-        float: arg_y1
-        float: arg_x2
-        float: arg_y2
-        float: arg_objspace_flatness_squared
+        @BridgeAbi\Pointer: arg_points arg_num_points
+        float: arg_x0 arg_y0 arg_x1 arg_y1 arg_x2 arg_y2 arg_objspace_flatness_squared
         int: arg_n
         return: int
     d_b56c80841bd4a629d59d:
-        float: arg_height
-        float: arg_width
+        float: arg_height arg_width
         return: float
     d_b6cf81ae853b0cf00ea1:
         unsigned: arg_adler32
@@ -543,8 +431,7 @@ C99SignatureData_graphics_nuklear:
         return: @BridgeAbi\Pointer
     d_b85f35ff21baf0e9149a:
         @BridgeAbi\Pointer: arg_memory
-        int: arg_glyph_count
-        int: arg_count
+        int: arg_glyph_count arg_count
         @BridgeAbi\Pointer: arg_alloc
         return: @BridgeAbi\Pointer
     d_b8bc2eaa96d8fc6cf418:
@@ -554,45 +441,34 @@ C99SignatureData_graphics_nuklear:
     d_bcbb624574067cccfa6d:
         @BridgeAbi\Pointer: arg_ctx
         @BridgeAbi\Enum: arg_type
-        @BridgeAbi\Pointer: arg_img
-        @BridgeAbi\Pointer: arg_title
+        @BridgeAbi\Pointer: arg_img arg_title
         int: arg_title_len
-        @BridgeAbi\Pointer: arg_state
-        @BridgeAbi\Pointer: arg_selected
+        @BridgeAbi\Pointer: arg_state arg_selected
         return: int
     d_bf5f3e0974249fa07f9c:
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_config
-        @BridgeAbi\NativeRecord: arg_pos
-        @BridgeAbi\NativeRecord: arg_uv
-        @BridgeAbi\NativeRecord: arg_color
+        @BridgeAbi\Pointer: arg_dst arg_config
+        @BridgeAbi\NativeRecord: arg_pos arg_uv arg_color
         return: @BridgeAbi\Pointer
     d_c084df99177f86863a76:
-        @BridgeAbi\Pointer: arg_info
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_info arg_data
         int: arg_fontstart
         return: int
     d_c0d90a05fae29132cff2:
         @BridgeAbi\Pointer: arg_vertices
         int: arg_num_verts
         float: arg_objspace_flatness
-        @BridgeAbi\Pointer: arg_contour_lengths
-        @BridgeAbi\Pointer: arg_num_contours
-        @BridgeAbi\Pointer: arg_userdata
+        @BridgeAbi\Pointer: arg_contour_lengths arg_num_contours arg_userdata
         return: @BridgeAbi\Pointer
     d_c27309f83f030a927a51:
         @BridgeAbi\Pointer: arg_coverageTable
         int: arg_glyph
         return: int
     d_c4560375bb8f654186be:
-        @BridgeAbi\Pointer: arg_output
-        @BridgeAbi\Pointer: arg_i
+        @BridgeAbi\Pointer: arg_output arg_i
         unsigned: arg_length
         return: unsigned
     d_c58704f8094bb7e95251:
-        float: arg_a
-        float: arg_b
-        float: arg_c
+        float: arg_a arg_b arg_c
         @BridgeAbi\Pointer: arg_r
         return: int
     d_c609f1d73e79a9410dd1:
@@ -600,8 +476,7 @@ C99SignatureData_graphics_nuklear:
         size_t: arg_size
         return: @BridgeAbi\NativeValue
     d_c6836354253d0c6c98e8:
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_values
+        @BridgeAbi\Pointer: arg_dst arg_values
         int: arg_value_count
         @BridgeAbi\Enum: arg_format
     d_c8363e92ec95d52024e7:
@@ -611,30 +486,23 @@ C99SignatureData_graphics_nuklear:
     d_cb7581e6e29f3398c4b8:
         @BridgeAbi\Pointer: arg_ctx
         @BridgeAbi\Enum: arg_type
-        @BridgeAbi\Pointer: arg_img
-        @BridgeAbi\Pointer: arg_title
+        @BridgeAbi\Pointer: arg_img arg_title
         @BridgeAbi\Enum: arg_initial_state
-        @BridgeAbi\Pointer: arg_selected
-        @BridgeAbi\Pointer: arg_hash
-        int: arg_len
-        int: arg_line
+        @BridgeAbi\Pointer: arg_selected arg_hash
+        int: arg_len arg_line
         return: int
     d_d0748dcc8d577f0a1b75:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_win
-        @BridgeAbi\Pointer: arg_chart
+        @BridgeAbi\Pointer: arg_ctx arg_win arg_chart
         float: arg_value
         int: arg_slot
         return: @BridgeAbi\NativeValue
     d_d45199a4768d1b1d0231:
         @BridgeAbi\Pointer: arg_b
-        int: arg_o
-        int: arg_s
+        int: arg_o arg_s
         return: @BridgeAbi\NativeValue
     d_d4ce4331d012337137ed:
         @BridgeAbi\Pointer: arg_out_memory
-        int: arg_img_width
-        int: arg_img_height
+        int: arg_img_width arg_img_height
         @BridgeAbi\Pointer: arg_in_memory
     d_d5e0b715426f1eb56b45:
         @BridgeAbi\Pointer: arg_scanline
@@ -642,8 +510,7 @@ C99SignatureData_graphics_nuklear:
         @BridgeAbi\Pointer: arg_e
         int: arg_max_weight
     d_d6dab2e7007506b5e4bc:
-        @BridgeAbi\Pointer: arg_scanline
-        @BridgeAbi\Pointer: arg_scanline_fill
+        @BridgeAbi\Pointer: arg_scanline arg_scanline_fill
         int: arg_len
         @BridgeAbi\Pointer: arg_e
         float: arg_y_top
@@ -655,39 +522,27 @@ C99SignatureData_graphics_nuklear:
         return: float
     d_d8dc65f8e9e6fb0985cd:
         @BridgeAbi\Pointer: arg_ctx
-        float: arg_dx1
-        float: arg_dy1
-        float: arg_dx2
-        float: arg_dy2
-        float: arg_dx3
-        float: arg_dy3
+        float: arg_dx1 arg_dy1 arg_dx2 arg_dy2 arg_dx3 arg_dy3
     d_de4d891392455e2e468c:
         @BridgeAbi\Pointer: arg_list
-        @BridgeAbi\NativeRecord: arg_a
-        @BridgeAbi\NativeRecord: arg_c
-        @BridgeAbi\NativeRecord: arg_uva
-        @BridgeAbi\NativeRecord: arg_uvc
-        @BridgeAbi\NativeRecord: arg_color
+        @BridgeAbi\NativeRecord: arg_a arg_c arg_uva arg_uvc arg_color
     d_de69e3b5375f632e1773:
         @BridgeAbi\Pointer: arg_list
         int: arg_count
         return: @BridgeAbi\Pointer
     d_debc0625ad8942f37857:
-        float: arg_x
-        float: arg_y
+        float: arg_x arg_y
         @BridgeAbi\Pointer: arg_text
     d_e038f4bc0ba71d6fa131:
         @BridgeAbi\Pointer: arg_font_collection
         return: int
     d_e191d7cc1c0d21de2198:
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_src
+        @BridgeAbi\Pointer: arg_dst arg_src
     d_e1a045bca1820ca1de3f:
         @BridgeAbi\Pointer: arg_p
         return: short
     d_e4218e92a84190dcf23f:
-        @BridgeAbi\Pointer: arg_variant
-        @BridgeAbi\Pointer: arg_buffer
+        @BridgeAbi\Pointer: arg_variant arg_buffer
         int: arg_len
     d_e515c622935390c44a7f:
         @BridgeAbi\Pointer: arg_b
@@ -700,15 +555,10 @@ C99SignatureData_graphics_nuklear:
         @BridgeAbi\Pointer: arg_input
         return: unsigned
     d_ec365bd0ba0c2d6027bb:
-        float: arg_height
-        float: arg_tx0
-        float: arg_tx1
-        float: arg_bx0
-        float: arg_bx1
+        float: arg_height arg_tx0 arg_tx1 arg_bx0 arg_bx1
         return: float
     d_eda12a8eb715883a48d5:
-        @BridgeAbi\Pointer: arg_font_collection
-        @BridgeAbi\Pointer: arg_name_utf8
+        @BridgeAbi\Pointer: arg_font_collection arg_name_utf8
         int: arg_flags
         return: int
     d_eed6118ea2cf19a6e718:
@@ -718,46 +568,30 @@ C99SignatureData_graphics_nuklear:
     d_eeea4f205c63296b964f:
         @BridgeAbi\Pointer: arg_points
         int: arg_n
-        float: arg_x
-        float: arg_y
+        float: arg_x arg_y
     d_ef47e51aae4b03b127bb:
-        @BridgeAbi\Pointer: arg_hh
-        @BridgeAbi\Pointer: arg_userdata
+        @BridgeAbi\Pointer: arg_hh arg_userdata
     d_f303ad938130e664e885:
         @BridgeAbi\Pointer: arg_info
         int: arg_glyph_index
         return: int
     d_f427bcaee5723db39aa2:
-        float: arg_height
-        float: arg_top_width
-        float: arg_bottom_width
+        float: arg_height arg_top_width arg_bottom_width
         return: float
     d_f4d54760e5493929220c:
-        @BridgeAbi\NativeValue: arg_cff
-        @BridgeAbi\NativeValue: arg_fontdict
+        @BridgeAbi\NativeValue: arg_cff arg_fontdict
         return: @BridgeAbi\NativeValue
     d_f9782c46888d5dc9e669:
         @BridgeAbi\Pointer: arg_data
         int: arg_offset
         float: arg_pixel_height
         @BridgeAbi\Pointer: arg_pixels
-        int: arg_pw
-        int: arg_ph
-        int: arg_first_char
-        int: arg_num_chars
+        int: arg_pw arg_ph arg_first_char arg_num_chars
         @BridgeAbi\Pointer: arg_chardata
         return: int
     d_f9aef13b68bbcfdebab3:
         @BridgeAbi\Pointer: arg_vertices
-        int: arg_num_vertices
-        int: arg_was_off
-        int: arg_start_off
-        int: arg_sx
-        int: arg_sy
-        int: arg_scx
-        int: arg_scy
-        int: arg_cx
-        int: arg_cy
+        int: arg_num_vertices arg_was_off arg_start_off arg_sx arg_sy arg_scx arg_scy arg_cx arg_cy
         return: int
     d_f9c887b540e70d517b47:
         @BridgeAbi\Pointer: arg_list

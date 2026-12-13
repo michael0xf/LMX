@@ -3,13 +3,11 @@
 
 C99SignatureData_documents_libyaml:
     d_49c5428174de3b3e7ff1:
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_buffer
+        @BridgeAbi\Pointer: arg_data arg_buffer
         size_t: arg_size
         return: int
     d_4fd4ec5ed80cac799e37:
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_buffer
+        @BridgeAbi\Pointer: arg_data arg_buffer
         size_t: arg_size
         @BridgeAbi\Pointer: arg_size_read
         return: int

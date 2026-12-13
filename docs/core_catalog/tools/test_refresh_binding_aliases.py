@@ -48,6 +48,24 @@ def fixture():
 
 
 class BindingAliasTests(unittest.TestCase):
+    def test_group_removal_preserves_library_references_and_recomputes_coordinates(self):
+        prefix = ("math:\n    lib:\n        @Unary:\n"
+                  "            a := math\\lib\\body\\a\n            b := math\\lib\\body\\b\n")
+        source = prefix + ("    @math\\lib\\Unary:\n        a := math\\lib\\a\n        b := math\\lib\\b\n")
+        previous = {"math\\" + name: {"signature": "math\\lib\\Unary", "target": "math\\lib\\" + name}
+                    for name in ("a", "b")}
+        current = {"math\\b": previous["math\\b"]}
+        rendered, locations, digest = refresh.rewrite_aliases(source, previous, current)
+        self.assertEqual(rendered, prefix + "    @math\\lib\\Unary: b := math\\lib\\b\n")
+        self.assertEqual(locations["math\\b"], 6)
+        self.assertEqual(digest, refresh.digest(prefix.encode()))
+        self.assertEqual(refresh.rewrite_aliases(rendered, current, previous)[0], source)
+        self.assertEqual(refresh.rewrite_aliases(source, previous, {})[0], prefix)
+        for name in ("a", "b"):
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "Partly indexed alias group"):
+                path = "math\\" + name
+                refresh.rewrite_aliases(source, {path: previous[path]}, {})
+
     def test_group_policy_and_explicit_choices_select_prefixed_references(self):
         for choices, selected in (({}, "sdl"), ({"math\\sqrt": "capi_cephes"}, "cephes")):
             with self.subTest(selected=selected):
@@ -117,7 +135,8 @@ class BindingAliasRefreshTests(unittest.TestCase):
         for name in ("bindings/native/test.lmx", "bindings/help/test.md"):
             self.assertEqual(after[name], before[name])
         source = after["bindings/math.lm2"].decode()
-        self.assertIn("    @math\\sdl\\SDL_double_x: sqrt := math\\sdl_sqrt\n", source)
+        self.assertIn("    @math\\sdl\\SDL_double_x:\n"
+                      "        sdl_sqrt := math\\sdl\\double\\x\\sqrt\n        sqrt := math\\sdl_sqrt\n", source)
         self.assertIn("    @math\\cephes\\cephes_double_x: cephes_sqrt := math\\cephes\\double\\x\\sqrt\n", source)
         current = json.loads(gzip.decompress(after[refresh.INDEX]))
         locations = adapters.source_locations(source)

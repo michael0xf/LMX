@@ -14,11 +14,8 @@ SubmitRead(fd=3,token=7) затем completion(7,2). Handler не вызывае
 
 ```lmx
 ProactorMessage:
-    int: token
-    int: bytes
-    @: io
-    @: completionTarget
-    @: sink
+    int: token bytes
+    @: io completionTarget sink
     begin:
         io\submitRead(3 7 completionTarget)
     completed:
@@ -65,7 +62,7 @@ proactor(Submit, Write) ->
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 138 | 11 |
+| LMX | 130 | 8 |
 | Go | 214 | 8 |
 | Erlang | 106 | 3 |
 

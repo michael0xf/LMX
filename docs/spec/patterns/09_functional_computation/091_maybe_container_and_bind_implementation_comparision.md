@@ -21,7 +21,7 @@ FxSome:
     @: value
     return: @FxMaybe
     some:
-        @: result := (int: present := 0; @: value := 0)
+        @: result := (merge(@FxMaybe, ()))
         result\int\present := 1
         result\@\value := value
         return: result
@@ -29,7 +29,7 @@ FxSome:
 FxNone:
     return: @FxMaybe
     none:
-        return: (int: present := 0; @: value := 0)
+        return: (merge(@FxMaybe, ()))
 
 FxBind:
     @FxMaybe: input
@@ -94,7 +94,7 @@ object MaybeValue {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — общая реализация | 389 | 26 |
+| LMX — общая реализация | 405 | 26 |
 | Haskell | 271 | 10 |
 | Scala | <span style="color:#176233"><u>265</u></span> | 12 |
 

@@ -11,8 +11,9 @@ GenannOneLearningStep:
         GenannNative\useLinearOutput(network)
         network\weight[0] := 0.0
         network\weight[1] := 0.0
-        [1]double: input := [2.0]
-        [1]double: desired := [4.0]
+        [1]double:
+            input := [2.0]
+            desired := [4.0]
         @double: prediction := ml\genann_run(network @input[0])
         double: before := prediction[0]
         ml\genann_train(network @input[0] @desired[0] 0.1)

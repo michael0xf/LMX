@@ -42,8 +42,7 @@ Iterator returns one item at a time and remembers where to resume.
 
 ```lmx
 cycles:
-    @: iteration
-    @: body
+    @: iteration body
     iterate:
         while: 1
             iteration()
@@ -93,27 +92,22 @@ Strategy lets the caller choose how a value will be computed.
 ```lmx
 strategy:
     int: value
-    @: operation := @twice
+    @: selected := @twice
     return: int
     twice:
         return: value * 2
     thrice:
         return: value * 3
     apply:
-        return: operation(value)
+        return: selected(value)
     demo:
-        @: selected := @twice
-        int: first := apply(5 selected)
+        int: first := apply(5)
         selected := @thrice
-        return: first + apply(5 selected)
+        return: first + apply(5)
 ```
 **Call:** `strategy\demo()`. **Expected result: 25.**
 
-`apply(5 selected)` fills two shared DATA fields: `value` receives 5, and `operation` receives the selected method. The call `operation(value)` passes the number to that method. Each arithmetic method uses only `value`, although the other DATA fields remain available.
-
-`@: selected := @twice` stores a reference without invoking it, so the first `apply` returns 10. After `selected := @thrice`, the same call form returns 15. Their sum is 25: the chosen algorithm changes while the consumer `apply` stays the same.
-
-**The default operation.** A new independent `apply(5)` uses `twice`. Within an active shared DATA, omitting the argument preserves the last explicitly supplied `operation`. A same-named CODE local does not replace that field. This follows the general [argument and DATA-frame rules](../LMX_semantics.en.md#retained-data-frame).
+`apply(5)` receives `value = 5` explicitly and takes the omitted `selected` from the active `demo` frame. Initially `selected(value)` calls `twice`. After `selected := @thrice` the same call produces 15. The first result was 10, giving a total of 25. An independent call of `apply(5)` starts with `@twice`.
 
 [Eight-language comparison: 02_strategy_comparison.md](02_strategy_comparison.md).
 
@@ -136,31 +130,22 @@ Product:
     create:
         return: Product
         small:
-            Product\int\payload := 10
-            return: (merge(@Product, ()))
+            return: derive(@Product, (int: payload := 10))
         large:
-            Product\int\payload := 20
-            return: (merge(@Product, ()))
+            return: derive(@Product, (int: payload := 20))
 
 add1:
-    @: product := @Product
+    @: product
     return: int
     execute:
         return: product\read() + 1
     demo:
-        import: Product
-        int: first := execute(create\small())
-        return: first + execute(create\large())
+        int: first := execute(Product\create\small())
+        return: first + execute(Product\create\large())
 ```
 **Call:** `add1\demo()`. **Expected result: 32.**
 
-The author's `Product` structure supplies the prototype, its reader, and two factory methods. The consumer and its demonstration share `add1`.
-
-`Product\payload` selects the persistent prototype field, initialized to 0. Each factory sets its value before `(merge(@Product, ()))` creates a separate product. `execute` reads the supplied product and adds one: the two calls return 11 and 21.
-
-If both products are retained, their readers continue to return 10 and 20 after the second creation; the prototype itself contains 20. `import: Product` exposes `create`, while `execute` is already available in its own group.
-
-This combines factory methods and prototype copying. The comparison concerns one numeric payload and usable product methods; it does not equate other languages' shallow copies with every behavior of a general LMX graph copy.
+`derive` collects the result of merging the `Product` prototype with an `int: payload` field. The two products hold 10 and 20 independently. The original `Product\int\payload` remains 0. The consumer `execute` reads each product and adds one.
 
 [Eight-language comparison: 03_factory_method_node_prototype_comparison.md](03_factory_method_node_prototype_comparison.md).
 
@@ -176,15 +161,17 @@ The old library takes the amount to subtract first. In `subtract(8 3)` the adapt
 
 ```lmx
 legacy:
-    int: right
-    int: left
+    int:
+        right
+        left
     return: int
     subtract:
         return: left - right
 
 adapter:
-    int: left
-    int: right
+    int:
+        left
+        right
     return: int
     subtract:
         return: legacy\subtract(right left)
@@ -215,35 +202,28 @@ An observer receives an event and decides what to remember about it.
 
 ```lmx
 observer:
-    int: value
-    int: last := 0
-    int: total := 0
-    @: first := @remember
-    @: second := @accumulate
+    int:
+        last := 0
+        total := 0
     return: int
-    remember:
-        node\int\last := value
-    accumulate:
-        node\int\total += value
-    notify:
-        first(value)
-        second(value)
+    events:
+        int: value
+        @: first := @remember, second := @accumulate
+        remember:
+            last := value
+        accumulate:
+            total += value
+        notify:
+            first(value)
+            second(value)
     demo:
-        node\int\last := 0
-        node\int\total := 0
-        notify(3)
-        notify(8)
-        return: node\int\total
+        events\notify(3)
+        events\notify(8)
+        return: total
 ```
 **Call:** `observer\demo()`. **Expected result: 11.**
 
-The state, handlers, stored references, notifier, and demonstration form one `observer` group, following the Python scenario's two handlers over one state.
-
-`first` initially refers to `remember`; `second` refers to `accumulate`. Each `notify` receives an explicit event value and passes it explicitly to both handlers; the full argument mechanism updates the same active DATA value place at each entry. The handlers write persistent state through lexical `node\last` and `node\total`.
-
-After event 3, both state fields are 3. After event 8, `last` is 8 and `total` is 11. `demo` resets them before the sequence, making another run repeatable. Notifications and handlers are effect-only calls; their results are not consumed.
-
-The two stored subscription slots and delivery order remain explicit. Dynamic subscriber collections, unsubscription, queues, and failure policies are beyond this example.
+`events\notify` passes the event value to each of the two handlers. The `events` group declares neither `last` nor `total`. The handlers write to those variables in the active `demo` frame. After event 3 both are 3. After event 8 the last value is 8 and the sum is 11. Both start at zero on the next run.
 
 [Eight-language comparison: 05_observer_comparison.md](05_observer_comparison.md).
 
@@ -288,39 +268,30 @@ The chain is fixed in these definitions. Building an arbitrary chain at runtime 
 
 Command gives an action a value that can be stored and passed to an invoker.
 
-`CommandState` holds a number, initially zero. The first call to `invoke` uses the default `add_two` to reach 2. The second call supplies `@twice`, which doubles the updated number.
+Each call of `demo` starts with `value = 0`. The first `actions\invoke()` runs the default command and adds 2. The second call passes `@actions\twice` and doubles the same value. The two commands share the variable in the active `demo` frame, just like `nonlocal value` in Python.
 
 [Compare eight solutions](07_command_comparison.en.md)
 
 ```lmx
-CommandState:
-    int: value := 0
-
 commands:
-    @: state
-    @: command := @add_two
+    int: value := 0
     return: int
-    add_two:
-        state\int\value += 2
-    twice:
-        state\int\value *= 2
-    invoke:
-        command(state)
+    actions:
+        lmx: command := @add_two
+        add_two:
+            value += 2
+        twice:
+            value *= 2
+        invoke:
+            command()
     demo:
-        @: state := (int: value := 0)
-        invoke(state)
-        invoke(state, @twice)
-        return: state\int\value
+        actions\invoke()
+        actions\invoke(@actions\twice)
+        return: value
 ```
 **Call:** `commands\demo()`. **Expected result: 4.**
 
-The driver copies CommandState with `value = 0`. `invoke(state)` executes its default `add_two`, then `invoke(state, @twice)` chooses the second command; both change the same state's value, producing 4.
-
-`state` is an ordinary declared input of the command group. `invoke` calls `command(state)`, passing the same reference. Both commands address `state\value` explicitly; no intermediary needs to establish a dynamic alias. Every demo creates a fresh state object.
-
-This step matters: mere transitive reachability through the older fallback can supply a copy instead. Sharing a lexical group alone does not turn that copy into a writable alias.
-
-The example executes synchronously and explicitly supplies its state reference. Queues, undo, and serialization are outside the scenario.
+The `actions` header supplies the default command. Neither `add_two` nor `twice` has a `value` of its own. Both update the same lexical variable in the `demo` frame, changing 0 to 2 and then 2 to 4.
 
 [Eight-language comparison: 07_command_comparison.md](07_command_comparison.md).
 
@@ -337,8 +308,7 @@ Template Method fixes the order of the steps while allowing the actions at those
 ```lmx
 pipeline:
     int: value
-    @: prepare
-    @: finish
+    @: prepare finish
     return: int
     increment:
         return: value + 1
@@ -395,8 +365,7 @@ Nodes:
             return: on_number()
     ---
     Pair:
-        int: left := 4
-        int: right := 5
+        int: left := 4, right := 5
         return: int
         accept:
             throws: NoAction
@@ -441,8 +410,8 @@ The table helps trace repeated calls, a change of operation, and a missing handl
 | Repeat Iterator | Returns 12 again after resetting position and creating local total |
 | Pass the iteration form | No element is obtained until `iteration()` executes it |
 | Strategy: `apply(5)` | Uses the ready `twice` default |
-| Strategy: change `selected` | Explicitly supplying `thrice` changes the result to 15 |
-| Retain both Factory products | Readers return 10 and 20; the prototype contains 20 |
+| Strategy: change `selected` | Assigning `@thrice` changes the result to 15 |
+| Retain both Factory products | Readers return 10 and 20; the prototype retains 0 |
 | Bypass Adapter with the same argument order | Legacy calculation returns −5 |
 | Two Observer events | Four handler calls; `last = 8`, `total = 11` |
 | Decorator input 10 | Delegated results are 20, 21, then 63 |
@@ -462,17 +431,17 @@ The following figures come from all 72 programs in the nine companion files. The
 
 | Pattern | LMX | Python | Java | C++ | C# | TypeScript | Go | Rust |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Iterator | 287 | 363 | 524 | 375 | 389 | 413 | 391 | 424 |
-| Strategy | 207 | 204 | 428 | 304 | 360 | 345 | 318 | 305 |
-| Factory | 324 | 328 | 411 | 297 | 395 | 394 | 390 | 364 |
-| Adapter | 161 | 160 | 203 | 165 | 209 | 217 | 179 | 165 |
-| Observer | 232 | 425 | 565 | 469 | 552 | 543 | 468 | 662 |
+| Iterator | 307 | 363 | 524 | 375 | 389 | 413 | 391 | 424 |
+| Strategy | 177 | 204 | 428 | 304 | 360 | 345 | 318 | 305 |
+| Factory | 312 | 328 | 411 | 297 | 395 | 394 | 390 | 364 |
+| Adapter | 153 | 160 | 203 | 165 | 209 | 217 | 179 | 165 |
+| Observer | 216 | 425 | 565 | 469 | 552 | 543 | 468 | 662 |
 | Decorator | 138 | 140 | 197 | 153 | 203 | 213 | 176 | 151 |
-| Command | 204 | 185 | 317 | 252 | 250 | 210 | 214 | 281 |
+| Command | 169 | 185 | 317 | 252 | 250 | 210 | 214 | 281 |
 | Template Method | 247 | 305 | 543 | 376 | 458 | 478 | 397 | 381 |
-| Visitor | 463 | 482 | 717 | 627 | 597 | 619 | 716 | 713 |
-| **Total** | **2263** | **2592** | **3905** | **3018** | **3413** | **3432** | **3249** | **3446** |
-| **Total / LMX** | 1.000× | 1.145× | 1.726× | 1.334× | 1.508× | 1.517× | 1.436× | 1.523× |
+| Visitor | 468 | 482 | 717 | 627 | 597 | 619 | 716 | 713 |
+| **Total** | **2187** | **2592** | **3905** | **3018** | **3413** | **3432** | **3249** | **3446** |
+| **Total / LMX** | 1.000× | 1.185× | 1.786× | 1.380× | 1.561× | 1.569× | 1.486× | 1.576× |
 
 These numbers describe the displayed programs. Names are not normalized, Python omits optional annotations, and identical static guarantees are not claimed. The examples compare concrete scenarios: two Observer subscriptions, a fixed Decorator chain, two Visitor visits, and one numeric field in Factory products.
 

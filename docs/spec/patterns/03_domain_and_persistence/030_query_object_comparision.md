@@ -14,8 +14,7 @@
 
 ```lmx
 RangeQuery:
-    int: minimum
-    int: maximum
+    int: minimum maximum
     @: db
     return: @
     execute:
@@ -67,7 +66,7 @@ public sealed record RangeQuery(int Minimum,int Maximum) {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 176 | 10 |
+| LMX | 172 | 9 |
 | Python | 254 | 8 |
 | C# | 294 | 8 |
 

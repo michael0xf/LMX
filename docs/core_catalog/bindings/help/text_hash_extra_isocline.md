@@ -62,7 +62,7 @@ bool ic_add_completion ( ic_completion_env_t * cenv , const char * completion )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_add_completion`](../ui.lm2#L11662):**
+**Call shape [`ic_add_completion`](../ui.lm2#L11667):**
 
 ```lm2
 ui\terminal\isocline\ic_add_completion(input_cenv input_completion)
@@ -78,9 +78,9 @@ If `false` is returned, the callback should try to return and not add more compl
 
 **C implementation:** [completions.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-274)
 
-Source: [isocline.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-175) · [LMX adapter: ui.lm2:11652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11652) · [isocline.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-180) · [LMX adapter: ui.lm2:11652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11652)
+Source: [isocline.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-175) · [LMX adapter: ui.lm2:11657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11657) · [isocline.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-180) · [LMX adapter: ui.lm2:11657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11657)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:180 (isocline: ic_add_completion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-180) · [LMX adapter: ui.lm2:11652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11652)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:180 (isocline: ic_add_completion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-180) · [LMX adapter: ui.lm2:11657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11657)
 
 
 <a id="method-capi_786036d83e0e4089"></a>
@@ -105,7 +105,7 @@ bool ic_add_completion_ex ( ic_completion_env_t * cenv , const char * completion
 
 **Native result:** `bool`.
 
-**Call shape [`ic_add_completion_ex`](../ui.lm2#L11704):**
+**Call shape [`ic_add_completion_ex`](../ui.lm2#L11706):**
 
 ```lm2
 ui\terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_display input_help)
@@ -121,9 +121,9 @@ If `false` is returned, the callback should try to return and not add more compl
 
 **C implementation:** [completions.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-278)
 
-Source: [isocline.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-182) · [LMX adapter: ui.lm2:11689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11689) · [isocline.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-189) · [LMX adapter: ui.lm2:11689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11689)
+Source: [isocline.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-182) · [LMX adapter: ui.lm2:11693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11693) · [isocline.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-189) · [LMX adapter: ui.lm2:11693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11693)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:189 (isocline: ic_add_completion_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-189) · [LMX adapter: ui.lm2:11689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11689)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:189 (isocline: ic_add_completion_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-189) · [LMX adapter: ui.lm2:11693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11693)
 
 
 <a id="method-capi_9e8bb2abb1549007"></a>
@@ -150,7 +150,7 @@ bool ic_add_completion_prim ( ic_completion_env_t * cenv , const char * completi
 
 **Native result:** `bool`.
 
-**Call shape [`ic_add_completion_prim`](../ui.lm2#L11729):**
+**Call shape [`ic_add_completion_prim`](../ui.lm2#L11728):**
 
 ```lm2
 ui\terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_display input_help input_delete_before input_delete_after)
@@ -166,9 +166,9 @@ If `false` is returned, the callback should try to return and not add more compl
 
 **C implementation:** [completions.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-282)
 
-Source: [isocline.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-427) · [LMX adapter: ui.lm2:11709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11709) · [isocline.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-436) · [LMX adapter: ui.lm2:11709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11709)
+Source: [isocline.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-427) · [LMX adapter: ui.lm2:11711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11711) · [isocline.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-436) · [LMX adapter: ui.lm2:11711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11711)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:436 (isocline: ic_add_completion_prim)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-436) · [LMX adapter: ui.lm2:11709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11709)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:436 (isocline: ic_add_completion_prim)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-436) · [LMX adapter: ui.lm2:11711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11711)
 
 
 <a id="method-capi_74fe044a4c08fee3"></a>
@@ -192,7 +192,7 @@ bool ic_add_completions ( ic_completion_env_t * cenv , const char * prefix , con
 
 **Native result:** `bool`.
 
-**Call shape [`ic_add_completions`](../ui.lm2#L11747):**
+**Call shape [`ic_add_completions`](../ui.lm2#L11746):**
 
 ```lm2
 ui\terminal\isocline\ic_add_completions(input_cenv input_prefix input_completions)
@@ -212,9 +212,9 @@ Completer functions
 
 **C implementation:** [completions.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-265)
 
-Source: [completions.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-261) · [isocline.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-191) · [LMX adapter: ui.lm2:11734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11734) · [isocline.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-197) · [LMX adapter: ui.lm2:11734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11734)
+Source: [completions.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-261) · [isocline.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-191) · [LMX adapter: ui.lm2:11733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11733) · [isocline.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-197) · [LMX adapter: ui.lm2:11733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11733)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:197 (isocline: ic_add_completions)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-197) · [LMX adapter: ui.lm2:11734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11734)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:197 (isocline: ic_add_completions)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-197) · [LMX adapter: ui.lm2:11733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11733)
 
 
 <a id="method-capi_f93fe91368a8df4e"></a>
@@ -234,7 +234,7 @@ bool ic_async_stop ( void )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_async_stop`](../ui.lm2#L11998):**
+**Call shape [`ic_async_stop`](../ui.lm2#L11995):**
 
 ```lm2
 ui\terminal\isocline\ic_async_stop()
@@ -242,9 +242,9 @@ ui\terminal\isocline\ic_async_stop()
 
 **C implementation:** [isocline.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-153)
 
-Source: [isocline.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-149) · [isocline.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-595) · [LMX adapter: ui.lm2:11991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11991)
+Source: [isocline.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-149) · [isocline.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-595) · [LMX adapter: ui.lm2:11988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11988)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:595 (isocline: ic_async_stop)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-595) · [LMX adapter: ui.lm2:11991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11991)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:595 (isocline: ic_async_stop)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-595) · [LMX adapter: ui.lm2:11988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11988)
 
 
 <a id="method-capi_431c8368cb0a34c1"></a>
@@ -267,7 +267,7 @@ bool ic_char_is_digit ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_digit`](../ui.lm2#L11438):**
+**Call shape [`ic_char_is_digit`](../ui.lm2#L11443):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_digit(input_s input_len)
@@ -275,9 +275,9 @@ ui\terminal\isocline\ic_char_is_digit(input_s input_len)
 
 **C implementation:** [stringbuf.c:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-977)
 
-Source: [stringbuf.c:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-976) · [isocline.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-479) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430) · [isocline.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-480) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430)
+Source: [stringbuf.c:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-976) · [isocline.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-479) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435) · [isocline.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-480) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:480 (isocline: ic_char_is_digit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-480) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:480 (isocline: ic_char_is_digit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-480) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435)
 
 
 <a id="method-capi_4f68658d91d0157b"></a>
@@ -300,7 +300,7 @@ bool ic_char_is_filename_letter ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_filename_letter`](../ui.lm2#L11445):**
+**Call shape [`ic_char_is_filename_letter`](../ui.lm2#L11450):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_filename_letter(input_s input_len)
@@ -315,9 +315,9 @@ Convenience: character class for filename letters (`[^ \t\r\n`@$><=;|&{(]`).
 
 **C implementation:** [stringbuf.c:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1005)
 
-Source: [stringbuf.c:1004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1004) · [isocline.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-488) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430) · [isocline.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-489) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430)
+Source: [stringbuf.c:1004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1004) · [isocline.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-488) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435) · [isocline.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-489) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:489 (isocline: ic_char_is_filename_letter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-489) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:489 (isocline: ic_char_is_filename_letter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-489) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435)
 
 
 <a id="method-capi_383867abf4cdf41d"></a>
@@ -340,7 +340,7 @@ bool ic_char_is_hexdigit ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_hexdigit`](../ui.lm2#L11452):**
+**Call shape [`ic_char_is_hexdigit`](../ui.lm2#L11457):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_hexdigit(input_s input_len)
@@ -348,9 +348,9 @@ ui\terminal\isocline\ic_char_is_hexdigit(input_s input_len)
 
 **C implementation:** [stringbuf.c:984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-984)
 
-Source: [stringbuf.c:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-983) · [isocline.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-482) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430) · [isocline.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-483) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430)
+Source: [stringbuf.c:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-983) · [isocline.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-482) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435) · [isocline.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-483) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:483 (isocline: ic_char_is_hexdigit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-483) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:483 (isocline: ic_char_is_hexdigit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-483) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435)
 
 
 <a id="method-capi_10c607ac1a8c31d5"></a>
@@ -373,7 +373,7 @@ bool ic_char_is_idletter ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_idletter`](../ui.lm2#L11459):**
+**Call shape [`ic_char_is_idletter`](../ui.lm2#L11464):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_idletter(input_s input_len)
@@ -381,9 +381,9 @@ ui\terminal\isocline\ic_char_is_idletter(input_s input_len)
 
 **C implementation:** [stringbuf.c:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-998)
 
-Source: [stringbuf.c:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-997) · [isocline.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-485) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430) · [isocline.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-486) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430)
+Source: [stringbuf.c:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-997) · [isocline.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-485) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435) · [isocline.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-486) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:486 (isocline: ic_char_is_idletter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-486) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:486 (isocline: ic_char_is_idletter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-486) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435)
 
 
 <a id="method-capi_b92b4ce8654985ba"></a>
@@ -406,7 +406,7 @@ bool ic_char_is_letter ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_letter`](../ui.lm2#L11466):**
+**Call shape [`ic_char_is_letter`](../ui.lm2#L11471):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_letter(input_s input_len)
@@ -414,9 +414,9 @@ ui\terminal\isocline\ic_char_is_letter(input_s input_len)
 
 **C implementation:** [stringbuf.c:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-991)
 
-Source: [stringbuf.c:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-990) · [isocline.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-476) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430) · [isocline.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-477) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430)
+Source: [stringbuf.c:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-990) · [isocline.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-476) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435) · [isocline.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-477) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:477 (isocline: ic_char_is_letter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-477) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:477 (isocline: ic_char_is_letter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-477) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435)
 
 
 <a id="method-capi_e821a131fb52d595"></a>
@@ -439,7 +439,7 @@ bool ic_char_is_nonseparator ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_nonseparator`](../ui.lm2#L11473):**
+**Call shape [`ic_char_is_nonseparator`](../ui.lm2#L11478):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_nonseparator(input_s input_len)
@@ -447,9 +447,9 @@ ui\terminal\isocline\ic_char_is_nonseparator(input_s input_len)
 
 **C implementation:** [stringbuf.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-971)
 
-Source: [stringbuf.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-970) · [isocline.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-473) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430) · [isocline.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-474) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430)
+Source: [stringbuf.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-970) · [isocline.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-473) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435) · [isocline.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-474) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:474 (isocline: ic_char_is_nonseparator)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-474) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:474 (isocline: ic_char_is_nonseparator)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-474) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435)
 
 
 <a id="method-capi_179df7be17a1b099"></a>
@@ -472,7 +472,7 @@ bool ic_char_is_nonwhite ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_nonwhite`](../ui.lm2#L11480):**
+**Call shape [`ic_char_is_nonwhite`](../ui.lm2#L11485):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_nonwhite(input_s input_len)
@@ -480,9 +480,9 @@ ui\terminal\isocline\ic_char_is_nonwhite(input_s input_len)
 
 **C implementation:** [stringbuf.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-959)
 
-Source: [stringbuf.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-958) · [isocline.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-465) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430) · [isocline.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-466) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430)
+Source: [stringbuf.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-958) · [isocline.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-465) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435) · [isocline.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-466) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:466 (isocline: ic_char_is_nonwhite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-466) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:466 (isocline: ic_char_is_nonwhite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-466) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435)
 
 
 <a id="method-capi_d86adefe37be8572"></a>
@@ -505,7 +505,7 @@ bool ic_char_is_separator ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_separator`](../ui.lm2#L11488):**
+**Call shape [`ic_char_is_separator`](../ui.lm2#L11493):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_separator(input_s input_len)
@@ -520,9 +520,9 @@ Convenience: character class for separators `[ \t\r\n,.;:/\\\(\)\{\}\[\]]`.
 
 **C implementation:** [stringbuf.c:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-964)
 
-Source: [stringbuf.c:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-963) · [isocline.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-468) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430) · [isocline.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-471) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430)
+Source: [stringbuf.c:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-963) · [isocline.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-468) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435) · [isocline.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-471) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:471 (isocline: ic_char_is_separator)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-471) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:471 (isocline: ic_char_is_separator)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-471) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435)
 
 
 <a id="method-capi_d8ef1e0e6a226db6"></a>
@@ -545,7 +545,7 @@ bool ic_char_is_white ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_white`](../ui.lm2#L11495):**
+**Call shape [`ic_char_is_white`](../ui.lm2#L11500):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_white(input_s input_len)
@@ -567,9 +567,9 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [stringbuf.c:952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-952)
 
-Source: [stringbuf.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-951) · [isocline.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-462) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430) · [isocline.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-463) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430)
+Source: [stringbuf.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-951) · [isocline.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-462) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435) · [isocline.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-463) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:463 (isocline: ic_char_is_white)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-463) · [LMX adapter: ui.lm2:11430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11430)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:463 (isocline: ic_char_is_white)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-463) · [LMX adapter: ui.lm2:11435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11435)
 
 
 <a id="method-capi_5905a580de9b7c96"></a>
@@ -593,7 +593,7 @@ void ic_complete_filename ( ic_completion_env_t * cenv , const char * prefix , c
 
 **Native result:** `void`.
 
-**Call shape [`ic_complete_filename`](../ui.lm2#L11684):**
+**Call shape [`ic_complete_filename`](../ui.lm2#L11688):**
 
 ```lm2
 ui\terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_separator input_roots input_extensions)
@@ -608,9 +608,9 @@ Complete a filename. Complete a filename given a semi-colon separated list of ro
 
 **C implementation:** [completers.c:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=en#line-673)
 
-Source: [isocline.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-199) · [LMX adapter: ui.lm2:11667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11667) · [isocline.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-213) · [LMX adapter: ui.lm2:11667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11667)
+Source: [isocline.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-199) · [LMX adapter: ui.lm2:11672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11672) · [isocline.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-213) · [LMX adapter: ui.lm2:11672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11672)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:213 (isocline: ic_complete_filename)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-213) · [LMX adapter: ui.lm2:11667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11667)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:213 (isocline: ic_complete_filename)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-213) · [LMX adapter: ui.lm2:11672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11672)
 
 
 <a id="method-capi_5c5092158630d737"></a>
@@ -633,7 +633,7 @@ void ic_complete_qword ( ic_completion_env_t * cenv , const char * prefix , ic_c
 
 **Native result:** `void`.
 
-**Call shape [`ic_complete_qword`](../ui.lm2#L11792):**
+**Call shape [`ic_complete_qword`](../ui.lm2#L11791):**
 
 ```lm2
 ui\terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_is_word_char)
@@ -652,9 +652,9 @@ see: ic_complete_quoted_word() to customize the word boundary, quotes etc.
 
 **C implementation:** [completers.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=en#line-126)
 
-Source: [isocline.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-234) · [LMX adapter: ui.lm2:11777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11777) · [isocline.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-251) · [LMX adapter: ui.lm2:11777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11777)
+Source: [isocline.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-234) · [LMX adapter: ui.lm2:11776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11776) · [isocline.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-251) · [LMX adapter: ui.lm2:11776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11776)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:251 (isocline: ic_complete_qword)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-251) · [LMX adapter: ui.lm2:11777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11777)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:251 (isocline: ic_complete_qword)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-251) · [LMX adapter: ui.lm2:11776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11776)
 
 
 <a id="method-capi_348e806bef8cd59e"></a>
@@ -679,7 +679,7 @@ void ic_complete_qword_ex ( ic_completion_env_t * cenv , const char * prefix , i
 
 **Native result:** `void`.
 
-**Call shape [`ic_complete_qword_ex`](../ui.lm2#L11772):**
+**Call shape [`ic_complete_qword_ex`](../ui.lm2#L11771):**
 
 ```lm2
 ui\terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun input_is_word_char input_escape_char input_quote_chars)
@@ -692,9 +692,9 @@ see: ic_complete_word() which uses the default values for `non_word_chars`, `quo
 
 </details>
 
-Source: [isocline.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-255) · [LMX adapter: ui.lm2:11752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11752) · [isocline.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-262) · [LMX adapter: ui.lm2:11752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11752)
+Source: [isocline.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-255) · [LMX adapter: ui.lm2:11751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11751) · [isocline.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-262) · [LMX adapter: ui.lm2:11751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11751)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:262 (isocline: ic_complete_qword_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-262) · [LMX adapter: ui.lm2:11752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11752)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:262 (isocline: ic_complete_qword_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-262) · [LMX adapter: ui.lm2:11751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11751)
 
 
 <a id="method-capi_1d78493910db1d65"></a>
@@ -717,7 +717,7 @@ void ic_complete_word ( ic_completion_env_t * cenv , const char * prefix , ic_co
 
 **Native result:** `void`.
 
-**Call shape [`ic_complete_word`](../ui.lm2#L11806):**
+**Call shape [`ic_complete_word`](../ui.lm2#L11805):**
 
 ```lm2
 ui\terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is_word_char)
@@ -732,9 +732,9 @@ see: ic_complete_qword() for completing quoted and escaped tokens.
 
 **C implementation:** [completers.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=en#line-40)
 
-Source: [isocline.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-222) · [LMX adapter: ui.lm2:11777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11777) · [isocline.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-231) · [LMX adapter: ui.lm2:11777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11777)
+Source: [isocline.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-222) · [LMX adapter: ui.lm2:11776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11776) · [isocline.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-231) · [LMX adapter: ui.lm2:11776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11776)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:231 (isocline: ic_complete_word)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-231) · [LMX adapter: ui.lm2:11777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11777)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:231 (isocline: ic_complete_word)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-231) · [LMX adapter: ui.lm2:11776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11776)
 
 
 <a id="method-capi_629408f068cd8c4f"></a>
@@ -756,7 +756,7 @@ void * ic_completion_arg ( const ic_completion_env_t * cenv )
 
 **Native result:** `void *`.
 
-**Call shape [`ic_completion_arg`](../ui.lm2#L12084):**
+**Call shape [`ic_completion_arg`](../ui.lm2#L12081):**
 
 ```lm2
 ui\terminal\isocline\ic_completion_arg(input_cenv)
@@ -764,9 +764,9 @@ ui\terminal\isocline\ic_completion_arg(input_cenv)
 
 **C implementation:** [completions.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-157)
 
-Source: [isocline.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-417) · [LMX adapter: ui.lm2:12077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12077) · [isocline.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-418) · [LMX adapter: ui.lm2:12077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12077)
+Source: [isocline.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-417) · [LMX adapter: ui.lm2:12074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12074) · [isocline.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-418) · [LMX adapter: ui.lm2:12074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12074)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:418 (isocline: ic_completion_arg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-418) · [LMX adapter: ui.lm2:12077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12077)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:418 (isocline: ic_completion_arg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-418) · [LMX adapter: ui.lm2:12074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12074)
 
 
 <a id="method-capi_2ba5b3b835203e44"></a>
@@ -813,7 +813,7 @@ bool ic_enable_auto_tab ( bool enable )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_auto_tab`](../ui.lm2#L11863):**
+**Call shape [`ic_enable_auto_tab`](../ui.lm2#L11860):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_auto_tab(input_enable)
@@ -821,9 +821,9 @@ ui\terminal\isocline\ic_enable_auto_tab(input_enable)
 
 **C implementation:** [isocline.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-225)
 
-Source: [isocline.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-350) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856) · [isocline.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-353) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+Source: [isocline.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-350) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853) · [isocline.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-353) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:353 (isocline: ic_enable_auto_tab)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-353) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:353 (isocline: ic_enable_auto_tab)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-353) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
 
 <a id="method-capi_80c8c2b51174a179"></a>
@@ -845,7 +845,7 @@ bool ic_enable_beep ( bool enable )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_beep`](../ui.lm2#L11870):**
+**Call shape [`ic_enable_beep`](../ui.lm2#L11867):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_beep(input_enable)
@@ -853,9 +853,9 @@ ui\terminal\isocline\ic_enable_beep(input_enable)
 
 **C implementation:** [isocline.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-190)
 
-Source: [isocline.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-337) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856) · [isocline.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-340) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+Source: [isocline.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-337) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853) · [isocline.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-340) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:340 (isocline: ic_enable_beep)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-340) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:340 (isocline: ic_enable_beep)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-340) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
 
 <a id="method-capi_e8b4777b3c3a90ca"></a>
@@ -877,7 +877,7 @@ bool ic_enable_brace_insertion ( bool enable )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_brace_insertion`](../ui.lm2#L11876):**
+**Call shape [`ic_enable_brace_insertion`](../ui.lm2#L11873):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_brace_insertion(input_enable)
@@ -885,9 +885,9 @@ ui\terminal\isocline\ic_enable_brace_insertion(input_enable)
 
 **C implementation:** [isocline.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-300)
 
-Source: [isocline.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-395) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856) · [isocline.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-396) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+Source: [isocline.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-395) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853) · [isocline.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-396) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:396 (isocline: ic_enable_brace_insertion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-396) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:396 (isocline: ic_enable_brace_insertion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-396) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
 
 <a id="method-capi_15dd6f79bd8d6688"></a>
@@ -909,7 +909,7 @@ bool ic_enable_brace_matching ( bool enable )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_brace_matching`](../ui.lm2#L11882):**
+**Call shape [`ic_enable_brace_matching`](../ui.lm2#L11879):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_brace_matching(input_enable)
@@ -917,9 +917,9 @@ ui\terminal\isocline\ic_enable_brace_matching(input_enable)
 
 **C implementation:** [isocline.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-281)
 
-Source: [isocline.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-388) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856) · [isocline.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-389) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+Source: [isocline.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-388) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853) · [isocline.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-389) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:389 (isocline: ic_enable_brace_matching)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-389) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:389 (isocline: ic_enable_brace_matching)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-389) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
 
 <a id="method-capi_24d07236d0cdd56d"></a>
@@ -941,7 +941,7 @@ bool ic_enable_color ( bool enable )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_color`](../ui.lm2#L11888):**
+**Call shape [`ic_enable_color`](../ui.lm2#L11885):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_color(input_enable)
@@ -963,9 +963,9 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [isocline.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-195)
 
-Source: [isocline.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-342) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856) · [isocline.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-344) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+Source: [isocline.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-342) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853) · [isocline.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-344) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:344 (isocline: ic_enable_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-344) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:344 (isocline: ic_enable_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-344) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
 
 <a id="method-capi_622cbac067f022e1"></a>
@@ -987,7 +987,7 @@ bool ic_enable_completion_preview ( bool enable )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_completion_preview`](../ui.lm2#L11894):**
+**Call shape [`ic_enable_completion_preview`](../ui.lm2#L11891):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_completion_preview(input_enable)
@@ -995,9 +995,9 @@ ui\terminal\isocline\ic_enable_completion_preview(input_enable)
 
 **C implementation:** [isocline.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-232)
 
-Source: [isocline.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-355) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856) · [isocline.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-357) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+Source: [isocline.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-355) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853) · [isocline.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-357) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:357 (isocline: ic_enable_completion_preview)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-357) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:357 (isocline: ic_enable_completion_preview)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-357) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
 
 <a id="method-capi_2a95c471382a3a05"></a>
@@ -1019,7 +1019,7 @@ bool ic_enable_highlight ( bool enable )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_highlight`](../ui.lm2#L11901):**
+**Call shape [`ic_enable_highlight`](../ui.lm2#L11898):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_highlight(input_enable)
@@ -1027,9 +1027,9 @@ ui\terminal\isocline\ic_enable_highlight(input_enable)
 
 **C implementation:** [isocline.c:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-267)
 
-Source: [isocline.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-377) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856) · [isocline.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-380) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+Source: [isocline.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-377) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853) · [isocline.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-380) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:380 (isocline: ic_enable_highlight)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-380) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:380 (isocline: ic_enable_highlight)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-380) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
 
 <a id="method-capi_2322d43fc14d4e73"></a>
@@ -1051,7 +1051,7 @@ bool ic_enable_hint ( bool enable )
 
 **Result:** the previous setting.
 
-**Call shape [`ic_enable_hint`](../ui.lm2#L11908):**
+**Call shape [`ic_enable_hint`](../ui.lm2#L11905):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_hint(input_enable)
@@ -1073,9 +1073,9 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [isocline.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-246)
 
-Source: [isocline.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-369) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856) · [isocline.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-372) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+Source: [isocline.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-369) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853) · [isocline.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-372) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:372 (isocline: ic_enable_hint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-372) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:372 (isocline: ic_enable_hint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-372) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
 
 <a id="method-capi_a2e86ada4ec39d1c"></a>
@@ -1097,7 +1097,7 @@ bool ic_enable_history_duplicates ( bool enable )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_history_duplicates`](../ui.lm2#L11914):**
+**Call shape [`ic_enable_history_duplicates`](../ui.lm2#L11911):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_history_duplicates(input_enable)
@@ -1119,9 +1119,9 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [isocline.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-200)
 
-Source: [isocline.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-346) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856) · [isocline.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-348) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+Source: [isocline.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-346) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853) · [isocline.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-348) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:348 (isocline: ic_enable_history_duplicates)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-348) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:348 (isocline: ic_enable_history_duplicates)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-348) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
 
 <a id="method-capi_dfc58e9acc2bffe6"></a>
@@ -1143,7 +1143,7 @@ bool ic_enable_inline_help ( bool enable )
 
 **Result:** the previous setting.
 
-**Call shape [`ic_enable_inline_help`](../ui.lm2#L11922):**
+**Call shape [`ic_enable_inline_help`](../ui.lm2#L11919):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_inline_help(input_enable)
@@ -1151,9 +1151,9 @@ ui\terminal\isocline\ic_enable_inline_help(input_enable)
 
 **C implementation:** [isocline.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-274)
 
-Source: [isocline.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-364) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856) · [isocline.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-367) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+Source: [isocline.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-364) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853) · [isocline.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-367) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:367 (isocline: ic_enable_inline_help)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-367) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:367 (isocline: ic_enable_inline_help)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-367) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
 
 <a id="method-capi_422d348f9b1d291d"></a>
@@ -1175,7 +1175,7 @@ bool ic_enable_multiline ( bool enable )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_multiline`](../ui.lm2#L11928):**
+**Call shape [`ic_enable_multiline`](../ui.lm2#L11925):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_multiline(input_enable)
@@ -1183,9 +1183,9 @@ ui\terminal\isocline\ic_enable_multiline(input_enable)
 
 **C implementation:** [isocline.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-183)
 
-Source: [isocline.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-333) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856) · [isocline.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-335) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+Source: [isocline.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-333) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853) · [isocline.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-335) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:335 (isocline: ic_enable_multiline)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-335) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:335 (isocline: ic_enable_multiline)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-335) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
 
 <a id="method-capi_98333dcc06c73619"></a>
@@ -1207,7 +1207,7 @@ bool ic_enable_multiline_indent ( bool enable )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_multiline_indent`](../ui.lm2#L11935):**
+**Call shape [`ic_enable_multiline_indent`](../ui.lm2#L11932):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_multiline_indent(input_enable)
@@ -1215,9 +1215,9 @@ ui\terminal\isocline\ic_enable_multiline_indent(input_enable)
 
 **C implementation:** [isocline.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-239)
 
-Source: [isocline.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-359) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856) · [isocline.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-362) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+Source: [isocline.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-359) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853) · [isocline.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-362) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:362 (isocline: ic_enable_multiline_indent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-362) · [LMX adapter: ui.lm2:11856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11856)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:362 (isocline: ic_enable_multiline_indent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-362) · [LMX adapter: ui.lm2:11853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11853)
 
 
 <a id="method-capi_687bed36b02f2175"></a>
@@ -1237,7 +1237,7 @@ void ic_free ( void * p )
 
 **Native result:** `void`.
 
-**Call shape [`ic_free`](../ui.lm2#L12054):**
+**Call shape [`ic_free`](../ui.lm2#L12051):**
 
 ```lm2
 ui\terminal\isocline\ic_free(input_p)
@@ -1258,9 +1258,9 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 **C implementation:** [isocline.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-334)
 
-Source: [isocline.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-612) · [LMX adapter: ui.lm2:12049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12049) · [isocline.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-613) · [LMX adapter: ui.lm2:12049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12049)
+Source: [isocline.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-612) · [LMX adapter: ui.lm2:12046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12046) · [isocline.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-613) · [LMX adapter: ui.lm2:12046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12046)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:613 (isocline: ic_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-613) · [LMX adapter: ui.lm2:12049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12049)
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:613 (isocline: ic_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-613) · [LMX adapter: ui.lm2:12046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12046)
 
 
 <a id="method-capi_5f0f01bf97f0d71a"></a>
@@ -1280,7 +1280,7 @@ const char * ic_get_continuation_prompt_marker ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`ic_get_continuation_prompt_marker`](../ui.lm2#L11972):**
+**Call shape [`ic_get_continuation_prompt_marker`](../ui.lm2#L11969):**
 
 ```lm2
 ui\terminal\isocline\ic_get_continuation_prompt_marker()
@@ -1288,9 +1288,9 @@ ui\terminal\isocline\ic_get_continuation_prompt_marker()
 
 **C implementation:** [isocline.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-173)
 
-Source: [isocline.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-330) · [LMX adapter: ui.lm2:11966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11966) · [isocline.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-331) · [LMX adapter: ui.lm2:11966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11966)
+Source: [isocline.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-330) · [LMX adapter: ui.lm2:11963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11963) · [isocline.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-331) · [LMX adapter: ui.lm2:11963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11963)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:331 (isocline: ic_get_continuation_prompt_marker)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-331) · [LMX adapter: ui.lm2:11966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11966)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:331 (isocline: ic_get_continuation_prompt_marker)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-331) · [LMX adapter: ui.lm2:11963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11963)
 
 
 <a id="method-capi_2b0d81eabe873216"></a>
@@ -1310,7 +1310,7 @@ const char * ic_get_prompt_marker ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`ic_get_prompt_marker`](../ui.lm2#L11978):**
+**Call shape [`ic_get_prompt_marker`](../ui.lm2#L11975):**
 
 ```lm2
 ui\terminal\isocline\ic_get_prompt_marker()
@@ -1318,9 +1318,9 @@ ui\terminal\isocline\ic_get_prompt_marker()
 
 **C implementation:** [isocline.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-168)
 
-Source: [isocline.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-327) · [LMX adapter: ui.lm2:11966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11966) · [isocline.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-328) · [LMX adapter: ui.lm2:11966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11966)
+Source: [isocline.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-327) · [LMX adapter: ui.lm2:11963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11963) · [isocline.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-328) · [LMX adapter: ui.lm2:11963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11963)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:328 (isocline: ic_get_prompt_marker)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-328) · [LMX adapter: ui.lm2:11966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11966)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:328 (isocline: ic_get_prompt_marker)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-328) · [LMX adapter: ui.lm2:11963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11963)
 
 
 <a id="method-capi_997c2493e3e5d4c7"></a>
@@ -1342,7 +1342,7 @@ bool ic_has_completions ( const ic_completion_env_t * cenv )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_has_completions`](../ui.lm2#L12066):**
+**Call shape [`ic_has_completions`](../ui.lm2#L12063):**
 
 ```lm2
 ui\terminal\isocline\ic_has_completions(input_cenv)
@@ -1364,9 +1364,9 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [completions.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-161)
 
-Source: [isocline.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-420) · [LMX adapter: ui.lm2:12059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12059) · [isocline.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-421) · [LMX adapter: ui.lm2:12059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12059)
+Source: [isocline.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-420) · [LMX adapter: ui.lm2:12056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12056) · [isocline.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-421) · [LMX adapter: ui.lm2:12056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12056)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:421 (isocline: ic_has_completions)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-421) · [LMX adapter: ui.lm2:12059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12059)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:421 (isocline: ic_has_completions)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-421) · [LMX adapter: ui.lm2:12056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12056)
 
 
 <a id="method-capi_9741ce80f92e34e8"></a>
@@ -1389,7 +1389,7 @@ void ic_highlight ( ic_highlight_env_t * henv , long pos , long count , const ch
 
 **Native result:** `void`.
 
-**Call shape [`ic_highlight`](../ui.lm2#L11839):**
+**Call shape [`ic_highlight`](../ui.lm2#L11836):**
 
 ```lm2
 ui\terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
@@ -1397,9 +1397,9 @@ ui\terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
 
 **C implementation:** [highlight.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fhighlight.c&lang=en#line-106)
 
-Source: [isocline.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-283) · [LMX adapter: ui.lm2:11828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11828) · [isocline.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-284) · [LMX adapter: ui.lm2:11828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11828)
+Source: [isocline.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-283) · [LMX adapter: ui.lm2:11826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11826) · [isocline.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-284) · [LMX adapter: ui.lm2:11826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:284 (isocline: ic_highlight)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-284) · [LMX adapter: ui.lm2:11828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11828)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:284 (isocline: ic_highlight)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-284) · [LMX adapter: ui.lm2:11826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11826)
 
 
 <a id="method-capi_d7f50b7bf1ecd77c"></a>
@@ -1421,7 +1421,7 @@ void ic_highlight_formatted ( ic_highlight_env_t * henv , const char * input , c
 
 **Native result:** `void`.
 
-**Call shape [`ic_highlight_formatted`](../ui.lm2#L11823):**
+**Call shape [`ic_highlight_formatted`](../ui.lm2#L11821):**
 
 ```lm2
 ui\terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatted)
@@ -1429,9 +1429,9 @@ ui\terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatt
 
 **C implementation:** [highlight.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fhighlight.c&lang=en#line-111)
 
-Source: [isocline.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-290) · [LMX adapter: ui.lm2:11811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11811) · [isocline.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-294) · [LMX adapter: ui.lm2:11811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11811)
+Source: [isocline.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-290) · [LMX adapter: ui.lm2:11810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11810) · [isocline.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-294) · [LMX adapter: ui.lm2:11810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11810)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:294 (isocline: ic_highlight_formatted)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-294) · [LMX adapter: ui.lm2:11811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11811)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:294 (isocline: ic_highlight_formatted)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-294) · [LMX adapter: ui.lm2:11810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11810)
 
 
 <a id="method-capi_500d39e44a73e125"></a>
@@ -1451,7 +1451,7 @@ void ic_history_add ( const char * entry )
 
 **Native result:** `void`.
 
-**Call shape [`ic_history_add`](../ui.lm2#L11200):**
+**Call shape [`ic_history_add`](../ui.lm2#L11193):**
 
 ```lm2
 ui\terminal\isocline\ic_history_add(input_entry)
@@ -1459,9 +1459,9 @@ ui\terminal\isocline\ic_history_add(input_entry)
 
 **C implementation:** [isocline.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-215)
 
-Source: [isocline.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-140) · [LMX adapter: ui.lm2:11195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11195) · [isocline.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-141) · [LMX adapter: ui.lm2:11195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11195)
+Source: [isocline.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-140) · [LMX adapter: ui.lm2:11188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11188) · [isocline.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-141) · [LMX adapter: ui.lm2:11188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11188)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:141 (isocline: ic_history_add)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-141) · [LMX adapter: ui.lm2:11195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11195)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:141 (isocline: ic_history_add)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-141) · [LMX adapter: ui.lm2:11188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11188)
 
 
 <a id="method-capi_abff5f08250e384c"></a>
@@ -1479,7 +1479,7 @@ void ic_history_clear ( void )
 
 **Native result:** `void`.
 
-**Call shape [`ic_history_clear`](../ui.lm2#L12006):**
+**Call shape [`ic_history_clear`](../ui.lm2#L12003):**
 
 ```lm2
 ui\terminal\isocline\ic_history_clear()
@@ -1487,9 +1487,9 @@ ui\terminal\isocline\ic_history_clear()
 
 **C implementation:** [isocline.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-220)
 
-Source: [isocline.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-137) · [LMX adapter: ui.lm2:12001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12001) · [isocline.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-138) · [LMX adapter: ui.lm2:12001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12001)
+Source: [isocline.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-137) · [LMX adapter: ui.lm2:11998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11998) · [isocline.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-138) · [LMX adapter: ui.lm2:11998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11998)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:138 (isocline: ic_history_clear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-138) · [LMX adapter: ui.lm2:12001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12001)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:138 (isocline: ic_history_clear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-138) · [LMX adapter: ui.lm2:11998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11998)
 
 
 <a id="method-capi_7421b425a9a54bdf"></a>
@@ -1507,7 +1507,7 @@ void ic_history_remove_last ( void )
 
 **Native result:** `void`.
 
-**Call shape [`ic_history_remove_last`](../ui.lm2#L12013):**
+**Call shape [`ic_history_remove_last`](../ui.lm2#L12010):**
 
 ```lm2
 ui\terminal\isocline\ic_history_remove_last()
@@ -1515,9 +1515,9 @@ ui\terminal\isocline\ic_history_remove_last()
 
 **C implementation:** [isocline.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-210)
 
-Source: [isocline.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-133) · [LMX adapter: ui.lm2:12001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12001) · [isocline.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-135) · [LMX adapter: ui.lm2:12001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12001)
+Source: [isocline.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-133) · [LMX adapter: ui.lm2:11998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11998) · [isocline.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-135) · [LMX adapter: ui.lm2:11998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11998)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:135 (isocline: ic_history_remove_last)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-135) · [LMX adapter: ui.lm2:12001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12001)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:135 (isocline: ic_history_remove_last)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-135) · [LMX adapter: ui.lm2:11998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11998)
 
 
 <a id="method-capi_657f2b3320c8eced"></a>
@@ -1567,7 +1567,7 @@ long ic_is_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token
 
 **Native result:** `long`.
 
-**Call shape [`ic_is_token`](../ui.lm2#L11531):**
+**Call shape [`ic_is_token`](../ui.lm2#L11536):**
 
 ```lm2
 ui\terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
@@ -1582,9 +1582,9 @@ Convenience: If this is a token start, returns the length (or <= 0 if not found)
 
 **C implementation:** [stringbuf.c:1012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1012)
 
-Source: [stringbuf.c:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1011) · [isocline.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-492) · [LMX adapter: ui.lm2:11521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11521) · [isocline.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-493) · [LMX adapter: ui.lm2:11521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11521)
+Source: [stringbuf.c:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1011) · [isocline.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-492) · [LMX adapter: ui.lm2:11526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11526) · [isocline.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-493) · [LMX adapter: ui.lm2:11526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11526)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:493 (isocline: ic_is_token)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-493) · [LMX adapter: ui.lm2:11521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11521)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:493 (isocline: ic_is_token)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-493) · [LMX adapter: ui.lm2:11526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11526)
 
 
 <a id="method-capi_641e05dcd89c8be1"></a>
@@ -1607,7 +1607,7 @@ bool ic_istarts_with ( const char * s , const char * prefix )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_istarts_with`](../ui.lm2#L11257):**
+**Call shape [`ic_istarts_with`](../ui.lm2#L11248):**
 
 ```lm2
 ui\terminal\isocline\ic_istarts_with(input_s input_prefix)
@@ -1615,9 +1615,9 @@ ui\terminal\isocline\ic_istarts_with(input_s input_prefix)
 
 **C implementation:** [common.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=en#line-103)
 
-Source: [isocline.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-458) · [LMX adapter: ui.lm2:11249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11249) · [isocline.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-459) · [LMX adapter: ui.lm2:11249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11249)
+Source: [isocline.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-458) · [LMX adapter: ui.lm2:11241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11241) · [isocline.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-459) · [LMX adapter: ui.lm2:11241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11241)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:459 (isocline: ic_istarts_with)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-459) · [LMX adapter: ui.lm2:11249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11249)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:459 (isocline: ic_istarts_with)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-459) · [LMX adapter: ui.lm2:11241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11241)
 
 
 <a id="method-capi_5e2f6139bac65a1b"></a>
@@ -1639,7 +1639,7 @@ void * ic_malloc ( size_t sz )
 
 **Native result:** `void *`.
 
-**Call shape [`ic_malloc`](../ui.lm2#L12095):**
+**Call shape [`ic_malloc`](../ui.lm2#L12092):**
 
 ```lm2
 ui\terminal\isocline\ic_malloc(input_sz)
@@ -1659,9 +1659,9 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [isocline.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-339)
 
-Source: [isocline.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-615) · [LMX adapter: ui.lm2:12089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12089) · [isocline.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-616) · [LMX adapter: ui.lm2:12089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12089)
+Source: [isocline.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-615) · [LMX adapter: ui.lm2:12086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12086) · [isocline.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-616) · [LMX adapter: ui.lm2:12086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12086)
 
-**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:616 (isocline: ic_malloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-616) · [LMX adapter: ui.lm2:12089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12089)
+**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:616 (isocline: ic_malloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-616) · [LMX adapter: ui.lm2:12086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12086)
 
 
 <a id="method-capi_6ec3857fc0d04bd9"></a>
@@ -1686,7 +1686,7 @@ long ic_match_any_token ( const char * s , long pos , ic_is_char_class_fun_t * i
 
 **Native result:** `long`.
 
-**Call shape [`ic_match_any_token`](../ui.lm2#L11569):**
+**Call shape [`ic_match_any_token`](../ui.lm2#L11574):**
 
 ```lm2
 ui\terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char input_tokens)
@@ -1704,9 +1704,9 @@ E.g. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` r
 
 **C implementation:** [stringbuf.c:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1045)
 
-Source: [stringbuf.c:1041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1041) · [isocline.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-502) · [LMX adapter: ui.lm2:11555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11555) · [isocline.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-506) · [LMX adapter: ui.lm2:11555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11555)
+Source: [stringbuf.c:1041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1041) · [isocline.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-502) · [LMX adapter: ui.lm2:11560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11560) · [isocline.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-506) · [LMX adapter: ui.lm2:11560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11560)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:506 (isocline: ic_match_any_token)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-506) · [LMX adapter: ui.lm2:11555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11555)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:506 (isocline: ic_match_any_token)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-506) · [LMX adapter: ui.lm2:11560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11560)
 
 
 <a id="method-capi_d6fdec3a5dc59fb4"></a>
@@ -1731,7 +1731,7 @@ long ic_match_token ( const char * s , long pos , ic_is_char_class_fun_t * is_to
 
 **Native result:** `long`.
 
-**Call shape [`ic_match_token`](../ui.lm2#L11550):**
+**Call shape [`ic_match_token`](../ui.lm2#L11555):**
 
 ```lm2
 ui\terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_token)
@@ -1748,9 +1748,9 @@ E.g. `ic_match_token("function",0,&ic_char_is_letter,"fun")` returns 0.
 
 **C implementation:** [stringbuf.c:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1030)
 
-Source: [stringbuf.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1027) · [isocline.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-495) · [LMX adapter: ui.lm2:11536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11536) · [isocline.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-499) · [LMX adapter: ui.lm2:11536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11536)
+Source: [stringbuf.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1027) · [isocline.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-495) · [LMX adapter: ui.lm2:11541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11541) · [isocline.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-499) · [LMX adapter: ui.lm2:11541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11541)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:499 (isocline: ic_match_token)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-499) · [LMX adapter: ui.lm2:11536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11536)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:499 (isocline: ic_match_token)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-499) · [LMX adapter: ui.lm2:11541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11541)
 
 
 <a id="method-capi_9281e5076b28b044"></a>
@@ -1773,7 +1773,7 @@ long ic_next_char ( const char * s , long pos )
 
 **Native result:** `long`.
 
-**Call shape [`ic_next_char`](../ui.lm2#L11508):**
+**Call shape [`ic_next_char`](../ui.lm2#L11513):**
 
 ```lm2
 ui\terminal\isocline\ic_next_char(input_s input_pos)
@@ -1781,9 +1781,9 @@ ui\terminal\isocline\ic_next_char(input_s input_pos)
 
 **C implementation:** [stringbuf.c:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-926)
 
-Source: [isocline.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-451) · [LMX adapter: ui.lm2:11499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11499) · [isocline.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-453) · [LMX adapter: ui.lm2:11499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11499)
+Source: [isocline.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-451) · [LMX adapter: ui.lm2:11504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11504) · [isocline.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-453) · [LMX adapter: ui.lm2:11504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11504)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:453 (isocline: ic_next_char)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-453) · [LMX adapter: ui.lm2:11499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11499)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:453 (isocline: ic_next_char)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-453) · [LMX adapter: ui.lm2:11504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11504)
 
 <a id="scenario-more_systems_isocline_utf8_positions"></a>
 **Move through UTF-8 characters**
@@ -1835,7 +1835,7 @@ long ic_prev_char ( const char * s , long pos )
 
 **Native result:** `long`.
 
-**Call shape [`ic_prev_char`](../ui.lm2#L11516):**
+**Call shape [`ic_prev_char`](../ui.lm2#L11521):**
 
 ```lm2
 ui\terminal\isocline\ic_prev_char(input_s input_pos)
@@ -1855,9 +1855,9 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [stringbuf.c:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-918)
 
-Source: [stringbuf.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-914) · [isocline.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-449) · [LMX adapter: ui.lm2:11499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11499)
+Source: [stringbuf.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-914) · [isocline.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-449) · [LMX adapter: ui.lm2:11504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11504)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:449 (isocline: ic_prev_char)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-449) · [LMX adapter: ui.lm2:11499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11499)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:449 (isocline: ic_prev_char)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-449) · [LMX adapter: ui.lm2:11504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11504)
 
 
 <a id="method-capi_9da3a00da448844b"></a>
@@ -1875,7 +1875,7 @@ void ic_print ( const char * s )
 
 **Native result:** `void`.
 
-**Call shape [`ic_print`](../ui.lm2#L11272):**
+**Call shape [`ic_print`](../ui.lm2#L11263):**
 
 ```lm2
 ui\terminal\isocline\ic_print(input_s)
@@ -1883,9 +1883,9 @@ ui\terminal\isocline\ic_print(input_s)
 
 **C implementation:** [isocline.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-123)
 
-Source: [isocline.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-92) · [LMX adapter: ui.lm2:11268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11268)
+Source: [isocline.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-92) · [LMX adapter: ui.lm2:11259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11259)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:92 (isocline: ic_print)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-92) · [LMX adapter: ui.lm2:11268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11268)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:92 (isocline: ic_print)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-92) · [LMX adapter: ui.lm2:11259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11259)
 
 
 <a id="method-capi_2e76b63a2d3af3e1"></a>
@@ -1941,7 +1941,7 @@ void ic_println ( const char * s )
 
 **Native result:** `void`.
 
-**Call shape [`ic_println`](../ui.lm2#L11278):**
+**Call shape [`ic_println`](../ui.lm2#L11269):**
 
 ```lm2
 ui\terminal\isocline\ic_println(input_s)
@@ -1969,9 +1969,9 @@ see: ic_print()
 
 **C implementation:** [isocline.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-128)
 
-Source: [isocline.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-94) · [LMX adapter: ui.lm2:11268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11268) · [isocline.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-96) · [LMX adapter: ui.lm2:11268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11268)
+Source: [isocline.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-94) · [LMX adapter: ui.lm2:11259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11259) · [isocline.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-96) · [LMX adapter: ui.lm2:11259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11259)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:96 (isocline: ic_println)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-96) · [LMX adapter: ui.lm2:11268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11268)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:96 (isocline: ic_println)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-96) · [LMX adapter: ui.lm2:11259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11259)
 
 
 <a id="method-capi_209ce23533dedb8d"></a>
@@ -2000,7 +2000,7 @@ the input is read directly from the input stream up to the
 next line without editing capability.
 See also `ic_set_prompt_marker`(), `ic_style_def`()
 
-**Call shape [`ic_readline`](../ui.lm2#L11235):**
+**Call shape [`ic_readline`](../ui.lm2#L11227):**
 
 ```lm2
 ui\terminal\isocline\ic_readline(input_prompt_text)
@@ -2027,9 +2027,9 @@ see: ic_set_prompt_marker(), ic_style_def()
 
 **C implementation:** [isocline.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-58)
 
-Source: [isocline.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-51) · [LMX adapter: ui.lm2:11223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11223) · [isocline.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-64) · [LMX adapter: ui.lm2:11223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11223)
+Source: [isocline.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-51) · [LMX adapter: ui.lm2:11215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11215) · [isocline.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-64) · [LMX adapter: ui.lm2:11215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11215)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:64 (isocline: ic_readline)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-64) · [LMX adapter: ui.lm2:11223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11223)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:64 (isocline: ic_readline)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-64) · [LMX adapter: ui.lm2:11215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11215)
 
 
 <a id="method-capi_3452f8f3be11817e"></a>
@@ -2055,7 +2055,7 @@ char * ic_readline_ex ( const char * prompt_text , ic_completer_fun_t * complete
 
 **Native result:** `char *`.
 
-**Call shape [`ic_readline_ex`](../ui.lm2#L11589):**
+**Call shape [`ic_readline_ex`](../ui.lm2#L11594):**
 
 ```lm2
 ui\terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_completer_arg input_highlighter input_highlighter_arg)
@@ -2063,9 +2063,9 @@ ui\terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_comp
 
 **C implementation:** [isocline.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-459)
 
-Source: [isocline.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-455) · [isocline.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-309) · [LMX adapter: ui.lm2:11574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11574)
+Source: [isocline.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-455) · [isocline.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-309) · [LMX adapter: ui.lm2:11579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11579)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:309 (isocline: ic_readline_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-309) · [LMX adapter: ui.lm2:11574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11574)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:309 (isocline: ic_readline_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-309) · [LMX adapter: ui.lm2:11579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11579)
 
 
 <a id="method-capi_3393fa33dc42a126"></a>
@@ -2086,7 +2086,7 @@ void ic_set_default_completer ( ic_completer_fun_t * completer , void * arg )
 
 **Native result:** `void`.
 
-**Call shape [`ic_set_default_completer`](../ui.lm2#L11647):**
+**Call shape [`ic_set_default_completer`](../ui.lm2#L11652):**
 
 ```lm2
 ui\terminal\isocline\ic_set_default_completer(input_completer input_arg)
@@ -2094,9 +2094,9 @@ ui\terminal\isocline\ic_set_default_completer(input_completer input_arg)
 
 **C implementation:** [completions.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-291)
 
-Source: [isocline.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-167) · [LMX adapter: ui.lm2:11639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11639) · [isocline.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-172) · [LMX adapter: ui.lm2:11639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11639)
+Source: [isocline.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-167) · [LMX adapter: ui.lm2:11644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11644) · [isocline.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-172) · [LMX adapter: ui.lm2:11644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11644)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:172 (isocline: ic_set_default_completer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-172) · [LMX adapter: ui.lm2:11639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11639)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:172 (isocline: ic_set_default_completer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-172) · [LMX adapter: ui.lm2:11644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11644)
 
 
 <a id="method-capi_8d62eb5031ab95ec"></a>
@@ -2117,7 +2117,7 @@ void ic_set_default_highlighter ( ic_highlight_fun_t * highlighter , void * arg 
 
 **Native result:** `void`.
 
-**Call shape [`ic_set_default_highlighter`](../ui.lm2#L11851):**
+**Call shape [`ic_set_default_highlighter`](../ui.lm2#L11848):**
 
 ```lm2
 ui\terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
@@ -2125,9 +2125,9 @@ ui\terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
 
 **C implementation:** [isocline.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-327)
 
-Source: [isocline.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-279) · [LMX adapter: ui.lm2:11844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11844) · [isocline.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-281) · [LMX adapter: ui.lm2:11844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11844)
+Source: [isocline.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-279) · [LMX adapter: ui.lm2:11841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11841) · [isocline.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-281) · [LMX adapter: ui.lm2:11841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11841)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:281 (isocline: ic_set_default_highlighter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-281) · [LMX adapter: ui.lm2:11844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11844)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:281 (isocline: ic_set_default_highlighter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-281) · [LMX adapter: ui.lm2:11841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11841)
 
 
 <a id="method-capi_92c9323cfd89adde"></a>
@@ -2149,7 +2149,7 @@ long ic_set_hint_delay ( long delay_ms )
 
 **Native result:** `long`.
 
-**Call shape [`ic_set_hint_delay`](../ui.lm2#L11402):**
+**Call shape [`ic_set_hint_delay`](../ui.lm2#L11408):**
 
 ```lm2
 ui\terminal\isocline\ic_set_hint_delay(input_delay_ms)
@@ -2157,9 +2157,9 @@ ui\terminal\isocline\ic_set_hint_delay(input_delay_ms)
 
 **C implementation:** [isocline.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-253)
 
-Source: [isocline.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-374) · [LMX adapter: ui.lm2:11396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11396) · [isocline.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-375) · [LMX adapter: ui.lm2:11396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11396)
+Source: [isocline.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-374) · [LMX adapter: ui.lm2:11402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11402) · [isocline.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-375) · [LMX adapter: ui.lm2:11402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11402)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:375 (isocline: ic_set_hint_delay)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-375) · [LMX adapter: ui.lm2:11396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11396)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:375 (isocline: ic_set_hint_delay)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-375) · [LMX adapter: ui.lm2:11402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11402)
 
 
 <a id="method-capi_614d49baf463b821"></a>
@@ -2178,7 +2178,7 @@ void ic_set_history ( const char * fname , long max_entries )
 
 **Native result:** `void`.
 
-**Call shape [`ic_set_history`](../ui.lm2#L11426):**
+**Call shape [`ic_set_history`](../ui.lm2#L11431):**
 
 ```lm2
 ui\terminal\isocline\ic_set_history(input_fname input_max_entries)
@@ -2186,9 +2186,9 @@ ui\terminal\isocline\ic_set_history(input_fname input_max_entries)
 
 **C implementation:** [isocline.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-205)
 
-Source: [isocline.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-131) · [LMX adapter: ui.lm2:11420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11420)
+Source: [isocline.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-131) · [LMX adapter: ui.lm2:11425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11425)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:131 (isocline: ic_set_history)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-131) · [LMX adapter: ui.lm2:11420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11420)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:131 (isocline: ic_set_history)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-131) · [LMX adapter: ui.lm2:11425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11425)
 
 
 <a id="method-capi_a50a297a2d4013fe"></a>
@@ -2208,7 +2208,7 @@ void ic_set_insertion_braces ( const char * brace_pairs )
 
 **Native result:** `void`.
 
-**Call shape [`ic_set_insertion_braces`](../ui.lm2#L11185):**
+**Call shape [`ic_set_insertion_braces`](../ui.lm2#L11178):**
 
 ```lm2
 ui\terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
@@ -2216,9 +2216,9 @@ ui\terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
 
 **C implementation:** [isocline.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-307)
 
-Source: [isocline.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-398) · [LMX adapter: ui.lm2:11180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11180) · [isocline.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-400) · [LMX adapter: ui.lm2:11180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11180)
+Source: [isocline.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-398) · [LMX adapter: ui.lm2:11173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11173) · [isocline.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-400) · [LMX adapter: ui.lm2:11173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11173)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:400 (isocline: ic_set_insertion_braces)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-400) · [LMX adapter: ui.lm2:11180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11180)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:400 (isocline: ic_set_insertion_braces)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-400) · [LMX adapter: ui.lm2:11173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11173)
 
 
 <a id="method-capi_80a212c5dc28c113"></a>
@@ -2238,7 +2238,7 @@ void ic_set_matching_braces ( const char * brace_pairs )
 
 **Native result:** `void`.
 
-**Call shape [`ic_set_matching_braces`](../ui.lm2#L11191):**
+**Call shape [`ic_set_matching_braces`](../ui.lm2#L11184):**
 
 ```lm2
 ui\terminal\isocline\ic_set_matching_braces(input_brace_pairs)
@@ -2246,9 +2246,9 @@ ui\terminal\isocline\ic_set_matching_braces(input_brace_pairs)
 
 **C implementation:** [isocline.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-288)
 
-Source: [isocline.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-391) · [LMX adapter: ui.lm2:11180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11180) · [isocline.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-393) · [LMX adapter: ui.lm2:11180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11180)
+Source: [isocline.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-391) · [LMX adapter: ui.lm2:11173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11173) · [isocline.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-393) · [LMX adapter: ui.lm2:11173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11173)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:393 (isocline: ic_set_matching_braces)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-393) · [LMX adapter: ui.lm2:11180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11180)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:393 (isocline: ic_set_matching_braces)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-393) · [LMX adapter: ui.lm2:11173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11173)
 
 
 <a id="method-capi_d8d999215646486a"></a>
@@ -2267,7 +2267,7 @@ void ic_set_prompt_marker ( const char * prompt_marker , const char * continuati
 
 **Native result:** `void`.
 
-**Call shape [`ic_set_prompt_marker`](../ui.lm2#L11219):**
+**Call shape [`ic_set_prompt_marker`](../ui.lm2#L11211):**
 
 ```lm2
 ui\terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation_prompt_marker)
@@ -2275,9 +2275,9 @@ ui\terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation
 
 **C implementation:** [isocline.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-178)
 
-Source: [isocline.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-325) · [LMX adapter: ui.lm2:11213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11213)
+Source: [isocline.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-325) · [LMX adapter: ui.lm2:11206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11206)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:325 (isocline: ic_set_prompt_marker)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-325) · [LMX adapter: ui.lm2:11213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11213)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:325 (isocline: ic_set_prompt_marker)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-325) · [LMX adapter: ui.lm2:11206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11206)
 
 
 <a id="method-capi_6c5fcf7acf42bfcd"></a>
@@ -2298,7 +2298,7 @@ void ic_set_tty_esc_delay ( long initial_delay_ms , long followup_delay_ms )
 
 **Native result:** `void`.
 
-**Call shape [`ic_set_tty_esc_delay`](../ui.lm2#L11415):**
+**Call shape [`ic_set_tty_esc_delay`](../ui.lm2#L11420):**
 
 ```lm2
 ui\terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_delay_ms)
@@ -2306,9 +2306,9 @@ ui\terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_
 
 **C implementation:** [isocline.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-260)
 
-Source: [isocline.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-383) · [LMX adapter: ui.lm2:11406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11406) · [isocline.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-386) · [LMX adapter: ui.lm2:11406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11406)
+Source: [isocline.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-383) · [LMX adapter: ui.lm2:11412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11412) · [isocline.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-386) · [LMX adapter: ui.lm2:11412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11412)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:386 (isocline: ic_set_tty_esc_delay)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-386) · [LMX adapter: ui.lm2:11406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11406)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:386 (isocline: ic_set_tty_esc_delay)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-386) · [LMX adapter: ui.lm2:11412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11412)
 
 
 <a id="method-capi_687d1351069a49c0"></a>
@@ -2331,7 +2331,7 @@ bool ic_starts_with ( const char * s , const char * prefix )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_starts_with`](../ui.lm2#L11264):**
+**Call shape [`ic_starts_with`](../ui.lm2#L11255):**
 
 ```lm2
 ui\terminal\isocline\ic_starts_with(input_s input_prefix)
@@ -2348,9 +2348,9 @@ String matching
 
 **C implementation:** [common.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=en#line-80)
 
-Source: [common.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=en#line-76) · [isocline.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-455) · [LMX adapter: ui.lm2:11249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11249) · [isocline.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-456) · [LMX adapter: ui.lm2:11249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11249)
+Source: [common.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=en#line-76) · [isocline.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-455) · [LMX adapter: ui.lm2:11241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11241) · [isocline.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-456) · [LMX adapter: ui.lm2:11241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11241)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:456 (isocline: ic_starts_with)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-456) · [LMX adapter: ui.lm2:11249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11249)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:456 (isocline: ic_starts_with)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-456) · [LMX adapter: ui.lm2:11241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11241)
 
 
 <a id="method-capi_5c9430ea973b3a65"></a>
@@ -2372,7 +2372,7 @@ bool ic_stop_completing ( const ic_completion_env_t * cenv )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_stop_completing`](../ui.lm2#L12073):**
+**Call shape [`ic_stop_completing`](../ui.lm2#L12070):**
 
 ```lm2
 ui\terminal\isocline\ic_stop_completing(input_cenv)
@@ -2394,9 +2394,9 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [completions.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-165)
 
-Source: [isocline.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-423) · [LMX adapter: ui.lm2:12059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12059) · [isocline.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-424) · [LMX adapter: ui.lm2:12059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12059)
+Source: [isocline.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-423) · [LMX adapter: ui.lm2:12056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12056) · [isocline.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-424) · [LMX adapter: ui.lm2:12056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12056)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:424 (isocline: ic_stop_completing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-424) · [LMX adapter: ui.lm2:12059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12059)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:424 (isocline: ic_stop_completing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-424) · [LMX adapter: ui.lm2:12056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12056)
 
 
 <a id="method-capi_cbe84f70431e3246"></a>
@@ -2418,7 +2418,7 @@ const char * ic_strdup ( const char * s )
 
 **Native result:** `const char *`.
 
-**Call shape [`ic_strdup`](../ui.lm2#L11245):**
+**Call shape [`ic_strdup`](../ui.lm2#L11237):**
 
 ```lm2
 ui\terminal\isocline\ic_strdup(input_s)
@@ -2426,9 +2426,9 @@ ui\terminal\isocline\ic_strdup(input_s)
 
 **C implementation:** [isocline.c:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-344)
 
-Source: [isocline.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-618) · [LMX adapter: ui.lm2:11239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11239) · [isocline.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-619) · [LMX adapter: ui.lm2:11239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11239)
+Source: [isocline.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-618) · [LMX adapter: ui.lm2:11231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11231) · [isocline.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-619) · [LMX adapter: ui.lm2:11231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11231)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:619 (isocline: ic_strdup)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-619) · [LMX adapter: ui.lm2:11239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11239)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:619 (isocline: ic_strdup)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-619) · [LMX adapter: ui.lm2:11231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11231)
 
 
 <a id="method-capi_38e0ba10921e93bd"></a>
@@ -2446,7 +2446,7 @@ void ic_style_close ( void )
 
 **Native result:** `void`.
 
-**Call shape [`ic_style_close`](../ui.lm2#L12019):**
+**Call shape [`ic_style_close`](../ui.lm2#L12016):**
 
 ```lm2
 ui\terminal\isocline\ic_style_close()
@@ -2467,9 +2467,9 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 **C implementation:** [isocline.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-143)
 
-Source: [isocline.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-116) · [LMX adapter: ui.lm2:12001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12001) · [isocline.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-117) · [LMX adapter: ui.lm2:12001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12001)
+Source: [isocline.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-116) · [LMX adapter: ui.lm2:11998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11998) · [isocline.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-117) · [LMX adapter: ui.lm2:11998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11998)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:117 (isocline: ic_style_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-117) · [LMX adapter: ui.lm2:12001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12001)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:117 (isocline: ic_style_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-117) · [LMX adapter: ui.lm2:11998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11998)
 
 
 <a id="method-capi_5f3f2441b053e3a5"></a>
@@ -2490,7 +2490,7 @@ void ic_style_def ( const char * style_name , const char * fmt )
 
 **Native result:** `void`.
 
-**Call shape [`ic_style_def`](../ui.lm2#L11302):**
+**Call shape [`ic_style_def`](../ui.lm2#L11292):**
 
 ```lm2
 ui\terminal\isocline\ic_style_def(input_style_name input_fmt)
@@ -2498,9 +2498,9 @@ ui\terminal\isocline\ic_style_def(input_style_name input_fmt)
 
 **C implementation:** [isocline.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-133)
 
-Source: [isocline.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-106) · [LMX adapter: ui.lm2:11294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11294) · [isocline.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-111) · [LMX adapter: ui.lm2:11294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11294)
+Source: [isocline.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-106) · [LMX adapter: ui.lm2:11285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11285) · [isocline.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-111) · [LMX adapter: ui.lm2:11285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11285)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:111 (isocline: ic_style_def)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-111) · [LMX adapter: ui.lm2:11294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11294)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:111 (isocline: ic_style_def)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-111) · [LMX adapter: ui.lm2:11285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11285)
 
 
 <a id="method-capi_b111cd99f579832a"></a>
@@ -2520,7 +2520,7 @@ void ic_style_open ( const char * fmt )
 
 **Native result:** `void`.
 
-**Call shape [`ic_style_open`](../ui.lm2#L11209):**
+**Call shape [`ic_style_open`](../ui.lm2#L11202):**
 
 ```lm2
 ui\terminal\isocline\ic_style_open(input_fmt)
@@ -2541,9 +2541,9 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 **C implementation:** [isocline.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-138)
 
-Source: [isocline.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-113) · [LMX adapter: ui.lm2:11204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11204) · [isocline.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-114) · [LMX adapter: ui.lm2:11204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11204)
+Source: [isocline.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-113) · [LMX adapter: ui.lm2:11197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11197) · [isocline.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-114) · [LMX adapter: ui.lm2:11197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11197)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:114 (isocline: ic_style_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-114) · [LMX adapter: ui.lm2:11204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11204)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:114 (isocline: ic_style_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-114) · [LMX adapter: ui.lm2:11197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11197)
 
 
 <a id="method-capi_28cc46224cff211a"></a>
@@ -2563,7 +2563,7 @@ void ic_term_bold ( bool enable )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_bold`](../ui.lm2#L11944):**
+**Call shape [`ic_term_bold`](../ui.lm2#L11941):**
 
 ```lm2
 ui\terminal\isocline\ic_term_bold(input_enable)
@@ -2571,9 +2571,9 @@ ui\terminal\isocline\ic_term_bold(input_enable)
 
 **C implementation:** [isocline.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-420)
 
-Source: [isocline.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-548) · [LMX adapter: ui.lm2:11939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11939) · [isocline.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-549) · [LMX adapter: ui.lm2:11939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11939)
+Source: [isocline.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-548) · [LMX adapter: ui.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11936) · [isocline.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-549) · [LMX adapter: ui.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11936)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:549 (isocline: ic_term_bold)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-549) · [LMX adapter: ui.lm2:11939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11939)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:549 (isocline: ic_term_bold)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-549) · [LMX adapter: ui.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11936)
 
 
 <a id="method-capi_3006fe08e240fc02"></a>
@@ -2594,7 +2594,7 @@ void ic_term_color_ansi ( bool foreground , int color )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_color_ansi`](../ui.lm2#L11621):**
+**Call shape [`ic_term_color_ansi`](../ui.lm2#L11626):**
 
 ```lm2
 ui\terminal\isocline\ic_term_color_ansi(input_foreground input_color)
@@ -2602,9 +2602,9 @@ ui\terminal\isocline\ic_term_color_ansi(input_foreground input_color)
 
 **C implementation:** [isocline.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-440)
 
-Source: [isocline.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-560) · [LMX adapter: ui.lm2:11613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11613) · [isocline.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-562) · [LMX adapter: ui.lm2:11613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11613)
+Source: [isocline.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-560) · [LMX adapter: ui.lm2:11618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11618) · [isocline.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-562) · [LMX adapter: ui.lm2:11618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11618)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:562 (isocline: ic_term_color_ansi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-562) · [LMX adapter: ui.lm2:11613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11613)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:562 (isocline: ic_term_color_ansi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-562) · [LMX adapter: ui.lm2:11618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11618)
 
 
 <a id="method-capi_e466eb5c034acf7b"></a>
@@ -2625,7 +2625,7 @@ void ic_term_color_rgb ( bool foreground , uint32_t color )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_color_rgb`](../ui.lm2#L11634):**
+**Call shape [`ic_term_color_rgb`](../ui.lm2#L11639):**
 
 ```lm2
 ui\terminal\isocline\ic_term_color_rgb(input_foreground input_color)
@@ -2633,9 +2633,9 @@ ui\terminal\isocline\ic_term_color_rgb(input_foreground input_color)
 
 **C implementation:** [isocline.c:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-447)
 
-Source: [isocline.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-564) · [LMX adapter: ui.lm2:11626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11626) · [isocline.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-566) · [LMX adapter: ui.lm2:11626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11626)
+Source: [isocline.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-564) · [LMX adapter: ui.lm2:11631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11631) · [isocline.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-566) · [LMX adapter: ui.lm2:11631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11631)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:566 (isocline: ic_term_color_rgb)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-566) · [LMX adapter: ui.lm2:11626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11626)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:566 (isocline: ic_term_color_rgb)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-566) · [LMX adapter: ui.lm2:11631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11631)
 
 
 <a id="method-capi_e446d263db9c2f4d"></a>
@@ -2653,7 +2653,7 @@ void ic_term_done ( void )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_done`](../ui.lm2#L12025):**
+**Call shape [`ic_term_done`](../ui.lm2#L12022):**
 
 ```lm2
 ui\terminal\isocline\ic_term_done()
@@ -2661,9 +2661,9 @@ ui\terminal\isocline\ic_term_done()
 
 **C implementation:** [isocline.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-365)
 
-Source: [isocline.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-524) · [LMX adapter: ui.lm2:12001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12001) · [isocline.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-525) · [LMX adapter: ui.lm2:12001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12001)
+Source: [isocline.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-524) · [LMX adapter: ui.lm2:11998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11998) · [isocline.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-525) · [LMX adapter: ui.lm2:11998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11998)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:525 (isocline: ic_term_done)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-525) · [LMX adapter: ui.lm2:12001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12001)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:525 (isocline: ic_term_done)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-525) · [LMX adapter: ui.lm2:11998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11998)
 
 
 <a id="method-capi_a173d8b3151bc214"></a>
@@ -2681,7 +2681,7 @@ void ic_term_flush ( void )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_flush`](../ui.lm2#L12031):**
+**Call shape [`ic_term_flush`](../ui.lm2#L12028):**
 
 ```lm2
 ui\terminal\isocline\ic_term_flush()
@@ -2689,9 +2689,9 @@ ui\terminal\isocline\ic_term_flush()
 
 **C implementation:** [isocline.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-371)
 
-Source: [isocline.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-527) · [LMX adapter: ui.lm2:12001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12001) · [isocline.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-529) · [LMX adapter: ui.lm2:12001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12001)
+Source: [isocline.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-527) · [LMX adapter: ui.lm2:11998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11998) · [isocline.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-529) · [LMX adapter: ui.lm2:11998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11998)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:529 (isocline: ic_term_flush)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-529) · [LMX adapter: ui.lm2:12001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12001)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:529 (isocline: ic_term_flush)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-529) · [LMX adapter: ui.lm2:11998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11998)
 
 
 <a id="method-capi_fbf6ed1ab4f53088"></a>
@@ -2711,7 +2711,7 @@ int ic_term_get_color_bits ( void )
 
 **Native result:** `int`.
 
-**Call shape [`ic_term_get_color_bits`](../ui.lm2#L11988):**
+**Call shape [`ic_term_get_color_bits`](../ui.lm2#L11985):**
 
 ```lm2
 ui\terminal\isocline\ic_term_get_color_bits()
@@ -2730,9 +2730,9 @@ ui\terminal\isocline\ic_term_get_color_bits()
 
 **C implementation:** [isocline.c:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-414)
 
-Source: [isocline.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-571) · [LMX adapter: ui.lm2:11981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11981) · [isocline.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-580) · [LMX adapter: ui.lm2:11981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11981)
+Source: [isocline.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-571) · [LMX adapter: ui.lm2:11978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11978) · [isocline.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-580) · [LMX adapter: ui.lm2:11978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11978)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:580 (isocline: ic_term_get_color_bits)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-580) · [LMX adapter: ui.lm2:11981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11981)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:580 (isocline: ic_term_get_color_bits)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-580) · [LMX adapter: ui.lm2:11978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11978)
 
 
 <a id="method-capi_3957c08faa95c2f2"></a>
@@ -2750,7 +2750,7 @@ void ic_term_init ( void )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_init`](../ui.lm2#L12038):**
+**Call shape [`ic_term_init`](../ui.lm2#L12035):**
 
 ```lm2
 ui\terminal\isocline\ic_term_init()
@@ -2758,9 +2758,9 @@ ui\terminal\isocline\ic_term_init()
 
 **C implementation:** [isocline.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-359)
 
-Source: [isocline.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-355) · [isocline.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-522) · [LMX adapter: ui.lm2:12001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12001)
+Source: [isocline.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-355) · [isocline.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-522) · [LMX adapter: ui.lm2:11998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11998)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:522 (isocline: ic_term_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-522) · [LMX adapter: ui.lm2:12001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12001)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:522 (isocline: ic_term_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-522) · [LMX adapter: ui.lm2:11998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11998)
 
 
 <a id="method-capi_29f3f8112c79c04e"></a>
@@ -2780,7 +2780,7 @@ void ic_term_italic ( bool enable )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_italic`](../ui.lm2#L11950):**
+**Call shape [`ic_term_italic`](../ui.lm2#L11947):**
 
 ```lm2
 ui\terminal\isocline\ic_term_italic(input_enable)
@@ -2788,9 +2788,9 @@ ui\terminal\isocline\ic_term_italic(input_enable)
 
 **C implementation:** [isocline.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-430)
 
-Source: [isocline.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-554) · [LMX adapter: ui.lm2:11939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11939) · [isocline.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-555) · [LMX adapter: ui.lm2:11939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11939)
+Source: [isocline.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-554) · [LMX adapter: ui.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11936) · [isocline.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-555) · [LMX adapter: ui.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11936)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:555 (isocline: ic_term_italic)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-555) · [LMX adapter: ui.lm2:11939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11939)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:555 (isocline: ic_term_italic)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-555) · [LMX adapter: ui.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11936)
 
 
 <a id="method-capi_fd31b148a34a0d13"></a>
@@ -2808,7 +2808,7 @@ void ic_term_reset ( void )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_reset`](../ui.lm2#L12044):**
+**Call shape [`ic_term_reset`](../ui.lm2#L12041):**
 
 ```lm2
 ui\terminal\isocline\ic_term_reset()
@@ -2816,9 +2816,9 @@ ui\terminal\isocline\ic_term_reset()
 
 **C implementation:** [isocline.c:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-402)
 
-Source: [isocline.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-568) · [LMX adapter: ui.lm2:12001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12001) · [isocline.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-569) · [LMX adapter: ui.lm2:12001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12001)
+Source: [isocline.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-568) · [LMX adapter: ui.lm2:11998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11998) · [isocline.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-569) · [LMX adapter: ui.lm2:11998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11998)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:569 (isocline: ic_term_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-569) · [LMX adapter: ui.lm2:12001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12001)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:569 (isocline: ic_term_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-569) · [LMX adapter: ui.lm2:11998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11998)
 
 
 <a id="method-capi_e1e6569a5de43718"></a>
@@ -2838,7 +2838,7 @@ void ic_term_reverse ( bool enable )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_reverse`](../ui.lm2#L11956):**
+**Call shape [`ic_term_reverse`](../ui.lm2#L11953):**
 
 ```lm2
 ui\terminal\isocline\ic_term_reverse(input_enable)
@@ -2846,9 +2846,9 @@ ui\terminal\isocline\ic_term_reverse(input_enable)
 
 **C implementation:** [isocline.c:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-435)
 
-Source: [isocline.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-557) · [LMX adapter: ui.lm2:11939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11939) · [isocline.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-558) · [LMX adapter: ui.lm2:11939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11939)
+Source: [isocline.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-557) · [LMX adapter: ui.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11936) · [isocline.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-558) · [LMX adapter: ui.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11936)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:558 (isocline: ic_term_reverse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-558) · [LMX adapter: ui.lm2:11939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11939)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:558 (isocline: ic_term_reverse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-558) · [LMX adapter: ui.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11936)
 
 
 <a id="method-capi_9f547aee30db0611"></a>
@@ -2868,7 +2868,7 @@ void ic_term_style ( const char * style )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_style`](../ui.lm2#L11311):**
+**Call shape [`ic_term_style`](../ui.lm2#L11301):**
 
 ```lm2
 ui\terminal\isocline\ic_term_style(input_style)
@@ -2876,9 +2876,9 @@ ui\terminal\isocline\ic_term_style(input_style)
 
 **C implementation:** [isocline.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-408)
 
-Source: [isocline.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-545) · [LMX adapter: ui.lm2:11306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11306) · [isocline.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-546) · [LMX adapter: ui.lm2:11306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11306)
+Source: [isocline.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-545) · [LMX adapter: ui.lm2:11296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11296) · [isocline.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-546) · [LMX adapter: ui.lm2:11296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11296)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:546 (isocline: ic_term_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-546) · [LMX adapter: ui.lm2:11306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11306)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:546 (isocline: ic_term_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-546) · [LMX adapter: ui.lm2:11296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11296)
 
 
 <a id="method-capi_726446a333202550"></a>
@@ -2898,7 +2898,7 @@ void ic_term_underline ( bool enable )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_underline`](../ui.lm2#L11962):**
+**Call shape [`ic_term_underline`](../ui.lm2#L11959):**
 
 ```lm2
 ui\terminal\isocline\ic_term_underline(input_enable)
@@ -2906,9 +2906,9 @@ ui\terminal\isocline\ic_term_underline(input_enable)
 
 **C implementation:** [isocline.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-425)
 
-Source: [isocline.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-551) · [LMX adapter: ui.lm2:11939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11939) · [isocline.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-552) · [LMX adapter: ui.lm2:11939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11939)
+Source: [isocline.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-551) · [LMX adapter: ui.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11936) · [isocline.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-552) · [LMX adapter: ui.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11936)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:552 (isocline: ic_term_underline)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-552) · [LMX adapter: ui.lm2:11939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11939)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:552 (isocline: ic_term_underline)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-552) · [LMX adapter: ui.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11936)
 
 
 <a id="method-capi_642ef950c2bf7970"></a>
@@ -2929,7 +2929,7 @@ void ic_term_vwritef ( const char * fmt , va_list args )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_vwritef`](../ui.lm2#L11601):**
+**Call shape [`ic_term_vwritef`](../ui.lm2#L11606):**
 
 ```lm2
 ui\terminal\isocline\ic_term_vwritef(input_fmt input_args)
@@ -2937,9 +2937,9 @@ ui\terminal\isocline\ic_term_vwritef(input_fmt input_args)
 
 **C implementation:** [isocline.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-396)
 
-Source: [isocline.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-542) · [LMX adapter: ui.lm2:11594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11594) · [isocline.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-543) · [LMX adapter: ui.lm2:11594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11594)
+Source: [isocline.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-542) · [LMX adapter: ui.lm2:11599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11599) · [isocline.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-543) · [LMX adapter: ui.lm2:11599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11599)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:543 (isocline: ic_term_vwritef)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-543) · [LMX adapter: ui.lm2:11594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11594)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:543 (isocline: ic_term_vwritef)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-543) · [LMX adapter: ui.lm2:11599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11599)
 
 
 <a id="method-capi_4b36eaa0e0460bc7"></a>
@@ -2959,7 +2959,7 @@ void ic_term_write ( const char * s )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_write`](../ui.lm2#L11284):**
+**Call shape [`ic_term_write`](../ui.lm2#L11275):**
 
 ```lm2
 ui\terminal\isocline\ic_term_write(input_s)
@@ -2967,9 +2967,9 @@ ui\terminal\isocline\ic_term_write(input_s)
 
 **C implementation:** [isocline.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-377)
 
-Source: [isocline.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-531) · [LMX adapter: ui.lm2:11268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11268) · [isocline.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-532) · [LMX adapter: ui.lm2:11268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11268)
+Source: [isocline.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-531) · [LMX adapter: ui.lm2:11259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11259) · [isocline.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-532) · [LMX adapter: ui.lm2:11259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11259)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:532 (isocline: ic_term_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-532) · [LMX adapter: ui.lm2:11268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11268)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:532 (isocline: ic_term_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-532) · [LMX adapter: ui.lm2:11259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11259)
 
 
 <a id="method-capi_e01127a75d27b729"></a>
@@ -3018,7 +3018,7 @@ void ic_term_writeln ( const char * s )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_writeln`](../ui.lm2#L11290):**
+**Call shape [`ic_term_writeln`](../ui.lm2#L11281):**
 
 ```lm2
 ui\terminal\isocline\ic_term_writeln(input_s)
@@ -3026,9 +3026,9 @@ ui\terminal\isocline\ic_term_writeln(input_s)
 
 **C implementation:** [isocline.c:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-383)
 
-Source: [isocline.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-534) · [LMX adapter: ui.lm2:11268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11268) · [isocline.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-536) · [LMX adapter: ui.lm2:11268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11268)
+Source: [isocline.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-534) · [LMX adapter: ui.lm2:11259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11259) · [isocline.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-536) · [LMX adapter: ui.lm2:11259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11259)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:536 (isocline: ic_term_writeln)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-536) · [LMX adapter: ui.lm2:11268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11268)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:536 (isocline: ic_term_writeln)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-536) · [LMX adapter: ui.lm2:11259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11259)
 
 
 <a id="method-capi_204c76298c197590"></a>
@@ -3049,7 +3049,7 @@ void ic_vprintf ( const char * fmt , va_list args )
 
 **Native result:** `void`.
 
-**Call shape [`ic_vprintf`](../ui.lm2#L11608):**
+**Call shape [`ic_vprintf`](../ui.lm2#L11613):**
 
 ```lm2
 ui\terminal\isocline\ic_vprintf(input_fmt input_args)
@@ -3064,6 +3064,6 @@ see: ic_print
 
 **C implementation:** [isocline.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-118)
 
-Source: [isocline.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-102) · [LMX adapter: ui.lm2:11594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11594) · [isocline.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-104) · [LMX adapter: ui.lm2:11594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11594)
+Source: [isocline.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-102) · [LMX adapter: ui.lm2:11599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11599) · [isocline.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-104) · [LMX adapter: ui.lm2:11599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11599)
 
-**Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:104 (isocline: ic_vprintf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-104) · [LMX adapter: ui.lm2:11594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11594)
+**Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:104 (isocline: ic_vprintf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-104) · [LMX adapter: ui.lm2:11599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11599)

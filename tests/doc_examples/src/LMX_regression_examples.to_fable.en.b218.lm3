@@ -1,0 +1,6 @@
+Identity:
+    lmx: T
+    T: arg
+    return: T
+    identity:
+        return: arg

@@ -19,21 +19,18 @@ Product:
     create:
         return: Product
         small:
-            Product\int\payload := 10
-            return: (merge(@Product, ()))
+            return: derive(@Product, (int: payload := 10))
         large:
-            Product\int\payload := 20
-            return: (merge(@Product, ()))
+            return: derive(@Product, (int: payload := 20))
 
 add1:
-    @: product := @Product
+    @: product
     return: int
     execute:
         return: product\read() + 1
     demo:
-        import: Product
-        int: first := execute(create\small())
-        return: first + execute(create\large())
+        int: first := execute(Product\create\small())
+        return: first + execute(Product\create\large())
 ```
 
 ## 2. Python
@@ -288,7 +285,7 @@ pub fn demo() -> i32 {
 
 ## Что показывает пример
 
-В `merge` поля копируются, а скобки собирают их в один результат. Поэтому второй вызов фабрики сохраняет значение первого продукта. Оба продукта можно передать одному и тому же потребителю.
+`derive` объединяет прототип с заданным значением `payload`. У каждого продукта свои поля и общий способ чтения через `read`.
 
 ## Подсчёт исходников
 
@@ -296,14 +293,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 324 | 516 | 23 | 1.00× |
-| Python | 328 | 461 | 24 | 1.01× |
-| Java | 411 | 701 | 35 | 1.27× |
-| C++ | 297 | 443 | 27 | 0.92× |
-| C# | 395 | 640 | 29 | 1.22× |
-| TypeScript | 394 | 546 | 27 | 1.22× |
-| Go | 390 | 503 | 29 | 1.20× |
-| Rust | 364 | 526 | 30 | 1.12× |
+| LMX | 312 | 471 | 20 | 1.00× |
+| Python | 328 | 461 | 24 | 1.05× |
+| Java | 411 | 701 | 35 | 1.32× |
+| C++ | 297 | 443 | 27 | 0.95× |
+| C# | 395 | 640 | 29 | 1.27× |
+| TypeScript | 394 | 546 | 27 | 1.26× |
+| Go | 390 | 503 | 29 | 1.25× |
+| Rust | 364 | 526 | 30 | 1.17× |
 
 ## Источники
 

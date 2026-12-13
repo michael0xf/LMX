@@ -87,8 +87,8 @@
       "id": "array_expressions__008_matrix_bridge_models",
       "source": "tests/parser/current/dynamic_binding/010_matrix_bridge_models.lmx",
       "canonical_source": "docs/spec/examples/array_expressions/matrix_bridge_models.lm3",
-      "sha256": "c68b2a19db83c3d340a05e6a7944f2dc124261a216e9515f76fa2c63686cc505",
-      "bytes": 2661,
+      "sha256": "0d889535c4aac360467e75d18df2fb674103680c71ddd52a512b5a486373949e",
+      "bytes": 2625,
       "required_loaded_lmx_sources": [
         "docs/core_catalog/types/common_models.lmx"
       ],

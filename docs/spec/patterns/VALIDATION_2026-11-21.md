@@ -16,7 +16,7 @@
 
 [Аудит паттернов](OPERAND_LIBRARY_REVIEW.md) содержит отдельное решение для каждого из 90 случаев. Изменены 11 основных сравнений; реализации девяти компонентов показаны рядом и связаны с клиентами в обе стороны. Один Retry обслуживает Retry и Ambassador. Использование и реализация имеют отдельные суммы в Excel.
 
-[Аудит examples](examples/OPTIMIZATION_REVIEW.md) фиксирует решения для всех 24 файлов. Все прежние source cases, **18 дополнительных fixtures** и **23 записи корневых сравнительных программ** сохранены. У V02 добавлены два отрицательных Unicode-примера. Зависимости перечислены в `load_before`; Haskell импортирует шесть реально приложенных модулей. Все 24 клиентских листинга совпадают с блоками руководства; все 14 кодовых блоков шести новых сравнений совпадают с исходниками. Таблицы размеров реализаций пересчитаны.
+[Аудит examples](../comparision/OPTIMIZATION_REVIEW.md) фиксирует решения для всех 24 файлов. Все прежние source cases, **18 дополнительных fixtures** и **23 записи корневых сравнительных программ** сохранены. У V02 добавлены два отрицательных Unicode-примера. Зависимости перечислены в `load_before`; Haskell импортирует шесть реально приложенных модулей. Все 24 клиентских листинга совпадают с блоками руководства; все 14 кодовых блоков шести новых сравнений совпадают с исходниками. Таблицы размеров реализаций пересчитаны.
 
 При статическом рассмотрении исправлены явные пути через сохранённые `independent`/`immutable` в Specification и Money, распространение объявленного `Attempts` в клиентах Retry и обращение к установленному HTTP-провайдеру через его владельца. В V05 уточнён владелец наблюдаемых счётчиков. Готовый `sys\OPERANDS_TEMPLATE` стоит первым в DATA использующих его новых операндов; специальные typed/prepared и raw заголовки H07 сохранены явно.
 
@@ -62,11 +62,11 @@ python tools/recount_patterns.py --json recount_report.json
 - [Покрытие, исходники и метрики 99 сравнений](validation/recount_report.json).
 - [Аудит 90 паттернов](validation/operand_library_review.json).
 - [Связи клиентов с библиотеками](validation/library_dependency_validation.json).
-- [Аудит 24 корневых исходников](examples/validation/examples_review.json).
-- [Код и размеры шести корневых библиотечных сравнений](examples/validation/library_listing_validation.json).
+- [Аудит 24 корневых исходников](../comparision/validation/examples_review.json).
+- [Код и размеры шести корневых библиотечных сравнений](../comparision/validation/library_listing_validation.json).
 - [Формулы Excel](validation/workbook_validation.json) и [визуальная проверка Excel](validation/xlsx_visual_review.json).
 - [Структура PDF](validation/pdf_validation.json) и [визуальная проверка PDF](validation/pdf_visual_review.json).
 - [Файловые ссылки](validation/link_validation.json).
-- [Источники каталога](validation/web_sources_checked.json) и [источники корневых сравнений](examples/validation/source_checks.json).
+- [Источники каталога](validation/web_sources_checked.json) и [источники корневых сравнений](../comparision/validation/source_checks.json).
 
 Размер листинга измеряет показанный код. Сокращение клиента после импорта не приравнивается к сокращению клиента вместе с библиотекой, а размеры исходников не являются измерением скорости.

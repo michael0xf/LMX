@@ -1,2 +1,2 @@
-uint64_t: observed image\tiff\libtiff\TIFFGetStrileOffset(tif strile)
-int: matches observed = expected
+uint64_t: observed := image\tiff\libtiff\TIFFGetStrileOffset(tif strile)
+int: matches := observed = expected

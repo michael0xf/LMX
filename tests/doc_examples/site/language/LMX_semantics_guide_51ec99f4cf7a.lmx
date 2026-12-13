@@ -1,6 +1,0 @@
-First:
-    Child:
-        int: value 1
-
-Second:
-    int: value 2

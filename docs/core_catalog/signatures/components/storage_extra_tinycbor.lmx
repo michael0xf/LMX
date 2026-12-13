@@ -3,32 +3,23 @@
 
 C99SignatureData_storage_extra_tinycbor:
     d_04fc4274bdf1414f6940:
-        @BridgeAbi\Pointer: arg_value
-        @BridgeAbi\Pointer: arg_bufferptr
-        @BridgeAbi\Pointer: arg_len
-        @BridgeAbi\Pointer: arg_next
+        @BridgeAbi\Pointer: arg_value arg_bufferptr arg_len arg_next
         return: @BridgeAbi\NativeValue
     d_190764376eeb88e116c9:
         @BridgeAbi\Pointer: arg_token
         size_t: arg_len
     d_257d607f1496fd14637c:
-        @BridgeAbi\Pointer: arg_value
-        @BridgeAbi\Pointer: arg_buffer
-        @BridgeAbi\Pointer: arg_buflen
-        @BridgeAbi\Pointer: arg_next
+        @BridgeAbi\Pointer: arg_value arg_buffer arg_buflen arg_next
         return: @BridgeAbi\NativeValue
     d_38a6168e7034a7b39bc8:
         @BridgeAbi\Pointer: arg_value
         return: @BridgeAbi\NativeValue
     d_47145ff26e46bb52d0ca:
-        @BridgeAbi\Pointer: arg_token
-        @BridgeAbi\Pointer: arg_userptr
-        size_t: arg_offset
-        size_t: arg_len
+        @BridgeAbi\Pointer: arg_token arg_userptr
+        size_t: arg_offset arg_len
         return: @BridgeAbi\NativeValue
     d_83797464384e567d7129:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
         size_t: arg_arg3
         @BridgeAbi\NativeValue: arg_arg4
         return: @BridgeAbi\NativeValue
@@ -37,17 +28,14 @@ C99SignatureData_storage_extra_tinycbor:
         size_t: arg_len
         return: _Bool
     d_b40b45045c92fb995dbf:
-        @BridgeAbi\Pointer: arg_token
-        @BridgeAbi\Pointer: arg_dst
-        size_t: arg_offset
-        size_t: arg_len
+        @BridgeAbi\Pointer: arg_token arg_dst
+        size_t: arg_offset arg_len
         return: @BridgeAbi\Pointer
     d_b95e8e787fe9dffe348a:
         @BridgeAbi\Pointer: arg_encoder
         return: @BridgeAbi\Pointer
     d_f8031c6311839c2c00ea:
-        @BridgeAbi\Pointer: arg_value
-        @BridgeAbi\Pointer: arg_len
+        @BridgeAbi\Pointer: arg_value arg_len
         return: @BridgeAbi\NativeValue
     d_feb6602751f7f6f25ff1:
         @BridgeAbi\Pointer: arg_value

@@ -14,21 +14,22 @@ In-memory сохранение не обеспечивает долговечн�
 
 ```lmx
 Order:
-    int: quantity := 3
-    int: price := 10
+    int:
+        quantity := 3
+        price := 10
     return: int
     total:
         return: quantity * price
 
 Repository:
-    @: last := 0
-    @: order
+    @:
+        last := 0
+        order
     save:
         node\@\last := order
 
 Application:
-    @: order
-    @: save
+    @: order save
     return: int
     submit:
         save(order := order)
@@ -84,7 +85,7 @@ func demo() int { return submit(&Order{3, 10}, &Memory{}) }
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 236 | 20 |
+| LMX | 236 | 21 |
 | Java | 363 | 13 |
 | Go | 308 | 8 |
 

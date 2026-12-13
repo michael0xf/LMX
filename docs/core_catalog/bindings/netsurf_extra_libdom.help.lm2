@@ -1,44 +1,50 @@
 C99Help_netsurf_extra_libdom:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "netsurf_extra:libdom"
-    []char: revision "2026-12-06"
-    []char: adapterFile "document.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/netsurf_extra_libdom.lmx"
-    []char: methodGuide "help/netsurf_extra_libdom.md#method-capi_faf6f2a2f9a6c60e"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "netsurf_extra:libdom"
+        revision := "2026-12-06"
+        adapterFile := "document.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/netsurf_extra_libdom.lmx"
+        methodGuide := "help/netsurf_extra_libdom.md#method-capi_faf6f2a2f9a6c60e"
     Brief:
-        []char: title "DOM string byte length"
-        []char: summary "Build and inspect DOM objects with reference-counted strings and nodes."
-        []char: operation "The DOM string containing ASCII LMX has byte length 3."
-        []char: nativeSymbol "dom_string_byte_length"
-        []char: cDeclaration "size_t dom_string_byte_length ( const dom_string * str )"
-        []char: nativeResult "size_t"
-        []char: resultModel "size_t"
-        []char: adapterResult "size_t"
-        []char: version "0.4.2"
-        []char: license "MIT"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "DOM string byte length"
+            summary := "Build and inspect DOM objects with reference-counted strings and nodes."
+            operation := "The DOM string containing ASCII LMX has byte length 3."
+            nativeSymbol := "dom_string_byte_length"
+            cDeclaration := "size_t dom_string_byte_length ( const dom_string * str )"
+            nativeResult := "size_t"
+            resultModel := "size_t"
+            adapterResult := "size_t"
+            version := "0.4.2"
+            license := "MIT"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "Байтовая длина строки DOM"
-            []char: summary "Построение и просмотр DOM-объектов со счётчиками ссылок строк и узлов."
-            []char: operation "Строка DOM с ASCII-текстом LMX имеет длину 3 байта."
+            []char:
+                title := "Байтовая длина строки DOM"
+                summary := "Построение и просмотр DOM-объектов со счётчиками ссылок строк и узлов."
+                operation := "Строка DOM с ASCII-текстом LMX имеет длину 3 байта."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-        []char: condition00 "Keep the string reference live and release it with dom_string_unref after the call; byte count is distinct from character count."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+            condition00 := "Keep the string reference live and release it with dom_string_unref after the call; byte count is distinct from character count."
     ---
     Fixture:
-        []char: entry "capi_faf6f2a2f9a6c60e"
-        []char: adapter "document\\dom\\dom_string_byte_length"
-        []char: call "document\\dom\\dom_string_byte_length"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_faf6f2a2f9a6c60e"
+            adapter := "document\\dom\\dom_string_byte_length"
+            call := "document\\dom\\dom_string_byte_length"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "str"
-            []char: meaning "Live dom_string created successfully from the three bytes L,M,X with an explicit length of 3."
+            []char:
+                name := "str"
+                meaning := "Live dom_string created successfully from the three bytes L,M,X with an explicit length of 3."
     ---
     Examples:
         usage:
@@ -48,38 +54,42 @@ C99Help_netsurf_extra_libdom:
                 return: document\dom\dom_string_byte_length(str)
     ---
     Tests:
-        []char: file "netsurf_extra_libdom.help.lm2"
-        []char: entry "C99Help_netsurf_extra_libdom\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_netsurf_extra_libdom\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "The DOM string containing ASCII LMX has byte length 3."
+        []char:
+            file := "netsurf_extra_libdom.help.lm2"
+            entry := "C99Help_netsurf_extra_libdom\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_netsurf_extra_libdom\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "The DOM string containing ASCII LMX has byte length 3."
         behavior:
             const: @document\dom\libdom\dom_string: str
             return: int
             check:
-                const: @document\dom\libdom\dom_string: input00_00 str
-                size_t: actual00 C99Help_netsurf_extra_libdom\Examples\usage\run(input00_00)
+                const: @document\dom\libdom\dom_string: input00_00 := str
+                size_t: actual00 := C99Help_netsurf_extra_libdom\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/libdom/src/core/string.c"
-            int: line 906
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "The byte-length getter returns the stored CDATA length or the interned string length."
-            []char: sha256 "ab1913bc6f3a26878c460b18e24818ff301d9e1ad40ea8e760a0ec300a024ea6"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/libdom/src/core/string.c"
+            int: line := 906
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "The byte-length getter returns the stored CDATA length or the interned string length."
+                sha256 := "ab1913bc6f3a26878c460b18e24818ff301d9e1ad40ea8e760a0ec300a024ea6"
         upstream000:
-            []char: url "https://github.com/netsurf-browser/libdom/tree/e4150b65e4e77d6e028912c5cdae084b3a564c93"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/netsurf-browser/libdom/tree/e4150b65e4e77d6e028912c5cdae084b3a564c93"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/libdom/src/core/string.c"
-            int: line 910
-            []char: kind "c_source"
-            []char: symbol "dom_string_byte_length"
-            []char: sha256 "ab1913bc6f3a26878c460b18e24818ff301d9e1ad40ea8e760a0ec300a024ea6"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-910"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-910"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/libdom/src/core/string.c"
+            int: line := 910
+            []char:
+                kind := "c_source"
+                symbol := "dom_string_byte_length"
+                sha256 := "ab1913bc6f3a26878c460b18e24818ff301d9e1ad40ea8e760a0ec300a024ea6"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-910"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-910"

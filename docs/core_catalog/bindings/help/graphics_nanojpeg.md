@@ -55,7 +55,7 @@ nj_result_t njDecode ( const void * jpeg , const int size )
 
 **Result:** The error code in case of failure, or NJ_OK (zero) on success.
 
-**Call shape [`njDecode`](../image.lm2#L72516):**
+**Call shape [`njDecode`](../image.lm2#L71887):**
 
 ```lm2
 image\nanojpeg\njDecode(input_jpeg input_size)
@@ -83,7 +83,7 @@ void njDone ( void )
 
 **Native result:** `void`.
 
-**Call shape [`njDone`](../image.lm2#L72579):**
+**Call shape [`njDone`](../image.lm2#L71952):**
 
 ```lm2
 image\nanojpeg\njDone()
@@ -113,7 +113,7 @@ int njGetHeight ( void )
 
 **Native result:** `int`.
 
-**Call shape [`njGetHeight`](../image.lm2#L72537):**
+**Call shape [`njGetHeight`](../image.lm2#L71910):**
 
 ```lm2
 image\nanojpeg\njGetHeight()
@@ -125,8 +125,7 @@ image\nanojpeg\njGetHeight()
 Compare the result of `njGetHeight` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := image\nanojpeg\njGetHeight()
-int: atLeast16 := measured >= 16
+int: measured := image\nanojpeg\njGetHeight(), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -155,7 +154,7 @@ unsigned char * njGetImage ( void )
 
 **Native result:** `unsigned char *`.
 
-**Call shape [`njGetImage`](../image.lm2#L72570):**
+**Call shape [`njGetImage`](../image.lm2#L71943):**
 
 ```lm2
 image\nanojpeg\njGetImage()
@@ -185,7 +184,7 @@ int njGetImageSize ( void )
 
 **Native result:** `int`.
 
-**Call shape [`njGetImageSize`](../image.lm2#L72544):**
+**Call shape [`njGetImageSize`](../image.lm2#L71917):**
 
 ```lm2
 image\nanojpeg\njGetImageSize()
@@ -215,7 +214,7 @@ int njGetWidth ( void )
 
 **Native result:** `int`.
 
-**Call shape [`njGetWidth`](../image.lm2#L72551):**
+**Call shape [`njGetWidth`](../image.lm2#L71924):**
 
 ```lm2
 image\nanojpeg\njGetWidth()
@@ -243,7 +242,7 @@ void njInit ( void )
 
 **Native result:** `void`.
 
-**Call shape [`njInit`](../image.lm2#L72586):**
+**Call shape [`njInit`](../image.lm2#L71959):**
 
 ```lm2
 image\nanojpeg\njInit()
@@ -306,7 +305,7 @@ int njIsColor ( void )
 
 **Native result:** `int`.
 
-**Call shape [`njIsColor`](../image.lm2#L72558):**
+**Call shape [`njIsColor`](../image.lm2#L71931):**
 
 ```lm2
 image\nanojpeg\njIsColor()

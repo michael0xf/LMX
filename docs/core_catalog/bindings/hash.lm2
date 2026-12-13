@@ -6,79 +6,92 @@ include: "lmx_native/text_hash_extra_xxhash_modern.h"
 hash:
     apr_util:
         apr_md4_ctx_t:
-            []char: lmxType "apr_md4_ctx_t"
-            []char: cType "apr_md4_ctx_t"
-            []char: cRole "any"
-            []char: header "apr_md4.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_md4.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_md4_ctx_t"
+                cType := "apr_md4_ctx_t"
+                cRole := "any"
+                header := "apr_md4.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_md4.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_md5_ctx_t:
-            []char: lmxType "apr_md5_ctx_t"
-            []char: cType "apr_md5_ctx_t"
-            []char: cRole "any"
-            []char: header "apr_md5.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_md5.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_md5_ctx_t"
+                cType := "apr_md5_ctx_t"
+                cRole := "any"
+                header := "apr_md5.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_md5.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_sha1_ctx_t:
-            []char: lmxType "apr_sha1_ctx_t"
-            []char: cType "apr_sha1_ctx_t"
-            []char: cRole "any"
-            []char: header "apr_sha1.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_sha1.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_sha1_ctx_t"
+                cType := "apr_sha1_ctx_t"
+                cRole := "any"
+                header := "apr_sha1.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_sha1.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_size_t:
-            []char: lmxType "apr_size_t"
-            []char: cType "apr_size_t"
-            []char: cRole "any"
-            []char: header "apr_md4.h|apr_md5.h|apr_siphash.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_md4.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_md5.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_siphash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_size_t"
+                cType := "apr_size_t"
+                cRole := "any"
+                header := "apr_md4.h|apr_md5.h|apr_siphash.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_md4.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_md5.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_siphash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_status_t:
-            []char: lmxType "apr_status_t"
-            []char: cType "apr_status_t"
-            []char: cRole "any"
-            []char: header "apr_md4.h|apr_md5.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_md4.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_md5.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_status_t"
+                cType := "apr_status_t"
+                cRole := "any"
+                header := "apr_md4.h|apr_md5.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_md4.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_md5.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_uint64_t:
-            []char: lmxType "apr_uint64_t"
-            []char: cType "apr_uint64_t"
-            []char: cRole "any"
-            []char: header "apr_siphash.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_siphash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_uint64_t"
+                cType := "apr_uint64_t"
+                cRole := "any"
+                header := "apr_siphash.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_siphash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_xlate_t:
-            []char: lmxType "apr_xlate_t"
-            []char: cType "apr_xlate_t"
-            []char: cRole "any"
-            []char: header "apr_md4.h|apr_md5.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_md4.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_md5.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_xlate_t"
+                cType := "apr_xlate_t"
+                cRole := "any"
+                header := "apr_md4.h|apr_md5.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_md4.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_md5.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         const_char_ptr:
             passwd_hash_to_apr_status_t:
-                const: @char: passwd
-                const: @char: hash
+                const: @char: passwd hash
                 return: apr_status_t
                 # Arguments:
                 #   passwd (const char *): The password to validate
@@ -93,8 +106,7 @@ hash:
         ---
         mixed_const_char_ptr_const_char_ptr_ref_char_apr_size_t:
             password_salt_result_nbytes_to_apr_status_t:
-                const: @char: password
-                const: @char: salt
+                const: @char: password salt
                 @char: result
                 apr_size_t: nbytes
                 return: apr_status_t
@@ -176,8 +188,7 @@ hash:
                 const: @: src
                 apr_size_t: len
                 const: @[]uchar: key
-                uint: c
-                uint: d
+                uint: c d
                 return: apr_uint64_t
                 # Arguments:
                 #   src (const void *): The message
@@ -385,8 +396,7 @@ hash:
                 const: @: src
                 apr_size_t: len
                 const: @[]uchar: key
-                uint: c
-                uint: d
+                uint: c d
                 # Arguments:
                 #   out (unsigned char [ APR_SIPHASH_DSIZE ]): The output buffer (or MAC)
                 #   src (const void *): The message
@@ -482,15 +492,17 @@ hash:
         @apr_util_mixed_unsigned_char_array_APR_SIPHASH_DSIZE_const_void_ptr_8f744d13da8f: siphash_auth := hash\apr_util\mixed_unsigned_char_array_APR_SIPHASH_DSIZE_const_void_ptr_apr_size_ddfaad2fbc53\out_src_len_key_c_d_to_void\siphash_auth
     gb:
         isize:
-            []char: lmxType "isize"
-            []char: cType "isize"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "isize"
+                cType := "isize"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mixed_const_void_ptr_isize:
             data_len_to_u32:
                 const: @: data
@@ -587,61 +599,72 @@ hash:
                     return: c.gb_murmur64_seed(data len seed)
         ---
         u32:
-            []char: lmxType "u32"
-            []char: cType "u32"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "u32"
+                cType := "u32"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         u64:
-            []char: lmxType "u64"
-            []char: cType "u64"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "u64"
+                cType := "u64"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         gb_mixed_const_void_ptr_isize_data_len_to_u32 :: hash\gb\mixed_const_void_ptr_isize\data_len_to_u32
         gb_mixed_const_void_ptr_isize_data_len_to_u64 :: hash\gb\mixed_const_void_ptr_isize\data_len_to_u64
         gb_mixed_const_void_ptr_isize_u32_data_len_seed_to_u32 :: hash\gb\mixed_const_void_ptr_isize_u32\data_len_seed_to_u32
         gb_mixed_const_void_ptr_isize_u64_data_len_seed_to_u64 :: hash\gb\mixed_const_void_ptr_isize_u64\data_len_seed_to_u64
-        @gb_mixed_const_void_ptr_isize_data_len_to_u32: adler32 := hash\gb\mixed_const_void_ptr_isize\data_len_to_u32\adler32
-        @gb_mixed_const_void_ptr_isize_data_len_to_u32: crc32 := hash\gb\mixed_const_void_ptr_isize\data_len_to_u32\crc32
+        @gb_mixed_const_void_ptr_isize_data_len_to_u32:
+            adler32 := hash\gb\mixed_const_void_ptr_isize\data_len_to_u32\adler32
+            crc32 := hash\gb\mixed_const_void_ptr_isize\data_len_to_u32\crc32
         @gb_mixed_const_void_ptr_isize_data_len_to_u64: crc64 := hash\gb\mixed_const_void_ptr_isize\data_len_to_u64\crc64
-        @gb_mixed_const_void_ptr_isize_data_len_to_u32: fnv32 := hash\gb\mixed_const_void_ptr_isize\data_len_to_u32\fnv32
-        @gb_mixed_const_void_ptr_isize_data_len_to_u32: fnv32a := hash\gb\mixed_const_void_ptr_isize\data_len_to_u32\fnv32a
-        @gb_mixed_const_void_ptr_isize_data_len_to_u64: fnv64 := hash\gb\mixed_const_void_ptr_isize\data_len_to_u64\fnv64
-        @gb_mixed_const_void_ptr_isize_data_len_to_u64: fnv64a := hash\gb\mixed_const_void_ptr_isize\data_len_to_u64\fnv64a
+        @gb_mixed_const_void_ptr_isize_data_len_to_u32:
+            fnv32 := hash\gb\mixed_const_void_ptr_isize\data_len_to_u32\fnv32
+            fnv32a := hash\gb\mixed_const_void_ptr_isize\data_len_to_u32\fnv32a
+        @gb_mixed_const_void_ptr_isize_data_len_to_u64:
+            fnv64 := hash\gb\mixed_const_void_ptr_isize\data_len_to_u64\fnv64
+            fnv64a := hash\gb\mixed_const_void_ptr_isize\data_len_to_u64\fnv64a
         @gb_mixed_const_void_ptr_isize_data_len_to_u32: murmur32 := hash\gb\mixed_const_void_ptr_isize\data_len_to_u32\murmur32
         @gb_mixed_const_void_ptr_isize_u32_data_len_seed_to_u32: murmur32_seed := hash\gb\mixed_const_void_ptr_isize_u32\data_len_seed_to_u32\murmur32_seed
         @gb_mixed_const_void_ptr_isize_data_len_to_u64: murmur64 := hash\gb\mixed_const_void_ptr_isize\data_len_to_u64\murmur64
         @gb_mixed_const_void_ptr_isize_u64_data_len_seed_to_u64: murmur64_seed := hash\gb\mixed_const_void_ptr_isize_u64\data_len_seed_to_u64\murmur64_seed
     sdl:
         Uint16:
-            []char: lmxType "Uint16"
-            []char: cType "Uint16"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_stdinc.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "Uint16"
+                cType := "Uint16"
+                cRole := "any"
+                header := "SDL3/SDL_stdinc.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         Uint32:
-            []char: lmxType "Uint32"
-            []char: cType "Uint32"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_stdinc.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "Uint32"
+                cType := "Uint32"
+                cRole := "any"
+                header := "SDL3/SDL_stdinc.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mixed_Uint16_const_void_ptr_size_t:
             crc_data_len:
                 Uint16: crc
@@ -698,19 +721,20 @@ hash:
         @SDL_mixed_const_void_ptr_size_t_Uint32_data_len_seed_to_Uint32: murmur3_32 := hash\sdl\mixed_const_void_ptr_size_t_Uint32\data_len_seed_to_Uint32\murmur3_32
     xxhash_modern:
         XXH128_hash_t:
-            []char: lmxType "XXH128_hash_t"
-            []char: cType "XXH128_hash_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH128_hash_t"
+                cType := "XXH128_hash_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH128_hash_t_arguments:
             h1_h2_to_XXH_PUREF_int:
-                XXH128_hash_t: h1
-                XXH128_hash_t: h2
+                XXH128_hash_t: h1 h2
                 return: XXH_PUREF_int
                 # Arguments:
                 #   h1 (XXH128_hash_t): The 128-bit hash value.
@@ -722,395 +746,473 @@ hash:
                     return: c.LMXC99_XXH_XXH128_isEqual(h1 h2)
         ---
         XXH32_canonical_t:
-            []char: lmxType "XXH32_canonical_t"
-            []char: cType "XXH32_canonical_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH32_canonical_t"
+                cType := "XXH32_canonical_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH32_hash_t:
-            []char: lmxType "XXH32_hash_t"
-            []char: cType "XXH32_hash_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH32_hash_t"
+                cType := "XXH32_hash_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH32_state_t:
-            []char: lmxType "XXH32_state_t"
-            []char: cType "XXH32_state_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH32_state_t"
+                cType := "XXH32_state_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH3_f_accumulate:
-            []char: lmxType "XXH3_f_accumulate"
-            []char: cType "XXH3_f_accumulate"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH3_f_accumulate"
+                cType := "XXH3_f_accumulate"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH3_f_initCustomSecret:
-            []char: lmxType "XXH3_f_initCustomSecret"
-            []char: cType "XXH3_f_initCustomSecret"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH3_f_initCustomSecret"
+                cType := "XXH3_f_initCustomSecret"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH3_f_scrambleAcc:
-            []char: lmxType "XXH3_f_scrambleAcc"
-            []char: cType "XXH3_f_scrambleAcc"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH3_f_scrambleAcc"
+                cType := "XXH3_f_scrambleAcc"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH3_hashLong128_f:
-            []char: lmxType "XXH3_hashLong128_f"
-            []char: cType "XXH3_hashLong128_f"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH3_hashLong128_f"
+                cType := "XXH3_hashLong128_f"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH3_hashLong64_f:
-            []char: lmxType "XXH3_hashLong64_f"
-            []char: cType "XXH3_hashLong64_f"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH3_hashLong64_f"
+                cType := "XXH3_hashLong64_f"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH3_state_t:
-            []char: lmxType "XXH3_state_t"
-            []char: cType "XXH3_state_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH3_state_t"
+                cType := "XXH3_state_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH3_state_t_ptr_XXH_RESTRICT_const:
-            []char: lmxType "XXH3_state_t_ptr_XXH_RESTRICT_const"
-            []char: cType "XXH3_state_t * XXH_RESTRICT const"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH3_state_t_ptr_XXH_RESTRICT_const"
+                cType := "XXH3_state_t * XXH_RESTRICT const"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH64_hash_t:
-            []char: lmxType "XXH64_hash_t"
-            []char: cType "XXH64_hash_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH64_hash_t"
+                cType := "XXH64_hash_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH64_state_t:
-            []char: lmxType "XXH64_state_t"
-            []char: cType "XXH64_state_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH64_state_t"
+                cType := "XXH64_state_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_CONSTF_unsigned:
-            []char: lmxType "XXH_CONSTF_unsigned"
-            []char: cType "XXH_CONSTF unsigned"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_CONSTF_unsigned"
+                cType := "XXH_CONSTF unsigned"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_CONSTF_xxh_u64:
-            []char: lmxType "XXH_CONSTF_xxh_u64"
-            []char: cType "XXH_CONSTF xxh_u64"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_CONSTF_xxh_u64"
+                cType := "XXH_CONSTF xxh_u64"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_MALLOCF_XXH32_state_t:
-            []char: lmxType "XXH_MALLOCF_XXH32_state_t"
-            []char: cType "XXH_MALLOCF XXH32_state_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_MALLOCF_XXH32_state_t"
+                cType := "XXH_MALLOCF XXH32_state_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_MALLOCF_XXH3_state_t:
-            []char: lmxType "XXH_MALLOCF_XXH3_state_t"
-            []char: cType "XXH_MALLOCF XXH3_state_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_MALLOCF_XXH3_state_t"
+                cType := "XXH_MALLOCF XXH3_state_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_MALLOCF_XXH64_state_t:
-            []char: lmxType "XXH_MALLOCF_XXH64_state_t"
-            []char: cType "XXH_MALLOCF XXH64_state_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_MALLOCF_XXH64_state_t"
+                cType := "XXH_MALLOCF XXH64_state_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_NOESCAPE_XXH128_canonical_t:
-            []char: lmxType "XXH_NOESCAPE_XXH128_canonical_t"
-            []char: cType "XXH_NOESCAPE XXH128_canonical_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_NOESCAPE_XXH128_canonical_t"
+                cType := "XXH_NOESCAPE XXH128_canonical_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_NOESCAPE_XXH3_state_t:
-            []char: lmxType "XXH_NOESCAPE_XXH3_state_t"
-            []char: cType "XXH_NOESCAPE XXH3_state_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_NOESCAPE_XXH3_state_t"
+                cType := "XXH_NOESCAPE XXH3_state_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_NOESCAPE_XXH64_canonical_t:
-            []char: lmxType "XXH_NOESCAPE_XXH64_canonical_t"
-            []char: cType "XXH_NOESCAPE XXH64_canonical_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_NOESCAPE_XXH64_canonical_t"
+                cType := "XXH_NOESCAPE XXH64_canonical_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_NOESCAPE_XXH64_state_t:
-            []char: lmxType "XXH_NOESCAPE_XXH64_state_t"
-            []char: cType "XXH_NOESCAPE XXH64_state_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_NOESCAPE_XXH64_state_t"
+                cType := "XXH_NOESCAPE XXH64_state_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_NOESCAPE_const_XXH128_canonical_t:
-            []char: lmxType "XXH_NOESCAPE_const_XXH128_canonical_t"
-            []char: cType "XXH_NOESCAPE const XXH128_canonical_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_NOESCAPE_const_XXH128_canonical_t"
+                cType := "XXH_NOESCAPE const XXH128_canonical_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_NOESCAPE_const_XXH3_state_t:
-            []char: lmxType "XXH_NOESCAPE_const_XXH3_state_t"
-            []char: cType "XXH_NOESCAPE const XXH3_state_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_NOESCAPE_const_XXH3_state_t"
+                cType := "XXH_NOESCAPE const XXH3_state_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_NOESCAPE_const_XXH64_canonical_t:
-            []char: lmxType "XXH_NOESCAPE_const_XXH64_canonical_t"
-            []char: cType "XXH_NOESCAPE const XXH64_canonical_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_NOESCAPE_const_XXH64_canonical_t"
+                cType := "XXH_NOESCAPE const XXH64_canonical_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_NOESCAPE_const_XXH64_state_t:
-            []char: lmxType "XXH_NOESCAPE_const_XXH64_state_t"
-            []char: cType "XXH_NOESCAPE const XXH64_state_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_NOESCAPE_const_XXH64_state_t"
+                cType := "XXH_NOESCAPE const XXH64_state_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_NOESCAPE_const_void:
-            []char: lmxType "XXH_NOESCAPE_const_void"
-            []char: cType "XXH_NOESCAPE const void"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_NOESCAPE_const_void"
+                cType := "XXH_NOESCAPE const void"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_NOESCAPE_void:
-            []char: lmxType "XXH_NOESCAPE_void"
-            []char: cType "XXH_NOESCAPE void"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_NOESCAPE_void"
+                cType := "XXH_NOESCAPE void"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_PUREF_XXH128_hash_t:
-            []char: lmxType "XXH_PUREF_XXH128_hash_t"
-            []char: cType "XXH_PUREF XXH128_hash_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_PUREF_XXH128_hash_t"
+                cType := "XXH_PUREF XXH128_hash_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_PUREF_XXH32_hash_t:
-            []char: lmxType "XXH_PUREF_XXH32_hash_t"
-            []char: cType "XXH_PUREF XXH32_hash_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_PUREF_XXH32_hash_t"
+                cType := "XXH_PUREF XXH32_hash_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_PUREF_XXH64_hash_t:
-            []char: lmxType "XXH_PUREF_XXH64_hash_t"
-            []char: cType "XXH_PUREF XXH64_hash_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_PUREF_XXH64_hash_t"
+                cType := "XXH_PUREF XXH64_hash_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_PUREF_int:
-            []char: lmxType "XXH_PUREF_int"
-            []char: cType "XXH_PUREF int"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_PUREF_int"
+                cType := "XXH_PUREF int"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_PUREF_xxh_u32:
-            []char: lmxType "XXH_PUREF_xxh_u32"
-            []char: cType "XXH_PUREF xxh_u32"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_PUREF_xxh_u32"
+                cType := "XXH_PUREF xxh_u32"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_PUREF_xxh_u64:
-            []char: lmxType "XXH_PUREF_xxh_u64"
-            []char: cType "XXH_PUREF xxh_u64"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_PUREF_xxh_u64"
+                cType := "XXH_PUREF xxh_u64"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_STATIC_XXH_PUREF_xxh_u64:
-            []char: lmxType "XXH_STATIC_XXH_PUREF_xxh_u64"
-            []char: cType "XXH_STATIC XXH_PUREF xxh_u64"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_STATIC_XXH_PUREF_xxh_u64"
+                cType := "XXH_STATIC XXH_PUREF xxh_u64"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_TARGET_AVX2_void:
-            []char: lmxType "XXH_TARGET_AVX2_void"
-            []char: cType "XXH_TARGET_AVX2 void"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_TARGET_AVX2_void"
+                cType := "XXH_TARGET_AVX2 void"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_TARGET_AVX512_void:
-            []char: lmxType "XXH_TARGET_AVX512_void"
-            []char: cType "XXH_TARGET_AVX512 void"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_TARGET_AVX512_void"
+                cType := "XXH_TARGET_AVX512 void"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_TARGET_SSE2_void:
-            []char: lmxType "XXH_TARGET_SSE2_void"
-            []char: cType "XXH_TARGET_SSE2 void"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_TARGET_SSE2_void"
+                cType := "XXH_TARGET_SSE2 void"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_alignment:
-            []char: lmxType "XXH_alignment"
-            []char: cType "XXH_alignment"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_alignment"
+                cType := "XXH_alignment"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         XXH_errorcode:
-            []char: lmxType "XXH_errorcode"
-            []char: cType "XXH_errorcode"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "XXH_errorcode"
+                cType := "XXH_errorcode"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         const_void_ptr:
             memPtr_to_xxh_u32:
                 const: @: memPtr
@@ -1163,41 +1265,45 @@ hash:
                     return: c.LMXC99_XXH_XXH_vec_loadu(ptr)
         ---
         const_void_ptr_XXH_RESTRICT:
-            []char: lmxType "const_void_ptr_XXH_RESTRICT"
-            []char: cType "const void * XXH_RESTRICT"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "const_void_ptr_XXH_RESTRICT"
+                cType := "const void * XXH_RESTRICT"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         const_xxh_u64_ptr_XXH_RESTRICT:
-            []char: lmxType "const_xxh_u64_ptr_XXH_RESTRICT"
-            []char: cType "const xxh_u64 * XXH_RESTRICT"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "const_xxh_u64_ptr_XXH_RESTRICT"
+                cType := "const xxh_u64 * XXH_RESTRICT"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         const_xxh_u8_ptr_XXH_RESTRICT:
-            []char: lmxType "const_xxh_u8_ptr_XXH_RESTRICT"
-            []char: cType "const xxh_u8 * XXH_RESTRICT"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "const_xxh_u8_ptr_XXH_RESTRICT"
+                cType := "const xxh_u8 * XXH_RESTRICT"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mixed_XXH128_hash_t_ref_const_xxh_u8_ref_const_xxh_u8_ref_const_xxh_u8_XXH64_hash_t:
             acc_input_1_input_2_secret_seed:
                 XXH128_hash_t: acc
-                const: @xxh_u8: input_1
-                const: @xxh_u8: input_2
-                const: @xxh_u8: secret
+                const: @xxh_u8: input_1 input_2 secret
                 XXH64_hash_t: seed
                 return: XXH128_hash_t
                 # Arguments:
@@ -1538,8 +1644,7 @@ hash:
         ---
         mixed_const_xxh_u8_ptr_XXH_RESTRICT_const_xxh_u8_ptr_XXH_RESTRICT_xxh_u64:
             input_secret_seed64_to_xxh_u64:
-                const_xxh_u8_ptr_XXH_RESTRICT: input
-                const_xxh_u8_ptr_XXH_RESTRICT: secret
+                const_xxh_u8_ptr_XXH_RESTRICT: input secret
                 xxh_u64: seed64
                 return: xxh_u64
                 # Arguments:
@@ -2256,8 +2361,7 @@ hash:
         mixed_uint64x2_t_uint32x4_t_uint32x4_t:
             acc_lhs_rhs:
                 uint64x2_t: acc
-                uint32x4_t: lhs
-                uint32x4_t: rhs
+                uint32x4_t: lhs rhs
                 return: uint64x2_t
                 # Arguments:
                 #   acc (uint64x2_t): 64-bit vector accumulator to which selected 32-bit lane products are added.
@@ -2293,8 +2397,7 @@ hash:
         mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT:
             acc_input_secret_to_XXH_TARGET_AVX2_void:
                 void_ptr_XXH_RESTRICT: acc
-                const_void_ptr_XXH_RESTRICT: input
-                const_void_ptr_XXH_RESTRICT: secret
+                const_void_ptr_XXH_RESTRICT: input secret
                 return: XXH_TARGET_AVX2_void
                 # Arguments:
                 #   acc (void * XXH_RESTRICT): In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final
@@ -2308,8 +2411,7 @@ hash:
             ---
             acc_input_secret_to_XXH_TARGET_AVX512_void:
                 void_ptr_XXH_RESTRICT: acc
-                const_void_ptr_XXH_RESTRICT: input
-                const_void_ptr_XXH_RESTRICT: secret
+                const_void_ptr_XXH_RESTRICT: input secret
                 return: XXH_TARGET_AVX512_void
                 # Arguments:
                 #   acc (void * XXH_RESTRICT): In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final
@@ -2323,8 +2425,7 @@ hash:
             ---
             acc_input_secret_to_XXH_TARGET_SSE2_void:
                 void_ptr_XXH_RESTRICT: acc
-                const_void_ptr_XXH_RESTRICT: input
-                const_void_ptr_XXH_RESTRICT: secret
+                const_void_ptr_XXH_RESTRICT: input secret
                 return: XXH_TARGET_SSE2_void
                 # Arguments:
                 #   acc (void * XXH_RESTRICT): In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final
@@ -2338,8 +2439,7 @@ hash:
             ---
             acc_input_secret_to_void:
                 void_ptr_XXH_RESTRICT: acc
-                const_void_ptr_XXH_RESTRICT: input
-                const_void_ptr_XXH_RESTRICT: secret
+                const_void_ptr_XXH_RESTRICT: input secret
                 # Arguments:
                 #   acc (void * XXH_RESTRICT): In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final
                 #   reduction.
@@ -2424,8 +2524,7 @@ hash:
         mixed_void_ptr_XXH_RESTRICT_void_const_ptr_XXH_RESTRICT_void_const_p_ab1370d6ac4c:
             acc_input_secret_lane_to_void:
                 void_ptr_XXH_RESTRICT: acc
-                void_const_ptr_XXH_RESTRICT: input
-                void_const_ptr_XXH_RESTRICT: secret
+                void_const_ptr_XXH_RESTRICT: input secret
                 size_t: lane
                 # Arguments:
                 #   acc (void * XXH_RESTRICT): In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final
@@ -2524,8 +2623,7 @@ hash:
         mixed_xxh_u64_ptr_XXH_RESTRICT_const_xxh_u8_ptr_XXH_RESTRICT_const_x_bbbb9a74f9d2:
             acc_input_secret_nbStripes_to_void:
                 xxh_u64_ptr_XXH_RESTRICT: acc
-                const_xxh_u8_ptr_XXH_RESTRICT: input
-                const_xxh_u8_ptr_XXH_RESTRICT: secret
+                const_xxh_u8_ptr_XXH_RESTRICT: input secret
                 size_t: nbStripes
                 # Arguments:
                 #   acc (xxh_u64 * XXH_RESTRICT): In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final
@@ -2779,8 +2877,7 @@ hash:
         ---
         ref_XXH_NOESCAPE_const_void:
             h128_1_h128_2_to_XXH_PUREF_int:
-                @XXH_NOESCAPE_const_void: h128_1
-                @XXH_NOESCAPE_const_void: h128_2
+                @XXH_NOESCAPE_const_void: h128_1 h128_2
                 return: XXH_PUREF_int
                 # Arguments:
                 #   h128_1 (XXH_NOESCAPE const void *): Left-hand side value
@@ -2838,89 +2935,104 @@ hash:
                     return: c.LMXC99_XXH_XXH64_mergeAccs(acc)
         ---
         size_t_ptr_XXH_RESTRICT:
-            []char: lmxType "size_t_ptr_XXH_RESTRICT"
-            []char: cType "size_t * XXH_RESTRICT"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "size_t_ptr_XXH_RESTRICT"
+                cType := "size_t * XXH_RESTRICT"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         uint32x4_t:
-            []char: lmxType "uint32x4_t"
-            []char: cType "uint32x4_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "uint32x4_t"
+                cType := "uint32x4_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         uint64x2_t:
-            []char: lmxType "uint64x2_t"
-            []char: cType "uint64x2_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "uint64x2_t"
+                cType := "uint64x2_t"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         void_const_ptr_XXH_RESTRICT:
-            []char: lmxType "void_const_ptr_XXH_RESTRICT"
-            []char: cType "void const * XXH_RESTRICT"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "void_const_ptr_XXH_RESTRICT"
+                cType := "void const * XXH_RESTRICT"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         void_ptr_XXH_RESTRICT:
-            []char: lmxType "void_ptr_XXH_RESTRICT"
-            []char: cType "void * XXH_RESTRICT"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "void_ptr_XXH_RESTRICT"
+                cType := "void * XXH_RESTRICT"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         xxh_u32:
-            []char: lmxType "xxh_u32"
-            []char: cType "xxh_u32"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "xxh_u32"
+                cType := "xxh_u32"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         xxh_u32_ptr_XXH_RESTRICT:
-            []char: lmxType "xxh_u32_ptr_XXH_RESTRICT"
-            []char: cType "xxh_u32 * XXH_RESTRICT"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "xxh_u32_ptr_XXH_RESTRICT"
+                cType := "xxh_u32 * XXH_RESTRICT"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         xxh_u32x4:
-            []char: lmxType "xxh_u32x4"
-            []char: cType "xxh_u32x4"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "xxh_u32x4"
+                cType := "xxh_u32x4"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         xxh_u32x4_arguments:
             ab_to_xxh_u64x2:
-                xxh_u32x4: a
-                xxh_u32x4: b
+                xxh_u32x4: a b
                 return: xxh_u64x2
                 # Arguments:
                 #   a (xxh_u32x4): Input vector supplying the even or odd 32-bit lanes selected by this multiplication.
@@ -2937,20 +3049,20 @@ hash:
                     return: c.LMXC99_XXH_XXH_vec_mulo(a b)
         ---
         xxh_u64:
-            []char: lmxType "xxh_u64"
-            []char: cType "xxh_u64"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "xxh_u64"
+                cType := "xxh_u64"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         xxh_u64_arguments:
             lhs_rhs_acc:
-                xxh_u64: lhs
-                xxh_u64: rhs
-                xxh_u64: acc
+                xxh_u64: lhs rhs acc
                 return: xxh_u64
                 # Arguments:
                 #   lhs (xxh_u64): Integer operand whose low 32 bits participate in the product.
@@ -2963,8 +3075,7 @@ hash:
                     return: c.LMXC99_XXH_XXH_mult32to64_add64(lhs rhs acc)
             ---
             xy:
-                xxh_u64: x
-                xxh_u64: y
+                xxh_u64: x y
                 return: xxh_u64
                 # Arguments:
                 #   x (xxh_u64): , y Numbers to be multiplied
@@ -2976,25 +3087,29 @@ hash:
                     return: c.LMXC99_XXH_XXH_mult32to64(x y)
         ---
         xxh_u64_ptr_XXH_RESTRICT:
-            []char: lmxType "xxh_u64_ptr_XXH_RESTRICT"
-            []char: cType "xxh_u64 * XXH_RESTRICT"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "xxh_u64_ptr_XXH_RESTRICT"
+                cType := "xxh_u64 * XXH_RESTRICT"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         xxh_u64x2:
-            []char: lmxType "xxh_u64x2"
-            []char: cType "xxh_u64x2"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "xxh_u64x2"
+                cType := "xxh_u64x2"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         xxh_u64x2_arguments:
             val:
                 xxh_u64x2: val
@@ -3007,25 +3122,29 @@ hash:
                     return: c.LMXC99_XXH_XXH_vec_revb(val)
         ---
         xxh_u8:
-            []char: lmxType "xxh_u8"
-            []char: cType "xxh_u8"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "xxh_u8"
+                cType := "xxh_u8"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         xxh_u8_const_ptr_XXH_RESTRICT:
-            []char: lmxType "xxh_u8_const_ptr_XXH_RESTRICT"
-            []char: cType "xxh_u8 const * XXH_RESTRICT"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "xxh_u8_const_ptr_XXH_RESTRICT"
+                cType := "xxh_u8 const * XXH_RESTRICT"
+                cRole := "any"
+                header := "lmx_xxhash_modern.h"
+                binding := "native_alias"
+                component := "text_hash_extra:xxhash_modern"
+                target := "LMX::xxhash_modern"
+                source := "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         xxhash_modern_XXH128_hash_t_arguments_h1_h2_to_XXH_PUREF_int :: hash\xxhash_modern\XXH128_hash_t_arguments\h1_h2_to_XXH_PUREF_int
         xxhash_modern_const_void_ptr_memPtr_to_xxh_u32 :: hash\xxhash_modern\const_void_ptr\memPtr_to_xxh_u32
         xxhash_modern_const_void_ptr_memPtr_to_xxh_u64 :: hash\xxhash_modern\const_void_ptr\memPtr_to_xxh_u64
@@ -3170,14 +3289,16 @@ hash:
         @xxhash_modern_mixed_ref_XXH_NOESCAPE_const_void_size_t_XXH64_hash_t_95514e21aa36: XXH3_64bits_withSeed := hash\xxhash_modern\mixed_ref_XXH_NOESCAPE_const_void_size_t_XXH64_hash_t\input_length_seed_to_XXH_PUREF_XXH64_hash_t\XXH3_64bits_withSeed
         @xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_64498efb76a0: XXH3_accumulate_512_avx2 := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_XXH_TARGET_AVX2_void\XXH3_accumulate_512_avx2
         @xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_1ebf7d447b65: XXH3_accumulate_512_avx512 := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_XXH_TARGET_AVX512_void\XXH3_accumulate_512_avx512
-        @xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_8d7c10d485f0: XXH3_accumulate_512_lasx := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_lasx
-        @xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_8d7c10d485f0: XXH3_accumulate_512_lsx := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_lsx
-        @xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_8d7c10d485f0: XXH3_accumulate_512_neon := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_neon
-        @xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_8d7c10d485f0: XXH3_accumulate_512_rvv := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_rvv
-        @xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_8d7c10d485f0: XXH3_accumulate_512_scalar := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_scalar
+        @xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_8d7c10d485f0:
+            XXH3_accumulate_512_lasx := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_lasx
+            XXH3_accumulate_512_lsx := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_lsx
+            XXH3_accumulate_512_neon := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_neon
+            XXH3_accumulate_512_rvv := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_rvv
+            XXH3_accumulate_512_scalar := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_scalar
         @xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_8ecaa5bddad2: XXH3_accumulate_512_sse2 := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_XXH_TARGET_SSE2_void\XXH3_accumulate_512_sse2
-        @xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_8d7c10d485f0: XXH3_accumulate_512_sve := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_sve
-        @xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_8d7c10d485f0: XXH3_accumulate_512_vsx := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_vsx
+        @xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_8d7c10d485f0:
+            XXH3_accumulate_512_sve := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_sve
+            XXH3_accumulate_512_vsx := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_vsx
         @xxhash_modern_mixed_xxh_u64_ptr_XXH_RESTRICT_const_xxh_u8_ptr_XXH_RE_562da49da83d: XXH3_accumulate_sve := hash\xxhash_modern\mixed_xxh_u64_ptr_XXH_RESTRICT_const_xxh_u8_ptr_XXH_RESTRICT_const_x_bbbb9a74f9d2\acc_input_secret_nbStripes_to_void\XXH3_accumulate_sve
         @xxhash_modern_mixed_ref__XXH128_hash_t_dst_h128_to_void: XXH3_combine16 := hash\xxhash_modern\mixed_ref__XXH128_hash_t\dst_h128_to_void\XXH3_combine16
         @xxhash_modern_mixed_xxh_u64_ptr_XXH_RESTRICT_size_t_ptr_XXH_RESTRICT_0ebe9121aead: XXH3_consumeStripes := hash\xxhash_modern\mixed_xxh_u64_ptr_XXH_RESTRICT_size_t_ptr_XXH_RESTRICT_size_t_const_d0c25d67725a\acc_nbStripesSoFarPtr_nbStripesPerBlock_input_nbStripes_secret_secre_c648e9c34981\XXH3_consumeStripes
@@ -3200,8 +3321,9 @@ hash:
         @xxhash_modern_mixed_xxh_u64_ptr_XXH_RESTRICT_const_xxh_u8_ptr_XXH_RE_52e555461fde: XXH3_hashLong_internal_loop := hash\xxhash_modern\mixed_xxh_u64_ptr_XXH_RESTRICT_const_xxh_u8_ptr_XXH_RESTRICT_size_t_c9c8b5ebbde5\acc_input_len_secret_secretSize_f_acc_f_scramble_to_void\XXH3_hashLong_internal_loop
         @xxhash_modern_mixed_void_ptr_XXH_RESTRICT_xxh_u64_customSecret_seed6_3f213ed9ad0b: XXH3_initCustomSecret_avx2 := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_xxh_u64\customSecret_seed64_to_XXH_TARGET_AVX2_void\XXH3_initCustomSecret_avx2
         @xxhash_modern_mixed_void_ptr_XXH_RESTRICT_xxh_u64_customSecret_seed6_c1b7a7c83e10: XXH3_initCustomSecret_avx512 := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_xxh_u64\customSecret_seed64_to_XXH_TARGET_AVX512_void\XXH3_initCustomSecret_avx512
-        @xxhash_modern_mixed_void_ptr_XXH_RESTRICT_xxh_u64_customSecret_seed64_to_void: XXH3_initCustomSecret_rvv := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_xxh_u64\customSecret_seed64_to_void\XXH3_initCustomSecret_rvv
-        @xxhash_modern_mixed_void_ptr_XXH_RESTRICT_xxh_u64_customSecret_seed64_to_void: XXH3_initCustomSecret_scalar := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_xxh_u64\customSecret_seed64_to_void\XXH3_initCustomSecret_scalar
+        @xxhash_modern_mixed_void_ptr_XXH_RESTRICT_xxh_u64_customSecret_seed64_to_void:
+            XXH3_initCustomSecret_rvv := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_xxh_u64\customSecret_seed64_to_void\XXH3_initCustomSecret_rvv
+            XXH3_initCustomSecret_scalar := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_xxh_u64\customSecret_seed64_to_void\XXH3_initCustomSecret_scalar
         @xxhash_modern_mixed_void_ptr_XXH_RESTRICT_xxh_u64_customSecret_seed6_2f4b21d896ba: XXH3_initCustomSecret_sse2 := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_xxh_u64\customSecret_seed64_to_XXH_TARGET_SSE2_void\XXH3_initCustomSecret_sse2
         @xxhash_modern_mixed_ref_const_xxh_u8_size_t_ref_const_xxh_u8_XXH64_h_33b349ceb92c: XXH3_len_0to16_128b := hash\xxhash_modern\mixed_ref_const_xxh_u8_size_t_ref_const_xxh_u8_XXH64_hash_t\input_len_secret_seed_to_XXH_PUREF_XXH128_hash_t\XXH3_len_0to16_128b
         @xxhash_modern_mixed_ref_const_xxh_u8_size_t_ref_const_xxh_u8_XXH64_h_a8af37bbfe9f: XXH3_len_0to16_64b := hash\xxhash_modern\mixed_ref_const_xxh_u8_size_t_ref_const_xxh_u8_XXH64_hash_t\input_len_secret_seed_to_XXH_PUREF_XXH64_hash_t\XXH3_len_0to16_64b
@@ -3245,13 +3367,15 @@ hash:
         @xxhash_modern_const_void_ptr_memPtr_to_xxh_u64: XXH_readLE64 := hash\xxhash_modern\const_void_ptr\memPtr_to_xxh_u64\XXH_readLE64
         @xxhash_modern_mixed_const_void_ptr_XXH_alignment_ptr_align_to_xxh_u64: XXH_readLE64_align := hash\xxhash_modern\mixed_const_void_ptr_XXH_alignment\ptr_align_to_xxh_u64\XXH_readLE64_align
         @xxhash_modern_const_void_ptr_ptr_to_xxh_u64x2: XXH_vec_loadu := hash\xxhash_modern\const_void_ptr\ptr_to_xxh_u64x2\XXH_vec_loadu
-        @xxhash_modern_xxh_u32x4_arguments_ab_to_xxh_u64x2: XXH_vec_mule := hash\xxhash_modern\xxh_u32x4_arguments\ab_to_xxh_u64x2\XXH_vec_mule
-        @xxhash_modern_xxh_u32x4_arguments_ab_to_xxh_u64x2: XXH_vec_mulo := hash\xxhash_modern\xxh_u32x4_arguments\ab_to_xxh_u64x2\XXH_vec_mulo
+        @xxhash_modern_xxh_u32x4_arguments_ab_to_xxh_u64x2:
+            XXH_vec_mule := hash\xxhash_modern\xxh_u32x4_arguments\ab_to_xxh_u64x2\XXH_vec_mule
+            XXH_vec_mulo := hash\xxhash_modern\xxh_u32x4_arguments\ab_to_xxh_u64x2\XXH_vec_mulo
         @xxhash_modern_xxh_u64x2_arguments_val: XXH_vec_revb := hash\xxhash_modern\xxh_u64x2_arguments\val\XXH_vec_revb
         @xxhash_modern_none_empty_to_XXH_CONSTF_unsigned: XXH_versionNumber := hash\xxhash_modern\none\empty_to_XXH_CONSTF_unsigned\XXH_versionNumber
         @xxhash_modern_const_void_ptr_ptr_to_uint64x2_t: XXH_vld1q_u64 := hash\xxhash_modern\const_void_ptr\ptr_to_uint64x2_t\XXH_vld1q_u64
-        @xxhash_modern_mixed_uint64x2_t_uint32x4_t_uint32x4_t_acc_lhs_rhs: XXH_vmlal_high_u32 := hash\xxhash_modern\mixed_uint64x2_t_uint32x4_t_uint32x4_t\acc_lhs_rhs\XXH_vmlal_high_u32
-        @xxhash_modern_mixed_uint64x2_t_uint32x4_t_uint32x4_t_acc_lhs_rhs: XXH_vmlal_low_u32 := hash\xxhash_modern\mixed_uint64x2_t_uint32x4_t_uint32x4_t\acc_lhs_rhs\XXH_vmlal_low_u32
+        @xxhash_modern_mixed_uint64x2_t_uint32x4_t_uint32x4_t_acc_lhs_rhs:
+            XXH_vmlal_high_u32 := hash\xxhash_modern\mixed_uint64x2_t_uint32x4_t_uint32x4_t\acc_lhs_rhs\XXH_vmlal_high_u32
+            XXH_vmlal_low_u32 := hash\xxhash_modern\mixed_uint64x2_t_uint32x4_t_uint32x4_t\acc_lhs_rhs\XXH_vmlal_low_u32
         @xxhash_modern_mixed_ref__xxh_u64_dst_v64_to_void: XXH_writeLE64 := hash\xxhash_modern\mixed_ref__xxh_u64\dst_v64_to_void\XXH_writeLE64
         @xxhash_modern_mixed_xxh_u64_int_v64_shift_to_XXH_CONSTF_xxh_u64: XXH_xorshift64 := hash\xxhash_modern\mixed_xxh_u64_int\v64_shift_to_XXH_CONSTF_xxh_u64\XXH_xorshift64
     @hash\xxhash_modern\xxhash_modern_mixed_ref_XXH_NOESCAPE_const_void_size_t_XXH64_hash_t_dcbb869c19b1: XXH128 := hash\xxhash_modern\mixed_ref_XXH_NOESCAPE_const_void_size_t_XXH64_hash_t\data_len_seed_to_XXH_PUREF_XXH128_hash_t\XXH128
@@ -3297,14 +3421,16 @@ hash:
     @hash\xxhash_modern\xxhash_modern_mixed_ref_XXH_NOESCAPE_const_void_size_t_XXH64_hash_t_95514e21aa36: XXH3_64bits_withSeed := hash\xxhash_modern\mixed_ref_XXH_NOESCAPE_const_void_size_t_XXH64_hash_t\input_length_seed_to_XXH_PUREF_XXH64_hash_t\XXH3_64bits_withSeed
     @hash\xxhash_modern\xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_64498efb76a0: XXH3_accumulate_512_avx2 := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_XXH_TARGET_AVX2_void\XXH3_accumulate_512_avx2
     @hash\xxhash_modern\xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_1ebf7d447b65: XXH3_accumulate_512_avx512 := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_XXH_TARGET_AVX512_void\XXH3_accumulate_512_avx512
-    @hash\xxhash_modern\xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_8d7c10d485f0: XXH3_accumulate_512_lasx := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_lasx
-    @hash\xxhash_modern\xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_8d7c10d485f0: XXH3_accumulate_512_lsx := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_lsx
-    @hash\xxhash_modern\xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_8d7c10d485f0: XXH3_accumulate_512_neon := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_neon
-    @hash\xxhash_modern\xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_8d7c10d485f0: XXH3_accumulate_512_rvv := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_rvv
-    @hash\xxhash_modern\xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_8d7c10d485f0: XXH3_accumulate_512_scalar := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_scalar
+    @hash\xxhash_modern\xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_8d7c10d485f0:
+        XXH3_accumulate_512_lasx := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_lasx
+        XXH3_accumulate_512_lsx := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_lsx
+        XXH3_accumulate_512_neon := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_neon
+        XXH3_accumulate_512_rvv := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_rvv
+        XXH3_accumulate_512_scalar := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_scalar
     @hash\xxhash_modern\xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_8ecaa5bddad2: XXH3_accumulate_512_sse2 := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_XXH_TARGET_SSE2_void\XXH3_accumulate_512_sse2
-    @hash\xxhash_modern\xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_8d7c10d485f0: XXH3_accumulate_512_sve := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_sve
-    @hash\xxhash_modern\xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_8d7c10d485f0: XXH3_accumulate_512_vsx := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_vsx
+    @hash\xxhash_modern\xxhash_modern_mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRIC_8d7c10d485f0:
+        XXH3_accumulate_512_sve := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_sve
+        XXH3_accumulate_512_vsx := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT_const_void_ptr_XXH_RESTRICT\acc_input_secret_to_void\XXH3_accumulate_512_vsx
     @hash\xxhash_modern\xxhash_modern_mixed_xxh_u64_ptr_XXH_RESTRICT_const_xxh_u8_ptr_XXH_RE_562da49da83d: XXH3_accumulate_sve := hash\xxhash_modern\mixed_xxh_u64_ptr_XXH_RESTRICT_const_xxh_u8_ptr_XXH_RESTRICT_const_x_bbbb9a74f9d2\acc_input_secret_nbStripes_to_void\XXH3_accumulate_sve
     @hash\xxhash_modern\xxhash_modern_mixed_ref__XXH128_hash_t_dst_h128_to_void: XXH3_combine16 := hash\xxhash_modern\mixed_ref__XXH128_hash_t\dst_h128_to_void\XXH3_combine16
     @hash\xxhash_modern\xxhash_modern_mixed_xxh_u64_ptr_XXH_RESTRICT_size_t_ptr_XXH_RESTRICT_0ebe9121aead: XXH3_consumeStripes := hash\xxhash_modern\mixed_xxh_u64_ptr_XXH_RESTRICT_size_t_ptr_XXH_RESTRICT_size_t_const_d0c25d67725a\acc_nbStripesSoFarPtr_nbStripesPerBlock_input_nbStripes_secret_secre_c648e9c34981\XXH3_consumeStripes
@@ -3327,8 +3453,9 @@ hash:
     @hash\xxhash_modern\xxhash_modern_mixed_xxh_u64_ptr_XXH_RESTRICT_const_xxh_u8_ptr_XXH_RE_52e555461fde: XXH3_hashLong_internal_loop := hash\xxhash_modern\mixed_xxh_u64_ptr_XXH_RESTRICT_const_xxh_u8_ptr_XXH_RESTRICT_size_t_c9c8b5ebbde5\acc_input_len_secret_secretSize_f_acc_f_scramble_to_void\XXH3_hashLong_internal_loop
     @hash\xxhash_modern\xxhash_modern_mixed_void_ptr_XXH_RESTRICT_xxh_u64_customSecret_seed6_3f213ed9ad0b: XXH3_initCustomSecret_avx2 := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_xxh_u64\customSecret_seed64_to_XXH_TARGET_AVX2_void\XXH3_initCustomSecret_avx2
     @hash\xxhash_modern\xxhash_modern_mixed_void_ptr_XXH_RESTRICT_xxh_u64_customSecret_seed6_c1b7a7c83e10: XXH3_initCustomSecret_avx512 := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_xxh_u64\customSecret_seed64_to_XXH_TARGET_AVX512_void\XXH3_initCustomSecret_avx512
-    @hash\xxhash_modern\xxhash_modern_mixed_void_ptr_XXH_RESTRICT_xxh_u64_customSecret_seed64_to_void: XXH3_initCustomSecret_rvv := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_xxh_u64\customSecret_seed64_to_void\XXH3_initCustomSecret_rvv
-    @hash\xxhash_modern\xxhash_modern_mixed_void_ptr_XXH_RESTRICT_xxh_u64_customSecret_seed64_to_void: XXH3_initCustomSecret_scalar := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_xxh_u64\customSecret_seed64_to_void\XXH3_initCustomSecret_scalar
+    @hash\xxhash_modern\xxhash_modern_mixed_void_ptr_XXH_RESTRICT_xxh_u64_customSecret_seed64_to_void:
+        XXH3_initCustomSecret_rvv := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_xxh_u64\customSecret_seed64_to_void\XXH3_initCustomSecret_rvv
+        XXH3_initCustomSecret_scalar := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_xxh_u64\customSecret_seed64_to_void\XXH3_initCustomSecret_scalar
     @hash\xxhash_modern\xxhash_modern_mixed_void_ptr_XXH_RESTRICT_xxh_u64_customSecret_seed6_2f4b21d896ba: XXH3_initCustomSecret_sse2 := hash\xxhash_modern\mixed_void_ptr_XXH_RESTRICT_xxh_u64\customSecret_seed64_to_XXH_TARGET_SSE2_void\XXH3_initCustomSecret_sse2
     @hash\xxhash_modern\xxhash_modern_mixed_ref_const_xxh_u8_size_t_ref_const_xxh_u8_XXH64_h_33b349ceb92c: XXH3_len_0to16_128b := hash\xxhash_modern\mixed_ref_const_xxh_u8_size_t_ref_const_xxh_u8_XXH64_hash_t\input_len_secret_seed_to_XXH_PUREF_XXH128_hash_t\XXH3_len_0to16_128b
     @hash\xxhash_modern\xxhash_modern_mixed_ref_const_xxh_u8_size_t_ref_const_xxh_u8_XXH64_h_a8af37bbfe9f: XXH3_len_0to16_64b := hash\xxhash_modern\mixed_ref_const_xxh_u8_size_t_ref_const_xxh_u8_XXH64_hash_t\input_len_secret_seed_to_XXH_PUREF_XXH64_hash_t\XXH3_len_0to16_64b
@@ -3372,13 +3499,15 @@ hash:
     @hash\xxhash_modern\xxhash_modern_const_void_ptr_memPtr_to_xxh_u64: XXH_readLE64 := hash\xxhash_modern\const_void_ptr\memPtr_to_xxh_u64\XXH_readLE64
     @hash\xxhash_modern\xxhash_modern_mixed_const_void_ptr_XXH_alignment_ptr_align_to_xxh_u64: XXH_readLE64_align := hash\xxhash_modern\mixed_const_void_ptr_XXH_alignment\ptr_align_to_xxh_u64\XXH_readLE64_align
     @hash\xxhash_modern\xxhash_modern_const_void_ptr_ptr_to_xxh_u64x2: XXH_vec_loadu := hash\xxhash_modern\const_void_ptr\ptr_to_xxh_u64x2\XXH_vec_loadu
-    @hash\xxhash_modern\xxhash_modern_xxh_u32x4_arguments_ab_to_xxh_u64x2: XXH_vec_mule := hash\xxhash_modern\xxh_u32x4_arguments\ab_to_xxh_u64x2\XXH_vec_mule
-    @hash\xxhash_modern\xxhash_modern_xxh_u32x4_arguments_ab_to_xxh_u64x2: XXH_vec_mulo := hash\xxhash_modern\xxh_u32x4_arguments\ab_to_xxh_u64x2\XXH_vec_mulo
+    @hash\xxhash_modern\xxhash_modern_xxh_u32x4_arguments_ab_to_xxh_u64x2:
+        XXH_vec_mule := hash\xxhash_modern\xxh_u32x4_arguments\ab_to_xxh_u64x2\XXH_vec_mule
+        XXH_vec_mulo := hash\xxhash_modern\xxh_u32x4_arguments\ab_to_xxh_u64x2\XXH_vec_mulo
     @hash\xxhash_modern\xxhash_modern_xxh_u64x2_arguments_val: XXH_vec_revb := hash\xxhash_modern\xxh_u64x2_arguments\val\XXH_vec_revb
     @hash\xxhash_modern\xxhash_modern_none_empty_to_XXH_CONSTF_unsigned: XXH_versionNumber := hash\xxhash_modern\none\empty_to_XXH_CONSTF_unsigned\XXH_versionNumber
     @hash\xxhash_modern\xxhash_modern_const_void_ptr_ptr_to_uint64x2_t: XXH_vld1q_u64 := hash\xxhash_modern\const_void_ptr\ptr_to_uint64x2_t\XXH_vld1q_u64
-    @hash\xxhash_modern\xxhash_modern_mixed_uint64x2_t_uint32x4_t_uint32x4_t_acc_lhs_rhs: XXH_vmlal_high_u32 := hash\xxhash_modern\mixed_uint64x2_t_uint32x4_t_uint32x4_t\acc_lhs_rhs\XXH_vmlal_high_u32
-    @hash\xxhash_modern\xxhash_modern_mixed_uint64x2_t_uint32x4_t_uint32x4_t_acc_lhs_rhs: XXH_vmlal_low_u32 := hash\xxhash_modern\mixed_uint64x2_t_uint32x4_t_uint32x4_t\acc_lhs_rhs\XXH_vmlal_low_u32
+    @hash\xxhash_modern\xxhash_modern_mixed_uint64x2_t_uint32x4_t_uint32x4_t_acc_lhs_rhs:
+        XXH_vmlal_high_u32 := hash\xxhash_modern\mixed_uint64x2_t_uint32x4_t_uint32x4_t\acc_lhs_rhs\XXH_vmlal_high_u32
+        XXH_vmlal_low_u32 := hash\xxhash_modern\mixed_uint64x2_t_uint32x4_t_uint32x4_t\acc_lhs_rhs\XXH_vmlal_low_u32
     @hash\xxhash_modern\xxhash_modern_mixed_ref__xxh_u64_dst_v64_to_void: XXH_writeLE64 := hash\xxhash_modern\mixed_ref__xxh_u64\dst_v64_to_void\XXH_writeLE64
     @hash\xxhash_modern\xxhash_modern_mixed_xxh_u64_int_v64_shift_to_XXH_CONSTF_xxh_u64: XXH_xorshift64 := hash\xxhash_modern\mixed_xxh_u64_int\v64_shift_to_XXH_CONSTF_xxh_u64\XXH_xorshift64
     @hash\gb\gb_mixed_const_void_ptr_isize_data_len_to_u32: adler32 := hash\gb\mixed_const_void_ptr_isize\data_len_to_u32\adler32
@@ -3386,10 +3515,12 @@ hash:
     @hash\sdl\SDL_mixed_Uint16_const_void_ptr_size_t_crc_data_len: crc16 := hash\sdl\mixed_Uint16_const_void_ptr_size_t\crc_data_len\crc16
     @hash\gb\gb_mixed_const_void_ptr_isize_data_len_to_u32: crc32 := hash\gb_crc32
     @hash\gb\gb_mixed_const_void_ptr_isize_data_len_to_u64: crc64 := hash\gb\mixed_const_void_ptr_isize\data_len_to_u64\crc64
-    @hash\gb\gb_mixed_const_void_ptr_isize_data_len_to_u32: fnv32 := hash\gb\mixed_const_void_ptr_isize\data_len_to_u32\fnv32
-    @hash\gb\gb_mixed_const_void_ptr_isize_data_len_to_u32: fnv32a := hash\gb\mixed_const_void_ptr_isize\data_len_to_u32\fnv32a
-    @hash\gb\gb_mixed_const_void_ptr_isize_data_len_to_u64: fnv64 := hash\gb\mixed_const_void_ptr_isize\data_len_to_u64\fnv64
-    @hash\gb\gb_mixed_const_void_ptr_isize_data_len_to_u64: fnv64a := hash\gb\mixed_const_void_ptr_isize\data_len_to_u64\fnv64a
+    @hash\gb\gb_mixed_const_void_ptr_isize_data_len_to_u32:
+        fnv32 := hash\gb\mixed_const_void_ptr_isize\data_len_to_u32\fnv32
+        fnv32a := hash\gb\mixed_const_void_ptr_isize\data_len_to_u32\fnv32a
+    @hash\gb\gb_mixed_const_void_ptr_isize_data_len_to_u64:
+        fnv64 := hash\gb\mixed_const_void_ptr_isize\data_len_to_u64\fnv64
+        fnv64a := hash\gb\mixed_const_void_ptr_isize\data_len_to_u64\fnv64a
     @hash\gb\gb_mixed_const_void_ptr_isize_data_len_to_u32: gb_crc32 := hash\gb\mixed_const_void_ptr_isize\data_len_to_u32\crc32
     @hash\apr_util\apr_util_mixed_unsigned_char_array_APR_MD4_DIGESTSIZE_const_uchar_pt_49729bc00c56: md4 := hash\apr_util\mixed_unsigned_char_array_APR_MD4_DIGESTSIZE_const_uchar_ptr_apr_size_t\digest_input_inputLen_to_apr_status_t\md4
     @hash\apr_util\apr_util_mixed_unsigned_char_array_APR_MD4_DIGESTSIZE_ref_apr_md4_ct_b7d69ceac79b: md4_final := hash\apr_util\mixed_unsigned_char_array_APR_MD4_DIGESTSIZE_ref_apr_md4_ctx_t\digest_context_to_apr_status_t\md4_final

@@ -16,8 +16,7 @@ FxResultActive:
 FxBindChain:
     @: current
     []@: steps
-    @: step
-    @: active
+    @: step active
     return: @
     run:
         throws: copy(@FxThrows\call) FxArity

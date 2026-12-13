@@ -32,11 +32,11 @@
 | `encoded`, `parity` | `encoded` получает кодовый блок, `parity` — проверочные байты Reed–Solomon. `encode_len` свёрточного кодера возвращает биты; ёмкость `encoded` в байтах округляют вверх. |
 | `x` | Слово для `parity`: результат 1 при нечётном числе единичных битов, иначе 0. |
 
-- [`code\channel\correct_convolutional_encode`](../../docs/core_catalog/bindings/code.lm2#L291)
+- [`code\channel\correct_convolutional_encode`](../../docs/core_catalog/bindings/code.lm2#L296)
 
   correct_convolutional_encode использует данный instance conv для кодирования блока данных и записи его в закодированный. Длина закодированного значения должна быть достаточно длинной, чтобы вместить результирующую закодированную длину, которую можно вычислить, вызвав correct_convolutional_encode_len. Однако эту длину сначала следует преобразовать в byte, поскольку эта function возвращает длину в bit.
 
-  **Форма вызова [`correct_convolutional_encode`](../../docs/core_catalog/bindings/code.lm2#L291):**
+  **Форма вызова [`correct_convolutional_encode`](../../docs/core_catalog/bindings/code.lm2#L296):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
@@ -55,17 +55,17 @@
 
   **Реализация C:** [encode.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=ru#line-14)
 
-  Источник: [encode.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=ru#line-9) · [correct.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-62) · [Адаптер LMX: code.lm2:276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-276)
+  Источник: [encode.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=ru#line-9) · [correct.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-62) · [Адаптер LMX: code.lm2:281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-281)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_128e6e0a854da17b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct.h:73 (libcorrect: correct_convolutional_encode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-73) · [Адаптер LMX: code.lm2:276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-276)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct.h:73 (libcorrect: correct_convolutional_encode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-73) · [Адаптер LMX: code.lm2:281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-281)
 
-- [`code\channel\correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L329)
+- [`code\channel\correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L334)
 
   correct_convolutional_encode_len возвращает количество *bit* в msg_len заданного размера в *byte*. Чтобы преобразовать полученную длину в byte, сохраните результат длины по модулю 8. Если оно не равно нулю, то длина в byte равна длине/8 + 1. . Если оно равно нулю, то длина равна просто длине/8.
 
-  **Форма вызова [`correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L329):**
+  **Форма вызова [`correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L334):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_len)
@@ -85,45 +85,45 @@
 
   **Реализация C:** [encode.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=ru#line-3)
 
-  Источник: [correct.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-53) · [Адаптер LMX: code.lm2:318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-318) · [correct.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-60) · [Адаптер LMX: code.lm2:318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-318)
+  Источник: [correct.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-53) · [Адаптер LMX: code.lm2:323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-323) · [correct.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-60) · [Адаптер LMX: code.lm2:323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-323)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_7417b0b7eb49a01f).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct.h:60 (libcorrect: correct_convolutional_encode_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-60) · [Адаптер LMX: code.lm2:318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-318)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct.h:60 (libcorrect: correct_convolutional_encode_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-60) · [Адаптер LMX: code.lm2:323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-323)
 
-- [`code\channel\correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L363)
+- [`code\channel\correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L368)
 
-  **Форма вызова [`correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L363):**
+  **Форма вызова [`correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L368):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_encode(input_conv input_msg input_msg_len input_encoded)
   ```
 
-  Источник: [correct-sse.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-20) · [Адаптер LMX: code.lm2:351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-351)
+  Источник: [correct-sse.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-20) · [Адаптер LMX: code.lm2:356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-356)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_dac08bc78825b8dd).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct-sse.h:20 (libcorrect: correct_convolutional_sse_encode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-20) · [Адаптер LMX: code.lm2:351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-351)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct-sse.h:20 (libcorrect: correct_convolutional_sse_encode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-20) · [Адаптер LMX: code.lm2:356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-356)
 
-- [`code\channel\correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L395)
+- [`code\channel\correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L400)
 
-  **Форма вызова [`correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L395):**
+  **Форма вызова [`correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L400):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_msg_len)
   ```
 
-  Источник: [correct-sse.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-18) · [Адаптер LMX: code.lm2:387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-387)
+  Источник: [correct-sse.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-18) · [Адаптер LMX: code.lm2:392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-392)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_35a518dcb32ca340).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct-sse.h:18 (libcorrect: correct_convolutional_sse_encode_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-18) · [Адаптер LMX: code.lm2:387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-387)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct-sse.h:18 (libcorrect: correct_convolutional_sse_encode_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-18) · [Адаптер LMX: code.lm2:392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-392)
 
-- [`code\channel\correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L458)
+- [`code\channel\correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L463)
 
   correct_reed_solomon_encode использует instance rs для кодирования информации о четности в блок данных. msg_length не должен превышать размер payload для одного блока, например не более 223 для (255, 223) code. Более короткие блоки будут закодированы с виртуальным заполнением, где дополнение не создается.
 
-  **Форма вызова [`correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L458):**
+  **Форма вызова [`correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L463):**
 
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
@@ -142,15 +142,15 @@
 
   **Реализация C:** [encode.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fencode.c&lang=ru#line-3)
 
-  Источник: [correct.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-203) · [Адаптер LMX: code.lm2:443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-443) · [correct.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-217) · [Адаптер LMX: code.lm2:443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-443)
+  Источник: [correct.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-203) · [Адаптер LMX: code.lm2:448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-448) · [correct.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-217) · [Адаптер LMX: code.lm2:448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-448)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_320400d09ffa620f).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct.h:217 (libcorrect: correct_reed_solomon_encode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-217) · [Адаптер LMX: code.lm2:443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-443)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct.h:217 (libcorrect: correct_reed_solomon_encode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-217) · [Адаптер LMX: code.lm2:448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-448)
 
-- [`code\channel\encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L119)
+- [`code\channel\encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L125)
 
-  **Форма вызова [`encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L119):**
+  **Форма вызова [`encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L125):**
 
   ```lm2
   code\channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
@@ -158,13 +158,13 @@
 
   **Реализация C:** [fec_shim.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-45)
 
-  Источник: [fec_shim.h:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-12) · [Адаптер LMX: code.lm2:110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-110)
+  Источник: [fec_shim.h:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-12) · [Адаптер LMX: code.lm2:116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-116)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_8dc624226f7b146c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:12 (libcorrect: encode_rs_char)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-12) · [Адаптер LMX: code.lm2:110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-110)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:12 (libcorrect: encode_rs_char)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-12) · [Адаптер LMX: code.lm2:116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-116)
 
-- [`code\channel\parity`](../../docs/core_catalog/bindings/code.lm2#L588)
+- [`code\channel\parity`](../../docs/core_catalog/bindings/code.lm2#L590)
 
   Разное другое
 
@@ -176,19 +176,19 @@
 
   Ожидаемый результат — `1`.
 
-  **Форма вызова [`parity`](../../docs/core_catalog/bindings/code.lm2#L588):**
+  **Форма вызова [`parity`](../../docs/core_catalog/bindings/code.lm2#L590):**
 
   ```lm2
   code\channel\libcorrect\parity(input_x)
   ```
 
-  **Реализация в заголовке:** [fec_shim.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-65) · [Адаптер LMX: code.lm2:582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-582)
+  **Реализация в заголовке:** [fec_shim.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-65) · [Адаптер LMX: code.lm2:584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-584)
 
-  Источник: [fec_shim.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-64) · [Адаптер LMX: code.lm2:582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-582) · [fec_shim.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-65) · [Адаптер LMX: code.lm2:582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-582)
+  Источник: [fec_shim.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-64) · [Адаптер LMX: code.lm2:584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-584) · [fec_shim.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-65) · [Адаптер LMX: code.lm2:584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-584)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_3a3fdd65c233230c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:65 (libcorrect: parity)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-65) · [Адаптер LMX: code.lm2:582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-582)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:65 (libcorrect: parity)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-65) · [Адаптер LMX: code.lm2:584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-584)
 
 <a id="example-capi_3a3fdd65c233230c"></a>
 ### Пример на LMX · `parity`
@@ -205,7 +205,7 @@ OddBitCount:
 
 Три единицы дают результат 1. Для числа 3 с двумя единицами результат равен 0.
 
-[`parity`](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_3a3fdd65c233230c) · [Исходные данные](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L42) · [Проверка вызова](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L54)
+[`parity`](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_3a3fdd65c233230c) · [Исходные данные](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L46) · [Проверка вызова](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L59)
 
 **Практические примеры**
 
@@ -225,11 +225,11 @@ OddBitCount:
 
 В soft-варианте `encoded` содержит оценки 0…255: 0 обозначает бит 0, 255 — бит 1, 128 — стирание. Декодеры `correct_*` возвращают число записанных байтов либо −1 при ошибке. Обёртка `decode_rs_char` в libcorrect возвращает `void` и записывает восстановленные данные в начало `block`. Целостность восстановленного сообщения проверяют отдельно.
 
-- [`code\channel\correct_convolutional_decode`](../../docs/core_catalog/bindings/code.lm2#L272)
+- [`code\channel\correct_convolutional_decode`](../../docs/core_catalog/bindings/code.lm2#L277)
 
   correct_convolutional_decode использует данный instance conv для декодирования блока, закодированного correct_convolutional_encode. Этот вызов может справиться с повреждением некоторых bit. Однако эта function не может обнаружить, если повреждено слишком много bit, и все равно запишет сообщение, даже если оно не будет восстановлено правильно. Пользователь должен выполнить контрольные суммы или CRC, чтобы гарантировать целостность декодированного сообщения.
 
-  **Форма вызова [`correct_convolutional_decode`](../../docs/core_catalog/bindings/code.lm2#L272):**
+  **Форма вызова [`correct_convolutional_decode`](../../docs/core_catalog/bindings/code.lm2#L277):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -251,17 +251,17 @@ OddBitCount:
 
   **Реализация C:** [decode.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=ru#line-294)
 
-  Источник: [decode.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=ru#line-292) · [correct.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-76) · [Адаптер LMX: code.lm2:255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-255)
+  Источник: [decode.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=ru#line-292) · [correct.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-76) · [Адаптер LMX: code.lm2:260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-260)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_993620d9b9309b06).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct.h:99 (libcorrect: correct_convolutional_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-99) · [Адаптер LMX: code.lm2:255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-255)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct.h:99 (libcorrect: correct_convolutional_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-99) · [Адаптер LMX: code.lm2:260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-260)
 
-- [`code\channel\correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L313)
+- [`code\channel\correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L318)
 
   correct_convolutional_decode_soft использует данный instance conv для декодирования блока, закодированного correct_convolutional_encode, а затем модулированного/демодулированного в битовые символы 8. Эта function ожидает, что 1 сопоставлен с 255, а 0 — с 0. Стертый символ должен быть установлен на 128. Декодированное сообщение может содержать ошибки.
 
-  **Форма вызова [`correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L313):**
+  **Форма вызова [`correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L318):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -281,45 +281,45 @@ OddBitCount:
 
   **Реализация C:** [decode.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=ru#line-309)
 
-  Источник: [correct.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-102) · [Адаптер LMX: code.lm2:296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-296) · [correct.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-123) · [Адаптер LMX: code.lm2:296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-296)
+  Источник: [correct.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-102) · [Адаптер LMX: code.lm2:301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-301) · [correct.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-123) · [Адаптер LMX: code.lm2:301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-301)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_0798ab870cb95668).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct.h:123 (libcorrect: correct_convolutional_decode_soft)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-123) · [Адаптер LMX: code.lm2:296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-296)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct.h:123 (libcorrect: correct_convolutional_decode_soft)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-123) · [Адаптер LMX: code.lm2:301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-301)
 
-- [`code\channel\correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L347)
+- [`code\channel\correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L352)
 
-  **Форма вызова [`correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L347):**
+  **Форма вызова [`correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L352):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_decode(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
-  Источник: [correct-sse.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-23) · [Адаптер LMX: code.lm2:334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-334)
+  Источник: [correct-sse.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-23) · [Адаптер LMX: code.lm2:339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-339)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_62ba1c366a2693ac).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct-sse.h:23 (libcorrect: correct_convolutional_sse_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-23) · [Адаптер LMX: code.lm2:334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-334)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct-sse.h:23 (libcorrect: correct_convolutional_sse_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-23) · [Адаптер LMX: code.lm2:339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-339)
 
-- [`code\channel\correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L382)
+- [`code\channel\correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L387)
 
-  **Форма вызова [`correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L382):**
+  **Форма вызова [`correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L387):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
-  Источник: [correct-sse.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-26) · [Адаптер LMX: code.lm2:368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-368)
+  Источник: [correct-sse.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-26) · [Адаптер LMX: code.lm2:373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-373)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_6c101c1e93ca8fc8).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct-sse.h:26 (libcorrect: correct_convolutional_sse_decode_soft)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-26) · [Адаптер LMX: code.lm2:368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-368)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct-sse.h:26 (libcorrect: correct_convolutional_sse_decode_soft)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-26) · [Адаптер LMX: code.lm2:373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-373)
 
-- [`code\channel\correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L439)
+- [`code\channel\correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L444)
 
   correct_reed_solomon_decode использует instance rs для декодирования payload из блока, содержащего byte payload и четности. Эта function может восстановиться, несмотря на повреждение некоторых byte.
 
-  **Форма вызова [`correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L439):**
+  **Форма вызова [`correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L444):**
 
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_decode(input_rs input_encoded input_encoded_length input_msg)
@@ -356,17 +356,17 @@ OddBitCount:
 
   **Реализация C:** [decode.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fdecode.c&lang=ru#line-299)
 
-  Источник: [correct.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-220) · [Адаптер LMX: code.lm2:425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-425) · [correct.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-235) · [Адаптер LMX: code.lm2:425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-425)
+  Источник: [correct.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-220) · [Адаптер LMX: code.lm2:430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-430) · [correct.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-235) · [Адаптер LMX: code.lm2:430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-430)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_bb61b7190aef74af).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct.h:235 (libcorrect: correct_reed_solomon_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-235) · [Адаптер LMX: code.lm2:425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-425)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct.h:235 (libcorrect: correct_reed_solomon_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-235) · [Адаптер LMX: code.lm2:430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-430)
 
-- [`code\channel\correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L420)
+- [`code\channel\correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L425)
 
   correct_reed_solomon_decode_with_erasures использует instance rs для декодирования payload из блока, содержащего byte payload и четности. Кроме того, пользователь может предоставить index byte, которые предположительно повреждены. Эта информация об удалении обычно предоставляется демодулирующим или приемным устройством. Эта function может восстанавливаться с некоторыми дополнительными ошибками помимо стираний.
 
-  **Форма вызова [`correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L420):**
+  **Форма вызова [`correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L425):**
 
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
@@ -390,15 +390,15 @@ OddBitCount:
 
   **Реализация C:** [decode.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fdecode.c&lang=ru#line-381)
 
-  Источник: [correct.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-238) · [Адаптер LMX: code.lm2:400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-400) · [correct.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-265) · [Адаптер LMX: code.lm2:400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-400)
+  Источник: [correct.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-238) · [Адаптер LMX: code.lm2:405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-405) · [correct.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-265) · [Адаптер LMX: code.lm2:405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-405)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_4e1e5b57421ba93e).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct.h:265 (libcorrect: correct_reed_solomon_decode_with_erasures)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-265) · [Адаптер LMX: code.lm2:400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-400)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct.h:265 (libcorrect: correct_reed_solomon_decode_with_erasures)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-265) · [Адаптер LMX: code.lm2:405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-405)
 
-- [`code\channel\decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L206)
+- [`code\channel\decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L212)
 
-  **Форма вызова [`decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L206):**
+  **Форма вызова [`decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L212):**
 
   ```lm2
   code\channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locations input_num_erasures)
@@ -406,11 +406,11 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-51)
 
-  Источник: [fec_shim.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-13) · [Адаптер LMX: code.lm2:193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-193)
+  Источник: [fec_shim.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-13) · [Адаптер LMX: code.lm2:199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-199)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_5ca74bd1b5fba838).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:13 (libcorrect: decode_rs_char)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-13) · [Адаптер LMX: code.lm2:193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-193)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:13 (libcorrect: decode_rs_char)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-13) · [Адаптер LMX: code.lm2:199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-199)
 
 <a id="purpose-configuration"></a>
 ## Параметры кода и рабочая память
@@ -428,9 +428,9 @@ OddBitCount:
 | `decoded`, `n_decoded_bits` | Выходные восстановленные байты и требуемое число декодированных битов. |
 | `_mystery` | Параметр совместимости интерфейса `chainback`; эта обёртка его игнорирует, передавайте 0. |
 
-- [`code\channel\chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L223)
+- [`code\channel\chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L228)
 
-  **Форма вызова [`chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L223):**
+  **Форма вызова [`chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L228):**
 
   ```lm2
   code\channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -438,15 +438,15 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-179)
 
-  Источник: [fec_shim.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-43) · [Адаптер LMX: code.lm2:211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-211) · [fec_shim.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168)
+  Источник: [fec_shim.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-43) · [Адаптер LMX: code.lm2:217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-217) · [fec_shim.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_9c69bf27d8d6e854).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:43 (libcorrect: chainback_viterbi27)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-43) · [Адаптер LMX: code.lm2:211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-211)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:43 (libcorrect: chainback_viterbi27)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-43) · [Адаптер LMX: code.lm2:217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-217)
 
-- [`code\channel\chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L232)
+- [`code\channel\chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L237)
 
-  **Форма вызова [`chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L232):**
+  **Форма вызова [`chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L237):**
 
   ```lm2
   code\channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -454,15 +454,15 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-203)
 
-  Источник: [fec_shim.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-49) · [Адаптер LMX: code.lm2:211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-211) · [fec_shim.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168)
+  Источник: [fec_shim.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-49) · [Адаптер LMX: code.lm2:217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-217) · [fec_shim.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_56e18e9879de279c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:49 (libcorrect: chainback_viterbi29)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-49) · [Адаптер LMX: code.lm2:211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-211)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:49 (libcorrect: chainback_viterbi29)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-49) · [Адаптер LMX: code.lm2:217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-217)
 
-- [`code\channel\chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L241)
+- [`code\channel\chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L246)
 
-  **Форма вызова [`chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L241):**
+  **Форма вызова [`chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L246):**
 
   ```lm2
   code\channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -470,15 +470,15 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-227)
 
-  Источник: [fec_shim.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-55) · [Адаптер LMX: code.lm2:211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-211) · [fec_shim.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168)
+  Источник: [fec_shim.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-55) · [Адаптер LMX: code.lm2:217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-217) · [fec_shim.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_973feced513ef94f).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:55 (libcorrect: chainback_viterbi39)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-55) · [Адаптер LMX: code.lm2:211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-211)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:55 (libcorrect: chainback_viterbi39)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-55) · [Адаптер LMX: code.lm2:217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-217)
 
-- [`code\channel\chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L250)
+- [`code\channel\chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L255)
 
-  **Форма вызова [`chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L250):**
+  **Форма вызова [`chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L255):**
 
   ```lm2
   code\channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -486,15 +486,15 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-251)
 
-  Источник: [fec_shim.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-61) · [Адаптер LMX: code.lm2:211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-211) · [fec_shim.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168)
+  Источник: [fec_shim.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-61) · [Адаптер LMX: code.lm2:217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-217) · [fec_shim.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_33f36c148b5822b4).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:61 (libcorrect: chainback_viterbi615)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-61) · [Адаптер LMX: code.lm2:211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-211)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:61 (libcorrect: chainback_viterbi615)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-61) · [Адаптер LMX: code.lm2:217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-217)
 
-- [`code\channel\delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L528)
+- [`code\channel\delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L530)
 
-  **Форма вызова [`delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L528):**
+  **Форма вызова [`delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L530):**
 
   ```lm2
   code\channel\libcorrect\delete_viterbi27(input_vit)
@@ -515,15 +515,15 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-166)
 
-  Источник: [fec_shim.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-44) · [Адаптер LMX: code.lm2:524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-524)
+  Источник: [fec_shim.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-44) · [Адаптер LMX: code.lm2:526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-526)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_6f40a0da46ff3025).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:44 (libcorrect: delete_viterbi27)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-44) · [Адаптер LMX: code.lm2:524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-524)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:44 (libcorrect: delete_viterbi27)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-44) · [Адаптер LMX: code.lm2:526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-526)
 
-- [`code\channel\delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L533)
+- [`code\channel\delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L535)
 
-  **Форма вызова [`delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L533):**
+  **Форма вызова [`delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L535):**
 
   ```lm2
   code\channel\libcorrect\delete_viterbi29(input_vit)
@@ -531,15 +531,15 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-190)
 
-  Источник: [fec_shim.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-50) · [Адаптер LMX: code.lm2:524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-524)
+  Источник: [fec_shim.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-50) · [Адаптер LMX: code.lm2:526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-526)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_f0bd3dfb5c9cf168).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:50 (libcorrect: delete_viterbi29)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-50) · [Адаптер LMX: code.lm2:524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-524)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:50 (libcorrect: delete_viterbi29)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-50) · [Адаптер LMX: code.lm2:526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-526)
 
-- [`code\channel\delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L538)
+- [`code\channel\delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L540)
 
-  **Форма вызова [`delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L538):**
+  **Форма вызова [`delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L540):**
 
   ```lm2
   code\channel\libcorrect\delete_viterbi39(input_vit)
@@ -547,15 +547,15 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-214)
 
-  Источник: [fec_shim.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-56) · [Адаптер LMX: code.lm2:524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-524)
+  Источник: [fec_shim.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-56) · [Адаптер LMX: code.lm2:526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-526)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_ed6311cb1c6231d6).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:56 (libcorrect: delete_viterbi39)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-56) · [Адаптер LMX: code.lm2:524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-524)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:56 (libcorrect: delete_viterbi39)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-56) · [Адаптер LMX: code.lm2:526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-526)
 
-- [`code\channel\delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L543)
+- [`code\channel\delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L545)
 
-  **Форма вызова [`delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L543):**
+  **Форма вызова [`delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L545):**
 
   ```lm2
   code\channel\libcorrect\delete_viterbi615(input_vit)
@@ -563,15 +563,15 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-238)
 
-  Источник: [fec_shim.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-62) · [Адаптер LMX: code.lm2:524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-524)
+  Источник: [fec_shim.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-62) · [Адаптер LMX: code.lm2:526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-526)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_825b0d1b5f0746b8).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:62 (libcorrect: delete_viterbi615)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-62) · [Адаптер LMX: code.lm2:524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-524)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:62 (libcorrect: delete_viterbi615)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-62) · [Адаптер LMX: code.lm2:526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-526)
 
-- [`code\channel\update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L164)
+- [`code\channel\update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L170)
 
-  **Форма вызова [`update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L164):**
+  **Форма вызова [`update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L170):**
 
   ```lm2
   code\channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -579,15 +579,15 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-173)
 
-  Источник: [fec_shim.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-42) · [Адаптер LMX: code.lm2:154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-154)
+  Источник: [fec_shim.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-42) · [Адаптер LMX: code.lm2:160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-160)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_06465746ed8393b4).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:42 (libcorrect: update_viterbi27_blk)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-42) · [Адаптер LMX: code.lm2:154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-154)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:42 (libcorrect: update_viterbi27_blk)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-42) · [Адаптер LMX: code.lm2:160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-160)
 
-- [`code\channel\update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L172)
+- [`code\channel\update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L178)
 
-  **Форма вызова [`update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L172):**
+  **Форма вызова [`update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L178):**
 
   ```lm2
   code\channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -595,15 +595,15 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-197)
 
-  Источник: [fec_shim.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-48) · [Адаптер LMX: code.lm2:154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-154)
+  Источник: [fec_shim.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-48) · [Адаптер LMX: code.lm2:160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-160)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_08298eab287c426a).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:48 (libcorrect: update_viterbi29_blk)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-48) · [Адаптер LMX: code.lm2:154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-154)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:48 (libcorrect: update_viterbi29_blk)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-48) · [Адаптер LMX: code.lm2:160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-160)
 
-- [`code\channel\update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L180)
+- [`code\channel\update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L186)
 
-  **Форма вызова [`update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L180):**
+  **Форма вызова [`update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L186):**
 
   ```lm2
   code\channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -611,15 +611,15 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-221)
 
-  Источник: [fec_shim.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-54) · [Адаптер LMX: code.lm2:154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-154)
+  Источник: [fec_shim.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-54) · [Адаптер LMX: code.lm2:160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-160)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_bfc2c1072983a795).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:54 (libcorrect: update_viterbi39_blk)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-54) · [Адаптер LMX: code.lm2:154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-154)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:54 (libcorrect: update_viterbi39_blk)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-54) · [Адаптер LMX: code.lm2:160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-160)
 
-- [`code\channel\update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L188)
+- [`code\channel\update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L194)
 
-  **Форма вызова [`update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L188):**
+  **Форма вызова [`update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L194):**
 
   ```lm2
   code\channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -627,11 +627,11 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-245)
 
-  Источник: [fec_shim.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-60) · [Адаптер LMX: code.lm2:154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-154)
+  Источник: [fec_shim.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-60) · [Адаптер LMX: code.lm2:160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-160)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_6fa3f67d6947da85).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:60 (libcorrect: update_viterbi615_blk)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-60) · [Адаптер LMX: code.lm2:154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-154)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:60 (libcorrect: update_viterbi615_blk)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-60) · [Адаптер LMX: code.lm2:160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-160)
 
 ### Подготовка и сброс состояния
 
@@ -644,11 +644,11 @@ OddBitCount:
 | `symbol_size`, `pad` | `init_rs_char` получает `symbol_size` = 8; `pad` сокращает блок с 255 до 255 − `pad` байтов. |
 | `num_decoded_bits`, `vit`, `_mystery` | `create_viterbi` получает ёмкость декодируемого сообщения в битах. `init_viterbi` сбрасывает состояние `vit`; `_mystery` — совместимый параметр интерфейса, его передают как 0. |
 
-- [`code\channel\create_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L66)
+- [`code\channel\create_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L76)
 
   Сверточные method
 
-  **Форма вызова [`create_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L66):**
+  **Форма вызова [`create_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L76):**
 
   ```lm2
   code\channel\libcorrect\create_viterbi27(input_num_decoded_bits)
@@ -675,17 +675,17 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-162)
 
-  Источник: [fec_shim.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-161) · [fec_shim.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-39) · [Адаптер LMX: code.lm2:60](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-60)
+  Источник: [fec_shim.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-161) · [fec_shim.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-39) · [Адаптер LMX: code.lm2:70](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-70)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_054767d4a3f7c150).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:40 (libcorrect: create_viterbi27)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-40) · [Адаптер LMX: code.lm2:60](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-60)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:40 (libcorrect: create_viterbi27)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-40) · [Адаптер LMX: code.lm2:70](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-70)
 
-- [`code\channel\create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L72)
+- [`code\channel\create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L82)
 
   Курс 1/2, k = 9
 
-  **Форма вызова [`create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L72):**
+  **Форма вызова [`create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L82):**
 
   ```lm2
   code\channel\libcorrect\create_viterbi29(input_num_decoded_bits)
@@ -693,17 +693,17 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-186)
 
-  Источник: [fec_shim.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-185) · [fec_shim.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-46) · [Адаптер LMX: code.lm2:60](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-60)
+  Источник: [fec_shim.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-185) · [fec_shim.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-46) · [Адаптер LMX: code.lm2:70](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-70)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_5c6d0b1cc6364c3d).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:46 (libcorrect: create_viterbi29)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-46) · [Адаптер LMX: code.lm2:60](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-60)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:46 (libcorrect: create_viterbi29)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-46) · [Адаптер LMX: code.lm2:70](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-70)
 
-- [`code\channel\create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L78)
+- [`code\channel\create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L88)
 
   Курс 1/3, k = 9
 
-  **Форма вызова [`create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L78):**
+  **Форма вызова [`create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L88):**
 
   ```lm2
   code\channel\libcorrect\create_viterbi39(input_num_decoded_bits)
@@ -711,17 +711,17 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-210)
 
-  Источник: [fec_shim.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-209) · [fec_shim.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-52) · [Адаптер LMX: code.lm2:60](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-60)
+  Источник: [fec_shim.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-209) · [fec_shim.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-52) · [Адаптер LMX: code.lm2:70](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-70)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_90329349fc535a03).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:52 (libcorrect: create_viterbi39)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-52) · [Адаптер LMX: code.lm2:60](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-60)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:52 (libcorrect: create_viterbi39)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-52) · [Адаптер LMX: code.lm2:70](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-70)
 
-- [`code\channel\create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L84)
+- [`code\channel\create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L94)
 
   Курс 1/6, k = 15
 
-  **Форма вызова [`create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L84):**
+  **Форма вызова [`create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L94):**
 
   ```lm2
   code\channel\libcorrect\create_viterbi615(input_num_decoded_bits)
@@ -729,17 +729,17 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-234)
 
-  Источник: [fec_shim.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-233) · [fec_shim.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-58) · [Адаптер LMX: code.lm2:60](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-60)
+  Источник: [fec_shim.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-233) · [fec_shim.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-58) · [Адаптер LMX: code.lm2:70](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-70)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_5919f728de22d7df).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:58 (libcorrect: create_viterbi615)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-58) · [Адаптер LMX: code.lm2:60](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-60)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:58 (libcorrect: create_viterbi615)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-58) · [Адаптер LMX: code.lm2:70](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-70)
 
-- [`code\channel\init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L105)
+- [`code\channel\init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L111)
 
   Рид-Соломон
 
-  **Форма вызова [`init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L105):**
+  **Форма вызова [`init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L111):**
 
   ```lm2
   code\channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomial input_first_consecutive_root input_root_gap input_number_roots input_pad)
@@ -747,15 +747,15 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-16)
 
-  Источник: [fec_shim.h:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-8) · [Адаптер LMX: code.lm2:89](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-89) · [fec_shim.h:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-9) · [Адаптер LMX: code.lm2:89](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-89)
+  Источник: [fec_shim.h:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-8) · [Адаптер LMX: code.lm2:99](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-99) · [fec_shim.h:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-9) · [Адаптер LMX: code.lm2:99](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-99)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_2368c531b6f44f28).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:9 (libcorrect: init_rs_char)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-9) · [Адаптер LMX: code.lm2:89](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-89)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:9 (libcorrect: init_rs_char)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-9) · [Адаптер LMX: code.lm2:99](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-99)
 
-- [`code\channel\init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L131)
+- [`code\channel\init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L137)
 
-  **Форма вызова [`init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L131):**
+  **Форма вызова [`init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L137):**
 
   ```lm2
   code\channel\libcorrect\init_viterbi27(input_vit input__mystery)
@@ -763,15 +763,15 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168)
 
-  Источник: [fec_shim.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-41) · [Адаптер LMX: code.lm2:124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-124) · [fec_shim.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168)
+  Источник: [fec_shim.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-41) · [Адаптер LMX: code.lm2:130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-130) · [fec_shim.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_e62b8c064b548fa2).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:41 (libcorrect: init_viterbi27)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-41) · [Адаптер LMX: code.lm2:124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-124)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:41 (libcorrect: init_viterbi27)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-41) · [Адаптер LMX: code.lm2:130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-130)
 
-- [`code\channel\init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L137)
+- [`code\channel\init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L143)
 
-  **Форма вызова [`init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L137):**
+  **Форма вызова [`init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L143):**
 
   ```lm2
   code\channel\libcorrect\init_viterbi29(input_vit input__mystery)
@@ -779,15 +779,15 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-192)
 
-  Источник: [fec_shim.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-47) · [Адаптер LMX: code.lm2:124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-124) · [fec_shim.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168)
+  Источник: [fec_shim.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-47) · [Адаптер LMX: code.lm2:130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-130) · [fec_shim.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_0923d6291774812a).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:47 (libcorrect: init_viterbi29)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-47) · [Адаптер LMX: code.lm2:124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-124)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:47 (libcorrect: init_viterbi29)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-47) · [Адаптер LMX: code.lm2:130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-130)
 
-- [`code\channel\init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L143)
+- [`code\channel\init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L149)
 
-  **Форма вызова [`init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L143):**
+  **Форма вызова [`init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L149):**
 
   ```lm2
   code\channel\libcorrect\init_viterbi39(input_vit input__mystery)
@@ -795,15 +795,15 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-216)
 
-  Источник: [fec_shim.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-53) · [Адаптер LMX: code.lm2:124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-124) · [fec_shim.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168)
+  Источник: [fec_shim.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-53) · [Адаптер LMX: code.lm2:130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-130) · [fec_shim.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_8b8212a2a0056eef).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:53 (libcorrect: init_viterbi39)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-53) · [Адаптер LMX: code.lm2:124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-124)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:53 (libcorrect: init_viterbi39)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-53) · [Адаптер LMX: code.lm2:130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-130)
 
-- [`code\channel\init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L149)
+- [`code\channel\init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L155)
 
-  **Форма вызова [`init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L149):**
+  **Форма вызова [`init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L155):**
 
   ```lm2
   code\channel\libcorrect\init_viterbi615(input_vit input__mystery)
@@ -811,17 +811,17 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-240)
 
-  Источник: [fec_shim.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-59) · [Адаптер LMX: code.lm2:124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-124) · [fec_shim.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168)
+  Источник: [fec_shim.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-59) · [Адаптер LMX: code.lm2:130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-130) · [fec_shim.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_2ea9799492b5ed67).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:59 (libcorrect: init_viterbi615)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-59) · [Адаптер LMX: code.lm2:124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-124)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:59 (libcorrect: init_viterbi615)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-59) · [Адаптер LMX: code.lm2:130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-130)
 
-- [`code\channel\correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L476)
+- [`code\channel\correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L480)
 
   correct_convolutional_create выделяет и инициализирует кодер/декодер для сверточного кода с заданными parameter. Эта function ожидает, что поли будет содержать элементы inv_rate. Например, чтобы создать конв. instance кода со скоростью 1/2, order 7 и полиномами 0161, 0127, call correct_convolutional_create(2, 7, []correct_convolutional_polynomial_t{0161, 0127});
 
-  **Форма вызова [`correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L476):**
+  **Форма вызова [`correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L480):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
@@ -836,33 +836,33 @@ OddBitCount:
 
   **Реализация C:** [convolutional.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fconvolutional.c&lang=ru#line-34)
 
-  Источник: [correct.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-36) · [Адаптер LMX: code.lm2:463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-463) · [correct.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-44) · [Адаптер LMX: code.lm2:463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-463)
+  Источник: [correct.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-36) · [Адаптер LMX: code.lm2:468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-468) · [correct.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-44) · [Адаптер LMX: code.lm2:468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-468)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_474805c5f9d651f6).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct.h:44 (libcorrect: correct_convolutional_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-44) · [Адаптер LMX: code.lm2:463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-463)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct.h:44 (libcorrect: correct_convolutional_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-44) · [Адаптер LMX: code.lm2:468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-468)
 
-- [`code\channel\correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L492)
+- [`code\channel\correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L495)
 
   SSE версии сверточного кодера/декодера libcorrect. Эти instance не следует использовать с function, отличными от sse, а instance, отличные от sse, не следует использовать с function sse.
 
-  **Форма вызова [`correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L492):**
+  **Форма вызова [`correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L495):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_create(input_rate input_order input_poly)
   ```
 
-  Источник: [correct-sse.h:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-8) · [Адаптер LMX: code.lm2:480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-480) · [correct-sse.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-13) · [Адаптер LMX: code.lm2:480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-480)
+  Источник: [correct-sse.h:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-8) · [Адаптер LMX: code.lm2:484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-484) · [correct-sse.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-13) · [Адаптер LMX: code.lm2:484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-484)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_3679d2f31b1c9741).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct-sse.h:13 (libcorrect: correct_convolutional_sse_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-13) · [Адаптер LMX: code.lm2:480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-480)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct-sse.h:13 (libcorrect: correct_convolutional_sse_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-13) · [Адаптер LMX: code.lm2:484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-484)
 
-- [`code\channel\correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L510)
+- [`code\channel\correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L512)
 
   correct_reed_solomon_create выделяет и инициализирует кодер/декодер для данного кода коррекции ошибок Рида-Соломона. Размер блока должен составлять 255 byte с 8-битовыми символами.
 
-  **Форма вызова [`correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L510):**
+  **Форма вызова [`correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L512):**
 
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
@@ -879,11 +879,11 @@ OddBitCount:
 
   **Реализация C:** [reed-solomon.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Freed-solomon.c&lang=ru#line-14)
 
-  Источник: [correct.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-183) · [Адаптер LMX: code.lm2:497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-497) · [correct.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-198) · [Адаптер LMX: code.lm2:497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-497)
+  Источник: [correct.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-183) · [Адаптер LMX: code.lm2:500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-500) · [correct.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-198) · [Адаптер LMX: code.lm2:500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-500)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_97379cf98839f8c8).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct.h:198 (libcorrect: correct_reed_solomon_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-198) · [Адаптер LMX: code.lm2:497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-497)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct.h:198 (libcorrect: correct_reed_solomon_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-198) · [Адаптер LMX: code.lm2:500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-500)
 
   <a id="scenario-more_systems_reed_solomon_repair"></a>
   **Восстановить сообщение с двумя повреждёнными байтами**
@@ -927,9 +927,9 @@ OddBitCount:
 
 `conv` или `rs` — объект, созданный соответствующей create/init-функцией. Destroy/free освобождает его; дальнейшие обращения используют новый объект.
 
-- [`code\channel\free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L520)
+- [`code\channel\free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L522)
 
-  **Форма вызова [`free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L520):**
+  **Форма вызова [`free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L522):**
 
   ```lm2
   code\channel\libcorrect\free_rs_char(input_rs)
@@ -937,17 +937,17 @@ OddBitCount:
 
   **Реализация C:** [fec_shim.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-37)
 
-  Источник: [fec_shim.h:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-11) · [Адаптер LMX: code.lm2:515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-515)
+  Источник: [fec_shim.h:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-11) · [Адаптер LMX: code.lm2:517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-517)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_79473fa948ada8b0).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:11 (libcorrect: free_rs_char)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-11) · [Адаптер LMX: code.lm2:515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-515)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: fec_shim.h:11 (libcorrect: free_rs_char)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-11) · [Адаптер LMX: code.lm2:517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-517)
 
-- [`code\channel\correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L555)
+- [`code\channel\correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L557)
 
   correct_convolutional_destroy освобождает все ресурсы, связанные с конв. Этот pointer не следует использовать для дальнейших вызовов после вызова уничтожения.
 
-  **Форма вызова [`correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L555):**
+  **Форма вызова [`correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L557):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_destroy(input_conv)
@@ -955,31 +955,31 @@ OddBitCount:
 
   **Реализация C:** [convolutional.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fconvolutional.c&lang=ru#line-56)
 
-  Источник: [correct.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-47) · [Адаптер LMX: code.lm2:548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-548) · [correct.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-51) · [Адаптер LMX: code.lm2:548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-548)
+  Источник: [correct.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-47) · [Адаптер LMX: code.lm2:550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-550) · [correct.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-51) · [Адаптер LMX: code.lm2:550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-550)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_b1249244e2976ccc).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct.h:51 (libcorrect: correct_convolutional_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-51) · [Адаптер LMX: code.lm2:548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-548)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct.h:51 (libcorrect: correct_convolutional_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-51) · [Адаптер LMX: code.lm2:550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-550)
 
-- [`code\channel\correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L565)
+- [`code\channel\correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L567)
 
-  **Форма вызова [`correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L565):**
+  **Форма вызова [`correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L567):**
 
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_destroy(input_conv)
   ```
 
-  Источник: [correct-sse.h:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-16) · [Адаптер LMX: code.lm2:560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-560)
+  Источник: [correct-sse.h:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-16) · [Адаптер LMX: code.lm2:562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-562)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_055b0252dade3088).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct-sse.h:16 (libcorrect: correct_convolutional_sse_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-16) · [Адаптер LMX: code.lm2:560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-560)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct-sse.h:16 (libcorrect: correct_convolutional_sse_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-16) · [Адаптер LMX: code.lm2:562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-562)
 
-- [`code\channel\correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L577)
+- [`code\channel\correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L579)
 
   correct_reed_solomon_destroy освобождает ресурсы, связанные с rs. Этот pointer не следует использовать ни для каких function после этого вызова.
 
-  **Форма вызова [`correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L577):**
+  **Форма вызова [`correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L579):**
 
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_destroy(input_rs)
@@ -1000,10 +1000,10 @@ OddBitCount:
 
   **Реализация C:** [reed-solomon.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Freed-solomon.c&lang=ru#line-37)
 
-  Источник: [correct.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-270) · [Адаптер LMX: code.lm2:570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-570) · [correct.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-274) · [Адаптер LMX: code.lm2:570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-570)
+  Источник: [correct.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-270) · [Адаптер LMX: code.lm2:572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-572) · [correct.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-274) · [Адаптер LMX: code.lm2:572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-572)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_b72530ca8e8be5f3).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct.h:274 (libcorrect: correct_reed_solomon_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-274) · [Адаптер LMX: code.lm2:570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-570)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Исходник C: correct.h:274 (libcorrect: correct_reed_solomon_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=ru#line-274) · [Адаптер LMX: code.lm2:572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-572)
 
 [Все группы операторов](../operators.ru.md)

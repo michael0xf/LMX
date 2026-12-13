@@ -15,9 +15,7 @@ A long-running user session does not hold a database lock. Retries, conflict mer
 ```lmx
 Save:
     @: db
-    int: id
-    int: version
-    int: cents
+    int: id version cents
     execute:
         throws: Conflict
         if: db\compareAndSet(id version cents) != 1
@@ -60,7 +58,7 @@ In every language, correctness is ensured by the same database operation; a loca
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 112 | 9 |
+| LMX | 104 | 7 |
 | Python | 100 | 3 |
 | C# | 242 | 7 |
 

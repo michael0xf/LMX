@@ -1,43 +1,49 @@
 C99Help_base_linmath:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "base:linmath"
-    []char: revision "2026-12-06"
-    []char: adapterFile "math.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/base_linmath.lmx"
-    []char: methodGuide "help/base_linmath.md#method-capi_5c0df10b87cda4a9"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "base:linmath"
+        revision := "2026-12-06"
+        adapterFile := "math.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/base_linmath.lmx"
+        methodGuide := "help/base_linmath.md#method-capi_5c0df10b87cda4a9"
     Brief:
-        []char: title "linmath vectors and matrices"
-        []char: summary "Small float vector, matrix and quaternion operations. Array lengths and row/column conventions belong to each function contract."
-        []char: operation "Compute the Euclidean length of the two-vector (3,4)."
-        []char: nativeSymbol "vec2_len"
-        []char: cDeclaration "static inline float vec2_len ( vec2 const v )"
-        []char: nativeResult "float"
-        []char: resultModel "float"
-        []char: adapterResult "float"
-        []char: version "snapshot 2022-06-19"
-        []char: license "WTFPL-2.0"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "linmath vectors and matrices"
+            summary := "Small float vector, matrix and quaternion operations. Array lengths and row/column conventions belong to each function contract."
+            operation := "Compute the Euclidean length of the two-vector (3,4)."
+            nativeSymbol := "vec2_len"
+            cDeclaration := "static inline float vec2_len ( vec2 const v )"
+            nativeResult := "float"
+            resultModel := "float"
+            adapterResult := "float"
+            version := "snapshot 2022-06-19"
+            license := "WTFPL-2.0"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "linmath — векторы и матрицы"
-            []char: summary "Компактные операции с векторами, матрицами и кватернионами типа float. Длины массивов и порядок строк и столбцов задаются контрактом каждой функции."
-            []char: operation "Вычисление евклидовой длины вектора (3,4)."
+            []char:
+                title := "linmath — векторы и матрицы"
+                summary := "Компактные операции с векторами, матрицами и кватернионами типа float. Длины массивов и порядок строк и столбцов задаются контрактом каждой функции."
+                operation := "Вычисление евклидовой длины вектора (3,4)."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
     ---
     Fixture:
-        []char: entry "capi_5c0df10b87cda4a9"
-        []char: adapter "math\\linear\\vec2_len"
-        []char: call "math\\linear\\vec2_len"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_5c0df10b87cda4a9"
+            adapter := "math\\linear\\vec2_len"
+            call := "math\\linear\\vec2_len"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "v"
-            []char: meaning "A readable native vec2 with exactly two float elements [3.0, 4.0]."
+            []char:
+                name := "v"
+                meaning := "A readable native vec2 with exactly two float elements [3.0, 4.0]."
     ---
     Examples:
         usage:
@@ -47,18 +53,19 @@ C99Help_base_linmath:
                 return: math\linear\vec2_len(v)
     ---
     Tests:
-        []char: file "base_linmath.help.lm2"
-        []char: entry "C99Help_base_linmath\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_base_linmath\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "Compute the Euclidean length of the two-vector (3,4)."
+        []char:
+            file := "base_linmath.help.lm2"
+            entry := "C99Help_base_linmath\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_base_linmath\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "Compute the Euclidean length of the two-vector (3,4)."
         behavior:
             const: math\linear\linmath\vec2: v
             return: int
             check:
-                const: math\linear\linmath\vec2: input00_00 v
-                float: actual00 C99Help_base_linmath\Examples\usage\run(input00_00)
+                const: math\linear\linmath\vec2: input00_00 := v
+                float: actual00 := C99Help_base_linmath\Examples\usage\run(input00_00)
                 if: actual00 < (5.0) - (0.000001)
                     return: 0
                 if: (actual00 <= (5.0) + (0.000001)) = 0
@@ -67,29 +74,34 @@ C99Help_base_linmath:
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/linmath/linmath.h"
-            int: line 42
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "vecN_len returns sqrtf of the self dot product."
-            []char: sha256 "e5ea6c6da3d78d4afa40d987770331837b98247ed5799b11a5e09e9abe84f311"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            int: line := 42
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "vecN_len returns sqrtf of the self dot product."
+                sha256 := "e5ea6c6da3d78d4afa40d987770331837b98247ed5799b11a5e09e9abe84f311"
         upstream000:
-            []char: url "https://codeload.github.com/datenwolf/linmath.h/tar.gz/3eef82841046507e16a0f6194a61cee2eadd34b3"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://codeload.github.com/datenwolf/linmath.h/tar.gz/3eef82841046507e16a0f6194a61cee2eadd34b3"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char: url "https://github.com/datenwolf/linmath.h"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/datenwolf/linmath.h"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/linmath/linmath.h"
-            int: line 70
-            []char: kind "header_macro"
-            []char: symbol "vec2_len"
-            []char: sha256 "e5ea6c6da3d78d4afa40d987770331837b98247ed5799b11a5e09e9abe84f311"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            int: line := 70
+            []char:
+                kind := "header_macro"
+                symbol := "vec2_len"
+                sha256 := "e5ea6c6da3d78d4afa40d987770331837b98247ed5799b11a5e09e9abe84f311"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70"
             macroBody000:
-                []char: file "../../../third_party/lmx_c99_compact/vendor/linmath/linmath.h"
-                int: line 14
-                []char: sha256 "e5ea6c6da3d78d4afa40d987770331837b98247ed5799b11a5e09e9abe84f311"
-                []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14"
-                []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14"
+                []char: file := "../../../third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+                int: line := 14
+                []char:
+                    sha256 := "e5ea6c6da3d78d4afa40d987770331837b98247ed5799b11a5e09e9abe84f311"
+                    viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14"
+                    viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14"

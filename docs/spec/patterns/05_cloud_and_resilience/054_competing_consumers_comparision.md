@@ -23,9 +23,7 @@ JobQueueMessage:
 
 WorkerMessage:
     int: job
-    @: queueOwner
-    @: selfAddress
-    @: process
+    @: queueOwner selfAddress process
     start:
         post:
             ask:
@@ -86,7 +84,7 @@ Worker не конкурируют за выполнение одного LMX Th
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 242 | 24 |
+| LMX | 238 | 22 |
 | Go | 233 | 9 |
 | C# | 445 | 11 |
 

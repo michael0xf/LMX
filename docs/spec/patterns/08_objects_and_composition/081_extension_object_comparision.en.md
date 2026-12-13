@@ -15,8 +15,9 @@ One predefined extension point. Query before install returns null, and the calle
 ```lmx
 Host:
     int: value := 7
-    @: extension := 0
-    @: addon
+    @:
+        extension := 0
+        addon
     return: @
     install:
         node\@\extension := addon
@@ -98,7 +99,7 @@ An additional interface of a separate object is provided. This differs from repl
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 257 | 21 |
+| LMX | 271 | 22 |
 | Java | 285 | 12 |
 | Python | 308 | 16 |
 

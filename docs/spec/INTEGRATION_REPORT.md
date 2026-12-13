@@ -40,7 +40,7 @@
 
 **21 PDF и 21 XLSX** построены из общей [модели публикации](patterns/PUBLICATION_DATA.json). Оба LMX-стиля имеют собственные колонки. Зелёным подчёркивается минимальное число сопоставимой строки; все равные минимумы отмечаются одинаково. В XLSX правило привязано к числам через conditional formatting, итоги содержат проверяемые формулы. Сохранён порядок вкладок исходных книг.
 
-Сводки: [все языковые примеры](patterns/examples/STATISTICS.md), [Haskell/Scala](patterns/09_functional_computation/LMX_Comparison_09_functional_computation.md), [Julia](patterns/examples/julia_comparison/LMX_Comparison_Julia.md), [Perl](patterns/examples/perl_comparison/LMX_Comparison_Perl.md), [SBCL](patterns/examples/SBCL_comparison/LMX_Comparison_SBCL.md).
+Сводки: [все языковые примеры](comparision/STATISTICS.md), [Haskell/Scala](patterns/09_functional_computation/LMX_Comparison_09_functional_computation.md), [Julia](comparision/julia_comparison/LMX_Comparison_Julia.md), [Perl](comparision/perl_comparison/LMX_Comparison_Perl.md), [SBCL](comparision/SBCL_comparison/LMX_Comparison_SBCL.md).
 
 ## Уточнения по находкам Fable
 
@@ -65,7 +65,7 @@
 | [Проверка артефактов](patterns/validation/visual_review_expansion_20261124.json) | Границы страниц, отсутствие пустых страниц, просмотр рендеров и целостность XLSX. |
 | [Сохранность исходников Haskell-раздела](patterns/validation/current_packet_expansion_20261124.json) | Все 32 LMX-файла перенесены побайтно; новые иностранные модули и изменённые контроли проверяются по текущим зеркалам. |
 | [Формы объявлений](validation/type_declaration_checks.json) | Восемь авторских форм, текущие LMX-исходники и fenced-примеры; проверка формы текста, а не запуск парсера. |
-| [Контракт запуска](patterns/examples/validation/execution_contract_checks.json) | Корень L3 без DATA и пользовательских actuals; обычные именованные операции после запуска и аргументы родителя через Message. |
+| [Контракт запуска](comparision/validation/execution_contract_checks.json) | Корень L3 без DATA и пользовательских actuals; обычные именованные операции после запуска и аргументы родителя через Message. |
 | [Внутренние ссылки](patterns/validation/doc_links_expansion_20261124.json) | Фактические пути и якоря внутри этой поставки, с исключением настоящего inline-code из Markdown-ссылок. |
 | [Библиотечный static gate](patterns/LMX_Fn_Receivers/tests/STATIC_REPORT.json) | Каталог, общие тела, сборка и согласованность объявлений; не native-приёмка. |
 | [Общий отчёт проверок](patterns/VALIDATION.md) | Доступные квитанции контрольных языков и явные ограничения каждой проверки. |

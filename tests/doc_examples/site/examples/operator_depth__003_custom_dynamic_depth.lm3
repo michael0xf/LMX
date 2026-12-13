@@ -1,32 +1,28 @@
 DepthProbe:
-    @: left
+    lmx: T
+    T: left
+    operatorPriority: "+"
+    T: right
     int: depth
-    @: right
-    const: int: PRIORITY sys\priority("+")
-    return: int
-    apply:
-        return: depth
-
-PrefixDepthProbe:
-    int: depth
-    @: right
-    const: int: PRIORITY sys\priority("+")
+    required: right depth
     return: int
     apply:
         return: depth
 
 DepthSource:
-    int: calls 0
+    int: calls := 0
     return: int
     get:
-        DepthSource\calls += 1
+        DepthSource\int\calls += 1
         return: 1 + 9
 
 Example:
     return: @
     run:
-        DepthSource\calls := 0
-        int: infix 5 .(DepthSource\get())DepthProbe\apply 6
-        int: prefix (.(1 + 9)PrefixDepthProbe\apply 5)
-        int: receiver DepthProbe\apply(left := 5, depth := 10, right := 6)
-        return: (infix prefix receiver DepthSource\calls)
+        DepthSource\int\calls := 0
+        int:
+            infix := 5 .(DepthSource\get())DepthProbe\apply 6
+            prefix := (.(1 + 9)DepthProbe\apply 5)
+            x := 5
+            receiver := DepthProbe\apply(type(x), x, 6, depth := 10)
+        return: (infix prefix receiver DepthSource\int\calls)

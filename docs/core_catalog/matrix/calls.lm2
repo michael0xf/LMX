@@ -1,7 +1,7 @@
 # Real LMX orchestration over admitted CODE references. Required providers are
 # in ports.lmx; candidate profile DATA is in backend_profiles.lmx.
-# Concrete c.lmx_bridge_* calls already have one body in ../bindings/*.lm2.
-# Reuse those bodies; do not duplicate C lowering or choose a symbol by string.
+# Bind the managed call in each selected profile before invoking it.
+# Direct adapters in ../bindings/*.lm2 have their own native argument lists.
 MatrixBackendCall:
     @MatrixBackendPort: port
     @: profile
@@ -10,11 +10,11 @@ MatrixBackendCall:
     return: @BridgeData\CallResult
     run:
         throws: copy(@MatrixBackendThrows)
-        @MatrixBackendPort: activePort port
-        @MatrixPreparedCall: prepared activePort\prepare(profile := profile, operands := operands, context := context)
-        @MatrixNativeCallAPI: selected prepared\call
-        @BridgeData\CallResult: result selected(request := prepared\request)
-        return: activePort\finish(prepared := prepared, result := result)
+        @MatrixBackendPort: activePort := port
+        @MatrixPreparedCall: prepared := activePort\@MatrixPrepareAPI\prepare(profile := profile, operands := operands, context := context)
+        @MatrixNativeCallAPI: selected := prepared\@MatrixNativeCallAPI\call
+        @BridgeData\CallResult: result := selected(request := prepared\@BridgeData\CallRequest\request)
+        return: activePort\@MatrixFinishAPI\finish(prepared := prepared, result := result)
 
 # The caller supplies a managed request for the exact catalogue entry.
 MatrixNativePrepared:
@@ -22,25 +22,25 @@ MatrixNativePrepared:
     return: @BridgeData\CallResult
     liquidFloatMul:
         throws: BridgeLowerError
-        return: audio\dsp\liquid_dsp\prepared\matrixf_mul(request := request)
+        return: MatrixBackendProfiles\liquidFloatMul\@MatrixNativeCallAPI\call(request := request)
     liquidComplexFloatTranspose:
         throws: BridgeLowerError
-        return: audio\dsp\liquid_dsp\prepared\matrixcf_hermitian(request := request)
+        return: MatrixBackendProfiles\liquidComplexFloatTranspose\@MatrixNativeCallAPI\call(request := request)
     liquidComplexFloatAdjoint:
         throws: BridgeLowerError
-        return: audio\dsp\liquid_dsp\prepared\matrixcf_trans(request := request)
+        return: MatrixBackendProfiles\liquidComplexFloatAdjoint\@MatrixNativeCallAPI\call(request := request)
     fixedPointMul:
         throws: BridgeLowerError
-        return: math\linear\libfixmatrix\prepared\mf16_mul(request := request)
+        return: MatrixBackendProfiles\fixedMul\@MatrixNativeCallAPI\call(request := request)
     qrHouseholder:
         throws: BridgeLowerError
-        return: math\fit\cminpack\prepared\qrfac(request := request)
+        return: MatrixBackendProfiles\cminpackQr\@MatrixNativeCallAPI\call(request := request)
     complexFloatGramColumns:
         throws: BridgeLowerError
-        return: audio\dsp\liquid_dsp\prepared\matrixcf_transpose_mul(request := request)
+        return: MatrixBackendProfiles\liquidComplexFloatGramColumns\@MatrixNativeCallAPI\call(request := request)
     symmetricTridiagonal:
         throws: BridgeLowerError
-        return: seq\klib\prepared\ke_core_strq(request := request)
+        return: MatrixBackendProfiles\klibSymmetricTridiagonal\@MatrixNativeCallAPI\call(request := request)
     tridiagonalEigen:
         throws: BridgeLowerError
-        return: seq\klib\prepared\ke_core_sstq(request := request)
+        return: MatrixBackendProfiles\klibTridiagonalEigen\@MatrixNativeCallAPI\call(request := request)

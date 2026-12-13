@@ -1,26 +1,40 @@
 TopoProcedural:
-    @: state
-    return: int
+    @: graph
+    return: @FxMaybe
     run:
-        throws: copy(@TopoCount\run\throws) copy(@TopoEnqueue\run\throws) copy(@TopoRemove\run\throws)
-        int: i := 0
-        while: i < state\n
-            @: row := state\graph[i]
-            int: j := 0
+        throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) ReceiverIndex FxRecordArity
+        int: n := length(graph)
+        @:
+            degree := AlgorithmArray\make([]int, n, (0 record))
+            order := FxSeqAllocate\make([]int n)
+        int: i := 0, j := 0
+        @: row
+        while: i < n
+            row := graph[i]
+            j := 0
             while: j < length(row)
-                TopoCount\run(state, 0, row[j])
+                degree[row[j]] += 1
                 j += 1
             i += 1
+        int: tail := 0
         i := 0
-        while: i < state\n
-            TopoEnqueue\run(state i)
+        while: i < n
+            if: degree[i] = 0
+                order[tail] := i
+                tail += 1
             i += 1
-        while: state\head < state\tail
-            @: row := state\graph[state\queue[state\head]]
-            state\head += 1
-            int: j := 0
+        int: head := 0
+        while: head < tail
+            row := graph[order[head]]
+            head += 1
+            j := 0
             while: j < length(row)
-                state\tail := TopoRemove\run(state, state\tail, row[j])
+                int: vertex := row[j]
+                degree[vertex] -= 1
+                if: degree[vertex] = 0
+                    order[tail] := vertex
+                    tail += 1
                 j += 1
-        ---
-        return: 0
+        if: tail != n
+            return: none()
+        return: some(order)

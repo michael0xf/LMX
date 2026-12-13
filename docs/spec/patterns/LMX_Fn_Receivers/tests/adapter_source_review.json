@@ -125,13 +125,7 @@
       "FxTypeToken",
       "ReceiverIndex"
     ],
-    "FxIdentity\\identity": [
-      "FxIndex",
-      "FxKernelFailure",
-      "FxTypeToken",
-      "ReceiverIndex",
-      "SequenceSize"
-    ],
+    "FxIdentity\\identity": [],
     "FxPermutationEngine\\run": [
       "FxCallFailure",
       "FxKernelFailure",
@@ -521,17 +515,20 @@
       "FxIndex",
       "FxKernelFailure",
       "FxTypeToken"
+    ],
+    "FxCaptureValue\\capture": [
+      "FxRecordArity"
     ]
   },
   "source_sha256": {
-    "src/adapter_frames.lmx": "a68aac863a8f50ce57eac314e961a59b0657ed478480bf9a26008e6ba1ea0eed",
-    "src/fn_operand.lmx": "d1ca23807a8e51589998d26bbf6ab436ad1dd9a29fb4d2f4ea7730f95858e3d1",
-    "src/generic_combinators.lmx": "82bd5e8ef50a6106a16e642c16775ff86344b2903dfa75babfddf347d4f37468",
-    "src/generic_functions.lmx": "b52637b3f548519b1a85e3522ac2289ef8ffb465faab2775696a9db93a46c20a",
-    "src/generic_runtime.lmx": "021d410b53493baa92ed0fee8acf4b3e69cd1a2060ef8f566e72ad8b21008824",
-    "src/generic_wrappers.lmx": "7e9a27a1a99c8fc3dd09427b04c4da7cfbb15831f9fcc3258d10458ad33488b6",
-    "src/reflection_bridges.lmx": "39adbcf1864ae577ff9cc4b2d323cbf9029fd8b4078d7bfb2373ec188fd15c37",
-    "tests/adapter_semantics.lmx": "e2cbcf4bdb1b15ebbc0237ae691b71436adc1c68731d6e3f8d0cdfee26dd52c9"
+    "src/adapter_frames.lmx": "1aa23f2d28d0a8159c420e08ef17d3bb0768a9869dbe5fcdecf333acffcd1c3c",
+    "src/fn_operand.lmx": "9830220cee39d97fd53c83423319ed7827231aaacb0efafe1692d428558203d4",
+    "src/generic_combinators.lmx": "a09f649adb8265ff942a22397fe59b6ac5585dc1255b3bc06b9d500051c12335",
+    "src/generic_functions.lmx": "60d08cc9a291c9bc2c8ceb0d32bb3c4023883a570a0573f4ba8495eed035d297",
+    "src/generic_runtime.lmx": "c5798d56f2ade5355d672bfdf92256c9ff3c46cf4aac184efebc84859d9dd2dc",
+    "src/generic_wrappers.lmx": "9a5dd614bfc15d77fda43dac7d7f125a0a21d35f24f9669f6e832908affc6730",
+    "src/reflection_bridges.lmx": "314558354f14d41f81562b8b1b5035f80fd26dd2b7dc23aead1b923859bdfe1a",
+    "tests/adapter_semantics.lmx": "a4afd7e403c0a819ac48d829eacc547ceef314ab4c9ebb271be51cda2b1755da"
   },
   "current_whole_package_check": "STATIC_REPORT.json",
   "current_effect_check": "effect_regeneration_review.json"

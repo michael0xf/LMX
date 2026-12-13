@@ -3,8 +3,7 @@
 
 C99SignatureData_knowledge_extra_pcre2:
     d_4a1f5859a775ab0cd584:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
     d_4c81287486d303529d27:
         u32: arg_arg1
         @BridgeAbi\Pointer: arg_arg2
@@ -25,8 +24,7 @@ C99SignatureData_knowledge_extra_pcre2:
         @BridgeAbi\Pointer: arg_arg2
         return: @BridgeAbi\Pointer
     d_caafa3b680e6d12f067a:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
         return: int
 
 C99Signatures_knowledge_extra_pcre2:

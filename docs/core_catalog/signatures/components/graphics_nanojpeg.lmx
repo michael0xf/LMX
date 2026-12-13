@@ -3,8 +3,7 @@
 
 C99SignatureData_graphics_nanojpeg:
     d_0558bb100347c8696b08:
-        @BridgeAbi\Pointer: arg_blk
-        @BridgeAbi\Pointer: arg_out
+        @BridgeAbi\Pointer: arg_blk arg_out
         int: arg_stride
         return: @BridgeAbi\NativeValue
     d_08896be2c6da41363a8c:
@@ -13,8 +12,7 @@ C99SignatureData_graphics_nanojpeg:
         @BridgeAbi\Pointer: arg_pos
         return: @BridgeAbi\NativeValue
     d_28ed5a2493034901fb2b:
-        @BridgeAbi\Pointer: arg_c
-        @BridgeAbi\Pointer: arg_out
+        @BridgeAbi\Pointer: arg_c arg_out
         return: @BridgeAbi\NativeValue
     d_2de06b190e87f17b468e:
         int: arg_bits
@@ -41,8 +39,7 @@ C99SignatureData_graphics_nanojpeg:
         int: arg_bits
         return: @BridgeAbi\NativeValue
     d_ae1dcf48f00993a0598b:
-        @BridgeAbi\Pointer: arg_vlc
-        @BridgeAbi\Pointer: arg_code
+        @BridgeAbi\Pointer: arg_vlc arg_code
         return: int
     d_bb5bb1b3a77487eecdeb: ()
     d_e69e95fe0d7537dbde72:

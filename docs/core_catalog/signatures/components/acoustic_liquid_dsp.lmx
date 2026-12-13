@@ -10,8 +10,7 @@ C99SignatureData_acoustic_liquid_dsp:
         return: int
     d_2fac4561635c228d3435:
         @BridgeAbi\NativeValue: arg__q
-        @BridgeAbi\Callback: arg__csma_lock
-        @BridgeAbi\Callback: arg__csma_unlock
+        @BridgeAbi\Callback: arg__csma_lock arg__csma_unlock
         @BridgeAbi\Pointer: arg__csma_userdata
         return: int
     d_5138658bc55cd54bf12c:
@@ -42,8 +41,7 @@ C99SignatureData_acoustic_liquid_dsp:
         @BridgeAbi\Pointer: arg__userdata
         return: int
     d_b6e80af2f730ef5c6cde:
-        unsigned: arg__n
-        unsigned: arg__k
+        unsigned: arg__n arg__k
         @BridgeAbi\Pointer: arg__c
     d_baf3d9396a723defd7c2:
         @BridgeData\ComplexBuffer: arg__buf
@@ -52,9 +50,7 @@ C99SignatureData_acoustic_liquid_dsp:
         return: int
     d_d6627451c42ffab7c226:
         double: arg__frequency
-        @BridgeAbi\Pointer: arg__userdata
-        @BridgeAbi\Pointer: arg__desired
-        @BridgeAbi\Pointer: arg__weight
+        @BridgeAbi\Pointer: arg__userdata arg__desired arg__weight
         return: int
     d_d72bf76ac85acf27ef43:
         @BridgeAbi\Pointer: arg__userdata
@@ -70,8 +66,7 @@ C99SignatureData_acoustic_liquid_dsp:
         @BridgeAbi\Pointer: arg__userdata
         return: float
     d_fd130c1eef462f669f5e:
-        @BridgeAbi\Pointer: arg__userdata
-        @BridgeAbi\Pointer: arg__v
+        @BridgeAbi\Pointer: arg__userdata arg__v
         unsigned: arg__n
         return: float
 

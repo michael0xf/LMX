@@ -11,6 +11,7 @@ No language runtime is executed.
 from pathlib import Path
 from datetime import date
 import argparse
+import csv
 import hashlib
 import json
 import re
@@ -20,7 +21,7 @@ import sys
 from lmx_style_variants import LEGACY_ROLE, STYLES, measure, normalize, validate_variants
 
 ROOT = Path(__file__).resolve().parents[1]
-DATE = '2026-11-30'
+DATE = '2026-12-13'
 MARKER = '# BEGIN PROCEDURAL LMX (excluded from character counts)'
 ALTERNATIVE_MARKER = '# BEGIN ALTERNATIVE LMX (excluded from character counts)'
 LAYERS = ('scenario', 'usage', 'shared_implementation_client', 'implementation')
@@ -148,7 +149,7 @@ def refresh_case_tables(root=ROOT):
             stem = f"{record['id']:03d}_{record['slug']}_comparision"
             for suffix in ('.md', '.en.md'):
                 refresh(path.parent / (stem + suffix), listings, sources)
-    examples = root / 'examples'
+    examples = root / '../comparision'
     for record in read_json(examples / 'haskell_comparision/comparison_index.json')['entries']:
         variants = record['lmx_variants']
         listings = [('LMX — процедурный', variants['procedural']['code']),
@@ -311,7 +312,7 @@ def build_metadata(root=ROOT):
     report['shared_implementation_components'] = components
 
     root_styles = {}
-    variant_path = root / 'examples/variants.json'
+    variant_path = root / '../comparision/variants.json'
     if variant_path.is_file():
         for record in read_json(variant_path)['records']:
             if not record.get('lmx_variants'):
@@ -321,17 +322,17 @@ def build_metadata(root=ROOT):
                 raise ValueError(f'Duplicate root compatibility source: {source}')
             root_styles[source] = record
     examples = []
-    for path in sorted((root / 'examples/haskell_comparision/source/lmx').glob('*.lm3')):
+    for path in sorted((root / '../comparision/haskell_comparision/source/lmx').glob('*.lm3')):
         row = {'id': path.stem, 'source': path.relative_to(root).as_posix(),
                **metrics(primary(path)),
                'procedural_archived': MARKER in path.read_text() or ALTERNATIVE_MARKER in path.read_text()}
-        source = path.relative_to(root / 'examples').as_posix()
+        source = path.relative_to(root / '../comparision').as_posix()
         if source in root_styles:
-            add_style_fields(row, root_styles[source], root / 'examples')
+            add_style_fields(row, root_styles[source], root / '../comparision')
         examples.append(row)
     report['root_examples'] = examples
     for name in ('functional_receiver_counts.json', 'receiver_library_counts.json'):
-        path = root / 'examples/validation' / name
+        path = root / '../comparision/validation' / name
         if path.exists():
             report[name.removesuffix('.json')] = read_json(path)
     path = root / '09_functional_computation/implementation_dependencies.json'
@@ -386,6 +387,14 @@ def main():
     changed = [path.relative_to(ROOT).as_posix() for path, value in writes if write_json(path, value)]
     changed_pages = []
     if not args.metadata_only:
+        with (ROOT / 'SHARED_COMPONENT_COSTS.csv').open('w', encoding='utf-8-sig', newline='') as stream:
+            writer = csv.writer(stream)
+            writer.writerow(['implementation_id', 'usage_ids', 'language', 'helper_once', 'clients', 'complete_component'])
+            for component in report['shared_implementation_components']:
+                clients = ' '.join(map(str, component['usage_ids']))
+                for language, costs in component['costs'].items():
+                    writer.writerow([component['implementation_id'], clients, language, costs['helper_once'],
+                                     costs['clients'], costs['complete_component']])
         changed_pages = refresh_case_tables()
         subprocess.run([sys.executable, str(ROOT / 'tools/build_publication_data.py'), '--text',
                         '--report-date', DATE], check=True)

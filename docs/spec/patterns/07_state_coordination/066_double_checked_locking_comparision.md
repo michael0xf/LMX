@@ -15,8 +15,9 @@
 ```lmx
 LazyMessage:
     @: build
-    int: ready := 0
-    int: value := 0
+    int:
+        ready := 0
+        value := 0
     return: int
     get:
         if: node\int\ready = 0
@@ -76,7 +77,7 @@ impl Lazy {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 117 | 10 |
+| LMX | 133 | 11 |
 | Java | 292 | 15 |
 | Rust | 179 | 8 |
 

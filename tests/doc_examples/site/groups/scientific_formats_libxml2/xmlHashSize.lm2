@@ -1,2 +1,1 @@
-int: measured document\xml\libxml2\xmlHashSize(hash)
-int: atLeast16 measured >= 16
+int: measured := document\xml\libxml2\xmlHashSize(hash), atLeast16 := measured >= 16

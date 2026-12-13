@@ -1,0 +1,16 @@
+Gate:
+    return: int
+    closed:
+        node\lmx\state := @opened
+        return: 0
+    opened:
+        node\lmx\state := @closed
+        return: 1
+    lmx: state := @closed
+    demo:
+        @: m := (merge(@Gate, ()))
+        int: result := m\lmx\state()
+        result += m\lmx\state()
+        result += m\lmx\state()
+        result += m\lmx\state()
+        return: result

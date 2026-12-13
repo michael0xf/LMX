@@ -15,18 +15,10 @@
 ## LMX
 
 ```lmx
-MoneyLibrary:
-    immutable: Money:
-        int: cents := 100
-        int: currency := 840
-    Equality:
-        copy: FxPreparedOperands
-        return: int
-        equals:
-            throws: OperandArity
-            @: a := \left
-            @: b := \right
-            return: a\int\cents = b\int\cents && a\int\currency = b\int\currency
+immutable: Money:
+    int:
+        cents := 100
+        currency := 840
 
 MoneyFields:
     @: value
@@ -38,14 +30,14 @@ Demo:
     return: int
     run:
         throws: copy(@FxThrows\predicate) FxRecordArity
-        @: money := MoneyLibrary\immutable\Money
-        @: first := (copy(money))
-        @: second := (copy(money))
-        @: third := (merge(money; immutable: (int: currency := 978)))
+        @:
+            first := (copy(@Money))
+            second := (copy(@Money))
+            third := (immutable: (int: cents := 100, currency := 978))
         return: equals(first, second, @MoneyFields\select) * 10 + equals(first, third, @MoneyFields\select)
 ```
 
-equals использует единственный общий выбор равенства и явно переданную проекцию MoneyFields. Проекция выбирает только cents/currency, вычисляется один раз для каждого достигнутого значения и возвращает целые поля. Общее equalFields не применяется ко всей Money-структуре вместо предметного отношения. run возвращает 10, как раньше; copy/merge копируют хранимые адреса; независимые изменяемые поля должны создаваться явно, а неизменяемые значения можно разделять. Профиль Money является частью клиента, алгоритм равенства — частью ядра.
+Два экземпляра получают одинаковые поля из `Money`. У третьего другой код валюты. Общий `equals` сравнивает пару, выбранную `MoneyFields\select`, поэтому вызов `Demo\run()` даёт 10.
 
 [Отдельный листинг](examples/lmx/032_value_object.lm3)
 
@@ -92,7 +84,7 @@ public static class Example {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 569 | 27 |
+| LMX | 368 | 18 |
 | Python | 213 | 8 |
 | C# | 203 | 7 |
 

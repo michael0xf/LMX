@@ -4,7 +4,7 @@ A facade brings several operations together behind a single call.
 
 ## How the example works
 
-`quote` calculates the cost of an order. Three items at 10 cost 30. Shipping depends on weight and zone and costs 2 × 2 + 1 × 5 = 9. The named arguments `weight` and `zone` pass these inputs to `fee`.
+`quote(3 10 2 1)` sets all four inputs. The calls `subtotal()` and `fee()` share its DATA declarations and start with the values from the active frame. The items cost 3 × 10 = 30 and shipping costs 2 × 2 + 1 × 5 = 9.
 
 The call `checkout\demo()` returns **39**.
 
@@ -12,17 +12,18 @@ The call `checkout\demo()` returns **39**.
 
 ```lmx
 checkout:
-    int: quantity
-    int: price
-    int: weight
-    int: zone
+    int:
+        quantity
+        price
+        weight
+        zone
     return: int
     subtotal:
         return: quantity * price
     fee:
         return: weight * 2 + zone * 5
     quote:
-        return: subtotal(quantity price) + fee(weight := weight, zone := zone)
+        return: subtotal() + fee()
     demo:
         return: quote(3 10 2 1)
 ```
@@ -193,14 +194,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 209 | 319 | 14 | 1.00× |
-| Python | 204 | 259 | 11 | 0.98× |
-| Java | 274 | 401 | 17 | 1.31× |
-| C++ | 236 | 307 | 15 | 1.13× |
-| C# | 286 | 415 | 17 | 1.37× |
-| TypeScript | 316 | 391 | 15 | 1.51× |
-| Go | 244 | 317 | 17 | 1.17× |
-| Rust | 235 | 311 | 15 | 1.12× |
+| LMX | 155 | 276 | 15 | 1.00× |
+| Python | 204 | 259 | 11 | 1.32× |
+| Java | 274 | 401 | 17 | 1.77× |
+| C++ | 236 | 307 | 15 | 1.52× |
+| C# | 286 | 415 | 17 | 1.85× |
+| TypeScript | 316 | 391 | 15 | 2.04× |
+| Go | 244 | 317 | 17 | 1.57× |
+| Rust | 235 | 311 | 15 | 1.52× |
 
 The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
 

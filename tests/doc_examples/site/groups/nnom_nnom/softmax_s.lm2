@@ -1,2 +1,2 @@
-@ml\nnom\nnom_layer_t: address ml\nnom\softmax_s(config)
-int: hasAddress address != 0
+@ml\nnom\nnom_layer_t: address := ml\nnom\softmax_s(config)
+int: hasAddress := address != 0

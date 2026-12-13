@@ -3,15 +3,16 @@ include: "session_id.h"
 crypto:
     mbedtls:
         mbedtls_ssl_session:
-            []char: lmxType "mbedtls_ssl_session"
-            []char: cType "mbedtls_ssl_session"
-            []char: cRole "any"
-            []char: header "mbedtls/ssl.h"
-            []char: binding "native_alias"
-            []char: component "base:mbedtls"
-            []char: target "LMX::mbedtls"
-            []char: source "third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "mbedtls_ssl_session"
+                cType := "mbedtls_ssl_session"
+                cRole := "any"
+                header := "mbedtls/ssl.h"
+                binding := "native_alias"
+                component := "base:mbedtls"
+                target := "LMX::mbedtls"
+                source := "third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         ---
         session_id_request:
             const: @mbedtls_ssl_session: session
@@ -21,4 +22,4 @@ crypto:
                 return: c.lmx_session_id_bytes(session)
         ---
         SessionIdentifier :: crypto\mbedtls\session_id_request
-        @SessionIdentifier: session_id_bytes crypto\mbedtls\session_id_request\session_id_bytes
+        @SessionIdentifier: session_id_bytes := crypto\mbedtls\session_id_request\session_id_bytes

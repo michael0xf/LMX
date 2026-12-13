@@ -10,8 +10,8 @@
       "arguments": "text; part; start=0; same=0",
       "scope": "First literal byte-substring index at or after clamped start; -1 absent. Empty part matches the chosen valid boundary.",
       "definition": "FxIndexOf",
-      "characters": 143,
-      "sha256": "1bf8093ea08a7f3198a38cb4d35a650d561cb22e705c99a30d6d97f81a018276",
+      "characters": 141,
+      "sha256": "2ca7a9f457f7cd2818f6fe6fb9e06a81248dbf9485c95de6743f1ca82169c042",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -55,7 +55,7 @@
           "ReceiverIndex"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxIndexOf:\n    @: text\n    @: part\n    int: start := 0\n    @: same := 0\n    return: int"
+        "source_declaration": "FxIndexOf:\n    @: text part\n    int: start := 0\n    @: same := 0\n    return: int"
       }
     },
     {
@@ -65,8 +65,8 @@
       "arguments": "text; part; start=length(text); same=0",
       "scope": "Last literal byte-substring index at or before clamped start; overlapping candidates are tested, -1 absent.",
       "definition": "FxLastIndexOf",
-      "characters": 162,
-      "sha256": "9454049b89dce1bdffaa882d3e53840de995311b4be5ac303d2f17167517aa49",
+      "characters": 160,
+      "sha256": "7fcdd9d973e68ea8038705dd6d5cadd73083d989de2a8a5959fbefea4a9ba046",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -110,7 +110,7 @@
           "ReceiverIndex"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxLastIndexOf:\n    @: text\n    @: part\n    int: start := length(text)\n    @: same := 0\n    return: int"
+        "source_declaration": "FxLastIndexOf:\n    @: text part\n    int: start := length(text)\n    @: same := 0\n    return: int"
       }
     },
     {
@@ -121,7 +121,7 @@
       "scope": "Unsigned-octet lexicographic order -1/0/1; exact case-sensitive content, length breaks an equal-prefix tie.",
       "definition": "FxCompare",
       "characters": 474,
-      "sha256": "752c4d99382e681fd35d87fbff7255999d565c3530b34893dd0a3141456f32ba",
+      "sha256": "bcc554a547d496a1c1f898026170206a4cb5cf13873cab183dcfcfa6a35c58a0",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -164,7 +164,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxCompare:\n    @: first\n    @: second\n    @: order := 0\n    return: int"
+        "source_declaration": "FxCompare:\n    @: first second order := 0\n    return: int"
       }
     },
     {
@@ -336,8 +336,8 @@
       "arguments": "items; count; rejectNegative=0",
       "scope": "Required finite repetition count; nonpositive count gives empty; preflight result size.",
       "definition": "FxTextCycle",
-      "characters": 154,
-      "sha256": "3ceb38d04a6f9738ba7da25c07224fd4cfabae4366bb4379612f50a8f6e8181f",
+      "characters": 150,
+      "sha256": "0b62d4e956e1de539cef1783a765ec706301877010894c04d7a59e968eb3a066",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -379,7 +379,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxTextCycle:\n    []char: items\n    int: count\n    int: rejectNegative := 0\n    return: []char"
+        "source_declaration": "FxTextCycle:\n    []char: items\n    int: count rejectNegative := 0\n    return: []char"
       }
     },
     {
@@ -491,8 +491,8 @@
       "arguments": "text; from; to; same=0",
       "scope": "Simultaneous literal byte substitution, equal-size alphabets, first duplicate source entry wins, unknown bytes retained.",
       "definition": "FxTranslate",
-      "characters": 426,
-      "sha256": "009530cc5ae69fe10699e08bfa78e2a49779d8d401edee42be207ecb1b3b7d2f",
+      "characters": 420,
+      "sha256": "29eb8d55a1037432fd903dd36951d1e066657d182278831750a5179ba0019d2c",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -539,7 +539,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxTranslate:\n    @: text\n    @: from\n    @: to\n    @: same := 0\n    return: @"
+        "source_declaration": "FxTranslate:\n    @: text from to same := 0\n    return: @"
       }
     },
     {
@@ -602,8 +602,8 @@
       "arguments": "value; base=10) / format(value; profile; arguments=()",
       "scope": "Exact signed bigint to lowercase digits in radix 2..36; shared with the internal nonnegative decimal name builder.",
       "definition": "FxFormat",
-      "characters": 584,
-      "sha256": "b7b9947e84214c70cadfddaa6884238473644f57b3d05ac725ed3e8a9cd07392",
+      "characters": 589,
+      "sha256": "870432b3b58e552e83c6394a718c3a751c1dc2ddfa9ae55e4b996e086e0660dc",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -655,8 +655,8 @@
       "arguments": "text; base=10) / parse(source; profile; arguments=()",
       "scope": "Strict whole-input signed bigint parse in radix 2..36; optional sign, ASCII digits case-insensitive, no whitespace/prefix/trailing text.",
       "definition": "FxParse",
-      "characters": 622,
-      "sha256": "acc17d32b55a038694a5943a560d0f8d55d77964efa9b00d01f2f7bb057fce90",
+      "characters": 619,
+      "sha256": "03d589a617ae8cfffb467da03b05d8e334b1cbdc1ad57ee799cd3eb23c21ac8f",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -813,7 +813,7 @@
   ],
   "new_kernel_primitives": [],
   "lmx_executed": false,
-  "source_sha256": "d28fa693996ca9762738f542cad4699af1d6b7ea7892a57d62f96cceca48a19f",
+  "source_sha256": "5017fa88137cad04ef5fb023fb06cb93a96a819cfe440a6f05ba872702121c65",
   "canonical_inventory": "catalog.json",
   "canonical_migration": "CANONICAL_MIGRATION.json",
   "runtime_executed": false

@@ -14,21 +14,22 @@ In-memory storage does not provide durability. In the fixture, quantity is posit
 
 ```lmx
 Order:
-    int: quantity := 3
-    int: price := 10
+    int:
+        quantity := 3
+        price := 10
     return: int
     total:
         return: quantity * price
 
 Repository:
-    @: last := 0
-    @: order
+    @:
+        last := 0
+        order
     save:
         node\@\last := order
 
 Application:
-    @: order
-    @: save
+    @: order save
     return: int
     submit:
         save(order := order)
@@ -84,7 +85,7 @@ The scenario emphasizes Onion's entity-centric organization. It is closely relat
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 236 | 20 |
+| LMX | 236 | 21 |
 | Java | 363 | 13 |
 | Go | 308 | 8 |
 

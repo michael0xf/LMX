@@ -234,8 +234,9 @@ the source, reopen that value or repeat expression grouping. Some(null),
 Some(0), an empty Array and absence remain distinct.
 
 `FxRecordAdapter` is implemented in
-[generic_functions.lmx](src/generic_functions.lmx). `FxCaptureOne` delegates to
-that same implementation. Internal constructors already receiving a record
+[generic_functions.lmx](src/generic_functions.lmx). `FxCaptureOne` normalizes its requirement once and passes the value to
+`FxCaptureValue`. Its `T: arg` declaration performs ordinary admission before
+`record` returns a reference to the admitted record. Internal constructors already receiving a record
 continue to receive it directly and do not apply a second capture. For example,
 `FxSome\some(value := readyRecord)` is deliberately an internal protocol.
 

@@ -3,108 +3,63 @@
 
 C99SignatureData_netsurf_extra_libdom:
     d_00250e098f0e89bb6c28:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_namespace
-        @BridgeAbi\Pointer: arg_type
-        _Bool: arg_bubble
-        _Bool: arg_cancelable
+        @BridgeAbi\Pointer: arg_evt arg_namespace arg_type
+        _Bool: arg_bubble arg_cancelable
         @BridgeAbi\Pointer: arg_view
-        i32: arg_detail
-        i32: arg_screen_x
-        i32: arg_screen_y
-        i32: arg_client_x
-        i32: arg_client_y
+        i32: arg_detail arg_screen_x arg_screen_y arg_client_x arg_client_y
         ushort: arg_button
-        @BridgeAbi\Pointer: arg_et
-        @BridgeAbi\Pointer: arg_modifier_list
+        @BridgeAbi\Pointer: arg_et arg_modifier_list
         i32: arg_wheel_delta
         return: @BridgeAbi\NativeValue
     d_003f0fd4bc437ed359bd:
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_prefix
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_node arg_prefix arg_result
         return: @BridgeAbi\NativeValue
     d_004ac8f2672dffa13c34:
-        @BridgeAbi\Pointer: arg_element
-        @BridgeAbi\Pointer: arg_attr
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_element arg_attr arg_result
         return: @BridgeAbi\NativeValue
     d_023dcf9910acd3cb8819:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_namespace
-        @BridgeAbi\Pointer: arg_type
-        _Bool: arg_bubble
-        _Bool: arg_cancelable
+        @BridgeAbi\Pointer: arg_evt arg_namespace arg_type
+        _Bool: arg_bubble arg_cancelable
         @BridgeAbi\Pointer: arg_view
-        i32: arg_detail
-        i32: arg_screen_x
-        i32: arg_screen_y
-        i32: arg_client_x
-        i32: arg_client_y
+        i32: arg_detail arg_screen_x arg_screen_y arg_client_x arg_client_y
         ushort: arg_button
-        @BridgeAbi\Pointer: arg_et
-        @BridgeAbi\Pointer: arg_modifier_list
-        i32: arg_wheel_delta_x
-        i32: arg_wheel_delta_y
-        i32: arg_wheel_delta_z
+        @BridgeAbi\Pointer: arg_et arg_modifier_list
+        i32: arg_wheel_delta_x arg_wheel_delta_y arg_wheel_delta_z
         return: @BridgeAbi\NativeValue
     d_0574ef60c03627290faf:
-        @BridgeAbi\Pointer: arg_element
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_element arg_result
         return: @BridgeAbi\NativeValue
     d_06d1f6e286ca83276163:
         @BridgeAbi\Pointer: arg_doc
         _Bool: arg_standalone
         return: @BridgeAbi\NativeValue
     d_08a2e1229eb406f0d56c:
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_new_child
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_node arg_new_child arg_result
         return: @BridgeAbi\NativeValue
     d_09a7fa9db666d935b469:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_namespace
-        @BridgeAbi\Pointer: arg_type
-        _Bool: arg_bubble
-        _Bool: arg_cancelable
+        @BridgeAbi\Pointer: arg_evt arg_namespace arg_type
+        _Bool: arg_bubble arg_cancelable
         @BridgeAbi\Pointer: arg_view
         i32: arg_detail
         return: @BridgeAbi\NativeValue
     d_0d0f86c8f7bc9ccf92bd:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_id
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_doc arg_id arg_result
         return: @BridgeAbi\NativeValue
     d_0fdee492c8d5f56c6e48:
-        @BridgeAbi\Pointer: arg_map
-        @BridgeAbi\Pointer: arg_arg
-        @BridgeAbi\Pointer: arg_node
+        @BridgeAbi\Pointer: arg_map arg_arg arg_node
         return: @BridgeAbi\NativeValue
     d_1073726ca47020546042:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_view
+        @BridgeAbi\Pointer: arg_evt arg_view
         return: @BridgeAbi\NativeValue
     d_1384b475d390d4c88067:
-        @BridgeAbi\Pointer: arg_map
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_node
+        @BridgeAbi\Pointer: arg_map arg_name arg_node
         return: @BridgeAbi\NativeValue
     d_19a2ba9a918c655843c6:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_namespace
-        @BridgeAbi\Pointer: arg_type
-        _Bool: arg_bubble
-        _Bool: arg_cancelable
-        @BridgeAbi\Pointer: arg_view
-        @BridgeAbi\Pointer: arg_key
-        @BridgeAbi\Pointer: arg_code
+        @BridgeAbi\Pointer: arg_evt arg_namespace arg_type
+        _Bool: arg_bubble arg_cancelable
+        @BridgeAbi\Pointer: arg_view arg_key arg_code
         @BridgeAbi\NativeValue: arg_location
-        _Bool: arg_ctrl_key
-        _Bool: arg_shift_key
-        _Bool: arg_alt_key
-        _Bool: arg_meta_key
-        _Bool: arg_repeat
-        _Bool: arg_is_composing
+        _Bool: arg_ctrl_key arg_shift_key arg_alt_key arg_meta_key arg_repeat arg_is_composing
         return: @BridgeAbi\NativeValue
     d_23c67c17698f66a1af6d:
         @BridgeAbi\Pointer: arg_node
@@ -112,133 +67,80 @@ C99SignatureData_netsurf_extra_libdom:
         @BridgeAbi\Pointer: arg_result
         return: @BridgeAbi\NativeValue
     d_23d0ae3520d2737f35a0:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_uri
+        @BridgeAbi\Pointer: arg_doc arg_uri
         return: @BridgeAbi\NativeValue
     d_2527cd5e64a838077e68:
-        @BridgeAbi\Pointer: arg_element
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_match
+        @BridgeAbi\Pointer: arg_element arg_name arg_match
         return: @BridgeAbi\NativeValue
     d_255e4a0da69822743f3e:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_namespace
+        @BridgeAbi\Pointer: arg_evt arg_namespace
         return: @BridgeAbi\NativeValue
     d_257bad775ee519ac9ef1:
-        @BridgeAbi\Pointer: arg_ti
-        @BridgeAbi\Pointer: arg_ret
+        @BridgeAbi\Pointer: arg_ti arg_ret
         return: @BridgeAbi\NativeValue
     d_2c19852d919b9287dcca:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_namespace
-        @BridgeAbi\Pointer: arg_type
-        _Bool: arg_bubble
-        _Bool: arg_cancelable
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_prev_value
-        @BridgeAbi\Pointer: arg_new_value
-        @BridgeAbi\Pointer: arg_attr_name
+        @BridgeAbi\Pointer: arg_evt arg_namespace arg_type
+        _Bool: arg_bubble arg_cancelable
+        @BridgeAbi\Pointer: arg_node arg_prev_value arg_new_value arg_attr_name
         @BridgeAbi\NativeValue: arg_change
         return: @BridgeAbi\NativeValue
     d_2c92283cc721540eac54:
-        @BridgeAbi\Pointer: arg_element
-        @BridgeAbi\Pointer: arg_namespace
-        @BridgeAbi\Pointer: arg_localname
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_element arg_namespace arg_localname arg_result
         return: @BridgeAbi\NativeValue
     d_306e0894bf0ea7fe4812:
         @BridgeAbi\Pointer: arg_cdata
-        u32: arg_offset
-        u32: arg_count
+        u32: arg_offset arg_count
         @BridgeAbi\Pointer: arg_data
         return: @BridgeAbi\NativeValue
     d_318015efc131a9e11344:
-        @BridgeAbi\Pointer: arg_element
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_value
+        @BridgeAbi\Pointer: arg_element arg_name arg_value
         return: @BridgeAbi\NativeValue
     d_35f5032f24bb8d487fe0:
-        @BridgeAbi\Pointer: arg_de
-        @BridgeAbi\Pointer: arg_namespace
-        @BridgeAbi\Pointer: arg_type
-        @BridgeAbi\Pointer: arg_can
+        @BridgeAbi\Pointer: arg_de arg_namespace arg_type arg_can
         return: @BridgeAbi\NativeValue
     d_36462c37588441d9fa1e:
-        @BridgeAbi\Pointer: arg_element
-        @BridgeAbi\Pointer: arg_name
+        @BridgeAbi\Pointer: arg_element arg_name
         _Bool: arg_is_id
         return: @BridgeAbi\NativeValue
     d_379b26a6a4245581fb19:
-        @BridgeAbi\Pointer: arg_map
-        @BridgeAbi\Pointer: arg_namespace
-        @BridgeAbi\Pointer: arg_localname
-        @BridgeAbi\Pointer: arg_node
+        @BridgeAbi\Pointer: arg_map arg_namespace arg_localname arg_node
         return: @BridgeAbi\NativeValue
     d_3e8c52b4633fa44185a8:
-        @BridgeAbi\Pointer: arg_doc_type
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_doc_type arg_result
         return: @BridgeAbi\NativeValue
     d_3fc80a34fc69f8699ed5:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_version
+        @BridgeAbi\Pointer: arg_doc arg_version
         return: @BridgeAbi\NativeValue
     d_3ff29ab5a6f27e27d7f1:
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_key
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_node arg_key arg_result
         return: @BridgeAbi\NativeValue
     d_3ff3ef931e07d391a03b:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_cancelable
+        @BridgeAbi\Pointer: arg_evt arg_cancelable
         return: @BridgeAbi\NativeValue
     d_40cb3ef7781fd7eeb9a5:
-        @BridgeAbi\Pointer: arg_de
-        @BridgeAbi\Pointer: arg_type
-        @BridgeAbi\Pointer: arg_evt
+        @BridgeAbi\Pointer: arg_de arg_type arg_evt
         return: @BridgeAbi\NativeValue
     d_411e9c04fe7aab2e1723:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_type
-        _Bool: arg_bubble
-        _Bool: arg_cancelable
-        @BridgeAbi\Pointer: arg_view
-        @BridgeAbi\Pointer: arg_key
-        @BridgeAbi\Pointer: arg_code
+        @BridgeAbi\Pointer: arg_evt arg_type
+        _Bool: arg_bubble arg_cancelable
+        @BridgeAbi\Pointer: arg_view arg_key arg_code
         @BridgeAbi\NativeValue: arg_location
-        _Bool: arg_ctrl_key
-        _Bool: arg_shift_key
-        _Bool: arg_alt_key
-        _Bool: arg_meta_key
-        _Bool: arg_repeat
-        _Bool: arg_is_composing
+        _Bool: arg_ctrl_key arg_shift_key arg_alt_key arg_meta_key arg_repeat arg_is_composing
         return: @BridgeAbi\NativeValue
     d_4565e7c3df35108aa0d0:
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_namespace
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_node arg_namespace arg_result
         return: @BridgeAbi\NativeValue
     d_4582534ac77da9aebae2:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_namespace
-        @BridgeAbi\Pointer: arg_type
-        _Bool: arg_bubble
-        _Bool: arg_cancelable
+        @BridgeAbi\Pointer: arg_evt arg_namespace arg_type
+        _Bool: arg_bubble arg_cancelable
         @BridgeAbi\Pointer: arg_view
-        i32: arg_detail
-        i32: arg_screen_x
-        i32: arg_screen_y
-        i32: arg_client_x
-        i32: arg_client_y
-        _Bool: arg_ctrl
-        _Bool: arg_alt
-        _Bool: arg_shift
-        _Bool: arg_meta
+        i32: arg_detail arg_screen_x arg_screen_y arg_client_x arg_client_y
+        _Bool: arg_ctrl arg_alt arg_shift arg_meta
         ushort: arg_button
         @BridgeAbi\Pointer: arg_et
         return: @BridgeAbi\NativeValue
     d_46361ac8865c0bbc9950:
-        @BridgeAbi\Pointer: arg_attr
-        @BridgeAbi\Pointer: arg_value
+        @BridgeAbi\Pointer: arg_attr arg_value
         return: @BridgeAbi\NativeValue
     d_46be890d40559ff58c1e:
         @BridgeAbi\Pointer: arg_map
@@ -256,67 +158,47 @@ C99SignatureData_netsurf_extra_libdom:
         @BridgeAbi\Pointer: arg_data
         return: @BridgeAbi\NativeValue
     d_488a3389461533ed3909:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_node
+        @BridgeAbi\Pointer: arg_doc arg_node
         _Bool: arg_deep
         @BridgeAbi\Pointer: arg_result
         return: @BridgeAbi\NativeValue
     d_49f8f9761fae15e85145:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_prevented
+        @BridgeAbi\Pointer: arg_evt arg_prevented
         return: @BridgeAbi\NativeValue
     d_4af91b9db57366a600b5:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_namespace
-        @BridgeAbi\Pointer: arg_type
-        _Bool: arg_bubble
-        _Bool: arg_cancelable
+        @BridgeAbi\Pointer: arg_evt arg_namespace arg_type
+        _Bool: arg_bubble arg_cancelable
         return: @BridgeAbi\NativeValue
     d_4e200d27b7b4f7b91591:
-        @BridgeAbi\Pointer: arg_cdata
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_cdata arg_data
         return: @BridgeAbi\NativeValue
     d_4e5c6b52f6ae105ca431:
         @BridgeAbi\Pointer: arg_evt
     d_4e63fb09c0cc7cfd5ae8:
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_value
+        @BridgeAbi\Pointer: arg_node arg_value
         return: @BridgeAbi\NativeValue
     d_524189a2fee96696bc17:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_domain
+        @BridgeAbi\Pointer: arg_doc arg_domain
         return: @BridgeAbi\NativeValue
     d_5368c8a43466538f31b7:
-        @BridgeAbi\Pointer: arg_element
-        @BridgeAbi\Pointer: arg_classes
-        @BridgeAbi\Pointer: arg_n_classes
+        @BridgeAbi\Pointer: arg_element arg_classes arg_n_classes
         return: @BridgeAbi\NativeValue
     d_557f53278ba03bba0f10:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_type
-        _Bool: arg_bubble
-        _Bool: arg_cancelable
-        @BridgeAbi\Pointer: arg_view
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_evt arg_type
+        _Bool: arg_bubble arg_cancelable
+        @BridgeAbi\Pointer: arg_view arg_data
         return: @BridgeAbi\NativeValue
     d_56c24104e770e277e8d7:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_doc arg_node arg_result
         return: @BridgeAbi\NativeValue
     d_575f62d71704a271ce12:
-        @BridgeAbi\Pointer: arg_element
-        @BridgeAbi\Pointer: arg_type
+        @BridgeAbi\Pointer: arg_element arg_type
         return: @BridgeAbi\NativeValue
     d_577636b88d66409aca33:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_code
+        @BridgeAbi\Pointer: arg_evt arg_code
         return: @BridgeAbi\NativeValue
     d_5f6976e09f9f27ff4905:
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_feature
-        @BridgeAbi\Pointer: arg_version
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_node arg_feature arg_version arg_result
         return: @BridgeAbi\NativeValue
     d_60967a70b51f29faf042:
         @BridgeAbi\Pointer: arg_type
@@ -326,217 +208,148 @@ C99SignatureData_netsurf_extra_libdom:
     d_63d0f0a923773bf8d7de:
         @BridgeAbi\Enum: arg_stage
         @BridgeAbi\NativeValue: arg_type
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_pw
+        @BridgeAbi\Pointer: arg_node arg_pw
         return: @BridgeAbi\Enum
     d_64f03342e243945c37ff:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_key
+        @BridgeAbi\Pointer: arg_evt arg_key
         return: @BridgeAbi\NativeValue
     d_66864228ed18b3a39f21:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_doc arg_result
         return: @BridgeAbi\NativeValue
     d_674fc4127e4b9f561510:
-        @BridgeAbi\Pointer: arg_element
-        @BridgeAbi\Pointer: arg_class_name
+        @BridgeAbi\Pointer: arg_element arg_class_name
         return: @BridgeAbi\NativeValue
     d_675576e88f9cefc6d039:
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_old_child
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_node arg_old_child arg_result
         return: @BridgeAbi\NativeValue
     d_6897cccf78ad5bf62242:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_url
+        @BridgeAbi\Pointer: arg_doc arg_url
         return: @BridgeAbi\NativeValue
     d_697d28019feb72ddea49:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_pw
+        @BridgeAbi\Pointer: arg_evt arg_pw
     d_6c715227925053cb3900:
         @BridgeAbi\Pointer: arg_cdata
-        u32: arg_offset
-        u32: arg_count
+        u32: arg_offset arg_count
         return: @BridgeAbi\NativeValue
     d_6d12e3adb1e5707e673f:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_et
+        @BridgeAbi\Pointer: arg_evt arg_et
         return: @BridgeAbi\NativeValue
     d_6fad5f1862ef47c4a54d:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_type
-        _Bool: arg_bubble
-        _Bool: arg_cancelable
+        @BridgeAbi\Pointer: arg_evt arg_type
+        _Bool: arg_bubble arg_cancelable
         return: @BridgeAbi\NativeValue
     d_70918abe6a0f8efdb4f4:
-        @BridgeAbi\Pointer: arg_element
-        @BridgeAbi\Pointer: arg_lang
+        @BridgeAbi\Pointer: arg_element arg_lang
         return: @BridgeAbi\NativeValue
     d_70ff711303b8f07a26f6:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_node
+        @BridgeAbi\Pointer: arg_evt arg_node
         return: @BridgeAbi\NativeValue
     d_711b9e292c1edb3e0030:
-        @BridgeAbi\Pointer: arg_cdata
-        @BridgeAbi\Pointer: arg_length
+        @BridgeAbi\Pointer: arg_cdata arg_length
         return: @BridgeAbi\NativeValue
     d_730e3523181d4ad3eca3:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_x
+        @BridgeAbi\Pointer: arg_evt arg_x
         return: @BridgeAbi\NativeValue
     d_733c0419d6344c29f180:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_list
+        @BridgeAbi\Pointer: arg_doc arg_name arg_list
         return: @BridgeAbi\NativeValue
     d_76aa990b319bbeeea38c:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_namespace
-        @BridgeAbi\Pointer: arg_type
-        _Bool: arg_bubble
-        _Bool: arg_cancelable
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_prev_ns
-        @BridgeAbi\Pointer: arg_prev_name
+        @BridgeAbi\Pointer: arg_evt arg_namespace arg_type
+        _Bool: arg_bubble arg_cancelable
+        @BridgeAbi\Pointer: arg_node arg_prev_ns arg_prev_name
         return: @BridgeAbi\NativeValue
     d_79e5718d5407dcff84b2:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_phase
+        @BridgeAbi\Pointer: arg_evt arg_phase
         return: @BridgeAbi\NativeValue
     d_7a230e9883ba639cd404:
-        @BridgeAbi\Pointer: arg_element
-        @BridgeAbi\Pointer: arg_namespace
-        @BridgeAbi\Pointer: arg_qname
-        @BridgeAbi\Pointer: arg_value
+        @BridgeAbi\Pointer: arg_element arg_namespace arg_qname arg_value
         return: @BridgeAbi\NativeValue
     d_7b70cc9350a3b501b21b:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_detail
+        @BridgeAbi\Pointer: arg_evt arg_detail
         return: @BridgeAbi\NativeValue
     d_7b9883bdff85c9e83d84:
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_node arg_result
         return: @BridgeAbi\NativeValue
     d_7d29cb99a878da0732e0:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_name
+        @BridgeAbi\Pointer: arg_evt arg_name
         return: @BridgeAbi\NativeValue
     d_7f40be326238156cc825:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_button
+        @BridgeAbi\Pointer: arg_evt arg_button
         return: @BridgeAbi\NativeValue
     d_8075acee188f8d30241e:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_ret
+        @BridgeAbi\Pointer: arg_evt arg_ret
         return: @BridgeAbi\NativeValue
     d_81c48a91b17caec6a0f5:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_tag_name
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_doc arg_tag_name arg_result
         return: @BridgeAbi\NativeValue
     d_81cd602bc4a21d0dc4d1:
         @BridgeAbi\Pointer: arg_node
         return: @BridgeAbi\NativeValue
     d_833cc8bd5075c80186d6:
-        @BridgeAbi\Pointer: arg_et
-        @BridgeAbi\Pointer: arg_namespace
-        @BridgeAbi\Pointer: arg_type
-        @BridgeAbi\Pointer: arg_listener
+        @BridgeAbi\Pointer: arg_et arg_namespace arg_type arg_listener
         _Bool: arg_capture
         return: @BridgeAbi\NativeValue
     d_866005ba0bbfe27c9d38:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_custom
+        @BridgeAbi\Pointer: arg_evt arg_custom
         return: @BridgeAbi\NativeValue
     d_86fede52f02a352ecd41:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_namespace
-        @BridgeAbi\Pointer: arg_qname
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_doc arg_namespace arg_qname arg_result
         return: @BridgeAbi\NativeValue
     d_88009afadeadf692f4ce:
-        @BridgeAbi\Pointer: arg_element
-        @BridgeAbi\Pointer: arg_id
+        @BridgeAbi\Pointer: arg_element arg_id
         return: @BridgeAbi\NativeValue
     d_8ae2b57dd4a8b3846d5e:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_location
+        @BridgeAbi\Pointer: arg_evt arg_location
         return: @BridgeAbi\NativeValue
     d_8bd56a72fcb8ff49039c:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_target
+        @BridgeAbi\Pointer: arg_evt arg_target
         return: @BridgeAbi\NativeValue
     d_913d68d9bdd336b841f9:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_title
+        @BridgeAbi\Pointer: arg_doc arg_title
         return: @BridgeAbi\NativeValue
     d_916b53d4e7f1538a70a3:
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_new_child
-        @BridgeAbi\Pointer: arg_old_child
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_node arg_new_child arg_old_child arg_result
         return: @BridgeAbi\NativeValue
     d_94692d622f3a3e4869c1:
-        @BridgeAbi\Pointer: arg_element
-        @BridgeAbi\Pointer: arg_title
+        @BridgeAbi\Pointer: arg_element arg_title
         return: @BridgeAbi\NativeValue
     d_95a5404b6658701e1277:
-        @BridgeAbi\Pointer: arg_element
-        @BridgeAbi\Pointer: arg_namespace
-        @BridgeAbi\Pointer: arg_localname
+        @BridgeAbi\Pointer: arg_element arg_namespace arg_localname
         _Bool: arg_is_id
         return: @BridgeAbi\NativeValue
     d_975e5a450c9d5975d406:
         @BridgeAbi\NativeValue: arg_operation
-        @BridgeAbi\Pointer: arg_key
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_src
-        @BridgeAbi\Pointer: arg_dst
+        @BridgeAbi\Pointer: arg_key arg_data arg_src arg_dst
     d_978286aa8f5154b9c39c:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_text
+        @BridgeAbi\Pointer: arg_doc arg_text
         return: @BridgeAbi\NativeValue
     d_9804b2425ef336d8b4aa:
-        @BridgeAbi\Pointer: arg_text
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_text arg_result
         return: @BridgeAbi\NativeValue
     d_9ae509dd2005023ba7e2:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_cookie
+        @BridgeAbi\Pointer: arg_doc arg_cookie
         return: @BridgeAbi\NativeValue
     d_9dcd38b347940c963ae2:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_referrer
+        @BridgeAbi\Pointer: arg_doc arg_referrer
         return: @BridgeAbi\NativeValue
     d_9f0c16768124c4359d4f:
-        @BridgeAbi\Pointer: arg_element
-        @BridgeAbi\Pointer: arg_id_attr
+        @BridgeAbi\Pointer: arg_element arg_id_attr
         _Bool: arg_is_id
         return: @BridgeAbi\NativeValue
     d_9f748ed69d8bc68a2d2b:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_namespace
-        @BridgeAbi\Pointer: arg_localname
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_doc arg_namespace arg_localname arg_result
         return: @BridgeAbi\NativeValue
     d_a0182561ef9e731b41c7:
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_new_child
-        @BridgeAbi\Pointer: arg_ref_child
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_node arg_new_child arg_ref_child arg_result
         return: @BridgeAbi\NativeValue
     d_a1a4ba4ccba95bb3034b:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_evt arg_data
         return: @BridgeAbi\NativeValue
     d_a226578da26839a8cba5:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_current
+        @BridgeAbi\Pointer: arg_evt arg_current
         return: @BridgeAbi\NativeValue
     d_a693838c70746e7e1263:
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_other
-        @BridgeAbi\Pointer: arg_contains
+        @BridgeAbi\Pointer: arg_node arg_other arg_contains
         return: @BridgeAbi\NativeValue
     d_ab14477a0f031884aae7:
         @BridgeAbi\Pointer: arg_evt
@@ -554,144 +367,94 @@ C99SignatureData_netsurf_extra_libdom:
         @BridgeAbi\Pointer: arg_doc
         return: @BridgeAbi\NativeValue
     d_b62f6d7e2a308fdccb4d:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_col
+        @BridgeAbi\Pointer: arg_doc arg_col
         return: @BridgeAbi\NativeValue
     d_b649f814967242a58ced:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_namespace
-        @BridgeAbi\Pointer: arg_qname
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_doc arg_node arg_namespace arg_qname arg_result
         return: @BridgeAbi\NativeValue
     d_b6a7c05fcb9b6098b0b0:
-        @BridgeAbi\Pointer: arg_element
-        @BridgeAbi\Pointer: arg_dir
+        @BridgeAbi\Pointer: arg_element arg_dir
         return: @BridgeAbi\NativeValue
     d_b95fde8fb4ad100350c2:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_body
+        @BridgeAbi\Pointer: arg_doc arg_body
         return: @BridgeAbi\NativeValue
     d_b998fd7f0b5b1aaab89a:
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_other
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_node arg_other arg_result
         return: @BridgeAbi\NativeValue
     d_be6479d0f06ce89d136a:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_y
+        @BridgeAbi\Pointer: arg_evt arg_y
         return: @BridgeAbi\NativeValue
     d_be7af0180cb21a093218:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_node
+        @BridgeAbi\Pointer: arg_ctx arg_node
         return: @BridgeAbi\NativeValue
     d_c0561e3155b2e3c1b8a5:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_evt arg_result
         return: @BridgeAbi\NativeValue
     d_c0f8f6322c3d6e169482:
-        @BridgeAbi\Pointer: arg_element
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_element arg_name arg_result
         return: @BridgeAbi\NativeValue
     d_c1e37ad9378e457cac32:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_d
+        @BridgeAbi\Pointer: arg_evt arg_d
         return: @BridgeAbi\NativeValue
     d_c5459e1795a204a5a685:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_type
-        _Bool: arg_bubble
-        _Bool: arg_cancelable
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_prev_ns
-        @BridgeAbi\Pointer: arg_prev_name
+        @BridgeAbi\Pointer: arg_evt arg_type
+        _Bool: arg_bubble arg_cancelable
+        @BridgeAbi\Pointer: arg_node arg_prev_ns arg_prev_name
         return: @BridgeAbi\NativeValue
     d_c6f5a69ca326d221855b:
-        @BridgeAbi\Pointer: arg_element
-        @BridgeAbi\Pointer: arg_name
+        @BridgeAbi\Pointer: arg_element arg_name
         return: @BridgeAbi\NativeValue
     d_c75cb4cfcc63423124dd:
-        @BridgeAbi\Pointer: arg_element
-        @BridgeAbi\Pointer: arg_namespace
-        @BridgeAbi\Pointer: arg_localname
+        @BridgeAbi\Pointer: arg_element arg_namespace arg_localname
         return: @BridgeAbi\NativeValue
     d_cc5c272cbe549432d32d:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_bubbles
+        @BridgeAbi\Pointer: arg_evt arg_bubbles
         return: @BridgeAbi\NativeValue
     d_cd64399ad80978f0fe28:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_doc arg_data arg_result
         return: @BridgeAbi\NativeValue
     d_ce148595c3a0567517b6:
-        @BridgeAbi\Pointer: arg_ti
-        @BridgeAbi\Pointer: arg_namespace
-        @BridgeAbi\Pointer: arg_name
+        @BridgeAbi\Pointer: arg_ti arg_namespace arg_name
         @BridgeAbi\NativeValue: arg_method
         @BridgeAbi\Pointer: arg_ret
         return: @BridgeAbi\NativeValue
     d_ce9cf5179ae502399d03:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_type
+        @BridgeAbi\Pointer: arg_evt arg_type
         return: @BridgeAbi\NativeValue
     d_d090b310713649e7c9ed:
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_prefix
+        @BridgeAbi\Pointer: arg_node arg_prefix
         return: @BridgeAbi\NativeValue
     d_d2e05c3c44d8ae96f12f:
-        @BridgeAbi\Pointer: arg_element
-        @BridgeAbi\Pointer: arg_namespace
-        @BridgeAbi\Pointer: arg_localname
-        @BridgeAbi\Pointer: arg_value
+        @BridgeAbi\Pointer: arg_element arg_namespace arg_localname arg_value
         return: @BridgeAbi\NativeValue
     d_d884f8b399535179db76:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_namespace
-        @BridgeAbi\Pointer: arg_type
-        _Bool: arg_bubble
-        _Bool: arg_cancelable
+        @BridgeAbi\Pointer: arg_evt arg_namespace arg_type
+        _Bool: arg_bubble arg_cancelable
         @BridgeAbi\Pointer: arg_detail
         return: @BridgeAbi\NativeValue
     d_d90a4622976db99f5df2:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_type
-        _Bool: arg_bubble
-        _Bool: arg_cancelable
+        @BridgeAbi\Pointer: arg_evt arg_type
+        _Bool: arg_bubble arg_cancelable
         @BridgeAbi\Pointer: arg_view
-        i32: arg_detail
-        i32: arg_screen_x
-        i32: arg_screen_y
-        i32: arg_client_x
-        i32: arg_client_y
-        _Bool: arg_ctrl
-        _Bool: arg_alt
-        _Bool: arg_shift
-        _Bool: arg_meta
+        i32: arg_detail arg_screen_x arg_screen_y arg_client_x arg_client_y
+        _Bool: arg_ctrl arg_alt arg_shift arg_meta
         ushort: arg_button
         @BridgeAbi\Pointer: arg_et
         return: @BridgeAbi\NativeValue
     d_d9b85c597a152f0579d0:
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_key
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_node arg_key arg_data
         @BridgeAbi\Callback: arg_handler
         @BridgeAbi\Pointer: arg_result
         return: @BridgeAbi\NativeValue
     d_da598f76b304c9fcf269:
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_content
+        @BridgeAbi\Pointer: arg_node arg_content
         return: @BridgeAbi\NativeValue
     d_dec340edd082779e9500:
-        @BridgeAbi\Pointer: arg_et
-        @BridgeAbi\Pointer: arg_type
-        @BridgeAbi\Pointer: arg_listener
+        @BridgeAbi\Pointer: arg_et arg_type arg_listener
         _Bool: arg_capture
         return: @BridgeAbi\NativeValue
     d_dee3ea7963bb5b593997:
-        @BridgeAbi\Pointer: arg_attr
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_attr arg_result
         return: @BridgeAbi\NativeValue
     d_e11114cc252f7f623813:
         @BridgeAbi\Pointer: arg_list
@@ -699,14 +462,9 @@ C99SignatureData_netsurf_extra_libdom:
         @BridgeAbi\Pointer: arg_node
         return: @BridgeAbi\NativeValue
     d_e46babafd888df02d05e:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_type
-        _Bool: arg_bubble
-        _Bool: arg_cancelable
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_prev_value
-        @BridgeAbi\Pointer: arg_new_value
-        @BridgeAbi\Pointer: arg_attr_name
+        @BridgeAbi\Pointer: arg_evt arg_type
+        _Bool: arg_bubble arg_cancelable
+        @BridgeAbi\Pointer: arg_node arg_prev_value arg_new_value arg_attr_name
         @BridgeAbi\NativeValue: arg_change
         return: @BridgeAbi\NativeValue
     d_eab68a30117466c242bd:
@@ -714,68 +472,46 @@ C99SignatureData_netsurf_extra_libdom:
         _Bool: arg_strict
         return: @BridgeAbi\NativeValue
     d_eb51271fb12fc760f66c:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_doc arg_name arg_result
         return: @BridgeAbi\NativeValue
     d_eec3e05ea80838d8f21b:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_tagname
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_doc arg_tagname arg_result
         return: @BridgeAbi\NativeValue
     d_eed58f3dde550535e87c:
-        @BridgeAbi\Pointer: arg_et
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_success
+        @BridgeAbi\Pointer: arg_et arg_evt arg_success
         return: @BridgeAbi\NativeValue
     d_ef5f2dd4fd7cce056231:
-        @BridgeAbi\Pointer: arg_text
-        @BridgeAbi\Pointer: arg_content
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_text arg_content arg_result
         return: @BridgeAbi\NativeValue
     d_efd62e3d32383151b1e3:
         @BridgeAbi\Pointer: arg_doc
         @BridgeAbi\NativeValue: arg_quirks
         return: @BridgeAbi\NativeValue
     d_f1146aa1322a3ef5f376:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_z
+        @BridgeAbi\Pointer: arg_evt arg_z
         return: @BridgeAbi\NativeValue
     d_f6c05020b6c6e82ff577:
-        @BridgeAbi\Pointer: arg_opt_group
-        @BridgeAbi\Pointer: arg_form
+        @BridgeAbi\Pointer: arg_opt_group arg_form
         return: @BridgeAbi\NativeValue
     d_f9a41389d165f8222a09:
-        @BridgeAbi\Pointer: arg_doc
-        @BridgeAbi\Pointer: arg_target
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_doc arg_target arg_data arg_result
         return: @BridgeAbi\NativeValue
     d_f9aea6bdc8840a0fa4d1:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_timestamp
+        @BridgeAbi\Pointer: arg_evt arg_timestamp
         return: @BridgeAbi\NativeValue
     d_fccf569f304ff6680693:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_type
-        _Bool: arg_bubble
-        _Bool: arg_cancelable
+        @BridgeAbi\Pointer: arg_evt arg_type
+        _Bool: arg_bubble arg_cancelable
         @BridgeAbi\Pointer: arg_view
         i32: arg_detail
         return: @BridgeAbi\NativeValue
     d_fe0d771d671f5a8e4a2e:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_namespace_name
-        @BridgeAbi\Pointer: arg_type
-        _Bool: arg_bubble
-        _Bool: arg_cancelable
-        @BridgeAbi\Pointer: arg_view
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_evt arg_namespace_name arg_type
+        _Bool: arg_bubble arg_cancelable
+        @BridgeAbi\Pointer: arg_view arg_data
         return: @BridgeAbi\NativeValue
     d_fe509eaa18f61edec3c9:
-        @BridgeAbi\Pointer: arg_evt
-        @BridgeAbi\Pointer: arg_m
-        @BridgeAbi\Pointer: arg_state
+        @BridgeAbi\Pointer: arg_evt arg_m arg_state
         return: @BridgeAbi\NativeValue
 
 C99Signatures_netsurf_extra_libdom:

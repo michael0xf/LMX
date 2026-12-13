@@ -10,33 +10,24 @@ C99SignatureData_control_extra_coremqtt:
     d_5cdb2e11825ce8be5fa1:
         @BridgeAbi\Pointer: arg_pContext
         u32: arg_handle
-        @BridgeAbi\Pointer: arg_pSerializedMqttVec
-        @BridgeAbi\Pointer: arg_pSerializedMqttVecLen
+        @BridgeAbi\Pointer: arg_pSerializedMqttVec arg_pSerializedMqttVecLen
         return: _Bool
     d_9c8f253323d1eeafca43:
-        @BridgeAbi\Pointer: arg_pNetworkContext
-        @BridgeAbi\Pointer: arg_pIoVec
+        @BridgeAbi\Pointer: arg_pNetworkContext arg_pIoVec
         size_t: arg_ioVecCount
         return: i32
     d_aa87000102d03b3f8a93:
         @BridgeAbi\Pointer: arg_pContext
         u32: arg_handle
     d_ae0d2e83482b3bd211c0:
-        @BridgeAbi\Pointer: arg_pNetworkContext
-        @BridgeAbi\Pointer: arg_pBuffer
+        @BridgeAbi\Pointer: arg_pNetworkContext arg_pBuffer
         size_t: arg_bytesToSend
         return: i32
     d_bb9032faa49b07ff3a01:
-        @BridgeAbi\Pointer: arg_pContext
-        @BridgeAbi\Pointer: arg_pPacketInfo
-        @BridgeAbi\Pointer: arg_pDeserializedInfo
-        @BridgeAbi\Pointer: arg_pReasonCode
-        @BridgeAbi\Pointer: arg_pSendPropsBuffer
-        @BridgeAbi\Pointer: arg_pGetPropsBuffer
+        @BridgeAbi\Pointer: arg_pContext arg_pPacketInfo arg_pDeserializedInfo arg_pReasonCode arg_pSendPropsBuffer arg_pGetPropsBuffer
         return: _Bool
     d_c38f2a8a73bd802e8d21:
-        @BridgeAbi\Pointer: arg_pNetworkContext
-        @BridgeAbi\Pointer: arg_pBuffer
+        @BridgeAbi\Pointer: arg_pNetworkContext arg_pBuffer
         size_t: arg_bytesToRecv
         return: i32
     d_ca3b4d78b0d9028ab282:

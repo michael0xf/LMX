@@ -16,8 +16,9 @@ PcmMessageRoundtrip:
         Standard\assert(audio\modem\quiet_encoder_send(encoder "LMX" 3) = 3)
         audio\modem\quiet_encoder_close(encoder)
         [1024]float: samples
-        int: blocks := 0
-        int: emitting := 1
+        int:
+            blocks := 0
+            emitting := 1
         while: emitting
             ssize_t: count := audio\modem\quiet_encoder_emit(encoder @samples[0] 1024)
             blocks := blocks + 1

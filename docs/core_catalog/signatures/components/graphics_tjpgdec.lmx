@@ -3,14 +3,11 @@
 
 C99SignatureData_graphics_tjpgdec:
     d_b1ce0ba0375bb4ab17cf:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
         size_t: arg_arg3
         return: size_t
     d_ca9f8a008723c9b588f2:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2 arg_arg3
         return: int
 
 C99Signatures_graphics_tjpgdec:

@@ -71,7 +71,7 @@ LMX places permit ownership with two owners; Go and C# use two independent semap
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 113 | 11 |
+| LMX | 127 | 11 |
 | Go | 238 | 7 |
 | C# | 196 | 6 |
 

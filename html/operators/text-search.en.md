@@ -10,8 +10,8 @@ Group: `text\search`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L8958) | Additional APR services: encoding, containers, XML and data access. |
-| libdivsufsort | [Help](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2) · [Example](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9025) | Suffix-array construction and search expose exact index arrays for byte strings. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9027) | Additional APR services: encoding, containers, XML and data access. |
+| libdivsufsort | [Help](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2) · [Example](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9100) | Suffix-array construction and search expose exact index arrays for byte strings. |
 
 ## Contents
 
@@ -28,13 +28,13 @@ Repeated searches can reuse a precompiled pattern. APR stores the prepared repre
 | --- | --- |
 | `p`, `s`, `case_sensitive` | An APR memory pool, string pattern and case-sensitivity flag. The prepared pattern lives in the supplied pool. |
 
-- [`text\search\strmatch_precompile`](../../docs/core_catalog/bindings/text.lm2#L9002)
+- [`text\search\strmatch_precompile`](../../docs/core_catalog/bindings/text.lm2#L9077)
 
   Precompile a pattern for matching using the Boyer-Moore-Horspool algorithm
 
   **Result:** a pointer to the compiled pattern, or NULL if compilation fails
 
-  **Call shape [`apr_strmatch_precompile`](../../docs/core_catalog/bindings/text.lm2#L9002):**
+  **Call shape [`apr_strmatch_precompile`](../../docs/core_catalog/bindings/text.lm2#L9077):**
 
   ```lm2
   text\search\apr_util\strmatch_precompile(input_p input_s input_case_sensitive)
@@ -54,7 +54,7 @@ Repeated searches can reuse a precompiled pattern. APR stores the prepared repre
 
   **C implementation:** [apr_strmatch.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fstrmatch%2Fapr_strmatch.c&lang=en#line-82)
 
-  Source: [apr_strmatch.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=en#line-67) · [LMX adapter: text.lm2:8991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8991) · [apr_strmatch.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=en#line-74) · [LMX adapter: text.lm2:8991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8991)
+  Source: [apr_strmatch.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=en#line-67) · [LMX adapter: text.lm2:9066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9066) · [apr_strmatch.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=en#line-74) · [LMX adapter: text.lm2:9066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9066)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3e7359a2f60634b1).
 
@@ -69,14 +69,14 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
 | --- | --- |
 | `T`, `Tsize`, `SA`, `SAsize`, `left`, `P`, `Psize`, `c` | Source text/suffix array with sizes, pattern P/length or a single character c. Left receives the matching range’s start in the index. |
 
-- [`text\search\strmatch`](../../docs/core_catalog/bindings/text.lm2#L9018)
+- [`text\search\strmatch`](../../docs/core_catalog/bindings/text.lm2#L9093)
 
   Search for a precompiled pattern within a string
 
   **Result:** A pointer to the first instance of the pattern in s, or
   NULL if not found
 
-  **Call shape [`apr_strmatch`](../../docs/core_catalog/bindings/text.lm2#L9018):**
+  **Call shape [`apr_strmatch`](../../docs/core_catalog/bindings/text.lm2#L9093):**
 
   ```lm2
   text\search\apr_util\strmatch(input_pattern input_s input_slen)
@@ -94,19 +94,19 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
-  Source: [apr_strmatch.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=en#line-53) · [LMX adapter: text.lm2:9007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9007) · [apr_strmatch.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=en#line-61) · [LMX adapter: text.lm2:9007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9007)
+  Source: [apr_strmatch.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=en#line-53) · [LMX adapter: text.lm2:9082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9082) · [apr_strmatch.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=en#line-61) · [LMX adapter: text.lm2:9082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9082)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_43bcca599d1a80e1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`text\search\sa_search`](../../docs/core_catalog/bindings/text.lm2#L9303)
+- [`text\search\sa_search`](../../docs/core_catalog/bindings/text.lm2#L9376)
 
   Search for the pattern P in the string T.
 
   **Result:** The count of matches if no error occurred, -1 otherwise.
 
-  **Call shape [`sa_search`](../../docs/core_catalog/bindings/text.lm2#L9303):**
+  **Call shape [`sa_search`](../../docs/core_catalog/bindings/text.lm2#L9376):**
 
   ```lm2
   text\search\libdivsufsort\sa_search(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
@@ -114,19 +114,19 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
 
   **C implementation:** [utils.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-259)
 
-  Source: [utils.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-257) · [divsufsort.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-143) · [LMX adapter: text.lm2:9283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9283)
+  Source: [utils.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-257) · [divsufsort.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-143) · [LMX adapter: text.lm2:9356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9356)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_c8c7c525f1a33517).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
-- [`text\search\sa_search64`](../../docs/core_catalog/bindings/text.lm2#L9255)
+- [`text\search\sa_search64`](../../docs/core_catalog/bindings/text.lm2#L9328)
 
   Search for the pattern P in the string T.
 
   **Result:** The count of matches if no error occurred, -1 otherwise.
 
-  **Call shape [`sa_search64`](../../docs/core_catalog/bindings/text.lm2#L9255):**
+  **Call shape [`sa_search64`](../../docs/core_catalog/bindings/text.lm2#L9328):**
 
   ```lm2
   text\search\libdivsufsort\sa_search64(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
@@ -134,19 +134,19 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
 
   **C implementation:** [utils.c:259 (sa_search)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-259)
 
-  Source: [divsufsort64.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-143) · [LMX adapter: text.lm2:9235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9235) · [divsufsort64.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-156) · [LMX adapter: text.lm2:9235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9235)
+  Source: [divsufsort64.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-143) · [LMX adapter: text.lm2:9308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9308) · [divsufsort64.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-156) · [LMX adapter: text.lm2:9308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9308)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_83779f30125c1d5e).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
-- [`text\search\sa_simplesearch`](../../docs/core_catalog/bindings/text.lm2#L9278)
+- [`text\search\sa_simplesearch`](../../docs/core_catalog/bindings/text.lm2#L9351)
 
   Search for the character c in the string T.
 
   **Result:** The count of matches if no error occurred, -1 otherwise.
 
-  **Call shape [`sa_simplesearch`](../../docs/core_catalog/bindings/text.lm2#L9278):**
+  **Call shape [`sa_simplesearch`](../../docs/core_catalog/bindings/text.lm2#L9351):**
 
   ```lm2
   text\search\libdivsufsort\sa_simplesearch(input_T input_Tsize input_SA input_SAsize input_c input_left)
@@ -154,19 +154,19 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
 
   **C implementation:** [utils.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-329)
 
-  Source: [utils.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-327) · [divsufsort.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-161) · [LMX adapter: text.lm2:9260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9260)
+  Source: [utils.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-327) · [divsufsort.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-161) · [LMX adapter: text.lm2:9333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9333)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_c2391992e9bd7f39).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
-- [`text\search\sa_simplesearch64`](../../docs/core_catalog/bindings/text.lm2#L9230)
+- [`text\search\sa_simplesearch64`](../../docs/core_catalog/bindings/text.lm2#L9303)
 
   Search for the character c in the string T.
 
   **Result:** The count of matches if no error occurred, -1 otherwise.
 
-  **Call shape [`sa_simplesearch64`](../../docs/core_catalog/bindings/text.lm2#L9230):**
+  **Call shape [`sa_simplesearch64`](../../docs/core_catalog/bindings/text.lm2#L9303):**
 
   ```lm2
   text\search\libdivsufsort\sa_simplesearch64(input_T input_Tsize input_SA input_SAsize input_c input_left)
@@ -174,7 +174,7 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
 
   **C implementation:** [utils.c:329 (sa_simplesearch)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-329)
 
-  Source: [divsufsort64.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-161) · [LMX adapter: text.lm2:9212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9212) · [divsufsort64.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-173) · [LMX adapter: text.lm2:9212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9212)
+  Source: [divsufsort64.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-161) · [LMX adapter: text.lm2:9285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9285) · [divsufsort64.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-173) · [LMX adapter: text.lm2:9285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9285)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_f6362690546d82d9).
 
@@ -201,7 +201,7 @@ CountOccurrences:
 
 The count is 2. The matches start at offsets 1 and 3 in the original word and overlap by one letter.
 
-[`sa_search`](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_c8c7c525f1a33517) · [Reference inputs](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2#L80) · [Call check](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2#L105)
+[`sa_search`](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_c8c7c525f1a33517) · [Reference inputs](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2#L92) · [Call check](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2#L119)
 
 **Practical examples**
 
@@ -216,13 +216,13 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 | --- | --- |
 | `T`, `n`, `U`, `SA`, `A`, `idx`, `verbose` | Source T, output U and work index SA/A. N gives the length; idx stores the primary BWT position needed for inversion. |
 
-- [`text\search\bw_transform`](../../docs/core_catalog/bindings/text.lm2#L9187)
+- [`text\search\bw_transform`](../../docs/core_catalog/bindings/text.lm2#L9261)
 
   Constructs the burrows-wheeler transformed string of a given string and suffix array.
 
   **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-  **Call shape [`bw_transform`](../../docs/core_catalog/bindings/text.lm2#L9187):**
+  **Call shape [`bw_transform`](../../docs/core_catalog/bindings/text.lm2#L9261):**
 
   ```lm2
   text\search\libdivsufsort\bw_transform(input_T input_U input_SA input_n input_idx)
@@ -237,19 +237,19 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **C implementation:** [utils.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-53)
 
-  Source: [utils.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-51) · [divsufsort.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-101) · [LMX adapter: text.lm2:9172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9172)
+  Source: [utils.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-51) · [divsufsort.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-101) · [LMX adapter: text.lm2:9246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9246)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_af48fd6d7626511a).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
-- [`text\search\bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L9129)
+- [`text\search\bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L9204)
 
   Constructs the burrows-wheeler transformed string of a given string and suffix array.
 
   **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-  **Call shape [`bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L9129):**
+  **Call shape [`bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L9204):**
 
   ```lm2
   text\search\libdivsufsort\bw_transform64(input_T input_U input_SA input_n input_idx)
@@ -257,19 +257,19 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **C implementation:** [utils.c:53 (bw_transform)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-53)
 
-  Source: [divsufsort64.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-101) · [LMX adapter: text.lm2:9114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9114) · [divsufsort64.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-112) · [LMX adapter: text.lm2:9114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9114)
+  Source: [divsufsort64.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-101) · [LMX adapter: text.lm2:9189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9189) · [divsufsort64.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-112) · [LMX adapter: text.lm2:9189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9189)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_2957d5a498a53626).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
-- [`text\search\divbwt`](../../docs/core_catalog/bindings/text.lm2#L9167)
+- [`text\search\divbwt`](../../docs/core_catalog/bindings/text.lm2#L9241)
 
   Constructs the burrows-wheeler transformed string of a given string.
 
   **Result:** The primary index if no error occurred, -1 or -2 otherwise.
 
-  **Call shape [`divbwt`](../../docs/core_catalog/bindings/text.lm2#L9167):**
+  **Call shape [`divbwt`](../../docs/core_catalog/bindings/text.lm2#L9241):**
 
   ```lm2
   text\search\libdivsufsort\divbwt(input_T input_U input_A input_n)
@@ -277,19 +277,19 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **C implementation:** [divsufsort.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-361)
 
-  Source: [divsufsort.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-80) · [LMX adapter: text.lm2:9154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9154) · [divsufsort.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-90) · [LMX adapter: text.lm2:9154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9154)
+  Source: [divsufsort.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-80) · [LMX adapter: text.lm2:9228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9228) · [divsufsort.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-90) · [LMX adapter: text.lm2:9228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9228)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_1a7b6b762be13f3c).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
-- [`text\search\divbwt64`](../../docs/core_catalog/bindings/text.lm2#L9109)
+- [`text\search\divbwt64`](../../docs/core_catalog/bindings/text.lm2#L9184)
 
   Constructs the burrows-wheeler transformed string of a given string.
 
   **Result:** The primary index if no error occurred, -1 or -2 otherwise.
 
-  **Call shape [`divbwt64`](../../docs/core_catalog/bindings/text.lm2#L9109):**
+  **Call shape [`divbwt64`](../../docs/core_catalog/bindings/text.lm2#L9184):**
 
   ```lm2
   text\search\libdivsufsort\divbwt64(input_T input_U input_A input_n)
@@ -297,19 +297,19 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **C implementation:** [divsufsort.c:361 (divbwt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-361)
 
-  Source: [divsufsort64.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-80) · [LMX adapter: text.lm2:9096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9096) · [divsufsort64.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-90) · [LMX adapter: text.lm2:9096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9096)
+  Source: [divsufsort64.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-80) · [LMX adapter: text.lm2:9171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9171) · [divsufsort64.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-90) · [LMX adapter: text.lm2:9171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9171)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_9648ae06163225a7).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
-- [`text\search\divsufsort`](../../docs/core_catalog/bindings/text.lm2#L9091)
+- [`text\search\divsufsort`](../../docs/core_catalog/bindings/text.lm2#L9166)
 
   Constructs the suffix array of a given string.
 
   **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-  **Call shape [`divsufsort`](../../docs/core_catalog/bindings/text.lm2#L9091):**
+  **Call shape [`divsufsort`](../../docs/core_catalog/bindings/text.lm2#L9166):**
 
   ```lm2
   text\search\libdivsufsort\divsufsort(input_T input_SA input_n)
@@ -324,7 +324,7 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **C implementation:** [divsufsort.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-332)
 
-  Source: [divsufsort.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-329) · [divsufsort.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-69) · [LMX adapter: text.lm2:9080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9080)
+  Source: [divsufsort.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-329) · [divsufsort.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-69) · [LMX adapter: text.lm2:9155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9155)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_f6d85bd795f8a2c5).
 
@@ -343,8 +343,9 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
       return: int
       run:
           []char: sourceText := "banana\0"
-          [6]int32_t: expected := [5, 3, 1, 0, 4, 2]
-          [6]int32_t: suffixes
+          [6]int32_t:
+              expected := [5, 3, 1, 0, 4, 2]
+              suffixes
           int32_t: first := -1
           Standard\assert(text\search\divsufsort((cast: (const: @text\search\libdivsufsort\sauchar_t) @sourceText[0]), @suffixes[0], 6) = 0)
           Standard\assert(text\search\sufcheck((cast: (const: @text\search\libdivsufsort\sauchar_t) @sourceText[0]), @suffixes[0], 6, 0) = 0)
@@ -359,13 +360,13 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_divsufsort_search.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_divsufsort_search.lm3&lang=en&ref=main#line-1)
 
-- [`text\search\divsufsort64`](../../docs/core_catalog/bindings/text.lm2#L9075)
+- [`text\search\divsufsort64`](../../docs/core_catalog/bindings/text.lm2#L9150)
 
   Constructs the suffix array of a given string.
 
   **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-  **Call shape [`divsufsort64`](../../docs/core_catalog/bindings/text.lm2#L9075):**
+  **Call shape [`divsufsort64`](../../docs/core_catalog/bindings/text.lm2#L9150):**
 
   ```lm2
   text\search\libdivsufsort\divsufsort64(input_T input_SA input_n)
@@ -373,19 +374,19 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **C implementation:** [divsufsort.c:332 (divsufsort)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-332)
 
-  Source: [divsufsort64.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-69) · [LMX adapter: text.lm2:9064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9064) · [divsufsort64.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-78) · [LMX adapter: text.lm2:9064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9064)
+  Source: [divsufsort64.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-69) · [LMX adapter: text.lm2:9139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9139) · [divsufsort64.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-78) · [LMX adapter: text.lm2:9139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9139)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_f5d2f2b48925b702).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
-- [`text\search\divsufsort64_version`](../../docs/core_catalog/bindings/text.lm2#L9314)
+- [`text\search\divsufsort64_version`](../../docs/core_catalog/bindings/text.lm2#L9387)
 
   Returns the version of the divsufsort library.
 
   **Result:** The version number string.
 
-  **Call shape [`divsufsort64_version`](../../docs/core_catalog/bindings/text.lm2#L9314):**
+  **Call shape [`divsufsort64_version`](../../docs/core_catalog/bindings/text.lm2#L9387):**
 
   ```lm2
   text\search\libdivsufsort\divsufsort64_version()
@@ -393,19 +394,19 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **C implementation:** [divsufsort.c:396 (divsufsort_version)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-396)
 
-  Source: [divsufsort64.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-92) · [LMX adapter: text.lm2:9307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9307) · [divsufsort64.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-98) · [LMX adapter: text.lm2:9307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9307)
+  Source: [divsufsort64.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-92) · [LMX adapter: text.lm2:9380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9380) · [divsufsort64.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-98) · [LMX adapter: text.lm2:9380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9380)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_0866815a9cada866).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
-- [`text\search\divsufsort_version`](../../docs/core_catalog/bindings/text.lm2#L9321)
+- [`text\search\divsufsort_version`](../../docs/core_catalog/bindings/text.lm2#L9394)
 
   Returns the version of the divsufsort library.
 
   **Result:** The version number string.
 
-  **Call shape [`divsufsort_version`](../../docs/core_catalog/bindings/text.lm2#L9321):**
+  **Call shape [`divsufsort_version`](../../docs/core_catalog/bindings/text.lm2#L9394):**
 
   ```lm2
   text\search\libdivsufsort\divsufsort_version()
@@ -425,19 +426,19 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **C implementation:** [divsufsort.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-396)
 
-  Source: [divsufsort.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-92) · [LMX adapter: text.lm2:9307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9307) · [divsufsort.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-98) · [LMX adapter: text.lm2:9307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9307)
+  Source: [divsufsort.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-92) · [LMX adapter: text.lm2:9380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9380) · [divsufsort.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-98) · [LMX adapter: text.lm2:9380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9380)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_9125061f60b06864).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
-- [`text\search\inverse_bw_transform`](../../docs/core_catalog/bindings/text.lm2#L9207)
+- [`text\search\inverse_bw_transform`](../../docs/core_catalog/bindings/text.lm2#L9280)
 
   Inverse BW-transforms a given BWTed string.
 
   **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-  **Call shape [`inverse_bw_transform`](../../docs/core_catalog/bindings/text.lm2#L9207):**
+  **Call shape [`inverse_bw_transform`](../../docs/core_catalog/bindings/text.lm2#L9280):**
 
   ```lm2
   text\search\libdivsufsort\inverse_bw_transform(input_T input_U input_A input_n input_idx)
@@ -452,19 +453,19 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **C implementation:** [utils.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-112)
 
-  Source: [utils.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-110) · [divsufsort.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-116) · [LMX adapter: text.lm2:9192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9192)
+  Source: [utils.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-110) · [divsufsort.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-116) · [LMX adapter: text.lm2:9266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9266)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_4738d10ac93df67e).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
-- [`text\search\inverse_bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L9149)
+- [`text\search\inverse_bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L9223)
 
   Inverse BW-transforms a given BWTed string.
 
   **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
-  **Call shape [`inverse_bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L9149):**
+  **Call shape [`inverse_bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L9223):**
 
   ```lm2
   text\search\libdivsufsort\inverse_bw_transform64(input_T input_U input_A input_n input_idx)
@@ -472,19 +473,19 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **C implementation:** [utils.c:112 (inverse_bw_transform)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-112)
 
-  Source: [divsufsort64.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-116) · [LMX adapter: text.lm2:9134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9134) · [divsufsort64.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-127) · [LMX adapter: text.lm2:9134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9134)
+  Source: [divsufsort64.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-116) · [LMX adapter: text.lm2:9209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9209) · [divsufsort64.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-127) · [LMX adapter: text.lm2:9209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9209)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_4f695560a8afe151).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
-- [`text\search\sufcheck`](../../docs/core_catalog/bindings/text.lm2#L9059)
+- [`text\search\sufcheck`](../../docs/core_catalog/bindings/text.lm2#L9134)
 
   Checks the correctness of a given suffix array.
 
   **Result:** 0 if no error occurred.
 
-  **Call shape [`sufcheck`](../../docs/core_catalog/bindings/text.lm2#L9059):**
+  **Call shape [`sufcheck`](../../docs/core_catalog/bindings/text.lm2#L9134):**
 
   ```lm2
   text\search\libdivsufsort\sufcheck(input_T input_SA input_n input_verbose)
@@ -499,19 +500,19 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **C implementation:** [utils.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-161)
 
-  Source: [utils.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-159) · [divsufsort.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-131) · [LMX adapter: text.lm2:9046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9046)
+  Source: [utils.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-159) · [divsufsort.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-131) · [LMX adapter: text.lm2:9121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9121)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_7ac751ca212a143e).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
-- [`text\search\sufcheck64`](../../docs/core_catalog/bindings/text.lm2#L9041)
+- [`text\search\sufcheck64`](../../docs/core_catalog/bindings/text.lm2#L9116)
 
   Checks the correctness of a given suffix array.
 
   **Result:** 0 if no error occurred.
 
-  **Call shape [`sufcheck64`](../../docs/core_catalog/bindings/text.lm2#L9041):**
+  **Call shape [`sufcheck64`](../../docs/core_catalog/bindings/text.lm2#L9116):**
 
   ```lm2
   text\search\libdivsufsort\sufcheck64(input_T input_SA input_n input_verbose)
@@ -519,7 +520,7 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   **C implementation:** [utils.c:161 (sufcheck)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-161)
 
-  Source: [divsufsort64.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-131) · [LMX adapter: text.lm2:9028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9028) · [divsufsort64.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-141) · [LMX adapter: text.lm2:9028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9028)
+  Source: [divsufsort64.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-131) · [LMX adapter: text.lm2:9103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9103) · [divsufsort64.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-141) · [LMX adapter: text.lm2:9103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9103)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_4307fdc3ed19ce63).
 

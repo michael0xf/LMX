@@ -1,47 +1,54 @@
 C99Help_graphics_gifdec:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "graphics:gifdec"
-    []char: revision "2026-12-06"
-    []char: adapterFile "image.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/graphics_gifdec.lmx"
-    []char: methodGuide "help/graphics_gifdec.md#method-capi_f3edcc8f2606fd75"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "graphics:gifdec"
+        revision := "2026-12-06"
+        adapterFile := "image.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/graphics_gifdec.lmx"
+        methodGuide := "help/graphics_gifdec.md#method-capi_f3edcc8f2606fd75"
     Brief:
-        []char: title "GIF background colors"
-        []char: summary "Decode GIF frames and compose RGB canvases using a live GIF decoder and its active palette."
-        []char: operation "Recognize the palette background color [10, 20, 30]."
-        []char: nativeSymbol "gd_is_bgcolor"
-        []char: cDeclaration "int gd_is_bgcolor ( gd_GIF * gif , uint8_t color [ 3 ] )"
-        []char: nativeResult "int"
-        []char: resultModel "int"
-        []char: adapterResult "int"
-        []char: version "1dcbae193635"
-        []char: license "Public-domain dedication in upstream README"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "GIF background colors"
+            summary := "Decode GIF frames and compose RGB canvases using a live GIF decoder and its active palette."
+            operation := "Recognize the palette background color [10, 20, 30]."
+            nativeSymbol := "gd_is_bgcolor"
+            cDeclaration := "int gd_is_bgcolor ( gd_GIF * gif , uint8_t color [ 3 ] )"
+            nativeResult := "int"
+            resultModel := "int"
+            adapterResult := "int"
+            version := "1dcbae193635"
+            license := "Public-domain dedication in upstream README"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "Фоновые цвета GIF"
-            []char: summary "Декодирование кадров GIF и композиция RGB-изображений с использованием действующего декодера и его текущей палитры."
-            []char: operation "Распознавание фонового цвета палитры [10, 20, 30]."
+            []char:
+                title := "Фоновые цвета GIF"
+                summary := "Декодирование кадров GIF и композиция RGB-изображений с использованием действующего декодера и его текущей палитры."
+                operation := "Распознавание фонового цвета палитры [10, 20, 30]."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-        []char: condition00 "Keep the decoder and active palette alive; do not substitute a color from a different palette."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+            condition00 := "Keep the decoder and active palette alive; do not substitute a color from a different palette."
     ---
     Fixture:
-        []char: entry "capi_f3edcc8f2606fd75"
-        []char: adapter "image\\gd_is_bgcolor"
-        []char: call "image\\gd_is_bgcolor"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_f3edcc8f2606fd75"
+            adapter := "image\\gd_is_bgcolor"
+            call := "image\\gd_is_bgcolor"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "gif"
-            []char: meaning "Live gd_GIF whose active palette entry at bgindex contains RGB bytes [10,20,30]."
+            []char:
+                name := "gif"
+                meaning := "Live gd_GIF whose active palette entry at bgindex contains RGB bytes [10,20,30]."
         argument01:
-            []char: name "color"
-            []char: meaning "Three readable uint8_t bytes [10,20,30]."
+            []char:
+                name := "color"
+                meaning := "Three readable uint8_t bytes [10,20,30]."
     ---
     Examples:
         usage:
@@ -52,43 +59,48 @@ C99Help_graphics_gifdec:
                 return: image\gd_is_bgcolor(gif color)
     ---
     Tests:
-        []char: file "graphics_gifdec.help.lm2"
-        []char: entry "C99Help_graphics_gifdec\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_graphics_gifdec\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "Recognize the palette background color [10, 20, 30]."
+        []char:
+            file := "graphics_gifdec.help.lm2"
+            entry := "C99Help_graphics_gifdec\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_graphics_gifdec\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "Recognize the palette background color [10, 20, 30]."
         behavior:
             @image\gifdec\gd_GIF: gif
             @[]uint8_t: color
             return: int
             check:
-                @image\gifdec\gd_GIF: input00_00 gif
-                @[]uint8_t: input00_01 color
-                int: actual00 C99Help_graphics_gifdec\Examples\usage\run(input00_00 input00_01)
+                @image\gifdec\gd_GIF: input00_00 := gif
+                @[]uint8_t: input00_01 := color
+                int: actual00 := C99Help_graphics_gifdec\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/gifdec/gifdec.c"
-            int: line 513
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "The function compares exactly three bytes against the active palette entry selected by bgindex."
-            []char: sha256 "6627c43704c48766c3a01d8b0fdaccd6fd187361247955646186c3c6257b9cfc"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/gifdec/gifdec.c"
+            int: line := 513
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "The function compares exactly three bytes against the active palette entry selected by bgindex."
+                sha256 := "6627c43704c48766c3a01d8b0fdaccd6fd187361247955646186c3c6257b9cfc"
         upstream000:
-            []char: url "https://codeload.github.com/lecram/gifdec/tar.gz/1dcbae19363597314f6623010cc80abad4e47f7c"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://codeload.github.com/lecram/gifdec/tar.gz/1dcbae19363597314f6623010cc80abad4e47f7c"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char: url "https://github.com/lecram/gifdec"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/lecram/gifdec"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/gifdec/gifdec.c"
-            int: line 513
-            []char: kind "c_source"
-            []char: symbol "gd_is_bgcolor"
-            []char: sha256 "6627c43704c48766c3a01d8b0fdaccd6fd187361247955646186c3c6257b9cfc"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-513"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-513"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/gifdec/gifdec.c"
+            int: line := 513
+            []char:
+                kind := "c_source"
+                symbol := "gd_is_bgcolor"
+                sha256 := "6627c43704c48766c3a01d8b0fdaccd6fd187361247955646186c3c6257b9cfc"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-513"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-513"

@@ -12,25 +12,24 @@
 
 ```lmx
 observer:
-    int: value
-    int: last := 0
-    int: total := 0
-    @: first := @remember
-    @: second := @accumulate
+    int:
+        last := 0
+        total := 0
     return: int
-    remember:
-        node\int\last := value
-    accumulate:
-        node\int\total += value
-    notify:
-        first(value)
-        second(value)
+    events:
+        int: value
+        @: first := @remember, second := @accumulate
+        remember:
+            last := value
+        accumulate:
+            total += value
+        notify:
+            first(value)
+            second(value)
     demo:
-        node\int\last := 0
-        node\int\total := 0
-        notify(3)
-        notify(8)
-        return: node\int\total
+        events\notify(3)
+        events\notify(8)
+        return: total
 ```
 
 ## 2. Python
@@ -354,14 +353,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 232 | 383 | 20 | 1.00× |
-| Python | 425 | 588 | 28 | 1.83× |
-| Java | 565 | 884 | 39 | 2.44× |
-| C++ | 469 | 655 | 35 | 2.02× |
-| C# | 552 | 924 | 47 | 2.38× |
-| TypeScript | 543 | 752 | 37 | 2.34× |
-| Go | 468 | 593 | 32 | 2.02× |
-| Rust | 662 | 902 | 44 | 2.85× |
+| LMX | 216 | 396 | 19 | 1.00× |
+| Python | 425 | 588 | 28 | 1.97× |
+| Java | 565 | 884 | 39 | 2.62× |
+| C++ | 469 | 655 | 35 | 2.17× |
+| C# | 552 | 924 | 47 | 2.56× |
+| TypeScript | 543 | 752 | 37 | 2.51× |
+| Go | 468 | 593 | 32 | 2.17× |
+| Rust | 662 | 902 | 44 | 3.06× |
 
 ## Источники
 

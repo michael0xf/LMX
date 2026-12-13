@@ -1,53 +1,61 @@
 C99Help_graphics_libspng:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "graphics:libspng"
-    []char: revision "2026-12-06"
-    []char: adapterFile "image.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/graphics_libspng.lmx"
-    []char: methodGuide "help/graphics_libspng.md#method-capi_990f3d70ee3bd816"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "graphics:libspng"
+        revision := "2026-12-06"
+        adapterFile := "image.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/graphics_libspng.lmx"
+        methodGuide := "help/graphics_libspng.md#method-capi_990f3d70ee3bd816"
     Brief:
-        []char: title "PNG decoded buffer sizing"
-        []char: summary "Decode and encode PNG data with explicit contexts and checked output sizes."
-        []char: operation "Request the RGBA8 byte count of a valid 1 by 1 PNG: the buffer requires 4 bytes."
-        []char: nativeSymbol "spng_decoded_image_size"
-        []char: cDeclaration "SPNG_API int spng_decoded_image_size ( spng_ctx * ctx , int fmt , size_t * len )"
-        []char: nativeResult "int"
-        []char: resultModel "int"
-        []char: adapterResult "int"
-        []char: version "v0.7.4"
-        []char: license "BSD-2-Clause"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "PNG decoded buffer sizing"
+            summary := "Decode and encode PNG data with explicit contexts and checked output sizes."
+            operation := "Request the RGBA8 byte count of a valid 1 by 1 PNG: the buffer requires 4 bytes."
+            nativeSymbol := "spng_decoded_image_size"
+            cDeclaration := "SPNG_API int spng_decoded_image_size ( spng_ctx * ctx , int fmt , size_t * len )"
+            nativeResult := "int"
+            resultModel := "int"
+            adapterResult := "int"
+            version := "v0.7.4"
+            license := "BSD-2-Clause"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "Размер буфера декодированного PNG"
-            []char: summary "Декодирование и кодирование PNG с явными контекстами и проверкой выходных размеров."
-            []char: operation "Определение размера RGBA8 для корректного PNG 1 × 1: требуется 4 байта."
+            []char:
+                title := "Размер буфера декодированного PNG"
+                summary := "Декодирование и кодирование PNG с явными контекстами и проверкой выходных размеров."
+                operation := "Определение размера RGBA8 для корректного PNG 1 × 1: требуется 4 байта."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-        []char: condition00 "Keep the borrowed PNG input bytes alive until the context is freed."
-        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
-        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+            condition00 := "Keep the borrowed PNG input bytes alive until the context is freed."
+            observations := "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+            observationScope := "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
     ---
     Fixture:
-        []char: entry "capi_990f3d70ee3bd816"
-        []char: adapter "image\\spng_decoded_image_size"
-        []char: call "image\\spng_decoded_image_size"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_990f3d70ee3bd816"
+            adapter := "image\\spng_decoded_image_size"
+            call := "image\\spng_decoded_image_size"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "ctx"
-            []char: meaning "Live decoding spng_ctx supplied with a complete valid 1x1 PNG fixture via spng_set_png_buffer."
+            []char:
+                name := "ctx"
+                meaning := "Live decoding spng_ctx supplied with a complete valid 1x1 PNG fixture via spng_set_png_buffer."
         argument01:
-            []char: name "fmt"
-            []char: meaning "SPNG_FMT_RGBA8 in the retained header."
-            []char: valueNotation "1"
+            []char:
+                name := "fmt"
+                meaning := "SPNG_FMT_RGBA8 in the retained header."
+                valueNotation := "1"
         argument02:
-            []char: name "len"
-            []char: meaning "Writable native size_t initialized to a sentinel."
+            []char:
+                name := "len"
+                meaning := "Writable native size_t initialized to a sentinel."
     ---
     Contracts:
         ObserveDecodedBytes :: (@image\libspng\spng_ctx: input0; int: input1; @size_t: input2; int: nativeResult; return: size_t)
@@ -62,17 +70,19 @@ C99Help_graphics_libspng:
                 return: image\spng_decoded_image_size(ctx fmt len)
     ---
     Tests:
-        []char: file "graphics_libspng.help.lm2"
-        []char: entry "C99Help_graphics_libspng\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_graphics_libspng\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "Request the RGBA8 byte count of a valid 1 by 1 PNG: the buffer requires 4 bytes."
+        []char:
+            file := "graphics_libspng.help.lm2"
+            entry := "C99Help_graphics_libspng\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_graphics_libspng\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "Request the RGBA8 byte count of a valid 1 by 1 PNG: the buffer requires 4 bytes."
         observationDecodedBytes:
-            []char: argument "observeDecodedBytes"
-            []char: meaning "Read the size_t written through len after the successful return."
-            []char: resultType "size_t"
-            []char: expected "4"
+            []char:
+                argument := "observeDecodedBytes"
+                meaning := "Read the size_t written through len after the successful return."
+                resultType := "size_t"
+                expected := "4"
         behavior:
             @image\libspng\spng_ctx: ctx
             int: fmt
@@ -81,52 +91,59 @@ C99Help_graphics_libspng:
             return: int
             check:
                 throws: copy(@observeDecodedBytes\throws)
-                @C99Help_graphics_libspng\Contracts\ObserveDecodedBytes: savedDecodedBytes observeDecodedBytes
-                @image\libspng\spng_ctx: input00_00 ctx
-                int: input00_01 fmt
-                @size_t: input00_02 len
-                int: actual00 C99Help_graphics_libspng\Examples\usage\run(input00_00 input00_01 input00_02)
+                @C99Help_graphics_libspng\Contracts\ObserveDecodedBytes: savedDecodedBytes := observeDecodedBytes
+                @image\libspng\spng_ctx: input00_00 := ctx
+                int: input00_01 := fmt
+                @size_t: input00_02 := len
+                int: actual00 := C99Help_graphics_libspng\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (0)
                     return: 0
-                size_t: observed0DecodedBytes savedDecodedBytes(input00_00 input00_01 input00_02 actual00)
+                size_t: observed0DecodedBytes := savedDecodedBytes(input00_00 input00_01 input00_02 actual00)
                 if: observed0DecodedBytes != (4)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
-            int: line 170
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "SPNG_FMT_RGBA8 is 1."
-            []char: sha256 "3f398e878a94c49ba8735ba1b410a904a3667ffdf6924f82d6cf5bee61a87cb6"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/libspng/spng/spng.h"
+            int: line := 170
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "SPNG_FMT_RGBA8 is 1."
+                sha256 := "3f398e878a94c49ba8735ba1b410a904a3667ffdf6924f82d6cf5bee61a87cb6"
         local001:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/libspng/spng/spng.c"
-            int: line 698
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "calculate_image_size derives row and total sizes from dimensions and format."
-            []char: sha256 "59243c1ca05956f124c7debef763b707378b52e4dbfeaf17e6192917dd8c8dc2"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/libspng/spng/spng.c"
+            int: line := 698
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "calculate_image_size derives row and total sizes from dimensions and format."
+                sha256 := "59243c1ca05956f124c7debef763b707378b52e4dbfeaf17e6192917dd8c8dc2"
         local002:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/libspng/spng/spng.c"
-            int: line 5360
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "The API reads the header, validates format and writes the calculated image size."
-            []char: sha256 "59243c1ca05956f124c7debef763b707378b52e4dbfeaf17e6192917dd8c8dc2"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/libspng/spng/spng.c"
+            int: line := 5360
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "The API reads the header, validates format and writes the calculated image size."
+                sha256 := "59243c1ca05956f124c7debef763b707378b52e4dbfeaf17e6192917dd8c8dc2"
         upstream000:
-            []char: url "https://codeload.github.com/randy408/libspng/tar.gz/fb768002d4288590083a476af628e51c3f1d47cd"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://codeload.github.com/randy408/libspng/tar.gz/fb768002d4288590083a476af628e51c3f1d47cd"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char: url "https://github.com/randy408/libspng"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/randy408/libspng"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream002:
-            []char: url "https://github.com/randy408/libspng/releases/tag/v0.7.4"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/randy408/libspng/releases/tag/v0.7.4"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/libspng/spng/spng.c"
-            int: line 5360
-            []char: kind "c_source"
-            []char: symbol "spng_decoded_image_size"
-            []char: sha256 "59243c1ca05956f124c7debef763b707378b52e4dbfeaf17e6192917dd8c8dc2"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5360"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5360"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/libspng/spng/spng.c"
+            int: line := 5360
+            []char:
+                kind := "c_source"
+                symbol := "spng_decoded_image_size"
+                sha256 := "59243c1ca05956f124c7debef763b707378b52e4dbfeaf17e6192917dd8c8dc2"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5360"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5360"

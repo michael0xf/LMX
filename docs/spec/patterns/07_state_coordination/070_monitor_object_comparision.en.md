@@ -14,8 +14,7 @@ Integer overflow, durability, and transfers involving multiple accounts are outs
 
 ```lmx
 AccountMessage:
-    int: amount
-    int: balance := 10
+    int: amount balance := 10
     return: int
     withdraw:
         if: amount < 0 || read() < amount
@@ -73,7 +72,7 @@ A sequential turn makes it possible to express an owner invariant without a user
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 143 | 11 |
+| LMX | 149 | 10 |
 | Java | 184 | 8 |
 | Rust | 299 | 11 |
 

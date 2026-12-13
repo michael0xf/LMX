@@ -1,0 +1,40 @@
+TopoProcedural:
+    @: graph
+    return: @FxMaybe
+    run:
+        throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) ReceiverIndex FxRecordArity
+        int: n := length(graph)
+        @:
+            degree := AlgorithmArray\make([]int, n, (0 record))
+            order := FxSeqAllocate\make([]int n)
+        int: i := 0, j := 0
+        @: row
+        while: i < n
+            row := graph[i]
+            j := 0
+            while: j < length(row)
+                degree[row[j]] += 1
+                j += 1
+            i += 1
+        int: tail := 0
+        i := 0
+        while: i < n
+            if: degree[i] = 0
+                order[tail] := i
+                tail += 1
+            i += 1
+        int: head := 0
+        while: head < tail
+            row := graph[order[head]]
+            head += 1
+            j := 0
+            while: j < length(row)
+                int: vertex := row[j]
+                degree[vertex] -= 1
+                if: degree[vertex] = 0
+                    order[tail] := vertex
+                    tail += 1
+                j += 1
+        if: tail != n
+            return: none()
+        return: some(order)

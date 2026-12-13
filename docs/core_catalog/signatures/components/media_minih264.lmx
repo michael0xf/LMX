@@ -4,9 +4,7 @@
 C99SignatureData_media_minih264:
     d_02674f88938642c7fbc0:
         @BridgeAbi\Pointer: arg_p
-        int: arg_s
-        int: arg_avail
-        int: arg_qp
+        int: arg_s arg_avail arg_qp
         return: int
     d_047dae6579fd74031463:
         @BridgeAbi\Pointer: arg_dat
@@ -14,20 +12,16 @@ C99SignatureData_media_minih264:
         @BridgeAbi\Pointer: arg_thr
         return: int
     d_055f9250684d6f753014:
-        @BridgeAbi\Pointer: arg_pSrc
-        @BridgeAbi\Pointer: arg_pred
-        @BridgeAbi\Pointer: arg_out
+        @BridgeAbi\Pointer: arg_pSrc arg_pred arg_out
         int: arg_out_stride
     d_08322f57b1b90f919634:
-        @BridgeAbi\Pointer: arg_d
-        @BridgeAbi\Pointer: arg_s
+        @BridgeAbi\Pointer: arg_d arg_s
         int: arg_n
         return: int
     d_097a845a420b5c7957ce:
         @BridgeAbi\Pointer: arg_ref
         int: arg_stride
-        @BridgeAbi\NativeValue: arg_mv
-        @BridgeAbi\NativeValue: arg_wh
+        @BridgeAbi\NativeValue: arg_mv arg_wh
         @BridgeAbi\Pointer: arg_dst
     d_09baf7f59b47336255f0:
         @BridgeAbi\Pointer: arg_bs
@@ -36,21 +30,15 @@ C99SignatureData_media_minih264:
         @BridgeAbi\Pointer: arg_bs
         unsigned: arg_val
     d_0c0827048955608d23ff:
-        @BridgeAbi\NativeValue: arg_a
-        @BridgeAbi\NativeValue: arg_b
+        @BridgeAbi\NativeValue: arg_a arg_b
         return: int
     d_0e05df2b3b8cbaef8371:
-        u32: arg_numer
-        u32: arg_denum
+        u32: arg_numer arg_denum
         return: u32
     d_0ed9a5b208008dc03f94:
-        @BridgeAbi\Pointer: arg_q
-        @BridgeAbi\Pointer: arg_deq
-        @BridgeAbi\Pointer: arg_qdat
+        @BridgeAbi\Pointer: arg_q arg_deq arg_qdat
     d_0f99a319e611ddde7df9:
-        @BridgeAbi\Pointer: arg_enc
-        @BridgeAbi\Pointer: arg_left
-        @BridgeAbi\Pointer: arg_top
+        @BridgeAbi\Pointer: arg_enc arg_left arg_top
         int: arg_avail
     d_11899e8ed9644c0f2144:
         @BridgeAbi\Pointer: arg_a
@@ -71,41 +59,29 @@ C99SignatureData_media_minih264:
         @BridgeAbi\Pointer: arg_src
         int: arg_src_stride
     d_171906807fb827a3f398:
-        @BridgeAbi\Pointer: arg_pnt
-        @BridgeAbi\Pointer: arg_range
-        @BridgeAbi\Pointer: arg_mv_limit
+        @BridgeAbi\Pointer: arg_pnt arg_range arg_mv_limit
         int: arg_mby
     d_189526a44b187c881ba1:
-        @BridgeAbi\NativeValue: arg_mv
-        @BridgeAbi\NativeValue: arg_mv_pred
+        @BridgeAbi\NativeValue: arg_mv arg_mv_pred
         int: arg_qp
         return: int
     d_19b70bd21d2fc4f08775:
         @BridgeAbi\Pointer: arg_pix
-        int: arg_stride
-        int: arg_alpha
-        int: arg_beta
-        @BridgeAbi\Pointer: arg_pthr
-        @BridgeAbi\Pointer: arg_pstr
+        int: arg_stride arg_alpha arg_beta
+        @BridgeAbi\Pointer: arg_pthr arg_pstr
     d_1d13e367c731ec20f18b:
         @BridgeAbi\Pointer: arg_enc
         int: arg_profile_idc
     d_1f5bc2fadbf5cc7c1c7b:
         @BridgeAbi\Pointer: arg_pix
         i32: arg_stride
-        int: arg_a
-        int: arg_b
-        @BridgeAbi\Pointer: arg_thr
-        @BridgeAbi\Pointer: arg_str
+        int: arg_a arg_b
+        @BridgeAbi\Pointer: arg_thr arg_str
     d_23880f5fdb9660f16cd4:
-        @BridgeAbi\Pointer: arg_src
-        @BridgeAbi\Pointer: arg_dst
-        int: arg_w
-        int: arg_h
+        @BridgeAbi\Pointer: arg_src arg_dst
+        int: arg_w arg_h
     d_274763029859429d3a9c:
-        unsigned: arg_val1
-        unsigned: arg_val2
-        unsigned: arg_val3
+        unsigned: arg_val1 arg_val2 arg_val3
         return: unsigned
     d_2759e1635704bbfb4b19:
         @BridgeAbi\Pointer: arg_enc
@@ -114,22 +90,16 @@ C99SignatureData_media_minih264:
         @BridgeAbi\Pointer: arg_src
         int: arg_src_stride
         @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\NativeValue: arg_wh
-        @BridgeAbi\NativeValue: arg_dxdy
+        @BridgeAbi\NativeValue: arg_wh arg_dxdy
     d_2a1ec3a4e3d423ecb4d2:
-        @BridgeAbi\NativeValue: arg_a
-        @BridgeAbi\NativeValue: arg_b
-        @BridgeAbi\NativeValue: arg_c
+        @BridgeAbi\NativeValue: arg_a arg_b arg_c
         return: @BridgeAbi\NativeValue
     d_2c0dbcbf1c9059f0d737:
         @BridgeAbi\Pointer: arg_enc
-        @BridgeAbi\NativeValue: arg_xy
-        @BridgeAbi\NativeValue: arg_wh
+        @BridgeAbi\NativeValue: arg_xy arg_wh
         return: @BridgeAbi\NativeValue
     d_2c335d6d0747d8f477d0:
-        @BridgeAbi\Pointer: arg_par
-        @BridgeAbi\Pointer: arg_sizeof_persist
-        @BridgeAbi\Pointer: arg_sizeof_scratch
+        @BridgeAbi\Pointer: arg_par arg_sizeof_persist arg_sizeof_scratch
         int: arg_inp_buf_flag
         return: int
     d_2f153a405e7daeebbaf0:
@@ -140,93 +110,58 @@ C99SignatureData_media_minih264:
         @BridgeAbi\Pointer: arg_enc
         return: @BridgeAbi\Pointer
     d_33704644773143a3716b:
-        @BridgeAbi\Pointer: arg_src0
-        @BridgeAbi\Pointer: arg_src1
-        @BridgeAbi\Pointer: arg_dst
+        @BridgeAbi\Pointer: arg_src0 arg_src1 arg_dst
         @BridgeAbi\NativeValue: arg_wh
     d_3880c48c0a288b18f214:
-        @BridgeAbi\Pointer: arg_enc
-        @BridgeAbi\Pointer: arg_opt
-        int: arg_long_term_idx_use
-        int: arg_is_refers_to_long_term
-        int: arg_long_term_idx_update
-        int: arg_frame_type
-        int: arg_pps_id
-        int: arg_enc_type
+        @BridgeAbi\Pointer: arg_enc arg_opt
+        int: arg_long_term_idx_use arg_is_refers_to_long_term arg_long_term_idx_update arg_frame_type arg_pps_id arg_enc_type
         return: int
     d_3dd8fe1eb0fd938d63c5:
         @BridgeAbi\Pointer: arg_enc
     d_411464cb15fc88b4fb6b:
-        @BridgeAbi\NativeArray: arg_sad
-        @BridgeAbi\NativeArray: arg_mode
+        @BridgeAbi\NativeArray: arg_sad arg_mode
     d_41982bb1ecfccd4bd90a:
         @BridgeAbi\Pointer: arg_enc
         int: arg_enc_type
     d_46c44ea1bd73937413fc:
-        @BridgeAbi\Pointer: arg_left
-        @BridgeAbi\Pointer: arg_top
+        @BridgeAbi\Pointer: arg_left arg_top
         return: @BridgeAbi\NativeValue
     d_496464e90a1c030959a1:
-        @BridgeAbi\Pointer: arg_left
-        @BridgeAbi\Pointer: arg_top
+        @BridgeAbi\Pointer: arg_left arg_top
         int: arg_log_side
         return: u32
     d_4c7497eee3027a5b08cb:
-        @BridgeAbi\Pointer: arg_enc
-        @BridgeAbi\Pointer: arg_par
-        @BridgeAbi\Pointer: arg_p
+        @BridgeAbi\Pointer: arg_enc arg_par arg_p
         return: int
     d_4f000e8475c113e64b75:
-        int: arg_srcw
-        int: arg_srch
-        int: arg_dstw
-        int: arg_dsth
-        int: arg_is_chroma
+        int: arg_srcw arg_srch arg_dstw arg_dsth arg_is_chroma
         @BridgeAbi\Pointer: arg_arg_src
         int: arg_src_stride
         @BridgeAbi\Pointer: arg_arg_dst
         int: arg_dst_stride
     d_518aa19e2619dad16fbd:
         @BridgeAbi\Pointer: arg_out
-        int: arg_wo
-        int: arg_ho
+        int: arg_wo arg_ho
         @BridgeAbi\Pointer: arg_src
-        int: arg_wi
-        int: arg_hi
-        int: arg_wo_Crop
-        int: arg_ho_Crop
-        int: arg_wi_Crop
-        int: arg_hi_Crop
+        int: arg_wi arg_hi arg_wo_Crop arg_ho_Crop arg_wi_Crop arg_hi_Crop
     d_52a15f683328a7f117c4:
-        u32: arg_r0
-        u32: arg_r1
-        u32: arg_r2
-        u32: arg_r3
-        u32: arg_x0
-        u32: arg_x1
-        u32: arg_x2
-        u32: arg_x3
+        u32: arg_r0 arg_r1 arg_r2 arg_r3 arg_x0 arg_x1 arg_x2 arg_x3
         return: int
     d_54e0665295d4b1d88190:
         @BridgeAbi\Pointer: arg_enc
         int: arg_nal_hdr
     d_569d773e5f2093baa45a:
         @BridgeAbi\Pointer: arg_enc
-        int: arg_enc_type
-        int: arg_base_mode
+        int: arg_enc_type arg_base_mode
     d_56fd015928b3909fe47d:
-        @BridgeAbi\Pointer: arg_enc
-        @BridgeAbi\Pointer: arg_ref
-        @BridgeAbi\Pointer: arg_b
+        @BridgeAbi\Pointer: arg_enc arg_ref arg_b
         int: arg_rowbytes
-        @BridgeAbi\Pointer: arg_mv
-        @BridgeAbi\Pointer: arg_range
+        @BridgeAbi\Pointer: arg_mv arg_range
         int: arg_qp
         @BridgeAbi\NativeValue: arg_mv_pred
         int: arg_min_sad
         @BridgeAbi\NativeValue: arg_wh
-        @BridgeAbi\Pointer: arg_scratch
-        @BridgeAbi\Pointer: arg_ppbest
+        @BridgeAbi\Pointer: arg_scratch arg_ppbest
         int: arg_store_bytes
         return: int
     d_57a8f1f45065a4bc19c3:
@@ -234,25 +169,20 @@ C99SignatureData_media_minih264:
         return: unsigned
     d_5edc9e67beee279dc43f:
         @BridgeAbi\Pointer: arg_df
-        int: arg_mb_type
-        int: arg_mbx
+        int: arg_mb_type arg_mbx
         @BridgeAbi\Pointer: arg_strength
         int: arg_IntraBLFlag
     d_602659146ced1252010b:
-        u32: arg_n
-        u32: arg_d
+        u32: arg_n arg_d
         return: u32
     d_604173c3c3599dc1b865:
-        @BridgeAbi\Pointer: arg_inp
-        @BridgeAbi\Pointer: arg_pred
+        @BridgeAbi\Pointer: arg_inp arg_pred
         u32: arg_inp_stride
         @BridgeAbi\Pointer: arg_out
     d_60961114c3f51d636673:
         @BridgeAbi\Pointer: arg_arg
     d_60d46e89a89a3bd8025c:
-        @BridgeAbi\Pointer: arg_predict
-        @BridgeAbi\Pointer: arg_left
-        @BridgeAbi\Pointer: arg_top
+        @BridgeAbi\Pointer: arg_predict arg_left arg_top
         int: arg_mode
     d_613696217009c976ea2f:
         @BridgeAbi\Pointer: arg_pix
@@ -260,64 +190,45 @@ C99SignatureData_media_minih264:
         @BridgeAbi\Pointer: arg_par
     d_614202c434000ef072f8:
         @BridgeAbi\Pointer: arg_enc
-        int: arg_x
-        int: arg_y
-        int: arg_w
-        int: arg_h
+        int: arg_x arg_y arg_w arg_h
         @BridgeAbi\NativeValue: arg_mv
     d_62ce9202231d88e28c1d:
         @BridgeAbi\Pointer: arg_pic
-        int: arg_w
-        int: arg_h
-        int: arg_guard
+        int: arg_w arg_h arg_guard
     d_650267d4f6c9fb1f6774:
-        @BridgeAbi\Pointer: arg_q
-        @BridgeAbi\Pointer: arg_deq
-        @BridgeAbi\Pointer: arg_qdat
+        @BridgeAbi\Pointer: arg_q arg_deq arg_qdat
         return: int
     d_654dae8b3205ffe4d179:
         @BridgeAbi\Pointer: arg_enc
         @BridgeAbi\NativeValue: arg_mv
         return: @BridgeAbi\NativeValue
     d_6689e4a1db5ceed52a43:
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_src1
+        @BridgeAbi\Pointer: arg_dst arg_src1
         int: arg_src1_stride
     d_67afd8b1aa67383cc102:
-        @BridgeAbi\Pointer: arg_enc
-        @BridgeAbi\Pointer: arg_opt
+        @BridgeAbi\Pointer: arg_enc arg_opt
         int: arg_inp_buf_flag
         return: int
     d_6b0f94a57adac605ca70:
         @BridgeAbi\Pointer: arg_enc
-        int: arg_is_intra
-        int: arg_is_refers_to_long_term
+        int: arg_is_intra arg_is_refers_to_long_term
         return: int
     d_74c71084be1b0ba3237a:
-        @BridgeAbi\NativeValue: arg_p0
-        @BridgeAbi\NativeValue: arg_p1
+        @BridgeAbi\NativeValue: arg_p0 arg_p1
         return: int
     d_7523481f36e4d010abf9:
         @BridgeAbi\Pointer: arg_pix
-        int: arg_stride
-        int: arg_alpha
-        int: arg_beta
+        int: arg_stride arg_alpha arg_beta
     d_75cea96828971a4187a2:
-        int: arg_round
-        int: arg_q
+        int: arg_round arg_q
         return: u16
     d_762ef76cae0edb970f82:
         @BridgeAbi\Pointer: arg_dfmv
-        int: arg_x
-        int: arg_y
-        int: arg_w
-        int: arg_h
+        int: arg_x arg_y arg_w arg_h
         @BridgeAbi\NativeValue: arg_mv
     d_7652de2fb28d45bd4c6a:
-        @BridgeAbi\Pointer: arg_q
-        @BridgeAbi\Pointer: arg_qval
-        int: arg_dequant
-        int: arg_n
+        @BridgeAbi\Pointer: arg_q arg_qval
+        int: arg_dequant arg_n
     d_7b1393d8401c3c309bfe:
         @BridgeAbi\Pointer: arg_p
         return: @BridgeAbi\NativeValue
@@ -326,24 +237,16 @@ C99SignatureData_media_minih264:
         return: int
     d_7fc976d2819675a202bb:
         @BridgeAbi\Pointer: arg_bs
-        unsigned: arg_n
-        unsigned: arg_val
+        unsigned: arg_n arg_val
     d_80119d335e0d585210b9:
         @BridgeAbi\Pointer: arg_pix
-        int: arg_stride
-        int: arg_alpha
-        int: arg_beta
-        int: arg_thr
-        int: arg_strength
+        int: arg_stride arg_alpha arg_beta arg_thr arg_strength
     d_814deb38a4df3e05536e:
-        @BridgeAbi\Pointer: arg_inp
-        @BridgeAbi\Pointer: arg_pred
-        int: arg_inp_stride
-        int: arg_mode
+        @BridgeAbi\Pointer: arg_inp arg_pred
+        int: arg_inp_stride arg_mode
         @BridgeAbi\Pointer: arg_q
     d_8247b160162fdebc88a7:
-        @BridgeAbi\Pointer: arg_dst
-        @BridgeAbi\Pointer: arg_src
+        @BridgeAbi\Pointer: arg_dst arg_src
         int: arg_src_stride
     d_838f7e35140d1c91a3b6:
         @BridgeAbi\Pointer: arg_s
@@ -354,19 +257,16 @@ C99SignatureData_media_minih264:
         int: arg_d_stride
         @BridgeAbi\Pointer: arg_s
     d_8b69dd87b6c8907eb320:
-        @BridgeAbi\Pointer: arg_opt
-        @BridgeAbi\Pointer: arg_in
+        @BridgeAbi\Pointer: arg_opt arg_in
         return: int
     d_8f3bfdd9da068b97d71e:
         int: arg_x
         return: u8
     d_90955b836ba898bce1d2:
-        @BridgeAbi\Pointer: arg_enc
-        @BridgeAbi\Pointer: arg_mv
+        @BridgeAbi\Pointer: arg_enc arg_mv
         return: int
     d_90d68e4499cc4c73eb14:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_range
+        @BridgeAbi\Pointer: arg_p arg_range
     d_916ba5606bdaf862e174:
         @BridgeAbi\Pointer: arg_enc
         int: arg_pps_id
@@ -375,8 +275,7 @@ C99SignatureData_media_minih264:
         int: arg_s
         return: int
     d_9aa4cf81e9b66c6af46f:
-        u32: arg_x
-        u32: arg_y
+        u32: arg_x arg_y
         return: u32
     d_9c8ec22a3a4db9b4d352:
         @BridgeAbi\NativeArray: arg_CPUInfo
@@ -388,35 +287,27 @@ C99SignatureData_media_minih264:
         @BridgeAbi\Pointer: arg_d
         int: arg_d_stride
         @BridgeAbi\Pointer: arg_s
-        int: arg_s_stride
-        int: arg_w
-        int: arg_h
+        int: arg_s_stride arg_w arg_h
     d_9f1256f5d78ac4d9188d:
         @BridgeAbi\Pointer: arg_pix
-        int: arg_stride
-        int: arg_alpha
-        int: arg_beta
+        int: arg_stride arg_alpha arg_beta
         @BridgeAbi\Pointer: arg_threshold
         u32: arg_strength
     d_9f4498bc2be76c8df98c:
-        @BridgeAbi\NativeValue: arg_a
-        @BridgeAbi\NativeValue: arg_b
+        @BridgeAbi\NativeValue: arg_a arg_b
         return: @BridgeAbi\NativeValue
     d_a31c25c7c1939e40a92d:
         @BridgeAbi\Pointer: arg_out
         int: arg_out_stride
-        @BridgeAbi\Pointer: arg_pred
-        @BridgeAbi\Pointer: arg_q
+        @BridgeAbi\Pointer: arg_pred arg_q
         int: arg_side
         i32: arg_mask
     d_a633ade9296b8da3b5a8:
         @BridgeAbi\Pointer: arg_enc
         return: @BridgeAbi\NativeValue
     d_a951c0dd017205482aa8:
-        @BridgeAbi\Pointer: arg_base
-        @BridgeAbi\Pointer: arg_frm
-        int: arg_w
-        int: arg_h
+        @BridgeAbi\Pointer: arg_base arg_frm
+        int: arg_w arg_h
         return: @BridgeAbi\Pointer
     d_ab1b86b6f1fdbe5dcb70:
         @BridgeAbi\Pointer: arg_d
@@ -424,9 +315,7 @@ C99SignatureData_media_minih264:
         @BridgeAbi\Pointer: arg_s
         int: arg_s_stride
     d_ac3342df960adfdc226d:
-        @BridgeAbi\Pointer: arg_enc
-        @BridgeAbi\Pointer: arg_par
-        @BridgeAbi\Pointer: arg_p
+        @BridgeAbi\Pointer: arg_enc arg_par arg_p
         int: arg_inp_buf_flag
         return: int
     d_ac56c3391d0d24f3199f:
@@ -459,37 +348,26 @@ C99SignatureData_media_minih264:
         @BridgeAbi\Pointer: arg_a
         int: arg_a_stride
         @BridgeAbi\Pointer: arg_b
-        int: arg_b_stride
-        int: arg_w
-        int: arg_h
+        int: arg_b_stride arg_w arg_h
         return: int
     d_b85244bf307293bd2247:
         @BridgeAbi\Pointer: arg_df
-        int: arg_mb_type
-        int: arg_qp_this
-        int: arg_mbx
-        int: arg_mby
+        int: arg_mb_type arg_qp_this arg_mbx arg_mby
         @BridgeAbi\Pointer: arg_mbyuv
         int: arg_IntraBLFlag
     d_b8b1b948f8c0fd5f92e9:
         @BridgeAbi\Pointer: arg_enc
-        int: arg_frame_type
-        int: arg_long_term_idx_use
-        int: arg_long_term_idx_update
-        int: arg_pps_id
-        int: arg_enc_type
+        int: arg_frame_type arg_long_term_idx_use arg_long_term_idx_update arg_pps_id arg_enc_type
     d_baa917aca02a23d83311:
         @BridgeAbi\Pointer: arg_x
     d_bcb41d6a5a928579c782:
-        @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\Pointer: arg_quant
+        @BridgeAbi\Pointer: arg_bs arg_quant
         int: arg_maxNumCoeff
         @BridgeAbi\Pointer: arg_nz_ctx
     d_bff624c8b19a73da4d4b:
         @BridgeAbi\Pointer: arg_bs
     d_c3832eadd17ab1a3c5d8:
-        @BridgeAbi\Pointer: arg_left
-        @BridgeAbi\Pointer: arg_top
+        @BridgeAbi\Pointer: arg_left arg_top
         return: u32
     d_c749cb689ea656046eee:
         @BridgeAbi\Pointer: arg_nalu_data
@@ -499,35 +377,27 @@ C99SignatureData_media_minih264:
         @BridgeAbi\Pointer: arg_pq0
         int: arg_stride
         @BridgeAbi\Pointer: arg_threshold
-        int: arg_alpha
-        int: arg_beta
+        int: arg_alpha arg_beta
         u32: arg_argstr
     d_cd6c9b862cd56c7d72b2:
-        int: arg_a
-        int: arg_b
-        int: arg_c
+        int: arg_a arg_b arg_c
         return: int
     d_d106224740efccc5bf34:
-        @BridgeAbi\Pointer: arg_enc
-        @BridgeAbi\Pointer: arg_ctx
+        @BridgeAbi\Pointer: arg_enc arg_ctx
     d_d171bf85ddbe70de38f7:
         int: arg_v
         return: int
     d_d1ad703427c733478d11:
-        @BridgeAbi\Pointer: arg_blockin
-        @BridgeAbi\Pointer: arg_blockpred
+        @BridgeAbi\Pointer: arg_blockin arg_blockpred
         int: arg_avail
         @BridgeAbi\Pointer: arg_edge
-        int: arg_mpred
-        int: arg_penalty
+        int: arg_mpred arg_penalty
         return: int
     d_d3f5505d48d4a1a3423d:
-        int: arg_val
-        int: arg_max
+        int: arg_val arg_max
         return: int
     d_d5fa6d9f3091f175a206:
-        int: arg_range
-        int: arg_src
+        int: arg_range arg_src
         return: int
     d_dbed006f649e4178cf0b:
         @BridgeAbi\Pointer: arg_bs
@@ -536,8 +406,7 @@ C99SignatureData_media_minih264:
         @BridgeAbi\Pointer: arg_src
         int: arg_src_stride
         @BridgeAbi\Pointer: arg_dst
-        int: arg_w
-        int: arg_h
+        int: arg_w arg_h
     d_e74def98b6b2a3d22099:
         @BridgeAbi\Pointer: arg_pSrc
     d_e8e22725dc127c76be5f:
@@ -555,14 +424,11 @@ C99SignatureData_media_minih264:
         @BridgeAbi\Pointer: arg_enc
         return: int
     d_f21af483b7ee07232c77:
-        unsigned: arg_val1
-        unsigned: arg_val2
+        unsigned: arg_val1 arg_val2
         return: unsigned
     d_f385440234715d30c17c:
         @BridgeAbi\Pointer: arg_pix
-        int: arg_stride
-        int: arg_alpha
-        int: arg_beta
+        int: arg_stride arg_alpha arg_beta
         @BridgeAbi\Pointer: arg_thr
         u32: arg_strength
     d_f467fd0f751c9a0b3978:
@@ -571,57 +437,41 @@ C99SignatureData_media_minih264:
         @BridgeAbi\Pointer: arg_thr
         return: int
     d_f556c55209dee759c1ed:
-        @BridgeAbi\Pointer: arg_qval
-        @BridgeAbi\Pointer: arg_deq
+        @BridgeAbi\Pointer: arg_qval arg_deq
         i16: arg_quant
-        int: arg_n
-        int: arg_round_q18
+        int: arg_n arg_round_q18
     d_f625d64b1fd16af8b6c4:
-        int: arg_x
-        int: arg_y
+        int: arg_x arg_y
         return: @BridgeAbi\NativeValue
     d_f67c3733be4e574a6333:
         @BridgeAbi\Pointer: arg_enc
-        int: arg_intra_flag
-        int: arg_skip_flag
-        int: arg_is_refers_to_long_term
+        int: arg_intra_flag arg_skip_flag arg_is_refers_to_long_term
     d_f87af883fdfe352f0796:
         @BridgeAbi\NativeValue: arg_p
         return: int
     d_fb1389a5133cde221ff0:
-        @BridgeAbi\Pointer: arg_bs
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_bs arg_data
     d_fbd4f107de5eed03f8ea:
         @BridgeAbi\Pointer: arg_pix
         int: arg_stride
         @BridgeAbi\Pointer: arg_threshold
-        int: arg_alpha
-        int: arg_beta
+        int: arg_alpha arg_beta
         u32: arg_str
     d_fbf8a8ad40905a24570e:
         @BridgeAbi\Pointer: arg_arg1
     d_fde2d7db7669d531d87c:
-        @BridgeAbi\Pointer: arg_frm
-        @BridgeAbi\Pointer: arg_frmprev
-        int: arg_w
-        int: arg_h_arg
-        int: arg_stride_frm
-        int: arg_stride_frmprev
+        @BridgeAbi\Pointer: arg_frm arg_frmprev
+        int: arg_w arg_h_arg arg_stride_frm arg_stride_frmprev
     d_ffa1dbbf98813f3ae8d2:
-        @BridgeAbi\Pointer: arg_inp
-        @BridgeAbi\Pointer: arg_pred
-        int: arg_inp_stride
-        int: arg_mode
-        @BridgeAbi\Pointer: arg_q
-        @BridgeAbi\Pointer: arg_qdat
+        @BridgeAbi\Pointer: arg_inp arg_pred
+        int: arg_inp_stride arg_mode
+        @BridgeAbi\Pointer: arg_q arg_qdat
         return: int
     d_fff4cca23eae3d963376:
         @BridgeAbi\Pointer: arg_dst
         int: arg_dst_stride
         @BridgeAbi\Pointer: arg_src
-        int: arg_src_stride
-        int: arg_w
-        int: arg_h
+        int: arg_src_stride arg_w arg_h
 
 C99Signatures_media_minih264:
     Facades:

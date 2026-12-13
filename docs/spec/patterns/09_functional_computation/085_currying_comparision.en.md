@@ -14,32 +14,31 @@ Shared implementations: [099. General partial-application implementation](099_in
 
 The procedural variant shows its own environments and a direct call in full. The functional variant uses the shared curry. The independence of the saved 5/100 and the residual signature are the same; the shared core bodies in 099 are not duplicated.
 
+`apply` has one input, `second`. Its DATA is `inputs`. `parent()` reads the parent of those inputs, so each call sees the operation and prefix stored in that copy.
+
 ## LMX — procedural
 
 ```lmx
 CapturePrototype:
     int: saved := 0
-    @: binary := 0
+    @: operation := 0
     inputs:
         int: second
         return: int
         apply:
-            return: node\binary(node\int\saved second)
+            @: owner := parent()
+            return: owner\@\operation(owner\int\saved second)
 
 Curry:
     @: binary
     int: first
     return: @
     capture:
-        @: instance := (merge(@CapturePrototype, ()))
-        @: owner := parent(@instance\inputs)
-        owner\int\saved := first
-        owner\@\binary := binary
+        @: instance := (merge(@CapturePrototype, (int: saved := first; @: operation := binary)))
         return: @instance\inputs\apply
 
 Addition:
-    int: first
-    int: second
+    int: first second
     return: int
     apply:
         return: first + second
@@ -47,20 +46,20 @@ Addition:
 Demo:
     return: int
     run:
-        @: add5 := Curry\capture(@Addition\apply, 5)
-        @: add100 := Curry\capture(@Addition\apply, 100)
+        @:
+            add5 := Curry\capture(@Addition\apply, 5)
+            add100 := Curry\capture(@Addition\apply, 100)
         int: saved := 1000
         return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)
 ```
 
-[Full source](examples/lmx/procedural/085_currying.lm3). 501 non-whitespace characters; 31 non-empty lines. All declarations and Throws are included.
+[Full source](examples/lmx/procedural/085_currying.lm3). 505 non-whitespace characters; 29 non-empty lines. All declarations and Throws are included.
 
 ## LMX — functional
 
 ```lmx
 Addition:
-    int: first
-    int: second
+    int: first second
     return: int
     apply:
         return: first + second
@@ -69,12 +68,11 @@ Demo:
     return: int
     run:
         throws: copy(@curry\throws) FxRecordArity
-        @: add := curry(@Addition\apply)
-        @: add5 := add(5)
+        @: add := curry(@Addition\apply), add5 := add(5)
         return: add5(1) * 1000000 + add(100)(1) * 1000 + add5(1)
 ```
 
-[Full source](examples/lmx/085_currying.lm3). 207 non-whitespace characters; 13 non-empty lines. All declarations and Throws are included.
+[Full source](examples/lmx/085_currying.lm3). 206 non-whitespace characters; 11 non-empty lines. All declarations and Throws are included.
 
 ## Haskell
 
@@ -110,8 +108,8 @@ object CurryingExample {
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 501 | 31 |
-| LMX — functional | 207 | 13 |
+| LMX — procedural | 505 | 29 |
+| LMX — functional | 206 | 11 |
 | Haskell | <span style="color:#176233"><u>131</u></span> | 6 |
 | Scala | 169 | 8 |
 

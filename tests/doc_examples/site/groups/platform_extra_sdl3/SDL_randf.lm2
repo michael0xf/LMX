@@ -1,2 +1,1 @@
-float: observed random\sdl\randf()
-float: difference observed - reference
+float: observed := random\sdl\randf(), difference := observed - reference

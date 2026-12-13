@@ -6,12 +6,10 @@ C99SignatureData_bundles_extra_cute_sync:
         @BridgeAbi\Pointer: arg_wrapper_ptr
         return: @BridgeAbi\Pointer
     d_405fbab4296ea1c7c8fc:
-        @BridgeAbi\Pointer: arg_pool
-        @BridgeAbi\Pointer: arg_task
+        @BridgeAbi\Pointer: arg_pool arg_task
         return: int
     d_683eabb185d40bc07839:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_mem_ctx
+        @BridgeAbi\Pointer: arg_p arg_mem_ctx
     d_8eb67b8aada7618a3781:
         @BridgeAbi\Pointer: arg_semaphore
         @BridgeAbi\NativeValue: arg_milliseconds

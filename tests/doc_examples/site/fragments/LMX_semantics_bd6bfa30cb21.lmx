@@ -1,0 +1,3 @@
+Struct:
+    a := other
+    b := a

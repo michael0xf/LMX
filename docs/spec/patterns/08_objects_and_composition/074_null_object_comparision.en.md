@@ -23,10 +23,10 @@ Client:
     @: log := @Silent\write
     return: int
     execute:
-        log(value := value)
+        log(value)
         return: value
     demo:
-        return: execute(value := 10)
+        return: execute(10)
 ```
 
 Call `Client\demo()`. Silent\write is an existing procedure method; neither initialized null-reference 0 nor uninit is substituted for it.
@@ -77,7 +77,7 @@ A neutral callable is sufficient when the contract consists of a single operatio
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 139 | 13 |
+| LMX | 127 | 13 |
 | Java | 205 | 9 |
 | Python | 98 | 7 |
 

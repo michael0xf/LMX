@@ -10,9 +10,9 @@ LmxServerNativeCommand:
     return: []char
     exchange:
         throws: copy(@LmxServerPortThrows)
-        @LmxServerReceipt: receipt service\submitText(source := document)
-        @LmxServerRuntimePort: runtime service\runtime
-        return: runtime\present(receipt := receipt)
+        @LmxServerReceipt: receipt := service\submitText(source := document)
+        @LmxServerRuntimePort: runtime := service\@LmxServerRuntimePort\runtime
+        return: runtime\@LmxServerPresentAPI\present(receipt := receipt)
 
 LmxServerMcpCommand:
     @LmxServerService: service
@@ -21,9 +21,9 @@ LmxServerMcpCommand:
     return: @
     exchange:
         throws: copy(@LmxServerPortThrows)
-        []char: document protocol\decodeCommand(request := request)
-        @LmxServerReceipt: receipt service\submitText(source := document)
-        return: protocol\encodeReceipt(request := request, receipt := receipt)
+        []char: document := protocol\@LmxServerMcpDecodeCommandAPI\decodeCommand(request := request)
+        @LmxServerReceipt: receipt := service\submitText(source := document)
+        return: protocol\@LmxServerMcpEncodeReceiptAPI\encodeReceipt(request := request, receipt := receipt)
 
 # A single complete native exchange. A transport integration may arrange this
 # with post and use its own actual I/O implementation. readDocument returns only
@@ -35,6 +35,7 @@ LmxServerNativeFrame:
     @: connection
     exchange:
         throws: copy(@LmxServerPortThrows)
-        []char: document transport\readDocument(connection := connection)
-        []char: response LmxServerNativeCommand\exchange(service := service, document := document)
-        transport\writeDocument(connection := connection, document := response)
+        []char:
+            document := transport\@LmxServerReadDocumentAPI\readDocument(connection := connection)
+            response := LmxServerNativeCommand\exchange(service := service, document := document)
+        transport\@LmxServerWriteDocumentAPI\writeDocument(connection := connection, document := response)

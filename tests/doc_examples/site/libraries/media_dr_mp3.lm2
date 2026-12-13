@@ -5,5 +5,5 @@ ReadMp3Frame:
     @audio\dr_mp3\drmp3dec_frame_info: information
     return: int
     run:
-        int: size 16
+        int: size := 16
         return: audio\dr_mp3\drmp3dec_decode_frame(decoder data size samples information)

@@ -559,11 +559,10 @@ reached again keeps its place and its ordinary initialization rules.
 `Name :: DATA` is the ordinary signature operand: its left occurrence names the declaration and its one right DATA description gives the positional call signature. It creates a constant signature name, not an executable method. For example:
 
 ~~~lmx
-SumSignature :: (int: first; int: second; return: int)
+SumSignature :: (int: first second; return: int)
 
 SumContext:
-    int: a
-    int: b
+    int: a b
     return: int
     sum:
         return: a + b

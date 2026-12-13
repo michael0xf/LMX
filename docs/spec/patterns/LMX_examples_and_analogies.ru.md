@@ -1,6 +1,6 @@
 # Примеры LMX и аналоги Haskell: две полные стилевые записи
 
-Все 24 исходных сценария имеют отдельные Haskell-реализации и страницы сравнения в [haskell_comparision](examples/haskell_comparision/README.md). Сохранены обе LMX-формы одного договора; одинаковый минимальный текст показан один раз. Граница полной пары или ограниченной аналогии указана у каждого сценария.
+Все 24 исходных сценария имеют отдельные Haskell-реализации и страницы сравнения в [haskell_comparision](../comparision/haskell_comparision/README.md). Сохранены обе LMX-формы одного договора; одинаковый минимальный текст показан один раз. Граница полной пары или ограниченной аналогии указана у каждого сценария.
 
 LMX запускается с корня как L3 Thread без DATA и пользовательских аргументов. После запуска именованные операции примеров вызываются по обычным правилам. В Haskell отдельный Main служит для проверки примеров. [Профили запуска](../LMX_semantics.ru.md#source-entry-profiles).
 
@@ -37,7 +37,7 @@ ApplyProbe:
         return: first * 100 + chosen(7)
 ```
 
-[Общий исходник](examples/haskell_comparision/source/lmx/H01.lm3). Обе формы используют этот текст. 193 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
+[Общий исходник](../comparision/haskell_comparision/source/lmx/H01.lm3). Обе формы используют этот текст. 197 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -56,7 +56,7 @@ example = do
   pure (first * 100 + secondOperation 7)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/H01.hs).
+[Полный исходник](../comparision/haskell_comparision/source/haskell/H01.hs).
 
 ## Сравнение
 
@@ -69,7 +69,7 @@ example = do
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html); [base: Data.IORef](https://hackage-content.haskell.org/package/base-4.20.1.0/docs/Data-IORef.html).
 
@@ -77,8 +77,8 @@ example = do
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 193 | 14 |
-| LMX — функциональный | 193 | 14 |
+| LMX — процедурный | 197 | 14 |
+| LMX — функциональный | 197 | 14 |
 | Haskell | 256 | 10 |
 
 <a id="h02"></a>
@@ -93,11 +93,10 @@ example = do
 ## LMX — процедурный
 
 ```lmx
-PairOperation :: (int: a; int: b; return: int)
+PairOperation :: (int: a b; return: int)
 
 Candidate:
-    int: b
-    int: a
+    int: b a
     return: int
     encode:
         return: b * 10 + a
@@ -106,21 +105,21 @@ SignatureProbe:
     return: int
     run:
         @PairOperation: selected := @Candidate\encode
-        int: first := selected(a := 2, b := 7)
-        int: second := Candidate\encode(a := 2, b := 7)
+        int:
+            first := selected(a := 2, b := 7)
+            second := Candidate\encode(a := 2, b := 7)
         return: first * 100 + second
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/procedural/H02.lm3). 246 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
+[Полный исходник](../comparision/haskell_comparision/source/lmx/procedural/H02.lm3). 239 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
-PairOperation :: (int: a; int: b; return: int)
+PairOperation :: (int: a b; return: int)
 
 Candidate:
-    int: b
-    int: a
+    int: b a
     return: int
     encode:
         return: b * 10 + a
@@ -132,7 +131,7 @@ SignatureProbe:
         return: selected(a := 2, b := 7) * 100 + Candidate\encode(a := 2, b := 7)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/H02.lm3). 216 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
+[Полный исходник](../comparision/haskell_comparision/source/lmx/H02.lm3). 209 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -153,7 +152,7 @@ example = let args = Arguments { a = 2, b = 7 }
           in bySignatureNames args * 100 + byCandidateNames args
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/H02.hs).
+[Полный исходник](../comparision/haskell_comparision/source/haskell/H02.hs).
 
 ## Сравнение
 
@@ -166,7 +165,7 @@ example = let args = Arguments { a = 2, b = 7 }
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html).
 
@@ -174,8 +173,8 @@ example = let args = Arguments { a = 2, b = 7 }
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 246 | 14 |
-| LMX — функциональный | 216 | 12 |
+| LMX — процедурный | 239 | 14 |
+| LMX — функциональный | 209 | 11 |
 | Haskell | 332 | 10 |
 
 <a id="h03"></a>
@@ -192,27 +191,24 @@ example = let args = Arguments { a = 2, b = 7 }
 ```lmx
 CapturePrototype:
     int: saved := 0
-    @: binary := 0
+    @: operation := 0
     inputs:
         int: second
         return: int
         apply:
-            return: node\binary(node\int\saved second)
+            @: owner := parent()
+            return: owner\@\operation(owner\int\saved second)
 
 Curry:
     @: binary
     int: first
     return: @
     capture:
-        @: instance := (merge(@CapturePrototype, ()))
-        @: owner := parent(@instance\inputs)
-        owner\int\saved := first
-        owner\@\binary := binary
+        @: instance := (merge(@CapturePrototype, (int: saved := first; @: operation := binary)))
         return: @instance\inputs\apply
 
 Addition:
-    int: first
-    int: second
+    int: first second
     return: int
     add:
         return: first + second
@@ -220,20 +216,20 @@ Addition:
 ClosureProbe:
     return: int
     run:
-        @: add5 := Curry\capture(@Addition\add, 5)
-        @: add100 := Curry\capture(@Addition\add, 100)
+        @:
+            add5 := Curry\capture(@Addition\add, 5)
+            add100 := Curry\capture(@Addition\add, 100)
         int: saved := 1000
         return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/procedural/H03.lm3). 503 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
+[Полный исходник](../comparision/haskell_comparision/source/lmx/procedural/H03.lm3). 507 непробельных символов; 29 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Addition:
-    int: first
-    int: second
+    int: first second
     return: int
     add:
         return: first + second
@@ -242,13 +238,14 @@ ClosureProbe:
     return: int
     run:
         throws: copy(@partial\throws)
-        @: add5 := partial(@Addition\add, (5))
-        @: add100 := partial(@Addition\add, (100))
+        @:
+            add5 := partial(@Addition\add, (5))
+            add100 := partial(@Addition\add, (100))
         int: saved := 1000
         return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/H03.lm3). 242 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
+[Полный исходник](../comparision/haskell_comparision/source/lmx/H03.lm3). 242 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -264,7 +261,7 @@ example = let add5 = add 5
           in (add5 1, add100 1, add5 1)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/H03.hs).
+[Полный исходник](../comparision/haskell_comparision/source/haskell/H03.hs).
 
 ## Сравнение
 
@@ -277,7 +274,7 @@ example = let add5 = add 5
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html).
 
@@ -285,7 +282,7 @@ example = let add5 = add 5
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 503 | 31 |
+| LMX — процедурный | 507 | 29 |
 | LMX — функциональный | 242 | 14 |
 | Haskell | 137 | 7 |
 
@@ -302,8 +299,7 @@ example = let add5 = add 5
 
 ```lmx
 Addition:
-    int: x
-    int: y
+    int: x y
     return: int
     add:
         return: x + y
@@ -312,23 +308,24 @@ DefaultProbe:
     return: int
     run:
         int: y := 100
-        @: fiveContext := (merge(@Addition, (int: y := 5)))
-        @: add5 := fiveContext\add
-        int: first := add5(1)
-        int: second := add5(1, y := 25)
-        int: third := add5(1, y := 0)
-        int: fourth := add5(1)
+        @:
+            fiveContext := (merge(@Addition, (int: y := 5)))
+            add5 := fiveContext\add
+        int:
+            first := add5(1)
+            second := add5(1, y := 25)
+            third := add5(1, y := 0)
+            fourth := add5(1)
         return: first * 1000000 + second * 10000 + third * 100 + fourth
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/procedural/H04.lm3). 266 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
+[Полный исходник](../comparision/haskell_comparision/source/lmx/procedural/H04.lm3). 264 непробельных символов; 18 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Addition:
-    int: x
-    int: y
+    int: x y
     return: int
     add:
         return: x + y
@@ -337,12 +334,13 @@ DefaultProbe:
     return: int
     run:
         int: y := 100
-        @: fiveContext := (merge(@Addition, (int: y := 5)))
-        @: add5 := fiveContext\add
+        @:
+            fiveContext := (merge(@Addition, (int: y := 5)))
+            add5 := fiveContext\add
         return: add5(1) * 1000000 + add5(1, y := 25) * 10000 + add5(1, y := 0) * 100 + add5(1)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/H04.lm3). 206 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
+[Полный исходник](../comparision/haskell_comparision/source/lmx/H04.lm3). 208 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -356,7 +354,7 @@ example :: [Int]
 example = map (addWithDefault 1) [Nothing, Just 25, Just 0, Nothing]
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/H04.hs).
+[Полный исходник](../comparision/haskell_comparision/source/haskell/H04.hs).
 
 ## Сравнение
 
@@ -369,7 +367,7 @@ example = map (addWithDefault 1) [Nothing, Just 25, Just 0, Nothing]
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html).
 
@@ -377,8 +375,8 @@ example = map (addWithDefault 1) [Nothing, Just 25, Just 0, Nothing]
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 266 | 17 |
-| LMX — функциональный | 206 | 13 |
+| LMX — процедурный | 264 | 18 |
+| LMX — функциональный | 208 | 13 |
 | Haskell | 162 | 5 |
 
 <a id="h05"></a>
@@ -388,7 +386,7 @@ example = map (addWithDefault 1) [Nothing, Just 25, Just 0, Nothing]
 
 Скопировать исходное значение 5, изменить источник на 8, затем прочитать динамическое окружение 25 и лексическую копию 5 с аргументом 1: 26 и 6.
 
-**Сопоставимость: аналогия.** Haskell создаёт две разные ячейки, действительно меняет источник и передаёт окружение явно. Третий результат проверяет источник после изменения: 8. Это модель выбора окружения, а не копирование исполняемого графа или native dynamic lookup LMX; parent и граф методов Haskell-код не воспроизводит. В LMX только принимающее y помечено dynamic; поля вызывающего обычные. contextual читает динамический источник, lexical через parent() и путь dynamic\y читает поле именно выбранной копии. dynamic — теперь имя receiver, поэтому метод называется contextual.
+**Сопоставимость: аналогия.** Haskell создаёт две разные ячейки, действительно меняет источник и передаёт окружение явно. Третий результат проверяет источник после изменения: 8. Это модель выбора окружения, а не копирование исполняемого графа или native dynamic lookup LMX; parent и граф методов Haskell-код не воспроизводит. В LMX только принимающее y помечено dynamic; поля вызывающего обычные. contextual читает динамический источник, lexical через parent() и путь dynamic\int\y читает поле именно выбранной копии. Модификатор dynamic сохраняется в пути графа.
 
 ## LMX — процедурный
 
@@ -402,20 +400,21 @@ Source:
             return: x + y
         lexical:
             @: owner := parent()
-            return: x + owner\dynamic\y
+            return: x + owner\dynamic\int\y
 
 BindingProbe:
     return: int
     run:
         @: copied := (merge(@Source, ()))
-        Source\dynamic\y := 8
-        int: y := 25
-        int: a := copied\methods\contextual(1)
-        int: b := copied\methods\lexical(1)
+        Source\dynamic\int\y := 8
+        int:
+            y := 25
+            a := copied\methods\contextual(1)
+            b := copied\methods\lexical(1)
         return: a * 100 + b
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/procedural/H05.lm3). 269 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
+[Полный исходник](../comparision/haskell_comparision/source/lmx/procedural/H05.lm3). 281 непробельных символов; 20 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -429,18 +428,18 @@ Source:
             return: x + y
         lexical:
             @: owner := parent()
-            return: x + owner\dynamic\y
+            return: x + owner\dynamic\int\y
 
 BindingProbe:
     return: int
     run:
         @: copied := (merge(@Source, ()))
-        Source\dynamic\y := 8
+        Source\dynamic\int\y := 8
         int: y := 25
         return: copied\methods\contextual(1) * 100 + copied\methods\lexical(1)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/H05.lm3). 257 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
+[Полный исходник](../comparision/haskell_comparision/source/lmx/H05.lm3). 273 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -464,7 +463,7 @@ example = do
   pure (dynamic, lexical, sourceAfter)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/H05.hs).
+[Полный исходник](../comparision/haskell_comparision/source/haskell/H05.hs).
 
 ## Сравнение
 
@@ -477,7 +476,7 @@ example = do
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html); [base: Data.IORef](https://hackage-content.haskell.org/package/base-4.20.1.0/docs/Data-IORef.html).
 
@@ -485,8 +484,8 @@ example = do
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 269 | 19 |
-| LMX — функциональный | 257 | 17 |
+| LMX — процедурный | 281 | 20 |
+| LMX — функциональный | 273 | 17 |
 | Haskell | 362 | 14 |
 
 <a id="h06"></a>
@@ -519,7 +518,7 @@ CompositionProbe:
         return: first * 100 + second
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/procedural/H06.lm3). 223 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
+[Полный исходник](../comparision/haskell_comparision/source/lmx/procedural/H06.lm3). 227 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -538,7 +537,7 @@ CompositionProbe:
         return: Functions\next(Functions\twice(4)) * 100 + Functions\twice(Functions\next(4))
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/H06.lm3). 167 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
+[Полный исходник](../comparision/haskell_comparision/source/lmx/H06.lm3). 167 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -549,7 +548,7 @@ example :: (Int, Int)
 example = (((+1) . (*2)) 4, ((*2) . (+1)) 4)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/H06.hs).
+[Полный исходник](../comparision/haskell_comparision/source/haskell/H06.hs).
 
 ## Сравнение
 
@@ -562,7 +561,7 @@ example = (((+1) . (*2)) 4, ((*2) . (+1)) 4)
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html).
 
@@ -570,7 +569,7 @@ example = (((+1) . (*2)) 4, ((*2) . (+1)) 4)
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 223 | 15 |
+| LMX — процедурный | 227 | 15 |
 | LMX — функциональный | 167 | 11 |
 | Haskell | 67 | 3 |
 
@@ -585,17 +584,25 @@ example = (((+1) . (*2)) 4, ((*2) . (+1)) 4)
 
 ## LMX — общая минимальная форма обоих стилей
 
-Это проверка prepared/raw ролей и повторного вычисления исходного occurrence. Замена сохраняемого узла на lambda или заранее вычисленное значение изменила бы договор, поэтому минимальная запись общая.
+У обоих операторов одинаковая шапка. В prepared два чтения используют однажды полученное значение. В raw первый операнд сохраняется как исходное выражение в контексте вызова. Два вызова `sys\eval` дважды выполняют это выражение. Перед каждой серией нужно обнулить `Meter\int\calls`.
 
 ```lmx
 PreparedOps:
-    copy: sys\OPERANDS_TEMPLATE
+    lmx: T
+    @: left
+    operatorPriority: "+"
+    @: right
+    required: left right
     return: int
     twice:
         return: \left + \left
 
 RawOps:
-    copy: sys\OPERANDS_TEMPLATE
+    lmx: T
+    @: left
+    operatorPriority: "+"
+    @: right
+    required: left right
     return: int
     twice:
         return: sys\eval(left) + sys\eval(left)
@@ -615,7 +622,7 @@ Evaluation:
         return: (Meter\next() RawOps\twice 0)
 ```
 
-[Общий исходник](examples/haskell_comparision/source/lmx/H07.lm3). Обе формы используют этот текст. 325 непробельных символов; 22 непустых строк. Все объявления и Throws включены.
+[Общий исходник](../comparision/haskell_comparision/source/lmx/H07.lm3). Обе формы используют этот текст. 395 непробельных символов; 30 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -640,7 +647,7 @@ example = do
   pure ((first, second, preparedCalls), (third, fourth, rawCalls))
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/H07.hs).
+[Полный исходник](../comparision/haskell_comparision/source/haskell/H07.hs).
 
 ## Сравнение
 
@@ -653,7 +660,7 @@ example = do
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html); [base: Data.IORef](https://hackage-content.haskell.org/package/base-4.20.1.0/docs/Data-IORef.html).
 
@@ -661,8 +668,8 @@ example = do
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 325 | 22 |
-| LMX — функциональный | 325 | 22 |
+| LMX — процедурный | 395 | 30 |
+| LMX — функциональный | 395 | 30 |
 | Haskell | 582 | 16 |
 
 <a id="h08"></a>
@@ -701,7 +708,7 @@ StateProbe:
         return: y
 ```
 
-[Общий исходник](examples/haskell_comparision/source/lmx/H08.lm3). Обе формы используют этот текст. 134 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
+[Общий исходник](../comparision/haskell_comparision/source/lmx/H08.lm3). Обе формы используют этот текст. 136 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -721,7 +728,7 @@ stateProbe action = do
   readIORef caller
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/H08.hs).
+[Полный исходник](../comparision/haskell_comparision/source/haskell/H08.hs).
 
 ## Сравнение
 
@@ -734,7 +741,7 @@ stateProbe action = do
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html); [base: Data.IORef](https://hackage-content.haskell.org/package/base-4.20.1.0/docs/Data-IORef.html).
 
@@ -742,8 +749,8 @@ stateProbe action = do
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 134 | 17 |
-| LMX — функциональный | 134 | 17 |
+| LMX — процедурный | 136 | 17 |
+| LMX — функциональный | 136 | 17 |
 | Haskell | 285 | 10 |
 
 <a id="h09"></a>
@@ -761,8 +768,7 @@ stateProbe action = do
 
 ```lmx
 Cycles:
-    @: iteration
-    @: body
+    @: iteration body
     iterate:
         while: 1
             iteration()
@@ -790,7 +796,7 @@ Numbers:
         return: total
 ```
 
-[Общий исходник](examples/haskell_comparision/source/lmx/H09.lm3). Обе формы используют этот текст. 287 непробельных символов; 27 непустых строк. Все объявления и Throws включены.
+[Общий исходник](../comparision/haskell_comparision/source/lmx/H09.lm3). Обе формы используют этот текст. 307 непробельных символов; 26 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -823,7 +829,7 @@ example = do
   readIORef total
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/H09.hs).
+[Полный исходник](../comparision/haskell_comparision/source/haskell/H09.hs).
 
 ## Сравнение
 
@@ -836,7 +842,7 @@ example = do
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html); [base: Data.IORef](https://hackage-content.haskell.org/package/base-4.20.1.0/docs/Data-IORef.html); [base: Control.Exception](https://hackage-content.haskell.org/package/base-4.20.1.0/docs/Control-Exception.html).
 
@@ -844,8 +850,8 @@ example = do
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 287 | 27 |
-| LMX — функциональный | 287 | 27 |
+| LMX — процедурный | 307 | 26 |
+| LMX — функциональный | 307 | 26 |
 | Haskell | 569 | 22 |
 
 <a id="r01"></a>
@@ -861,12 +867,14 @@ example = do
 
 ```lmx
 RecordModel:
-    int: width := 2
-    int: height := 3
+    int:
+        width := 2
+        height := 3
 
 RecordPatch:
-    int: height := 5
-    int: depth := 7
+    int:
+        height := 5
+        depth := 7
 
 MergeProbe:
     return: int
@@ -875,18 +883,20 @@ MergeProbe:
         return: result\int\width * 100 + result\int\height * 10 + result\int\depth
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/procedural/R01.lm3). 186 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
+[Полный исходник](../comparision/haskell_comparision/source/lmx/procedural/R01.lm3). 200 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 RecordModel:
-    int: width := 2
-    int: height := 3
+    int:
+        width := 2
+        height := 3
 
 RecordPatch:
-    int: height := 5
-    int: depth := 7
+    int:
+        height := 5
+        depth := 7
 
 MergeProbe:
     return: int
@@ -895,7 +905,7 @@ MergeProbe:
         return: result\int\width * 100 + result\int\height * 10 + result\int\depth
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/R01.lm3). 185 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
+[Полный исходник](../comparision/haskell_comparision/source/lmx/R01.lm3). 199 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -914,7 +924,7 @@ example = extended Map.! "width" * 100
         + extended Map.! "height" * 10 + extended Map.! "depth"
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/R01.hs).
+[Полный исходник](../comparision/haskell_comparision/source/haskell/R01.hs).
 
 ## Сравнение
 
@@ -927,7 +937,7 @@ example = extended Map.! "width" * 100
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html); [containers: Data.Map.Strict](https://hackage-content.haskell.org/package/containers-0.7/docs/Data-Map-Strict.html).
 
@@ -935,8 +945,8 @@ example = extended Map.! "width" * 100
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 186 | 11 |
-| LMX — функциональный | 185 | 11 |
+| LMX — процедурный | 200 | 13 |
+| LMX — функциональный | 199 | 13 |
 | Haskell | 293 | 9 |
 
 <a id="r02"></a>
@@ -950,23 +960,25 @@ example = extended Map.! "width" * 100
 
 ## LMX — общая минимальная форма обоих стилей
 
-`@Pair` передаёт структуру целиком; `copy` поверхностно переносит хранимые адреса её полей. Результат `copy` потребляется внутри RHS-группы `(copy(@Pair))` по контракту группового присваивания. Обе формы совпадают: правые значения получены до записей a=2 и b=7; результат 27.
+Два поля находятся внутри одной структуры int. Выражение `copy(@Pair\int)` передаёт их адреса по порядку. Групповое присваивание сначала получает оба значения, затем записывает 2 в a и 7 в b. Обе формы дают 27.
 
 ```lmx
 Pair:
-    int: first := 2
-    int: second := 7
+    int:
+        first := 2
+        second := 7
 
 StreamProbe:
     return: int
     run:
-        int: a := 0
-        int: b := 0
-        (a b) := (copy(@Pair))
+        int:
+            a := 0
+            b := 0
+        (a b) := (copy(@Pair\int))
         return: a * 10 + b
 ```
 
-[Общий исходник](examples/haskell_comparision/source/lmx/R02.lm3). Обе формы используют этот текст. 96 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
+[Общий исходник](../comparision/haskell_comparision/source/lmx/R02.lm3). Обе формы используют этот текст. 100 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -984,7 +996,7 @@ example = case fieldStream (Pair 2 7) of
   _ -> Nothing
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/R02.hs).
+[Полный исходник](../comparision/haskell_comparision/source/haskell/R02.hs).
 
 ## Сравнение
 
@@ -997,7 +1009,7 @@ example = case fieldStream (Pair 2 7) of
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html).
 
@@ -1005,8 +1017,8 @@ example = case fieldStream (Pair 2 7) of
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 96 | 10 |
-| LMX — функциональный | 96 | 10 |
+| LMX — процедурный | 100 | 12 |
+| LMX — функциональный | 100 | 12 |
 | Haskell | 192 | 8 |
 
 <a id="r03"></a>
@@ -1033,15 +1045,17 @@ ImportProbe:
     return: int
     run:
         import: Provider
-        int: value := 99
-        int: original := read()
-        @: copied := (merge(@Provider, ()))
-        @: copiedOwner := parent(@copied\read)
+        int:
+            value := 99
+            original := read()
+        @:
+            copied := (merge(@Provider, ()))
+            copiedOwner := parent(@copied\read)
         copiedOwner\int\value := 12
         return: original * 100 + copied\read()
 ```
 
-[Общий исходник](examples/haskell_comparision/source/lmx/R03.lm3). Обе формы используют этот текст. 232 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
+[Общий исходник](../comparision/haskell_comparision/source/lmx/R03.lm3). Обе формы используют этот текст. 240 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1072,7 +1086,7 @@ example = do
   pure (original * 100 + result, originalAfter, result)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/R03.hs).
+[Полный исходник](../comparision/haskell_comparision/source/haskell/R03.hs).
 
 ## Сравнение
 
@@ -1085,7 +1099,7 @@ example = do
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html); [base: Data.IORef](https://hackage-content.haskell.org/package/base-4.20.1.0/docs/Data-IORef.html).
 
@@ -1093,8 +1107,8 @@ example = do
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 232 | 15 |
-| LMX — функциональный | 232 | 15 |
+| LMX — процедурный | 240 | 17 |
+| LMX — функциональный | 240 | 17 |
 | Haskell | 568 | 19 |
 
 <a id="r04"></a>
@@ -1130,8 +1144,9 @@ LocalProbe:
     return: int
     run:
         ReadSource\int\calls := 0
-        int: first := ComputedInput\changeLocal()
-        int: second := ComputedInput\changeLocal()
+        int:
+            first := ComputedInput\changeLocal()
+            second := ComputedInput\changeLocal()
         return: first * 100 + second
     explicitInitialization:
         ReadSource\int\calls := 0
@@ -1141,7 +1156,7 @@ LocalProbe:
         return: i
 ```
 
-[Общий исходник](examples/haskell_comparision/source/lmx/R04.lm3). Обе формы используют этот текст. 383 непробельных символов; 26 непустых строк. Все объявления и Throws включены.
+[Общий исходник](../comparision/haskell_comparision/source/lmx/R04.lm3). Обе формы используют этот текст. 405 непробельных символов; 27 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1172,7 +1187,7 @@ example = do
   pure ((first * 100 + second, twice), (explicit, once))
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/R04.hs).
+[Полный исходник](../comparision/haskell_comparision/source/haskell/R04.hs).
 
 ## Сравнение
 
@@ -1185,7 +1200,7 @@ example = do
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html); [base: Data.IORef](https://hackage-content.haskell.org/package/base-4.20.1.0/docs/Data-IORef.html).
 
@@ -1193,8 +1208,8 @@ example = do
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 383 | 26 |
-| LMX — функциональный | 383 | 26 |
+| LMX — процедурный | 405 | 27 |
+| LMX — функциональный | 405 | 27 |
 | Haskell | 514 | 21 |
 
 <a id="r06a"></a>
@@ -1215,17 +1230,18 @@ SharedValue:
     int: value := 7
 
 SharedPair:
-    @: left := @SharedValue
-    @: right := @SharedValue
+    @:
+        left := @SharedValue
+        right := @SharedValue
 SharingProbe:
     return: int
     run:
         @: copied := (merge(@SharedPair, ()))
-        copied\@\left\value := 21
-        return: copied\@\right\value * 100 + SharedValue\int\value
+        copied\@\left\int\value := 21
+        return: copied\@\right\int\value * 100 + SharedValue\int\value
 ```
 
-[Общий исходник](examples/haskell_comparision/source/lmx/R06a.lm3). Обе формы используют этот текст. 196 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
+[Общий исходник](../comparision/haskell_comparision/source/lmx/R06a.lm3). Обе формы используют этот текст. 218 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1247,8 +1263,8 @@ example = do
   pure (rightValue * 100 + originalValue, left == right, left /= shared)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/R06a.hs).
-Обязательная пользовательская зависимость: [GraphCopy — полный код](examples/haskell_comparision/library_comparisons/graphCopy.md), [исходник](examples/haskell_comparision/source/haskell/GraphCopy.hs). Она входит в границу реализации; её нельзя считать стандартной библиотекой или скрывать при будущем подсчёте.
+[Полный исходник](../comparision/haskell_comparision/source/haskell/R06a.hs).
+Обязательная пользовательская зависимость: [GraphCopy — полный код](../comparision/haskell_comparision/library_comparisons/graphCopy.md), [исходник](../comparision/haskell_comparision/source/haskell/GraphCopy.hs). Она входит в границу реализации; её нельзя считать стандартной библиотекой или скрывать при будущем подсчёте.
 
 ## Сравнение
 
@@ -1261,7 +1277,7 @@ example = do
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html); [base: Data.IORef](https://hackage-content.haskell.org/package/base-4.20.1.0/docs/Data-IORef.html).
 
@@ -1269,8 +1285,8 @@ example = do
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 196 | 11 |
-| LMX — функциональный | 196 | 11 |
+| LMX — процедурный | 218 | 12 |
+| LMX — функциональный | 218 | 12 |
 | Haskell | 909 | 31 |
 
 <a id="r06b"></a>
@@ -1296,11 +1312,11 @@ CycleProbe:
     run:
         Ring\@\self := @Ring
         @: copied := (merge(@Ring, ()))
-        copied\@\self\value := 8
-        return: copied\@\self\value * 10 + Ring\int\value
+        copied\@\self\int\value := 8
+        return: copied\@\self\int\value * 10 + Ring\int\value
 ```
 
-[Общий исходник](examples/haskell_comparision/source/lmx/R06b.lm3). Обе формы используют этот текст. 146 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
+[Общий исходник](../comparision/haskell_comparision/source/lmx/R06b.lm3). Обе формы используют этот текст. 170 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1322,8 +1338,8 @@ example = do
   pure (value * 10 + original, self == copied, copied /= ring, snapshotValue)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/R06b.hs).
-Обязательная пользовательская зависимость: [GraphCopy — полный код](examples/haskell_comparision/library_comparisons/graphCopy.md), [исходник](examples/haskell_comparision/source/haskell/GraphCopy.hs). Она входит в границу реализации; её нельзя считать стандартной библиотекой или скрывать при будущем подсчёте.
+[Полный исходник](../comparision/haskell_comparision/source/haskell/R06b.hs).
+Обязательная пользовательская зависимость: [GraphCopy — полный код](../comparision/haskell_comparision/library_comparisons/graphCopy.md), [исходник](../comparision/haskell_comparision/source/haskell/GraphCopy.hs). Она входит в границу реализации; её нельзя считать стандартной библиотекой или скрывать при будущем подсчёте.
 
 ## Сравнение
 
@@ -1336,7 +1352,7 @@ example = do
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html); [base: Data.IORef](https://hackage-content.haskell.org/package/base-4.20.1.0/docs/Data-IORef.html).
 
@@ -1344,8 +1360,8 @@ example = do
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 146 | 10 |
-| LMX — функциональный | 146 | 10 |
+| LMX — процедурный | 170 | 10 |
+| LMX — функциональный | 170 | 10 |
 | Haskell | 911 | 31 |
 
 <a id="r07"></a>
@@ -1359,11 +1375,15 @@ example = do
 
 ## LMX — общая минимальная форма обоих стилей
 
-Это упражнение самого пользовательского операнда в обычном Expression, а не только вычисления числа20. Общий шаблон и форма вызова обязательны в обоих стилях.
+Первый вход lmx получает тип операции. По сторонам operatorPriority стоят левый и правый входы. Оба обязательны. Один и тот же метод add вызывается с разными значениями n.
 
 ```lmx
 Operands:
-    copy: sys\OPERANDS_TEMPLATE
+    lmx: T
+    @: left
+    operatorPriority: "+"
+    @: right
+    required: left right
     return: int
     add:
         return: \left + \right
@@ -1376,7 +1396,7 @@ Operands:
             return: calculate(2) + calculate(5)
 ```
 
-[Общий исходник](examples/haskell_comparision/source/lmx/R07.lm3). Обе формы используют этот текст. 156 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
+[Общий исходник](../comparision/haskell_comparision/source/lmx/R07.lm3). Обе формы используют этот текст. 186 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1397,7 +1417,7 @@ example :: Int
 example = eval 2 tree + eval 5 tree
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/R07.hs).
+[Полный исходник](../comparision/haskell_comparision/source/haskell/R07.hs).
 
 ## Сравнение
 
@@ -1410,7 +1430,7 @@ example = eval 2 tree + eval 5 tree
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html).
 
@@ -1418,8 +1438,8 @@ example = eval 2 tree + eval 5 tree
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 156 | 12 |
-| LMX — функциональный | 156 | 12 |
+| LMX — процедурный | 186 | 16 |
+| LMX — функциональный | 186 | 16 |
 | Haskell | 217 | 10 |
 
 <a id="r09"></a>
@@ -1452,7 +1472,7 @@ ReadyValues:
     @: reference := 0
 ```
 
-[Общий исходник](examples/haskell_comparision/source/lmx/R09.lm3). Обе формы используют этот текст. 189 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
+[Общий исходник](../comparision/haskell_comparision/source/lmx/R09.lm3). Обе формы используют этот текст. 201 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1481,7 +1501,7 @@ readyReference :: Payload (Maybe Int)
 readyReference = Ready Nothing
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/R09.hs).
+[Полный исходник](../comparision/haskell_comparision/source/haskell/R09.hs).
 
 ## Сравнение
 
@@ -1494,7 +1514,7 @@ readyReference = Ready Nothing
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html); [base: Data.IORef](https://hackage-content.haskell.org/package/base-4.20.1.0/docs/Data-IORef.html).
 
@@ -1502,8 +1522,8 @@ readyReference = Ready Nothing
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 189 | 13 |
-| LMX — функциональный | 189 | 13 |
+| LMX — процедурный | 201 | 13 |
+| LMX — функциональный | 201 | 13 |
 | Haskell | 454 | 17 |
 
 <a id="a01"></a>
@@ -1521,8 +1541,9 @@ readyReference = Ready Nothing
 
 ```lmx
 Slots:
-    int: x := 1
-    int: y := 2
+    int:
+        x := 1
+        y := 2
 
 Replacement:
     int: z := 9
@@ -1530,12 +1551,12 @@ Replacement:
 SlotProbe:
     return: int
     run:
-        @: same := @Slots
-        same[1] := Replacement[0]
-        return: length(@Slots) * 100 + Slots\int\z
+        @: same := @Slots\int
+        same[1] := Replacement\int[0]
+        return: length(@Slots\int) * 100 + Slots\int\z
 ```
 
-[Общий исходник](examples/haskell_comparision/source/lmx/A01.lm3). Обе формы используют этот текст. 128 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
+[Общий исходник](../comparision/haskell_comparision/source/lmx/A01.lm3). Обе формы используют этот текст. 148 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1560,7 +1581,7 @@ example = do
   pure (length fields * 100 + z, map name fields)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/A01.hs).
+[Полный исходник](../comparision/haskell_comparision/source/haskell/A01.hs).
 
 ## Сравнение
 
@@ -1573,7 +1594,7 @@ example = do
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html); [base: Data.IORef](https://hackage-content.haskell.org/package/base-4.20.1.0/docs/Data-IORef.html).
 
@@ -1581,8 +1602,8 @@ example = do
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 128 | 11 |
-| LMX — функциональный | 128 | 11 |
+| LMX — процедурный | 148 | 12 |
+| LMX — функциональный | 148 | 12 |
 | Haskell | 486 | 14 |
 
 <a id="v02"></a>
@@ -1606,8 +1627,9 @@ TicketCode:
         int: i := 0
         while: i < 5
             if: i != 2
-                char: first := '0'
-                char: last := '9'
+                char:
+                    first := '0'
+                    last := '9'
                 if: i < 2
                     first := 'A'
                     last := 'Z'
@@ -1618,7 +1640,7 @@ TicketCode:
         return: candidate[2] = '-'
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/procedural/V02.lm3). 226 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
+[Полный исходник](../comparision/haskell_comparision/source/lmx/procedural/V02.lm3). 227 непробельных символов; 20 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -1631,7 +1653,7 @@ TicketCode:
         return: matches(byteText(candidate), (within("A" "Z") times 2) then "-" then (asciiDigit times 2))
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/V02.lm3). 160 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
+[Полный исходник](../comparision/haskell_comparision/source/lmx/V02.lm3). 160 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1647,7 +1669,7 @@ accepts [a,b,'-',c,d] =
 accepts _ = False
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/V02.hs).
+[Полный исходник](../comparision/haskell_comparision/source/haskell/V02.hs).
 
 ## Сравнение
 
@@ -1660,7 +1682,7 @@ accepts _ = False
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html); [base: Data.Ix](https://hackage-content.haskell.org/package/base-4.20.1.0/docs/Data-Ix.html).
 
@@ -1668,7 +1690,7 @@ accepts _ = False
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 226 | 19 |
+| LMX — процедурный | 227 | 20 |
 | LMX — функциональный | 160 | 6 |
 | Haskell | 146 | 7 |
 
@@ -1711,7 +1733,7 @@ SamplingCheck:
         return: node\int\calls = 1
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/procedural/V03.lm3). 309 непробельных символов; 24 непустых строк. Все объявления и Throws включены.
+[Полный исходник](../comparision/haskell_comparision/source/lmx/procedural/V03.lm3). 327 непробельных символов; 24 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -1741,7 +1763,7 @@ SamplingCheck:
         return: result = 28 && node\int\calls = 1
 ```
 
-[Полный исходник](examples/haskell_comparision/source/lmx/V03.lm3). 299 непробельных символов; 22 непустых строк. Все объявления и Throws включены.
+[Полный исходник](../comparision/haskell_comparision/source/lmx/V03.lm3). 317 непробельных символов; 22 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1766,7 +1788,7 @@ check candidate = do
   pure (result == 28 && count == 1, count)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/V03.hs).
+[Полный исходник](../comparision/haskell_comparision/source/haskell/V03.hs).
 
 ## Сравнение
 
@@ -1779,7 +1801,7 @@ check candidate = do
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html); [base: Data.IORef](https://hackage-content.haskell.org/package/base-4.20.1.0/docs/Data-IORef.html).
 
@@ -1787,8 +1809,8 @@ check candidate = do
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 309 | 24 |
-| LMX — функциональный | 299 | 22 |
+| LMX — процедурный | 327 | 24 |
+| LMX — функциональный | 317 | 22 |
 | Haskell | 459 | 14 |
 
 <a id="v04"></a>
@@ -1824,7 +1846,7 @@ FailureCheck:
                 return: 1
 ```
 
-[Общий исходник](examples/haskell_comparision/source/lmx/V04.lm3). Обе формы используют этот текст. 159 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
+[Общий исходник](../comparision/haskell_comparision/source/lmx/V04.lm3). Обе формы используют этот текст. 159 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1844,7 +1866,7 @@ check :: IO Int -> IO Int
 check candidate = (candidate >> pure 0) `catch` (\NoSample -> pure 1)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/V04.hs).
+[Полный исходник](../comparision/haskell_comparision/source/haskell/V04.hs).
 
 ## Сравнение
 
@@ -1857,7 +1879,7 @@ check candidate = (candidate >> pure 0) `catch` (\NoSample -> pure 1)
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html); [base: Control.Exception](https://hackage-content.haskell.org/package/base-4.20.1.0/docs/Control-Exception.html).
 
@@ -1884,13 +1906,14 @@ check candidate = (candidate >> pure 0) `catch` (\NoSample -> pure 1)
 
 ```lmx
 Indicator:
-    int: command
-    int: fault := 0
-    int: commanded := 0
-    int: sensed := 0
-    int: writes := 0
-    int: reads := 0
-    int: trace := 0
+    int:
+        command
+        fault := 0
+        commanded := 0
+        sensed := 0
+        writes := 0
+        reads := 0
+        trace := 0
     return: int
     mark:
         node\int\trace := node\int\trace * 10 + command
@@ -1916,16 +1939,18 @@ Commissioning:
     int: command
     return: int
     cycle:
-        int: ack := candidate\set(command := command)
-        int: seen := candidate\observe()
+        int:
+            ack := candidate\set(command := command)
+            seen := candidate\observe()
         return: ack = 1 && seen = command
     check:
-        int: on := cycle(candidate := candidate, command := 1)
-        int: off := cycle(candidate := candidate, command := 0)
+        int:
+            on := cycle(candidate := candidate, command := 1)
+            off := cycle(candidate := candidate, command := 0)
         return: on && off
 ```
 
-[Общий исходник](examples/haskell_comparision/source/lmx/V05.lm3). Обе формы используют этот текст. 596 непробельных символов; 39 непустых строк. Все объявления и Throws включены.
+[Общий исходник](../comparision/haskell_comparision/source/lmx/V05.lm3). Обе формы используют этот текст. 632 непробельных символов; 42 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -1968,7 +1993,7 @@ check candidate = do
   pure (on && off)
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/V05.hs).
+[Полный исходник](../comparision/haskell_comparision/source/haskell/V05.hs).
 
 ## Сравнение
 
@@ -1981,7 +2006,7 @@ check candidate = do
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html); [base: Data.IORef](https://hackage-content.haskell.org/package/base-4.20.1.0/docs/Data-IORef.html).
 
@@ -1989,8 +2014,8 @@ check candidate = do
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 596 | 39 |
-| LMX — функциональный | 596 | 39 |
+| LMX — процедурный | 632 | 42 |
+| LMX — функциональный | 632 | 42 |
 | Haskell | 885 | 31 |
 
 <a id="m01"></a>
@@ -2008,8 +2033,9 @@ check candidate = do
 
 ```lmx
 Counter:
-    int: value := 0
-    int: delta
+    int:
+        value := 0
+        delta
     return: int
     add:
         node\int\value += delta
@@ -2018,7 +2044,7 @@ Counter:
         return: node\int\value
 ```
 
-[Общий исходник](examples/haskell_comparision/source/lmx/M01.lm3). Обе формы используют этот текст. 93 непробельных символов; 9 непустых строк. Все объявления и Throws включены.
+[Общий исходник](../comparision/haskell_comparision/source/lmx/M01.lm3). Обе формы используют этот текст. 99 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -2042,7 +2068,7 @@ counterLoop inbox value = do
     Stop ack -> putMVar ack ()
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/M01.hs).
+[Полный исходник](../comparision/haskell_comparision/source/haskell/M01.hs).
 
 ## Сравнение
 
@@ -2055,7 +2081,7 @@ counterLoop inbox value = do
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html); [base: Control.Concurrent.Chan](https://downloads.haskell.org/ghc/9.6.1/docs/libraries/base-4.18.0.0/Control-Concurrent-Chan.html).
 
@@ -2063,8 +2089,8 @@ counterLoop inbox value = do
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 93 | 9 |
-| LMX — функциональный | 93 | 9 |
+| LMX — процедурный | 99 | 10 |
+| LMX — функциональный | 99 | 10 |
 | Haskell | 425 | 14 |
 
 <a id="m05"></a>
@@ -2082,13 +2108,14 @@ counterLoop inbox value = do
 
 ```lmx
 Lamp:
-    int: state := 0
-    int: command
+    int:
+        state := 0
+        command
     set:
         node\int\state := command
 ```
 
-[Общий исходник](examples/haskell_comparision/source/lmx/M05.lm3). Обе формы используют этот текст. 49 непробельных символов; 5 непустых строк. Все объявления и Throws включены.
+[Общий исходник](../comparision/haskell_comparision/source/lmx/M05.lm3). Обе формы используют этот текст. 51 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -2109,7 +2136,7 @@ lampLoop inbox state = do
     Nothing -> pure ()
 ```
 
-[Полный исходник](examples/haskell_comparision/source/haskell/M05.hs).
+[Полный исходник](../comparision/haskell_comparision/source/haskell/M05.hs).
 
 ## Сравнение
 
@@ -2122,7 +2149,7 @@ lampLoop inbox state = do
 
 ## Ожидаемые результаты
 
-[Контракты и ожидаемые результаты](examples/haskell_comparision/validation/fixtures.json).
+[Контракты и ожидаемые результаты](../comparision/haskell_comparision/validation/fixtures.json).
 
 Источники интерфейсов Haskell: [Haskell 2010 Report: expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html); [base: Data.IORef](https://hackage-content.haskell.org/package/base-4.20.1.0/docs/Data-IORef.html); [base: Control.Concurrent.Chan](https://downloads.haskell.org/ghc/9.6.1/docs/libraries/base-4.18.0.0/Control-Concurrent-Chan.html).
 
@@ -2130,8 +2157,8 @@ lampLoop inbox state = do
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 49 | 5 |
-| LMX — функциональный | 49 | 5 |
+| LMX — процедурный | 51 | 6 |
+| LMX — функциональный | 51 | 6 |
 | Haskell | 289 | 11 |
 
 ## Дополнительные главы и пояснения к примерам LMX
@@ -2641,14 +2668,14 @@ Message — изолированный граф с владением. Испо�
 
 ### 8.2. Что лежит рядом с документом
 
-В [examples/lmx](examples/README.ru.md) вынесены самостоятельные LMX-блоки из этого текста. Каждый fixture получает отдельный свежий контекст обычной запущенной программы; его указанный вызов выполняется после старта R0. Одинаковые имена вроде `Counter` или `Provider` не объединяются в один общий исходник.
+В [comparision/lmx](../comparision/README.ru.md) вынесены самостоятельные LMX-блоки из этого текста. Каждый fixture получает отдельный свежий контекст обычной запущенной программы; его указанный вызов выполняется после старта R0. Одинаковые имена вроде `Counter` или `Provider` не объединяются в один общий исходник.
 
-В [expected_results.json](examples/expected_results.json) перечислены обычные вызовы сценариев, ожидаемые числа, отказы, счётчики и условия подготовки. JSON — данные для существующего стенда Fable, не новый runtime или формат программы LMX. Сценарии, которым нужен транспорт, адресная идентичность или типизированный массив, сохраняют явный статус fixture.
+В [expected_results.json](../comparision/expected_results.json) перечислены обычные вызовы сценариев, ожидаемые числа, отказы, счётчики и условия подготовки. JSON — данные для существующего стенда Fable, не новый runtime или формат программы LMX. Сценарии, которым нужен транспорт, адресная идентичность или типизированный массив, сохраняют явный статус fixture.
 
-[Analogies.hs](examples/haskell_comparision/Analogies.hs) содержит Haskell-аналоги и проверки числовых результатов, AST, неизменяемого массива, mock, счётчика-владельца и fan-out. Его можно запускать из каталога `spec/patterns` распакованного комплекта командой:
+[Analogies.hs](../comparision/haskell_comparision/Analogies.hs) содержит Haskell-аналоги и проверки числовых результатов, AST, неизменяемого массива, mock, счётчика-владельца и fan-out. Его можно запускать из каталога `spec/patterns` распакованного комплекта командой:
 
 ```sh
-runghc examples/haskell_comparision/Analogies.hs
+runghc docs/spec/comparision/haskell_comparision/Analogies.hs
 ```
 Интерфейсы библиотечных примеров сверены с официальными [Control.Concurrent](https://downloads.haskell.org/ghc/9.6.1/docs/libraries/base-4.18.0.0/Control-Concurrent.html), [Chan](https://downloads.haskell.org/ghc/9.6.1/docs/libraries/base-4.18.0.0/Control-Concurrent-Chan.html) и [IORef](https://hackage-content.haskell.org/package/base-4.20.1.0/docs/Data-IORef.html).
 
@@ -2676,11 +2703,11 @@ runghc examples/haskell_comparision/Analogies.hs
 
 Общий apply принимает готовую конечную последовательность actuals, включая Structure/`[]@` и плотный Array, с обычным доступом по действительному типу элементов. `args := (7)` передаёт контейнер целиком, без дополнительного items. Результат — запись с реальным типом; клиент явно читает её через разыменование. Число и типы аргументов не зашиты в библиотеку. Произвольный объявленный отказ целевой функции передаётся как FxCallFailure с исходным именем и payload внутри.
 
-[Отдельное сравнение реализаций](examples/library_comparisons/h01_apply_comparision.md).
+[Отдельное сравнение реализаций](../comparision/library_comparisons/h01_apply_comparision.md).
 
 **Граница сравнения.** Haskell использует обычную аппликацию; LMX выбранный метод вызывает напрямую либо передаёт в generic apply. Оба пути сохраняют динамический выбор метода; тела реализации apply сравниваются отдельно.
 
-[Ожидания и отдельные случаи](examples/expected_results.json).
+[Ожидания и отдельные случаи](../comparision/expected_results.json).
 
 Полные действующие листинги и обе стилевые метрики: [H01](#h01).
 
@@ -2698,7 +2725,7 @@ runghc examples/haskell_comparision/Analogies.hs
 
 **Граница сравнения.** Контроль использует встроенную функциональную сигнатуру и позиционное применение. Name::DATA и -> описывают такое же семантическое требование; создание типового описания не скрывает вычисление значения или предметный алгоритм.
 
-[Ожидания и отдельные случаи](examples/expected_results.json).
+[Ожидания и отдельные случаи](../comparision/expected_results.json).
 
 Полные действующие листинги и обе стилевые метрики: [H02](#h02).
 
@@ -2712,13 +2739,13 @@ runghc examples/haskell_comparision/Analogies.hs
 
 **Ожидается:** ClosureProbe\run() → 6101006 (6,101,6).
 
-Процедурная форма показывает то же хранение явно. Фабрика создаёт владельца данных через `merge`, записывает в него `binary` и `first` и возвращает ссылку на метод `inputs\apply`. Этот метод читает сохранённые поля владельца. Его работа после возврата фабрики объясняется временем жизни объекта, а не захватом завершённых локальных переменных фабрики.
+В процедурной форме [фабрика](../comparision/libraries/lmx/ProceduralCapture.lm3) при каждом `merge` задаёт сохранённое слагаемое `saved` и операцию `operation` в отдельной копии модели. Она возвращает ссылку на `inputs\apply`. У этого метода только один вход `second`. Его `node` обозначает `inputs`, поэтому метод получает владельца сохранённых полей вызовом `parent()`. Каждый владелец остаётся доступен через свой метод после возврата фабрики. Передача `saved := 25` при вызове этого метода отклоняется, поскольку `saved` находится за пределами его входов.
 
-[Отдельное сравнение реализаций](examples/library_comparisons/h03_capture_comparision.md).
+[Отдельное сравнение реализаций](../comparision/library_comparisons/h03_capture_comparision.md).
 
 **Граница сравнения.** Haskell использует родную каррированную аппликацию (+) n, без самописного partial в клиенте. LMX использует core partial; сравнение обобщённых реализаций вынесено отдельно.
 
-[Ожидания и отдельные случаи](examples/expected_results.json).
+[Ожидания и отдельные случаи](../comparision/expected_results.json).
 
 Полные действующие листинги и обе стилевые метрики: [H03](#h03).
 
@@ -2732,7 +2759,7 @@ runghc examples/haskell_comparision/Analogies.hs
 
 **Граница сравнения.** Обычный merge создаёт копию с готовым y=5; явные y=25 и y=0 заменяют default только в соответствующем вызове. Имена, четыре вызова и результат сохранены; тонкий bindFields описан одной заменой, без повторной программы.
 
-[Ожидания и отдельные случаи](examples/expected_results.json).
+[Ожидания и отдельные случаи](../comparision/expected_results.json).
 
 Полные действующие листинги и обе стилевые метрики: [H04](#h04).
 
@@ -2756,11 +2783,11 @@ runghc examples/haskell_comparision/Analogies.hs
 
 `compose(outer := second, inner := first)` создаёт callable, сохраняя реальные входные договоры first и точный результат second. Построение не исполняет стадии; промежуточные типы могут различаться. `pipe(value stages)` и его операндная форма `value pipe first second` выполняют другой договор: передают уже заданное значение через стадии и возвращают фактический конечный результат. `pipe` больше не является именем фабрики композиции. Эти общие реализации показаны отдельно от двух компактных клиентов H06.
 
-[Отдельное сравнение реализаций](examples/library_comparisons/h06_pipe_comparision.md).
+[Отдельное сравнение реализаций](../comparision/library_comparisons/h06_pipe_comparision.md).
 
 **Граница сравнения.** Haskell использует композицию (.) и Control.Monad.foldM для списка эффектных стадий. Две текущие LMX-формы используют обычные вызовы с явными промежуточными значениями либо вложенной записью. Общие compose и value pipe имеют отдельные реализации. Во всех сопоставимых вариантах сохраняются стадии, типы и порядок эффектов.
 
-[Ожидания и отдельные случаи](examples/expected_results.json).
+[Ожидания и отдельные случаи](../comparision/expected_results.json).
 
 Полные действующие листинги и обе стилевые метрики: [H06](#h06).
 
@@ -2772,11 +2799,11 @@ H07 различает получение готового значения и �
 
 lazy создаёт типизированный nullary-callable и кеширует первый успешный результат. В каждом prepared создаётся новый delayed; первый delayed() исполняет next, второй читает сохранённое. В raw явно исполняются два обычных вызова. Числа и счётчики совпадают с проверяемым сценарием, но сама обработка raw-occurrences этим приёмом не проверяется. LazyCycle — объявленный отказ повторного входа. Состояние принадлежит одному Message.
 
-[Отдельное сравнение реализаций](examples/library_comparisons/h07_evaluation_modes_comparision.md).
+[Отдельное сравнение реализаций](../comparision/library_comparisons/h07_evaluation_modes_comparision.md).
 
 **Граница сравнения.** Полный смысл H07 включает реальные raw-occurrences и их исполнение через sys\eval, а не только итоговые числа. Lazy и два обычных вызова — полезный дополнительный приём того же ядра, но он не сохраняет raw-контракт; поэтому не подменяет ни одну из двух записей этого raw-сценария; здесь обоснована одна общая минимальная форма с двумя равными метриками. Haskell IO-аналог сравнивает эффекты и не выдаётся за доступ к LMX AST.
 
-[Ожидания и отдельные случаи](examples/expected_results.json).
+[Ожидания и отдельные случаи](../comparision/expected_results.json).
 
 Полные действующие листинги и обе стилевые метрики: [H07](#h07).
 
@@ -2796,9 +2823,9 @@ lazy создаёт типизированный nullary-callable и кешир�
 
 ### Пояснения к H09
 
-Haskell-выражения `sum (map (*2) [1,2,3])` и `sum (take 3 (map (*2) [1..]))` дают **12**. Чтобы честно показать механизм пользовательской библиотеки, рядом теперь приведены [оба полных цикла LMX/Haskell](examples/library_comparisons/h09_iterator_comparision.md), а не только готовый список.
+Haskell-выражения `sum (map (*2) [1,2,3])` и `sum (take 3 (map (*2) [1..]))` дают **12**. Чтобы честно показать механизм пользовательской библиотеки, рядом теперь приведены [оба полных цикла LMX/Haskell](../comparision/library_comparisons/h09_iterator_comparision.md), а не только готовый список.
 
-[H09.lm3](examples/haskell_comparision/source/lmx/H09.lm3) снова содержит полный короткий `Cycles\iterate` из 22-Nov. Декларация и связанное тело исполняются обычными вызовами; это прямо описанный авторский пример [текущей нормы](../LMX_semantics.ru.md#declaration-arguments). `Stop` внутри `catch` относится только к источнику; отказ тела не перехватывается и не переименовывается. Отдельный adapter `iterateUntilStop` с `FxCallFailure` остаётся [показан рядом](examples/library_comparisons/h09_iterator_comparision.md), но его другой API отказов не требуется этому сценарию и не получает приоритета только из-за размещения в ядре.
+[H09.lm3](../comparision/haskell_comparision/source/lmx/H09.lm3) снова содержит полный короткий `Cycles\iterate` из 22-Nov. Декларация и связанное тело исполняются обычными вызовами; это прямо описанный авторский пример [текущей нормы](../LMX_semantics.ru.md#declaration-arguments). `Stop` внутри `catch` относится только к источнику; отказ тела не перехватывается и не переименовывается. Отдельный adapter `iterateUntilStop` с `FxCallFailure` остаётся [показан рядом](../comparision/library_comparisons/h09_iterator_comparision.md), но его другой API отказов не требуется этому сценарию и не получает приоритета только из-за размещения в ядре.
 
 `Numbers\demo()` → **12**. next вызывается **четыре** раза: три значения и один Stop. Тело исполняется **три** раза. Форма `int: item := Numbers\next()` сохранена; очередной шаг исполняет её в принимающем корневом namespace, а тело использует полученное место item. Повторного вычисления инициализатора только ради входа в тело нет.
 
@@ -2826,11 +2853,11 @@ Haskell выражает обновление заранее известной 
 
 **Связь двух форм.** `derive(@RecordModel, @RecordPatch)` и `(merge(@RecordModel, @RecordPatch))` выражают одну композицию. Обе полные клиентские записи и их отдельные размеры опубликованы в R01; справочное тело общего helper хранится один раз.
 
-[Отдельное сравнение реализаций](examples/library_comparisons/r01_derive_comparision.md).
+[Отдельное сравнение реализаций](../comparision/library_comparisons/r01_derive_comparision.md).
 
 **Граница сравнения.** derive — показанный рядом тонкий вызов обычного merge, а не скрытый алгоритм специально для RecordModel. Сохранены все три поля, соответствующие позиции модели, добавленное поле, самостоятельный результат и одна карта композиции. Контроль Haskell использует встроенное обновление записи. Разница в динамической структуре LMX и заранее известном типе Haskell сохранена и объяснена; ширина не удалена.
 
-[Ожидания и отдельные случаи](examples/expected_results.json).
+[Ожидания и отдельные случаи](../comparision/expected_results.json).
 
 Полные действующие листинги и обе стилевые метрики: [R01](#r01).
 
@@ -2934,7 +2961,7 @@ Haskell-ближайший аналог позиционного обмена �
 
 Полный [пример A01](#a01) показывает именованный и индексный доступ к одной структуре.
 
-На свежем графе результат **209**. `same` и `Slots` обозначают тот же дескриптор. Индексная запись заменила ссылку во втором слоте; она не сохранила для нового содержимого прежнее имя `y` или прежний контракт слота. Последующий структурный доступ интерпретирует текущее содержимое, поэтому доступно `z` со значением `9`. Сам новый узел не был скопирован или переподчинён из-за записи указателя.
+На свежем графе результат **209**. `same` и `Slots\int` обозначают один дескриптор с двумя полями `x` и `y`. Индексная запись заменила ссылку во втором слоте; она не сохранила для нового содержимого прежнее имя `y` или прежний контракт слота. Последующий структурный доступ интерпретирует текущее содержимое, поэтому доступно `z` со значением `9`. Сам новый узел не был скопирован или переподчинён из-за записи указателя.
 
 Дополнительный сценарий стенда: предоставить тот же дескриптор как `[]@` и как Structure. Длина, слоты и изменённая ссылка совпадают; конверсия не выделяет второй контейнер или backing. Это и есть важная унификация «массива void-ссылок» и структуры. Поле, *содержащее ссылку* на массив, остаётся отдельным содержащим полем.
 
@@ -2964,11 +2991,11 @@ Haskell-эквивалент проверки приведён в [полном 
 
 Функциональная запись использует обычный общий операнд then для последовательности Patterns, within с границами "A"/"Z" и asciiDigit. Повторения times сохраняют требуемую группировку. Сопоставление охватывает весь byteText. Then обобщён на допустимые последовательностные Patterns; монадическая операция называется bind. Публичный matches копирует полный договор фактически выбранного обработчика, и эта ссылка входит в размер.
 
-[Отдельное сравнение реализаций](examples/library_comparisons/v02_character_range_comparision.md).
+[Отдельное сравнение реализаций](../comparision/library_comparisons/v02_character_range_comparision.md).
 
 **Граница сравнения.** Процедурный цикл и функциональный Pattern проверяют один договор TicketCode; обе формы и все 11 исходных случаев сохранены. Контроль использует готовый Data.Ix.inRange. Сравнение реализаций between остаётся отдельной границей: полный matcher не объявляется алгоритмом проверки одного включительного интервала.
 
-[Ожидания и отдельные случаи](examples/expected_results.json).
+[Ожидания и отдельные случаи](../comparision/expected_results.json).
 
 Полные действующие листинги и обе стилевые метрики: [V02](#v02).
 
@@ -2994,7 +3021,7 @@ Haskell-эквивалент проверки приведён в [полном 
 
 **Граница сравнения.** Оба варианта содержат весь прикладной код и вызывают выбранный CODE с явными actuals. `biased` и `readsTwice` повторно используют `sample`; `gain` и `read` остаются входами DATA `Measurement`, а число и порядок чтений сохраняются. Никакая проверка или самописный helper не вынесены из подсчёта.
 
-[Ожидания и отдельные случаи](examples/expected_results.json).
+[Ожидания и отдельные случаи](../comparision/expected_results.json).
 
 Полные действующие листинги и обе стилевые метрики: [V03](#v03).
 
@@ -3034,7 +3061,7 @@ Haskell можно дать явный результат `Either Failure Int` �
 
 Контрпример: начальное `10`; оба отправителя отдельно читают `10`, затем каждый присылает запись `11`. Итог **11** допустим при таком протоколе. Последовательные turns не объединяют несколько отдельных сообщений в одну транзакцию. Исправление задачи — отправлять целиком `add(delta := 1)`, а не добавлять mutex вокруг чужого графа. [Основание](../LMX_semantics.ru.md#delivery).
 
-На Haskell аналог владельца можно построить обычным циклом обработки `Chan Request`, запущенным через `forkIO`, и возвращать результат через `MVar`. В таком варианте счётчик передаётся следующей итерации цикла как обычное число. Это библиотечная реализация модели владения, а не автоматическое свойство любого Haskell-объекта. Полный пример находится в [Analogies.hs](examples/haskell_comparision/Analogies.hs).
+На Haskell аналог владельца можно построить обычным циклом обработки `Chan Request`, запущенным через `forkIO`, и возвращать результат через `MVar`. В таком варианте счётчик передаётся следующей итерации цикла как обычное число. Это библиотечная реализация модели владения, а не автоматическое свойство любого Haskell-объекта. Полный пример находится в [Analogies.hs](../comparision/haskell_comparision/Analogies.hs).
 
 Для удалённого варианта стенд использует уже описанный [HTTP-профиль](../LMX_semantics.ru.md#transport): endpoint + route, документ `application/lmx`, decoder и admission. Синхронный профиль может вернуть семантический результат в HTTP-ответе; асинхронный — подтвердить admission и доставить результат через `replyTo` с `correlation`. Финальный `read()` проверяется после завершения обоих add, а не только после двух подтверждений приёма. Операторная или библиотечная обёртка здесь не заменяет Message, отдельные turns и корреляцию результатов.
 

@@ -22,14 +22,14 @@
 
 | Язык | Всего непробельных символов, 19–23 | К размеру LMX |
 | --- | ---: | ---: |
-| LMX | 1366 | 1,00× |
-| Python | 1627 | 1,19× |
-| Java | 1970 | 1,44× |
-| C++ | 1778 | 1,30× |
-| C# | 2144 | 1,57× |
-| TypeScript | 1957 | 1,43× |
-| Go | 1848 | 1,35× |
-| Rust | 2165 | 1,58× |
+| LMX | 1468 | 1,00× |
+| Python | 1627 | 1,11× |
+| Java | 1970 | 1,34× |
+| C++ | 1778 | 1,21× |
+| C# | 2144 | 1,46× |
+| TypeScript | 1957 | 1,33× |
+| Go | 1848 | 1,26× |
+| Rust | 2165 | 1,47× |
 
 ## 19. Singleton — Одиночка
 
@@ -46,13 +46,14 @@ Settings:
     int: value := 0
     return: @
     get:
-        return: Settings
+        return: @Settings
 
 Demo:
     return: int
     run:
-        @: first := Settings\get()
-        @: second := Settings\get()
+        @:
+            first := Settings\get()
+            second := Settings\get()
         first\int\value := 7
         return: second\int\value
 ```
@@ -64,7 +65,7 @@ Demo:
 
 В сравнительном варианте Rust тот же контекст задаёт `thread_local`. Копирование `Rc` создаёт ещё одну ссылку на настройки, а `Cell` позволяет менять их числовое поле без блокировки в этом последовательном сценарии.
 
-**LMX: 141** непробельных символов. [Сравнение на восьми языках](19_singleton_comparison.md).
+**LMX: 154** непробельных символов. [Сравнение на восьми языках](19_singleton_comparison.md).
 
 [Refactoring.Guru — Singleton](https://refactoring.guru/design-patterns/singleton) · [Refactoring.Guru — Singleton in Python](https://refactoring.guru/design-patterns/singleton/python/example)
 
@@ -107,8 +108,7 @@ Client:
     @: factory
     return: int
     render:
-        @: button := factory\button()
-        @: frame := factory\frame()
+        @: button := factory\button(), frame := factory\frame()
         return: frame\render(button := button)
     demo:
         return: render(factory := @Light) + render(factory := @Dark)
@@ -123,7 +123,7 @@ Client\render(factory := @Light) получает кнопку 1 и рамку 1
 
 Поэтому сравнение сосредоточено на выборе семейства во время работы программы. В варианте C++ фабрика представлена двумя указателями на функции; они выполняют ту же роль, что методы `button` и `frame` в LMX.
 
-**LMX: 433** непробельных символов. [Сравнение на восьми языках](20_abstract_factory_comparison.md).
+**LMX: 444** непробельных символов. [Сравнение на восьми языках](20_abstract_factory_comparison.md).
 
 [Refactoring.Guru — Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory) · [Refactoring.Guru — Abstract Factory in Python](https://refactoring.guru/design-patterns/abstract-factory/python/example)
 
@@ -164,8 +164,7 @@ Client:
     @: factory
     return: int
     render:
-        @: button := factory\button()
-        @: frame := factory\frame()
+        @: button := factory\button(), frame := factory\frame()
         return: frame\render()
     demo:
         return: render(factory := @Light) + render(factory := @Dark)
@@ -189,18 +188,19 @@ glyphs:
     immutable: thick: int: width := 3
     get:
         if: kind = 0
-            return: thin
-        return: thick
+            return: @thin
+        return: @thick
     drawing:
         @: glyph
         int: position
         return: int
         render:
-            return: glyph\width * 10 + position
+            return: glyph\int\width * 10 + position
         demo:
-            @: first := get(0)
-            @: second := get(0)
-            @: third := get(1)
+            @:
+                first := get(0)
+                second := get(0)
+                third := get(1)
             return: render(first 3) + render(second 7) + render(third 1)
 ```
 **Вызов:** `glyphs\drawing\demo()`. **Ожидаемый результат: 81.**
@@ -211,7 +211,7 @@ glyphs:
 
 `immutable` защищает общую ширину от изменения; const-имя само по себе не означает неизменяемость содержимого. Во всех восьми версиях пул заранее содержит два глифа. Динамического кэша и вытеснения нет. Поле `width` представляет общий набор свойств, который может быть больше; пример показывает разделение состояния и идентичность, а не измеренный выигрыш памяти. В Go неизменяемость общих данных остаётся контрактом API.
 
-**LMX: 281**, **Python: 309** непробельных символов. [Сравнение на восьми языках](21_flyweight_comparison.md).
+**LMX: 293**, **Python: 309** непробельных символов. [Сравнение на восьми языках](21_flyweight_comparison.md).
 
 [Refactoring.Guru — Flyweight in Python, conceptual example](https://refactoring.guru/design-patterns/flyweight/python/example)
 
@@ -237,9 +237,10 @@ glyphs:
         render:
             return: glyph\width * 10 + position
         demo:
-            @: first := get(0)
-            @: second := get(0)
-            @: third := get(1)
+            @:
+                first := get(0)
+                second := get(0)
+                third := get(1)
         return: render(first 3) + render(second 7) + render(third 1)
 ```
 ## 22. Mediator — согласование двух компонентов
@@ -278,9 +279,9 @@ Demo:
     run:
         @: room := (merge(@Room, ()))
         room\control\toggle()
-        int: first := room\fan\running
+        int: first := room\fan\int\running
         room\fan\stop()
-        return: first * 10 + room\control\enabled
+        return: first * 10 + room\control\int\enabled
 ```
 **Вызов:** `Demo\run()`. **Ожидаемый результат: 10.**
 
@@ -288,7 +289,7 @@ Demo:
 
 Синхронный пример с двумя фиксированными компонентами и двумя событиями. Событие задаёт отправителя однозначно; общий реестр подписчиков не нужен. Прямые записи посредника не генерируют новых событий, поэтому цикл уведомлений не возникает. В Rust локальное замыкание посредника и Cell обеспечивают ту же связь без циклического владения. Копирование уже связанного C++ Room и перенос компонентов между посредниками не входят в сценарий.
 
-**LMX: 355** непробельных символов. [Сравнение на восьми языках](22_mediator_comparison.md).
+**LMX: 395** непробельных символов. [Сравнение на восьми языках](22_mediator_comparison.md).
 
 [Refactoring.Guru — Mediator in Python, conceptual example](https://refactoring.guru/design-patterns/mediator/python/example)
 
@@ -307,10 +308,14 @@ Demo:
 <!-- counted-code: LMX -->
 ```lmx
 operands:
-    copy: sys\OPERANDS_TEMPLATE
-    return: int
+    lmx: T
+    T: left
+    operatorPriority: "+"
+    T: right
+    required: left right
+    return: T
     add:
-        return: \left + \right
+        return: left + right
     example:
         int: n
         return: int
@@ -327,22 +332,6 @@ operands:
 
 Группа может быть целым аргументом: в `(a b) op (c d)` оператор получает две группы и сам определяет способ их чтения. Сначала выбираются вхождения в выражении, затем вычисляются востребованные значения. Поэтому группировка сохраняет возможность передать и изменяемое место, и ещё не вычисленную форму. [Правила операторов](../EXPRESSION_GROUPING.md).
 
-### Шаблон ядра — пояснение, исключённое из подсчёта
-
-<!-- uncounted-code: kernel-reference -->
-```lmx
-sys:
-    OPERANDS_TEMPLATE:
-        lmx: T
-        @: left
-        operatorPriority: "+"
-        @: right
-        required: left right
-```
-В шаблоне общие ссылки `@`, а не ограничение аргументов типом `int`. Внутри `sys` метод приоритета доступен как `priority("+")`. Шаблон не задаёт `return`: конкретный результат объявлен один раз в прикладном `operands` как `return: int`. Поэтому не требуется подмена одноимённого DATA-объявления или специальное правило для `copy`.
-
-В стоимость прикладного примера включена строка использования шаблона. Его определение относится к ядру и исключено так же, как внутренние реализации стандартных библиотек Python и других языков. Показать определение здесь нужно, чтобы было видно происхождение `left`, `right` и настроек.
-
-**LMX: 156** непробельных символов, **266** символов с пробелами/LF, **12** строк. **Python: 185** непробельных символов. В этой паре LMX короче по основной метрике на **14,05%**. [Сравнение на восьми языках](23_interpreter_comparison.md).
+**LMX: 182** непробельных символа, 314 символов с пробелами и переводами строк, 16 строк. **Python: 185** непробельных символов. [Сравнение на восьми языках](23_interpreter_comparison.md).
 
 [GoF — Interpreter, intent, grammar, participants and sample code (MIT-hosted text)](https://people.csail.mit.edu/addy/pattern/pat5c.htm)

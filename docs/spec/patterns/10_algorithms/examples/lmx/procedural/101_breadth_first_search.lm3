@@ -1,16 +1,27 @@
 BfsProcedural:
-    @: state
-    return: int
+    @: graph
+    int: start
+    return: @
     run:
-        throws: copy(@BfsDiscover\run\throws)
-        while: state\head < state\tail
-            int: vertex := state\queue[state\head]
-            state\head += 1
-            state\nextDistance := state\distance[vertex] + 1
-            @: row := state\graph[vertex]
+        throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) ReceiverIndex
+        int: n := length(graph)
+        @: distance := AlgorithmArray\make([]int, n, (-1 record))
+        if: n = 0
+            return: distance
+        @: queue := FxSeqAllocate\make([]int n)
+        queue[0] := start
+        distance[start] := 0
+        int: head := 0, tail := 1
+        while: head < tail
+            int: vertex := queue[head]
+            head += 1
+            @: row := graph[vertex]
             int: i := 0
             while: i < length(row)
-                state\tail := BfsDiscover\run(state, state\tail, row[i])
+                int: neighbor := row[i]
+                if: distance[neighbor] = -1
+                    distance[neighbor] := distance[vertex] + 1
+                    queue[tail] := neighbor
+                    tail += 1
                 i += 1
-        ---
-        return: 0
+        return: distance

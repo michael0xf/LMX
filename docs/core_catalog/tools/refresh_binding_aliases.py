@@ -53,23 +53,45 @@ def managed_aliases(entries):
     return aliases
 
 
+def alias_positions(text, lines, locations, aliases):
+    """Own the shared TYPE head only when every member belongs to the index."""
+    rows = list(adapters.alias_rows(text))
+    positions, packages = set(), defaultdict(list)
+    for path, alias in aliases.items():
+        position = locations.get(path, 0) - 1
+        expected = adapters.alias_source_line(path, alias)
+        # Permit one migration from the preceding spelling of an indexed alias.
+        if position < 0 or rows[position].strip() not in (expected, expected.replace(" := ", " ", 1)):
+            raise ValueError("Indexed alias does not match its source: " + path)
+        positions.add(position)
+        packages[path.rsplit("\\", 1)[0]].append(position)
+    for package, members in packages.items():
+        for position in sorted(members):
+            if rows[position].strip() == lines[position].strip() or position - 1 in positions:
+                continue
+            head = position - 1
+            if head < 0 or rows[head] or not lines[head].lstrip().startswith("@"):
+                raise ValueError("Partly indexed alias group in " + package)
+            prefix = "    " * (package.count("\\") + 2)
+            end = position
+            while end < len(lines) and lines[end].startswith(prefix):
+                if end not in positions:
+                    raise ValueError("Partly indexed alias group in " + package)
+                end += 1
+            positions.add(head)
+            members.append(head)
+    return positions, packages
+
+
 def rewrite_aliases(text, previous, current):
     """Replace only owned reference lines, retaining the remaining source."""
     lines = text.splitlines(keepends=True)
     locations = adapters.source_locations(text)
-    old_positions, packages = set(), defaultdict(list)
-    for path, alias in previous.items():
-        position = locations.get(path, 0) - 1
-        expected = adapters.alias_source_line(path, alias)
-        # Permit one migration from the preceding spelling of an indexed alias.
-        if position < 0 or lines[position].strip() not in (expected, expected.replace(" := ", " ", 1)):
-            raise ValueError("Indexed alias does not match its source: " + path)
-        old_positions.add(position)
-        packages[path.rsplit("\\", 1)[0]].append(position)
+    old_positions, packages = alias_positions(text, lines, locations, previous)
     new_groups = defaultdict(list)
     for path, alias in sorted(current.items()):
         package = path.rsplit("\\", 1)[0]
-        new_groups[package].append("    " * path.count("\\") + adapters.alias_source_line(path, alias) + "\n")
+        new_groups[package].append(adapters.alias_source_line(path, alias))
     insertions = defaultdict(list)
     for package, new_lines in sorted(new_groups.items()):
         if packages[package]:
@@ -87,7 +109,8 @@ def rewrite_aliases(text, previous, current):
                 if not line.lstrip().startswith("#") and len(line) - len(line.lstrip(" ")) <= indent:
                     break
                 position += 1
-        insertions[position].extend(new_lines)
+        prefix = "    " * (package.count("\\") + 1)
+        insertions[position].extend(prefix + line + "\n" for line in adapters.compact_aliases(new_lines))
     output = []
     for position in range(len(lines) + 1):
         output.extend(insertions.get(position, []))
@@ -95,9 +118,9 @@ def rewrite_aliases(text, previous, current):
             output.append(lines[position])
     rendered = "".join(output)
     new_locations = adapters.source_locations(rendered)
-    new_positions = {new_locations[path] - 1 for path in current}
+    new_positions, _ = alias_positions(rendered, output, new_locations, current)
     unchanged = "".join(line for position, line in enumerate(lines) if position not in old_positions)
-    remaining = "".join(line for position, line in enumerate(rendered.splitlines(keepends=True))
+    remaining = "".join(line for position, line in enumerate(output)
                         if position not in new_positions)
     if remaining != unchanged:
         raise ValueError("Alias refresh changed source outside its reference lines")

@@ -15,9 +15,10 @@ TTL, внешние писатели, cache stampede между разными �
 ```lmx
 CacheMessage:
     @: store
-    int: value
-    int: ready := 0
-    int: cached := 0
+    int:
+        value
+        ready := 0
+        cached := 0
     return: int
     get:
         if: node\int\ready = 0
@@ -74,7 +75,7 @@ LMX хранит кэш у Message-владельца, контролирующ�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 182 | 15 |
+| LMX | 198 | 16 |
 | Go | 234 | 7 |
 | C# | 222 | 9 |
 

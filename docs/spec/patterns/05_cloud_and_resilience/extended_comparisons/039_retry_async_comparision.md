@@ -18,9 +18,7 @@ RetryPolicy:
         return: \outcome\value = 503
 
 RetryMessage:
-    @: worker
-    @: clock
-    @: sink
+    @: worker clock sink
     return: @
     run:
         throws: FxIndex

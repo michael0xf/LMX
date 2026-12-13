@@ -1,44 +1,50 @@
 C99Help_scientific_formats_hdf5:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "scientific_formats:hdf5"
-    []char: revision "2026-12-06"
-    []char: adapterFile "document.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/scientific_formats_hdf5.lmx"
-    []char: methodGuide "help/scientific_formats_hdf5.md#method-capi_ca1d117fae20616d"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "scientific_formats:hdf5"
+        revision := "2026-12-06"
+        adapterFile := "document.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/scientific_formats_hdf5.lmx"
+        methodGuide := "help/scientific_formats_hdf5.md#method-capi_ca1d117fae20616d"
     Brief:
-        []char: title "HDF5: dataspace element count"
-        []char: summary "Hierarchical scientific datasets distinguish dataspaces from stored arrays; a dataspace describes dimensional extents."
-        []char: operation "Count all points in a simple two-dimensional dataspace with extents 2 by 3."
-        []char: nativeSymbol "H5Sget_simple_extent_npoints"
-        []char: cDeclaration "H5_DLL hssize_t H5Sget_simple_extent_npoints ( hid_t space_id )"
-        []char: nativeResult "hssize_t"
-        []char: resultModel "hssize_t"
-        []char: adapterResult "hssize_t"
-        []char: version "2.3.0"
-        []char: license "BSD-3-Clause; HL generated Bison parser skeleton with explicit exception"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "HDF5: dataspace element count"
+            summary := "Hierarchical scientific datasets distinguish dataspaces from stored arrays; a dataspace describes dimensional extents."
+            operation := "Count all points in a simple two-dimensional dataspace with extents 2 by 3."
+            nativeSymbol := "H5Sget_simple_extent_npoints"
+            cDeclaration := "H5_DLL hssize_t H5Sget_simple_extent_npoints ( hid_t space_id )"
+            nativeResult := "hssize_t"
+            resultModel := "hssize_t"
+            adapterResult := "hssize_t"
+            version := "2.3.0"
+            license := "BSD-3-Clause; HL generated Bison parser skeleton with explicit exception"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "HDF5 — число элементов пространства данных"
-            []char: summary "Иерархические научные наборы данных используют отдельное описание размерностей — dataspace."
-            []char: operation "Подсчёт всех точек простого двумерного dataspace размером 2 × 3."
+            []char:
+                title := "HDF5 — число элементов пространства данных"
+                summary := "Иерархические научные наборы данных используют отдельное описание размерностей — dataspace."
+                operation := "Подсчёт всех точек простого двумерного dataspace размером 2 × 3."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-        []char: condition00 "The fixture owns the dataspace ID and closes it with H5Sclose after the query. No HDF5 file is required."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+            condition00 := "The fixture owns the dataspace ID and closes it with H5Sclose after the query. No HDF5 file is required."
     ---
     Fixture:
-        []char: entry "capi_ca1d117fae20616d"
-        []char: adapter "document\\hdf5\\H5Sget_simple_extent_npoints"
-        []char: call "document\\hdf5\\H5Sget_simple_extent_npoints"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_ca1d117fae20616d"
+            adapter := "document\\hdf5\\H5Sget_simple_extent_npoints"
+            call := "document\\hdf5\\H5Sget_simple_extent_npoints"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "space_id"
-            []char: meaning "A valid hid_t returned by successful H5Screate_simple with rank=2, dims=[2,3], maxdims=NULL."
+            []char:
+                name := "space_id"
+                meaning := "A valid hid_t returned by successful H5Screate_simple with rank=2, dims=[2,3], maxdims=NULL."
     ---
     Examples:
         usage:
@@ -48,47 +54,53 @@ C99Help_scientific_formats_hdf5:
                 return: document\hdf5\H5Sget_simple_extent_npoints(space_id)
     ---
     Tests:
-        []char: file "scientific_formats_hdf5.help.lm2"
-        []char: entry "C99Help_scientific_formats_hdf5\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_scientific_formats_hdf5\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "Count all points in a simple two-dimensional dataspace with extents 2 by 3."
+        []char:
+            file := "scientific_formats_hdf5.help.lm2"
+            entry := "C99Help_scientific_formats_hdf5\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_scientific_formats_hdf5\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "Count all points in a simple two-dimensional dataspace with extents 2 by 3."
         behavior:
             document\hdf5\hdf5\hid_t: space_id
             return: int
             check:
-                document\hdf5\hdf5\hid_t: input00_00 space_id
-                document\hdf5\hdf5\hssize_t: actual00 C99Help_scientific_formats_hdf5\Examples\usage\run(input00_00)
+                document\hdf5\hdf5\hid_t: input00_00 := space_id
+                document\hdf5\hdf5\hssize_t: actual00 := C99Help_scientific_formats_hdf5\Examples\usage\run(input00_00)
                 if: actual00 != (6)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h"
-            int: line 768
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Pinned declaration for H5Sget_simple_extent_npoints."
-            []char: sha256 "8e9c2dac31baf13c885257dfe3c89997c4d35fe8072003b985f00d29b78e24e1"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h"
+            int: line := 768
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Pinned declaration for H5Sget_simple_extent_npoints."
+                sha256 := "8e9c2dac31baf13c885257dfe3c89997c4d35fe8072003b985f00d29b78e24e1"
         local001:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c"
-            int: line 755
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Verifies that the handle identifies a dataspace, then returns its extent point count."
-            []char: sha256 "905615a8d76386bd1264964d02e2f8a4e0956a85df3e81e9dfe808a3a1525a58"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c"
+            int: line := 755
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Verifies that the handle identifies a dataspace, then returns its extent point count."
+                sha256 := "905615a8d76386bd1264964d02e2f8a4e0956a85df3e81e9dfe808a3a1525a58"
         upstream000:
-            []char: url "https://codeload.github.com/HDFGroup/hdf5/tar.gz/refs/tags/2.3.0"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://codeload.github.com/HDFGroup/hdf5/tar.gz/refs/tags/2.3.0"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char: url "https://github.com/HDFGroup/hdf5/releases/tag/2.3.0"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/HDFGroup/hdf5/releases/tag/2.3.0"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c"
-            int: line 755
-            []char: kind "c_source"
-            []char: symbol "H5Sget_simple_extent_npoints"
-            []char: sha256 "905615a8d76386bd1264964d02e2f8a4e0956a85df3e81e9dfe808a3a1525a58"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-755"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-755"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c"
+            int: line := 755
+            []char:
+                kind := "c_source"
+                symbol := "H5Sget_simple_extent_npoints"
+                sha256 := "905615a8d76386bd1264964d02e2f8a4e0956a85df3e81e9dfe808a3a1525a58"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-755"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-755"

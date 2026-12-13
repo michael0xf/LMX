@@ -14,8 +14,7 @@
 
 ```lmx
 AccountMessage:
-    int: amount
-    int: balance := 10
+    int: amount balance := 10
     return: int
     withdraw:
         if: amount < 0 || read() < amount
@@ -73,7 +72,7 @@ impl Account {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 143 | 11 |
+| LMX | 149 | 10 |
 | Java | 184 | 8 |
 | Rust | 299 | 11 |
 

@@ -15,8 +15,7 @@
 ```lmx
 Accounts:
     @: db
-    int: id
-    int: cents
+    int: id cents
     return: int
     balance:
         return: db\scalar("SELECT cents FROM account WHERE id = ?" id)
@@ -64,7 +63,7 @@ LMX объединяет операции структурой, Python и C# к�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 166 | 9 |
+| LMX | 162 | 8 |
 | Python | 214 | 6 |
 | C# | 280 | 8 |
 

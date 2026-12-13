@@ -1,2 +1,3 @@
-int: status document\netcdf\netcdf\nc_get_vars(ncid varid startp countp stridep ip)
-int: succeeded status = 0
+int:
+    status := document\netcdf\netcdf\nc_get_vars(ncid varid startp countp stridep ip)
+    succeeded := status = 0

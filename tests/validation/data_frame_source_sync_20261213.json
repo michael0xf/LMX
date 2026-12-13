@@ -10,8 +10,8 @@
       "id": "001_own_and_retained_outer",
       "source_role": "DATA_FRAGMENT",
       "canonical_source": "docs/spec/examples/data_frames/001_own_and_retained_outer.lm3",
-      "source_sha256": "177b8ad85994f449de2bbfce7eb1e46e99a0c27e4b6472570e142bce68e01ec4",
-      "source_bytes": 1171,
+      "source_sha256": "333909aedc969891aeb002618df74067d5bccd10e915996c1a0bddfc40931aaf",
+      "source_bytes": 1159,
       "parser_source": "tests/parser/current/data_frames/001_own_and_retained_outer.lmx",
       "runtime_source": "tests/l2/current/data_frames/src/001_own_and_retained_outer.lm3",
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__001_own_and_retained_outer.lm3",
@@ -94,7 +94,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__002_multiple_depths.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 2,
-      "line": 134,
+      "line": 133,
       "observations": [
         {
           "id": "three-depths",
@@ -120,7 +120,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__003_sibling_branches.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 3,
-      "line": 167,
+      "line": 166,
       "observations": [
         {
           "id": "sibling-sharing",
@@ -146,7 +146,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__004_recursive_own_data.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 4,
-      "line": 204,
+      "line": 203,
       "observations": [
         {
           "id": "recursive-own-input",
@@ -165,14 +165,14 @@
       "id": "005_independent_activations",
       "source_role": "DATA_FRAGMENT",
       "canonical_source": "docs/spec/examples/data_frames/005_independent_activations.lm3",
-      "source_sha256": "a20599d25e0d9829eae6b6bef91562172219c7cb1c76ca73070337129f438997",
-      "source_bytes": 356,
+      "source_sha256": "2a217b799bee3610d8f7cbd619cb896f9648b5f5b62553901381a6a6ca9912ac",
+      "source_bytes": 344,
       "parser_source": "tests/parser/current/data_frames/005_independent_activations.lmx",
       "runtime_source": "tests/l2/current/data_frames/src/005_independent_activations.lm3",
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__005_independent_activations.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 5,
-      "line": 233,
+      "line": 232,
       "observations": [
         {
           "id": "independent-calls",
@@ -195,14 +195,14 @@
       "id": "006_inactive_intermediate",
       "source_role": "DATA_FRAGMENT",
       "canonical_source": "docs/spec/examples/data_frames/006_inactive_intermediate.lm3",
-      "source_sha256": "1ee85c1dcc7a819cfaf6feac799c5c872f39a1824b8d2719bc77f92f2bd948e7",
-      "source_bytes": 543,
+      "source_sha256": "bc0ae6c0c3c7b7798b340ba320642ad926fd1593e3f4e209f5bf90f455d98445",
+      "source_bytes": 512,
       "parser_source": "tests/parser/current/data_frames/006_inactive_intermediate.lmx",
       "runtime_source": "tests/l2/current/data_frames/src/006_inactive_intermediate.lm3",
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__006_inactive_intermediate.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 6,
-      "line": 261,
+      "line": 259,
       "observations": [
         {
           "id": "inactive-scope",
@@ -227,14 +227,14 @@
       "id": "007_code_local_isolation",
       "source_role": "DATA_FRAGMENT",
       "canonical_source": "docs/spec/examples/data_frames/007_code_local_isolation.lm3",
-      "source_sha256": "f0d0f4be65c968e1c966006ebcf5e4c5c0afdf3438ccebd827b00b2351cac5f0",
-      "source_bytes": 580,
+      "source_sha256": "fda24799497b4722785baa4c9e894a406b311f552d59d3d5b1807a152283b6da",
+      "source_bytes": 488,
       "parser_source": "tests/parser/current/data_frames/007_code_local_isolation.lmx",
       "runtime_source": "tests/l2/current/data_frames/src/007_code_local_isolation.lm3",
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__007_code_local_isolation.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 7,
-      "line": 298,
+      "line": 294,
       "observations": [
         {
           "id": "explicit-data",
@@ -264,14 +264,14 @@
       "id": "008_raw_graph_modifiers",
       "source_role": "DATA_FRAGMENT",
       "canonical_source": "docs/spec/examples/data_frames/008_raw_graph_modifiers.lm3",
-      "source_sha256": "2f97044c0ad37006c9a1bb242e7c0f382eebbf57a06783b9bd6876722e065a04",
-      "source_bytes": 440,
+      "source_sha256": "4832222c32525a48d860e7820351aac6426e004c350ef86dea728f840290dd87",
+      "source_bytes": 451,
       "parser_source": "tests/parser/current/data_frames/008_raw_graph_modifiers.lmx",
       "runtime_source": "tests/l2/current/data_frames/src/008_raw_graph_modifiers.lm3",
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__008_raw_graph_modifiers.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 8,
-      "line": 339,
+      "line": 329,
       "observations": [
         {
           "id": "raw-graph-versus-frame",
@@ -304,7 +304,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__009_primitive_graph_records.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 9,
-      "line": 364,
+      "line": 355,
       "observations": [],
       "structural_checks": [
         "PrimitiveData\\int retains the three fields empty, zero and seven in order. The graph preserves the enclosing int and const Structures through serialization.",
@@ -327,7 +327,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__010_root_without_data.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 10,
-      "line": 380,
+      "line": 371,
       "observations": [
         {
           "id": "r0-data-zero",
@@ -348,14 +348,14 @@
       "id": "011_repeated_argument_binding",
       "source_role": "DATA_FRAGMENT",
       "canonical_source": "docs/spec/examples/data_frames/011_repeated_argument_binding.lm3",
-      "source_sha256": "d8af3d74c65b5116082cbb1d6156f57018780432ffa873c9eabb5b4d01b1a036",
-      "source_bytes": 442,
+      "source_sha256": "f6d5c34b60db4b24f8723479305b03218d84565417a2095ab78ac557d446d71e",
+      "source_bytes": 434,
       "parser_source": "tests/parser/current/data_frames/011_repeated_argument_binding.lmx",
       "runtime_source": "tests/l2/current/data_frames/src/011_repeated_argument_binding.lm3",
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__011_repeated_argument_binding.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 11,
-      "line": 396,
+      "line": 387,
       "observations": [
         {
           "id": "repeat-positional",
@@ -390,25 +390,25 @@
       "id": "012_code_local_and_raw_record",
       "source_role": "DATA_FRAGMENT",
       "canonical_source": "docs/spec/examples/data_frames/012_code_local_and_raw_record.lm3",
-      "source_sha256": "561d5af83d464568ce2b9eaa24a09448dddab38ef774a2abc5152dd555cb7d41",
-      "source_bytes": 217,
+      "source_sha256": "d025b8ee7b5e7ef47d9959f947ee260c363e86efb46e01f88284eb2321717ba3",
+      "source_bytes": 220,
       "parser_source": "tests/parser/current/data_frames/012_code_local_and_raw_record.lmx",
       "runtime_source": "tests/l2/current/data_frames/src/012_code_local_and_raw_record.lm3",
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__012_code_local_and_raw_record.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 12,
-      "line": 425,
+      "line": 415,
       "observations": [
         {
           "id": "code-local-versus-source",
           "ordinary_call": "CodeGraph\\run()",
           "kind": "value",
           "expected": 95,
-          "note_ru": "Живой CODE-local local равен 9; readSource читает исходную запись local=5 по явному графовому пути. Это не доступ к месту приостановленного вызывающего CODE."
+          "note_ru": "В кадре `run` у `local` значение 9. Вызов `readSource()` читает 5 по пути `CodeGraph\\run\\[0]int\\local`. Второе вхождение `[1]int` содержит `sourceValue`."
         }
       ],
       "structural_checks": [
-        "CodeGraph\\run\\int\\local still holds 5. The active run keeps 9 in its local."
+        "CodeGraph\\run\\[0]int\\local still holds 5. The active run keeps 9 in its local. CodeGraph\\run\\[1]int contains sourceValue."
       ],
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",

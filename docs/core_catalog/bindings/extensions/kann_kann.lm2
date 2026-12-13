@@ -8,4 +8,4 @@ KannNative:
             return: c.KAD_VAR
     ---
     VariableFlagCallSignature :: VariableFlagCall
-    @VariableFlagCallSignature: variableFlag VariableFlagCall\run
+    @VariableFlagCallSignature: variableFlag := VariableFlagCall\run

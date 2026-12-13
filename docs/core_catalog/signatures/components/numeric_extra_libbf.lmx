@@ -3,8 +3,7 @@
 
 C99SignatureData_numeric_extra_libbf:
     d_34556bf7dbf8230d05e9:
-        @BridgeAbi\Pointer: arg_opaque
-        @BridgeAbi\Pointer: arg_ptr
+        @BridgeAbi\Pointer: arg_opaque arg_ptr
         size_t: arg_size
         return: @BridgeAbi\Pointer
 

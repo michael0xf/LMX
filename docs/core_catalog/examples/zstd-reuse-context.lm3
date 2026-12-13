@@ -4,15 +4,17 @@ include: "../bindings/archive.lm2"
 ZstdReuseContext:
     return: int
     run:
-        []char: first := "first packet"
-        []char: second := "second packet: longer and independent"
+        []char:
+            first := "first packet"
+            second := "second packet: longer and independent"
         @archive\zstd\ZSTD_CCtx: context := archive\createCCtx()
         if: context = 0
             return: 1
         [128]uchar: packed
         [64]uchar: restored
-        int: failed := 0
-        int: i := 0
+        int:
+            failed := 0
+            i := 0
         while: i < 2
             @char: message := @first[0]
             size_t: messageSize := length(first)

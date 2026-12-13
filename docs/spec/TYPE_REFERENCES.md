@@ -109,8 +109,7 @@ capacity нет, length не меняется. При хотя бы одной �
 ## Тождество и допуск
 
 ```lmx
-[]int: var := [1 2]
-[]int: vr2 := [1 2 3]
+[]int: var := [1 2], vr2 := [1 2 3]
 [5]int: var5 := [1 2 3 4 5]
 [N]int: varN
 ```
@@ -250,8 +249,9 @@ value с таким префиксом. В частности:
 
 ```lmx
 lmx: savedType := type(obj)
-@: typeInfo := sys\descriptor(savedType)
-@: currentTypeInfo := sys\descriptor(type(obj))
+@:
+    typeInfo := sys\descriptor(savedType)
+    currentTypeInfo := sys\descriptor(type(obj))
 ```
 
 Ссылка savedType удерживает выбранное неизменяемое описание по обычному
@@ -263,8 +263,7 @@ lmx: savedType := type(obj)
 ```lmx
 lmx: T := type(point)
 T: var := @ColoredPoint
-lmx: declared := type(var)
-lmx: actual := type@(var)
+lmx: declared := type(var), actual := type@(var)
 ```
 
 Здесь `point` имеет тип `Point`, а `ColoredPoint` удовлетворяет структуре `Point`. Тогда `type(var)` даёт `Point`, `type@(var)` даёт `ColoredPoint`. Для `@Point: ptr := @ColoredPoint` допуск проходит. Для `@T: ptr := @ColoredPoint` требуется адрес переменной `T`, поэтому допуск не проходит. При выборе ветви [`choose`](LMX_semantics.ru.md#choose-type-branch) сопоставляет полный тип головы.

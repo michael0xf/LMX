@@ -1,0 +1,20 @@
+ScopeMessage:
+    int: childId ok value
+    []int: seen := [0 0]
+    int:
+        remaining := 2
+        failed := 0
+        total := 0
+    @: lifecycle result
+    stopped:
+        if: node\[]int\seen[childId] = 1
+            return
+        node\[]int\seen[childId] := 1
+        if: ok = 0
+            node\[3]int\failed := 1
+            lifecycle\requestStopChildren()
+        if: ok = 1
+            node\[3]int\total += value
+        node\[3]int\remaining -= 1
+        if: node\[3]int\remaining = 0
+            result\finish(1 - node\[3]int\failed, node\[3]int\total)

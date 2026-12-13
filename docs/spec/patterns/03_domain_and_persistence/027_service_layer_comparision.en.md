@@ -14,20 +14,17 @@ The listing shows the service, not the router and SQL backend. The transaction d
 
 ```lmx
 Checkout:
-    @: db
-    @: repository
-    int: accountId
-    int: amount
+    @: db repository
+    int: accountId amount
     body:
         @: account := repository\load(accountId)
         account\debit(amount := amount)
         repository\save(account := account)
     execute:
-        throws: copy(@partial\throws)
-        db\atomic(body := partial(@body, (db; repository; accountId; amount)))
+        db\atomic(@body)
 ```
 
-db.atomic, repository.load/save, and the domain operation account.debit are specified as ports. load provides a fresh copy; a failed request therefore does not corrupt the shared identity map. HTTP uses the existing profile and Message intake before the service. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract.
+`atomic` accepts the address of `body` and calls it before `execute` returns. The common header supplies the active call’s input values. `load` gives a fresh account copy. `debit` checks the amount before `save` stores the result.
 
 [Standalone listing](examples/lmx/027_service_layer.lm3)
 
@@ -75,7 +72,7 @@ The transport interfaces are thin; the service coordinates the domain and infras
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 250 | 12 |
+| LMX | 170 | 9 |
 | Python | 150 | 6 |
 | C# | 387 | 16 |
 

@@ -3,22 +3,16 @@
 
 C99SignatureData_scientific_formats_libxml2:
     d_0b1f503ace83786ab9e4:
-        @BridgeAbi\Pointer: arg_URL
-        @BridgeAbi\Pointer: arg_publicId
-        @BridgeAbi\Pointer: arg_context
+        @BridgeAbi\Pointer: arg_URL arg_publicId arg_context
         return: @BridgeAbi\Pointer
     d_0c9b10f6bf8fd4d5e186:
-        @BridgeAbi\Pointer: arg_URI
-        @BridgeAbi\Pointer: arg_encoder
+        @BridgeAbi\Pointer: arg_URI arg_encoder
         int: arg_compression
         return: @BridgeAbi\Pointer
     d_0cc939bb7edc2e41267f:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_loc
+        @BridgeAbi\Pointer: arg_ctx arg_loc
     d_0d59f525f0b87eeb4f64:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_target
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_ctx arg_target arg_data
     d_11cf9bdada3eafe95b1e:
         @BridgeAbi\Pointer: arg_ctx
         return: int
@@ -27,150 +21,95 @@ C99SignatureData_scientific_formats_libxml2:
     d_12a7f1df85730daaea70:
         @BridgeAbi\Pointer: arg_str
     d_132de0ab42f94ec15967:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_node
+        @BridgeAbi\Pointer: arg_ctx arg_node
         int: arg_nbLocators
-        @BridgeAbi\Pointer: arg_hrefs
-        @BridgeAbi\Pointer: arg_roles
+        @BridgeAbi\Pointer: arg_hrefs arg_roles
         int: arg_nbArcs
-        @BridgeAbi\Pointer: arg_from
-        @BridgeAbi\Pointer: arg_to
-        @BridgeAbi\Pointer: arg_show
-        @BridgeAbi\Pointer: arg_actuate
+        @BridgeAbi\Pointer: arg_from arg_to arg_show arg_actuate
         int: arg_nbTitles
-        @BridgeAbi\Pointer: arg_titles
-        @BridgeAbi\Pointer: arg_langs
+        @BridgeAbi\Pointer: arg_titles arg_langs
     d_1a5fb2723b583b75deb1:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_value
+        @BridgeAbi\Pointer: arg_ctx arg_value
     d_1ba73aeb567ff08792b5:
         @BridgeAbi\Pointer: arg_vctxt
     d_1c1e0c77376be8d0a938:
-        @BridgeAbi\Pointer: arg_payload
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_name2
-        @BridgeAbi\Pointer: arg_name3
+        @BridgeAbi\Pointer: arg_payload arg_data arg_name arg_name2 arg_name3
     d_1ec838962ddb19bffc7a:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_localname
-        @BridgeAbi\Pointer: arg_prefix
-        @BridgeAbi\Pointer: arg_URI
+        @BridgeAbi\Pointer: arg_ctx arg_localname arg_prefix arg_URI
         int: arg_nb_namespaces
         @BridgeAbi\Pointer: arg_namespaces
-        int: arg_nb_attributes
-        int: arg_nb_defaulted
+        int: arg_nb_attributes arg_nb_defaulted
         @BridgeAbi\Pointer: arg_attributes
     d_1fcadd613c4897dfbf55:
-        @BridgeAbi\Pointer: arg_userData
-        @BridgeAbi\Pointer: arg_error
+        @BridgeAbi\Pointer: arg_userData arg_error
     d_26b901f02e2b4a687f17:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\NativeValue: arg_href
-        @BridgeAbi\NativeValue: arg_role
-        @BridgeAbi\NativeValue: arg_title
+        @BridgeAbi\Pointer: arg_ctx arg_node
+        @BridgeAbi\NativeValue: arg_href arg_role arg_title
     d_2dd3620dcddb9cbc61de:
-        @BridgeAbi\Pointer: arg_payload
-        @BridgeAbi\Pointer: arg_name
+        @BridgeAbi\Pointer: arg_payload arg_name
         return: @BridgeAbi\Pointer
     d_304129710da022a8e467:
-        @BridgeAbi\Pointer: arg_user_data
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_parent
+        @BridgeAbi\Pointer: arg_user_data arg_node arg_parent
         return: int
     d_3720caf223f7809f3578:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_publicId
-        @BridgeAbi\Pointer: arg_systemId
-        @BridgeAbi\Pointer: arg_notationName
+        @BridgeAbi\Pointer: arg_ctx arg_name arg_publicId arg_systemId arg_notationName
     d_3a18ab37ff689d525f15:
-        @BridgeAbi\Pointer: arg_out
-        @BridgeAbi\Pointer: arg_outlen
-        @BridgeAbi\Pointer: arg_in
-        @BridgeAbi\Pointer: arg_inlen
+        @BridgeAbi\Pointer: arg_out arg_outlen arg_in arg_inlen
         return: int
     d_3fc12f73ae9cb6961573:
         @BridgeAbi\Pointer: arg_str
         return: @BridgeAbi\Pointer
     d_435c9f1bae9ab1c758c7:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_value
+        @BridgeAbi\Pointer: arg_ctx arg_value
         int: arg_len
     d_46881890b2821648bcc1:
-        @BridgeAbi\Pointer: arg_ctxt
-        @BridgeAbi\Pointer: arg_node
-        @BridgeAbi\Pointer: arg_nsName
-        @BridgeAbi\Pointer: arg_nsPrefix
+        @BridgeAbi\Pointer: arg_ctxt arg_node arg_nsName arg_nsPrefix
         return: @BridgeAbi\Pointer
     d_46eb1ab88e4e52ceb4e8:
         @BridgeAbi\Pointer: arg_obj
         int: arg_type
         return: int
     d_48de61751c23a1dc5786:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_value
+        @BridgeAbi\Pointer: arg_ctx arg_name arg_value
     d_4e76ca34c25ed1fc8e9a:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_buffer
+        @BridgeAbi\Pointer: arg_context arg_buffer
         int: arg_len
         return: int
     d_549409cb1bf687518c93:
         @BridgeAbi\Pointer: arg_ctx
         return: @BridgeAbi\Pointer
     d_54eaff63d4f5395082ac:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_elem
-        @BridgeAbi\Pointer: arg_fullname
-        int: arg_type
-        int: arg_def
-        @BridgeAbi\Pointer: arg_defaultValue
-        @BridgeAbi\Pointer: arg_tree
+        @BridgeAbi\Pointer: arg_ctx arg_elem arg_fullname
+        int: arg_type arg_def
+        @BridgeAbi\Pointer: arg_defaultValue arg_tree
     d_5680c9f494e3bd33b111:
-        @BridgeAbi\Pointer: arg_payload
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_name
+        @BridgeAbi\Pointer: arg_payload arg_data arg_name
     d_5853a1bce1eda0947ba3:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_file
-        @BridgeAbi\Pointer: arg_line
+        @BridgeAbi\Pointer: arg_ctx arg_file arg_line
         return: int
     d_5a4fd0ced464315f46c1:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_atts
+        @BridgeAbi\Pointer: arg_ctx arg_name arg_atts
     d_5a6e2104e76e7e484f35:
-        @BridgeAbi\Pointer: arg_vctxt
-        @BridgeAbi\Pointer: arg_out
-        @BridgeAbi\Pointer: arg_outlen
-        @BridgeAbi\Pointer: arg_in
-        @BridgeAbi\Pointer: arg_inlen
+        @BridgeAbi\Pointer: arg_vctxt arg_out arg_outlen arg_in arg_inlen
         int: arg_flush
         return: @BridgeAbi\NativeValue
     d_626bd31c008fc6f377ee:
         @BridgeAbi\Pointer: arg_ctx
     d_65dfbf4f6b40b6b91b3d:
-        @BridgeAbi\Pointer: arg_ctxt
-        @BridgeAbi\Pointer: arg_cur
+        @BridgeAbi\Pointer: arg_ctxt arg_cur
         return: @BridgeAbi\Pointer
     d_67dd03130d8675501970:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_node
+        @BridgeAbi\Pointer: arg_ctx arg_node
         int: arg_nbLocators
-        @BridgeAbi\Pointer: arg_hrefs
-        @BridgeAbi\Pointer: arg_roles
+        @BridgeAbi\Pointer: arg_hrefs arg_roles
         int: arg_nbTitles
-        @BridgeAbi\Pointer: arg_titles
-        @BridgeAbi\Pointer: arg_langs
+        @BridgeAbi\Pointer: arg_titles arg_langs
     d_74098067f9fa8cd0e0cb:
         @BridgeAbi\Pointer: arg_URI
         @BridgeAbi\NativeValue: arg_enc
         return: @BridgeAbi\Pointer
     d_75f4658597e8fa691ff5:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_name
+        @BridgeAbi\Pointer: arg_ctx arg_name
     d_76413fb0a2841a4f3298:
         @BridgeAbi\Pointer: arg_mem
         size_t: arg_size
@@ -181,79 +120,52 @@ C99SignatureData_scientific_formats_libxml2:
     d_86887bb5ebb6c9d0b691:
         return: @BridgeAbi\Pointer
     d_8698dec5bad5370232ed:
-        @BridgeAbi\Pointer: arg_data0
-        @BridgeAbi\Pointer: arg_data1
+        @BridgeAbi\Pointer: arg_data0 arg_data1
         return: int
     d_88348a02c92c1093c0d3:
-        @BridgeAbi\Pointer: arg_ctxt
-        @BridgeAbi\Pointer: arg_url
-        @BridgeAbi\Pointer: arg_publicId
-        @BridgeAbi\NativeValue: arg_type
-        @BridgeAbi\NativeValue: arg_flags
+        @BridgeAbi\Pointer: arg_ctxt arg_url arg_publicId
+        @BridgeAbi\NativeValue: arg_type arg_flags
         @BridgeAbi\Pointer: arg_out
         return: @BridgeAbi\NativeValue
     d_8fb077abfcbbc28e099c:
-        @BridgeAbi\Pointer: arg_vctxt
-        @BridgeAbi\Pointer: arg_name
+        @BridgeAbi\Pointer: arg_vctxt arg_name
         @BridgeAbi\NativeValue: arg_flags
         @BridgeAbi\Pointer: arg_out
         return: @BridgeAbi\NativeValue
     d_90b52ff0d73196e019a4:
-        @BridgeAbi\Pointer: arg_exec
-        @BridgeAbi\Pointer: arg_token
-        @BridgeAbi\Pointer: arg_transdata
-        @BridgeAbi\Pointer: arg_inputdata
+        @BridgeAbi\Pointer: arg_exec arg_token arg_transdata arg_inputdata
     d_a3ba247640e6329055ae:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_name
+        @BridgeAbi\Pointer: arg_ctx arg_name
         int: arg_type
         @BridgeAbi\Pointer: arg_content
     d_a4488ee4444ba6a7c459:
-        @BridgeAbi\Pointer: arg_ctxt
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_ns_uri
+        @BridgeAbi\Pointer: arg_ctxt arg_name arg_ns_uri
         return: @BridgeAbi\NativeValue
     d_a8bf8a3a77be230e7db4:
-        @BridgeAbi\Pointer: arg_arg
-        @BridgeAbi\Pointer: arg_msg
-        @BridgeAbi\NativeValue: arg_severity
-        @BridgeAbi\NativeValue: arg_locator
+        @BridgeAbi\Pointer: arg_arg arg_msg
+        @BridgeAbi\NativeValue: arg_severity arg_locator
     d_b087953ba769e869d65f:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_localname
-        @BridgeAbi\Pointer: arg_prefix
-        @BridgeAbi\Pointer: arg_URI
+        @BridgeAbi\Pointer: arg_ctx arg_localname arg_prefix arg_URI
     d_b8e4fa21861ffc00f16c:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_publicId
-        @BridgeAbi\Pointer: arg_systemId
+        @BridgeAbi\Pointer: arg_ctx arg_publicId arg_systemId
         return: @BridgeAbi\Pointer
     d_c3e1e736ae6ead86234a:
-        @BridgeAbi\Pointer: arg_ctxt
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_ns_uri
+        @BridgeAbi\Pointer: arg_ctxt arg_name arg_ns_uri
         return: @BridgeAbi\Pointer
     d_c957171534c05481a662:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_name
+        @BridgeAbi\Pointer: arg_ctx arg_name
         return: @BridgeAbi\Pointer
     d_cf3b8f11d7128fe3dbf0:
         @BridgeAbi\Pointer: arg_node
     d_d203e5eab8d57bb322f2:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_name
+        @BridgeAbi\Pointer: arg_ctx arg_name
         int: arg_type
-        @BridgeAbi\Pointer: arg_publicId
-        @BridgeAbi\Pointer: arg_systemId
-        @BridgeAbi\Pointer: arg_content
+        @BridgeAbi\Pointer: arg_publicId arg_systemId arg_content
     d_e08d0bcd6a8f32bee819:
         @BridgeAbi\Pointer: arg_filename
         return: @BridgeAbi\Pointer
     d_e5ada058b8af1822203e:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_publicId
-        @BridgeAbi\Pointer: arg_systemId
+        @BridgeAbi\Pointer: arg_ctx arg_name arg_publicId arg_systemId
     d_e71bb93077200563590e:
         @BridgeAbi\Pointer: arg_context
         return: int
@@ -263,21 +175,17 @@ C99SignatureData_scientific_formats_libxml2:
     d_ed2265aad99dd3ae76b1:
         @BridgeAbi\Pointer: arg_mem
     d_f007a26031c2a6602760:
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_user
+        @BridgeAbi\Pointer: arg_data arg_user
         return: int
     d_f2683da9ab31630f8fcd:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_node
+        @BridgeAbi\Pointer: arg_ctx arg_node
     d_f286cd59b2c68cff81e2:
-        @BridgeAbi\Pointer: arg_payload
-        @BridgeAbi\Pointer: arg_name
+        @BridgeAbi\Pointer: arg_payload arg_name
     d_fa06c71e3947d5ef8ae4:
         @BridgeAbi\Pointer: arg_ctxt
         int: arg_nargs
     d_ff6dcfcf67ef8f12f41f:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_ch
+        @BridgeAbi\Pointer: arg_ctx arg_ch
         int: arg_len
 
 C99Signatures_scientific_formats_libxml2:

@@ -1,0 +1,10 @@
+Source:
+    int:
+        x := 5
+        y := 8
+
+@: destination := (copy(@Source\int))
+
+@[]@:
+    sourceSlots := @Source\int
+    destinationSlots := destination

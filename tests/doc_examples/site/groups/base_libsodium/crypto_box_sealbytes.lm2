@@ -1,2 +1,2 @@
-size_t: measured crypto\libsodium\crypto_box_sealbytes()
-int: atLeast16 measured >= 16
+size_t: measured := crypto\libsodium\crypto_box_sealbytes()
+int: atLeast16 := measured >= 16

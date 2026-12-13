@@ -4,11 +4,12 @@ include: "../bindings/text.lm2"
 RegexReusePattern:
     return: int
     run:
-        []char: codePattern := "^[A-Z][A-Z]-[0-9][0-9][0-9]$\0"
-        []char: firstCode := "AB-123\0"
-        []char: secondCode := "ZX-009\0"
-        []char: lowercaseCode := "ab-123\0"
-        []char: extendedCode := "AB-123x\0"
+        []char:
+            codePattern := "^[A-Z][A-Z]-[0-9][0-9][0-9]$\0"
+            firstCode := "AB-123\0"
+            secondCode := "ZX-009\0"
+            lowercaseCode := "ab-123\0"
+            extendedCode := "AB-123x\0"
         text\tiny_regex_c\re_t: pattern := text\re_compile(@codePattern[0])
         int: length := 0
         Standard\assert(pattern != 0)

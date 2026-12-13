@@ -8,4 +8,4 @@ ShapelibNative:
             return: c.FTDouble
     ---
     DoubleFieldCallSignature :: DoubleFieldCall
-    @DoubleFieldCallSignature: doubleField DoubleFieldCall\run
+    @DoubleFieldCallSignature: doubleField := DoubleFieldCall\run

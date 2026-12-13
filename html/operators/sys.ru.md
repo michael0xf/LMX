@@ -22,8 +22,9 @@
 ```lmx
 []int: obj := [1 2 3]
 lmx: savedType := type(obj)
-@: valueFields := sys\descriptor(obj)
-@: typeInfo := sys\descriptor(savedType)
+@:
+    valueFields := sys\descriptor(obj)
+    typeInfo := sys\descriptor(savedType)
 ```
 
 `valueFields` содержит живые адреса трёх полей заголовка `obj`. `savedType` и `typeInfo` ссылаются на одно неизменяемое описание его типа.

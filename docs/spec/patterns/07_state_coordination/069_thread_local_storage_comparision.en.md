@@ -61,7 +61,7 @@ Message-local state is retained when a turn migrates to a different OS worker. T
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 70 | 6 |
+| LMX | 80 | 6 |
 | Java | 202 | 7 |
 | Rust | 157 | 5 |
 

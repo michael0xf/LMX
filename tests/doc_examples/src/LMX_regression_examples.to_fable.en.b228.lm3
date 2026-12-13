@@ -1,0 +1,9 @@
+effects:
+    int: calls := 0
+    return: int
+    tick:
+        node\int\calls += 1
+        return: 1
+    demo:
+        int: a := 0 && tick(), b := 1 || tick()
+        return: a * 10 + b

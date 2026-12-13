@@ -92,14 +92,14 @@ def read_source(path, ci):
             continue
         if root == prefixes["data"] and section:
             returned = re.fullmatch(r"        return: (.+)", line)
-            formal = re.fullmatch(r"        (.+?): ([A-Za-z_]\w*)", line)
+            formal = re.fullmatch(r"        (.+): ([A-Za-z_]\w*(?: [A-Za-z_]\w*)*)", line)
             shape = result["shapes"][root + "\\" + section]
             if returned:
                 if shape["return"] is not None:
                     raise ValueError("Duplicate signature result declaration")
                 shape["return"] = returned[1]
             elif formal:
-                shape["parameters"].append((formal[2], formal[1]))
+                shape["parameters"].extend((name, formal[1]) for name in formal[2].split())
         row = re.fullmatch(r"( *)@: ([A-Za-z_]\w*) (.+)", line)
         if not row:
             continue
@@ -240,7 +240,21 @@ def run(root, project):
         wrapper = root / "signature_adapters" / (ci + ".lm2")
         builder_definitions = set()
         if wrapper.is_file():
-            builder_definitions, builder_signatures = simple_definitions(read(wrapper))
+            builder_text = read(wrapper)
+            builder_definitions, builder_signatures = simple_definitions(builder_text)
+            # Use declaration order from the retained source, independent of the
+            # generator's sort. Repeated @ heads need zero-based indices.
+            evidence_rows = data["evidence"]
+            paths = set()
+            for position, key in enumerate(evidence_rows):
+                head = f"[{position}]@" if len(evidence_rows) > 1 else "@"
+                paths.add("\\".join(("C99SignatureEvidence_" + ci, head, key)))
+            targets = re.findall(r"sourceContract := ([^,]+),", builder_text)
+            check(len(targets) == builder_text.count("sourceId := "),
+                  ci + ": missing callback evidence argument")
+            for target in targets:
+                check(target in paths, ci + ": missing callback evidence field: " + target)
+                counts["callback_evidence_paths"] += 1
             all_definitions.update(builder_definitions)
             counts["named_signatures"] += len(builder_signatures)
             for name, rhs in builder_signatures.items():
@@ -353,6 +367,28 @@ def run(root, project):
 
     # Resolve only explicitly written simple DATA paths in the handwritten
     # examples. This inventory does not attempt full lexical/runtime lookup.
+    profiles = read(root / "matrix/backend_profiles.lmx")
+    declared_profiles = set()
+    for name, ci, number, eid in re.findall(
+            r"^    (\w+):\n(?:        #[^\n]*\n)*        @MatrixNativeCallAPI: call\n"
+            r"        @:\n"
+            r"            catalog := @C99Catalog_(\w+)\n"
+            r"            entry := @C99Catalog_\2\\Entries\\\[(\d+)\]@\\(capi_\w+)$",
+            profiles, re.M):
+        source = read(root / "bindings/source/catalog" / (ci + ".lmx"))
+        entries = re.findall(r"^        @: (capi_\w+) ", source.split("    Entries:\n", 1)[-1], re.M)
+        check(int(number) < len(entries) and entries[int(number)] == eid,
+              name + ": profile points outside its catalogue entry")
+        declared_profiles.add(name)
+        counts["matrix_entry_paths"] += 1
+    check(counts["matrix_entry_paths"] == profiles.count("@MatrixNativeCallAPI: call") > 0,
+          "Matrix profile is missing a catalogue path")
+    methods = read(root / "matrix/calls.lm2")
+    for name in re.findall(r"MatrixBackendProfiles\\(\w+)\\@MatrixNativeCallAPI\\call\(", methods):
+        check(name in declared_profiles, name + ": reference to missing matrix profile")
+        counts["matrix_call_paths"] += 1
+    check(counts["matrix_call_paths"] == methods.count("return: MatrixBackendProfiles\\") > 0,
+          "Incomplete path to a matrix profile's managed call")
     manual_signatures = {}
     for directory in ("bridge", "types", "matrix", "sqlite_catalog/src"):
         for path in sorted(p for p in (root / directory).iterdir() if p.suffix in {".lmx", ".lm2"}):

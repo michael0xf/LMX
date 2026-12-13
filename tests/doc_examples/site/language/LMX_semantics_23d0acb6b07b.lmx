@@ -1,5 +1,0 @@
-InfixOperands:
-    @: left
-    int: depth
-    @: right
-    const: int: PRIORITY

@@ -1,8 +1,9 @@
 # Ready Pattern values; none of these names invokes a nullary method.
 
 RxReadyEmptyPatternConfig:
-    @: probe := @RxEmptyProbe\probe
-    @: payload := 0
+    @:
+        probe := @RxEmptyProbe\probe
+        payload := 0
 
 RxReadyEmptyPattern:
     Call:
@@ -16,8 +17,9 @@ RxReadyEmptyPattern:
 const: @: emptyPattern := RxReadyEmptyPattern\Call\open
 
 RxReadyNeverPatternConfig:
-    @: probe := @RxNeverProbe\probe
-    @: payload := 0
+    @:
+        probe := @RxNeverProbe\probe
+        payload := 0
 
 RxReadyNeverPattern:
     Call:
@@ -31,8 +33,9 @@ RxReadyNeverPattern:
 const: @: neverPattern := RxReadyNeverPattern\Call\open
 
 RxReadyAnyElementConfig:
-    @: probe := @RxAnyProbe\probe
-    @: payload := 0
+    @:
+        probe := @RxAnyProbe\probe
+        payload := 0
 
 RxReadyAnyElement:
     Call:
@@ -46,8 +49,9 @@ RxReadyAnyElement:
 const: @: anyElement := RxReadyAnyElement\Call\open
 
 RxReadyLineCharConfig:
-    @: probe := @RxLineCharProbe\probe
-    @: payload := 0
+    @:
+        probe := @RxLineCharProbe\probe
+        payload := 0
 
 RxReadyLineChar:
     Call:
@@ -61,8 +65,9 @@ RxReadyLineChar:
 const: @: lineChar := RxReadyLineChar\Call\open
 
 RxReadyLineBreakConfig:
-    @: probe := @RxLineBreakProbe\probe
-    @: payload := 0
+    @:
+        probe := @RxLineBreakProbe\probe
+        payload := 0
 
 RxReadyLineBreak:
     Call:
@@ -76,8 +81,9 @@ RxReadyLineBreak:
 const: @: lineBreak := RxReadyLineBreak\Call\open
 
 RxReadyStartConfig:
-    @: probe := @RxStartProbe\probe
-    @: payload := 0
+    @:
+        probe := @RxStartProbe\probe
+        payload := 0
 
 RxReadyStart:
     Call:
@@ -91,8 +97,9 @@ RxReadyStart:
 const: @: start := RxReadyStart\Call\open
 
 RxReadyEndConfig:
-    @: probe := @RxEndProbe\probe
-    @: payload := 0
+    @:
+        probe := @RxEndProbe\probe
+        payload := 0
 
 RxReadyEnd:
     Call:
@@ -106,8 +113,9 @@ RxReadyEnd:
 const: @: end := RxReadyEnd\Call\open
 
 RxReadyLineStartConfig:
-    @: probe := @RxLineStartProbe\probe
-    @: payload := 0
+    @:
+        probe := @RxLineStartProbe\probe
+        payload := 0
 
 RxReadyLineStart:
     Call:
@@ -121,8 +129,9 @@ RxReadyLineStart:
 const: @: lineStart := RxReadyLineStart\Call\open
 
 RxReadyLineEndConfig:
-    @: probe := @RxLineEndProbe\probe
-    @: payload := 0
+    @:
+        probe := @RxLineEndProbe\probe
+        payload := 0
 
 RxReadyLineEnd:
     Call:
@@ -136,8 +145,9 @@ RxReadyLineEnd:
 const: @: lineEnd := RxReadyLineEnd\Call\open
 
 RxReadyAsciiDigitConfig:
-    @: probe := @RxPredicateProbe\probe
-    @: payload := @RxAsciiDigit\test
+    @:
+        probe := @RxPredicateProbe\probe
+        payload := @RxAsciiDigit\test
 RxReadyAsciiDigit:
     Call:
         @RxPreparedSource: source
@@ -150,8 +160,9 @@ RxReadyAsciiDigit:
 const: @: asciiDigit := RxReadyAsciiDigit\Call\open
 
 RxReadyAsciiLetterConfig:
-    @: probe := @RxPredicateProbe\probe
-    @: payload := @RxAsciiLetter\test
+    @:
+        probe := @RxPredicateProbe\probe
+        payload := @RxAsciiLetter\test
 RxReadyAsciiLetter:
     Call:
         @RxPreparedSource: source
@@ -164,8 +175,9 @@ RxReadyAsciiLetter:
 const: @: asciiLetter := RxReadyAsciiLetter\Call\open
 
 RxReadyAsciiWordConfig:
-    @: probe := @RxPredicateProbe\probe
-    @: payload := @RxAsciiWord\test
+    @:
+        probe := @RxPredicateProbe\probe
+        payload := @RxAsciiWord\test
 RxReadyAsciiWord:
     Call:
         @RxPreparedSource: source
@@ -178,8 +190,9 @@ RxReadyAsciiWord:
 const: @: asciiWord := RxReadyAsciiWord\Call\open
 
 RxReadyAsciiSpaceConfig:
-    @: probe := @RxPredicateProbe\probe
-    @: payload := @RxAsciiSpace\test
+    @:
+        probe := @RxPredicateProbe\probe
+        payload := @RxAsciiSpace\test
 RxReadyAsciiSpace:
     Call:
         @RxPreparedSource: source
@@ -192,8 +205,9 @@ RxReadyAsciiSpace:
 const: @: asciiSpace := RxReadyAsciiSpace\Call\open
 
 RxReadyWordBoundaryConfig:
-    @: probe := @RxBoundaryProbe\probe
-    @: payload := @RxAsciiWord\test
+    @:
+        probe := @RxBoundaryProbe\probe
+        payload := @RxAsciiWord\test
 RxReadyWordBoundary:
     Call:
         @RxPreparedSource: source

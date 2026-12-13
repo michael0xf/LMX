@@ -3,8 +3,7 @@
 # Ordinary call and Expression use these same bodies.
 
 FxProjectValue:
-    @: value
-    @: projection := 0
+    @: value projection := 0
     return: @
     get:
         throws: copy(@FxThrows\call)
@@ -13,24 +12,25 @@ FxProjectValue:
         return: FxApply\apply(projection, FxOne\make(value))
 
 FxEquals:
-    @: first
-    @: second
-    @: projection := 0
-    @: same := 0
+    @:
+        first
+        second
+        projection := 0
+        same := 0
     return: int
     equals:
         throws: copy(@FxThrows\predicate)
-        @: heldFirst := first
-        @: heldSecond := second
-        @: heldProjection := projection
-        @: heldSame := same
-        @: a := FxProjectValue\get(heldFirst heldProjection)
-        @: b := FxProjectValue\get(heldSecond heldProjection)
+        @:
+            heldFirst := first
+            heldSecond := second
+            heldProjection := projection
+            heldSame := same
+            a := FxProjectValue\get(heldFirst heldProjection)
+            b := FxProjectValue\get(heldSecond heldProjection)
         return: FxValueSame\test(a b heldSame)
 
 FxPipe:
-    @: value
-    @: stages
+    @: value stages
     return: @
     pipe:
         throws: copy(@FxThrows\call) FxArity ReceiverIndex
@@ -39,8 +39,7 @@ FxPipe:
         @: current := value
         int: i := 0
         while: i < length(heldStages)
-            @: stage := \FxSeqRead\read(heldStages i)
-            @: shape := FxKernel\signature(stage)
+            @: stage := \FxSeqRead\read(heldStages i), shape := FxKernel\signature(stage)
             if: length(shape\inputTypes) != 1 || shape\hasResult = 0
                 throw: FxArity()
             current := FxApply\apply(stage, FxOne\make(current))
@@ -53,55 +52,54 @@ FxPipeState:
     @: stages := 0
 
 FxPipeEngine:
-    @: state
-    @: frame
+    @: state frame
     return: @
     run:
         throws: copy(@FxThrows\call) FxArity ReceiverIndex
-        @: heldState := state
-        @: heldFrame := frame
-        @: slot := FxKernel\frameSlot(heldFrame 0 1)
+        @:
+            heldState := state
+            heldFrame := frame
+            slot := FxKernel\frameSlot(heldFrame 0 1)
         return: FxPipe\pipe(slot\value heldState\stages)
 
 FxPipeBuild:
-    @: inputType
-    @: stages
+    @: inputType stages
     return: @
     make:
         throws: copy(@FxThrows\adapter)
-        @: resultType := FxKernel\normalizeType(inputType)
-        @: failures := (copy(()))
+        @: resultType := FxKernel\normalizeType(inputType), failures := (copy(()))
         int: i := 0
         while: i < length(stages)
-            @: operation := \FxSeqRead\read(stages i)
-            @: shape := FxKernel\signature(operation)
+            @:
+                operation := \FxSeqRead\read(stages i)
+                shape := FxKernel\signature(operation)
             if: length(shape\inputTypes) != 1 || shape\hasResult = 0
                 throw: FxArity()
             resultType := shape\resultType
             failures := FxFailures\union(failures shape\throws)
             i += 1
-        @: input := FxKernel\normalizeType(inputType)
-        @: contract := FxSignatures\make(FxOne\make(input), resultType)
-        @: state := (@: stages := 0)
+        @:
+            input := FxKernel\normalizeType(inputType)
+            contract := FxSignatures\make(FxOne\make(input), resultType)
+            state := (merge(@FxPipeState, ()))
         state\@\stages := FxSeqRecords\make(stages)
         return: FxWrap\make(contract, @FxPipeEngine\run, state, failures)
 
 FxRetryValue:
-    @: operation
-    @: retryOn
+    @: operation retryOn
     int: limit
-    @: delay := 0
-    @: arguments := ()
+    @: delay := 0, arguments := ()
     return: @
     retry:
         throws: copy(@FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
         int: heldLimit := limit
         if: heldLimit < 1
             throw: FxArity()
-        @: heldOperation := operation
-        @: heldArguments := arguments
-        @: heldRetryOn := 0
-        @: heldDelay := 0
+        @:
+            heldOperation := operation
+            heldArguments := arguments
+            heldRetryOn := 0
+            heldDelay := 0
         if: heldLimit > 1
             heldRetryOn := retryOn
             heldDelay := delay
@@ -121,15 +119,15 @@ FxRetryValue:
 # retryPost owns asynchronous Message completion. Their effects stay distinct.
 
 FxRetryValueState:
-    @: operation := 0
-    @: retryOn := 0
+    @:
+        operation := 0
+        retryOn := 0
+        delay := 0
+        arguments := ()
     int: limit := 0
-    @: delay := 0
-    @: arguments := ()
 
 FxRetryValueEngine:
-    @: state
-    @: frame
+    @: state frame
     return: @
     run:
         throws: copy(@FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
@@ -142,11 +140,9 @@ FxRetryValueEngine:
         )
 
 FxRetryBuild:
-    @: operation
-    @: retryOn
+    @: operation retryOn
     int: limit
-    @: delay := 0
-    @: arguments := ()
+    @: delay := 0, arguments := ()
     return: @
     make:
         throws: copy(@FxThrows\adapter)
@@ -162,8 +158,9 @@ FxRetryBuild:
             if: length(delayShape\inputTypes) != 1
                 throw: FxArity()
             failures := FxFailures\union(failures delayShape\throws)
-        @: contract := FxSignatures\make((), shape\resultType)
-        @: state := (@: operation := 0; @: retryOn := 0; int: limit := 0; @: delay := 0; @: arguments := ())
+        @:
+            contract := FxSignatures\make((), shape\resultType)
+            state := (merge(@FxRetryValueState, ()))
         state\operation := operation
         state\retryOn := retryOn
         state\limit := limit

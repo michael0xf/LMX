@@ -1,57 +1,66 @@
 C99Help_documents_md4c:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "documents:md4c"
-    []char: revision "2026-12-06"
-    []char: adapterFile "document.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/documents_md4c.lmx"
-    []char: methodGuide "help/documents_md4c.md#method-capi_30bf1b1fd3228f1f"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "documents:md4c"
+        revision := "2026-12-06"
+        adapterFile := "document.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/documents_md4c.lmx"
+        methodGuide := "help/documents_md4c.md#method-capi_30bf1b1fd3228f1f"
     Brief:
-        []char: title "MD4C Markdown"
-        []char: summary "Markdown parsing through synchronous block, span and text callbacks. Callbacks return status immediately; borrowed source slices are valid only under the parser contract."
-        []char: operation "Parse the three-byte Markdown heading # H with callbacks that accept every event."
-        []char: nativeSymbol "md_parse"
-        []char: cDeclaration "int md_parse ( const MD_CHAR * text , MD_SIZE size , const MD_PARSER * parser , void * userdata )"
-        []char: nativeResult "int"
-        []char: resultModel "int"
-        []char: adapterResult "int"
-        []char: version "v0.6.0"
-        []char: license "MIT"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "MD4C Markdown"
+            summary := "Markdown parsing through synchronous block, span and text callbacks. Callbacks return status immediately; borrowed source slices are valid only under the parser contract."
+            operation := "Parse the three-byte Markdown heading # H with callbacks that accept every event."
+            nativeSymbol := "md_parse"
+            cDeclaration := "int md_parse ( const MD_CHAR * text , MD_SIZE size , const MD_PARSER * parser , void * userdata )"
+            nativeResult := "int"
+            resultModel := "int"
+            adapterResult := "int"
+            version := "v0.6.0"
+            license := "MIT"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "MD4C — Markdown"
-            []char: summary "Разбор Markdown через синхронные обработчики блоков, фрагментов и текста. Обработчики сразу возвращают статус; время жизни заимствованных срезов исходника задаёт контракт парсера."
-            []char: operation "Разбор трёхбайтового заголовка Markdown # H с обработчиками, принимающими каждое событие."
+            []char:
+                title := "MD4C — Markdown"
+                summary := "Разбор Markdown через синхронные обработчики блоков, фрагментов и текста. Обработчики сразу возвращают статус; время жизни заимствованных срезов исходника задаёт контракт парсера."
+                operation := "Разбор трёхбайтового заголовка Markdown # H с обработчиками, принимающими каждое событие."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-        []char: condition00 "Register all required callbacks for the entire parse; they may collect events but cannot substitute asynchronous Message for a required immediate C status return."
-        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
-        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+            condition00 := "Register all required callbacks for the entire parse; they may collect events but cannot substitute asynchronous Message for a required immediate C status return."
+            observations := "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+            observationScope := "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
     ---
     Fixture:
-        []char: entry "capi_30bf1b1fd3228f1f"
-        []char: adapter "document\\markup\\md_parse"
-        []char: call "document\\markup\\md_parse"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_30bf1b1fd3228f1f"
+            adapter := "document\\markup\\md_parse"
+            call := "document\\markup\\md_parse"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "text"
-            []char: meaning "A readable three-byte Markdown source."
-            []char: valueNotation "\"# H\""
+            []char:
+                name := "text"
+                meaning := "A readable three-byte Markdown source."
+                valueNotation := "\"# H\""
         argument01:
-            []char: name "size"
-            []char: meaning "Source byte length."
-            []char: valueNotation "3"
+            []char:
+                name := "size"
+                meaning := "Source byte length."
+                valueNotation := "3"
         argument02:
-            []char: name "parser"
-            []char: meaning "An MD_PARSER with abi_version = 0, flags = 0 and valid synchronous callbacks that return 0 for every event."
+            []char:
+                name := "parser"
+                meaning := "An MD_PARSER with abi_version = 0, flags = 0 and valid synchronous callbacks that return 0 for every event."
         argument03:
-            []char: name "userdata"
-            []char: meaning "A live callback collector recording block/span/text events."
+            []char:
+                name := "userdata"
+                meaning := "A live callback collector recording block/span/text events."
     ---
     Contracts:
         ObserveEventCount :: (const: @document\markup\md4c\MD_CHAR: input0; document\markup\md4c\MD_SIZE: input1; const: @document\markup\md4c\MD_PARSER: input2; @: input3; int: nativeResult; return: size_t)
@@ -70,32 +79,37 @@ C99Help_documents_md4c:
                 return: document\markup\md_parse(text size parser userdata)
     ---
     Tests:
-        []char: file "documents_md4c.help.lm2"
-        []char: entry "C99Help_documents_md4c\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_documents_md4c\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "Parse the three-byte Markdown heading # H with callbacks that accept every event."
+        []char:
+            file := "documents_md4c.help.lm2"
+            entry := "C99Help_documents_md4c\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_documents_md4c\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "Parse the three-byte Markdown heading # H with callbacks that accept every event."
         observationEventCount:
-            []char: argument "observeEventCount"
-            []char: meaning "Read the number of recorded parser callbacks for this parse."
-            []char: resultType "size_t"
-            []char: expected "5"
+            []char:
+                argument := "observeEventCount"
+                meaning := "Read the number of recorded parser callbacks for this parse."
+                resultType := "size_t"
+                expected := "5"
         observationHeadingLevel:
-            []char: argument "observeHeadingLevel"
-            []char: meaning "Read the level of the single entered MD_BLOCK_H event."
-            []char: resultType "uint"
-            []char: expected "1"
+            []char:
+                argument := "observeHeadingLevel"
+                meaning := "Read the level of the single entered MD_BLOCK_H event."
+                resultType := "uint"
+                expected := "1"
         observationHeadingText:
-            []char: argument "observeHeadingText"
-            []char: meaning "Read the concatenated MD_TEXT_NORMAL bytes inside the heading. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
-            []char: resultType "[]uint8_t"
-            []char: expected "[72]"
+            []char:
+                argument := "observeHeadingText"
+                meaning := "Read the concatenated MD_TEXT_NORMAL bytes inside the heading. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
+                resultType := "[]uint8_t"
+                expected := "[72]"
         observationBalancedHeadingEvents:
-            []char: argument "observeBalancedHeadingEvents"
-            []char: meaning "Return 1 only for this recorded order: enter DOC, enter H, text NORMAL, leave H, leave DOC. Observe the callback log, not a prefilled success flag."
-            []char: resultType "int"
-            []char: expected "1"
+            []char:
+                argument := "observeBalancedHeadingEvents"
+                meaning := "Return 1 only for this recorded order: enter DOC, enter H, text NORMAL, leave H, leave DOC. Observe the callback log, not a prefilled success flag."
+                resultType := "int"
+                expected := "1"
         behavior:
             const: @document\markup\md4c\MD_CHAR: text
             document\markup\md4c\MD_SIZE: size
@@ -108,61 +122,67 @@ C99Help_documents_md4c:
             return: int
             check:
                 throws: copy(@observeEventCount\throws) copy(@observeHeadingLevel\throws) copy(@observeHeadingText\throws) copy(@observeBalancedHeadingEvents\throws)
-                @C99Help_documents_md4c\Contracts\ObserveEventCount: savedEventCount observeEventCount
-                @C99Help_documents_md4c\Contracts\ObserveHeadingLevel: savedHeadingLevel observeHeadingLevel
-                @C99Help_documents_md4c\Contracts\ObserveHeadingText: savedHeadingText observeHeadingText
-                @C99Help_documents_md4c\Contracts\ObserveBalancedHeadingEvents: savedBalancedHeadingEvents observeBalancedHeadingEvents
-                const: @document\markup\md4c\MD_CHAR: input00_00 text
-                document\markup\md4c\MD_SIZE: input00_01 size
-                const: @document\markup\md4c\MD_PARSER: input00_02 parser
-                @: input00_03 userdata
-                int: actual00 C99Help_documents_md4c\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
+                @C99Help_documents_md4c\Contracts\ObserveEventCount: savedEventCount := observeEventCount
+                @C99Help_documents_md4c\Contracts\ObserveHeadingLevel: savedHeadingLevel := observeHeadingLevel
+                @C99Help_documents_md4c\Contracts\ObserveHeadingText: savedHeadingText := observeHeadingText
+                @C99Help_documents_md4c\Contracts\ObserveBalancedHeadingEvents: savedBalancedHeadingEvents := observeBalancedHeadingEvents
+                const: @document\markup\md4c\MD_CHAR: input00_00 := text
+                document\markup\md4c\MD_SIZE: input00_01 := size
+                const: @document\markup\md4c\MD_PARSER: input00_02 := parser
+                @: input00_03 := userdata
+                int: actual00 := C99Help_documents_md4c\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != (0)
                     return: 0
-                size_t: observed0EventCount savedEventCount(input00_00 input00_01 input00_02 input00_03 actual00)
+                size_t: observed0EventCount := savedEventCount(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: observed0EventCount != (5)
                     return: 0
-                uint: observed0HeadingLevel savedHeadingLevel(input00_00 input00_01 input00_02 input00_03 actual00)
+                uint: observed0HeadingLevel := savedHeadingLevel(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: observed0HeadingLevel != (1)
                     return: 0
-                []uint8_t: observed0HeadingText savedHeadingText(input00_00 input00_01 input00_02 input00_03 actual00)
+                []uint8_t: observed0HeadingText := savedHeadingText(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: length(observed0HeadingText) != 1
                     return: 0
                 if: observed0HeadingText[0] != 72
                     return: 0
-                int: observed0BalancedHeadingEvents savedBalancedHeadingEvents(input00_00 input00_01 input00_02 input00_03 actual00)
+                int: observed0BalancedHeadingEvents := savedBalancedHeadingEvents(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: observed0BalancedHeadingEvents != (1)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/md4c/src/md4c.h"
-            int: line 477
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "md_parse returns 0 on success; nonzero callback results abort parsing."
-            []char: sha256 "d0c14762f1eac3cd9d1c08c3a287b61d93ee2382e5a22ee48f5a6f3ad2c2349d"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/md4c/src/md4c.h"
+            int: line := 477
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "md_parse returns 0 on success; nonzero callback results abort parsing."
+                sha256 := "d0c14762f1eac3cd9d1c08c3a287b61d93ee2382e5a22ee48f5a6f3ad2c2349d"
         local001:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/md4c/src/md4c.c"
-            int: line 7339
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Requires parser abi_version = 0 before processing the source."
-            []char: sha256 "b9102e0ddfdfd494fdda903f79c554ffaab7e87b4eeb85b4c113057dee3e0728"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/md4c/src/md4c.c"
+            int: line := 7339
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Requires parser abi_version = 0 before processing the source."
+                sha256 := "b9102e0ddfdfd494fdda903f79c554ffaab7e87b4eeb85b4c113057dee3e0728"
         upstream000:
-            []char: url "https://codeload.github.com/mity/md4c/tar.gz/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://codeload.github.com/mity/md4c/tar.gz/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char: url "https://github.com/mity/md4c"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/mity/md4c"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream002:
-            []char: url "https://github.com/mity/md4c/releases/tag/v0.6.0"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/mity/md4c/releases/tag/v0.6.0"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/md4c/src/md4c.c"
-            int: line 7339
-            []char: kind "c_source"
-            []char: symbol "md_parse"
-            []char: sha256 "b9102e0ddfdfd494fdda903f79c554ffaab7e87b4eeb85b4c113057dee3e0728"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.c&lang=en#line-7339"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.c&lang=ru#line-7339"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/md4c/src/md4c.c"
+            int: line := 7339
+            []char:
+                kind := "c_source"
+                symbol := "md_parse"
+                sha256 := "b9102e0ddfdfd494fdda903f79c554ffaab7e87b4eeb85b4c113057dee3e0728"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.c&lang=en#line-7339"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.c&lang=ru#line-7339"

@@ -56,7 +56,7 @@ H3Error areNeighborCells ( H3Index origin , H3Index destination , int * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`areNeighborCells`](../geo.lm2#L2855):**
+**Call shape [`areNeighborCells`](../geo.lm2#L2852):**
 
 ```lm2
 geo\h3\areNeighborCells(input_origin input_destination input_out)
@@ -64,9 +64,9 @@ geo\h3\areNeighborCells(input_origin input_destination input_out)
 
 **C implementation:** [directedEdge.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-38)
 
-Source: [h3api.h.in:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-699) · [LMX adapter: geo.lm2:2846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2846)
+Source: [h3api.h.in:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-699) · [LMX adapter: geo.lm2:2844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2844)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:699 (h3: areNeighborCells)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-699) · [LMX adapter: geo.lm2:2846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2846)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:699 (h3: areNeighborCells)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-699) · [LMX adapter: geo.lm2:2844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2844)
 
 
 <a id="method-capi_3e51d32ced145ca7"></a>
@@ -87,7 +87,7 @@ H3Error cellAreaKm2 ( H3Index h , double * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellAreaKm2`](../geo.lm2#L3241):**
+**Call shape [`cellAreaKm2`](../geo.lm2#L3234):**
 
 ```lm2
 geo\h3\cellAreaKm2(input_h input_out)
@@ -95,9 +95,9 @@ geo\h3\cellAreaKm2(input_h input_out)
 
 **C implementation:** [area.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Farea.c&lang=en#line-210)
 
-Source: [h3api.h.in:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-405) · [LMX adapter: geo.lm2:3234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3234)
+Source: [h3api.h.in:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-405) · [LMX adapter: geo.lm2:3227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3227)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:405 (h3: cellAreaKm2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-405) · [LMX adapter: geo.lm2:3234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3234)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:405 (h3: cellAreaKm2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-405) · [LMX adapter: geo.lm2:3227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3227)
 
 
 <a id="method-capi_333076c0a581afb8"></a>
@@ -118,7 +118,7 @@ H3Error cellAreaM2 ( H3Index h , double * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellAreaM2`](../geo.lm2#L3247):**
+**Call shape [`cellAreaM2`](../geo.lm2#L3240):**
 
 ```lm2
 geo\h3\cellAreaM2(input_h input_out)
@@ -126,9 +126,9 @@ geo\h3\cellAreaM2(input_h input_out)
 
 **C implementation:** [area.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Farea.c&lang=en#line-225)
 
-Source: [h3api.h.in:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-408) · [LMX adapter: geo.lm2:3234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3234)
+Source: [h3api.h.in:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-408) · [LMX adapter: geo.lm2:3227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3227)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:408 (h3: cellAreaM2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-408) · [LMX adapter: geo.lm2:3234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3234)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:408 (h3: cellAreaM2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-408) · [LMX adapter: geo.lm2:3227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3227)
 
 
 <a id="method-capi_2103ceac69c8bbee"></a>
@@ -149,7 +149,7 @@ H3Error cellAreaRads2 ( H3Index h , double * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellAreaRads2`](../geo.lm2#L3253):**
+**Call shape [`cellAreaRads2`](../geo.lm2#L3246):**
 
 ```lm2
 geo\h3\cellAreaRads2(input_h input_out)
@@ -157,9 +157,9 @@ geo\h3\cellAreaRads2(input_h input_out)
 
 **C implementation:** [area.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Farea.c&lang=en#line-120)
 
-Source: [h3api.h.in:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-401) · [LMX adapter: geo.lm2:3234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3234)
+Source: [h3api.h.in:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-401) · [LMX adapter: geo.lm2:3227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3227)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:401 (h3: cellAreaRads2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-401) · [LMX adapter: geo.lm2:3234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3234)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:401 (h3: cellAreaRads2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-401) · [LMX adapter: geo.lm2:3227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3227)
 
 
 <a id="method-capi_8a2a8688257b6f2e"></a>
@@ -200,7 +200,7 @@ for (int v = 0; v < boundary.numVerts; v++) {
 
 Example license — Apache-2.0.
 
-**Call shape [`cellToBoundary`](../geo.lm2#L3081):**
+**Call shape [`cellToBoundary`](../geo.lm2#L3075):**
 
 ```lm2
 geo\h3\cellToBoundary(input_h3 input_gp)
@@ -208,9 +208,9 @@ geo\h3\cellToBoundary(input_h3 input_gp)
 
 **C implementation:** [h3Index.c:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1211)
 
-Source: [h3api.h.in:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-251) · [LMX adapter: geo.lm2:3074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3074) · [index.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Findex.c&lang=en#line-40)
+Source: [h3api.h.in:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-251) · [LMX adapter: geo.lm2:3068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3068) · [index.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Findex.c&lang=en#line-40)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:251 (h3: cellToBoundary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-251) · [LMX adapter: geo.lm2:3074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3074)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:251 (h3: cellToBoundary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-251) · [LMX adapter: geo.lm2:3068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3068)
 
 
 <a id="method-capi_24d3ff62be974c3b"></a>
@@ -232,7 +232,7 @@ H3Error cellToCenterChild ( H3Index h , int childRes , H3Index * child )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToCenterChild`](../geo.lm2#L2912):**
+**Call shape [`cellToCenterChild`](../geo.lm2#L2906):**
 
 ```lm2
 geo\h3\cellToCenterChild(input_h input_childRes input_child)
@@ -240,9 +240,9 @@ geo\h3\cellToCenterChild(input_h input_childRes input_child)
 
 **C implementation:** [h3Index.c:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-536)
 
-Source: [h3api.h.in:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-616) · [LMX adapter: geo.lm2:2903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2903)
+Source: [h3api.h.in:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-616) · [LMX adapter: geo.lm2:2897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2897)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:616 (h3: cellToCenterChild)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-616) · [LMX adapter: geo.lm2:2903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2903)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:616 (h3: cellToCenterChild)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-616) · [LMX adapter: geo.lm2:2897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2897)
 
 
 <a id="method-capi_af917a3d95a1071f"></a>
@@ -264,7 +264,7 @@ H3Error cellToChildPos ( H3Index child , int parentRes , int64_t * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToChildPos`](../geo.lm2#L3045):**
+**Call shape [`cellToChildPos`](../geo.lm2#L3039):**
 
 ```lm2
 geo\h3\cellToChildPos(input_child input_parentRes input_out)
@@ -272,9 +272,9 @@ geo\h3\cellToChildPos(input_child input_parentRes input_out)
 
 **C implementation:** [h3Index.c:1387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1387)
 
-Source: [h3api.h.in:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-626) · [LMX adapter: geo.lm2:3036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3036)
+Source: [h3api.h.in:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-626) · [LMX adapter: geo.lm2:3030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3030)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:626 (h3: cellToChildPos)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-626) · [LMX adapter: geo.lm2:3036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3036)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:626 (h3: cellToChildPos)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-626) · [LMX adapter: geo.lm2:3030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3030)
 
 
 <a id="method-capi_ce305b84260d8c92"></a>
@@ -296,7 +296,7 @@ H3Error cellToChildren ( H3Index h , int childRes , H3Index * children )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToChildren`](../geo.lm2#L2925):**
+**Call shape [`cellToChildren`](../geo.lm2#L2919):**
 
 ```lm2
 geo\h3\cellToChildren(input_h input_childRes input_children)
@@ -304,9 +304,9 @@ geo\h3\cellToChildren(input_h input_childRes input_children)
 
 **C implementation:** [h3Index.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-499)
 
-Source: [h3api.h.in:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-606) · [LMX adapter: geo.lm2:2916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2916)
+Source: [h3api.h.in:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-606) · [LMX adapter: geo.lm2:2910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2910)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:606 (h3: cellToChildren)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-606) · [LMX adapter: geo.lm2:2916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2916)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:606 (h3: cellToChildren)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-606) · [LMX adapter: geo.lm2:2910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2910)
 
 
 <a id="method-capi_35d29cbc456ab3eb"></a>
@@ -328,7 +328,7 @@ H3Error cellToChildrenSize ( H3Index h , int childRes , int64_t * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToChildrenSize`](../geo.lm2#L3058):**
+**Call shape [`cellToChildrenSize`](../geo.lm2#L3052):**
 
 ```lm2
 geo\h3\cellToChildrenSize(input_h input_childRes input_out)
@@ -336,9 +336,9 @@ geo\h3\cellToChildrenSize(input_h input_childRes input_out)
 
 **C implementation:** [h3Index.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-460)
 
-Source: [h3api.h.in:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-602) · [LMX adapter: geo.lm2:3049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3049)
+Source: [h3api.h.in:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-602) · [LMX adapter: geo.lm2:3043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3043)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:602 (h3: cellToChildrenSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-602) · [LMX adapter: geo.lm2:3049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3049)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:602 (h3: cellToChildrenSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-602) · [LMX adapter: geo.lm2:3043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3043)
 
 
 <a id="method-capi_a55975fb79c71cfe"></a>
@@ -378,7 +378,7 @@ H3Error cellToLatLng ( H3Index h3 , LatLng * g )
 
 Example license — Apache-2.0.
 
-**Call shape [`cellToLatLng`](../geo.lm2#L3165):**
+**Call shape [`cellToLatLng`](../geo.lm2#L3158):**
 
 ```lm2
 geo\h3\cellToLatLng(input_h3 input_g)
@@ -386,9 +386,9 @@ geo\h3\cellToLatLng(input_h3 input_g)
 
 **C implementation:** [h3Index.c:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1195)
 
-Source: [h3api.h.in:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-243) · [LMX adapter: geo.lm2:3158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3158) · [index.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Findex.c&lang=en#line-54)
+Source: [h3api.h.in:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-243) · [LMX adapter: geo.lm2:3151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3151) · [index.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Findex.c&lang=en#line-54)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:243 (h3: cellToLatLng)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-243) · [LMX adapter: geo.lm2:3158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3158)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:243 (h3: cellToLatLng)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-243) · [LMX adapter: geo.lm2:3151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3151)
 
 
 <a id="method-capi_44dcf5cef7bc75fa"></a>
@@ -411,7 +411,7 @@ H3Error cellToLocalIj ( H3Index origin , H3Index h3 , uint32_t mode , CoordIJ * 
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToLocalIj`](../geo.lm2#L2898):**
+**Call shape [`cellToLocalIj`](../geo.lm2#L2892):**
 
 ```lm2
 geo\h3\cellToLocalIj(input_origin input_h3 input_mode input_out)
@@ -419,9 +419,9 @@ geo\h3\cellToLocalIj(input_origin input_h3 input_mode input_out)
 
 **C implementation:** [localij.c:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=en#line-536)
 
-Source: [h3api.h.in:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-853) · [LMX adapter: geo.lm2:2887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2887)
+Source: [h3api.h.in:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-853) · [LMX adapter: geo.lm2:2882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2882)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:853 (h3: cellToLocalIj)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-853) · [LMX adapter: geo.lm2:2887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2887)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:853 (h3: cellToLocalIj)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-853) · [LMX adapter: geo.lm2:2882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2882)
 
 
 <a id="method-capi_bd4a8e78ad46336b"></a>
@@ -443,7 +443,7 @@ H3Error cellToParent ( H3Index h , int parentRes , H3Index * parent )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToParent`](../geo.lm2#L2938):**
+**Call shape [`cellToParent`](../geo.lm2#L2932):**
 
 ```lm2
 geo\h3\cellToParent(input_h input_parentRes input_parent)
@@ -451,9 +451,9 @@ geo\h3\cellToParent(input_h input_parentRes input_parent)
 
 **C implementation:** [h3Index.c:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-416)
 
-Source: [h3api.h.in:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-592) · [LMX adapter: geo.lm2:2929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2929)
+Source: [h3api.h.in:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-592) · [LMX adapter: geo.lm2:2923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2923)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:592 (h3: cellToParent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-592) · [LMX adapter: geo.lm2:2929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2929)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:592 (h3: cellToParent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-592) · [LMX adapter: geo.lm2:2923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2923)
 
 <a id="scenario-more_science_cell_parent_aggregation"></a>
 **Aggregating an H3 cell to its parent**
@@ -467,8 +467,7 @@ include: "../bindings/extensions/geospatial_h3.lm2"
 CellParentAggregation:
     return: int
     run:
-        geo\h3\H3Index: cell
-        geo\h3\H3Index: parent
+        geo\h3\H3Index: cell parent
         [17]char: text
         Standard\assert(geo\stringToH3("8928308280fffff" @cell) = H3Native\success())
         Standard\assert(geo\isValidCell(cell) && geo\getResolution(cell) = 9)
@@ -504,7 +503,7 @@ H3Error cellToVertex ( H3Index origin , int vertexNum , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToVertex`](../geo.lm2#L2985):**
+**Call shape [`cellToVertex`](../geo.lm2#L2979):**
 
 ```lm2
 geo\h3\cellToVertex(input_origin input_vertexNum input_out)
@@ -512,9 +511,9 @@ geo\h3\cellToVertex(input_origin input_vertexNum input_out)
 
 **C implementation:** [vertex.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=en#line-213)
 
-Source: [h3api.h.in:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-788) · [LMX adapter: geo.lm2:2976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2976)
+Source: [h3api.h.in:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-788) · [LMX adapter: geo.lm2:2970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2970)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:788 (h3: cellToVertex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-788) · [LMX adapter: geo.lm2:2976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2976)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:788 (h3: cellToVertex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-788) · [LMX adapter: geo.lm2:2970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2970)
 
 
 <a id="method-capi_64e6a615579121e0"></a>
@@ -535,7 +534,7 @@ H3Error cellToVertexes ( H3Index origin , H3Index * vertexes )
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellToVertexes`](../geo.lm2#L3139):**
+**Call shape [`cellToVertexes`](../geo.lm2#L3133):**
 
 ```lm2
 geo\h3\cellToVertexes(input_origin input_vertexes)
@@ -543,9 +542,9 @@ geo\h3\cellToVertexes(input_origin input_vertexes)
 
 **C implementation:** [vertex.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=en#line-301)
 
-Source: [h3api.h.in:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-797) · [LMX adapter: geo.lm2:3132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3132)
+Source: [h3api.h.in:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-797) · [LMX adapter: geo.lm2:3126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3126)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:797 (h3: cellToVertexes)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-797) · [LMX adapter: geo.lm2:3132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3132)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:797 (h3: cellToVertexes)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-797) · [LMX adapter: geo.lm2:3126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3126)
 
 
 <a id="method-capi_bba38623cb312db4"></a>
@@ -587,7 +586,7 @@ int main(int argc, char *argv[]) {
 
 Example license — Apache-2.0.
 
-**Call shape [`cellsToDirectedEdge`](../geo.lm2#L2828):**
+**Call shape [`cellsToDirectedEdge`](../geo.lm2#L2827):**
 
 ```lm2
 geo\h3\cellsToDirectedEdge(input_origin input_destination input_out)
@@ -619,7 +618,7 @@ H3Error cellsToLinkedMultiPolygon ( const H3Index * h3Set , const int numHexes ,
 
 **Native result:** `H3Error`.
 
-**Call shape [`cellsToLinkedMultiPolygon`](../geo.lm2#L3521):**
+**Call shape [`cellsToLinkedMultiPolygon`](../geo.lm2#L3512):**
 
 ```lm2
 geo\h3\cellsToLinkedMultiPolygon(input_h3Set input_numHexes input_out)
@@ -627,9 +626,9 @@ geo\h3\cellsToLinkedMultiPolygon(input_h3Set input_numHexes input_out)
 
 **C implementation:** [algos.c:1193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-1193)
 
-Source: [h3api.h.in:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-343) · [LMX adapter: geo.lm2:3512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3512)
+Source: [h3api.h.in:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-343) · [LMX adapter: geo.lm2:3503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3503)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:343 (h3: cellsToLinkedMultiPolygon)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-343) · [LMX adapter: geo.lm2:3512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3512)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:343 (h3: cellsToLinkedMultiPolygon)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-343) · [LMX adapter: geo.lm2:3503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3503)
 
 
 <a id="method-capi_dfe68878f3b85f2b"></a>
@@ -652,7 +651,7 @@ H3Error childPosToCell ( int64_t childPos , H3Index parent , int childRes , H3In
 
 **Native result:** `H3Error`.
 
-**Call shape [`childPosToCell`](../geo.lm2#L3299):**
+**Call shape [`childPosToCell`](../geo.lm2#L3292):**
 
 ```lm2
 geo\h3\childPosToCell(input_childPos input_parent input_childRes input_child)
@@ -660,9 +659,9 @@ geo\h3\childPosToCell(input_childPos input_parent input_childRes input_child)
 
 **C implementation:** [h3Index.c:1467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1467)
 
-Source: [h3api.h.in:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-636) · [LMX adapter: geo.lm2:3288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3288)
+Source: [h3api.h.in:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-636) · [LMX adapter: geo.lm2:3281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3281)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:636 (h3: childPosToCell)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-636) · [LMX adapter: geo.lm2:3288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3288)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:636 (h3: childPosToCell)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-636) · [LMX adapter: geo.lm2:3281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3281)
 
 
 <a id="method-capi_f6eeb618b6eec915"></a>
@@ -704,7 +703,7 @@ for (int i = 0; i < inputSize; i++) {
 
 Example license — Apache-2.0.
 
-**Call shape [`compactCells`](../geo.lm2#L3535):**
+**Call shape [`compactCells`](../geo.lm2#L3526):**
 
 ```lm2
 geo\h3\compactCells(input_h3Set input_compactedSet input_numHexes)
@@ -712,9 +711,9 @@ geo\h3\compactCells(input_h3Set input_compactedSet input_numHexes)
 
 **C implementation:** [h3Index.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-556)
 
-Source: [h3api.h.in:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-645) · [LMX adapter: geo.lm2:3526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3526) · [compactCells.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2FcompactCells.c&lang=en#line-38)
+Source: [h3api.h.in:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-645) · [LMX adapter: geo.lm2:3517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3517) · [compactCells.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2FcompactCells.c&lang=en#line-38)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:645 (h3: compactCells)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-645) · [LMX adapter: geo.lm2:3526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3526)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:645 (h3: compactCells)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-645) · [LMX adapter: geo.lm2:3517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3517)
 
 
 <a id="method-capi_266e7c3c6efa36af"></a>
@@ -737,7 +736,7 @@ H3Error constructCell ( int res , int baseCellNumber , const int * digits , H3In
 
 **Native result:** `H3Error`.
 
-**Call shape [`constructCell`](../geo.lm2#L3315):**
+**Call shape [`constructCell`](../geo.lm2#L3307):**
 
 ```lm2
 geo\h3\constructCell(input_res input_baseCellNumber input_digits input_out)
@@ -745,9 +744,9 @@ geo\h3\constructCell(input_res input_baseCellNumber input_digits input_out)
 
 **C implementation:** [h3Index.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-135)
 
-Source: [h3api.h.in:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-545) · [LMX adapter: geo.lm2:3304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3304)
+Source: [h3api.h.in:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-545) · [LMX adapter: geo.lm2:3297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3297)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:545 (h3: constructCell)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-545) · [LMX adapter: geo.lm2:3304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3304)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:545 (h3: constructCell)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-545) · [LMX adapter: geo.lm2:3297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3297)
 
 
 <a id="method-capi_3932e2695b69a859"></a>
@@ -817,7 +816,7 @@ const char * describeH3Error ( H3Error err )
 
 **Native result:** `const char *`.
 
-**Call shape [`describeH3Error`](../geo.lm2#L2712):**
+**Call shape [`describeH3Error`](../geo.lm2#L2706):**
 
 ```lm2
 geo\h3\describeH3Error(input_err)
@@ -825,9 +824,9 @@ geo\h3\describeH3Error(input_err)
 
 **C implementation:** [h3Index.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-74)
 
-Source: [h3api.h.in:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-121) · [LMX adapter: geo.lm2:2707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2707)
+Source: [h3api.h.in:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-121) · [LMX adapter: geo.lm2:2701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2701)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:121 (h3: describeH3Error)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-121) · [LMX adapter: geo.lm2:2707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2707)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:121 (h3: describeH3Error)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-121) · [LMX adapter: geo.lm2:2701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2701)
 
 
 <a id="method-capi_9ee9eb243831f7d9"></a>
@@ -845,7 +844,7 @@ void destroyLinkedMultiPolygon ( LinkedGeoPolygon * polygon )
 
 **Native result:** `void`.
 
-**Call shape [`destroyLinkedMultiPolygon`](../geo.lm2#L3583):**
+**Call shape [`destroyLinkedMultiPolygon`](../geo.lm2#L3574):**
 
 ```lm2
 geo\h3\destroyLinkedMultiPolygon(input_polygon)
@@ -853,9 +852,9 @@ geo\h3\destroyLinkedMultiPolygon(input_polygon)
 
 **C implementation:** [linkedGeo.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlinkedGeo.c&lang=en#line-112)
 
-Source: [h3api.h.in:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-348) · [LMX adapter: geo.lm2:3578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3578)
+Source: [h3api.h.in:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-348) · [LMX adapter: geo.lm2:3569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3569)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:348 (h3: destroyLinkedMultiPolygon)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-348) · [LMX adapter: geo.lm2:3578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3578)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:348 (h3: destroyLinkedMultiPolygon)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-348) · [LMX adapter: geo.lm2:3569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3569)
 
 
 <a id="method-capi_39b7c8592f8646ad"></a>
@@ -896,7 +895,7 @@ for (int v = 0; v < boundary.numVerts; v++) {
 
 Example license — Apache-2.0.
 
-**Call shape [`directedEdgeToBoundary`](../geo.lm2#L3070):**
+**Call shape [`directedEdgeToBoundary`](../geo.lm2#L3064):**
 
 ```lm2
 geo\h3\directedEdgeToBoundary(input_edge input_gb)
@@ -904,9 +903,9 @@ geo\h3\directedEdgeToBoundary(input_edge input_gb)
 
 **C implementation:** [directedEdge.c:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-258)
 
-Source: [h3api.h.in:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-770) · [LMX adapter: geo.lm2:3063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3063) · [edge.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fedge.c&lang=en#line-34)
+Source: [h3api.h.in:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-770) · [LMX adapter: geo.lm2:3057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3057) · [edge.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fedge.c&lang=en#line-34)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:770 (h3: directedEdgeToBoundary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-770) · [LMX adapter: geo.lm2:3063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3063)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:770 (h3: directedEdgeToBoundary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-770) · [LMX adapter: geo.lm2:3057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3057)
 
 
 <a id="method-capi_221d20f1c61f282c"></a>
@@ -927,7 +926,7 @@ H3Error directedEdgeToCells ( H3Index edge , H3Index * originDestination )
 
 **Native result:** `H3Error`.
 
-**Call shape [`directedEdgeToCells`](../geo.lm2#L3094):**
+**Call shape [`directedEdgeToCells`](../geo.lm2#L3088):**
 
 ```lm2
 geo\h3\directedEdgeToCells(input_edge input_originDestination)
@@ -935,9 +934,9 @@ geo\h3\directedEdgeToCells(input_edge input_originDestination)
 
 **C implementation:** [directedEdge.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-214)
 
-Source: [h3api.h.in:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-750) · [LMX adapter: geo.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3086)
+Source: [h3api.h.in:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-750) · [LMX adapter: geo.lm2:3080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3080)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:750 (h3: directedEdgeToCells)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-750) · [LMX adapter: geo.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3086)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:750 (h3: directedEdgeToCells)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-750) · [LMX adapter: geo.lm2:3080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3080)
 
 
 <a id="method-capi_125de1f9af5be43f"></a>
@@ -958,7 +957,7 @@ H3Error edgeLengthKm ( H3Index edge , double * length )
 
 **Native result:** `H3Error`.
 
-**Call shape [`edgeLengthKm`](../geo.lm2#L3218):**
+**Call shape [`edgeLengthKm`](../geo.lm2#L3211):**
 
 ```lm2
 geo\h3\edgeLengthKm(input_edge input_length)
@@ -966,9 +965,9 @@ geo\h3\edgeLengthKm(input_edge input_length)
 
 **C implementation:** [latLng.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-318)
 
-Source: [h3api.h.in:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-430) · [LMX adapter: geo.lm2:3211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3211)
+Source: [h3api.h.in:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-430) · [LMX adapter: geo.lm2:3204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3204)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:430 (h3: edgeLengthKm)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-430) · [LMX adapter: geo.lm2:3211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3211)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:430 (h3: edgeLengthKm)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-430) · [LMX adapter: geo.lm2:3204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3204)
 
 
 <a id="method-capi_54ac056232976556"></a>
@@ -989,7 +988,7 @@ H3Error edgeLengthM ( H3Index edge , double * length )
 
 **Native result:** `H3Error`.
 
-**Call shape [`edgeLengthM`](../geo.lm2#L3224):**
+**Call shape [`edgeLengthM`](../geo.lm2#L3217):**
 
 ```lm2
 geo\h3\edgeLengthM(input_edge input_length)
@@ -997,9 +996,9 @@ geo\h3\edgeLengthM(input_edge input_length)
 
 **C implementation:** [latLng.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-331)
 
-Source: [h3api.h.in:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-433) · [LMX adapter: geo.lm2:3211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3211)
+Source: [h3api.h.in:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-433) · [LMX adapter: geo.lm2:3204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3204)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:433 (h3: edgeLengthM)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-433) · [LMX adapter: geo.lm2:3211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3211)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:433 (h3: edgeLengthM)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-433) · [LMX adapter: geo.lm2:3204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3204)
 
 
 <a id="method-capi_7a345aaa22f0f387"></a>
@@ -1020,7 +1019,7 @@ H3Error edgeLengthRads ( H3Index edge , double * length )
 
 **Native result:** `H3Error`.
 
-**Call shape [`edgeLengthRads`](../geo.lm2#L3230):**
+**Call shape [`edgeLengthRads`](../geo.lm2#L3223):**
 
 ```lm2
 geo\h3\edgeLengthRads(input_edge input_length)
@@ -1028,9 +1027,9 @@ geo\h3\edgeLengthRads(input_edge input_length)
 
 **C implementation:** [latLng.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-294)
 
-Source: [h3api.h.in:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-427) · [LMX adapter: geo.lm2:3211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3211)
+Source: [h3api.h.in:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-427) · [LMX adapter: geo.lm2:3204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3204)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:427 (h3: edgeLengthRads)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-427) · [LMX adapter: geo.lm2:3211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3211)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:427 (h3: edgeLengthRads)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-427) · [LMX adapter: geo.lm2:3204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3204)
 
 
 <a id="method-capi_72b0185b62bb82c8"></a>
@@ -1052,7 +1051,7 @@ H3Error edgeToVertexes ( H3Index edge , H3Index * v1 , H3Index * v2 )
 
 **Native result:** `H3Error`.
 
-**Call shape [`edgeToVertexes`](../geo.lm2#L3153):**
+**Call shape [`edgeToVertexes`](../geo.lm2#L3146):**
 
 ```lm2
 geo\h3\edgeToVertexes(input_edge input_v1 input_v2)
@@ -1060,9 +1059,9 @@ geo\h3\edgeToVertexes(input_edge input_v1 input_v2)
 
 **C implementation:** [vertex.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=en#line-327)
 
-Source: [h3api.h.in:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-806) · [LMX adapter: geo.lm2:3144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3144)
+Source: [h3api.h.in:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-806) · [LMX adapter: geo.lm2:3138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3138)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:806 (h3: edgeToVertexes)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-806) · [LMX adapter: geo.lm2:3144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3144)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:806 (h3: edgeToVertexes)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-806) · [LMX adapter: geo.lm2:3138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3138)
 
 
 <a id="method-capi_31873a8f9b583c71"></a>
@@ -1082,7 +1081,7 @@ int getBaseCellNumber ( H3Index h )
 
 **Native result:** `int`.
 
-**Call shape [`getBaseCellNumber`](../geo.lm2#L2741):**
+**Call shape [`getBaseCellNumber`](../geo.lm2#L2737):**
 
 ```lm2
 geo\h3\getBaseCellNumber(input_h)
@@ -1094,17 +1093,16 @@ geo\h3\getBaseCellNumber(input_h)
 Compare the result of `getBaseCellNumber` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := geo\h3\getBaseCellNumber(h)
-int: atLeast16 := measured >= 16
+int: measured := geo\h3\getBaseCellNumber(h), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [h3Index.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-98)
 
-Source: [h3api.h.in:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-524) · [LMX adapter: geo.lm2:2736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2736)
+Source: [h3api.h.in:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-524) · [LMX adapter: geo.lm2:2732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2732)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:524 (h3: getBaseCellNumber)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-524) · [LMX adapter: geo.lm2:2736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2736)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:524 (h3: getBaseCellNumber)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-524) · [LMX adapter: geo.lm2:2732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2732)
 
 
 <a id="method-capi_50729cf5a7c770b4"></a>
@@ -1125,7 +1123,7 @@ H3Error getDirectedEdgeDestination ( H3Index edge , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getDirectedEdgeDestination`](../geo.lm2#L3105):**
+**Call shape [`getDirectedEdgeDestination`](../geo.lm2#L3099):**
 
 ```lm2
 geo\h3\getDirectedEdgeDestination(input_edge input_out)
@@ -1133,9 +1131,9 @@ geo\h3\getDirectedEdgeDestination(input_edge input_out)
 
 **C implementation:** [directedEdge.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-172)
 
-Source: [h3api.h.in:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-739) · [LMX adapter: geo.lm2:3098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3098)
+Source: [h3api.h.in:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-739) · [LMX adapter: geo.lm2:3092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3092)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:739 (h3: getDirectedEdgeDestination)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-739) · [LMX adapter: geo.lm2:3098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3098)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:739 (h3: getDirectedEdgeDestination)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-739) · [LMX adapter: geo.lm2:3092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3092)
 
 
 <a id="method-capi_b0cec00ece02e716"></a>
@@ -1156,7 +1154,7 @@ H3Error getDirectedEdgeOrigin ( H3Index edge , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getDirectedEdgeOrigin`](../geo.lm2#L3111):**
+**Call shape [`getDirectedEdgeOrigin`](../geo.lm2#L3105):**
 
 ```lm2
 geo\h3\getDirectedEdgeOrigin(input_edge input_out)
@@ -1164,9 +1162,9 @@ geo\h3\getDirectedEdgeOrigin(input_edge input_out)
 
 **C implementation:** [directedEdge.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-156)
 
-Source: [h3api.h.in:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-729) · [LMX adapter: geo.lm2:3098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3098)
+Source: [h3api.h.in:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-729) · [LMX adapter: geo.lm2:3092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3092)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:729 (h3: getDirectedEdgeOrigin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-729) · [LMX adapter: geo.lm2:3098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3098)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:729 (h3: getDirectedEdgeOrigin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-729) · [LMX adapter: geo.lm2:3092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3092)
 
 
 <a id="method-capi_8ab747714572200e"></a>
@@ -1187,7 +1185,7 @@ H3Error getHexagonAreaAvgKm2 ( int res , double * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getHexagonAreaAvgKm2`](../geo.lm2#L3339):**
+**Call shape [`getHexagonAreaAvgKm2`](../geo.lm2#L3331):**
 
 ```lm2
 geo\h3\getHexagonAreaAvgKm2(input_res input_out)
@@ -1195,9 +1193,9 @@ geo\h3\getHexagonAreaAvgKm2(input_res input_out)
 
 **C implementation:** [latLng.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-223)
 
-Source: [h3api.h.in:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-390) · [LMX adapter: geo.lm2:3332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3332)
+Source: [h3api.h.in:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-390) · [LMX adapter: geo.lm2:3324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3324)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:390 (h3: getHexagonAreaAvgKm2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-390) · [LMX adapter: geo.lm2:3332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3332)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:390 (h3: getHexagonAreaAvgKm2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-390) · [LMX adapter: geo.lm2:3324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3324)
 
 
 <a id="method-capi_89ee8c7c1488fff2"></a>
@@ -1218,7 +1216,7 @@ H3Error getHexagonAreaAvgM2 ( int res , double * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getHexagonAreaAvgM2`](../geo.lm2#L3345):**
+**Call shape [`getHexagonAreaAvgM2`](../geo.lm2#L3337):**
 
 ```lm2
 geo\h3\getHexagonAreaAvgM2(input_res input_out)
@@ -1226,9 +1224,9 @@ geo\h3\getHexagonAreaAvgM2(input_res input_out)
 
 **C implementation:** [latLng.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-238)
 
-Source: [h3api.h.in:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-393) · [LMX adapter: geo.lm2:3332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3332)
+Source: [h3api.h.in:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-393) · [LMX adapter: geo.lm2:3324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3324)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:393 (h3: getHexagonAreaAvgM2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-393) · [LMX adapter: geo.lm2:3332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3332)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:393 (h3: getHexagonAreaAvgM2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-393) · [LMX adapter: geo.lm2:3324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3324)
 
 
 <a id="method-capi_0ef3b135ec9247be"></a>
@@ -1249,7 +1247,7 @@ H3Error getHexagonEdgeLengthAvgKm ( int res , double * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getHexagonEdgeLengthAvgKm`](../geo.lm2#L3351):**
+**Call shape [`getHexagonEdgeLengthAvgKm`](../geo.lm2#L3343):**
 
 ```lm2
 geo\h3\getHexagonEdgeLengthAvgKm(input_res input_out)
@@ -1257,9 +1255,9 @@ geo\h3\getHexagonEdgeLengthAvgKm(input_res input_out)
 
 **C implementation:** [latLng.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-253)
 
-Source: [h3api.h.in:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-416) · [LMX adapter: geo.lm2:3332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3332)
+Source: [h3api.h.in:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-416) · [LMX adapter: geo.lm2:3324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3324)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:416 (h3: getHexagonEdgeLengthAvgKm)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-416) · [LMX adapter: geo.lm2:3332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3332)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:416 (h3: getHexagonEdgeLengthAvgKm)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-416) · [LMX adapter: geo.lm2:3324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3324)
 
 
 <a id="method-capi_aea13d36c02cf902"></a>
@@ -1280,7 +1278,7 @@ H3Error getHexagonEdgeLengthAvgM ( int res , double * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getHexagonEdgeLengthAvgM`](../geo.lm2#L3357):**
+**Call shape [`getHexagonEdgeLengthAvgM`](../geo.lm2#L3349):**
 
 ```lm2
 geo\h3\getHexagonEdgeLengthAvgM(input_res input_out)
@@ -1304,9 +1302,9 @@ Calling `run` yields a `H3Error` value that another method of the same input typ
 
 **C implementation:** [latLng.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-266)
 
-Source: [h3api.h.in:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-419) · [LMX adapter: geo.lm2:3332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3332)
+Source: [h3api.h.in:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-419) · [LMX adapter: geo.lm2:3324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3324)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:419 (h3: getHexagonEdgeLengthAvgM)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-419) · [LMX adapter: geo.lm2:3332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3332)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:419 (h3: getHexagonEdgeLengthAvgM)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-419) · [LMX adapter: geo.lm2:3324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3324)
 
 
 <a id="method-capi_60cd446ca5aea357"></a>
@@ -1327,7 +1325,7 @@ H3Error getIcosahedronFaces ( H3Index h3 , int * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getIcosahedronFaces`](../geo.lm2#L3265):**
+**Call shape [`getIcosahedronFaces`](../geo.lm2#L3258):**
 
 ```lm2
 geo\h3\getIcosahedronFaces(input_h3 input_out)
@@ -1335,9 +1333,9 @@ geo\h3\getIcosahedronFaces(input_h3 input_out)
 
 **C implementation:** [h3Index.c:1249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1249)
 
-Source: [h3api.h.in:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-691) · [LMX adapter: geo.lm2:3258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3258)
+Source: [h3api.h.in:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-691) · [LMX adapter: geo.lm2:3251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3251)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:691 (h3: getIcosahedronFaces)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-691) · [LMX adapter: geo.lm2:3258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3258)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:691 (h3: getIcosahedronFaces)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-691) · [LMX adapter: geo.lm2:3251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3251)
 
 
 <a id="method-capi_51284a83e2fcf941"></a>
@@ -1359,7 +1357,7 @@ H3Error getIndexDigit ( H3Index h , int res , int * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getIndexDigit`](../geo.lm2#L3031):**
+**Call shape [`getIndexDigit`](../geo.lm2#L3025):**
 
 ```lm2
 geo\h3\getIndexDigit(input_h input_res input_out)
@@ -1367,9 +1365,9 @@ geo\h3\getIndexDigit(input_h input_res input_out)
 
 **C implementation:** [h3Index.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-116)
 
-Source: [h3api.h.in:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-535) · [LMX adapter: geo.lm2:3022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3022)
+Source: [h3api.h.in:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-535) · [LMX adapter: geo.lm2:3016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3016)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:535 (h3: getIndexDigit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-535) · [LMX adapter: geo.lm2:3022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3022)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:535 (h3: getIndexDigit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-535) · [LMX adapter: geo.lm2:3016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3016)
 
 
 <a id="method-capi_956c9057ed34f8f3"></a>
@@ -1390,7 +1388,7 @@ H3Error getNumCells ( int res , int64_t * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getNumCells`](../geo.lm2#L3386):**
+**Call shape [`getNumCells`](../geo.lm2#L3378):**
 
 ```lm2
 geo\h3\getNumCells(input_res input_out)
@@ -1398,9 +1396,9 @@ geo\h3\getNumCells(input_res input_out)
 
 **C implementation:** [latLng.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-279)
 
-Source: [h3api.h.in:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-482) · [LMX adapter: geo.lm2:3379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3379)
+Source: [h3api.h.in:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-482) · [LMX adapter: geo.lm2:3371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3371)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:482 (h3: getNumCells)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-482) · [LMX adapter: geo.lm2:3379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3379)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:482 (h3: getNumCells)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-482) · [LMX adapter: geo.lm2:3371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3371)
 
 
 <a id="method-capi_4c8b23956a5abace"></a>
@@ -1421,7 +1419,7 @@ H3Error getPentagons ( int res , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getPentagons`](../geo.lm2#L3327):**
+**Call shape [`getPentagons`](../geo.lm2#L3319):**
 
 ```lm2
 geo\h3\getPentagons(input_res input_out)
@@ -1429,9 +1427,9 @@ geo\h3\getPentagons(input_res input_out)
 
 **C implementation:** [h3Index.c:1337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1337)
 
-Source: [h3api.h.in:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-504) · [LMX adapter: geo.lm2:3320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3320)
+Source: [h3api.h.in:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-504) · [LMX adapter: geo.lm2:3312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3312)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:504 (h3: getPentagons)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-504) · [LMX adapter: geo.lm2:3320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3320)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:504 (h3: getPentagons)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-504) · [LMX adapter: geo.lm2:3312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3312)
 
 
 <a id="method-capi_4f07fc1f9ab79720"></a>
@@ -1451,7 +1449,7 @@ H3Error getRes0Cells ( H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`getRes0Cells`](../geo.lm2#L3573):**
+**Call shape [`getRes0Cells`](../geo.lm2#L3564):**
 
 ```lm2
 geo\h3\getRes0Cells(input_out)
@@ -1459,9 +1457,9 @@ geo\h3\getRes0Cells(input_out)
 
 **C implementation:** [baseCells.c:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FbaseCells.c&lang=en#line-931)
 
-Source: [h3api.h.in:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-493) · [LMX adapter: geo.lm2:3568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3568)
+Source: [h3api.h.in:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-493) · [LMX adapter: geo.lm2:3559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3559)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:493 (h3: getRes0Cells)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-493) · [LMX adapter: geo.lm2:3568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3568)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:493 (h3: getRes0Cells)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-493) · [LMX adapter: geo.lm2:3559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3559)
 
 
 <a id="method-capi_8e6b9f63e55b313d"></a>
@@ -1481,7 +1479,7 @@ int getResolution ( H3Index h )
 
 **Native result:** `int`.
 
-**Call shape [`getResolution`](../geo.lm2#L2746):**
+**Call shape [`getResolution`](../geo.lm2#L2742):**
 
 ```lm2
 geo\h3\getResolution(input_h)
@@ -1489,9 +1487,9 @@ geo\h3\getResolution(input_h)
 
 **C implementation:** [h3Index.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-87)
 
-Source: [h3api.h.in:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-513) · [LMX adapter: geo.lm2:2736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2736)
+Source: [h3api.h.in:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-513) · [LMX adapter: geo.lm2:2732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2732)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:513 (h3: getResolution)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-513) · [LMX adapter: geo.lm2:2736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2736)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:513 (h3: getResolution)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-513) · [LMX adapter: geo.lm2:2732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2732)
 
 
 <a id="method-capi_76877a60f679d8ff"></a>
@@ -1512,7 +1510,7 @@ double greatCircleDistanceKm ( const LatLng * a , const LatLng * b )
 
 **Native result:** `double`.
 
-**Call shape [`greatCircleDistanceKm`](../geo.lm2#L3595):**
+**Call shape [`greatCircleDistanceKm`](../geo.lm2#L3585):**
 
 ```lm2
 geo\h3\greatCircleDistanceKm(input_a input_b)
@@ -1520,9 +1518,9 @@ geo\h3\greatCircleDistanceKm(input_a input_b)
 
 **C implementation:** [latLng.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-199)
 
-Source: [h3api.h.in:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-377) · [LMX adapter: geo.lm2:3588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3588)
+Source: [h3api.h.in:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-377) · [LMX adapter: geo.lm2:3579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3579)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:377 (h3: greatCircleDistanceKm)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-377) · [LMX adapter: geo.lm2:3588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3588)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:377 (h3: greatCircleDistanceKm)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-377) · [LMX adapter: geo.lm2:3579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3579)
 
 
 <a id="method-capi_23d24954330c976f"></a>
@@ -1543,7 +1541,7 @@ double greatCircleDistanceM ( const LatLng * a , const LatLng * b )
 
 **Native result:** `double`.
 
-**Call shape [`greatCircleDistanceM`](../geo.lm2#L3601):**
+**Call shape [`greatCircleDistanceM`](../geo.lm2#L3591):**
 
 ```lm2
 geo\h3\greatCircleDistanceM(input_a input_b)
@@ -1551,9 +1549,9 @@ geo\h3\greatCircleDistanceM(input_a input_b)
 
 **C implementation:** [latLng.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-211)
 
-Source: [h3api.h.in:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-381) · [LMX adapter: geo.lm2:3588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3588)
+Source: [h3api.h.in:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-381) · [LMX adapter: geo.lm2:3579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3579)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:381 (h3: greatCircleDistanceM)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-381) · [LMX adapter: geo.lm2:3588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3588)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:381 (h3: greatCircleDistanceM)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-381) · [LMX adapter: geo.lm2:3579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3579)
 
 
 <a id="method-capi_bee0d31ea285f2ba"></a>
@@ -1574,7 +1572,7 @@ double greatCircleDistanceRads ( const LatLng * a , const LatLng * b )
 
 **Native result:** `double`.
 
-**Call shape [`greatCircleDistanceRads`](../geo.lm2#L3607):**
+**Call shape [`greatCircleDistanceRads`](../geo.lm2#L3597):**
 
 ```lm2
 geo\h3\greatCircleDistanceRads(input_a input_b)
@@ -1582,9 +1580,9 @@ geo\h3\greatCircleDistanceRads(input_a input_b)
 
 **C implementation:** [latLng.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-171)
 
-Source: [h3api.h.in:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-372) · [LMX adapter: geo.lm2:3588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3588)
+Source: [h3api.h.in:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-372) · [LMX adapter: geo.lm2:3579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3579)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:372 (h3: greatCircleDistanceRads)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-372) · [LMX adapter: geo.lm2:3588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3588)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:372 (h3: greatCircleDistanceRads)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-372) · [LMX adapter: geo.lm2:3579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3579)
 
 
 <a id="method-capi_fc3c954075692378"></a>
@@ -1626,7 +1624,7 @@ for (int i = 0; i < maxNeighboring; i++) {
 
 Example license — Apache-2.0.
 
-**Call shape [`gridDisk`](../geo.lm2#L2951):**
+**Call shape [`gridDisk`](../geo.lm2#L2945):**
 
 ```lm2
 geo\h3\gridDisk(input_origin input_k input_out)
@@ -1634,9 +1632,9 @@ geo\h3\gridDisk(input_origin input_k input_out)
 
 **C implementation:** [algos.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-201)
 
-Source: [h3api.h.in:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-281) · [LMX adapter: geo.lm2:2942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2942) · [neighbors.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fneighbors.c&lang=en#line-33)
+Source: [h3api.h.in:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-281) · [LMX adapter: geo.lm2:2936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2936) · [neighbors.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fneighbors.c&lang=en#line-33)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:281 (h3: gridDisk)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-281) · [LMX adapter: geo.lm2:2942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2942)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:281 (h3: gridDisk)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-281) · [LMX adapter: geo.lm2:2936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2936)
 
 
 <a id="method-capi_df231f6cd707e666"></a>
@@ -1659,7 +1657,7 @@ H3Error gridDiskDistances ( H3Index origin , int k , H3Index * out , int * dista
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridDiskDistances`](../geo.lm2#L3001):**
+**Call shape [`gridDiskDistances`](../geo.lm2#L2995):**
 
 ```lm2
 geo\h3\gridDiskDistances(input_origin input_k input_out input_distances)
@@ -1667,9 +1665,9 @@ geo\h3\gridDiskDistances(input_origin input_k input_out input_distances)
 
 **C implementation:** [algos.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-222)
 
-Source: [h3api.h.in:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-290) · [LMX adapter: geo.lm2:2990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2990)
+Source: [h3api.h.in:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-290) · [LMX adapter: geo.lm2:2984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2984)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:290 (h3: gridDiskDistances)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-290) · [LMX adapter: geo.lm2:2990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2990)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:290 (h3: gridDiskDistances)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-290) · [LMX adapter: geo.lm2:2984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2984)
 
 
 <a id="method-capi_b1ac80c3058d483a"></a>
@@ -1692,7 +1690,7 @@ H3Error gridDiskDistancesSafe ( H3Index origin , int k , H3Index * out , int * d
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridDiskDistancesSafe`](../geo.lm2#L3009):**
+**Call shape [`gridDiskDistancesSafe`](../geo.lm2#L3003):**
 
 ```lm2
 geo\h3\gridDiskDistancesSafe(input_origin input_k input_out input_distances)
@@ -1700,9 +1698,9 @@ geo\h3\gridDiskDistancesSafe(input_origin input_k input_out input_distances)
 
 **C implementation:** [algos.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-328)
 
-Source: [h3api.h.in:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-273) · [LMX adapter: geo.lm2:2990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2990)
+Source: [h3api.h.in:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-273) · [LMX adapter: geo.lm2:2984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2984)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:273 (h3: gridDiskDistancesSafe)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-273) · [LMX adapter: geo.lm2:2990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2990)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:273 (h3: gridDiskDistancesSafe)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-273) · [LMX adapter: geo.lm2:2984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2984)
 
 
 <a id="method-capi_2f19d7530c33aa03"></a>
@@ -1725,7 +1723,7 @@ H3Error gridDiskDistancesUnsafe ( H3Index origin , int k , H3Index * out , int *
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridDiskDistancesUnsafe`](../geo.lm2#L3017):**
+**Call shape [`gridDiskDistancesUnsafe`](../geo.lm2#L3011):**
 
 ```lm2
 geo\h3\gridDiskDistancesUnsafe(input_origin input_k input_out input_distances)
@@ -1733,9 +1731,9 @@ geo\h3\gridDiskDistancesUnsafe(input_origin input_k input_out input_distances)
 
 **C implementation:** [algos.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-671)
 
-Source: [h3api.h.in:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-267) · [LMX adapter: geo.lm2:2990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2990)
+Source: [h3api.h.in:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-267) · [LMX adapter: geo.lm2:2984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2984)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:267 (h3: gridDiskDistancesUnsafe)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-267) · [LMX adapter: geo.lm2:2990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2990)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:267 (h3: gridDiskDistancesUnsafe)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-267) · [LMX adapter: geo.lm2:2984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2984)
 
 
 <a id="method-capi_f739fc4c8ebe7ee0"></a>
@@ -1757,7 +1755,7 @@ H3Error gridDiskUnsafe ( H3Index origin , int k , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridDiskUnsafe`](../geo.lm2#L2958):**
+**Call shape [`gridDiskUnsafe`](../geo.lm2#L2952):**
 
 ```lm2
 geo\h3\gridDiskUnsafe(input_origin input_k input_out)
@@ -1765,9 +1763,9 @@ geo\h3\gridDiskUnsafe(input_origin input_k input_out)
 
 **C implementation:** [algos.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-649)
 
-Source: [h3api.h.in:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-262) · [LMX adapter: geo.lm2:2942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2942)
+Source: [h3api.h.in:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-262) · [LMX adapter: geo.lm2:2936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2936)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:262 (h3: gridDiskUnsafe)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-262) · [LMX adapter: geo.lm2:2942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2942)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:262 (h3: gridDiskUnsafe)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-262) · [LMX adapter: geo.lm2:2936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2936)
 
 
 <a id="method-capi_575e3033f7fd3a21"></a>
@@ -1790,7 +1788,7 @@ H3Error gridDisksUnsafe ( H3Index * h3Set , int length , int k , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridDisksUnsafe`](../geo.lm2#L3402):**
+**Call shape [`gridDisksUnsafe`](../geo.lm2#L3393):**
 
 ```lm2
 geo\h3\gridDisksUnsafe(input_h3Set input_length input_k input_out)
@@ -1798,9 +1796,9 @@ geo\h3\gridDisksUnsafe(input_h3Set input_length input_k input_out)
 
 **C implementation:** [algos.c:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-767)
 
-Source: [h3api.h.in:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-277) · [LMX adapter: geo.lm2:3391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3391)
+Source: [h3api.h.in:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-277) · [LMX adapter: geo.lm2:3383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3383)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:277 (h3: gridDisksUnsafe)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-277) · [LMX adapter: geo.lm2:3391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3391)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:277 (h3: gridDisksUnsafe)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-277) · [LMX adapter: geo.lm2:3383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3383)
 
 
 <a id="method-capi_5baf05c450c4bb59"></a>
@@ -1842,7 +1840,7 @@ printf(
 
 Example license — Apache-2.0.
 
-**Call shape [`gridDistance`](../geo.lm2#L2869):**
+**Call shape [`gridDistance`](../geo.lm2#L2865):**
 
 ```lm2
 geo\h3\gridDistance(input_origin input_h3 input_distance)
@@ -1850,9 +1848,9 @@ geo\h3\gridDistance(input_origin input_h3 input_distance)
 
 **C implementation:** [localij.c:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=en#line-597)
 
-Source: [h3api.h.in:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-831) · [LMX adapter: geo.lm2:2860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2860) · [distance.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fdistance.c&lang=en#line-65)
+Source: [h3api.h.in:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-831) · [LMX adapter: geo.lm2:2857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2857) · [distance.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fdistance.c&lang=en#line-65)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:831 (h3: gridDistance)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-831) · [LMX adapter: geo.lm2:2860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2860)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:831 (h3: gridDistance)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-831) · [LMX adapter: geo.lm2:2857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2857)
 
 
 <a id="method-capi_dd0aafced9f18e7d"></a>
@@ -1874,7 +1872,7 @@ H3Error gridPathCells ( H3Index start , H3Index end , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridPathCells`](../geo.lm2#L2841):**
+**Call shape [`gridPathCells`](../geo.lm2#L2839):**
 
 ```lm2
 geo\h3\gridPathCells(input_start input_end input_out)
@@ -1882,9 +1880,9 @@ geo\h3\gridPathCells(input_start input_end input_out)
 
 **C implementation:** [localij.c:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=en#line-768)
 
-Source: [h3api.h.in:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-844) · [LMX adapter: geo.lm2:2832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2832)
+Source: [h3api.h.in:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-844) · [LMX adapter: geo.lm2:2831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2831)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:844 (h3: gridPathCells)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-844) · [LMX adapter: geo.lm2:2832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2832)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:844 (h3: gridPathCells)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-844) · [LMX adapter: geo.lm2:2831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2831)
 
 
 <a id="method-capi_2c4d276507f722f1"></a>
@@ -1906,7 +1904,7 @@ H3Error gridPathCellsSize ( H3Index start , H3Index end , int64_t * size )
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridPathCellsSize`](../geo.lm2#L2882):**
+**Call shape [`gridPathCellsSize`](../geo.lm2#L2877):**
 
 ```lm2
 geo\h3\gridPathCellsSize(input_start input_end input_size)
@@ -1914,9 +1912,9 @@ geo\h3\gridPathCellsSize(input_start input_end input_size)
 
 **C implementation:** [localij.c:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=en#line-624)
 
-Source: [h3api.h.in:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-840) · [LMX adapter: geo.lm2:2873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2873)
+Source: [h3api.h.in:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-840) · [LMX adapter: geo.lm2:2869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2869)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:840 (h3: gridPathCellsSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-840) · [LMX adapter: geo.lm2:2873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2873)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:840 (h3: gridPathCellsSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-840) · [LMX adapter: geo.lm2:2869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2869)
 
 
 <a id="method-capi_432ac1b89b76b0b2"></a>
@@ -1938,7 +1936,7 @@ H3Error gridRing ( H3Index origin , int k , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridRing`](../geo.lm2#L2965):**
+**Call shape [`gridRing`](../geo.lm2#L2959):**
 
 ```lm2
 geo\h3\gridRing(input_origin input_k input_out)
@@ -1946,9 +1944,9 @@ geo\h3\gridRing(input_origin input_k input_out)
 
 **C implementation:** [algos.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-369)
 
-Source: [h3api.h.in:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-305) · [LMX adapter: geo.lm2:2942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2942)
+Source: [h3api.h.in:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-305) · [LMX adapter: geo.lm2:2936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2936)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:305 (h3: gridRing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-305) · [LMX adapter: geo.lm2:2942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2942)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:305 (h3: gridRing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-305) · [LMX adapter: geo.lm2:2936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2936)
 
 
 <a id="method-capi_68e10bdd4d951359"></a>
@@ -1970,7 +1968,7 @@ H3Error gridRingUnsafe ( H3Index origin , int k , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`gridRingUnsafe`](../geo.lm2#L2972):**
+**Call shape [`gridRingUnsafe`](../geo.lm2#L2966):**
 
 ```lm2
 geo\h3\gridRingUnsafe(input_origin input_k input_out)
@@ -1978,9 +1976,9 @@ geo\h3\gridRingUnsafe(input_origin input_k input_out)
 
 **C implementation:** [algos.c:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-797)
 
-Source: [h3api.h.in:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-302) · [LMX adapter: geo.lm2:2942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2942)
+Source: [h3api.h.in:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-302) · [LMX adapter: geo.lm2:2936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2936)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:302 (h3: gridRingUnsafe)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-302) · [LMX adapter: geo.lm2:2942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2942)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:302 (h3: gridRingUnsafe)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-302) · [LMX adapter: geo.lm2:2936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2936)
 
 
 <a id="method-capi_40e67fe347553716"></a>
@@ -2002,7 +2000,7 @@ H3Error h3ToString ( H3Index h , char * str , size_t sz )
 
 **Native result:** `H3Error`.
 
-**Call shape [`h3ToString`](../geo.lm2#L3190):**
+**Call shape [`h3ToString`](../geo.lm2#L3183):**
 
 ```lm2
 geo\h3\h3ToString(input_h input_str input_sz)
@@ -2010,9 +2008,9 @@ geo\h3\h3ToString(input_h input_str input_sz)
 
 **C implementation:** [h3Index.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-196)
 
-Source: [h3api.h.in:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-562) · [LMX adapter: geo.lm2:3181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3181)
+Source: [h3api.h.in:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-562) · [LMX adapter: geo.lm2:3174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3174)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:562 (h3: h3ToString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-562) · [LMX adapter: geo.lm2:3181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3181)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:562 (h3: h3ToString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-562) · [LMX adapter: geo.lm2:3174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3174)
 
 
 <a id="method-capi_b10655bafa20744c"></a>
@@ -2032,7 +2030,7 @@ int isPentagon ( H3Index h )
 
 **Native result:** `int`.
 
-**Call shape [`isPentagon`](../geo.lm2#L2751):**
+**Call shape [`isPentagon`](../geo.lm2#L2747):**
 
 ```lm2
 geo\h3\isPentagon(input_h)
@@ -2040,9 +2038,9 @@ geo\h3\isPentagon(input_h)
 
 **C implementation:** [h3Index.c:845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-845)
 
-Source: [h3api.h.in:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-680) · [LMX adapter: geo.lm2:2736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2736)
+Source: [h3api.h.in:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-680) · [LMX adapter: geo.lm2:2732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2732)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:680 (h3: isPentagon)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-680) · [LMX adapter: geo.lm2:2736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2736)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:680 (h3: isPentagon)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-680) · [LMX adapter: geo.lm2:2732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2732)
 
 
 <a id="method-capi_610d238030215e20"></a>
@@ -2062,7 +2060,7 @@ int isResClassIII ( H3Index h )
 
 **Native result:** `int`.
 
-**Call shape [`isResClassIII`](../geo.lm2#L2756):**
+**Call shape [`isResClassIII`](../geo.lm2#L2752):**
 
 ```lm2
 geo\h3\isResClassIII(input_h)
@@ -2070,9 +2068,9 @@ geo\h3\isResClassIII(input_h)
 
 **C implementation:** [h3Index.c:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-838)
 
-Source: [h3api.h.in:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-672) · [LMX adapter: geo.lm2:2736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2736)
+Source: [h3api.h.in:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-672) · [LMX adapter: geo.lm2:2732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2732)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:672 (h3: isResClassIII)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-672) · [LMX adapter: geo.lm2:2736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2736)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:672 (h3: isResClassIII)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-672) · [LMX adapter: geo.lm2:2732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2732)
 
 
 <a id="method-capi_0aeaebae5977e899"></a>
@@ -2092,7 +2090,7 @@ int isValidCell ( H3Index h )
 
 **Native result:** `int`.
 
-**Call shape [`isValidCell`](../geo.lm2#L2761):**
+**Call shape [`isValidCell`](../geo.lm2#L2757):**
 
 ```lm2
 geo\h3\isValidCell(input_h)
@@ -2100,9 +2098,9 @@ geo\h3\isValidCell(input_h)
 
 **C implementation:** [h3Index.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-343)
 
-Source: [h3api.h.in:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-572) · [LMX adapter: geo.lm2:2736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2736)
+Source: [h3api.h.in:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-572) · [LMX adapter: geo.lm2:2732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2732)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:572 (h3: isValidCell)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-572) · [LMX adapter: geo.lm2:2736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2736)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:572 (h3: isValidCell)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-572) · [LMX adapter: geo.lm2:2732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2732)
 
 
 <a id="method-capi_ca90ebd573a554e3"></a>
@@ -2122,7 +2120,7 @@ int isValidDirectedEdge ( H3Index edge )
 
 **Native result:** `int`.
 
-**Call shape [`isValidDirectedEdge`](../geo.lm2#L2732):**
+**Call shape [`isValidDirectedEdge`](../geo.lm2#L2728):**
 
 ```lm2
 geo\h3\isValidDirectedEdge(input_edge)
@@ -2130,9 +2128,9 @@ geo\h3\isValidDirectedEdge(input_edge)
 
 **C implementation:** [directedEdge.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-189)
 
-Source: [h3api.h.in:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-719) · [LMX adapter: geo.lm2:2727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2727)
+Source: [h3api.h.in:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-719) · [LMX adapter: geo.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2723)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:719 (h3: isValidDirectedEdge)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-719) · [LMX adapter: geo.lm2:2727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2727)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:719 (h3: isValidDirectedEdge)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-719) · [LMX adapter: geo.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2723)
 
 
 <a id="method-capi_db4208d0f2ad0004"></a>
@@ -2152,7 +2150,7 @@ int isValidIndex ( H3Index h )
 
 **Native result:** `int`.
 
-**Call shape [`isValidIndex`](../geo.lm2#L2766):**
+**Call shape [`isValidIndex`](../geo.lm2#L2762):**
 
 ```lm2
 geo\h3\isValidIndex(input_h)
@@ -2160,9 +2158,9 @@ geo\h3\isValidIndex(input_h)
 
 **C implementation:** [h3Index.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-388)
 
-Source: [h3api.h.in:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-583) · [LMX adapter: geo.lm2:2736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2736)
+Source: [h3api.h.in:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-583) · [LMX adapter: geo.lm2:2732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2732)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:583 (h3: isValidIndex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-583) · [LMX adapter: geo.lm2:2736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2736)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:583 (h3: isValidIndex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-583) · [LMX adapter: geo.lm2:2732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2732)
 
 
 <a id="method-capi_503af3039c6f7c7a"></a>
@@ -2182,7 +2180,7 @@ int isValidVertex ( H3Index vertex )
 
 **Native result:** `int`.
 
-**Call shape [`isValidVertex`](../geo.lm2#L2775):**
+**Call shape [`isValidVertex`](../geo.lm2#L2771):**
 
 ```lm2
 geo\h3\isValidVertex(input_vertex)
@@ -2194,17 +2192,16 @@ geo\h3\isValidVertex(input_vertex)
 Compare the result of `isValidVertex` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := geo\h3\isValidVertex(vertex)
-int: matches := observed = expected
+int: observed := geo\h3\isValidVertex(vertex), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
 **C implementation:** [vertex.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=en#line-396)
 
-Source: [h3api.h.in:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-823) · [LMX adapter: geo.lm2:2770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2770)
+Source: [h3api.h.in:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-823) · [LMX adapter: geo.lm2:2766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2766)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:823 (h3: isValidVertex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-823) · [LMX adapter: geo.lm2:2770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2770)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:823 (h3: isValidVertex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-823) · [LMX adapter: geo.lm2:2766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2766)
 
 
 <a id="method-capi_d81ed50642d3e02d"></a>
@@ -2246,7 +2243,7 @@ CellBoundary boundary;
 
 Example license — Apache-2.0.
 
-**Call shape [`latLngToCell`](../geo.lm2#L3549):**
+**Call shape [`latLngToCell`](../geo.lm2#L3540):**
 
 ```lm2
 geo\h3\latLngToCell(input_g input_res input_out)
@@ -2254,9 +2251,9 @@ geo\h3\latLngToCell(input_g input_res input_out)
 
 **C implementation:** [h3Index.c:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1042)
 
-Source: [h3api.h.in:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-234) · [LMX adapter: geo.lm2:3540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3540) · [index.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Findex.c&lang=en#line-32)
+Source: [h3api.h.in:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-234) · [LMX adapter: geo.lm2:3531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3531) · [index.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Findex.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:234 (h3: latLngToCell)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-234) · [LMX adapter: geo.lm2:3540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3540)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:234 (h3: latLngToCell)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-234) · [LMX adapter: geo.lm2:3531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3531)
 
 
 <a id="method-capi_cf491c4731dbb942"></a>
@@ -2279,7 +2276,7 @@ H3Error localIjToCell ( H3Index origin , const CoordIJ * ij , uint32_t mode , H3
 
 **Native result:** `H3Error`.
 
-**Call shape [`localIjToCell`](../geo.lm2#L3206):**
+**Call shape [`localIjToCell`](../geo.lm2#L3199):**
 
 ```lm2
 geo\h3\localIjToCell(input_origin input_ij input_mode input_out)
@@ -2287,9 +2284,9 @@ geo\h3\localIjToCell(input_origin input_ij input_mode input_out)
 
 **C implementation:** [localij.c:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=en#line-570)
 
-Source: [h3api.h.in:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-862) · [LMX adapter: geo.lm2:3195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3195)
+Source: [h3api.h.in:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-862) · [LMX adapter: geo.lm2:3188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3188)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:862 (h3: localIjToCell)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-862) · [LMX adapter: geo.lm2:3195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3195)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:862 (h3: localIjToCell)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-862) · [LMX adapter: geo.lm2:3188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3188)
 
 
 <a id="method-capi_7856ce16ab390a59"></a>
@@ -2310,7 +2307,7 @@ H3Error maxFaceCount ( H3Index h3 , int * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`maxFaceCount`](../geo.lm2#L3271):**
+**Call shape [`maxFaceCount`](../geo.lm2#L3264):**
 
 ```lm2
 geo\h3\maxFaceCount(input_h3 input_out)
@@ -2318,9 +2315,9 @@ geo\h3\maxFaceCount(input_h3 input_out)
 
 **C implementation:** [h3Index.c:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1233)
 
-Source: [h3api.h.in:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-688) · [LMX adapter: geo.lm2:3258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3258)
+Source: [h3api.h.in:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-688) · [LMX adapter: geo.lm2:3251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3251)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:688 (h3: maxFaceCount)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-688) · [LMX adapter: geo.lm2:3258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3258)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:688 (h3: maxFaceCount)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-688) · [LMX adapter: geo.lm2:3251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3251)
 
 
 <a id="method-capi_cd976581dc68084a"></a>
@@ -2361,7 +2358,7 @@ for (int i = 0; i < maxNeighboring; i++) {
 
 Example license — Apache-2.0.
 
-**Call shape [`maxGridDiskSize`](../geo.lm2#L3369):**
+**Call shape [`maxGridDiskSize`](../geo.lm2#L3361):**
 
 ```lm2
 geo\h3\maxGridDiskSize(input_k input_out)
@@ -2369,9 +2366,9 @@ geo\h3\maxGridDiskSize(input_k input_out)
 
 **C implementation:** [algos.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-169)
 
-Source: [h3api.h.in:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-259) · [LMX adapter: geo.lm2:3362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3362) · [neighbors.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fneighbors.c&lang=en#line-31)
+Source: [h3api.h.in:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-259) · [LMX adapter: geo.lm2:3354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3354) · [neighbors.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fneighbors.c&lang=en#line-31)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:259 (h3: maxGridDiskSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-259) · [LMX adapter: geo.lm2:3362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3362)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:259 (h3: maxGridDiskSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-259) · [LMX adapter: geo.lm2:3354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3354)
 
 
 <a id="method-capi_2e3d0bbfc419643b"></a>
@@ -2392,7 +2389,7 @@ H3Error maxGridRingSize ( int k , int64_t * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`maxGridRingSize`](../geo.lm2#L3375):**
+**Call shape [`maxGridRingSize`](../geo.lm2#L3367):**
 
 ```lm2
 geo\h3\maxGridRingSize(input_k input_out)
@@ -2400,9 +2397,9 @@ geo\h3\maxGridRingSize(input_k input_out)
 
 **C implementation:** [algos.c:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-345)
 
-Source: [h3api.h.in:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-299) · [LMX adapter: geo.lm2:3362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3362)
+Source: [h3api.h.in:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-299) · [LMX adapter: geo.lm2:3354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3354)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:299 (h3: maxGridRingSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-299) · [LMX adapter: geo.lm2:3362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3362)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:299 (h3: maxGridRingSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-299) · [LMX adapter: geo.lm2:3354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3354)
 
 
 <a id="method-capi_184917989a2e6a8e"></a>
@@ -2425,7 +2422,7 @@ H3Error maxPolygonToCellsSize ( const GeoPolygon * geoPolygon , int res , uint32
 
 **Native result:** `H3Error`.
 
-**Call shape [`maxPolygonToCellsSize`](../geo.lm2#L3455):**
+**Call shape [`maxPolygonToCellsSize`](../geo.lm2#L3446):**
 
 ```lm2
 geo\h3\maxPolygonToCellsSize(input_geoPolygon input_res input_flags input_out)
@@ -2451,9 +2448,9 @@ Calling `run` yields a `H3Error` value that another method of the same input typ
 
 **C implementation:** [algos.c:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-880)
 
-Source: [h3api.h.in:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-313) · [LMX adapter: geo.lm2:3443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3443)
+Source: [h3api.h.in:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-313) · [LMX adapter: geo.lm2:3434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3434)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:313 (h3: maxPolygonToCellsSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-313) · [LMX adapter: geo.lm2:3443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3443)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:313 (h3: maxPolygonToCellsSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-313) · [LMX adapter: geo.lm2:3434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3434)
 
 
 <a id="method-capi_c219833ef68684a4"></a>
@@ -2476,7 +2473,7 @@ H3Error maxPolygonToCellsSizeExperimental ( const GeoPolygon * polygon , int res
 
 **Native result:** `H3Error`.
 
-**Call shape [`maxPolygonToCellsSizeExperimental`](../geo.lm2#L3471):**
+**Call shape [`maxPolygonToCellsSizeExperimental`](../geo.lm2#L3462):**
 
 ```lm2
 geo\h3\maxPolygonToCellsSizeExperimental(input_polygon input_res input_flags input_out)
@@ -2484,9 +2481,9 @@ geo\h3\maxPolygonToCellsSizeExperimental(input_polygon input_res input_flags inp
 
 **C implementation:** [polyfill.c:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fpolyfill.c&lang=en#line-732)
 
-Source: [h3api.h.in:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-329) · [LMX adapter: geo.lm2:3459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3459)
+Source: [h3api.h.in:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-329) · [LMX adapter: geo.lm2:3450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3450)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:329 (h3: maxPolygonToCellsSizeExperimental)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-329) · [LMX adapter: geo.lm2:3459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3459)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:329 (h3: maxPolygonToCellsSizeExperimental)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-329) · [LMX adapter: geo.lm2:3450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3450)
 
 
 <a id="method-capi_e0a76693bbd8bf53"></a>
@@ -2507,7 +2504,7 @@ H3Error originToDirectedEdges ( H3Index origin , H3Index * edges )
 
 **Native result:** `H3Error`.
 
-**Call shape [`originToDirectedEdges`](../geo.lm2#L3128):**
+**Call shape [`originToDirectedEdges`](../geo.lm2#L3122):**
 
 ```lm2
 geo\h3\originToDirectedEdges(input_origin input_edges)
@@ -2515,9 +2512,9 @@ geo\h3\originToDirectedEdges(input_origin input_edges)
 
 **C implementation:** [directedEdge.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-234)
 
-Source: [h3api.h.in:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-761) · [LMX adapter: geo.lm2:3121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3121)
+Source: [h3api.h.in:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-761) · [LMX adapter: geo.lm2:3115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3115)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:761 (h3: originToDirectedEdges)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-761) · [LMX adapter: geo.lm2:3121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3121)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:761 (h3: originToDirectedEdges)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-761) · [LMX adapter: geo.lm2:3115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3115)
 
 
 <a id="method-capi_b5117897b2caca08"></a>
@@ -2535,7 +2532,7 @@ int pentagonCount ( void )
 
 **Native result:** `int`.
 
-**Call shape [`pentagonCount`](../geo.lm2#L3558):**
+**Call shape [`pentagonCount`](../geo.lm2#L3549):**
 
 ```lm2
 geo\h3\pentagonCount()
@@ -2543,9 +2540,9 @@ geo\h3\pentagonCount()
 
 **C implementation:** [h3Index.c:1329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1329)
 
-Source: [h3api.h.in:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-501) · [LMX adapter: geo.lm2:3553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3553)
+Source: [h3api.h.in:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-501) · [LMX adapter: geo.lm2:3544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3544)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:501 (h3: pentagonCount)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-501) · [LMX adapter: geo.lm2:3553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3553)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:501 (h3: pentagonCount)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-501) · [LMX adapter: geo.lm2:3544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3544)
 
 
 <a id="method-capi_e050cc2764f77753"></a>
@@ -2568,7 +2565,7 @@ H3Error polygonToCells ( const GeoPolygon * geoPolygon , int res , uint32_t flag
 
 **Native result:** `H3Error`.
 
-**Call shape [`polygonToCells`](../geo.lm2#L3438):**
+**Call shape [`polygonToCells`](../geo.lm2#L3429):**
 
 ```lm2
 geo\h3\polygonToCells(input_geoPolygon input_res input_flags input_out)
@@ -2576,9 +2573,9 @@ geo\h3\polygonToCells(input_geoPolygon input_res input_flags input_out)
 
 **C implementation:** [algos.c:1004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-1004)
 
-Source: [h3api.h.in:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-318) · [LMX adapter: geo.lm2:3426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3426)
+Source: [h3api.h.in:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-318) · [LMX adapter: geo.lm2:3417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3417)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:318 (h3: polygonToCells)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-318) · [LMX adapter: geo.lm2:3426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3426)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:318 (h3: polygonToCells)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-318) · [LMX adapter: geo.lm2:3417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3417)
 
 
 <a id="method-capi_1db77bd830cba99e"></a>
@@ -2602,7 +2599,7 @@ H3Error polygonToCellsExperimental ( const GeoPolygon * polygon , int res , uint
 
 **Native result:** `H3Error`.
 
-**Call shape [`polygonToCellsExperimental`](../geo.lm2#L3421):**
+**Call shape [`polygonToCellsExperimental`](../geo.lm2#L3412):**
 
 ```lm2
 geo\h3\polygonToCellsExperimental(input_polygon input_res input_flags input_size input_out)
@@ -2610,9 +2607,9 @@ geo\h3\polygonToCellsExperimental(input_polygon input_res input_flags input_size
 
 **C implementation:** [polyfill.c:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fpolyfill.c&lang=en#line-700)
 
-Source: [h3api.h.in:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-333) · [LMX adapter: geo.lm2:3407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3407)
+Source: [h3api.h.in:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-333) · [LMX adapter: geo.lm2:3398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3398)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:333 (h3: polygonToCellsExperimental)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-333) · [LMX adapter: geo.lm2:3407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3407)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:333 (h3: polygonToCellsExperimental)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-333) · [LMX adapter: geo.lm2:3398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3398)
 
 
 <a id="method-capi_18a4a69943cea89d"></a>
@@ -2664,8 +2661,7 @@ geo\h3\radsToDegs(input_radians)
 Convert latitude from radians to degrees for a map label.
 
 ```lm2
-double: latitude := 0.785398163397
-double: degrees := geo\h3\radsToDegs(latitude)
+double: latitude := 0.785398163397, degrees := geo\h3\radsToDegs(latitude)
 ```
 
 The result is approximately 45° north.
@@ -2692,7 +2688,7 @@ int res0CellCount ( void )
 
 **Native result:** `int`.
 
-**Call shape [`res0CellCount`](../geo.lm2#L3563):**
+**Call shape [`res0CellCount`](../geo.lm2#L3554):**
 
 ```lm2
 geo\h3\res0CellCount()
@@ -2700,9 +2696,9 @@ geo\h3\res0CellCount()
 
 **C implementation:** [baseCells.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FbaseCells.c&lang=en#line-922)
 
-Source: [h3api.h.in:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-490) · [LMX adapter: geo.lm2:3553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3553)
+Source: [h3api.h.in:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-490) · [LMX adapter: geo.lm2:3544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3544)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:490 (h3: res0CellCount)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-490) · [LMX adapter: geo.lm2:3553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3553)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:490 (h3: res0CellCount)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-490) · [LMX adapter: geo.lm2:3544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3544)
 
 
 <a id="method-capi_fc3faceedced63bf"></a>
@@ -2723,7 +2719,7 @@ H3Error reverseDirectedEdge ( H3Index edge , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Call shape [`reverseDirectedEdge`](../geo.lm2#L3117):**
+**Call shape [`reverseDirectedEdge`](../geo.lm2#L3111):**
 
 ```lm2
 geo\h3\reverseDirectedEdge(input_edge input_out)
@@ -2731,9 +2727,9 @@ geo\h3\reverseDirectedEdge(input_edge input_out)
 
 **C implementation:** [directedEdge.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-301)
 
-Source: [h3api.h.in:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-780) · [LMX adapter: geo.lm2:3098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3098)
+Source: [h3api.h.in:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-780) · [LMX adapter: geo.lm2:3092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3092)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:780 (h3: reverseDirectedEdge)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-780) · [LMX adapter: geo.lm2:3098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3098)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:780 (h3: reverseDirectedEdge)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-780) · [LMX adapter: geo.lm2:3092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3092)
 
 
 <a id="method-capi_1e0c6888c45e6c9a"></a>
@@ -2774,7 +2770,7 @@ int main(int argc, char *argv[]) {
 
 Example license — Apache-2.0.
 
-**Call shape [`stringToH3`](../geo.lm2#L3283):**
+**Call shape [`stringToH3`](../geo.lm2#L3276):**
 
 ```lm2
 geo\h3\stringToH3(input_str input_out)
@@ -2782,9 +2778,9 @@ geo\h3\stringToH3(input_str input_out)
 
 **C implementation:** [h3Index.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-179)
 
-Source: [h3api.h.in:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-554) · [LMX adapter: geo.lm2:3276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3276) · [distance.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fdistance.c&lang=en#line-54)
+Source: [h3api.h.in:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-554) · [LMX adapter: geo.lm2:3269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3269) · [distance.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fdistance.c&lang=en#line-54)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:554 (h3: stringToH3)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-554) · [LMX adapter: geo.lm2:3276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3276)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:554 (h3: stringToH3)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-554) · [LMX adapter: geo.lm2:3269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3269)
 
 
 <a id="method-capi_2dc53834cea3e3c3"></a>
@@ -2828,7 +2824,7 @@ printf("Uncompacted:\n");
 
 Example license — Apache-2.0.
 
-**Call shape [`uncompactCells`](../geo.lm2#L3507):**
+**Call shape [`uncompactCells`](../geo.lm2#L3498):**
 
 ```lm2
 geo\h3\uncompactCells(input_compactedSet input_numCompacted input_outSet input_numOut input_res)
@@ -2836,9 +2832,9 @@ geo\h3\uncompactCells(input_compactedSet input_numCompacted input_outSet input_n
 
 **C implementation:** [h3Index.c:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-779)
 
-Source: [h3api.h.in:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-661) · [LMX adapter: geo.lm2:3493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3493) · [compactCells.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2FcompactCells.c&lang=en#line-58)
+Source: [h3api.h.in:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-661) · [LMX adapter: geo.lm2:3484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3484) · [compactCells.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2FcompactCells.c&lang=en#line-58)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:661 (h3: uncompactCells)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-661) · [LMX adapter: geo.lm2:3493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3493)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:661 (h3: uncompactCells)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-661) · [LMX adapter: geo.lm2:3484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3484)
 
 
 <a id="method-capi_24aa6b1d4314f7e9"></a>
@@ -2881,7 +2877,7 @@ int err3 = uncompactCells(compacted, compactedCount, uncompacted,
 
 Example license — Apache-2.0.
 
-**Call shape [`uncompactCellsSize`](../geo.lm2#L3488):**
+**Call shape [`uncompactCellsSize`](../geo.lm2#L3479):**
 
 ```lm2
 geo\h3\uncompactCellsSize(input_compactedSet input_numCompacted input_res input_out)
@@ -2889,9 +2885,9 @@ geo\h3\uncompactCellsSize(input_compactedSet input_numCompacted input_res input_
 
 **C implementation:** [h3Index.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-806)
 
-Source: [h3api.h.in:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-656) · [LMX adapter: geo.lm2:3476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3476) · [compactCells.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2FcompactCells.c&lang=en#line-54)
+Source: [h3api.h.in:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-656) · [LMX adapter: geo.lm2:3467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3467) · [compactCells.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2FcompactCells.c&lang=en#line-54)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:656 (h3: uncompactCellsSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-656) · [LMX adapter: geo.lm2:3476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3476)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:656 (h3: uncompactCellsSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-656) · [LMX adapter: geo.lm2:3467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3467)
 
 
 <a id="method-capi_5f918e1cda055832"></a>
@@ -2912,7 +2908,7 @@ H3Error vertexToLatLng ( H3Index vertex , LatLng * point )
 
 **Native result:** `H3Error`.
 
-**Call shape [`vertexToLatLng`](../geo.lm2#L3176):**
+**Call shape [`vertexToLatLng`](../geo.lm2#L3169):**
 
 ```lm2
 geo\h3\vertexToLatLng(input_vertex input_point)
@@ -2920,6 +2916,6 @@ geo\h3\vertexToLatLng(input_vertex input_point)
 
 **C implementation:** [vertex.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=en#line-364)
 
-Source: [h3api.h.in:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-815) · [LMX adapter: geo.lm2:3169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3169)
+Source: [h3api.h.in:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-815) · [LMX adapter: geo.lm2:3162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3162)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:815 (h3: vertexToLatLng)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-815) · [LMX adapter: geo.lm2:3169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3169)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:815 (h3: vertexToLatLng)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-815) · [LMX adapter: geo.lm2:3162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3162)

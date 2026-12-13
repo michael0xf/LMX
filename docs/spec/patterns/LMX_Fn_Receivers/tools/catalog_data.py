@@ -27,6 +27,8 @@ def owner_data(text):
         raise ValueError('expected one top-level owner declaration')
     inputs, copies, results, required, computed_inputs = [], [], [], [], []
 
+    type_names = set()
+
     def children(start, end, indent):
         positions = []
         for i in range(start, end):
@@ -87,12 +89,51 @@ def owner_data(text):
         if head in NON_INPUTS:
             return []
         if not tail:
+            # Retain grouped DATA in the source excerpt while publishing
+            # each input with its complete type, in the original order.
+            if head in type_names or head in {'int', 'bigint', 'char', 'lmx', 'double', 'float', '@'} or head.startswith(('@', '[]', 'type(', 'type@(')):
+                depth = len(clean[i]) - len(clean[i].lstrip())
+                for begin, stop in children(i + 1, end, depth + 4):
+                    field = raw[begin].strip()
+                    if not re.match(r'^\w+(?:\s*:=.*)?$', field):
+                        continue
+                    typed = f'{head}: {field}'
+                    entry(begin, stop, typed, constant, typed)
+                return raw[i:end]
             # An ordinary named subtree is not an owner's input declaration.
             # In particular, this excludes the whole CODE of every sibling
             # method, including methods preceding the selected public one.
             return []
         if not constant:
+            # A short type head can contain several input places. An
+            # initializer belongs only to the name immediately before :=.
+            fields = written.split(':', 1)[1]
+            nesting = 0
+            # Only commas at the declaration level start another place.
+            for position, token in enumerate(mask(fields, keep_identifiers=True)):
+                if token in '([':
+                    nesting += 1
+                elif token in ')]':
+                    nesting -= 1
+                elif token == ',' and not nesting:
+                    for part in (fields[:position], fields[position + 1:]):
+                        field = f'{head}: {part.strip()}'
+                        entry(i, end, field, constant, field)
+                    return raw[i:end]
+            names, sep, expression = fields.partition(':=')
+            if len(names.split()) > 1 and all(x.isidentifier() for x in names.split()):
+                for name in names.split()[:-1]:
+                    field = f'{head}: {name}'
+                    entry(i, end, field, constant, field)
+                last = f'{head}: {names.split()[-1]}'
+                if sep:
+                    last += ' := ' + expression.strip()
+                return entry(i, end, last, constant, last)
             inputs.append(original)
+            if head == 'lmx':
+                type_names.add(tail.split()[0])
+            elif head in type_names or head.startswith(('type(', 'type@(')):
+                computed_inputs.append(original)
         return raw[i:end]
 
     selected = [raw[0]]

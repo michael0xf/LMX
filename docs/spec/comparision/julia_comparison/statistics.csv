@@ -1,0 +1,90 @@
+scope,id,title,language,style,characters,characters_with_whitespace,nonblank_lines,utf8_bytes,sha256
+client,J01,Полуоткрытый диапазон с направлением,LMX процедурный,procedural,381,606,18,606,34f45de62e4294a8170294049b77e0b0ba9ae9fb77703f0fb01b2b27d95e674e
+client,J01,Полуоткрытый диапазон с направлением,LMX функциональный,functional,101,143,6,143,26494b094cb6aa3f14f43b2ef5354d4d84ddd4c1deff51af71500074fe299557
+client,J01,Полуоткрытый диапазон с направлением,Julia,foreign,109,162,3,162,3a6d1ed40711ab64c31e046bf4fb4cbf4c9c1ca0781aa17aa58221835ece6b5d
+client,J02,Копия среза,LMX процедурный,procedural,378,538,15,538,89dea4f0d98392678c187c979ce4cadab77b387acd9840b3eefb6dc8b63b8af7
+client,J02,Копия среза,LMX функциональный,functional,78,125,7,125,4d4ae1f170f96b570c01249a47b7f89940a40c89c7a11bc9d406c17a372f9d6a
+client,J02,Копия среза,Julia,foreign,90,116,4,116,81d3dde24d88e6f6cec41ad2979bd493ea4a922546162d3c32802672be972e61
+client,J03,Последние уникальные события из журнала,LMX процедурный,procedural,495,792,23,792,9c820b60a2ddf2d9fc68d6d30ea2915a73223d2a41cdf5a3b075bb1010258a5e
+client,J03,Последние уникальные события из журнала,LMX функциональный,functional,98,137,6,137,28135b0d62ec713f284c9eb663c75c0180580ae9adb17e96823c9fc2697236df
+client,J03,Последние уникальные события из журнала,Julia,foreign,66,81,4,81,e43e368a5319004b44826e5d8d5702f289667ae886c0ad8a1530a590ac6f5a59
+client,J04,Отбор по числовой маске,LMX процедурный,procedural,370,558,17,558,afea5b5df178824fc0a80c1d7bed4f3681c90378e64137f1740aa0277b3dd57e
+client,J04,Отбор по числовой маске,LMX функциональный,functional,86,131,7,131,f2d272215881eae4057594ca9b7514b136f61688fc83936b92717e280ff254d1
+client,J04,Отбор по числовой маске,Julia,foreign,97,117,4,117,e4cf242f648c951762f174d9492fd8975ec894aa6c15154602053740f223e18c
+client,J05,Энергия отклонений от опорного показания,LMX процедурный,procedural,135,270,13,270,b50842a1028bcde367af85ec44209d14e1357dacdca3fbccd6c5553068607144
+client,J05,Энергия отклонений от опорного показания,LMX функциональный,functional,110,170,8,170,1fabf4138752276942524de1e1fd9c5addda89ac7321ab07cff50922b646906b
+client,J05,Энергия отклонений от опорного показания,Julia,foreign,66,86,4,86,0824aaa08d403d9c38e63c7869635f986b080a270856bb66a37ded91d6d5c2c2
+client,J06,Уникальные задания для нечётного раздела,LMX процедурный,procedural,251,482,17,482,c74197184028ff895a91193b7f0888fda570f7b781f14f753608a45db6bddf93
+client,J06,Уникальные задания для нечётного раздела,LMX функциональный,functional,112,156,6,156,e713f3e34c243bcdb35a014a00c33f2f94e17a66ce9deb5ee534986e7def4b0a
+client,J06,Уникальные задания для нечётного раздела,Julia,foreign,59,75,4,75,2bf93abbe70bd391b7f3285c56f73aa47142821533ce49c901048550eb51c8ae
+client,J07,Последовательные списания и возвраты с нижней границей,LMX процедурный,procedural,131,281,14,281,96c8fb2cb5e7b2e4746d478d4016299db4ff6c185930be5714c2743680f52029
+client,J07,Последовательные списания и возвраты с нижней границей,LMX функциональный,functional,228,346,15,346,4936712359e134924e0e321274863b2e5a54cdba0b22fa9b3ed2c6561f030c3f
+client,J07,Последовательные списания и возвраты с нижней границей,Julia,foreign,95,117,4,117,195fa6d08b17cdf3102d35cddc50ba872ad9c04ef9b5d49d13c576fc019e4e27
+client,J08,История отрицательных остатков,LMX процедурный,procedural,229,433,18,433,2fe9043089b16b37812a2420e9a8a6013afe00aceb383e9ed3abfde4e4d70afd
+client,J08,История отрицательных остатков,LMX функциональный,functional,211,292,12,292,1ea9248d1f0810d29ae216fe7efc62c71ede20bd43b41974bd49f633f7b9c2e0
+client,J08,История отрицательных остатков,Julia,foreign,90,110,4,110,bed6c745aca9b858b7a822a6bcb7c1ecf7ac92f4432b15b6046c8cee1cc0c3aa
+client,J09,Общий дефицит по сопоставленным позициям склада,LMX процедурный,procedural,149,301,13,301,795c3f54e8549c5ed72c221803a810b45d5a521d8a132b5f30091ff675a38bed
+client,J09,Общий дефицит по сопоставленным позициям склада,LMX функциональный,functional,229,341,14,341,37862d930409c7c5690f8595bdf27d98294f7fa5035e2593a944298161d65ec6
+client,J09,Общий дефицит по сопоставленным позициям склада,Julia,foreign,121,146,4,146,9aebf2e0fb2aefc6f8144615125421a2b378e901d64a857bb1b63273adaab7e0
+client,J10,Пороговый отбор калиброванных оценок,LMX процедурный,procedural,306,487,16,487,fd060101c98aa52149aa6da5e8446cdbafe761769eb412be65f5411ea92d7bf2
+client,J10,Пороговый отбор калиброванных оценок,LMX функциональный,functional,224,318,10,318,0fac357cf30639f16cb184d2c1b639274039aa949a8c8b1cb80dd97a77f0c8d3
+client,J10,Пороговый отбор калиброванных оценок,Julia,foreign,149,183,5,183,319da099cdf825dfb7f9b3b8dc1be0502996590ea963989d447a5fe63637712b
+client,J11,Уникальные позиции вокруг событий,LMX процедурный,procedural,309,639,21,639,fb1d3ba4871c6db97628eb1d1b9cf37d3cb6f53693e7645ea3ebe58bb58ef092
+client,J11,Уникальные позиции вокруг событий,LMX функциональный,functional,282,390,16,390,493a7fc95ec2154a7f4cb4b91d709d0966cee416b85995664b0257025578a58b
+client,J11,Уникальные позиции вокруг событий,Julia,foreign,110,131,4,131,bbe25cd4f9f61da4def622a04c435aa6f8d6a819aa5330ea6b6c83c1054470c0
+client,J12,Группировка уникальных ID по разделам,LMX процедурный,procedural,435,867,26,867,a552af6ded3b8705f7ccd8d1049f9c7a03cc08e73024ad550e9fb28e6a759d23
+client,J12,Группировка уникальных ID по разделам,LMX функциональный,functional,161,235,11,235,8a92647c886ce27af2c2d23f6569fd58f1f76e04a013526d43160c7ac3b22bb7
+client,J12,Группировка уникальных ID по разделам,Julia,foreign,90,109,5,109,a92b962844f27dc4be8920a4961f7f0b07bba9f67c5a587499f863873f238546
+client,J13,Сигнал только после двух превышений подряд,LMX процедурный,procedural,114,227,11,227,e7c3fb78988700fd17951f38f9b1bc67bf091ce0069925ac76578fc418b23230
+client,J13,Сигнал только после двух превышений подряд,LMX функциональный,functional,269,364,13,364,158f81bfde0ff0478ecb5f5e3b982984e1a8d79dcf8fbe7413552179533b61ab
+client,J13,Сигнал только после двух превышений подряд,Julia,foreign,94,119,4,119,7c33b3f494d95d210c59a548bf8da03ea608551d6cd6368812d30447824750fc
+client,J14,Проверка заказа против доступных запасов,LMX процедурный,procedural,186,318,12,318,3f1c0777a44b79dbd99ee071ec60c4d06cd495eddb2ecd4aa62f2cdced7a3ca6
+client,J14,Проверка заказа против доступных запасов,LMX функциональный,functional,347,461,14,461,9f9116a9806d546eeaa701e4ad2957f22447ad29694c3f87c5325a15e08fc184
+client,J14,Проверка заказа против доступных запасов,Julia,foreign,141,167,4,167,c753befc036adf0d3d78748077182b34caf57c4a0ede798da954a44b40d51d41
+client,J15,Первый найденный индекс без sentinel,LMX процедурный,procedural,151,269,12,269,f71d154ef32adf465edcb4e271edb0ca000ed2660a4270b1232dbe5f3276dc20
+client,J15,Первый найденный индекс без sentinel,LMX функциональный,functional,188,267,12,267,17975e0624906c5dcf22404830742898f5b3051bdb4085daaa6e533c514cb0cf
+client,J15,Первый найденный индекс без sentinel,Julia,foreign,90,117,4,117,4645636199ea225e957661a3b2682b25ba4fd5bb75a1a5dbdc125544fe3c9474
+client,J16,Доля годных измерений в промилле,LMX процедурный,procedural,186,384,17,384,8be2ea1818ab1b4cd4592312e5af3621d0a0b02ea174378a77ab6fb505168b4d
+client,J16,Доля годных измерений в промилле,LMX функциональный,functional,177,313,13,313,699faa1ddf42724d554c5ad6226abfe3f8eef46459497aa1e29c9fc8d08f6d1e
+client,J16,Доля годных измерений в промилле,Julia,foreign,103,139,5,140,e373b674eacb393a9e06d086f40aa0117a66b7a1f5b27253faf994a997b429c3
+client,J17,Добавление пачки в ограниченный журнал,LMX процедурный,procedural,748,1130,31,1130,6dd1a9e898b66dba35ebb89a08f030f59fe6cad6931897f54d2f89eaafa65da4
+client,J17,Добавление пачки в ограниченный журнал,LMX функциональный,functional,192,290,11,290,0f96b3b488fe700f8d0472a8760460ef1c038ec77d9f6572b426318ac0c8eddf
+client,J17,Добавление пачки в ограниченный журнал,Julia,foreign,128,163,6,163,e1a3472c9d970fdc91691b4566a6f0433375e2e7326419c96aabf9643eef0e45
+client,J18,Splice с возвратом удалённых элементов,LMX процедурный,procedural,1021,1543,39,1543,ae0e112bd6bfb939e19cc854290905eada86a1bac90cdd589342fa456b5ba12a
+client,J18,Splice с возвратом удалённых элементов,LMX функциональный,functional,102,156,8,156,269f77bd10bfdef05068dbee2aec144f2258e459f366884639ca4331d803e42f
+client,J18,Splice с возвратом удалённых элементов,Julia,foreign,128,157,4,157,7e2c902dd2edb8fa17b1074b100ea305dd0d7adeb9cf0fe07b998ba33f0d9e24
+client,J19,Итоги каналов после вычитания фона,LMX процедурный,procedural,534,937,31,937,0eb35bf60243cee72f59b36f9dae176a735cced50dac8356511f78486694e6b7
+client,J19,Итоги каналов после вычитания фона,LMX функциональный,functional,321,419,14,419,017314b22421b6d368fd77cc00f67271dd44a5d386598457e7c3cc843404e820
+client,J19,Итоги каналов после вычитания фона,Julia,foreign,105,127,4,127,8ac99000fd95226b3a513ca65b5b122a4e30d38178519eff593b55d3f5da2cc9
+client,J20,Ограниченная очередь по приоритету,LMX процедурный,procedural,598,1001,28,1001,ea31e6f4723ccdb4f3396467b7c4dee171e1535770ad053d0afe307c46b04f34
+client,J20,Ограниченная очередь по приоритету,LMX функциональный,functional,310,445,16,445,8ad50e85a7d408ff6bb295f498cc1f1b65596b2e70ee67e4d00d7daa172252fd
+client,J20,Ограниченная очередь по приоритету,Julia,foreign,111,131,4,131,45d380821a9031f55fee3024257216749218849a852244ce2c8e0009f88e79b2
+client,J21,Первые уникальные значения из пачек,LMX процедурный,procedural,907,1576,46,1576,704d6357ad585cea1a6d1ca687a0d8179755a0471f9c0262910fd8546722c542
+client,J21,Первые уникальные значения из пачек,LMX функциональный,functional,106,145,6,145,dcdd30a0ae15d08d1f68c10e359f4d2352cc522f87402775408482c0c6080684
+client,J21,Первые уникальные значения из пачек,Julia,foreign,83,98,4,98,c6764216eb130a57a360084795672ee01ce16b283dd0df86a04502485568fdc2
+client,J22,Последние четыре цифры нормализованного номера,LMX процедурный,procedural,323,564,19,564,11aec04eb018d7f390c770f57125280e0713fdf328658202413e9ce7efefb1d2
+client,J22,Последние четыре цифры нормализованного номера,LMX функциональный,functional,158,217,7,217,9f0aef3e0c227d35e0c432e432f7a8824d9481b51b497a9056d75ee473dd6666
+client,J22,Последние четыре цифры нормализованного номера,Julia,foreign,72,95,4,95,1367c20a39f05eef5a3b68e5016eb69062f39de3c1d53c283829cbd95bdc0ea2
+client,J23,Обратный порядок операций из сохранённых пачек,LMX процедурный,procedural,766,1310,40,1310,23f6698a97c71903f4ced2505b00d5e2503fb25a170dd9ef940d61d15db5a5f0
+client,J23,Обратный порядок операций из сохранённых пачек,LMX функциональный,functional,104,143,6,143,eb112bd213ba07e345b4082c5d62458922c9677b30f7d67071460fd3928a8414
+client,J23,Обратный порядок операций из сохранённых пачек,Julia,foreign,82,97,4,97,244acedbd68e39163d6d9fffdbbe587610cf3fb9c652326f61e72d3af108dabc
+client,J24,Пары покупок в пределах бюджета,LMX процедурный,procedural,263,457,16,457,5116c236eac5d7a96e26f875f1749b5d5351e1a1c869792359445a559a2e1d37
+client,J24,Пары покупок в пределах бюджета,LMX функциональный,functional,390,526,19,526,d7b7de80de979bae0e086ebc286ff74e0ed6a3cf58334a5fce1eb0bc9c503d33
+client,J24,Пары покупок в пределах бюджета,Julia,foreign,78,103,3,103,c3d49357c15da002cf8a7f8aa9e1970e5930cfc8229f1be476add28bcb083e4d
+client,J25,Калибровка сигнала и отбор по порогу,LMX процедурный,procedural,334,567,19,567,111a0f29585b38b514803fe6b472bedf939b6e8b5e7eac31464cb1718434bff8
+client,J25,Калибровка сигнала и отбор по порогу,LMX функциональный,functional,213,277,7,277,7a52574051d0cf1c87f681f4e5dec213024d12bb5524c5117bc40fe9d470ae14
+client,J25,Калибровка сигнала и отбор по порогу,Julia,foreign,93,117,4,117,9bc75cb7e922cdd33391df84480f2b47cbe04553ceb0d68be271537dcd2079b5
+client,J26,Хвостовое окно истории в выбранном направлении,LMX процедурный,procedural,411,700,25,700,7d977896e1e0d70c204e3ad5e650f89e096cec150d476c520dcec0ccc277b48b
+client,J26,Хвостовое окно истории в выбранном направлении,LMX функциональный,functional,200,294,10,294,18a7dc12bebdbfe63a2f40a3e7af6e12330f84d706f04c0f0b6f7482ebb3276d
+client,J26,Хвостовое окно истории в выбранном направлении,Julia,foreign,172,209,5,209,d8c7fb232e4879a6fc7ceab4ff71ccf06c857e8737342df00c9bbc607a01d4f7
+client,J27,Сдвиг истории на месте и маска неизменившихся позиций,LMX процедурный,procedural,245,439,17,439,52ec4d386755a2020c0c02fe7ceb3cdd52f9b9ebdb3ee6c6a49d6b34d176fec2
+client,J27,Сдвиг истории на месте и маска неизменившихся позиций,LMX функциональный,functional,207,301,10,301,fb1e3c33d9c39f2f326bce1e18dbdcf66beaa5620e7c244758217a1ac109d0e1
+client,J27,Сдвиг истории на месте и маска неизменившихся позиций,Julia,foreign,130,181,8,181,8c01f79aaa2992014f673ecf5f1ce78b67d2cbe7c9b5136961e83af60a99e40f
+implementation,JI01,"Упорядоченные обходы, предикаты и свёртки",LMX,shared,4740,7508,247,7508,0fdd02a10e4f3f10dd5ab178043fe2aa93aeec1adf31952b0c6ab42738f0f278
+implementation,JI01,"Упорядоченные обходы, предикаты и свёртки",Julia,shared,2758,3610,125,3610,ff20a5f236f441932d3eede2cb4f7ace67bd4e87d5df2d0dd58b35afc20767d3
+implementation,JI02,"Границы, маски и устройство массивов",LMX,shared,3720,6018,174,6018,73564c08606547cb28406429ea7865f22305374ec934e4df86c07abe6f8ddbc3
+implementation,JI02,"Границы, маски и устройство массивов",Julia,shared,2529,3417,114,3417,67f1fb0db946e383ccba05cd74347277b9b9e30e128412bb663ada11bf60cfae
+implementation,JI03,Изменение диапазона с сохранением target,LMX,shared,2426,3618,86,3618,edce586b3318bf6e683a7e4fc92d592efd9aba1a1ef5d05582e59fa6ecbc095a
+implementation,JI03,Изменение диапазона с сохранением target,Julia,shared,1230,1668,50,1668,e88c2ab937fc84e16d223c05330678f01e067cfe96a8025e11219014126727f9
+implementation,JI04,"Сортировка, уникальность и группировка",LMX,shared,2424,4570,128,4570,bb10481bf0c24f4f17c5e475a1ad31c9a51bc9eae2608a9b3c2e85792b93b944
+implementation,JI04,"Сортировка, уникальность и группировка",Julia,shared,1614,2610,86,2610,b1c4d3cef636f77daa0238732c6c6568c087e960584bf20d3f72c056e4023408

@@ -161,8 +161,7 @@ int: N := 3
 Вызовы и вложенное индексирование VALUE также полностью разбираются:
 
 ```lmx
-[]int: row := [1 2 3]
-[]int: sizes := [2 3]
+[]int: row := [1 2 3], sizes := [2 3]
 int: axis := 1
 [][length(row)]int: [1 2 3 4 5 6]
 [][sizes[axis]]int: [1 2 3 4 5 6]
@@ -267,16 +266,17 @@ Struct[2]:= [a b]
 
 ```lmx
 ArrayViewFields:
-    @: source := 0
-    @: owner := 0
-    @: sourceRegion := 0
-    @: shape := 0
-    @: strides := 0
-    int: offset := 0
-    int: writable := 0
-    []char: addressUnit := "element"
-    []char: lifetime := "retained"
-    []char: reallocation := "reject"
+    @:
+        source := 0
+        owner := 0
+        sourceRegion := 0
+        shape := 0
+        strides := 0
+    int: offset := 0, writable := 0
+    []char:
+        addressUnit := "element"
+        lifetime := "retained"
+        reallocation := "reject"
     @: read := 0
 ```
 
@@ -420,9 +420,10 @@ TypeRef уже адресует каноническое системное оп
 ```lmx
 []int: arr := [1 2 3]
 lmx: savedType := type(arr)
-@: instanceFields := sys\descriptor(arr)
-@: typeInfo := sys\descriptor(savedType)
-@: sameTypeInfo := sys\descriptor(type(arr))
+@:
+    instanceFields := sys\descriptor(arr)
+    typeInfo := sys\descriptor(savedType)
+    sameTypeInfo := sys\descriptor(type(arr))
 ```
 
 Здесь savedType, typeInfo и sameTypeInfo ссылаются на одну Structure типа;
@@ -588,9 +589,10 @@ extents не вводит новых проверок каждой верхне�
 
 ```lmx
 []int: arr2 := [10 20]
-@: whole := [arr2]
-@: empty := []
-@: pair := [1 2]
+@:
+    whole := [arr2]
+    empty := []
+    pair := [1 2]
 ```
 
 `whole` имеет ровно один элемент, содержащий исходное значение arr2 с его

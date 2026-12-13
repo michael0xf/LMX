@@ -1,0 +1,21 @@
+Probe:
+    int: calls := 0
+    Test:
+        int: value
+        return: int
+        run:
+            Probe\int\calls += 1
+            return: value > 0
+
+Example:
+    []int: items
+    return: @
+    run:
+        throws: copy(@FxThrows\predicate)
+        Probe\int\calls := 0
+        int:
+            a := any(items, @Probe\Test\run)
+            ac := Probe\int\calls
+        Probe\int\calls := 0
+        int: b := all(items, @Probe\Test\run)
+        return: (a; ac; b; Probe\int\calls)

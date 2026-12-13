@@ -1,0 +1,13 @@
+Viewport:
+    int:
+        x := 0
+        y := 0
+        width := 800
+        height := 600
+
+Scissor:
+    int:
+        x := 100
+        y := 50
+        width := 200
+        height := 150

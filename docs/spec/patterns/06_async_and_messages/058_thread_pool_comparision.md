@@ -14,10 +14,8 @@
 
 ```lmx
 PoolMessage:
-    int: job
-    int: next := 0
-    @: worker0
-    @: worker1
+    int: job next := 0
+    @: worker0 worker1
     submit:
         @: selected := worker0
         if: node\int\next = 1
@@ -89,7 +87,7 @@ LMX ограничивает количество логических испо�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 233 | 20 |
+| LMX | 243 | 18 |
 | Go | 290 | 11 |
 | Erlang | 322 | 14 |
 

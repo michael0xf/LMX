@@ -14,12 +14,8 @@ acquire/save/release are shown; the session manager performs renewal under the s
 
 ```lmx
 Edit:
-    @: locks
-    @: db
-    int: id
-    int: session
-    int: token
-    int: cents
+    @: locks db
+    int: id session token cents
     return: int
     acquire:
         return: locks\reserve(id session)
@@ -73,7 +69,7 @@ Every variant passes the token through to the write location. A guard object or 
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 194 | 14 |
+| LMX | 180 | 10 |
 | Python | 295 | 8 |
 | C# | 438 | 10 |
 

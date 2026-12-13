@@ -14,24 +14,22 @@ ASCII фиксирует одинаковую длину в char/UTF-16/байт
 
 ```lmx
 independent: TicketData:
-    int: key := 0
-    int: size := 0
+    int:
+        key := 0
+        size := 0
 
 SenderMessage:
-    @: blobs
-    @: transport
+    @: blobs transport
     []char: payload
     send:
         int: key := blobs\put(payload)
-        @: ticket := (int: key := 0; int: size := 0)
+        @: ticket := (merge(@TicketData, ()))
         ticket\int\key := key
         ticket\int\size := length(payload)
         transport\publish(ticket := ticket)
 
 ConsumerMessage:
-    @: blobs
-    @: consume
-    @: ticket
+    @: blobs consume ticket
     receivePayload:
         throws: Payload
         @: payload := blobs\get(ticket\int\key)
@@ -40,9 +38,7 @@ ConsumerMessage:
         consume(payload := payload)
 ```
 
-`SenderMessage` и `ConsumerMessage` владеют разными данными. `blobs\put` сохраняет большой объект и возвращает переносимый ключ, по которому `blobs\get` затем читает его. В сообщение входит только квитанция `ticket` с ключом и длиной.
-
-Отправитель сначала записывает готовые `key` и `size` в квитанцию, затем публикует её. Поэтому получатель получает сами значения; ему не нужны локальные переменные завершившегося отправителя. `receivePayload` проверяет длину прочитанного объекта и передаёт его в `consume`.
+`SenderMessage` делает независимую глубокую копию `TicketData` через `merge`. В неё попадают только ключ сохранённого объекта и его размер. `ConsumerMessage` проверяет размер до передачи данных обработчику.
 
 [Отдельный листинг](examples/lmx/057_claim_check.lm3)
 
@@ -95,7 +91,7 @@ func Receive(blobs Blobs,consume func(string) error,ticket Ticket) error {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 390 | 23 |
+| LMX | 409 | 21 |
 | Java | 488 | 14 |
 | Go | 476 | 13 |
 

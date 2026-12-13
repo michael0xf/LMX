@@ -12,8 +12,9 @@ The call `Editor\demo()` returns **59**.
 
 ```lmx
 Editor:
-    int: value
-    int: state := 0
+    int:
+        value
+        state := 0
     return: int
     set:
         node\int\state := value
@@ -25,7 +26,7 @@ Editor:
         save:
             return: (merge(@Editor, ()))
         restore:
-            node\int\state := snapshot\int\state
+            Editor\int\state := snapshot\int\state
     ---
     demo:
         set(5)
@@ -33,9 +34,9 @@ Editor:
         set(9)
         @: second := history\save()
         set(13)
-        history\restore(snapshot := first)
+        history\restore(first)
         int: low := read()
-        history\restore(snapshot := second)
+        history\restore(second)
         return: low * 10 + read()
 ```
 
@@ -330,14 +331,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 338 | 567 | 26 | 1.00× |
-| Python | 396 | 558 | 29 | 1.17× |
-| Java | 460 | 786 | 36 | 1.36× |
-| C++ | 381 | 562 | 32 | 1.13× |
-| C# | 450 | 749 | 34 | 1.33× |
-| TypeScript | 440 | 623 | 32 | 1.30× |
-| Go | 450 | 591 | 34 | 1.33× |
-| Rust | 456 | 649 | 35 | 1.35× |
+| LMX | 345 | 586 | 27 | 1.00× |
+| Python | 396 | 558 | 29 | 1.15× |
+| Java | 460 | 786 | 36 | 1.33× |
+| C++ | 381 | 562 | 32 | 1.10× |
+| C# | 450 | 749 | 34 | 1.30× |
+| TypeScript | 440 | 623 | 32 | 1.28× |
+| Go | 450 | 591 | 34 | 1.30× |
+| Rust | 456 | 649 | 35 | 1.32× |
 
 The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
 

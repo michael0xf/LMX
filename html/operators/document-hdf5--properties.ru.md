@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L39623) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
+| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L40337) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
 
 <a id="purpose-properties"></a>
 ## Параметры доступа и хранения
@@ -27,7 +27,7 @@ Property list настраивает создание, доступ и пере�
 | `plist_id` | Property lists для создания, доступа и передачи данных. Передают список класса, который указан данным аргументом: например fapl — доступ к файлу, dxpl — передача dataset. |
 | `table_id`, `nrecords`, `data`, `pt_index`, `chunk_size`, `start`, `buff`, `bufflen` | Packet table, начальная запись и число записей для передачи. Буфер содержит записи, chunk_size и compression настраивают хранение при создании. |
 
-- [`document\hdf5\H5PTappend`](../../docs/core_catalog/bindings/document.lm2#L55556)
+- [`document\hdf5\H5PTappend`](../../docs/core_catalog/bindings/document.lm2#L56215)
 
   ---------------------------------------------------------- Функция H5PTappend() записывает packet `nrecords` в конец таблицы packet, указанной `table_id.` `data` , и представляет собой buffer, содержащий данные для записи. Для таблицы packet, содержащей packet фиксированной длины, эти данные должны относиться к datatype таблицы packet. Для таблицы packet переменной длины данные должны быть в форме структур #hvl_t.
 
@@ -36,7 +36,7 @@ Property list настраивает создание, доступ и пере�
   Успех: SUCCEED, Ошибка: FAIL.
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PTappend`](../../docs/core_catalog/bindings/document.lm2#L55556):**
+  **Форма вызова [`H5PTappend`](../../docs/core_catalog/bindings/document.lm2#L56215):**
 
   ```lm2
   document\hdf5\hdf5\H5PTappend(input_table_id input_nrecords input_data)
@@ -54,13 +54,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-462)
 
-  Источник: [H5PT.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-453) · [H5PTpublic.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-249) · [Адаптер LMX: document.lm2:55541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55541)
+  Источник: [H5PT.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-453) · [H5PTpublic.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-249) · [Адаптер LMX: document.lm2:56200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56200)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_835dbd6858c147e0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PTclose`](../../docs/core_catalog/bindings/document.lm2#L42963)
+- [`document\hdf5\H5PTclose`](../../docs/core_catalog/bindings/document.lm2#L43976)
 
   -------------------------------------------------------------------------- H5PTclose() завершает доступ к таблице packet, указанной `table_id.`.
 
@@ -69,7 +69,7 @@ Property list настраивает создание, доступ и пере�
   Успех: SUCCEED, Ошибка: FAIL.
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PTclose`](../../docs/core_catalog/bindings/document.lm2#L42963):**
+  **Форма вызова [`H5PTclose`](../../docs/core_catalog/bindings/document.lm2#L43976):**
 
   ```lm2
   document\hdf5\hdf5\H5PTclose(input_table_id)
@@ -87,13 +87,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-418)
 
-  Источник: [H5PT.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-408) · [H5PTpublic.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-183) · [Адаптер LMX: document.lm2:42954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42954)
+  Источник: [H5PT.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-408) · [H5PTpublic.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-183) · [Адаптер LMX: document.lm2:43967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43967)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_29d5ba0ef8a4076f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PTcreate`](../../docs/core_catalog/bindings/document.lm2#L49821)
+- [`document\hdf5\H5PTcreate`](../../docs/core_catalog/bindings/document.lm2#L50574)
 
   ------------------------------------------------------------------------- H5PTcreate() создает и открывает таблицу packet с именем dset_name, прикрепленную к object, указанному идентификатором `loc_id.`. Созданная таблица packet в конечном итоге должна быть закрыта с помощью H5PTclose().
 
@@ -103,7 +103,7 @@ Property list настраивает создание, доступ и пере�
   Успех: таблица ID, Ошибка: FAIL.
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PTcreate`](../../docs/core_catalog/bindings/document.lm2#L49821):**
+  **Форма вызова [`H5PTcreate`](../../docs/core_catalog/bindings/document.lm2#L50574):**
 
   ```lm2
   document\hdf5\hdf5\H5PTcreate(input_loc_id input_dset_name input_dtype_id input_chunk_size input_plist_id)
@@ -130,13 +130,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-56)
 
-  Источник: [H5PT.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-42) · [H5PTpublic.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-122) · [Адаптер LMX: document.lm2:49802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49802)
+  Источник: [H5PT.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-42) · [H5PTpublic.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-122) · [Адаптер LMX: document.lm2:50555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50555)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6ceb8cce54449c46).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PTcreate_fl`](../../docs/core_catalog/bindings/document.lm2#L49842)
+- [`document\hdf5\H5PTcreate_fl`](../../docs/core_catalog/bindings/document.lm2#L50595)
 
   Эту function можно удалить из таблицы packet в версии 1.8.19..
 
@@ -144,7 +144,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PTcreate_fl`](../../docs/core_catalog/bindings/document.lm2#L49842):**
+  **Форма вызова [`H5PTcreate_fl`](../../docs/core_catalog/bindings/document.lm2#L50595):**
 
   ```lm2
   document\hdf5\hdf5\H5PTcreate_fl(input_loc_id input_dset_name input_dtype_id input_chunk_size input_compression)
@@ -164,13 +164,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-169)
 
-  Источник: [H5PT.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-153) · [H5PTpublic.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-241) · [Адаптер LMX: document.lm2:49826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49826)
+  Источник: [H5PT.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-153) · [H5PTpublic.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-241) · [Адаптер LMX: document.lm2:50579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50579)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e512d6430de51e7c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PTcreate_index`](../../docs/core_catalog/bindings/document.lm2#L42974)
+- [`document\hdf5\H5PTcreate_index`](../../docs/core_catalog/bindings/document.lm2#L43987)
 
   ------------------------------------------------------------------------- В каждой таблице packet хранится index packet "current", чтобы `get_next` мог перебирать packet по порядку. H5PTcreate_index() инициализирует index таблицы packet и должен вызываться перед использованием `get_next.`. index должен инициализироваться каждый раз, когда создается или открывается таблица packet; эта информация теряется при закрытии таблицы packet.
 
@@ -179,7 +179,7 @@ Property list настраивает создание, доступ и пере�
   Успех: SUCCEED, Ошибка: FAIL.
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PTcreate_index`](../../docs/core_catalog/bindings/document.lm2#L42974):**
+  **Форма вызова [`H5PTcreate_index`](../../docs/core_catalog/bindings/document.lm2#L43987):**
 
   ```lm2
   document\hdf5\hdf5\H5PTcreate_index(input_table_id)
@@ -197,13 +197,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-616)
 
-  Источник: [H5PT.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-607) · [H5PTpublic.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-445) · [Адаптер LMX: document.lm2:42954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42954)
+  Источник: [H5PT.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-607) · [H5PTpublic.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-445) · [Адаптер LMX: document.lm2:43967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43967)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_eb2287b39ef6be12).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PTfree_vlen_buff`](../../docs/core_catalog/bindings/document.lm2#L55592)
+- [`document\hdf5\H5PTfree_vlen_buff`](../../docs/core_catalog/bindings/document.lm2#L56251)
 
   ---------------------------------------------------------- При чтении packet переменной длины для их хранения автоматически выделяется memory, которую необходимо освободить. H5PTfree_vlen_buff() освобождает эту memory, и ее следует вызывать всякий раз, когда packet считываются из таблицы packet переменной длины.
 
@@ -213,7 +213,7 @@ Property list настраивает создание, доступ и пере�
   -2 , если memory была освобождена, но произошла другая ошибка.
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PTfree_vlen_buff`](../../docs/core_catalog/bindings/document.lm2#L55592):**
+  **Форма вызова [`H5PTfree_vlen_buff`](../../docs/core_catalog/bindings/document.lm2#L56251):**
 
   ```lm2
   document\hdf5\hdf5\H5PTfree_vlen_buff(input_table_id input_bufflen input_buff)
@@ -234,13 +234,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-752)
 
-  Источник: [H5PT.c:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-740) · [H5PTpublic.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-511) · [Адаптер LMX: document.lm2:55578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55578)
+  Источник: [H5PT.c:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-740) · [H5PTpublic.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-511) · [Адаптер LMX: document.lm2:56237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56237)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a118c06844c68da0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PTget_dataset`](../../docs/core_catalog/bindings/document.lm2#L43007)
+- [`document\hdf5\H5PTget_dataset`](../../docs/core_catalog/bindings/document.lm2#L44020)
 
   ------------------------------------------------------------------------- H5PTget_dataset() возвращает идентификатор dataset, хранящего таблицу packet `table_id.`. Этот идентификатор dataset будет закрыт с помощью H5PTclose().
 
@@ -249,7 +249,7 @@ Property list настраивает создание, доступ и пере�
   SUCCEED/FAIL
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PTget_dataset`](../../docs/core_catalog/bindings/document.lm2#L43007):**
+  **Форма вызова [`H5PTget_dataset`](../../docs/core_catalog/bindings/document.lm2#L44020):**
 
   ```lm2
   document\hdf5\hdf5\H5PTget_dataset(input_table_id)
@@ -269,19 +269,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-799)
 
-  Источник: [H5PT.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-790) · [H5PTpublic.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-400) · [Адаптер LMX: document.lm2:42997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42997)
+  Источник: [H5PT.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-790) · [H5PTpublic.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-400) · [Адаптер LMX: document.lm2:44010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44010)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_060ecd13586b5ad6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PTget_index`](../../docs/core_catalog/bindings/document.lm2#L54080)
+- [`document\hdf5\H5PTget_index`](../../docs/core_catalog/bindings/document.lm2#L54765)
 
   ------------------------------------------------------------------------- Функция H5PTget_index() возвращает index текущей record pt_index для таблицы, идентифицированной `table_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5PTget_index`](../../docs/core_catalog/bindings/document.lm2#L54080):**
+  **Форма вызова [`H5PTget_index`](../../docs/core_catalog/bindings/document.lm2#L54765):**
 
   ```lm2
   document\hdf5\hdf5\H5PTget_index(input_table_id input_pt_index)
@@ -296,13 +296,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-640)
 
-  Источник: [H5PTpublic.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-485) · [Адаптер LMX: document.lm2:54070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54070) · [H5PTpublic.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-502) · [Адаптер LMX: document.lm2:54070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54070)
+  Источник: [H5PTpublic.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-485) · [Адаптер LMX: document.lm2:54755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54755) · [H5PTpublic.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-502) · [Адаптер LMX: document.lm2:54755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54755)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_39ffe14d22c7fb1f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PTget_next`](../../docs/core_catalog/bindings/document.lm2#L55611)
+- [`document\hdf5\H5PTget_next`](../../docs/core_catalog/bindings/document.lm2#L56270)
 
   ------------------------------------------------------------------------- H5PTget_next() считывает packet `nrecords`, начиная с "current index", из таблицы packet, указанной `table_id.`. index таблицы packet устанавливается и сбрасывается с помощью H5PTset_index(), а H5PTcreate_index(). `data`  представляет собой buffer, в который должны помещаться данные. читать.
 
@@ -311,7 +311,7 @@ Property list настраивает создание, доступ и пере�
   Успех: SUCCEED, Ошибка: FAIL.
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PTget_next`](../../docs/core_catalog/bindings/document.lm2#L55611):**
+  **Форма вызова [`H5PTget_next`](../../docs/core_catalog/bindings/document.lm2#L56270):**
 
   ```lm2
   document\hdf5\hdf5\H5PTget_next(input_table_id input_nrecords input_data)
@@ -332,13 +332,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-502)
 
-  Источник: [H5PT.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-492) · [H5PTpublic.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-276) · [Адаптер LMX: document.lm2:55596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55596)
+  Источник: [H5PT.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-492) · [H5PTpublic.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-276) · [Адаптер LMX: document.lm2:56255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56255)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0eb804ddb6982b62).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PTget_num_packets`](../../docs/core_catalog/bindings/document.lm2#L54066)
+- [`document\hdf5\H5PTget_num_packets`](../../docs/core_catalog/bindings/document.lm2#L54751)
 
   ------------------------------------------------------------------------- Функция H5PTget_num_packets() возвращает по ссылке количество packet в таблице packet, указанной `table_id.`.
 
@@ -347,7 +347,7 @@ Property list настраивает создание, доступ и пере�
   Успех: SUCCEED, Ошибка: FAIL.
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PTget_num_packets`](../../docs/core_catalog/bindings/document.lm2#L54066):**
+  **Форма вызова [`H5PTget_num_packets`](../../docs/core_catalog/bindings/document.lm2#L54751):**
 
   ```lm2
   document\hdf5\hdf5\H5PTget_num_packets(input_table_id input_nrecords)
@@ -365,13 +365,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-667)
 
-  Источник: [H5PT.c:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-658) · [H5PTpublic.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-334) · [Адаптер LMX: document.lm2:54055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54055)
+  Источник: [H5PT.c:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-658) · [H5PTpublic.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-334) · [Адаптер LMX: document.lm2:54740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54740)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1e5fbf7fddd529f3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PTget_type`](../../docs/core_catalog/bindings/document.lm2#L43017)
+- [`document\hdf5\H5PTget_type`](../../docs/core_catalog/bindings/document.lm2#L44030)
 
   ------------------------------------------------------------------------- H5PTget_type() возвращает идентификатор datatype, используемый таблицей packet `table_id.`. Этот идентификатор datatype будет закрыт с помощью H5PTclose().
 
@@ -380,7 +380,7 @@ Property list настраивает создание, доступ и пере�
   Успех: datatype ID, Ошибка: H5I_INVALID_HID.
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PTget_type`](../../docs/core_catalog/bindings/document.lm2#L43017):**
+  **Форма вызова [`H5PTget_type`](../../docs/core_catalog/bindings/document.lm2#L44030):**
 
   ```lm2
   document\hdf5\hdf5\H5PTget_type(input_table_id)
@@ -400,13 +400,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-824)
 
-  Источник: [H5PT.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-815) · [H5PTpublic.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-419) · [Адаптер LMX: document.lm2:42997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42997)
+  Источник: [H5PT.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-815) · [H5PTpublic.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-419) · [Адаптер LMX: document.lm2:44010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44010)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fd72b182cd3371e1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PTis_valid`](../../docs/core_catalog/bindings/document.lm2#L42983)
+- [`document\hdf5\H5PTis_valid`](../../docs/core_catalog/bindings/document.lm2#L43996)
 
   -------------------------------------------------------------------------- H5PTis_valid() возвращает неотрицательное значение, если table_id соответствует открытой таблице packet, и возвращает отрицательное значение в противном случае.
 
@@ -415,7 +415,7 @@ Property list настраивает создание, доступ и пере�
   Успех: SUCCEED, Ошибка: FAIL.
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PTis_valid`](../../docs/core_catalog/bindings/document.lm2#L42983):**
+  **Форма вызова [`H5PTis_valid`](../../docs/core_catalog/bindings/document.lm2#L43996):**
 
   ```lm2
   document\hdf5\hdf5\H5PTis_valid(input_table_id)
@@ -433,13 +433,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-693)
 
-  Источник: [H5PT.c:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-684) · [H5PTpublic.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-351) · [Адаптер LMX: document.lm2:42954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42954)
+  Источник: [H5PT.c:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-684) · [H5PTpublic.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-351) · [Адаптер LMX: document.lm2:43967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43967)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_749dae7362c62e9a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PTis_varlen`](../../docs/core_catalog/bindings/document.lm2#L42993)
+- [`document\hdf5\H5PTis_varlen`](../../docs/core_catalog/bindings/document.lm2#L44006)
 
   ---------------------------------------------------------- Функция H5PTis_varlen() возвращает 1 (TRUE) , если `table_id` представляет собой таблицу packet, содержащую record переменной длины. Он возвращает 0 (FALSE) , если `table_id` представляет собой таблицу packet, содержащую record фиксированной длины. Если `table_id` не является таблицей packet, возвращается отрицательное значение.
 
@@ -448,7 +448,7 @@ Property list настраивает создание, доступ и пере�
   Верно: 1, Ложь: 0, Ошибка: FAIL.
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PTis_varlen`](../../docs/core_catalog/bindings/document.lm2#L42993):**
+  **Форма вызова [`H5PTis_varlen`](../../docs/core_catalog/bindings/document.lm2#L44006):**
 
   ```lm2
   document\hdf5\hdf5\H5PTis_varlen(input_table_id)
@@ -481,13 +481,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-712)
 
-  Источник: [H5PT.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-702) · [H5PTpublic.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-369) · [Адаптер LMX: document.lm2:42954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42954)
+  Источник: [H5PT.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-702) · [H5PTpublic.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-369) · [Адаптер LMX: document.lm2:43967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43967)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_83aabe3eacfc255a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PTopen`](../../docs/core_catalog/bindings/document.lm2#L47344)
+- [`document\hdf5\H5PTopen`](../../docs/core_catalog/bindings/document.lm2#L48173)
 
   -------------------------------------------------------------------------- H5PTopen() открывает существующую таблицу packet в файле или группе, указанной `loc_id.` `dset_name`  — это имя таблицы packet и используется для ее идентификации в файле. Эта function используется для открытия как таблиц packet фиксированной длины, так и таблиц packet переменной длины. Таблица packet позже должна быть закрыта с помощью H5PTclose().
 
@@ -497,7 +497,7 @@ Property list настраивает создание, доступ и пере�
   Успех: таблица ID, Ошибка: отрицательный результат.
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PTopen`](../../docs/core_catalog/bindings/document.lm2#L47344):**
+  **Форма вызова [`H5PTopen`](../../docs/core_catalog/bindings/document.lm2#L48173):**
 
   ```lm2
   document\hdf5\hdf5\H5PTopen(input_loc_id input_dset_name)
@@ -515,13 +515,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-271)
 
-  Источник: [H5PT.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-261) · [H5PTpublic.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-161) · [Адаптер LMX: document.lm2:47331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47331)
+  Источник: [H5PT.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-261) · [H5PTpublic.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-161) · [Адаптер LMX: document.lm2:48160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48160)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1013a9cb79f72a0a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PTread_packets`](../../docs/core_catalog/bindings/document.lm2#L52034)
+- [`document\hdf5\H5PTread_packets`](../../docs/core_catalog/bindings/document.lm2#L52729)
 
   ------------------------------------------------------------------------- Функция H5PTread_packets() считывает packet `nrecords`, начиная с номера packet `start`, из таблицы packet, указанной table_id. `data` , — это buffer, в который должны считываться данные.
 
@@ -530,7 +530,7 @@ Property list настраивает создание, доступ и пере�
   Успех: SUCCEED, Ошибка: FAIL.
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PTread_packets`](../../docs/core_catalog/bindings/document.lm2#L52034):**
+  **Форма вызова [`H5PTread_packets`](../../docs/core_catalog/bindings/document.lm2#L52729):**
 
   ```lm2
   document\hdf5\hdf5\H5PTread_packets(input_table_id input_start input_nrecords input_data)
@@ -550,19 +550,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-535)
 
-  Источник: [H5PT.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-526) · [H5PTpublic.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-302) · [Адаптер LMX: document.lm2:52018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52018)
+  Источник: [H5PT.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-526) · [H5PTpublic.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-302) · [Адаптер LMX: document.lm2:52713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52713)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9f8ca267378ebcfc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PTset_index`](../../docs/core_catalog/bindings/document.lm2#L51826)
+- [`document\hdf5\H5PTset_index`](../../docs/core_catalog/bindings/document.lm2#L52529)
 
   ------------------------------------------------------------------------- В каждой таблице packet хранится index packet "current", чтобы `get_next` мог перебирать packet по порядку. H5PTset_index() устанавливает этот index так, чтобы он указывал на указанный пользователем packet (packet имеют нулевой index).
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5PTset_index`](../../docs/core_catalog/bindings/document.lm2#L51826):**
+  **Форма вызова [`H5PTset_index`](../../docs/core_catalog/bindings/document.lm2#L52529):**
 
   ```lm2
   document\hdf5\hdf5\H5PTset_index(input_table_id input_pt_index)
@@ -570,7 +570,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-628)
 
-  Источник: [H5PTpublic.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-466) · [Адаптер LMX: document.lm2:51815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51815) · [H5PTpublic.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-483) · [Адаптер LMX: document.lm2:51815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51815)
+  Источник: [H5PTpublic.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-466) · [Адаптер LMX: document.lm2:52518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52518) · [H5PTpublic.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-483) · [Адаптер LMX: document.lm2:52518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52518)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d01a1fad9312396a).
 
@@ -583,7 +583,7 @@ Property list настраивает создание, доступ и пере�
 | `fapl_id`, `plist_id`, `dxpl_id`, `lapl_id` | Property lists для создания, доступа и передачи данных. Передают список класса, который указан данным аргументом: например fapl — доступ к файлу, dxpl — передача dataset. |
 | `fa`, `fa_out`, `block_size`, `comm`, `info`, `xfer_mode`, `driver_config`, `config_ptr` | MPI-коммуникатор/Info, режим I/O и настройки файлового драйвера. Get-варианты возвращают настройку через соответствующий результат, set-варианты получают её. |
 
-- [`document\hdf5\H5Pget_driver`](../../docs/core_catalog/bindings/document.lm2#L42544)
+- [`document\hdf5\H5Pget_driver`](../../docs/core_catalog/bindings/document.lm2#L43563)
 
   {doc} таблицы/fileDriverLists.dox supported_file_driver_table </div>
 
@@ -593,7 +593,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pget_driver`](../../docs/core_catalog/bindings/document.lm2#L42544):**
+  **Форма вызова [`H5Pget_driver`](../../docs/core_catalog/bindings/document.lm2#L43563):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_driver(input_plist_id)
@@ -619,13 +619,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:1462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1462)
 
-  Источник: [H5Pfapl.c:1444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1444) · [H5Ppublic.h:3486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3486) · [Адаптер LMX: document.lm2:42520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42520)
+  Источник: [H5Pfapl.c:1444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1444) · [H5Ppublic.h:3486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3486) · [Адаптер LMX: document.lm2:43539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43539)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_13872409af45d138).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_driver_config_str`](../../docs/core_catalog/bindings/document.lm2#L53514)
+- [`document\hdf5\H5Pget_driver_config_str`](../../docs/core_catalog/bindings/document.lm2#L54204)
 
   H5Pget_driver_config_str() извлекает строковое представление конфигурации для драйвера, установленного в данном FAPL. Возвращенную string можно использовать для настройки того же драйвера аналогичным образом.
 
@@ -635,7 +635,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pget_driver_config_str`](../../docs/core_catalog/bindings/document.lm2#L53514):**
+  **Форма вызова [`H5Pget_driver_config_str`](../../docs/core_catalog/bindings/document.lm2#L54204):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_driver_config_str(input_fapl_id input_config_buf input_buf_size)
@@ -659,13 +659,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:1620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1620)
 
-  Источник: [H5Pfapl.c:1601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1601) · [H5Ppublic.h:3556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3556) · [Адаптер LMX: document.lm2:53500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53500)
+  Источник: [H5Pfapl.c:1601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1601) · [H5Ppublic.h:3556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3556) · [Адаптер LMX: document.lm2:54190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54190)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_be7378db9d6e36d5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_driver_info`](../../docs/core_catalog/bindings/document.lm2#L42598)
+- [`document\hdf5\H5Pget_driver_info`](../../docs/core_catalog/bindings/document.lm2#L43616)
 
   H5Pget_driver_info() возвращает pointer на информацию, специфичную для драйвера файла, для драйвера низкого уровня, связанного со списком свойств доступа к файлу или передачи данных `plist_id.`
 
@@ -677,7 +677,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pget_driver_info`](../../docs/core_catalog/bindings/document.lm2#L42598):**
+  **Форма вызова [`H5Pget_driver_info`](../../docs/core_catalog/bindings/document.lm2#L43616):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_driver_info(input_plist_id)
@@ -706,19 +706,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:1534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1534)
 
-  Источник: [H5Pfapl.c:1517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1517) · [H5Ppublic.h:3516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3516) · [Адаптер LMX: document.lm2:42586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42586)
+  Источник: [H5Pfapl.c:1517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1517) · [H5Ppublic.h:3516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3516) · [Адаптер LMX: document.lm2:43604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43604)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_04274cdf114a8d82).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_dxpl_mpio`](../../docs/core_catalog/bindings/document.lm2#L52846)
+- [`document\hdf5\H5Pget_dxpl_mpio`](../../docs/core_catalog/bindings/document.lm2#L53538)
 
   H5Pget_dxpl_mpio() запрашивает режим передачи данных, установленный в данный момент в списке свойств передачи данных `dxpl_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_dxpl_mpio`](../../docs/core_catalog/bindings/document.lm2#L52846):**
+  **Форма вызова [`H5Pget_dxpl_mpio`](../../docs/core_catalog/bindings/document.lm2#L53538):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_dxpl_mpio(input_dxpl_id input_xfer_mode)
@@ -737,13 +737,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmpio.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-584)
 
-  Источник: [H5FDmpio.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-152) · [Адаптер LMX: document.lm2:52837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52837) · [H5FDmpio.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-172) · [Адаптер LMX: document.lm2:52837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52837)
+  Источник: [H5FDmpio.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-152) · [Адаптер LMX: document.lm2:53529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53529) · [H5FDmpio.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-172) · [Адаптер LMX: document.lm2:53529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53529)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_334a063f44fa0b03).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_elink_fapl`](../../docs/core_catalog/bindings/document.lm2#L42227)
+- [`document\hdf5\H5Pget_elink_fapl`](../../docs/core_catalog/bindings/document.lm2#L43260)
 
   ------------------------------------------------------------------------- function: H5Pget_elink_fapl
 
@@ -751,7 +751,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pget_elink_fapl`](../../docs/core_catalog/bindings/document.lm2#L42227):**
+  **Форма вызова [`H5Pget_elink_fapl`](../../docs/core_catalog/bindings/document.lm2#L43260):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_elink_fapl(input_lapl_id)
@@ -766,19 +766,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plapl.c:1033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1033)
 
-  Источник: [H5Plapl.c:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1022) · [H5Ppublic.h:9437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9437) · [Адаптер LMX: document.lm2:42219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42219)
+  Источник: [H5Plapl.c:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1022) · [H5Ppublic.h:9437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9437) · [Адаптер LMX: document.lm2:43252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43252)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_921d74ea0f5bc193).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_fapl_core`](../../docs/core_catalog/bindings/document.lm2#L54728)
+- [`document\hdf5\H5Pget_fapl_core`](../../docs/core_catalog/bindings/document.lm2#L55408)
 
   H5Pget_fapl_core() запрашивает свойства драйвера #H5FD_CORE, установленные H5Pset_fapl_core().
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_fapl_core`](../../docs/core_catalog/bindings/document.lm2#L54728):**
+  **Форма вызова [`H5Pget_fapl_core`](../../docs/core_catalog/bindings/document.lm2#L55408):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_fapl_core(input_fapl_id input_increment input_backing_store)
@@ -793,19 +793,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDcore.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.c&lang=ru#line-620)
 
-  Источник: [H5FDcore.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.h&lang=ru#line-83) · [Адаптер LMX: document.lm2:54716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54716) · [H5FDcore.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.h&lang=ru#line-100) · [Адаптер LMX: document.lm2:54716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54716)
+  Источник: [H5FDcore.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.h&lang=ru#line-83) · [Адаптер LMX: document.lm2:55396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55396) · [H5FDcore.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.h&lang=ru#line-100) · [Адаптер LMX: document.lm2:55396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55396)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_aa2c1d25dc8b274a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_fapl_direct`](../../docs/core_catalog/bindings/document.lm2#L54826)
+- [`document\hdf5\H5Pget_fapl_direct`](../../docs/core_catalog/bindings/document.lm2#L55500)
 
   H5Pget_fapl_direct() извлекает необходимое memory alignment (alignment \p), размер блока файловой системы (`block_size`) и размер buffer копирования (`cbuf_size`) для драйвера прямого ввода-вывода #H5FD_DIRECT из списка свойств доступа к файлу `fapl_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_fapl_direct`](../../docs/core_catalog/bindings/document.lm2#L54826):**
+  **Форма вызова [`H5Pget_fapl_direct`](../../docs/core_catalog/bindings/document.lm2#L55500):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_fapl_direct(input_fapl_id input_boundary input_block_size input_cbuf_size)
@@ -822,19 +822,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDdirect.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDdirect.c&lang=ru#line-252)
 
-  Источник: [H5FDdirect.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDdirect.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:54811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54811) · [H5FDdirect.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDdirect.h&lang=ru#line-121) · [Адаптер LMX: document.lm2:54811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54811)
+  Источник: [H5FDdirect.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDdirect.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:55487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55487) · [H5FDdirect.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDdirect.h&lang=ru#line-121) · [Адаптер LMX: document.lm2:55487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55487)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_55fe0032cc343e6c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_fapl_family`](../../docs/core_catalog/bindings/document.lm2#L54139)
+- [`document\hdf5\H5Pget_fapl_family`](../../docs/core_catalog/bindings/document.lm2#L54824)
 
   H5Pget_fapl_family() возвращает список свойств доступа к файлу для использования с семейным драйвером. Эта информация возвращается через выходные parameter.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_fapl_family`](../../docs/core_catalog/bindings/document.lm2#L54139):**
+  **Форма вызова [`H5Pget_fapl_family`](../../docs/core_catalog/bindings/document.lm2#L54824):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_fapl_family(input_fapl_id input_memb_size input_memb_fapl_id)
@@ -849,19 +849,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDfamily.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDfamily.c&lang=ru#line-373)
 
-  Источник: [H5FDfamily.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDfamily.h&lang=ru#line-89) · [Адаптер LMX: document.lm2:54127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54127) · [H5FDfamily.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDfamily.h&lang=ru#line-107) · [Адаптер LMX: document.lm2:54127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54127)
+  Источник: [H5FDfamily.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDfamily.h&lang=ru#line-89) · [Адаптер LMX: document.lm2:54812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54812) · [H5FDfamily.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDfamily.h&lang=ru#line-107) · [Адаптер LMX: document.lm2:54812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54812)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_49ecb019a4f817c3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_fapl_hdfs`](../../docs/core_catalog/bindings/document.lm2#L52721)
+- [`document\hdf5\H5Pget_fapl_hdfs`](../../docs/core_catalog/bindings/document.lm2#L53413)
 
   H5Pget_fapl_hdfs() запрашивает свойства драйвера #H5FD_HDFS, установленные H5Pset_fapl_hdfs().
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_fapl_hdfs`](../../docs/core_catalog/bindings/document.lm2#L52721):**
+  **Форма вызова [`H5Pget_fapl_hdfs`](../../docs/core_catalog/bindings/document.lm2#L53413):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_fapl_hdfs(input_fapl_id input_fa_out)
@@ -876,13 +876,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDhdfs.c:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDhdfs.c&lang=ru#line-610)
 
-  Источник: [H5FDhdfs.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDhdfs.h&lang=ru#line-123) · [Адаптер LMX: document.lm2:52712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52712) · [H5FDhdfs.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDhdfs.h&lang=ru#line-137) · [Адаптер LMX: document.lm2:52712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52712)
+  Источник: [H5FDhdfs.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDhdfs.h&lang=ru#line-123) · [Адаптер LMX: document.lm2:53404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53404) · [H5FDhdfs.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDhdfs.h&lang=ru#line-137) · [Адаптер LMX: document.lm2:53404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53404)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_33ea4a0b9e1bc21e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_fapl_ioc`](../../docs/core_catalog/bindings/document.lm2#L52752)
+- [`document\hdf5\H5Pget_fapl_ioc`](../../docs/core_catalog/bindings/document.lm2#L53444)
 
   H5Pget_fapl_ioc() запрашивает указанный список свойств доступа к файлам для свойств драйвера #H5FD_IOC, установленных H5Pset_fapl_ioc(). Если драйвер #H5FD_IOC не установлен в списке свойств доступа к файлам, возвращается конфигурация по умолчанию. Приложение HDF5 может использовать эту функцию для ручной настройки драйвера #H5FD_IOC, вызывая H5Pget_fapl_ioc() для вновь созданного списка свойств доступа к файлам, корректируя значения по умолчанию, а затем вызывая H5Pset_fapl_ioc() с настроенной structure H5FD_ioc_config_t.
 
@@ -891,7 +891,7 @@ Property list настраивает создание, доступ и пере�
   SUCCEED/FAIL
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pget_fapl_ioc`](../../docs/core_catalog/bindings/document.lm2#L52752):**
+  **Форма вызова [`H5Pget_fapl_ioc`](../../docs/core_catalog/bindings/document.lm2#L53444):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_fapl_ioc(input_fapl_id input_config_out)
@@ -913,19 +913,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDioc.c:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDioc.c&lang=ru#line-360)
 
-  Источник: [H5FDioc.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDioc.c&lang=ru#line-347) · [H5FDioc.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDioc.h&lang=ru#line-160) · [Адаптер LMX: document.lm2:52739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52739)
+  Источник: [H5FDioc.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDioc.c&lang=ru#line-347) · [H5FDioc.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDioc.h&lang=ru#line-160) · [Адаптер LMX: document.lm2:53431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53431)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2681fd6bd430bea9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_fapl_mirror`](../../docs/core_catalog/bindings/document.lm2#L52819)
+- [`document\hdf5\H5Pget_fapl_mirror`](../../docs/core_catalog/bindings/document.lm2#L53511)
 
   H5Pget_fapl_mirror() запрашивает свойства драйвера #H5FD_MIRROR, установленные H5Pset_fapl_mirror().
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_fapl_mirror`](../../docs/core_catalog/bindings/document.lm2#L52819):**
+  **Форма вызова [`H5Pget_fapl_mirror`](../../docs/core_catalog/bindings/document.lm2#L53511):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_fapl_mirror(input_fapl_id input_fa_out)
@@ -940,19 +940,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmirror.c:1237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmirror.c&lang=ru#line-1237)
 
-  Источник: [H5FDmirror.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmirror.h&lang=ru#line-85) · [Адаптер LMX: document.lm2:52810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52810) · [H5FDmirror.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmirror.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:52810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52810)
+  Источник: [H5FDmirror.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmirror.h&lang=ru#line-85) · [Адаптер LMX: document.lm2:53502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53502) · [H5FDmirror.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmirror.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:53502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53502)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_cc155812d86e124c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_fapl_mpio`](../../docs/core_catalog/bindings/document.lm2#L53272)
+- [`document\hdf5\H5Pget_fapl_mpio`](../../docs/core_catalog/bindings/document.lm2#L53962)
 
   Если в списке свойств доступа к файлу установлен драйвер #H5FD_MPIO, H5Pget_fapl_mpio() возвращает дубликаты сохраненного коммуникатора MPI и object Info через pointer `comm` и `info`, если эти значения не равны нулю.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_fapl_mpio`](../../docs/core_catalog/bindings/document.lm2#L53272):**
+  **Форма вызова [`H5Pget_fapl_mpio`](../../docs/core_catalog/bindings/document.lm2#L53962):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_fapl_mpio(input_fapl_id input_comm input_info)
@@ -971,19 +971,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmpio.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-474)
 
-  Источник: [H5FDmpio.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-103) · [Адаптер LMX: document.lm2:53260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53260) · [H5FDmpio.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-129) · [Адаптер LMX: document.lm2:53260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53260)
+  Источник: [H5FDmpio.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-103) · [Адаптер LMX: document.lm2:53950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53950) · [H5FDmpio.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-129) · [Адаптер LMX: document.lm2:53950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53950)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8c36402371872c76).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_fapl_multi`](../../docs/core_catalog/bindings/document.lm2#L52805)
+- [`document\hdf5\H5Pget_fapl_multi`](../../docs/core_catalog/bindings/document.lm2#L53497)
 
   H5Pget_fapl_multi() возвращает информацию о списке свойств доступа к нескольким файлам.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_fapl_multi`](../../docs/core_catalog/bindings/document.lm2#L52805):**
+  **Форма вызова [`H5Pget_fapl_multi`](../../docs/core_catalog/bindings/document.lm2#L53497):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_fapl_multi(input_fapl_id input_memb_map input_memb_fapl input_memb_name input_memb_addr input_relax)
@@ -998,13 +998,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmulti.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.c&lang=ru#line-326)
 
-  Источник: [H5FDmulti.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.h&lang=ru#line-166) · [Адаптер LMX: document.lm2:52787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52787) · [H5FDmulti.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.h&lang=ru#line-186) · [Адаптер LMX: document.lm2:52787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52787)
+  Источник: [H5FDmulti.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.h&lang=ru#line-166) · [Адаптер LMX: document.lm2:53479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53479) · [H5FDmulti.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.h&lang=ru#line-186) · [Адаптер LMX: document.lm2:53479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53479)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d240c1fee2ae0d17).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_fapl_onion`](../../docs/core_catalog/bindings/document.lm2#L52862)
+- [`document\hdf5\H5Pget_fapl_onion`](../../docs/core_catalog/bindings/document.lm2#L53554)
 
   ---------------------------------------------------------- H5Pget_fapl_onion() извлекает structure H5FD_onion_fapl_info_t из списка свойств доступа к файлу, установленного для лукового драйвера VFD.
 
@@ -1014,7 +1014,7 @@ Property list настраивает создание, доступ и пере�
   Сбой: отрицательное значение (FAIL).
   -----------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pget_fapl_onion`](../../docs/core_catalog/bindings/document.lm2#L52862):**
+  **Форма вызова [`H5Pget_fapl_onion`](../../docs/core_catalog/bindings/document.lm2#L53554):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_fapl_onion(input_fapl_id input_fa_out)
@@ -1034,17 +1034,17 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDonion.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.c&lang=ru#line-271)
 
-  Источник: [H5FDonion.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.c&lang=ru#line-260) · [H5FDonion.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.h&lang=ru#line-125) · [Адаптер LMX: document.lm2:52851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52851)
+  Источник: [H5FDonion.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.c&lang=ru#line-260) · [H5FDonion.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.h&lang=ru#line-125) · [Адаптер LMX: document.lm2:53543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53543)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3a2fed2090cb8f5c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_fapl_ros3`](../../docs/core_catalog/bindings/document.lm2#L52875)
+- [`document\hdf5\H5Pget_fapl_ros3`](../../docs/core_catalog/bindings/document.lm2#L53567)
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_fapl_ros3`](../../docs/core_catalog/bindings/document.lm2#L52875):**
+  **Форма вызова [`H5Pget_fapl_ros3`](../../docs/core_catalog/bindings/document.lm2#L53567):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_fapl_ros3(input_fapl_id input_fa_out)
@@ -1052,13 +1052,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDros3.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-499)
 
-  Источник: [H5FDros3.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-283) · [Адаптер LMX: document.lm2:52867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52867) · [H5FDros3.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-292) · [Адаптер LMX: document.lm2:52867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52867)
+  Источник: [H5FDros3.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-283) · [Адаптер LMX: document.lm2:53559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53559) · [H5FDros3.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-292) · [Адаптер LMX: document.lm2:53559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53559)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9f307b3f5aae1e81).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_fapl_ros3_block_caching`](../../docs/core_catalog/bindings/document.lm2#L54806)
+- [`document\hdf5\H5Pget_fapl_ros3_block_caching`](../../docs/core_catalog/bindings/document.lm2#L55482)
 
   ------------------------------------------------------------------------- function: H5Pget_fapl_ros3_block_caching
 
@@ -1067,7 +1067,7 @@ Property list настраивает создание, доступ и пере�
   SUCCEED/FAIL
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pget_fapl_ros3_block_caching`](../../docs/core_catalog/bindings/document.lm2#L54806):**
+  **Форма вызова [`H5Pget_fapl_ros3_block_caching`](../../docs/core_catalog/bindings/document.lm2#L55482):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_fapl_ros3_block_caching(input_fapl_id input_block_size input_block_cache_size input_lock_superblock)
@@ -1084,17 +1084,17 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDros3.c:1119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-1119)
 
-  Источник: [H5FDros3.c:1109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-1109) · [H5FDros3.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-397) · [Адаптер LMX: document.lm2:54785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54785)
+  Источник: [H5FDros3.c:1109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-1109) · [H5FDros3.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-397) · [Адаптер LMX: document.lm2:55462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55462)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ee441543f190061c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_fapl_ros3_endpoint`](../../docs/core_catalog/bindings/document.lm2#L55664)
+- [`document\hdf5\H5Pget_fapl_ros3_endpoint`](../../docs/core_catalog/bindings/document.lm2#L56322)
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_fapl_ros3_endpoint`](../../docs/core_catalog/bindings/document.lm2#L55664):**
+  **Форма вызова [`H5Pget_fapl_ros3_endpoint`](../../docs/core_catalog/bindings/document.lm2#L56322):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_fapl_ros3_endpoint(input_fapl_id input_size input_endpoint)
@@ -1109,17 +1109,17 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDros3.c:987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-987)
 
-  Источник: [H5FDros3.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-351) · [Адаптер LMX: document.lm2:55654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55654) · [H5FDros3.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-363) · [Адаптер LMX: document.lm2:55654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55654)
+  Источник: [H5FDros3.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-351) · [Адаптер LMX: document.lm2:56312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56312) · [H5FDros3.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-363) · [Адаптер LMX: document.lm2:56312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56312)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_092187cd51eebefc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_fapl_ros3_token`](../../docs/core_catalog/bindings/document.lm2#L55678)
+- [`document\hdf5\H5Pget_fapl_ros3_token`](../../docs/core_catalog/bindings/document.lm2#L56336)
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_fapl_ros3_token`](../../docs/core_catalog/bindings/document.lm2#L55678):**
+  **Форма вызова [`H5Pget_fapl_ros3_token`](../../docs/core_catalog/bindings/document.lm2#L56336):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_fapl_ros3_token(input_fapl_id input_size input_token)
@@ -1134,19 +1134,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDros3.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-626)
 
-  Источник: [H5FDros3.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-313) · [Адаптер LMX: document.lm2:55668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55668) · [H5FDros3.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-326) · [Адаптер LMX: document.lm2:55668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55668)
+  Источник: [H5FDros3.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-313) · [Адаптер LMX: document.lm2:56326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56326) · [H5FDros3.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-326) · [Адаптер LMX: document.lm2:56326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56326)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0f84ef2d6bb41b24).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_fapl_splitter`](../../docs/core_catalog/bindings/document.lm2#L52889)
+- [`document\hdf5\H5Pget_fapl_splitter`](../../docs/core_catalog/bindings/document.lm2#L53581)
 
   H5Pset_fapl_splitter() устанавливает идентификатор списка свойств доступа к файлу fapl_id для использования драйвера разделителя.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_fapl_splitter`](../../docs/core_catalog/bindings/document.lm2#L52889):**
+  **Форма вызова [`H5Pget_fapl_splitter`](../../docs/core_catalog/bindings/document.lm2#L53581):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_fapl_splitter(input_fapl_id input_config_ptr)
@@ -1165,13 +1165,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDsplitter.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsplitter.c&lang=ru#line-306)
 
-  Источник: [H5FDsplitter.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsplitter.h&lang=ru#line-95) · [Адаптер LMX: document.lm2:52880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52880) · [H5FDsplitter.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsplitter.h&lang=ru#line-116) · [Адаптер LMX: document.lm2:52880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52880)
+  Источник: [H5FDsplitter.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsplitter.h&lang=ru#line-95) · [Адаптер LMX: document.lm2:53572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53572) · [H5FDsplitter.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsplitter.h&lang=ru#line-116) · [Адаптер LMX: document.lm2:53572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53572)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ce2d07a07bb2b73c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_fapl_subfiling`](../../docs/core_catalog/bindings/document.lm2#L52915)
+- [`document\hdf5\H5Pget_fapl_subfiling`](../../docs/core_catalog/bindings/document.lm2#L53607)
 
   H5Pget_fapl_subfiling() запрашивает указанный список свойств доступа к файлам для свойств драйвера #H5FD_SUBFILING, установленных H5Pset_fapl_subfiling(). Если драйвер #H5FD_SUBFILING не установлен в списке свойств доступа к файлам, возвращается конфигурация по умолчанию. Приложение HDF5 может использовать эту функцию для ручной настройки драйвера #H5FD_SUBFILING, вызывая H5Pget_fapl_subfiling() для вновь созданного списка свойств доступа к файлам, корректируя значения по умолчанию, а затем вызывая H5Pset_fapl_subfiling() с настроенной structure H5FD_subfiling_config_t.
 
@@ -1181,7 +1181,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pget_fapl_subfiling`](../../docs/core_catalog/bindings/document.lm2#L52915):**
+  **Форма вызова [`H5Pget_fapl_subfiling`](../../docs/core_catalog/bindings/document.lm2#L53607):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_fapl_subfiling(input_fapl_id input_config_out)
@@ -1207,19 +1207,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDsubfiling.c:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.c&lang=ru#line-524)
 
-  Источник: [H5FDsubfiling.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.c&lang=ru#line-513) · [H5FDsubfiling.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.h&lang=ru#line-379) · [Адаптер LMX: document.lm2:52902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52902)
+  Источник: [H5FDsubfiling.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.c&lang=ru#line-513) · [H5FDsubfiling.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.h&lang=ru#line-379) · [Адаптер LMX: document.lm2:53594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53594)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6123c3f1c12b3cd7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_mpio_actual_chunk_opt_mode`](../../docs/core_catalog/bindings/document.lm2#L52578)
+- [`document\hdf5\H5Pget_mpio_actual_chunk_opt_mode`](../../docs/core_catalog/bindings/document.lm2#L53270)
 
   Мотивация: пользователь может запросить коллективный ввод-вывод через список свойств передачи данных (DXPL), который был соответствующим образом изменен с помощью H5Pset_dxpl_mpio(). Однако HDF5 иногда игнорирует этот запрос и вместо этого выполняет независимый ввод-вывод. Это свойство позволяет пользователю увидеть, какой тип ввода-вывода HDF5 фактически выполнялся. Используемое совместно с H5Pget_mpio_actual_io_mode(), это свойство позволяет пользователю точно определить, что сделал HDF5 при попытке коллективного ввода-вывода.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_mpio_actual_chunk_opt_mode`](../../docs/core_catalog/bindings/document.lm2#L52578):**
+  **Форма вызова [`H5Pget_mpio_actual_chunk_opt_mode`](../../docs/core_catalog/bindings/document.lm2#L53270):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_mpio_actual_chunk_opt_mode(input_plist_id input_actual_chunk_opt_mode)
@@ -1239,19 +1239,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1899)
 
-  Источник: [H5Ppublic.h:8403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8403) · [Адаптер LMX: document.lm2:52565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52565) · [H5Ppublic.h:8434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8434) · [Адаптер LMX: document.lm2:52565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52565)
+  Источник: [H5Ppublic.h:8403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8403) · [Адаптер LMX: document.lm2:53257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53257) · [H5Ppublic.h:8434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8434) · [Адаптер LMX: document.lm2:53257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e8d5eb7e81fa1363).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_mpio_actual_io_mode`](../../docs/core_catalog/bindings/document.lm2#L52595)
+- [`document\hdf5\H5Pget_mpio_actual_io_mode`](../../docs/core_catalog/bindings/document.lm2#L53287)
 
   Мотивация: пользователь может запросить коллективный ввод-вывод через список свойств передачи данных (DXPL), который был соответствующим образом изменен с помощью H5Pset_dxpl_mpio(). Однако HDF5 иногда игнорирует этот запрос и вместо этого выполняет независимый ввод-вывод. Это свойство позволяет пользователю увидеть, какой тип ввода-вывода HDF5 фактически выполнялся. Используемое в сочетании с H5Pget_mpio_actual_chunk_opt_mode(), это свойство позволяет пользователю точно определить, что HDF5 сделал при попытке коллективного ввода-вывода.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_mpio_actual_io_mode`](../../docs/core_catalog/bindings/document.lm2#L52595):**
+  **Форма вызова [`H5Pget_mpio_actual_io_mode`](../../docs/core_catalog/bindings/document.lm2#L53287):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_mpio_actual_io_mode(input_plist_id input_actual_io_mode)
@@ -1277,19 +1277,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1931)
 
-  Источник: [H5Ppublic.h:8436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8436) · [Адаптер LMX: document.lm2:52583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52583) · [H5Ppublic.h:8476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8476) · [Адаптер LMX: document.lm2:52583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52583)
+  Источник: [H5Ppublic.h:8436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8436) · [Адаптер LMX: document.lm2:53275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53275) · [H5Ppublic.h:8476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8476) · [Адаптер LMX: document.lm2:53275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53275)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8e2ed63431920940).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_mpio_no_collective_cause`](../../docs/core_catalog/bindings/document.lm2#L55140)
+- [`document\hdf5\H5Pget_mpio_no_collective_cause`](../../docs/core_catalog/bindings/document.lm2#L55806)
 
   Мотивация: пользователь может запросить коллективный ввод-вывод через список свойств передачи данных (DXPL), который был соответствующим образом изменен с помощью H5P_SET_DXPL_MPIO. Однако существуют условия, при которых HDF5 может отказаться от коллективного ввода-вывода и выполнить независимый ввод-вывод. Такие причины могут быть разными в разных процессах параллельного приложения. Эта function позволяет пользователю определить, что заставило библиотеку HDF5 пропускать коллективный ввод-вывод локально, то есть в локальном процессе, и глобально, во всех процессах.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_mpio_no_collective_cause`](../../docs/core_catalog/bindings/document.lm2#L55140):**
+  **Форма вызова [`H5Pget_mpio_no_collective_cause`](../../docs/core_catalog/bindings/document.lm2#L55806):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_mpio_no_collective_cause(input_plist_id input_local_no_collective_cause input_global_no_collective_cause)
@@ -1313,13 +1313,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1961)
 
-  Источник: [H5Ppublic.h:8477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8477) · [Адаптер LMX: document.lm2:55124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55124) · [H5Ppublic.h:8532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8532) · [Адаптер LMX: document.lm2:55124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55124)
+  Источник: [H5Ppublic.h:8477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8477) · [Адаптер LMX: document.lm2:55791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55791) · [H5Ppublic.h:8532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8532) · [Адаптер LMX: document.lm2:55791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55791)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e186c1865548ebda).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_driver`](../../docs/core_catalog/bindings/document.lm2#L51082)
+- [`document\hdf5\H5Pset_driver`](../../docs/core_catalog/bindings/document.lm2#L51823)
 
   H5Pset_driver() устанавливает файловый драйвер driver_id для списка свойств доступа к файлу или передачи данных `plist_id` и предоставляет необязательную структуру, содержащую свойства, специфичные для драйвера, `driver_info.`.
 
@@ -1330,7 +1330,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_driver`](../../docs/core_catalog/bindings/document.lm2#L51082):**
+  **Форма вызова [`H5Pset_driver`](../../docs/core_catalog/bindings/document.lm2#L51823):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_driver(input_plist_id input_driver_id input_driver_info)
@@ -1354,13 +1354,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:1211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1211)
 
-  Источник: [H5Pfapl.c:1194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1194) · [H5Ppublic.h:4390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4390) · [Адаптер LMX: document.lm2:51069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51069)
+  Источник: [H5Pfapl.c:1194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1194) · [H5Ppublic.h:4390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4390) · [Адаптер LMX: document.lm2:51811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51811)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e2d7b897a6fde860).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_driver_by_name`](../../docs/core_catalog/bindings/document.lm2#L48403)
+- [`document\hdf5\H5Pset_driver_by_name`](../../docs/core_catalog/bindings/document.lm2#L49226)
 
   H5Pset_driver_by_name() устанавливает файловый драйвер по имени driver_name для списка свойств доступа к файлу или передачи данных, plist_id, и предоставляет необязательную string, содержащую свойства, специфичные для драйвера, `driver_config.`. string свойств драйвера будет скопирована в список свойств.
 
@@ -1370,7 +1370,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_driver_by_name`](../../docs/core_catalog/bindings/document.lm2#L48403):**
+  **Форма вызова [`H5Pset_driver_by_name`](../../docs/core_catalog/bindings/document.lm2#L49226):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_driver_by_name(input_plist_id input_driver_name input_driver_config)
@@ -1395,13 +1395,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1296)
 
-  Источник: [H5Pfapl.c:1278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1278) · [H5Ppublic.h:4419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4419) · [Адаптер LMX: document.lm2:48389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48389)
+  Источник: [H5Pfapl.c:1278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1278) · [H5Ppublic.h:4419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4419) · [Адаптер LMX: document.lm2:49213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49213)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4ab894822b099f7f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_driver_by_value`](../../docs/core_catalog/bindings/document.lm2#L46050)
+- [`document\hdf5\H5Pset_driver_by_value`](../../docs/core_catalog/bindings/document.lm2#L46889)
 
   H5Pset_driver_by_value() устанавливает драйвер файла по значению driver_value для списка свойств доступа к файлу или передачи данных, plist_id, и предоставляет необязательную string, содержащую свойства, специфичные для драйвера, `driver_config.`. string свойств драйвера будет скопирована в список свойств.
 
@@ -1411,7 +1411,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_driver_by_value`](../../docs/core_catalog/bindings/document.lm2#L46050):**
+  **Форма вызова [`H5Pset_driver_by_value`](../../docs/core_catalog/bindings/document.lm2#L46889):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_driver_by_value(input_plist_id input_driver_value input_driver_config)
@@ -1436,13 +1436,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:1383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1383)
 
-  Источник: [H5Pfapl.c:1365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1365) · [H5Ppublic.h:4444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4444) · [Адаптер LMX: document.lm2:46036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46036)
+  Источник: [H5Pfapl.c:1365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1365) · [H5Ppublic.h:4444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4444) · [Адаптер LMX: document.lm2:46875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46875)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5905af7e3411f59e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_dxpl_mpio`](../../docs/core_catalog/bindings/document.lm2#L46118)
+- [`document\hdf5\H5Pset_dxpl_mpio`](../../docs/core_catalog/bindings/document.lm2#L46957)
 
   H5Pset_dxpl_mpio() устанавливает список свойств передачи данных `dxpl_id` для использования режима передачи `xfer_mode.`. Список свойств затем можно использовать для управления режимом передачи ввода-вывода во время операций ввода-вывода данных.
 
@@ -1453,7 +1453,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_dxpl_mpio`](../../docs/core_catalog/bindings/document.lm2#L46118):**
+  **Форма вызова [`H5Pset_dxpl_mpio`](../../docs/core_catalog/bindings/document.lm2#L46957):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_dxpl_mpio(input_dxpl_id input_xfer_mode)
@@ -1482,13 +1482,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmpio.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-542)
 
-  Источник: [H5FDmpio.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-522) · [H5FDmpio.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-131) · [Адаптер LMX: document.lm2:46107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46107)
+  Источник: [H5FDmpio.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-522) · [H5FDmpio.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-131) · [Адаптер LMX: document.lm2:46946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46946)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_45afd92cbca1227d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_dxpl_mpio_chunk_opt`](../../docs/core_catalog/bindings/document.lm2#L46084)
+- [`document\hdf5\H5Pset_dxpl_mpio_chunk_opt`](../../docs/core_catalog/bindings/document.lm2#L46923)
 
   H5Pset_dxpl_mpio_chunk_opt() указывает, будет ли ввод-вывод выполняться как связанный ввод-вывод или как многочанковый ввод-вывод. Эта function переопределяет внутренний алгоритм библиотеки HDF5, определяющий, какой механизм использовать.
 
@@ -1499,7 +1499,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_dxpl_mpio_chunk_opt`](../../docs/core_catalog/bindings/document.lm2#L46084):**
+  **Форма вызова [`H5Pset_dxpl_mpio_chunk_opt`](../../docs/core_catalog/bindings/document.lm2#L46923):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt(input_dxpl_id input_opt_mode)
@@ -1534,13 +1534,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmpio.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-669)
 
-  Источник: [H5FDmpio.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-652) · [H5FDmpio.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-201) · [Адаптер LMX: document.lm2:46073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46073)
+  Источник: [H5FDmpio.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-652) · [H5FDmpio.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-201) · [Адаптер LMX: document.lm2:46912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46912)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_33bfd08bdd55a113).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_dxpl_mpio_chunk_opt_num`](../../docs/core_catalog/bindings/document.lm2#L55957)
+- [`document\hdf5\H5Pset_dxpl_mpio_chunk_opt_num`](../../docs/core_catalog/bindings/document.lm2#L56602)
 
   H5Pset_dxpl_mpio_chunk_opt_num() устанавливает числовой порог для использования ввода-вывода связанных фрагментов.
 
@@ -1551,7 +1551,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_dxpl_mpio_chunk_opt_num`](../../docs/core_catalog/bindings/document.lm2#L55957):**
+  **Форма вызова [`H5Pset_dxpl_mpio_chunk_opt_num`](../../docs/core_catalog/bindings/document.lm2#L56602):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_num(input_dxpl_id input_num_chunk_per_proc)
@@ -1587,13 +1587,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmpio.c:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-710)
 
-  Источник: [H5FDmpio.c:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-695) · [H5FDmpio.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-243) · [Адаптер LMX: document.lm2:55947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55947)
+  Источник: [H5FDmpio.c:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-695) · [H5FDmpio.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-243) · [Адаптер LMX: document.lm2:56592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56592)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7b8052692efb06bc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_dxpl_mpio_chunk_opt_ratio`](../../docs/core_catalog/bindings/document.lm2#L55973)
+- [`document\hdf5\H5Pset_dxpl_mpio_chunk_opt_ratio`](../../docs/core_catalog/bindings/document.lm2#L56618)
 
   H5Pset_dxpl_mpio_chunk_opt_ratio() устанавливает порог использования коллективного ввода-вывода на основе соотношения процессов с коллективным доступом к dataset с фрагментированным storage. Решение о том, использовать ли коллективный ввод-вывод, принимается для каждого блока.
 
@@ -1604,7 +1604,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_dxpl_mpio_chunk_opt_ratio`](../../docs/core_catalog/bindings/document.lm2#L55973):**
+  **Форма вызова [`H5Pset_dxpl_mpio_chunk_opt_ratio`](../../docs/core_catalog/bindings/document.lm2#L56618):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_ratio(input_dxpl_id input_percent_num_proc_per_chunk)
@@ -1628,13 +1628,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmpio.c:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-754)
 
-  Источник: [H5FDmpio.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-736) · [H5FDmpio.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-267) · [Адаптер LMX: document.lm2:55961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55961)
+  Источник: [H5FDmpio.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-736) · [H5FDmpio.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-267) · [Адаптер LMX: document.lm2:56606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56606)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_40ea1f89bb1681ea).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_dxpl_mpio_collective_opt`](../../docs/core_catalog/bindings/document.lm2#L46102)
+- [`document\hdf5\H5Pset_dxpl_mpio_collective_opt`](../../docs/core_catalog/bindings/document.lm2#L46941)
 
   H5Pset_dxpl_mpio_collective_opt() устанавливает список свойств передачи данных `dxpl_id` для использования режима передачи `opt_mode` при выполнении ввода-вывода.
 
@@ -1645,7 +1645,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_dxpl_mpio_collective_opt`](../../docs/core_catalog/bindings/document.lm2#L46102):**
+  **Форма вызова [`H5Pset_dxpl_mpio_collective_opt`](../../docs/core_catalog/bindings/document.lm2#L46941):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_dxpl_mpio_collective_opt(input_dxpl_id input_opt_mode)
@@ -1670,13 +1670,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmpio.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-626)
 
-  Источник: [H5FDmpio.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-609) · [H5FDmpio.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-174) · [Адаптер LMX: document.lm2:46089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46089)
+  Источник: [H5FDmpio.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-609) · [H5FDmpio.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-174) · [Адаптер LMX: document.lm2:46928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46928)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7616d24c6fd8e28e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_elink_fapl`](../../docs/core_catalog/bindings/document.lm2#L42241)
+- [`document\hdf5\H5Pset_elink_fapl`](../../docs/core_catalog/bindings/document.lm2#L43273)
 
   fapl_id, будет использоваться при доступе к целевому файлу внешней ссылки, связанной с `lapl_id.`.
 
@@ -1684,7 +1684,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_elink_fapl`](../../docs/core_catalog/bindings/document.lm2#L42241):**
+  **Форма вызова [`H5Pset_elink_fapl`](../../docs/core_catalog/bindings/document.lm2#L43273):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_elink_fapl(input_lapl_id input_fapl_id)
@@ -1704,13 +1704,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plapl.c:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1003)
 
-  Источник: [H5Plapl.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-993) · [H5Ppublic.h:9641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9641) · [Адаптер LMX: document.lm2:42231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42231)
+  Источник: [H5Plapl.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-993) · [H5Ppublic.h:9641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9641) · [Адаптер LMX: document.lm2:43264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43264)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_772b3803a43001f5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fapl_core`](../../docs/core_catalog/bindings/document.lm2#L55573)
+- [`document\hdf5\H5Pset_fapl_core`](../../docs/core_catalog/bindings/document.lm2#L56232)
 
   H5Pset_fapl_core() изменяет список свойств доступа к файлам для использования драйвера #H5FD_CORE.
 
@@ -1720,7 +1720,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_fapl_core`](../../docs/core_catalog/bindings/document.lm2#L55573):**
+  **Форма вызова [`H5Pset_fapl_core`](../../docs/core_catalog/bindings/document.lm2#L56232):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_core(input_fapl_id input_increment input_backing_store)
@@ -1751,13 +1751,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDcore.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.c&lang=ru#line-583)
 
-  Источник: [H5FDcore.c:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.c&lang=ru#line-571) · [H5FDcore.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.h&lang=ru#line-38) · [Адаптер LMX: document.lm2:55561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55561)
+  Источник: [H5FDcore.c:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.c&lang=ru#line-571) · [H5FDcore.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.h&lang=ru#line-38) · [Адаптер LMX: document.lm2:56220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56220)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_05767aad8d113360).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fapl_direct`](../../docs/core_catalog/bindings/document.lm2#L55860)
+- [`document\hdf5\H5Pset_fapl_direct`](../../docs/core_catalog/bindings/document.lm2#L56510)
 
   H5Pset_fapl_direct() устанавливает список свойств доступа к файлам `fapl_id` для использования драйвера прямого ввода-вывода #H5FD_DIRECT. С помощью этого драйвера данные записываются в файл или считываются из него синхронно, без кэширования системой.
 
@@ -1767,7 +1767,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_fapl_direct`](../../docs/core_catalog/bindings/document.lm2#L55860):**
+  **Форма вызова [`H5Pset_fapl_direct`](../../docs/core_catalog/bindings/document.lm2#L56510):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_direct(input_fapl_id input_alignment input_block_size input_cbuf_size)
@@ -1797,13 +1797,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDdirect.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDdirect.c&lang=ru#line-219)
 
-  Источник: [H5FDdirect.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDdirect.c&lang=ru#line-207) · [H5FDdirect.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDdirect.h&lang=ru#line-60) · [Адаптер LMX: document.lm2:55845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55845)
+  Источник: [H5FDdirect.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDdirect.c&lang=ru#line-207) · [H5FDdirect.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDdirect.h&lang=ru#line-60) · [Адаптер LMX: document.lm2:56497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56497)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a5bb5f96ff48cc90).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fapl_family`](../../docs/core_catalog/bindings/document.lm2#L51932)
+- [`document\hdf5\H5Pset_fapl_family`](../../docs/core_catalog/bindings/document.lm2#L52630)
 
   H5Pset_fapl_family() устанавливает идентификатор списка свойств доступа к файлу fapl_id для использования драйвера семейства.
 
@@ -1815,7 +1815,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_fapl_family`](../../docs/core_catalog/bindings/document.lm2#L51932):**
+  **Форма вызова [`H5Pset_fapl_family`](../../docs/core_catalog/bindings/document.lm2#L52630):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_family(input_fapl_id input_memb_size input_memb_fapl_id)
@@ -1845,13 +1845,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDfamily.c:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDfamily.c&lang=ru#line-328)
 
-  Источник: [H5FDfamily.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDfamily.c&lang=ru#line-312) · [H5FDfamily.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDfamily.h&lang=ru#line-38) · [Адаптер LMX: document.lm2:51920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51920)
+  Источник: [H5FDfamily.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDfamily.c&lang=ru#line-312) · [H5FDfamily.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDfamily.h&lang=ru#line-38) · [Адаптер LMX: document.lm2:52618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52618)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2ce4d96b83a40458).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fapl_hdfs`](../../docs/core_catalog/bindings/document.lm2#L52734)
+- [`document\hdf5\H5Pset_fapl_hdfs`](../../docs/core_catalog/bindings/document.lm2#L53426)
 
   H5Pset_fapl_hdfs() изменяет список свойств доступа к файлам для использования драйвера #H5FD_HDFS.
 
@@ -1861,7 +1861,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_fapl_hdfs`](../../docs/core_catalog/bindings/document.lm2#L52734):**
+  **Форма вызова [`H5Pset_fapl_hdfs`](../../docs/core_catalog/bindings/document.lm2#L53426):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_hdfs(input_fapl_id input_fa)
@@ -1881,13 +1881,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDhdfs.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDhdfs.c&lang=ru#line-572)
 
-  Источник: [H5FDhdfs.c:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDhdfs.c&lang=ru#line-559) · [H5FDhdfs.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDhdfs.h&lang=ru#line-106) · [Адаптер LMX: document.lm2:52725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52725)
+  Источник: [H5FDhdfs.c:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDhdfs.c&lang=ru#line-559) · [H5FDhdfs.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDhdfs.h&lang=ru#line-106) · [Адаптер LMX: document.lm2:53417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a1365e8796df1e5f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fapl_ioc`](../../docs/core_catalog/bindings/document.lm2#L52765)
+- [`document\hdf5\H5Pset_fapl_ioc`](../../docs/core_catalog/bindings/document.lm2#L53457)
 
   H5Pset_fapl_ioc() изменяет список свойств доступа к файлам для использования драйвера #H5FD_IOC.
 
@@ -1896,7 +1896,7 @@ Property list настраивает создание, доступ и пере�
   SUCCEED/FAIL
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_fapl_ioc`](../../docs/core_catalog/bindings/document.lm2#L52765):**
+  **Форма вызова [`H5Pset_fapl_ioc`](../../docs/core_catalog/bindings/document.lm2#L53457):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_ioc(input_fapl_id input_vfd_config)
@@ -1924,13 +1924,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDioc.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDioc.c&lang=ru#line-314)
 
-  Источник: [H5FDioc.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDioc.c&lang=ru#line-304) · [H5FDioc.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDioc.h&lang=ru#line-129) · [Адаптер LMX: document.lm2:52756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52756)
+  Источник: [H5FDioc.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDioc.c&lang=ru#line-304) · [H5FDioc.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDioc.h&lang=ru#line-129) · [Адаптер LMX: document.lm2:53448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53448)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8890d6cbd20222c7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fapl_log`](../../docs/core_catalog/bindings/document.lm2#L50811)
+- [`document\hdf5\H5Pset_fapl_log`](../../docs/core_catalog/bindings/document.lm2#L51563)
 
   H5Pset_fapl_log() изменяет список свойств доступа к файлам для использования драйвера журналирования #H5FD_LOG. Драйвер виртуального файла регистрации (VFD) представляет собой клон стандартного драйвера SEC2 (#H5FD_SEC2) с дополнительными возможностями для регистрации показателей и активности VFD в файл.
 
@@ -1940,7 +1940,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_fapl_log`](../../docs/core_catalog/bindings/document.lm2#L50811):**
+  **Форма вызова [`H5Pset_fapl_log`](../../docs/core_catalog/bindings/document.lm2#L51563):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_log(input_fapl_id input_logfile input_flags input_buf_size)
@@ -2259,13 +2259,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDlog.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDlog.c&lang=ru#line-259)
 
-  Источник: [H5FDlog.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDlog.c&lang=ru#line-248) · [H5FDlog.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDlog.h&lang=ru#line-98) · [Адаптер LMX: document.lm2:50796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50796)
+  Источник: [H5FDlog.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDlog.c&lang=ru#line-248) · [H5FDlog.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDlog.h&lang=ru#line-98) · [Адаптер LMX: document.lm2:51548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51548)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_445019f7f08459b6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fapl_mirror`](../../docs/core_catalog/bindings/document.lm2#L52832)
+- [`document\hdf5\H5Pset_fapl_mirror`](../../docs/core_catalog/bindings/document.lm2#L53524)
 
   H5Pset_fapl_mirror() изменяет список свойств доступа к файлам для использования драйвера #H5FD_MIRROR.
 
@@ -2274,7 +2274,7 @@ Property list настраивает создание, доступ и пере�
   SUCCEED/FAIL
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_fapl_mirror`](../../docs/core_catalog/bindings/document.lm2#L52832):**
+  **Форма вызова [`H5Pset_fapl_mirror`](../../docs/core_catalog/bindings/document.lm2#L53524):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_mirror(input_fapl_id input_fa)
@@ -2294,13 +2294,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmirror.c:1278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmirror.c&lang=ru#line-1278)
 
-  Источник: [H5FDmirror.c:1268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmirror.c&lang=ru#line-1268) · [H5FDmirror.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmirror.h&lang=ru#line-101) · [Адаптер LMX: document.lm2:52823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52823)
+  Источник: [H5FDmirror.c:1268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmirror.c&lang=ru#line-1268) · [H5FDmirror.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmirror.h&lang=ru#line-101) · [Адаптер LMX: document.lm2:53515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53515)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ec440af50abd95f0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fapl_mpio`](../../docs/core_catalog/bindings/document.lm2#L47210)
+- [`document\hdf5\H5Pset_fapl_mpio`](../../docs/core_catalog/bindings/document.lm2#L48039)
 
   H5Pset_fapl_mpio() сохраняет предоставленные пользователем parameter MPI IO \p comm для коммуникатора и `info` для информации в списке свойств доступа к файлу `fapl_id.`. Этот список свойств затем можно использовать для создания и/или открытия файла.
 
@@ -2311,7 +2311,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_fapl_mpio`](../../docs/core_catalog/bindings/document.lm2#L47210):**
+  **Форма вызова [`H5Pset_fapl_mpio`](../../docs/core_catalog/bindings/document.lm2#L48039):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_mpio(input_fapl_id input_comm input_info)
@@ -2349,13 +2349,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmpio.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-420)
 
-  Источник: [H5FDmpio.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-391) · [H5FDmpio.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-55) · [Адаптер LMX: document.lm2:47196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47196)
+  Источник: [H5FDmpio.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-391) · [H5FDmpio.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-55) · [Адаптер LMX: document.lm2:48025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48025)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1f72049abd7aa781).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fapl_multi`](../../docs/core_catalog/bindings/document.lm2#L53649)
+- [`document\hdf5\H5Pset_fapl_multi`](../../docs/core_catalog/bindings/document.lm2#L54339)
 
   H5Pset_fapl_multi() устанавливает список свойств доступа к файлам `fapl_id` для использования многофайлового драйвера.
 
@@ -2395,7 +2395,7 @@ Property list настраивает создание, доступ и пере�
                     memb_name, memb_addr, true);
   ```
 
-  **Форма вызова [`H5Pset_fapl_multi`](../../docs/core_catalog/bindings/document.lm2#L53649):**
+  **Форма вызова [`H5Pset_fapl_multi`](../../docs/core_catalog/bindings/document.lm2#L54339):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_multi(input_fapl_id input_memb_map input_memb_fapl input_memb_name input_memb_addr input_relax)
@@ -2513,13 +2513,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmulti.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.c&lang=ru#line-295)
 
-  Источник: [H5FDmulti.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.c&lang=ru#line-221) · [H5FDmulti.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.h&lang=ru#line-35) · [Адаптер LMX: document.lm2:53630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53630)
+  Источник: [H5FDmulti.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.c&lang=ru#line-221) · [H5FDmulti.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.h&lang=ru#line-35) · [Адаптер LMX: document.lm2:54320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54320)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e91f2858a48ec7d0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fapl_onion`](../../docs/core_catalog/bindings/document.lm2#L53665)
+- [`document\hdf5\H5Pset_fapl_onion`](../../docs/core_catalog/bindings/document.lm2#L54355)
 
   -------------------------------------------------------------------------- H5Pset_fapl_onion() устанавливает structure H5FD_onion_fapl_info_t для списка свойств доступа к файлу, который установлен для лукового драйвера VFD.
 
@@ -2529,7 +2529,7 @@ Property list настраивает создание, доступ и пере�
   Сбой: отрицательное значение (FAIL).
   -----------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_fapl_onion`](../../docs/core_catalog/bindings/document.lm2#L53665):**
+  **Форма вызова [`H5Pset_fapl_onion`](../../docs/core_catalog/bindings/document.lm2#L54355):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_onion(input_fapl_id input_fa)
@@ -2550,13 +2550,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDonion.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.c&lang=ru#line-311)
 
-  Источник: [H5FDonion.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.c&lang=ru#line-298) · [H5FDonion.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.h&lang=ru#line-144) · [Адаптер LMX: document.lm2:53654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53654)
+  Источник: [H5FDonion.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.c&lang=ru#line-298) · [H5FDonion.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.h&lang=ru#line-144) · [Адаптер LMX: document.lm2:54344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54344)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a83583a781106f70).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fapl_ros3`](../../docs/core_catalog/bindings/document.lm2#L53679)
+- [`document\hdf5\H5Pset_fapl_ros3`](../../docs/core_catalog/bindings/document.lm2#L54369)
 
   ------------------------------------------------------------------------- function: H5Pset_fapl_ros3
 
@@ -2565,7 +2565,7 @@ Property list настраивает создание, доступ и пере�
   SUCCEED/FAIL
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_fapl_ros3`](../../docs/core_catalog/bindings/document.lm2#L53679):**
+  **Форма вызова [`H5Pset_fapl_ros3`](../../docs/core_catalog/bindings/document.lm2#L54369):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_ros3(input_fapl_id input_fa)
@@ -2584,20 +2584,20 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDros3.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-430)
 
-  Источник: [H5FDros3.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-420) · [H5FDros3.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-294) · [Адаптер LMX: document.lm2:53670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53670)
+  Источник: [H5FDros3.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-420) · [H5FDros3.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-294) · [Адаптер LMX: document.lm2:54360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54360)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_25c4d6428b1afe4c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fapl_ros3_block_caching`](../../docs/core_catalog/bindings/document.lm2#L55814)
+- [`document\hdf5\H5Pset_fapl_ros3_block_caching`](../../docs/core_catalog/bindings/document.lm2#L56468)
 
   H5Pset_fapl_ros3_block_caching() устанавливает parameter, управляющие тем, как драйвер #H5FD_ROS3 кэширует ввод-вывод, чтобы уменьшить количество запросов к S3. По умолчанию драйвер #H5FD_ROS3 выполняет ввод-вывод большими блоками фиксированного размера (по умолчанию #HDF5_ROS3_VFD_DEFAULT_BLOCK_SIZE byte), которые кэшируются в memory и используются для обслуживания запросов ввода-вывода. Эту function можно использовать для изменения parameter по умолчанию, чтобы они лучше соответствовали определенному шаблону ввода-вывода.
 
   **Результат:** SUCCEED/FAIL
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_fapl_ros3_block_caching`](../../docs/core_catalog/bindings/document.lm2#L55814):**
+  **Форма вызова [`H5Pset_fapl_ros3_block_caching`](../../docs/core_catalog/bindings/document.lm2#L56468):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_ros3_block_caching(input_fapl_id input_block_size input_block_cache_size input_lock_superblock)
@@ -2634,13 +2634,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDros3.c:1059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-1059)
 
-  Источник: [H5FDros3.c:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-1050) · [H5FDros3.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-424) · [Адаптер LMX: document.lm2:55795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55795)
+  Источник: [H5FDros3.c:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-1050) · [H5FDros3.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-424) · [Адаптер LMX: document.lm2:56450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56450)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ce4dff3e40e94fa7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fapl_ros3_endpoint`](../../docs/core_catalog/bindings/document.lm2#L47297)
+- [`document\hdf5\H5Pset_fapl_ros3_endpoint`](../../docs/core_catalog/bindings/document.lm2#L48126)
 
   H5Pset_fapl_ros3_endpoint() изменяет существующий список свойств доступа к файлам, который используется драйвером #H5FD_ROS3, добавляя или обновляя конечную точку URL списка свойств.
 
@@ -2649,7 +2649,7 @@ Property list настраивает создание, доступ и пере�
   Неотрицательный в случае успеха/Отрицательный в случае неудачи
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_fapl_ros3_endpoint`](../../docs/core_catalog/bindings/document.lm2#L47297):**
+  **Форма вызова [`H5Pset_fapl_ros3_endpoint`](../../docs/core_catalog/bindings/document.lm2#L48126):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_ros3_endpoint(input_fapl_id input_endpoint)
@@ -2675,13 +2675,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDros3.c:934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-934)
 
-  Источник: [H5FDros3.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-924) · [H5FDros3.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-365) · [Адаптер LMX: document.lm2:47285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47285)
+  Источник: [H5FDros3.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-924) · [H5FDros3.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-365) · [Адаптер LMX: document.lm2:48114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_87232d12a080b40a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fapl_ros3_token`](../../docs/core_catalog/bindings/document.lm2#L47313)
+- [`document\hdf5\H5Pset_fapl_ros3_token`](../../docs/core_catalog/bindings/document.lm2#L48142)
 
   H5Pset_fapl_ros3_token() изменяет существующий список свойств доступа к файлам, который используется драйвером #H5FD_ROS3, путем добавления или обновления token сеанса/безопасности списка свойств. Имейте в виду: чтобы сначала установить token, вам необходимо создать правильный список свойств доступа к файлу с помощью H5Pset_fapl_ros() и использовать этот список в качестве входного argument function H5Pset_fapl_ros3_token().
 
@@ -2690,7 +2690,7 @@ Property list настраивает создание, доступ и пере�
   Неотрицательный в случае успеха/Отрицательный в случае неудачи
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_fapl_ros3_token`](../../docs/core_catalog/bindings/document.lm2#L47313):**
+  **Форма вызова [`H5Pset_fapl_ros3_token`](../../docs/core_catalog/bindings/document.lm2#L48142):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_ros3_token(input_fapl_id input_token)
@@ -2712,13 +2712,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDros3.c:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-778)
 
-  Источник: [H5FDros3.c:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-767) · [H5FDros3.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-328) · [Адаптер LMX: document.lm2:47301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47301)
+  Источник: [H5FDros3.c:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-767) · [H5FDros3.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-328) · [Адаптер LMX: document.lm2:48130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48130)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a5decdc7de1a0573).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fapl_sec2`](../../docs/core_catalog/bindings/document.lm2#L41963)
+- [`document\hdf5\H5Pset_fapl_sec2`](../../docs/core_catalog/bindings/document.lm2#L42997)
 
   ------------------------------------------------------------------------- function: H5Pset_fapl_sec2
 
@@ -2726,7 +2726,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_fapl_sec2`](../../docs/core_catalog/bindings/document.lm2#L41963):**
+  **Форма вызова [`H5Pset_fapl_sec2`](../../docs/core_catalog/bindings/document.lm2#L42997):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_sec2(input_fapl_id)
@@ -2741,13 +2741,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDsec2.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsec2.c&lang=ru#line-219)
 
-  Источник: [H5FDsec2.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsec2.c&lang=ru#line-207) · [H5FDsec2.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsec2.h&lang=ru#line-39) · [Адаптер LMX: document.lm2:41956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41956)
+  Источник: [H5FDsec2.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsec2.c&lang=ru#line-207) · [H5FDsec2.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsec2.h&lang=ru#line-39) · [Адаптер LMX: document.lm2:42990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42990)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_85f37aa27b00ce41).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fapl_split`](../../docs/core_catalog/bindings/document.lm2#L49486)
+- [`document\hdf5\H5Pset_fapl_split`](../../docs/core_catalog/bindings/document.lm2#L50264)
 
   H5Pset_fapl_split() — это function совместимости, которая позволяет многофайловому драйверу эмулировать разделенный драйвер из выпусков HDF5 1.0 и 1.2. Драйвер разделенного файла хранил метаданные и необработанные данные в отдельных файлах, но не обеспечивал механизма разделения type метаданных.
 
@@ -2779,7 +2779,7 @@ Property list настраивает создание, доступ и пере�
   fid=H5Fcreate("PointA",H5F_ACC_TRUNC,H5P_DEFAULT,fapl);
   ```
 
-  **Форма вызова [`H5Pset_fapl_split`](../../docs/core_catalog/bindings/document.lm2#L49486):**
+  **Форма вызова [`H5Pset_fapl_split`](../../docs/core_catalog/bindings/document.lm2#L50264):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_split(input_fapl input_meta_ext input_meta_plist_id input_raw_ext input_raw_plist_id)
@@ -2813,13 +2813,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmulti.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.c&lang=ru#line-206)
 
-  Источник: [H5FDmulti.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.c&lang=ru#line-192) · [H5FDmulti.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.h&lang=ru#line-189) · [Адаптер LMX: document.lm2:49469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49469)
+  Источник: [H5FDmulti.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.c&lang=ru#line-192) · [H5FDmulti.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.h&lang=ru#line-189) · [Адаптер LMX: document.lm2:50247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50247)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b5dfd45641e69d9a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fapl_splitter`](../../docs/core_catalog/bindings/document.lm2#L52897)
+- [`document\hdf5\H5Pset_fapl_splitter`](../../docs/core_catalog/bindings/document.lm2#L53589)
 
   H5Pset_fapl_splitter() устанавливает идентификатор списка свойств доступа к файлу fapl_id для использования драйвера разделителя.
 
@@ -2828,7 +2828,7 @@ Property list настраивает создание, доступ и пере�
   SUCCEED/FAIL
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_fapl_splitter`](../../docs/core_catalog/bindings/document.lm2#L52897):**
+  **Форма вызова [`H5Pset_fapl_splitter`](../../docs/core_catalog/bindings/document.lm2#L53589):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_splitter(input_fapl_id input_config_ptr)
@@ -2852,13 +2852,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDsplitter.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsplitter.c&lang=ru#line-260)
 
-  Источник: [H5FDsplitter.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsplitter.c&lang=ru#line-250) · [H5FDsplitter.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsplitter.h&lang=ru#line-72) · [Адаптер LMX: document.lm2:52880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52880)
+  Источник: [H5FDsplitter.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsplitter.c&lang=ru#line-250) · [H5FDsplitter.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsplitter.h&lang=ru#line-72) · [Адаптер LMX: document.lm2:53572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53572)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f5e786bafdc5cae1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fapl_stdio`](../../docs/core_catalog/bindings/document.lm2#L41971)
+- [`document\hdf5\H5Pset_fapl_stdio`](../../docs/core_catalog/bindings/document.lm2#L43005)
 
   ------------------------------------------------------------------------- function: H5Pset_fapl_stdio
 
@@ -2866,7 +2866,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_fapl_stdio`](../../docs/core_catalog/bindings/document.lm2#L41971):**
+  **Форма вызова [`H5Pset_fapl_stdio`](../../docs/core_catalog/bindings/document.lm2#L43005):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_stdio(input_fapl_id)
@@ -2881,13 +2881,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDstdio.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDstdio.c&lang=ru#line-267)
 
-  Источник: [H5FDstdio.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDstdio.c&lang=ru#line-255) · [H5FDstdio.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDstdio.h&lang=ru#line-35) · [Адаптер LMX: document.lm2:41956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41956)
+  Источник: [H5FDstdio.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDstdio.c&lang=ru#line-255) · [H5FDstdio.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDstdio.h&lang=ru#line-35) · [Адаптер LMX: document.lm2:42990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42990)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bfa7150faa909c2a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fapl_subfiling`](../../docs/core_catalog/bindings/document.lm2#L53694)
+- [`document\hdf5\H5Pset_fapl_subfiling`](../../docs/core_catalog/bindings/document.lm2#L54384)
 
   H5Pset_fapl_subfiling() изменяет список свойств доступа к файлам для использования драйвера #H5FD_SUBFILING.
 
@@ -2897,7 +2897,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_fapl_subfiling`](../../docs/core_catalog/bindings/document.lm2#L53694):**
+  **Форма вызова [`H5Pset_fapl_subfiling`](../../docs/core_catalog/bindings/document.lm2#L54384):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_subfiling(input_fapl_id input_vfd_config)
@@ -2929,13 +2929,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDsubfiling.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.c&lang=ru#line-443)
 
-  Источник: [H5FDsubfiling.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.c&lang=ru#line-428) · [H5FDsubfiling.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.h&lang=ru#line-332) · [Адаптер LMX: document.lm2:53684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53684)
+  Источник: [H5FDsubfiling.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.c&lang=ru#line-428) · [H5FDsubfiling.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.h&lang=ru#line-332) · [Адаптер LMX: document.lm2:54374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54374)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_51c4da2d5a1c683a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fapl_windows`](../../docs/core_catalog/bindings/document.lm2#L41979)
+- [`document\hdf5\H5Pset_fapl_windows`](../../docs/core_catalog/bindings/document.lm2#L43013)
 
   ------------------------------------------------------------------------- function: H5Pset_fapl_windows
 
@@ -2943,7 +2943,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_fapl_windows`](../../docs/core_catalog/bindings/document.lm2#L41979):**
+  **Форма вызова [`H5Pset_fapl_windows`](../../docs/core_catalog/bindings/document.lm2#L43013):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_windows(input_fapl_id)
@@ -2960,7 +2960,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDwindows.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDwindows.c&lang=ru#line-43)
 
-  Источник: [H5FDwindows.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDwindows.c&lang=ru#line-25) · [H5FDwindows.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDwindows.h&lang=ru#line-34) · [Адаптер LMX: document.lm2:41956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41956)
+  Источник: [H5FDwindows.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDwindows.c&lang=ru#line-25) · [H5FDwindows.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDwindows.h&lang=ru#line-34) · [Адаптер LMX: document.lm2:42990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42990)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_64039ee07a212183).
 
@@ -2976,7 +2976,7 @@ Property list настраивает создание, доступ и пере�
 | `op_data`, `func` | Callback обхода/преобразования и передаваемое ему пользовательское состояние. Callback получает сведения о текущем объекте по своему контракту. |
 | `cd_nelmts`, `cd_values`, `flags`, `filter`, `dim`, `fill_time`, `alloc_time`, `value` | Размеры chunk, фильтр и массив его параметров, уровень сжатия и режим заполнения/выделения. Значение fill передают с type_id. |
 
-- [`document\hdf5\H5Pall_filters_avail`](../../docs/core_catalog/bindings/document.lm2#L42664)
+- [`document\hdf5\H5Pall_filters_avail`](../../docs/core_catalog/bindings/document.lm2#L43682)
 
   1.8.5 function расширена для работы со списками свойств создания групп.
 
@@ -2985,7 +2985,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pall_filters_avail`](../../docs/core_catalog/bindings/document.lm2#L42664):**
+  **Форма вызова [`H5Pall_filters_avail`](../../docs/core_catalog/bindings/document.lm2#L43682):**
 
   ```lm2
   document\hdf5\hdf5\H5Pall_filters_avail(input_plist_id)
@@ -3005,13 +3005,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-930)
 
-  Источник: [H5Pocpl.c:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-917) · [H5Ppublic.h:1975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1975) · [Адаптер LMX: document.lm2:42656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42656)
+  Источник: [H5Pocpl.c:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-917) · [H5Ppublic.h:1975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1975) · [Адаптер LMX: document.lm2:43674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43674)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bfc9d9864bfd4502).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pfill_value_defined`](../../docs/core_catalog/bindings/document.lm2#L52560)
+- [`document\hdf5\H5Pfill_value_defined`](../../docs/core_catalog/bindings/document.lm2#L53252)
 
   H5Pfill_value_defined() определяет, определено ли значение заполнения в списке свойств создания dataset. `plist.` Допустимые значения, возвращаемые в статусе:
 
@@ -3021,7 +3021,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pfill_value_defined`](../../docs/core_catalog/bindings/document.lm2#L52560):**
+  **Форма вызова [`H5Pfill_value_defined`](../../docs/core_catalog/bindings/document.lm2#L53252):**
 
   ```lm2
   document\hdf5\hdf5\H5Pfill_value_defined(input_plist input_status)
@@ -3056,19 +3056,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:3384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3384)
 
-  Источник: [H5Pdcpl.c:3374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3374) · [H5Ppublic.h:5887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5887) · [Адаптер LMX: document.lm2:52549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52549)
+  Источник: [H5Pdcpl.c:3374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3374) · [H5Ppublic.h:5887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5887) · [Адаптер LMX: document.lm2:53241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53241)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b423843e91771bb1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_alloc_time`](../../docs/core_catalog/bindings/document.lm2#L52517)
+- [`document\hdf5\H5Pget_alloc_time`](../../docs/core_catalog/bindings/document.lm2#L53209)
 
   H5Pget_alloc_time() извлекает время выделения места для хранения необработанных данных dataset. Это свойство задается в списке свойств создания dataset `plist_id.`. Настройка времени возвращается в `alloc_time` в виде одного из следующих значений:
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_alloc_time`](../../docs/core_catalog/bindings/document.lm2#L52517):**
+  **Форма вызова [`H5Pget_alloc_time`](../../docs/core_catalog/bindings/document.lm2#L53209):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_alloc_time(input_plist_id input_alloc_time)
@@ -3104,19 +3104,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:3502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3502)
 
-  Источник: [H5Ppublic.h:5920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5920) · [Адаптер LMX: document.lm2:52506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52506) · [H5Ppublic.h:5967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5967) · [Адаптер LMX: document.lm2:52506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52506)
+  Источник: [H5Ppublic.h:5920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5920) · [Адаптер LMX: document.lm2:53198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53198) · [H5Ppublic.h:5967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5967) · [Адаптер LMX: document.lm2:53198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53198)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ce034d0de3d62768).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_chunk`](../../docs/core_catalog/bindings/document.lm2#L52105)
+- [`document\hdf5\H5Pget_chunk`](../../docs/core_catalog/bindings/document.lm2#L52799)
 
   H5Pget_chunk() извлекает размер фрагментов необработанных данных фрагментированного dataset макета. Эта function действительна только для списков свойств создания dataset. В лучшем случае будут инициализированы элементы `max_ndims` из `dim`.
 
   **Результат:** Возвращает размерность чанка в случае успеха; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Pget_chunk`](../../docs/core_catalog/bindings/document.lm2#L52105):**
+  **Форма вызова [`H5Pget_chunk`](../../docs/core_catalog/bindings/document.lm2#L52799):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_chunk(input_plist_id input_max_ndims input_dim)
@@ -3131,19 +3131,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2060)
 
-  Источник: [H5Ppublic.h:5968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5968) · [Адаптер LMX: document.lm2:52093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52093) · [H5Ppublic.h:5989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5989) · [Адаптер LMX: document.lm2:52093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52093)
+  Источник: [H5Ppublic.h:5968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5968) · [Адаптер LMX: document.lm2:52787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52787) · [H5Ppublic.h:5989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5989) · [Адаптер LMX: document.lm2:52787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52787)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_55fd136050832bba).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L54780)
+- [`document\hdf5\H5Pget_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L55457)
 
   H5Pget_chunk_cache() извлекает количество слотов фрагментов в hash table cache фрагментов необработанных данных, максимально возможное количество byte в cache фрагментов необработанных данных и значение политики вытеснения.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L54780):**
+  **Форма вызова [`H5Pget_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L55457):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_chunk_cache(input_dapl_id input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
@@ -3162,19 +3162,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-816)
 
-  Источник: [H5Ppublic.h:7343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7343) · [Адаптер LMX: document.lm2:54766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54766) · [H5Ppublic.h:7373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7373) · [Адаптер LMX: document.lm2:54766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54766)
+  Источник: [H5Ppublic.h:7343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7343) · [Адаптер LMX: document.lm2:55444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55444) · [H5Ppublic.h:7373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7373) · [Адаптер LMX: document.lm2:55444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55444)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_762e75df3d158d30).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_chunk_opts`](../../docs/core_catalog/bindings/document.lm2#L55085)
+- [`document\hdf5\H5Pget_chunk_opts`](../../docs/core_catalog/bindings/document.lm2#L55752)
 
   H5Pget_chunk_opts() извлекает настройку параметра реберного фрагмента, хранящуюся в списке свойств создания dataset `plist_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_chunk_opts`](../../docs/core_catalog/bindings/document.lm2#L55085):**
+  **Форма вызова [`H5Pget_chunk_opts`](../../docs/core_catalog/bindings/document.lm2#L55752):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_chunk_opts(input_plist_id input_opts)
@@ -3189,19 +3189,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2667)
 
-  Источник: [H5Ppublic.h:5990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5990) · [Адаптер LMX: document.lm2:55072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55072) · [H5Ppublic.h:6015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6015) · [Адаптер LMX: document.lm2:55072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55072)
+  Источник: [H5Ppublic.h:5990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5990) · [Адаптер LMX: document.lm2:55739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55739) · [H5Ppublic.h:6015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6015) · [Адаптер LMX: document.lm2:55739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55739)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_02770b92c5284250).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_external`](../../docs/core_catalog/bindings/document.lm2#L56580)
+- [`document\hdf5\H5Pget_external`](../../docs/core_catalog/bindings/document.lm2#L57217)
 
   H5Pget_external() возвращает информацию о внешнем файле. Внешний файл определяется его index `idx`, который представляет собой число от нуля до N-1, где N — значение, возвращаемое функцией H5Pget_external_count(). В array `name` копируется не более символов `name_size`. Если имя внешнего файла длиннее `name_size` с нулевым ограничителем, return value не завершается нулем (аналогично strncpy()).
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_external`](../../docs/core_catalog/bindings/document.lm2#L56580):**
+  **Форма вызова [`H5Pget_external`](../../docs/core_catalog/bindings/document.lm2#L57217):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_external(input_plist_id input_idx input_name_size input_name input_offset input_size)
@@ -3223,13 +3223,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2833)
 
-  Источник: [H5Ppublic.h:6073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6073) · [Адаптер LMX: document.lm2:56560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56560) · [H5Ppublic.h:6110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6110) · [Адаптер LMX: document.lm2:56560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56560)
+  Источник: [H5Ppublic.h:6073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6073) · [Адаптер LMX: document.lm2:57197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-57197) · [H5Ppublic.h:6110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6110) · [Адаптер LMX: document.lm2:57197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-57197)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3ad5beb765137509).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_external_count`](../../docs/core_catalog/bindings/document.lm2#L42676)
+- [`document\hdf5\H5Pget_external_count`](../../docs/core_catalog/bindings/document.lm2#L43694)
 
   ------------------------------------------------------------------------- function: H5Pget_external_count
 
@@ -3239,7 +3239,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pget_external_count`](../../docs/core_catalog/bindings/document.lm2#L42676):**
+  **Форма вызова [`H5Pget_external_count`](../../docs/core_catalog/bindings/document.lm2#L43694):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_external_count(input_plist_id)
@@ -3251,8 +3251,9 @@ Property list настраивает создание, доступ и пере�
   Сравним результат `H5Pget_external_count` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := document\hdf5\hdf5\H5Pget_external_count(plist_id)
-  int: atLeast16 := measured >= 16
+  int:
+      measured := document\hdf5\hdf5\H5Pget_external_count(plist_id)
+      atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -3266,19 +3267,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2788)
 
-  Источник: [H5Pdcpl.c:2776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2776) · [H5Ppublic.h:6112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6112) · [Адаптер LMX: document.lm2:42668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42668)
+  Источник: [H5Pdcpl.c:2776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2776) · [H5Ppublic.h:6112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6112) · [Адаптер LMX: document.lm2:43686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1de738d357c04e3b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_fill_time`](../../docs/core_catalog/bindings/document.lm2#L52544)
+- [`document\hdf5\H5Pget_fill_time`](../../docs/core_catalog/bindings/document.lm2#L53236)
 
   H5Pget_fill_time() проверяет список свойств создания dataset plist_id, чтобы определить, когда значения заполнения должны быть записаны в dataset. Допустимые значения, возвращаемые в `fill_time`, следующие:
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_fill_time`](../../docs/core_catalog/bindings/document.lm2#L52544):**
+  **Форма вызова [`H5Pget_fill_time`](../../docs/core_catalog/bindings/document.lm2#L53236):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_fill_time(input_plist_id input_fill_time)
@@ -3310,19 +3311,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:3582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3582)
 
-  Источник: [H5Ppublic.h:6129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6129) · [Адаптер LMX: document.lm2:52534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52534) · [H5Ppublic.h:6172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6172) · [Адаптер LMX: document.lm2:52534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52534)
+  Источник: [H5Ppublic.h:6129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6129) · [Адаптер LMX: document.lm2:53226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53226) · [H5Ppublic.h:6172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6172) · [Адаптер LMX: document.lm2:53226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53226)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_be646090f00f23da).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_fill_value`](../../docs/core_catalog/bindings/document.lm2#L51414)
+- [`document\hdf5\H5Pget_fill_value`](../../docs/core_catalog/bindings/document.lm2#L52130)
 
   value H5Pget_fill_value() возвращает значение заполнения dataset, определенное в списке свойств создания dataset `plist_id.` Значение заполнения возвращается через pointer `value` и преобразуется в datatype, указанный `type_id.`. Этот datatype может отличаться от datatype значения заполнения в списке свойств, но библиотека HDF5 должна иметь возможность конвертировать между ними datatype.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_fill_value`](../../docs/core_catalog/bindings/document.lm2#L51414):**
+  **Форма вызова [`H5Pget_fill_value`](../../docs/core_catalog/bindings/document.lm2#L52130):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_fill_value(input_plist_id input_type_id input_value)
@@ -3344,19 +3345,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:3280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3280)
 
-  Источник: [H5Ppublic.h:6173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6173) · [Адаптер LMX: document.lm2:51400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51400) · [H5Ppublic.h:6209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6209) · [Адаптер LMX: document.lm2:51400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51400)
+  Источник: [H5Ppublic.h:6173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6173) · [Адаптер LMX: document.lm2:52117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52117) · [H5Ppublic.h:6209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6209) · [Адаптер LMX: document.lm2:52117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52117)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_02de394fb483fee3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_filter1`](../../docs/core_catalog/bindings/document.lm2#L56536)
+- [`document\hdf5\H5Pget_filter1`](../../docs/core_catalog/bindings/document.lm2#L57174)
 
   H5Pget_filter1() возвращает информацию о фильтре, заданном его номером фильтра, в конвейере фильтров, указанном списком свойств, с которым он связан.
 
   **Результат:** Возвращает идентификатор фильтра в случае успеха;  В противном случае возвращает отрицательное значение. См.: #H5Z_filter_t.
 
-  **Форма вызова [`H5Pget_filter1`](../../docs/core_catalog/bindings/document.lm2#L56536):**
+  **Форма вызова [`H5Pget_filter1`](../../docs/core_catalog/bindings/document.lm2#L57174):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_filter1(input_plist_id input_filter input_flags input_cd_nelmts input_cd_values input_namelen input_name)
@@ -3388,13 +3389,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:1643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-1643)
 
-  Источник: [H5Ppublic.h:10420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10420) · [Адаптер LMX: document.lm2:56515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56515) · [H5Ppublic.h:10475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10475) · [Адаптер LMX: document.lm2:56515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56515)
+  Источник: [H5Ppublic.h:10420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10420) · [Адаптер LMX: document.lm2:57153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-57153) · [H5Ppublic.h:10475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10475) · [Адаптер LMX: document.lm2:57153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-57153)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4fc4faf838eab19e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_filter2`](../../docs/core_catalog/bindings/document.lm2#L56510)
+- [`document\hdf5\H5Pget_filter2`](../../docs/core_catalog/bindings/document.lm2#L57148)
 
   H5Pget_filter2() возвращает информацию о фильтре, указанном его номером фильтра, в конвейере фильтров, указанном в списке свойств, с которым он связан.
 
@@ -3406,7 +3407,7 @@ Property list настраивает создание, доступ и пере�
   - #H5Z_FILTER_NBIT Фильтр сжатия данных, использующий N-битный алгоритм.
   - #H5Z_FILTER_SCALEOFFSET Фильтр сжатия данных, использующий алгоритм offset масштаба.
 
-  **Форма вызова [`H5Pget_filter2`](../../docs/core_catalog/bindings/document.lm2#L56510):**
+  **Форма вызова [`H5Pget_filter2`](../../docs/core_catalog/bindings/document.lm2#L57148):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_filter2(input_plist_id input_idx input_flags input_cd_nelmts input_cd_values input_namelen input_name input_filter_config)
@@ -3435,19 +3436,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-748)
 
-  Источник: [H5Ppublic.h:2075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2075) · [Адаптер LMX: document.lm2:56483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56483) · [H5Ppublic.h:2136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2136) · [Адаптер LMX: document.lm2:56483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56483)
+  Источник: [H5Ppublic.h:2075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2075) · [Адаптер LMX: document.lm2:57121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-57121) · [H5Ppublic.h:2136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2136) · [Адаптер LMX: document.lm2:57121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-57121)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_db838ca24061b40b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_filter_by_id1`](../../docs/core_catalog/bindings/document.lm2#L46917)
+- [`document\hdf5\H5Pget_filter_by_id1`](../../docs/core_catalog/bindings/document.lm2#L47746)
 
   H5Pget_filter_by_id1() возвращает информацию о фильтре, указанную в `id`, идентификаторе фильтра.
 
   **Результат:** Возвращает неотрицательное значение в случае успеха;  В противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Pget_filter_by_id1`](../../docs/core_catalog/bindings/document.lm2#L46917):**
+  **Форма вызова [`H5Pget_filter_by_id1`](../../docs/core_catalog/bindings/document.lm2#L47746):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_filter_by_id1(input_plist_id input_id input_flags input_cd_nelmts input_cd_values input_namelen input_name)
@@ -3478,19 +3479,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:1720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-1720)
 
-  Источник: [H5Ppublic.h:10478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10478) · [Адаптер LMX: document.lm2:46898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46898) · [H5Ppublic.h:10532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10532) · [Адаптер LMX: document.lm2:46898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46898)
+  Источник: [H5Ppublic.h:10478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10478) · [Адаптер LMX: document.lm2:47727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47727) · [H5Ppublic.h:10532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10532) · [Адаптер LMX: document.lm2:47727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47727)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_294fa83d295d95bf).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_filter_by_id2`](../../docs/core_catalog/bindings/document.lm2#L46893)
+- [`document\hdf5\H5Pget_filter_by_id2`](../../docs/core_catalog/bindings/document.lm2#L47722)
 
   H5Pget_filter_by_id2() возвращает информацию о фильтре, указанном в `filter_id`, идентификаторе фильтра.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_filter_by_id2`](../../docs/core_catalog/bindings/document.lm2#L46893):**
+  **Форма вызова [`H5Pget_filter_by_id2`](../../docs/core_catalog/bindings/document.lm2#L47722):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_filter_by_id2(input_plist_id input_filter_id input_flags input_cd_nelmts input_cd_values input_namelen input_name input_filter_config)
@@ -3519,13 +3520,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-873)
 
-  Источник: [H5Ppublic.h:2139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2139) · [Адаптер LMX: document.lm2:46872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46872) · [H5Ppublic.h:2194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2194) · [Адаптер LMX: document.lm2:46872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46872)
+  Источник: [H5Ppublic.h:2139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2139) · [Адаптер LMX: document.lm2:47701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47701) · [H5Ppublic.h:2194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2194) · [Адаптер LMX: document.lm2:47701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47701)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a3607476dd3a0206).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_layout`](../../docs/core_catalog/bindings/document.lm2#L42568)
+- [`document\hdf5\H5Pget_layout`](../../docs/core_catalog/bindings/document.lm2#L43586)
 
   1.10.0 #H5D_VIRTUAL добавлен в этот выпуск.
 
@@ -3535,7 +3536,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pget_layout`](../../docs/core_catalog/bindings/document.lm2#L42568):**
+  **Форма вызова [`H5Pget_layout`](../../docs/core_catalog/bindings/document.lm2#L43586):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_layout(input_plist_id)
@@ -3555,13 +3556,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:1968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-1968)
 
-  Источник: [H5Pdcpl.c:1956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-1956) · [H5Ppublic.h:6210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6210) · [Адаптер LMX: document.lm2:42560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42560)
+  Источник: [H5Pdcpl.c:1956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-1956) · [H5Ppublic.h:6210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6210) · [Адаптер LMX: document.lm2:43578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43578)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_560f15d0e02a24bd).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_nfilters`](../../docs/core_catalog/bindings/document.lm2#L42684)
+- [`document\hdf5\H5Pget_nfilters`](../../docs/core_catalog/bindings/document.lm2#L43702)
 
   ------------------------------------------------------------------------- function: H5Pget_nfilters
 
@@ -3571,7 +3572,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pget_nfilters`](../../docs/core_catalog/bindings/document.lm2#L42684):**
+  **Форма вызова [`H5Pget_nfilters`](../../docs/core_catalog/bindings/document.lm2#L43702):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_nfilters(input_plist_id)
@@ -3586,19 +3587,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-703)
 
-  Источник: [H5Pocpl.c:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-685) · [H5Ppublic.h:2197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2197) · [Адаптер LMX: document.lm2:42668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42668)
+  Источник: [H5Pocpl.c:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-685) · [H5Ppublic.h:2197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2197) · [Адаптер LMX: document.lm2:43686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_79220331d46095d3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_virtual_count`](../../docs/core_catalog/bindings/document.lm2#L54604)
+- [`document\hdf5\H5Pget_virtual_count`](../../docs/core_catalog/bindings/document.lm2#L55284)
 
   H5Pget_virtual_count() получает количество сопоставлений для виртуального dataset, список свойств создания которого указан в `dcpl_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_virtual_count`](../../docs/core_catalog/bindings/document.lm2#L54604):**
+  **Форма вызова [`H5Pget_virtual_count`](../../docs/core_catalog/bindings/document.lm2#L55284):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_virtual_count(input_dcpl_id input_count)
@@ -3615,19 +3616,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2322)
 
-  Источник: [H5Ppublic.h:6245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6245) · [Адаптер LMX: document.lm2:54594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54594) · [H5Ppublic.h:6264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6264) · [Адаптер LMX: document.lm2:54594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54594)
+  Источник: [H5Ppublic.h:6245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6245) · [Адаптер LMX: document.lm2:55274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55274) · [H5Ppublic.h:6264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6264) · [Адаптер LMX: document.lm2:55274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55274)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9f1eb96f0da15501).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_virtual_dsetname`](../../docs/core_catalog/bindings/document.lm2#L55700)
+- [`document\hdf5\H5Pget_virtual_dsetname`](../../docs/core_catalog/bindings/document.lm2#L56358)
 
   H5Pget_virtual_dsetname() принимает список свойств создания dataset для виртуального dataset, `dcpl_id`, index сопоставления, index, размер имени dataset для исходного dataset, размер и извлекает имя исходного dataset, используемого при сопоставлении.
 
   **Результат:** Возвращает длину имени dataset в случае успеха; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Pget_virtual_dsetname`](../../docs/core_catalog/bindings/document.lm2#L55700):**
+  **Форма вызова [`H5Pget_virtual_dsetname`](../../docs/core_catalog/bindings/document.lm2#L56358):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_virtual_dsetname(input_dcpl_id input_index input_name input_size)
@@ -3648,19 +3649,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2573)
 
-  Источник: [H5Ppublic.h:6265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6265) · [Адаптер LMX: document.lm2:55683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55683) · [H5Ppublic.h:6300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6300) · [Адаптер LMX: document.lm2:55683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55683)
+  Источник: [H5Ppublic.h:6265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6265) · [Адаптер LMX: document.lm2:56341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56341) · [H5Ppublic.h:6300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6300) · [Адаптер LMX: document.lm2:56341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56341)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4fcce685634f382a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_virtual_filename`](../../docs/core_catalog/bindings/document.lm2#L55714)
+- [`document\hdf5\H5Pget_virtual_filename`](../../docs/core_catalog/bindings/document.lm2#L56372)
 
   H5Pget_virtual_filename() принимает список свойств создания dataset для виртуального dataset, `dcpl_id`, index сопоставления, index, размер имени файла для исходного dataset, размер и извлекает имя файла для исходного dataset, используемого при сопоставлении.
 
   **Результат:** Возвращает длину имени файла в случае успеха; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Pget_virtual_filename`](../../docs/core_catalog/bindings/document.lm2#L55714):**
+  **Форма вызова [`H5Pget_virtual_filename`](../../docs/core_catalog/bindings/document.lm2#L56372):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_virtual_filename(input_dcpl_id input_index input_name input_size)
@@ -3681,19 +3682,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2516)
 
-  Источник: [H5Ppublic.h:6301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6301) · [Адаптер LMX: document.lm2:55683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55683) · [H5Ppublic.h:6337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6337) · [Адаптер LMX: document.lm2:55683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55683)
+  Источник: [H5Ppublic.h:6301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6301) · [Адаптер LMX: document.lm2:56341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56341) · [H5Ppublic.h:6337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6337) · [Адаптер LMX: document.lm2:56341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56341)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_dbd4476ee1273b55).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_virtual_prefix`](../../docs/core_catalog/bindings/document.lm2#L53478)
+- [`document\hdf5\H5Pget_virtual_prefix`](../../docs/core_catalog/bindings/document.lm2#L54168)
 
   H5Pget_virtual_prefix() извлекает префикс, примененный к пути всех пройденных исходных файлов VDS.
 
   **Результат:** В случае успеха возвращает неотрицательное значение, указывающее размер префикса в byte без терминатора NULL; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Pget_virtual_prefix`](../../docs/core_catalog/bindings/document.lm2#L53478):**
+  **Форма вызова [`H5Pget_virtual_prefix`](../../docs/core_catalog/bindings/document.lm2#L54168):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_virtual_prefix(input_dapl_id input_prefix input_size)
@@ -3714,19 +3715,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1522)
 
-  Источник: [H5Ppublic.h:7415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7415) · [Адаптер LMX: document.lm2:53453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53453) · [H5Ppublic.h:7448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7448) · [Адаптер LMX: document.lm2:53453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53453)
+  Источник: [H5Ppublic.h:7415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7415) · [Адаптер LMX: document.lm2:54143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54143) · [H5Ppublic.h:7448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7448) · [Адаптер LMX: document.lm2:54143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54143)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2226dcec307636c1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_virtual_printf_gap`](../../docs/core_catalog/bindings/document.lm2#L53943)
+- [`document\hdf5\H5Pget_virtual_printf_gap`](../../docs/core_catalog/bindings/document.lm2#L54628)
 
   H5Pget_virtual_printf_gap() возвращает максимальное количество отсутствующих файлов и/или dataset в стиле printf для определения размера неограниченного виртуального dataset `gap_size` с использованием списка свойств доступа для виртуального dataset `dapl_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_virtual_printf_gap`](../../docs/core_catalog/bindings/document.lm2#L53943):**
+  **Форма вызова [`H5Pget_virtual_printf_gap`](../../docs/core_catalog/bindings/document.lm2#L54628):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_virtual_printf_gap(input_dapl_id input_gap_size)
@@ -3743,13 +3744,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1255)
 
-  Источник: [H5Ppublic.h:7449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7449) · [Адаптер LMX: document.lm2:53931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53931) · [H5Ppublic.h:7474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7474) · [Адаптер LMX: document.lm2:53931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53931)
+  Источник: [H5Ppublic.h:7449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7449) · [Адаптер LMX: document.lm2:54616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54616) · [H5Ppublic.h:7474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7474) · [Адаптер LMX: document.lm2:54616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54616)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8840ee1a0ac095c1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_virtual_spatial_tree`](../../docs/core_catalog/bindings/document.lm2#L54231)
+- [`document\hdf5\H5Pget_virtual_spatial_tree`](../../docs/core_catalog/bindings/document.lm2#L54914)
 
   H5Pget_virtual_spatial_tree() извлекает настройку flag <i>use пространственного дерева</i> для списка свойств создания dataset `dcpl_id.`. Этот параметр определяет, будет ли dataset, созданный с помощью списка свойств создания dataset `dcpl_id`, строить пространственное дерево и использовать его в попытке оптимизировать определенные операции. Значение параметра возвращается в виде boolean pointer use_tree.
 
@@ -3760,7 +3761,7 @@ Property list настраивает создание, доступ и пере�
 
   -----------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pget_virtual_spatial_tree`](../../docs/core_catalog/bindings/document.lm2#L54231):**
+  **Форма вызова [`H5Pget_virtual_spatial_tree`](../../docs/core_catalog/bindings/document.lm2#L54914):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_virtual_spatial_tree(input_dcpl_id input_use_tree)
@@ -3792,13 +3793,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1584)
 
-  Источник: [H5Pdapl.c:1559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1559) · [H5Ppublic.h:6039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6039) · [Адаптер LMX: document.lm2:54218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54218)
+  Источник: [H5Pdapl.c:1559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1559) · [H5Ppublic.h:6039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6039) · [Адаптер LMX: document.lm2:54901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54901)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4832d7e065e065f8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_virtual_srcspace`](../../docs/core_catalog/bindings/document.lm2#L55365)
+- [`document\hdf5\H5Pget_virtual_srcspace`](../../docs/core_catalog/bindings/document.lm2#L56024)
 
   H5Pget_virtual_srcspace() принимает список свойств создания dataset для виртуального dataset `dcpl_id` и index сопоставления `index` и возвращает идентификатор dataspace для выбора в исходном dataset, используемом при сопоставлении.
 
@@ -3808,7 +3809,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pget_virtual_srcspace`](../../docs/core_catalog/bindings/document.lm2#L55365):**
+  **Форма вызова [`H5Pget_virtual_srcspace`](../../docs/core_catalog/bindings/document.lm2#L56024):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_virtual_srcspace(input_dcpl_id input_index)
@@ -3830,19 +3831,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2416)
 
-  Источник: [H5Pdcpl.c:2402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2402) · [H5Ppublic.h:6338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6338) · [Адаптер LMX: document.lm2:55352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55352)
+  Источник: [H5Pdcpl.c:2402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2402) · [H5Ppublic.h:6338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6338) · [Адаптер LMX: document.lm2:56011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56011)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d4b4032130a1b330).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_virtual_view`](../../docs/core_catalog/bindings/document.lm2#L52638)
+- [`document\hdf5\H5Pget_virtual_view`](../../docs/core_catalog/bindings/document.lm2#L53330)
 
   dapl_id
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_virtual_view`](../../docs/core_catalog/bindings/document.lm2#L52638):**
+  **Форма вызова [`H5Pget_virtual_view`](../../docs/core_catalog/bindings/document.lm2#L53330):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_virtual_view(input_dapl_id input_view)
@@ -3862,13 +3863,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1114)
 
-  Источник: [H5Ppublic.h:7475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7475) · [Адаптер LMX: document.lm2:52629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52629) · [H5Ppublic.h:7495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7495) · [Адаптер LMX: document.lm2:52629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52629)
+  Источник: [H5Ppublic.h:7475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7475) · [Адаптер LMX: document.lm2:53321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53321) · [H5Ppublic.h:7495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7495) · [Адаптер LMX: document.lm2:53321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53321)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8dd681922ce78915).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_virtual_vspace`](../../docs/core_catalog/bindings/document.lm2#L55377)
+- [`document\hdf5\H5Pget_virtual_vspace`](../../docs/core_catalog/bindings/document.lm2#L56036)
 
   H5Pget_virtual_vspace() принимает список свойств создания dataset для виртуального dataset `dcpl_id` и index сопоставления `index` и возвращает идентификатор dataspace для выбора в виртуальном dataset, используемом при сопоставлении.
 
@@ -3878,7 +3879,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pget_virtual_vspace`](../../docs/core_catalog/bindings/document.lm2#L55377):**
+  **Форма вызова [`H5Pget_virtual_vspace`](../../docs/core_catalog/bindings/document.lm2#L56036):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_virtual_vspace(input_dcpl_id input_index)
@@ -3900,19 +3901,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2363)
 
-  Источник: [H5Pdcpl.c:2349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2349) · [H5Ppublic.h:6363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6363) · [Адаптер LMX: document.lm2:55352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55352)
+  Источник: [H5Pdcpl.c:2349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2349) · [H5Ppublic.h:6363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6363) · [Адаптер LMX: document.lm2:56011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56011)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_96e268233d36a46a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pmodify_filter`](../../docs/core_catalog/bindings/document.lm2#L46938)
+- [`document\hdf5\H5Pmodify_filter`](../../docs/core_catalog/bindings/document.lm2#L47767)
 
   H5Pmodify_filter() изменяет указанный `filter` в конвейере фильтра. `plist_id` должен быть списком свойств создания dataset или группы.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pmodify_filter`](../../docs/core_catalog/bindings/document.lm2#L46938):**
+  **Форма вызова [`H5Pmodify_filter`](../../docs/core_catalog/bindings/document.lm2#L47767):**
 
   ```lm2
   document\hdf5\hdf5\H5Pmodify_filter(input_plist_id input_filter input_flags input_cd_nelmts input_cd_values)
@@ -3931,13 +3932,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-537)
 
-  Источник: [H5Ppublic.h:2254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2254) · [Адаптер LMX: document.lm2:46922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46922) · [H5Ppublic.h:2281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2281) · [Адаптер LMX: document.lm2:46922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46922)
+  Источник: [H5Ppublic.h:2254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2254) · [Адаптер LMX: document.lm2:47751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47751) · [H5Ppublic.h:2281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2281) · [Адаптер LMX: document.lm2:47751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47751)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1701c90f80f656d0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Premove_filter`](../../docs/core_catalog/bindings/document.lm2#L46867)
+- [`document\hdf5\H5Premove_filter`](../../docs/core_catalog/bindings/document.lm2#L47696)
 
   H5Premove_filter() удаляет указанный `filter` из конвейера фильтра в списке свойств создания dataset или группы `plist_id.`.
 
@@ -3947,7 +3948,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Premove_filter`](../../docs/core_catalog/bindings/document.lm2#L46867):**
+  **Форма вызова [`H5Premove_filter`](../../docs/core_catalog/bindings/document.lm2#L47696):**
 
   ```lm2
   document\hdf5\hdf5\H5Premove_filter(input_plist_id input_filter)
@@ -4007,13 +4008,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-997)
 
-  Источник: [H5Pocpl.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-986) · [H5Ppublic.h:2283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2283) · [Адаптер LMX: document.lm2:46856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46856)
+  Источник: [H5Pocpl.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-986) · [H5Ppublic.h:2283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2283) · [Адаптер LMX: document.lm2:47685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47685)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_dfc9f9ddf8bb5cab).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_alloc_time`](../../docs/core_catalog/bindings/document.lm2#L45874)
+- [`document\hdf5\H5Pset_alloc_time`](../../docs/core_catalog/bindings/document.lm2#L46713)
 
   H5Pset_alloc_time() устанавливает время выделения места для хранения необработанных данных dataset. Это свойство задается в списке свойств создания dataset `plist_id.`. Время указывается в `alloc_time` с одним из следующих значений:
 
@@ -4023,7 +4024,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_alloc_time`](../../docs/core_catalog/bindings/document.lm2#L45874):**
+  **Форма вызова [`H5Pset_alloc_time`](../../docs/core_catalog/bindings/document.lm2#L46713):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_alloc_time(input_plist_id input_alloc_time)
@@ -4072,19 +4073,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:3417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3417)
 
-  Источник: [H5Pdcpl.c:3405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3405) · [H5Ppublic.h:6388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6388) · [Адаптер LMX: document.lm2:45862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45862)
+  Источник: [H5Pdcpl.c:3405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3405) · [H5Ppublic.h:6388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6388) · [Адаптер LMX: document.lm2:46701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46701)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ccefdad4d7b8937e).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_chunk`](../../docs/core_catalog/bindings/document.lm2#L52051)
+- [`document\hdf5\H5Pset_chunk`](../../docs/core_catalog/bindings/document.lm2#L52746)
 
   H5Pset_chunk() устанавливает размер фрагментов, используемых для хранения фрагментированного dataset макета. Эта function действительна только для списков свойств создания dataset.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pset_chunk`](../../docs/core_catalog/bindings/document.lm2#L52051):**
+  **Форма вызова [`H5Pset_chunk`](../../docs/core_catalog/bindings/document.lm2#L52746):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_chunk(input_plist_id input_ndims input_dim)
@@ -4116,13 +4117,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2006)
 
-  Источник: [H5Ppublic.h:6446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6446) · [Адаптер LMX: document.lm2:52039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52039) · [H5Ppublic.h:6495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6495) · [Адаптер LMX: document.lm2:52039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52039)
+  Источник: [H5Ppublic.h:6446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6446) · [Адаптер LMX: document.lm2:52734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52734) · [H5Ppublic.h:6495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6495) · [Адаптер LMX: document.lm2:52734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52734)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_445236f296ebe132).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L55790)
+- [`document\hdf5\H5Pset_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L56445)
 
   H5Pset_chunk_cache() устанавливает количество элементов, общее количество byte и значение политики вытеснения в cache фрагментов необработанных данных в списке свойств доступа к dataset. После вызова этой function значения, установленные в списке свойств, переопределят значения в списке свойств доступа к файлу.
 
@@ -4131,7 +4132,7 @@ Property list настраивает создание, доступ и пере�
   Неотрицательный в случае успеха/Отрицательный в случае неудачи
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L55790):**
+  **Форма вызова [`H5Pset_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L56445):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_chunk_cache(input_dapl_id input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
@@ -4174,13 +4175,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-771)
 
-  Источник: [H5Pdapl.c:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-746) · [H5Ppublic.h:7572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7572) · [Адаптер LMX: document.lm2:55758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55758)
+  Источник: [H5Pdapl.c:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-746) · [H5Ppublic.h:7572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7572) · [Адаптер LMX: document.lm2:56414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56414)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fc08e2e98a73a54c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_chunk_opts`](../../docs/core_catalog/bindings/document.lm2#L56185)
+- [`document\hdf5\H5Pset_chunk_opts`](../../docs/core_catalog/bindings/document.lm2#L56830)
 
   #H5D_CHUNK_DONT_FILTER_PARTIAL_CHUNKS Если этот параметр включен, фильтры не применяются к частям частичных ребер. Если этот параметр отключен, частичные фрагменты ребер фильтруются. Включение этой опции повысит производительность при добавлении к dataset и, при использовании фильтров сжатия, предотвратит перераспределение этих фрагментов. dataset, созданные с включенной этой опцией, будут недоступны в версиях библиотеки HDF5 до выпуска 1.10. По умолчанию: `Disabled` 0 (zero) Отключает опцию; частичные фрагменты ребер будут сжаты.
 
@@ -4190,7 +4191,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_chunk_opts`](../../docs/core_catalog/bindings/document.lm2#L56185):**
+  **Форма вызова [`H5Pset_chunk_opts`](../../docs/core_catalog/bindings/document.lm2#L56830):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_chunk_opts(input_plist_id input_opts)
@@ -4218,13 +4219,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2615)
 
-  Источник: [H5Pdcpl.c:2604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2604) · [H5Ppublic.h:6496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6496) · [Адаптер LMX: document.lm2:56172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56172)
+  Источник: [H5Pdcpl.c:2604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2604) · [H5Ppublic.h:6496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6496) · [Адаптер LMX: document.lm2:56817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56817)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_72049c3208f9d210).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_deflate`](../../docs/core_catalog/bindings/document.lm2#L56152)
+- [`document\hdf5\H5Pset_deflate`](../../docs/core_catalog/bindings/document.lm2#L56797)
 
   H5Pset_deflate() устанавливает method сжатия Deflate и уровень сжатия `level` для списка свойств создания dataset или группы, `plist_id.`.
 
@@ -4236,7 +4237,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_deflate`](../../docs/core_catalog/bindings/document.lm2#L56152):**
+  **Форма вызова [`H5Pset_deflate`](../../docs/core_catalog/bindings/document.lm2#L56797):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_deflate(input_plist_id input_level)
@@ -4290,13 +4291,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-1044)
 
-  Источник: [H5Pocpl.c:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-1028) · [H5Ppublic.h:2437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2437) · [Адаптер LMX: document.lm2:56141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56141)
+  Источник: [H5Pocpl.c:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-1028) · [H5Ppublic.h:2437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2437) · [Адаптер LMX: document.lm2:56786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56786)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bf5fd97f5dea898c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_external`](../../docs/core_catalog/bindings/document.lm2#L48331)
+- [`document\hdf5\H5Pset_external`](../../docs/core_catalog/bindings/document.lm2#L49158)
 
   Первый вызов H5Pset_external() устанавливает свойство внешнего storage в списке свойств, тем самым обозначая, что dataset будет храниться в одном или нескольких файлах, отличных от HDF5, внешних по отношению к файлу HDF5. Этот вызов также добавляет имя файла в качестве первого файла в списке внешних файлов. Последующие вызовы function добавляют указанный файл в качестве следующего файла в списке.
 
@@ -4306,7 +4307,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_external`](../../docs/core_catalog/bindings/document.lm2#L48331):**
+  **Форма вызова [`H5Pset_external`](../../docs/core_catalog/bindings/document.lm2#L49158):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_external(input_plist_id input_name input_offset input_size)
@@ -4342,13 +4343,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2718)
 
-  Источник: [H5Pdcpl.c:2697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2697) · [H5Ppublic.h:6594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6594) · [Адаптер LMX: document.lm2:48313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48313)
+  Источник: [H5Pdcpl.c:2697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2697) · [H5Ppublic.h:6594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6594) · [Адаптер LMX: document.lm2:49140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49140)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_069fa8b347fc57c1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fill_time`](../../docs/core_catalog/bindings/document.lm2#L45890)
+- [`document\hdf5\H5Pset_fill_time`](../../docs/core_catalog/bindings/document.lm2#L46729)
 
   H5Pset_fill_time() устанавливает время записи значений заполнения в dataset. Это свойство задается в списке свойств создания dataset `plist_id.`. Время указывается в `fill_time` с одним из следующих значений:
 
@@ -4358,7 +4359,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_fill_time`](../../docs/core_catalog/bindings/document.lm2#L45890):**
+  **Форма вызова [`H5Pset_fill_time`](../../docs/core_catalog/bindings/document.lm2#L46729):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fill_time(input_plist_id input_fill_time)
@@ -4396,13 +4397,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:3540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3540)
 
-  Источник: [H5Pdcpl.c:3529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3529) · [H5Ppublic.h:6645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6645) · [Адаптер LMX: document.lm2:45879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45879)
+  Источник: [H5Pdcpl.c:3529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3529) · [H5Ppublic.h:6645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6645) · [Адаптер LMX: document.lm2:46718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46718)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b4e3a64e27d555c1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fill_value`](../../docs/core_catalog/bindings/document.lm2#L51117)
+- [`document\hdf5\H5Pset_fill_value`](../../docs/core_catalog/bindings/document.lm2#L51856)
 
   H5Pset_fill_value() устанавливает значение заполнения для dataset в списке свойств создания dataset. `value` интерпретируется как datatype `type_id.`. Этот datatype может отличаться от datatype dataset, но библиотека HDF5 должна иметь возможность преобразовывать `value` в datatype dataset при создании dataset.
 
@@ -4412,7 +4413,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_fill_value`](../../docs/core_catalog/bindings/document.lm2#L51117):**
+  **Форма вызова [`H5Pset_fill_value`](../../docs/core_catalog/bindings/document.lm2#L51856):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fill_value(input_plist_id input_type_id input_value)
@@ -4445,19 +4446,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:3096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3096)
 
-  Источник: [H5Pdcpl.c:3081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3081) · [H5Ppublic.h:6687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6687) · [Адаптер LMX: document.lm2:51103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51103)
+  Источник: [H5Pdcpl.c:3081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3081) · [H5Ppublic.h:6687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6687) · [Адаптер LMX: document.lm2:51843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51843)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ec0ec699f864c6a6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_filter`](../../docs/core_catalog/bindings/document.lm2#L46950)
+- [`document\hdf5\H5Pset_filter`](../../docs/core_catalog/bindings/document.lm2#L47779)
 
   H5Pset_filter() добавляет указанный идентификатор `filter` и соответствующие свойства в конец конвейера выходного фильтра.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pset_filter`](../../docs/core_catalog/bindings/document.lm2#L46950):**
+  **Форма вызова [`H5Pset_filter`](../../docs/core_catalog/bindings/document.lm2#L47779):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_filter(input_plist_id input_filter input_flags input_cd_nelmts input_cd_values)
@@ -4620,13 +4621,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-595)
 
-  Источник: [H5Ppublic.h:2495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2495) · [Адаптер LMX: document.lm2:46922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46922) · [H5Ppublic.h:2761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2761) · [Адаптер LMX: document.lm2:46922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46922)
+  Источник: [H5Ppublic.h:2495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2495) · [Адаптер LMX: document.lm2:47751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47751) · [H5Ppublic.h:2761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2761) · [Адаптер LMX: document.lm2:47751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47751)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4ad62bb2b585eb8c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_filter_callback`](../../docs/core_catalog/bindings/document.lm2#L46851)
+- [`document\hdf5\H5Pset_filter_callback`](../../docs/core_catalog/bindings/document.lm2#L47680)
 
   H5Pset_filter_callback() устанавливает пользовательскую callback фильтра `func` в списке свойств передачи dataset `plist_id.`
 
@@ -4636,7 +4637,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_filter_callback`](../../docs/core_catalog/bindings/document.lm2#L46851):**
+  **Форма вызова [`H5Pset_filter_callback`](../../docs/core_catalog/bindings/document.lm2#L47680):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_filter_callback(input_plist_id input_func input_op_data)
@@ -4663,13 +4664,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1319)
 
-  Источник: [H5Pdxpl.c:1307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1307) · [H5Ppublic.h:8228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8228) · [Адаптер LMX: document.lm2:46838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46838)
+  Источник: [H5Pdxpl.c:1307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1307) · [H5Ppublic.h:8228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8228) · [Адаптер LMX: document.lm2:47667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47667)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ecb2af2043b683ee).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L42636)
+- [`document\hdf5\H5Pset_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L43654)
 
   1.8.5 function расширена для работы со списками свойств создания групп. 1.6.3 Ошибка в вычислении контрольной суммы в системах с прямым порядком байтов исправлена ​​в этом выпуске.
 
@@ -4677,7 +4678,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L42636):**
+  **Форма вызова [`H5Pset_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L43654):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fletcher32(input_plist_id)
@@ -4697,13 +4698,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:1087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-1087)
 
-  Источник: [H5Pocpl.c:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-1076) · [H5Ppublic.h:2763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2763) · [Адаптер LMX: document.lm2:42602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42602)
+  Источник: [H5Pocpl.c:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-1076) · [H5Ppublic.h:2763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2763) · [Адаптер LMX: document.lm2:43620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43620)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_34c4cf1ba8885dbb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_layout`](../../docs/core_catalog/bindings/document.lm2#L45906)
+- [`document\hdf5\H5Pset_layout`](../../docs/core_catalog/bindings/document.lm2#L46745)
 
   H5Pset_layout() устанавливает type storage, используемого для хранения необработанных данных для dataset. Эта function действительна только для списков свойств создания dataset.
 
@@ -4713,7 +4714,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_layout`](../../docs/core_catalog/bindings/document.lm2#L45906):**
+  **Форма вызова [`H5Pset_layout`](../../docs/core_catalog/bindings/document.lm2#L46745):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_layout(input_plist_id input_layout)
@@ -4742,13 +4743,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:1908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-1908)
 
-  Источник: [H5Pdcpl.c:1898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-1898) · [H5Ppublic.h:6773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6773) · [Адаптер LMX: document.lm2:45895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45895)
+  Источник: [H5Pdcpl.c:1898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-1898) · [H5Ppublic.h:6773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6773) · [Адаптер LMX: document.lm2:46734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46734)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7164b772c71a6eb9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_scaleoffset`](../../docs/core_catalog/bindings/document.lm2#L46833)
+- [`document\hdf5\H5Pset_scaleoffset`](../../docs/core_catalog/bindings/document.lm2#L47662)
 
   H5Pset_scaleoffset() устанавливает фильтр offset масштаба #H5Z_FILTER_SCALEOFFSET для dataset.
 
@@ -4760,7 +4761,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_scaleoffset`](../../docs/core_catalog/bindings/document.lm2#L46833):**
+  **Форма вызова [`H5Pset_scaleoffset`](../../docs/core_catalog/bindings/document.lm2#L47662):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_scaleoffset(input_plist_id input_scale_type input_scale_factor)
@@ -4843,13 +4844,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:3036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3036)
 
-  Источник: [H5Pdcpl.c:3010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3010) · [H5Ppublic.h:6902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6902) · [Адаптер LMX: document.lm2:46821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46821)
+  Источник: [H5Pdcpl.c:3010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3010) · [H5Ppublic.h:6902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6902) · [Адаптер LMX: document.lm2:47650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_695a1cda07a3356d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_shuffle`](../../docs/core_catalog/bindings/document.lm2#L42652)
+- [`document\hdf5\H5Pset_shuffle`](../../docs/core_catalog/bindings/document.lm2#L43670)
 
   ------------------------------------------------------------------------- function: H5Pset_shuffle
 
@@ -4857,7 +4858,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_shuffle`](../../docs/core_catalog/bindings/document.lm2#L42652):**
+  **Форма вызова [`H5Pset_shuffle`](../../docs/core_catalog/bindings/document.lm2#L43670):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_shuffle(input_plist_id)
@@ -4872,13 +4873,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2944)
 
-  Источник: [H5Pdcpl.c:2932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2932) · [H5Ppublic.h:6737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6737) · [Адаптер LMX: document.lm2:42602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42602)
+  Источник: [H5Pdcpl.c:2932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2932) · [H5Ppublic.h:6737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6737) · [Адаптер LMX: document.lm2:43620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43620)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ddd97151353fae5a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_szip`](../../docs/core_catalog/bindings/document.lm2#L56703)
+- [`document\hdf5\H5Pset_szip`](../../docs/core_catalog/bindings/document.lm2#L57335)
 
   ------------------------------------------------------------------------- function: H5Pset_szip
 
@@ -4886,7 +4887,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_szip`](../../docs/core_catalog/bindings/document.lm2#L56703):**
+  **Форма вызова [`H5Pset_szip`](../../docs/core_catalog/bindings/document.lm2#L57335):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_szip(input_plist_id input_options_mask input_pixels_per_block)
@@ -4901,13 +4902,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2879)
 
-  Источник: [H5Pdcpl.c:2865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2865) · [H5Ppublic.h:7168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7168) · [Адаптер LMX: document.lm2:56689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56689)
+  Источник: [H5Pdcpl.c:2865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2865) · [H5Ppublic.h:7168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7168) · [Адаптер LMX: document.lm2:57322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-57322)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_12f7bb9990a1241d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_virtual`](../../docs/core_catalog/bindings/document.lm2#L51024)
+- [`document\hdf5\H5Pset_virtual`](../../docs/core_catalog/bindings/document.lm2#L51769)
 
   src_file_name. dataset может еще не существовать. Имя dataset можно указать с помощью оператора `printf` в стиле C, как описано ниже. H5Pset_virtual() сопоставляет элементы виртуального dataset (VDS), описанного идентификатором виртуального dataspace `vspace_id`, с элементами исходного dataset, описанными идентификатором dataspace исходного dataset `src_space_id.`. Исходный dataset идентифицируется по имени файла, в котором он расположен, src_file_name, и имени dataset. `src_dset_name.`
 
@@ -4917,7 +4918,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_virtual`](../../docs/core_catalog/bindings/document.lm2#L51024):**
+  **Форма вызова [`H5Pset_virtual`](../../docs/core_catalog/bindings/document.lm2#L51769):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_virtual(input_dcpl_id input_vspace_id input_src_file_name input_src_dset_name input_src_space_id)
@@ -4989,13 +4990,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2111)
 
-  Источник: [H5Pdcpl.c:2093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2093) · [H5Ppublic.h:7170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7170) · [Адаптер LMX: document.lm2:51001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51001)
+  Источник: [H5Pdcpl.c:2093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2093) · [H5Ppublic.h:7170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7170) · [Адаптер LMX: document.lm2:51748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51748)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b85f80eea091d7bb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_virtual_prefix`](../../docs/core_catalog/bindings/document.lm2#L47247)
+- [`document\hdf5\H5Pset_virtual_prefix`](../../docs/core_catalog/bindings/document.lm2#L48076)
 
   H5Pset_virtual_prefix() устанавливает префикс, который будет применяться к пути любых пройденных исходных файлов VDS. Префикс добавляется к имени файла, хранящемуся в виртуальном файле VDS, заданном с помощью H5Pset_virtual().
 
@@ -5004,7 +5005,7 @@ Property list настраивает создание, доступ и пере�
   Неотрицательный в случае успеха/Отрицательный в случае неудачи
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_virtual_prefix`](../../docs/core_catalog/bindings/document.lm2#L47247):**
+  **Форма вызова [`H5Pset_virtual_prefix`](../../docs/core_catalog/bindings/document.lm2#L48076):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_virtual_prefix(input_dapl_id input_prefix)
@@ -5034,13 +5035,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1490)
 
-  Источник: [H5Pdapl.c:1471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1471) · [H5Ppublic.h:7760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7760) · [Адаптер LMX: document.lm2:47225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47225)
+  Источник: [H5Pdapl.c:1471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1471) · [H5Ppublic.h:7760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7760) · [Адаптер LMX: document.lm2:48054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48054)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7a3f67c135f8cb93).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_virtual_printf_gap`](../../docs/core_catalog/bindings/document.lm2#L51708)
+- [`document\hdf5\H5Pset_virtual_printf_gap`](../../docs/core_catalog/bindings/document.lm2#L52411)
 
   H5Pset_virtual_printf_gap() устанавливает список свойств доступа для виртуального dataset `dapl_id`, чтобы указать библиотеке прекратить поиск сопоставленных данных, хранящихся в файлах и/или dataset с именами в стиле printf, после того, как файлы и/или dataset gap_size не найдены. Найденные исходные файлы и dataset будут определять размер неограниченного виртуального dataset с помощью сопоставлений в стиле printf.
 
@@ -5049,7 +5050,7 @@ Property list настраивает создание, доступ и пере�
   Неотрицательный в случае успеха/Отрицательный в случае неудачи
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_virtual_printf_gap`](../../docs/core_catalog/bindings/document.lm2#L51708):**
+  **Форма вызова [`H5Pset_virtual_printf_gap`](../../docs/core_catalog/bindings/document.lm2#L52411):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_virtual_printf_gap(input_dapl_id input_gap_size)
@@ -5079,13 +5080,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1219)
 
-  Источник: [H5Pdapl.c:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1195) · [H5Ppublic.h:7786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7786) · [Адаптер LMX: document.lm2:51694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51694)
+  Источник: [H5Pdapl.c:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1195) · [H5Ppublic.h:7786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7786) · [Адаптер LMX: document.lm2:52397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52397)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_07974b37e92f6369).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_virtual_spatial_tree`](../../docs/core_catalog/bindings/document.lm2#L52173)
+- [`document\hdf5\H5Pset_virtual_spatial_tree`](../../docs/core_catalog/bindings/document.lm2#L52866)
 
   H5Pset_virtual_spatial_tree() устанавливает flag дерева использования для списка свойств создания dataset. `dcpl_id.` dataset, созданные с помощью списка свойств создания dataset `dcpl_id`, будут строить пространственное дерево и использовать его в попытке оптимизировать операции проверки пересечений при сопоставлениях, когда для `use_tree` установлено значение true.
 
@@ -5096,7 +5097,7 @@ Property list настраивает создание, доступ и пере�
 
   -----------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_virtual_spatial_tree`](../../docs/core_catalog/bindings/document.lm2#L52173):**
+  **Форма вызова [`H5Pset_virtual_spatial_tree`](../../docs/core_catalog/bindings/document.lm2#L52866):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_virtual_spatial_tree(input_dcpl_id input_use_tree)
@@ -5128,13 +5129,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1633)
 
-  Источник: [H5Pdapl.c:1608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1608) · [H5Ppublic.h:6563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6563) · [Адаптер LMX: document.lm2:52161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52161)
+  Источник: [H5Pdapl.c:1608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1608) · [H5Ppublic.h:6563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6563) · [Адаптер LMX: document.lm2:52854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52854)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_88c150cdd15b5f83).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_virtual_view`](../../docs/core_catalog/bindings/document.lm2#L45938)
+- [`document\hdf5\H5Pset_virtual_view`](../../docs/core_catalog/bindings/document.lm2#L46777)
 
   H5Pset_virtual_view() принимает список свойств доступа для виртуального dataset `dapl_id` и flag `view` и устанавливает представление VDS в соответствии со значением flag.
 
@@ -5143,7 +5144,7 @@ Property list настраивает создание, доступ и пере�
   Неотрицательный в случае успеха/Отрицательный в случае неудачи
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_virtual_view`](../../docs/core_catalog/bindings/document.lm2#L45938):**
+  **Форма вызова [`H5Pset_virtual_view`](../../docs/core_catalog/bindings/document.lm2#L46777):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_virtual_view(input_dapl_id input_view)
@@ -5171,7 +5172,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1079)
 
-  Источник: [H5Pdapl.c:1061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1061) · [H5Ppublic.h:7828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7828) · [Адаптер LMX: document.lm2:45927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45927)
+  Источник: [H5Pdapl.c:1061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1061) · [H5Ppublic.h:7828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7828) · [Адаптер LMX: document.lm2:46766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46766)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6865cd34bcebcca2).
 
@@ -5184,13 +5185,13 @@ Property list настраивает создание, доступ и пере�
 | `plist_id`, `fapl_id` | Property lists для создания, доступа и передачи данных. Передают список класса, который указан данным аргументом: например fapl — доступ к файлу, dxpl — передача dataset. |
 | `size`, `rdcc_nslots`, `rdcc_nbytes`, `rdcc_w0`, `threshold`, `alignment`, `tconv`, `bkg` | Ёмкость cache/буфера, число хеш-слотов и политика вытеснения; threshold/alignment задают выравнивание, tconv/bkg — рабочую память преобразования типов. |
 
-- [`document\hdf5\H5Pget_alignment`](../../docs/core_catalog/bindings/document.lm2#L54156)
+- [`document\hdf5\H5Pget_alignment`](../../docs/core_catalog/bindings/document.lm2#L54840)
 
   H5Pget_alignment() извлекает текущие настройки свойств alignment из списка свойств доступа к файлу. Пороговые pointer и/или pointer `alignment` могут быть null pointer (NULL).
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_alignment`](../../docs/core_catalog/bindings/document.lm2#L54156):**
+  **Форма вызова [`H5Pget_alignment`](../../docs/core_catalog/bindings/document.lm2#L54840):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_alignment(input_fapl_id input_threshold input_alignment)
@@ -5205,19 +5206,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:1117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1117)
 
-  Источник: [H5Ppublic.h:3390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3390) · [Адаптер LMX: document.lm2:54144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54144) · [H5Ppublic.h:3410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3410) · [Адаптер LMX: document.lm2:54144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54144)
+  Источник: [H5Ppublic.h:3390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3390) · [Адаптер LMX: document.lm2:54829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54829) · [H5Ppublic.h:3410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3410) · [Адаптер LMX: document.lm2:54829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54829)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8501c5765d22aec1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_all_coll_metadata_ops`](../../docs/core_catalog/bindings/document.lm2#L54367)
+- [`document\hdf5\H5Pget_all_coll_metadata_ops`](../../docs/core_catalog/bindings/document.lm2#L55050)
 
   H5Pget_all_coll_metadata_ops() извлекает настройку чтения коллективных метаданных из списка свойств доступа `plist_id` в `is_collective.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_all_coll_metadata_ops`](../../docs/core_catalog/bindings/document.lm2#L54367):**
+  **Форма вызова [`H5Pget_all_coll_metadata_ops`](../../docs/core_catalog/bindings/document.lm2#L55050):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_all_coll_metadata_ops(input_plist_id input_is_collective)
@@ -5234,19 +5235,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:5210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5210)
 
-  Источник: [H5Ppublic.h:5589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5589) · [Адаптер LMX: document.lm2:54356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54356) · [H5Ppublic.h:5608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5608) · [Адаптер LMX: document.lm2:54356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54356)
+  Источник: [H5Ppublic.h:5589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5589) · [Адаптер LMX: document.lm2:55039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55039) · [H5Ppublic.h:5608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5608) · [Адаптер LMX: document.lm2:55039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55039)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5abb73e13b9bb8e2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_buffer`](../../docs/core_catalog/bindings/document.lm2#L54545)
+- [`document\hdf5\H5Pget_buffer`](../../docs/core_catalog/bindings/document.lm2#L55225)
 
   H5Pget_buffer() считывает значения, ранее установленные с помощью H5Pset_buffer().
 
   **Результат:** Возвращает размер buffer в byte в случае успеха; в противном случае 0 в случае сбоя.
 
-  **Форма вызова [`H5Pget_buffer`](../../docs/core_catalog/bindings/document.lm2#L54545):**
+  **Форма вызова [`H5Pget_buffer`](../../docs/core_catalog/bindings/document.lm2#L55225):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_buffer(input_plist_id input_tconv input_bkg)
@@ -5264,19 +5265,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1138)
 
-  Источник: [H5Ppublic.h:7888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7888) · [Адаптер LMX: document.lm2:54534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54534) · [H5Ppublic.h:7910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7910) · [Адаптер LMX: document.lm2:54534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54534)
+  Источник: [H5Ppublic.h:7888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7888) · [Адаптер LMX: document.lm2:55215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55215) · [H5Ppublic.h:7910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7910) · [Адаптер LMX: document.lm2:55215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55215)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e693514357af6e12).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_cache`](../../docs/core_catalog/bindings/document.lm2#L54197)
+- [`document\hdf5\H5Pget_cache`](../../docs/core_catalog/bindings/document.lm2#L54880)
 
   H5Pget_cache() извлекает максимально возможное количество элементов в cache фрагментов необработанных данных, максимально возможное количество byte в cache фрагментов необработанных данных и значение политики вытеснения.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_cache`](../../docs/core_catalog/bindings/document.lm2#L54197):**
+  **Форма вызова [`H5Pget_cache`](../../docs/core_catalog/bindings/document.lm2#L54880):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_cache(input_plist_id input_mdc_nelmts input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
@@ -5299,19 +5300,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2199)
 
-  Источник: [H5Ppublic.h:3411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3411) · [Адаптер LMX: document.lm2:54181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54181) · [H5Ppublic.h:3445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3445) · [Адаптер LMX: document.lm2:54181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54181)
+  Источник: [H5Ppublic.h:3411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3411) · [Адаптер LMX: document.lm2:54865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54865) · [H5Ppublic.h:3445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3445) · [Адаптер LMX: document.lm2:54865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54865)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9e46fe4a7350f973).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_coll_metadata_write`](../../docs/core_catalog/bindings/document.lm2#L54377)
+- [`document\hdf5\H5Pget_coll_metadata_write`](../../docs/core_catalog/bindings/document.lm2#L55060)
 
   {Режим по умолчанию:} Независимый (\TText{0}) H5Pget_coll_metadata_write() извлекает настройки записи коллективных метаданных из свойства доступа к файлу в `is_collective.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_coll_metadata_write`](../../docs/core_catalog/bindings/document.lm2#L54377):**
+  **Форма вызова [`H5Pget_coll_metadata_write`](../../docs/core_catalog/bindings/document.lm2#L55060):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_coll_metadata_write(input_plist_id input_is_collective)
@@ -5328,19 +5329,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:5732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5732)
 
-  Источник: [H5Ppublic.h:5638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5638) · [Адаптер LMX: document.lm2:54356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54356) · [H5Ppublic.h:5656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5656) · [Адаптер LMX: document.lm2:54356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54356)
+  Источник: [H5Ppublic.h:5638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5638) · [Адаптер LMX: document.lm2:55039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55039) · [H5Ppublic.h:5656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5656) · [Адаптер LMX: document.lm2:55039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55039)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b1098cf0f63cb096).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_elink_file_cache_size`](../../docs/core_catalog/bindings/document.lm2#L55039)
+- [`document\hdf5\H5Pget_elink_file_cache_size`](../../docs/core_catalog/bindings/document.lm2#L55706)
 
   H5Pget_elink_file_cache_size() извлекает количество файлов, которые могут оставаться открытыми в cache открытых файлов по внешней ссылке.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_elink_file_cache_size`](../../docs/core_catalog/bindings/document.lm2#L55039):**
+  **Форма вызова [`H5Pget_elink_file_cache_size`](../../docs/core_catalog/bindings/document.lm2#L55706):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_elink_file_cache_size(input_plist_id input_efc_size)
@@ -5355,19 +5356,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2958)
 
-  Источник: [H5Ppublic.h:3584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3584) · [Адаптер LMX: document.lm2:55029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55029) · [H5Ppublic.h:3600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3600) · [Адаптер LMX: document.lm2:55029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55029)
+  Источник: [H5Ppublic.h:3584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3584) · [Адаптер LMX: document.lm2:55696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55696) · [H5Ppublic.h:3600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3600) · [Адаптер LMX: document.lm2:55696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55696)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f7a2c0659df534fa).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_file_space_page_size`](../../docs/core_catalog/bindings/document.lm2#L54038)
+- [`document\hdf5\H5Pget_file_space_page_size`](../../docs/core_catalog/bindings/document.lm2#L54723)
 
   H5Pget_file_space_page_size() извлекает размер страницы файлового пространства для постраничного агрегирования в parameter `fsp_size.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_file_space_page_size`](../../docs/core_catalog/bindings/document.lm2#L54038):**
+  **Форма вызова [`H5Pget_file_space_page_size`](../../docs/core_catalog/bindings/document.lm2#L54723):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_file_space_page_size(input_plist_id input_fsp_size)
@@ -5384,19 +5385,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:1414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1414)
 
-  Источник: [H5Ppublic.h:2837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2837) · [Адаптер LMX: document.lm2:54028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54028) · [H5Ppublic.h:2857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2857) · [Адаптер LMX: document.lm2:54028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54028)
+  Источник: [H5Ppublic.h:2837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2837) · [Адаптер LMX: document.lm2:54713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54713) · [H5Ppublic.h:2857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2857) · [Адаптер LMX: document.lm2:54713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54713)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_00d293aa7993d048).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L53988)
+- [`document\hdf5\H5Pget_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L54673)
 
   Возвращает текущий минимальный размер (в byte) новых выделенных блоков метаданных. Этот параметр извлекается из списка свойств доступа к файлам `fapl_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L53988):**
+  **Форма вызова [`H5Pget_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L54673):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_meta_block_size(input_fapl_id input_size)
@@ -5413,19 +5414,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2578)
 
-  Источник: [H5Ppublic.h:3933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3933) · [Адаптер LMX: document.lm2:53978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53978) · [H5Ppublic.h:3952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3952) · [Адаптер LMX: document.lm2:53978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53978)
+  Источник: [H5Ppublic.h:3933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3933) · [Адаптер LMX: document.lm2:54663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54663) · [H5Ppublic.h:3952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3952) · [Адаптер LMX: document.lm2:54663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54663)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f46374cc55dcbad5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_metadata_read_attempts`](../../docs/core_catalog/bindings/document.lm2#L54973)
+- [`document\hdf5\H5Pget_metadata_read_attempts`](../../docs/core_catalog/bindings/document.lm2#L55640)
 
   H5Pget_metadata_read_attempts() извлекает количество попыток чтения, заданное в списке свойств доступа к файлу `plist_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_metadata_read_attempts`](../../docs/core_catalog/bindings/document.lm2#L54973):**
+  **Форма вызова [`H5Pget_metadata_read_attempts`](../../docs/core_catalog/bindings/document.lm2#L55640):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_metadata_read_attempts(input_plist_id input_attempts)
@@ -5480,19 +5481,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:4512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4512)
 
-  Источник: [H5Ppublic.h:3953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3953) · [Адаптер LMX: document.lm2:54963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54963) · [H5Ppublic.h:4034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4034) · [Адаптер LMX: document.lm2:54963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54963)
+  Источник: [H5Ppublic.h:3953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3953) · [Адаптер LMX: document.lm2:55630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55630) · [H5Ppublic.h:4034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4034) · [Адаптер LMX: document.lm2:55630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55630)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_76c0fb75168c905c).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_page_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L54897)
+- [`document\hdf5\H5Pget_page_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L55564)
 
   H5Pget_page_buffer_size() извлекает `buf_size`, максимальный размер страничного buffer в byte, `min_meta_perc`, минимальный процент метаданных и `min_raw_perc`, минимальный процент необработанных данных.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_page_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L54897):**
+  **Форма вызова [`H5Pget_page_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L55564):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_page_buffer_size(input_plist_id input_buf_size input_min_meta_perc input_min_raw_perc)
@@ -5507,19 +5508,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:5811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5811)
 
-  Источник: [H5Ppublic.h:4098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4098) · [Адаптер LMX: document.lm2:54881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54881) · [H5Ppublic.h:4123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4123) · [Адаптер LMX: document.lm2:54881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54881)
+  Источник: [H5Ppublic.h:4098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4098) · [Адаптер LMX: document.lm2:55549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55549) · [H5Ppublic.h:4123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4123) · [Адаптер LMX: document.lm2:55549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55549)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_382cd67fd9d28192).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_sieve_buf_size`](../../docs/core_catalog/bindings/document.lm2#L54652)
+- [`document\hdf5\H5Pget_sieve_buf_size`](../../docs/core_catalog/bindings/document.lm2#L55332)
 
   H5Pget_sieve_buf_size() извлекает размер, текущий максимальный размер сеточного buffer данных.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_sieve_buf_size`](../../docs/core_catalog/bindings/document.lm2#L54652):**
+  **Форма вызова [`H5Pget_sieve_buf_size`](../../docs/core_catalog/bindings/document.lm2#L55332):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_sieve_buf_size(input_fapl_id input_size)
@@ -5538,13 +5539,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2649)
 
-  Источник: [H5Ppublic.h:4125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4125) · [Адаптер LMX: document.lm2:54634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54634) · [H5Ppublic.h:4145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4145) · [Адаптер LMX: document.lm2:54634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54634)
+  Источник: [H5Ppublic.h:4125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4125) · [Адаптер LMX: document.lm2:55314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55314) · [H5Ppublic.h:4145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4145) · [Адаптер LMX: document.lm2:55314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55314)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a308f143458dd077).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_alignment`](../../docs/core_catalog/bindings/document.lm2#L51953)
+- [`document\hdf5\H5Pset_alignment`](../../docs/core_catalog/bindings/document.lm2#L52650)
 
   H5Pset_alignment() устанавливает свойства alignment списка свойств доступа к файлу, так что любой файловый object, размер которого больше или равен `threshold` byte, будет выровнен по address, кратному `alignment.`. address относятся к концу пользовательского блока; alignment рассчитывается путем вычитания размера пользовательского блока из абсолютного address файла, а затем корректировки address, кратного `alignment.`.
 
@@ -5554,7 +5555,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_alignment`](../../docs/core_catalog/bindings/document.lm2#L51953):**
+  **Форма вызова [`H5Pset_alignment`](../../docs/core_catalog/bindings/document.lm2#L52650):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_alignment(input_fapl_id input_threshold input_alignment)
@@ -5582,13 +5583,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1080)
 
-  Источник: [H5Pfapl.c:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1058) · [H5Ppublic.h:4201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4201) · [Адаптер LMX: document.lm2:51937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51937)
+  Источник: [H5Pfapl.c:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1058) · [H5Ppublic.h:4201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4201) · [Адаптер LMX: document.lm2:52635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52635)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fcd005d9a9f3ec4f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_all_coll_metadata_ops`](../../docs/core_catalog/bindings/document.lm2#L52271)
+- [`document\hdf5\H5Pset_all_coll_metadata_ops`](../../docs/core_catalog/bindings/document.lm2#L52964)
 
   H5Pset_all_coll_metadata_ops() устанавливает режим ввода-вывода метаданных для операций чтения в списке свойств доступа `plist_id.`
 
@@ -5598,7 +5599,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_all_coll_metadata_ops`](../../docs/core_catalog/bindings/document.lm2#L52271):**
+  **Форма вызова [`H5Pset_all_coll_metadata_ops`](../../docs/core_catalog/bindings/document.lm2#L52964):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_all_coll_metadata_ops(input_plist_id input_is_collective)
@@ -5642,13 +5643,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:5162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5162)
 
-  Источник: [H5Pfapl.c:5144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5144) · [H5Ppublic.h:5520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5520) · [Адаптер LMX: document.lm2:52259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52259)
+  Источник: [H5Pfapl.c:5144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5144) · [H5Ppublic.h:5520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5520) · [Адаптер LMX: document.lm2:52952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52952)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0049f74eb042f499).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_buffer`](../../docs/core_catalog/bindings/document.lm2#L55633)
+- [`document\hdf5\H5Pset_buffer`](../../docs/core_catalog/bindings/document.lm2#L56291)
 
   Учитывая список свойств передачи dataset, H5Pset_buffer() устанавливает максимальный размер для buffer преобразования type и фонового buffer и дополнительно предоставляет pointer на buffer, выделенные приложением. Если размер buffer меньше, чем весь объем данных, передаваемых между приложением и файлом, и требуется buffer преобразования type или фоновый buffer, то будет использоваться полосовой анализ.
 
@@ -5658,7 +5659,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_buffer`](../../docs/core_catalog/bindings/document.lm2#L55633):**
+  **Форма вызова [`H5Pset_buffer`](../../docs/core_catalog/bindings/document.lm2#L56291):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_buffer(input_plist_id input_size input_tconv input_bkg)
@@ -5690,19 +5691,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1099)
 
-  Источник: [H5Pdxpl.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1080) · [H5Ppublic.h:8104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8104) · [Адаптер LMX: document.lm2:55616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55616)
+  Источник: [H5Pdxpl.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1080) · [H5Ppublic.h:8104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8104) · [Адаптер LMX: document.lm2:56275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56275)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7ef6e5ada1485523).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_cache`](../../docs/core_catalog/bindings/document.lm2#L52139)
+- [`document\hdf5\H5Pset_cache`](../../docs/core_catalog/bindings/document.lm2#L52832)
 
   H5Pset_cache() устанавливает количество элементов, общее количество byte и значение политики вытеснения для всех dataset в файле в списке свойств доступа к файлу.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pset_cache`](../../docs/core_catalog/bindings/document.lm2#L52139):**
+  **Форма вызова [`H5Pset_cache`](../../docs/core_catalog/bindings/document.lm2#L52832):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_cache(input_plist_id input_mdc_nelmts input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
@@ -5735,13 +5736,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2156)
 
-  Источник: [H5Ppublic.h:4238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4238) · [Адаптер LMX: document.lm2:52110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52110) · [H5Ppublic.h:4329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4329) · [Адаптер LMX: document.lm2:52110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52110)
+  Источник: [H5Ppublic.h:4238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4238) · [Адаптер LMX: document.lm2:52804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52804) · [H5Ppublic.h:4329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4329) · [Адаптер LMX: document.lm2:52804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52804)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f50acf84cfb5fa73).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_coll_metadata_write`](../../docs/core_catalog/bindings/document.lm2#L52282)
+- [`document\hdf5\H5Pset_coll_metadata_write`](../../docs/core_catalog/bindings/document.lm2#L52975)
 
   {Режим по умолчанию:} Независимый (\TText{0}) H5Pset_coll_metadata_write() сообщает библиотеке HDF5, следует ли выполнять запись метаданных коллективно (1) или независимо (0).
 
@@ -5751,7 +5752,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_coll_metadata_write`](../../docs/core_catalog/bindings/document.lm2#L52282):**
+  **Форма вызова [`H5Pset_coll_metadata_write`](../../docs/core_catalog/bindings/document.lm2#L52975):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_coll_metadata_write(input_plist_id input_is_collective)
@@ -5777,13 +5778,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:5257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5257)
 
-  Источник: [H5Pfapl.c:5246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5246) · [H5Ppublic.h:5609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5609) · [Адаптер LMX: document.lm2:52259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52259)
+  Источник: [H5Pfapl.c:5246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5246) · [H5Ppublic.h:5609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5609) · [Адаптер LMX: document.lm2:52952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52952)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_56270e849418b325).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_elink_file_cache_size`](../../docs/core_catalog/bindings/document.lm2#L56122)
+- [`document\hdf5\H5Pset_elink_file_cache_size`](../../docs/core_catalog/bindings/document.lm2#L56767)
 
   Мотивация
 
@@ -5799,7 +5800,7 @@ Property list настраивает создание, доступ и пере�
   status = H5Pset_elink_file_cache_size(fapl_id, 8);
   ```
 
-  **Форма вызова [`H5Pset_elink_file_cache_size`](../../docs/core_catalog/bindings/document.lm2#L56122):**
+  **Форма вызова [`H5Pset_elink_file_cache_size`](../../docs/core_catalog/bindings/document.lm2#L56767):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_elink_file_cache_size(input_plist_id input_efc_size)
@@ -5839,13 +5840,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2925)
 
-  Источник: [H5Pfapl.c:2911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2911) · [H5Ppublic.h:4470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4470) · [Адаптер LMX: document.lm2:56112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56112)
+  Источник: [H5Pfapl.c:2911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2911) · [H5Ppublic.h:4470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4470) · [Адаптер LMX: document.lm2:56757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56757)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c31a965b1df644b0).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_file_space_page_size`](../../docs/core_catalog/bindings/document.lm2#L51796)
+- [`document\hdf5\H5Pset_file_space_page_size`](../../docs/core_catalog/bindings/document.lm2#L52499)
 
   H5Pset_file_space_page_size() устанавливает размер страницы файлового пространства fsp_size, используемый при страничной агрегации и страничной буферизации.
 
@@ -5855,7 +5856,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_file_space_page_size`](../../docs/core_catalog/bindings/document.lm2#L51796):**
+  **Форма вызова [`H5Pset_file_space_page_size`](../../docs/core_catalog/bindings/document.lm2#L52499):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_file_space_page_size(input_plist_id input_fsp_size)
@@ -5879,13 +5880,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:1378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1378)
 
-  Источник: [H5Pfcpl.c:1368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1368) · [H5Ppublic.h:3076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3076) · [Адаптер LMX: document.lm2:51785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51785)
+  Источник: [H5Pfcpl.c:1368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1368) · [H5Ppublic.h:3076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3076) · [Адаптер LMX: document.lm2:52488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52488)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f46081bef942e166).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L51739)
+- [`document\hdf5\H5Pset_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L52442)
 
   H5Pset_meta_block_size() устанавливает минимальный размер (в byte) выделяемых блоков метаданных, если #H5FD_FEAT_AGGREGATE_METADATA установлен драйвером VFL.
 
@@ -5895,7 +5896,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L51739):**
+  **Форма вызова [`H5Pset_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L52442):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_meta_block_size(input_fapl_id input_size)
@@ -5926,13 +5927,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2548)
 
-  Источник: [H5Pfapl.c:2528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2528) · [H5Ppublic.h:5227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5227) · [Адаптер LMX: document.lm2:51728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51728)
+  Источник: [H5Pfapl.c:2528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2528) · [H5Ppublic.h:5227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5227) · [Адаптер LMX: document.lm2:52431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52431)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d8f4b7ecc07da8c5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_metadata_read_attempts`](../../docs/core_catalog/bindings/document.lm2#L56053)
+- [`document\hdf5\H5Pset_metadata_read_attempts`](../../docs/core_catalog/bindings/document.lm2#L56698)
 
   H5Pset_metadata_read_attempts() устанавливает количество операций чтения, которые библиотека будет предпринимать при чтении метаданных с контрольной суммой в файле HDF5, открытом с доступом SWMR. При чтении таких метаданных библиотека сравнивает контрольную сумму, вычисленную для только что прочитанных метаданных, с контрольной суммой, хранящейся в фрагменте контрольной суммы. При выполнении операций SWMR над файлом проверка контрольной суммы может завершиться неудачно, если библиотека считывает данные в неатомарной системе.
 
@@ -5947,7 +5948,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_metadata_read_attempts`](../../docs/core_catalog/bindings/document.lm2#L56053):**
+  **Форма вызова [`H5Pset_metadata_read_attempts`](../../docs/core_catalog/bindings/document.lm2#L56698):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_metadata_read_attempts(input_plist_id input_attempts)
@@ -5990,13 +5991,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:4478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4478)
 
-  Источник: [H5Pfapl.c:4462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4462) · [H5Ppublic.h:5259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5259) · [Адаптер LMX: document.lm2:56038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56038)
+  Источник: [H5Pfapl.c:4462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4462) · [H5Ppublic.h:5259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5259) · [Адаптер LMX: document.lm2:56683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56683)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2fd311d8a0c0fc72).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_page_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L55926)
+- [`document\hdf5\H5Pset_page_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L56571)
 
   H5Pset_page_buffer_size() устанавливает buf_size, максимальный размер страничного buffer в byte. Значение по умолчанию равно нулю, что означает, что буферизация страниц отключена. Когда установлен ненулевой размер buffer страницы, библиотека включит буферизацию страницы, если этот размер больше или равен размеру одной страницы, если стратегия выгружаемого файлового пространства включена с использованием function H5Pset_file_space_strategy() и H5Pset_file_space_page_size().
 
@@ -6006,7 +6007,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_page_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L55926):**
+  **Форма вызова [`H5Pset_page_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L56571):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_page_buffer_size(input_plist_id input_buf_size input_min_meta_per input_min_raw_per)
@@ -6046,13 +6047,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:5767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5767)
 
-  Источник: [H5Pfapl.c:5755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5755) · [H5Ppublic.h:5741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5741) · [Адаптер LMX: document.lm2:55907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55907)
+  Источник: [H5Pfapl.c:5755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5755) · [H5Ppublic.h:5741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5741) · [Адаптер LMX: document.lm2:56553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56553)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d852bc3692c1f601).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_sieve_buf_size`](../../docs/core_catalog/bindings/document.lm2#L55408)
+- [`document\hdf5\H5Pset_sieve_buf_size`](../../docs/core_catalog/bindings/document.lm2#L56067)
 
   H5Pset_sieve_buf_size() устанавливает `size`, максимальный размер в byte buffer фильтрации данных, который используется файловыми драйверами, способными использовать просеивание данных.
 
@@ -6062,7 +6063,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_sieve_buf_size`](../../docs/core_catalog/bindings/document.lm2#L55408):**
+  **Форма вызова [`H5Pset_sieve_buf_size`](../../docs/core_catalog/bindings/document.lm2#L56067):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_sieve_buf_size(input_fapl_id input_size)
@@ -6105,7 +6106,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2619)
 
-  Источник: [H5Pfapl.c:2599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2599) · [H5Ppublic.h:5398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5398) · [Адаптер LMX: document.lm2:55397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55397)
+  Источник: [H5Pfapl.c:2599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2599) · [H5Ppublic.h:5398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5398) · [Адаптер LMX: document.lm2:56056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56056)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_52d495e1e8af5945).
 
@@ -6119,13 +6120,13 @@ Property list настраивает создание, доступ и пере�
 | `func`, `op_data`, `udata` | Callback обхода/преобразования и передаваемое ему пользовательское состояние. Callback получает сведения о текущем объекте по своему контракту. |
 | `crt_order_flags`, `max_compact`, `min_dense`, `prefix`, `encoding`, `copy_options`, `crt_intmd`, `nlinks` | Порядок создания, переход между компактным/плотным хранением, кодировка имён и правила разрешения ссылок/копирования. |
 
-- [`document\hdf5\H5Pget_attr_creation_order`](../../docs/core_catalog/bindings/document.lm2#L55016)
+- [`document\hdf5\H5Pget_attr_creation_order`](../../docs/core_catalog/bindings/document.lm2#L55683)
 
   H5Pget_attr_creation_order() извлекает настройки для отслеживания и индексации порядка создания атрибутов object.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_attr_creation_order`](../../docs/core_catalog/bindings/document.lm2#L55016):**
+  **Форма вызова [`H5Pget_attr_creation_order`](../../docs/core_catalog/bindings/document.lm2#L55683):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_attr_creation_order(input_plist_id input_crt_order_flags)
@@ -6158,19 +6159,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-323)
 
-  Источник: [H5Ppublic.h:1997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1997) · [Адаптер LMX: document.lm2:55006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55006) · [H5Ppublic.h:2038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2038) · [Адаптер LMX: document.lm2:55006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55006)
+  Источник: [H5Ppublic.h:1997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1997) · [Адаптер LMX: document.lm2:55673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55673) · [H5Ppublic.h:2038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2038) · [Адаптер LMX: document.lm2:55673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55673)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_cad4aabc935e783c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_attr_phase_change`](../../docs/core_catalog/bindings/document.lm2#L55268)
+- [`document\hdf5\H5Pget_attr_phase_change`](../../docs/core_catalog/bindings/document.lm2#L55931)
 
   H5Pget_attr_phase_change() извлекает пороговые значения для хранения атрибутов object. Эти пороговые значения определяют точку, в которой storage атрибутов меняется с компактного (т. е. хранения в заголовке object) на плотное (т. е. storage в heap и индексируется с помощью B-дерева).
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_attr_phase_change`](../../docs/core_catalog/bindings/document.lm2#L55268):**
+  **Форма вызова [`H5Pget_attr_phase_change`](../../docs/core_catalog/bindings/document.lm2#L55931):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_attr_phase_change(input_plist_id input_max_compact input_min_dense)
@@ -6192,19 +6193,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-240)
 
-  Источник: [H5Ppublic.h:2039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2039) · [Адаптер LMX: document.lm2:55255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55255) · [H5Ppublic.h:2074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2074) · [Адаптер LMX: document.lm2:55255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55255)
+  Источник: [H5Ppublic.h:2039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2039) · [Адаптер LMX: document.lm2:55919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55919) · [H5Ppublic.h:2074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2074) · [Адаптер LMX: document.lm2:55919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55919)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_35900957fe045240).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_char_encoding`](../../docs/core_catalog/bindings/document.lm2#L53226)
+- [`document\hdf5\H5Pget_char_encoding`](../../docs/core_catalog/bindings/document.lm2#L53917)
 
   H5Pget_char_encoding() извлекает кодировку символов, используемую для кодирования имен ссылок или атрибутов, созданных с помощью списка свойств `plist_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_char_encoding`](../../docs/core_catalog/bindings/document.lm2#L53226):**
+  **Форма вызова [`H5Pget_char_encoding`](../../docs/core_catalog/bindings/document.lm2#L53917):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_char_encoding(input_plist_id input_encoding)
@@ -6235,19 +6236,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pstrcpl.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pstrcpl.c&lang=ru#line-170)
 
-  Источник: [H5Ppublic.h:9282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9282) · [Адаптер LMX: document.lm2:53216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53216) · [H5Ppublic.h:9310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9310) · [Адаптер LMX: document.lm2:53216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53216)
+  Источник: [H5Ppublic.h:9282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9282) · [Адаптер LMX: document.lm2:53907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53907) · [H5Ppublic.h:9310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9310) · [Адаптер LMX: document.lm2:53907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53907)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4479170c81290d30).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_copy_object`](../../docs/core_catalog/bindings/document.lm2#L54987)
+- [`document\hdf5\H5Pget_copy_object`](../../docs/core_catalog/bindings/document.lm2#L55654)
 
   H5Pget_copy_object() извлекает свойства, указанные в настоящий момент в списке свойств копии object `plist_id`, который будет вызываться при создании новой копии существующего object.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_copy_object`](../../docs/core_catalog/bindings/document.lm2#L54987):**
+  **Форма вызова [`H5Pget_copy_object`](../../docs/core_catalog/bindings/document.lm2#L55654):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_copy_object(input_plist_id input_copy_options)
@@ -6266,19 +6267,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpypl.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-641)
 
-  Источник: [H5Ppublic.h:9876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9876) · [Адаптер LMX: document.lm2:54977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54977) · [H5Ppublic.h:9900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9900) · [Адаптер LMX: document.lm2:54977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54977)
+  Источник: [H5Ppublic.h:9876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9876) · [Адаптер LMX: document.lm2:55644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55644) · [H5Ppublic.h:9900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9900) · [Адаптер LMX: document.lm2:55644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55644)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_32680744179f8e68).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_create_intermediate_group`](../../docs/core_catalog/bindings/document.lm2#L55002)
+- [`document\hdf5\H5Pget_create_intermediate_group`](../../docs/core_catalog/bindings/document.lm2#L55669)
 
   H5Pget_create_intermediate_group() определяет, установлен ли список свойств создания ссылок `plist_id`, позволяющий function, создающим object в группах, отличных от текущей рабочей группы, создавать промежуточные группы, которые могут отсутствовать на пути нового или перемещаемого object.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_create_intermediate_group`](../../docs/core_catalog/bindings/document.lm2#L55002):**
+  **Форма вызова [`H5Pget_create_intermediate_group`](../../docs/core_catalog/bindings/document.lm2#L55669):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_create_intermediate_group(input_plist_id input_crt_intmd)
@@ -6297,19 +6298,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plcpl.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plcpl.c&lang=ru#line-167)
 
-  Источник: [H5Ppublic.h:8868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8868) · [Адаптер LMX: document.lm2:54991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54991) · [H5Ppublic.h:8898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8898) · [Адаптер LMX: document.lm2:54991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54991)
+  Источник: [H5Ppublic.h:8868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8868) · [Адаптер LMX: document.lm2:55658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55658) · [H5Ppublic.h:8898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8898) · [Адаптер LMX: document.lm2:55658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55658)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_69db0afe4261b570).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L54214)
+- [`document\hdf5\H5Pget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L54897)
 
   H5Pget_dset_no_attrs_hint() извлекает параметр подсказки <i>no dataset Attributes</i> для списка свойств создания dataset. `dcpl_id.` Этот параметр используется для информирования библиотеки о необходимости создания минимизированных заголовков object dataset, если это значение истинно. Значение параметра возвращается в виде минимизации boolean pointer.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L54214):**
+  **Форма вызова [`H5Pget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L54897):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_dset_no_attrs_hint(input_dcpl_id input_minimize)
@@ -6324,20 +6325,20 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:3625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3625)
 
-  Источник: [H5Ppublic.h:6016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6016) · [Адаптер LMX: document.lm2:54202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54202) · [H5Ppublic.h:6038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6038) · [Адаптер LMX: document.lm2:54202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54202)
+  Источник: [H5Ppublic.h:6016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6016) · [Адаптер LMX: document.lm2:54885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54885) · [H5Ppublic.h:6038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6038) · [Адаптер LMX: document.lm2:54885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54885)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_17446faf8bde9e76).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_efile_prefix`](../../docs/core_catalog/bindings/document.lm2#L53468)
+- [`document\hdf5\H5Pget_efile_prefix`](../../docs/core_catalog/bindings/document.lm2#L54158)
 
   H5Pget_efile_prefix() извлекает префикс пути к файловой системе для поиска внешних файлов, связанных с dataset, использующим внешнее storage. Это будет значение, установленное с помощью H5Pset_efile_prefix() или значение по умолчанию библиотеки HDF5.
 
   **Результат:** Возвращает размер `prefix`, а string префикса будет сохранена в `prefix` в случае успеха.
   В противном случае возвращается отрицательное значение, и содержимое `prefix` будет неопределенным.
 
-  **Форма вызова [`H5Pget_efile_prefix`](../../docs/core_catalog/bindings/document.lm2#L53468):**
+  **Форма вызова [`H5Pget_efile_prefix`](../../docs/core_catalog/bindings/document.lm2#L54158):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_efile_prefix(input_dapl_id input_prefix input_size)
@@ -6358,19 +6359,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1434)
 
-  Источник: [H5Ppublic.h:7375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7375) · [Адаптер LMX: document.lm2:53453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53453) · [H5Ppublic.h:7414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7414) · [Адаптер LMX: document.lm2:53453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53453)
+  Источник: [H5Ppublic.h:7375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7375) · [Адаптер LMX: document.lm2:54143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54143) · [H5Ppublic.h:7414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7414) · [Адаптер LMX: document.lm2:54143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54143)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e800c65401e263f7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_elink_acc_flags`](../../docs/core_catalog/bindings/document.lm2#L54959)
+- [`document\hdf5\H5Pget_elink_acc_flags`](../../docs/core_catalog/bindings/document.lm2#L55626)
 
   H5Pget_elink_acc_flags() извлекает flag доступа к файлу, используемый для открытия целевого файла внешней ссылки, из указанного списка свойств доступа к ссылке.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_elink_acc_flags`](../../docs/core_catalog/bindings/document.lm2#L54959):**
+  **Форма вызова [`H5Pget_elink_acc_flags`](../../docs/core_catalog/bindings/document.lm2#L55626):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_elink_acc_flags(input_lapl_id input_flags)
@@ -6397,19 +6398,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plapl.c:1099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1099)
 
-  Источник: [H5Ppublic.h:9353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9353) · [Адаптер LMX: document.lm2:54949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54949) · [H5Ppublic.h:9393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9393) · [Адаптер LMX: document.lm2:54949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54949)
+  Источник: [H5Ppublic.h:9353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9353) · [Адаптер LMX: document.lm2:55616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55616) · [H5Ppublic.h:9393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9393) · [Адаптер LMX: document.lm2:55616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55616)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_eb4f449090c3b624).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_elink_cb`](../../docs/core_catalog/bindings/document.lm2#L53083)
+- [`document\hdf5\H5Pget_elink_cb`](../../docs/core_catalog/bindings/document.lm2#L53774)
 
   H5Pget_elink_cb() извлекает определяемую пользователем callback обхода внешней ссылки, определенную в указанном списке свойств доступа к ссылке.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_elink_cb`](../../docs/core_catalog/bindings/document.lm2#L53083):**
+  **Форма вызова [`H5Pget_elink_cb`](../../docs/core_catalog/bindings/document.lm2#L53774):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_elink_cb(input_lapl_id input_func input_op_data)
@@ -6436,19 +6437,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plapl.c:1171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1171)
 
-  Источник: [H5Ppublic.h:9394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9394) · [Адаптер LMX: document.lm2:53071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53071) · [H5Ppublic.h:9436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9436) · [Адаптер LMX: document.lm2:53071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53071)
+  Источник: [H5Ppublic.h:9394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9394) · [Адаптер LMX: document.lm2:53762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53762) · [H5Ppublic.h:9436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9436) · [Адаптер LMX: document.lm2:53762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53762)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fd05ed523443128c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_elink_prefix`](../../docs/core_catalog/bindings/document.lm2#L53608)
+- [`document\hdf5\H5Pget_elink_prefix`](../../docs/core_catalog/bindings/document.lm2#L54298)
 
   H5Pget_elink_prefix() извлекает префикс, примененный к пути любых пройденных внешних ссылок.
 
   **Результат:** В случае успеха возвращает неотрицательное значение, указывающее размер префикса в byte без терминатора NULL; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Pget_elink_prefix`](../../docs/core_catalog/bindings/document.lm2#L53608):**
+  **Форма вызова [`H5Pget_elink_prefix`](../../docs/core_catalog/bindings/document.lm2#L54298):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_elink_prefix(input_plist_id input_prefix input_size)
@@ -6467,19 +6468,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plapl.c:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-956)
 
-  Источник: [H5Ppublic.h:9460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9460) · [Адаптер LMX: document.lm2:53596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53596) · [H5Ppublic.h:9490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9490) · [Адаптер LMX: document.lm2:53596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53596)
+  Источник: [H5Ppublic.h:9460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9460) · [Адаптер LMX: document.lm2:54286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54286) · [H5Ppublic.h:9490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9490) · [Адаптер LMX: document.lm2:54286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54286)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e0c6fa1856b0eeab).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_est_link_info`](../../docs/core_catalog/bindings/document.lm2#L55234)
+- [`document\hdf5\H5Pget_est_link_info`](../../docs/core_catalog/bindings/document.lm2#L55899)
 
   H5Pget_est_link_info() извлекает две настройки из списка свойств создания группы `plist_id`: предполагаемое количество ссылок, которые, как ожидается, будут вставлены в группу, созданную с помощью списка свойств, и предполагаемую среднюю длину этих имен ссылок.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_est_link_info`](../../docs/core_catalog/bindings/document.lm2#L55234):**
+  **Форма вызова [`H5Pget_est_link_info`](../../docs/core_catalog/bindings/document.lm2#L55899):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_est_link_info(input_plist_id input_est_num_entries input_est_name_len)
@@ -6500,19 +6501,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pgcpl.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-372)
 
-  Источник: [H5Ppublic.h:8920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8920) · [Адаптер LMX: document.lm2:55220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55220) · [H5Ppublic.h:8949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8949) · [Адаптер LMX: document.lm2:55220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55220)
+  Источник: [H5Ppublic.h:8920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8920) · [Адаптер LMX: document.lm2:55886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55886) · [H5Ppublic.h:8949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8949) · [Адаптер LMX: document.lm2:55886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55886)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ca03412fda38390a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_link_creation_order`](../../docs/core_catalog/bindings/document.lm2#L55025)
+- [`document\hdf5\H5Pget_link_creation_order`](../../docs/core_catalog/bindings/document.lm2#L55692)
 
   H5Pget_link_creation_order() запрашивает список свойств создания группы или файла, `plist_id`, и возвращает flag, указывающий, отслеживается и/или индексируется ли порядок создания ссылок в группе.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_link_creation_order`](../../docs/core_catalog/bindings/document.lm2#L55025):**
+  **Форма вызова [`H5Pget_link_creation_order`](../../docs/core_catalog/bindings/document.lm2#L55692):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_link_creation_order(input_plist_id input_crt_order_flags)
@@ -6529,19 +6530,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pgcpl.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-454)
 
-  Источник: [H5Ppublic.h:8951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8951) · [Адаптер LMX: document.lm2:55006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55006) · [H5Ppublic.h:8974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8974) · [Адаптер LMX: document.lm2:55006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55006)
+  Источник: [H5Ppublic.h:8951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8951) · [Адаптер LMX: document.lm2:55673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55673) · [H5Ppublic.h:8974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8974) · [Адаптер LMX: document.lm2:55673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55673)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_29c07613c78c3194).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_link_phase_change`](../../docs/core_catalog/bindings/document.lm2#L55278)
+- [`document\hdf5\H5Pget_link_phase_change`](../../docs/core_catalog/bindings/document.lm2#L55941)
 
   H5Pget_link_phase_change() запрашивает максимальное количество записей для компактной группы и минимальное количество ссылок, необходимое перед преобразованием группы в плотную форму.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_link_phase_change`](../../docs/core_catalog/bindings/document.lm2#L55278):**
+  **Форма вызова [`H5Pget_link_phase_change`](../../docs/core_catalog/bindings/document.lm2#L55941):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_link_phase_change(input_plist_id input_max_compact input_min_dense)
@@ -6566,19 +6567,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pgcpl.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-276)
 
-  Источник: [H5Ppublic.h:8975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8975) · [Адаптер LMX: document.lm2:55255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55255) · [H5Ppublic.h:9016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9016) · [Адаптер LMX: document.lm2:55255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55255)
+  Источник: [H5Ppublic.h:8975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8975) · [Адаптер LMX: document.lm2:55919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55919) · [H5Ppublic.h:9016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9016) · [Адаптер LMX: document.lm2:55919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55919)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f7f5d92168856da3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_nlinks`](../../docs/core_catalog/bindings/document.lm2#L54680)
+- [`document\hdf5\H5Pget_nlinks`](../../docs/core_catalog/bindings/document.lm2#L55360)
 
   H5Pget_nlinks() извлекает максимальное разрешенное количество программных или пользовательских обходов ссылок, `nlinks`, прежде чем библиотека предположит, что она нашла цикл, и прервет обход. Это значение извлекается из списка свойств доступа к ссылке plist_id.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_nlinks`](../../docs/core_catalog/bindings/document.lm2#L54680):**
+  **Форма вызова [`H5Pget_nlinks`](../../docs/core_catalog/bindings/document.lm2#L55360):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_nlinks(input_plist_id input_nlinks)
@@ -6595,19 +6596,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plapl.c:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-889)
 
-  Источник: [H5Ppublic.h:9491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9491) · [Адаптер LMX: document.lm2:54669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54669) · [H5Ppublic.h:9517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9517) · [Адаптер LMX: document.lm2:54669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54669)
+  Источник: [H5Ppublic.h:9491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9491) · [Адаптер LMX: document.lm2:55349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55349) · [H5Ppublic.h:9517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9517) · [Адаптер LMX: document.lm2:55349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55349)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_56cead3c54be6533).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_object_flush_cb`](../../docs/core_catalog/bindings/document.lm2#L52966)
+- [`document\hdf5\H5Pget_object_flush_cb`](../../docs/core_catalog/bindings/document.lm2#L53658)
 
   H5Pget_object_flush_cb() получает определяемую пользователем callback, которая установлена в списке свойств доступа к файлу fapl_id и хранится в parameter `func.`. callback вызывается всякий раз, когда в файле происходит очистка object. Эта процедура также получает пользовательские входные данные, которые передаются в callback в parameter udata.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_object_flush_cb`](../../docs/core_catalog/bindings/document.lm2#L52966):**
+  **Форма вызова [`H5Pget_object_flush_cb`](../../docs/core_catalog/bindings/document.lm2#L53658):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_object_flush_cb(input_plist_id input_func input_udata)
@@ -6628,13 +6629,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:4590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4590)
 
-  Источник: [H5Ppublic.h:4068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4068) · [Адаптер LMX: document.lm2:52953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52953) · [H5Ppublic.h:4097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4097) · [Адаптер LMX: document.lm2:52953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52953)
+  Источник: [H5Ppublic.h:4068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4068) · [Адаптер LMX: document.lm2:53645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53645) · [H5Ppublic.h:4097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4097) · [Адаптер LMX: document.lm2:53645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53645)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9aebb393ab673dec).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_attr_creation_order`](../../docs/core_catalog/bindings/document.lm2#L56098)
+- [`document\hdf5\H5Pset_attr_creation_order`](../../docs/core_catalog/bindings/document.lm2#L56743)
 
   H5Pset_attr_creation_order() устанавливает flag для отслеживания и индексации порядка создания атрибутов object.
 
@@ -6644,7 +6645,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_attr_creation_order`](../../docs/core_catalog/bindings/document.lm2#L56098):**
+  **Форма вызова [`H5Pset_attr_creation_order`](../../docs/core_catalog/bindings/document.lm2#L56743):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_attr_creation_order(input_plist_id input_crt_order_flags)
@@ -6686,13 +6687,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-275)
 
-  Источник: [H5Pocpl.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-265) · [H5Ppublic.h:2349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2349) · [Адаптер LMX: document.lm2:56087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56087)
+  Источник: [H5Pocpl.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-265) · [H5Ppublic.h:2349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2349) · [Адаптер LMX: document.lm2:56732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56732)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_826f98536e523e06).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_attr_phase_change`](../../docs/core_catalog/bindings/document.lm2#L56654)
+- [`document\hdf5\H5Pset_attr_phase_change`](../../docs/core_catalog/bindings/document.lm2#L57288)
 
   H5Pset_attr_phase_change() устанавливает пороговые значения для хранения атрибутов object. Эти пороговые значения определяют точку, в которой storage атрибутов меняется с компактного (т. е. хранения в заголовке object) на плотное (т. е. storage в heap и индексируется с помощью B-дерева).
 
@@ -6702,7 +6703,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_attr_phase_change`](../../docs/core_catalog/bindings/document.lm2#L56654):**
+  **Форма вызова [`H5Pset_attr_phase_change`](../../docs/core_catalog/bindings/document.lm2#L57288):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_attr_phase_change(input_plist_id input_max_compact input_min_dense)
@@ -6731,13 +6732,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-201)
 
-  Источник: [H5Pocpl.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-181) · [H5Ppublic.h:2399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2399) · [Адаптер LMX: document.lm2:56639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56639)
+  Источник: [H5Pocpl.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-181) · [H5Ppublic.h:2399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2399) · [Адаптер LMX: document.lm2:57274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-57274)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c757ac765130168b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_char_encoding`](../../docs/core_catalog/bindings/document.lm2#L46657)
+- [`document\hdf5\H5Pset_char_encoding`](../../docs/core_catalog/bindings/document.lm2#L47487)
 
   H5Pset_char_encoding() устанавливает кодировку символов, используемую для имен ссылок (которые предоставляют имена, по которым ссылаются object) или атрибутов, созданных с помощью списка свойств plist_id.
 
@@ -6747,7 +6748,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_char_encoding`](../../docs/core_catalog/bindings/document.lm2#L46657):**
+  **Форма вызова [`H5Pset_char_encoding`](../../docs/core_catalog/bindings/document.lm2#L47487):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_char_encoding(input_plist_id input_encoding)
@@ -6776,13 +6777,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pstrcpl.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pstrcpl.c&lang=ru#line-137)
 
-  Источник: [H5Pstrcpl.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pstrcpl.c&lang=ru#line-127) · [H5Ppublic.h:9311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9311) · [Адаптер LMX: document.lm2:46646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46646)
+  Источник: [H5Pstrcpl.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pstrcpl.c&lang=ru#line-127) · [H5Ppublic.h:9311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9311) · [Адаптер LMX: document.lm2:47476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47476)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1e9cca01ad5b3eba).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_copy_object`](../../docs/core_catalog/bindings/document.lm2#L56068)
+- [`document\hdf5\H5Pset_copy_object`](../../docs/core_catalog/bindings/document.lm2#L56713)
 
   H5Pset_copy_object() устанавливает свойства в списке свойств копии object. `plist_id.` При копировании существующего object этот список свойств будет определять способ создания новой копии.
 
@@ -6792,7 +6793,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_copy_object`](../../docs/core_catalog/bindings/document.lm2#L56068):**
+  **Форма вызова [`H5Pset_copy_object`](../../docs/core_catalog/bindings/document.lm2#L56713):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_copy_object(input_plist_id input_copy_options)
@@ -6862,13 +6863,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpypl.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-607)
 
-  Источник: [H5Pocpypl.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-587) · [H5Ppublic.h:9939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9939) · [Адаптер LMX: document.lm2:56057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56057)
+  Источник: [H5Pocpypl.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-587) · [H5Ppublic.h:9939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9939) · [Адаптер LMX: document.lm2:56702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56702)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_24936e715718d598).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_create_intermediate_group`](../../docs/core_catalog/bindings/document.lm2#L56083)
+- [`document\hdf5\H5Pset_create_intermediate_group`](../../docs/core_catalog/bindings/document.lm2#L56728)
 
   H5Pset_create_intermediate_group()
 
@@ -6878,7 +6879,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_create_intermediate_group`](../../docs/core_catalog/bindings/document.lm2#L56083):**
+  **Форма вызова [`H5Pset_create_intermediate_group`](../../docs/core_catalog/bindings/document.lm2#L56728):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_create_intermediate_group(input_plist_id input_crt_intmd)
@@ -6901,13 +6902,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plcpl.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plcpl.c&lang=ru#line-136)
 
-  Источник: [H5Plcpl.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plcpl.c&lang=ru#line-123) · [H5Ppublic.h:8899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8899) · [Адаптер LMX: document.lm2:56072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56072)
+  Источник: [H5Plcpl.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plcpl.c&lang=ru#line-123) · [H5Ppublic.h:8899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8899) · [Адаптер LMX: document.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56717)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c6ed654b45ae8bd2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L52157)
+- [`document\hdf5\H5Pset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L52850)
 
   H5Pset_dset_no_attrs_hint() устанавливает настройку подсказки об отсутствии атрибутов dataset для списка свойств создания dataset. `dcpl_id.` Заголовки object, созданные с помощью списка свойств создания dataset dcpl_id, будут минимизированы, если для boolean flag `minimize` установлено значение true. Установив для `minimize` значение true, библиотека ожидает, что в dataset не будут добавлены никакие атрибуты. Атрибуты можно добавлять, но они добавляются с сообщением продолжения, что может снизить производительность.
 
@@ -6918,7 +6919,7 @@ Property list настраивает создание, доступ и пере�
 
   -----------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L52157):**
+  **Форма вызова [`H5Pset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L52850):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_dset_no_attrs_hint(input_dcpl_id input_minimize)
@@ -6942,13 +6943,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:3665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3665)
 
-  Источник: [H5Pdcpl.c:3649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3649) · [H5Ppublic.h:6535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6535) · [Адаптер LMX: document.lm2:52144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52144)
+  Источник: [H5Pdcpl.c:3649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3649) · [H5Ppublic.h:6535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6535) · [Адаптер LMX: document.lm2:52837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52837)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0375ce4d97f2c832).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_efile_prefix`](../../docs/core_catalog/bindings/document.lm2#L47237)
+- [`document\hdf5\H5Pset_efile_prefix`](../../docs/core_catalog/bindings/document.lm2#L48066)
 
   H5Pset_efile_prefix() устанавливает префикс, используемый для поиска файлов необработанных данных для dataset, использующего внешнее storage. Этот префикс может указывать либо абсолютный, либо относительный путь к внешним файлам.
 
@@ -6957,7 +6958,7 @@ Property list настраивает создание, доступ и пере�
   Неотрицательный в случае успеха/Отрицательный в случае неудачи
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_efile_prefix`](../../docs/core_catalog/bindings/document.lm2#L47237):**
+  **Форма вызова [`H5Pset_efile_prefix`](../../docs/core_catalog/bindings/document.lm2#L48066):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_efile_prefix(input_dapl_id input_prefix)
@@ -7001,13 +7002,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1404)
 
-  Источник: [H5Pdapl.c:1386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1386) · [H5Ppublic.h:7692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7692) · [Адаптер LMX: document.lm2:47225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47225)
+  Источник: [H5Pdapl.c:1386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1386) · [H5Ppublic.h:7692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7692) · [Адаптер LMX: document.lm2:48054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48054)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_70f7dedc6ba6e676).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_elink_acc_flags`](../../docs/core_catalog/bindings/document.lm2#L56019)
+- [`document\hdf5\H5Pset_elink_acc_flags`](../../docs/core_catalog/bindings/document.lm2#L56664)
 
   H5Pset_elink_acc_flags() указывает flag доступа к файлу, который будет использоваться для открытия целевого файла по внешней ссылке. Это обеспечивает доступ read-only к файлам, доступ к которым осуществляется по внешней ссылке в файле, открытом с доступом для записи, или наоборот.
 
@@ -7017,7 +7018,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_elink_acc_flags`](../../docs/core_catalog/bindings/document.lm2#L56019):**
+  **Форма вызова [`H5Pset_elink_acc_flags`](../../docs/core_catalog/bindings/document.lm2#L56664):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_elink_acc_flags(input_lapl_id input_flags)
@@ -7052,13 +7053,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plapl.c:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1063)
 
-  Источник: [H5Plapl.c:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1051) · [H5Ppublic.h:9518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9518) · [Адаптер LMX: document.lm2:56007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56007)
+  Источник: [H5Plapl.c:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1051) · [H5Ppublic.h:9518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9518) · [Адаптер LMX: document.lm2:56652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56652)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c6fb2b132569d5c2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_elink_cb`](../../docs/core_catalog/bindings/document.lm2#L46329)
+- [`document\hdf5\H5Pset_elink_cb`](../../docs/core_catalog/bindings/document.lm2#L47165)
 
   H5Pset_elink_cb() устанавливает пользовательскую callback обхода внешней ссылки в списке свойств доступа к ссылке. `lapl_id.` callback `func` должна соответствовать прототипу, указанному в #H5L_elink_traverse_t.
 
@@ -7068,7 +7069,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_elink_cb`](../../docs/core_catalog/bindings/document.lm2#L46329):**
+  **Форма вызова [`H5Pset_elink_cb`](../../docs/core_catalog/bindings/document.lm2#L47165):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_elink_cb(input_lapl_id input_func input_op_data)
@@ -7115,13 +7116,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plapl.c:1131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1131)
 
-  Источник: [H5Plapl.c:1119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1119) · [H5Ppublic.h:9567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9567) · [Адаптер LMX: document.lm2:46316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46316)
+  Источник: [H5Plapl.c:1119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1119) · [H5Ppublic.h:9567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9567) · [Адаптер LMX: document.lm2:47152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47152)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1c992818349b2d73).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_elink_prefix`](../../docs/core_catalog/bindings/document.lm2#L47563)
+- [`document\hdf5\H5Pset_elink_prefix`](../../docs/core_catalog/bindings/document.lm2#L48392)
 
   H5Pset_elink_prefix() устанавливает префикс, который будет применяться к пути любых пройденных внешних ссылок. Префикс добавляется к имени файла, хранящемуся во внешней ссылке.
 
@@ -7131,7 +7132,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_elink_prefix`](../../docs/core_catalog/bindings/document.lm2#L47563):**
+  **Форма вызова [`H5Pset_elink_prefix`](../../docs/core_catalog/bindings/document.lm2#L48392):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_elink_prefix(input_plist_id input_prefix)
@@ -7153,13 +7154,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plapl.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-923)
 
-  Источник: [H5Plapl.c:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-911) · [H5Ppublic.h:9660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9660) · [Адаптер LMX: document.lm2:47552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47552)
+  Источник: [H5Plapl.c:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-911) · [H5Ppublic.h:9660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9660) · [Адаптер LMX: document.lm2:48381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48381)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_dbf4256a70f0ab19).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_est_link_info`](../../docs/core_catalog/bindings/document.lm2#L56619)
+- [`document\hdf5\H5Pset_est_link_info`](../../docs/core_catalog/bindings/document.lm2#L57255)
 
   H5Pset_est_link_info() вставляет два параметра в список свойств создания группы plist_id: предполагаемое количество ссылок, которые, как ожидается, будут вставлены в группу, созданную с помощью списка свойств, и предполагаемую среднюю длину этих имен ссылок.
 
@@ -7169,7 +7170,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_est_link_info`](../../docs/core_catalog/bindings/document.lm2#L56619):**
+  **Форма вызова [`H5Pset_est_link_info`](../../docs/core_catalog/bindings/document.lm2#L57255):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_est_link_info(input_plist_id input_est_num_entries input_est_name_len)
@@ -7205,13 +7206,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pgcpl.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-323)
 
-  Источник: [H5Pgcpl.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-305) · [H5Ppublic.h:9038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9038) · [Адаптер LMX: document.lm2:56605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56605)
+  Источник: [H5Pgcpl.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-305) · [H5Ppublic.h:9038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9038) · [Адаптер LMX: document.lm2:57242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-57242)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_86f657801139e82b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_link_creation_order`](../../docs/core_catalog/bindings/document.lm2#L56108)
+- [`document\hdf5\H5Pset_link_creation_order`](../../docs/core_catalog/bindings/document.lm2#L56753)
 
   H5Pset_link_creation_order() устанавливает flag для отслеживания и индексации ссылок в порядке создания в группах, созданных с помощью списка свойств создания группы (или файла) `plist_id.`
 
@@ -7221,7 +7222,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_link_creation_order`](../../docs/core_catalog/bindings/document.lm2#L56108):**
+  **Форма вызова [`H5Pset_link_creation_order`](../../docs/core_catalog/bindings/document.lm2#L56753):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_link_creation_order(input_plist_id input_crt_order_flags)
@@ -7266,13 +7267,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pgcpl.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-411)
 
-  Источник: [H5Pgcpl.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-401) · [H5Ppublic.h:9077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9077) · [Адаптер LMX: document.lm2:56087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56087)
+  Источник: [H5Pgcpl.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-401) · [H5Ppublic.h:9077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9077) · [Адаптер LMX: document.lm2:56732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56732)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f41265b744e3efd5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_link_phase_change`](../../docs/core_catalog/bindings/document.lm2#L56665)
+- [`document\hdf5\H5Pset_link_phase_change`](../../docs/core_catalog/bindings/document.lm2#L57299)
 
   H5Pset_link_phase_change() устанавливает максимальное количество записей для компактной группы и минимальное количество ссылок, которое можно разрешить перед преобразованием плотной группы обратно в компактный format.
 
@@ -7282,7 +7283,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_link_phase_change`](../../docs/core_catalog/bindings/document.lm2#L56665):**
+  **Форма вызова [`H5Pset_link_phase_change`](../../docs/core_catalog/bindings/document.lm2#L57299):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_link_phase_change(input_plist_id input_max_compact input_min_dense)
@@ -7310,13 +7311,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pgcpl.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-225)
 
-  Источник: [H5Pgcpl.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-209) · [H5Ppublic.h:9136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9136) · [Адаптер LMX: document.lm2:56639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56639)
+  Источник: [H5Pgcpl.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-209) · [H5Ppublic.h:9136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9136) · [Адаптер LMX: document.lm2:57274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-57274)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e51fdea0ffb51acd).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_nlinks`](../../docs/core_catalog/bindings/document.lm2#L55424)
+- [`document\hdf5\H5Pset_nlinks`](../../docs/core_catalog/bindings/document.lm2#L56083)
 
   H5Pset_nlinks() устанавливает максимальное разрешенное количество программных или пользовательских обходов ссылок, `nlinks`, прежде чем библиотека предположит, что она нашла цикл, и прервет обход. Это значение установлено в списке свойств доступа по ссылке `plist_id.`.
 
@@ -7326,7 +7327,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_nlinks`](../../docs/core_catalog/bindings/document.lm2#L55424):**
+  **Форма вызова [`H5Pset_nlinks`](../../docs/core_catalog/bindings/document.lm2#L56083):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_nlinks(input_plist_id input_nlinks)
@@ -7352,13 +7353,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plapl.c:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-853)
 
-  Источник: [H5Plapl.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-834) · [H5Ppublic.h:9682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9682) · [Адаптер LMX: document.lm2:55412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55412)
+  Источник: [H5Plapl.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-834) · [H5Ppublic.h:9682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9682) · [Адаптер LMX: document.lm2:56071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56071)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_213ddcf2100a0f5c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_object_flush_cb`](../../docs/core_catalog/bindings/document.lm2#L46169)
+- [`document\hdf5\H5Pset_object_flush_cb`](../../docs/core_catalog/bindings/document.lm2#L47008)
 
   {функция} \op_data_in{udata}
 
@@ -7374,7 +7375,7 @@ Property list настраивает создание, доступ и пере�
            typedef herr_t (*H5F_flush_cb_t)(hid_t object_id, void *user_data)
   ```
 
-  **Форма вызова [`H5Pset_object_flush_cb`](../../docs/core_catalog/bindings/document.lm2#L46169):**
+  **Форма вызова [`H5Pset_object_flush_cb`](../../docs/core_catalog/bindings/document.lm2#L47008):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_object_flush_cb(input_plist_id input_func input_udata)
@@ -7406,7 +7407,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:4550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4550)
 
-  Источник: [H5Pfapl.c:4539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4539) · [H5Ppublic.h:5365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5365) · [Адаптер LMX: document.lm2:46157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46157)
+  Источник: [H5Pfapl.c:4539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4539) · [H5Ppublic.h:5365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5365) · [Адаптер LMX: document.lm2:46996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46996)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e34c9baf36bf234b).
 
@@ -7419,13 +7420,13 @@ Property list настраивает создание, доступ и пере�
 | `plist_id`, `fapl_id` | Property lists для создания, доступа и передачи данных. Передают список класса, который указан данным аргументом: например fapl — доступ к файлу, dxpl — передача dataset. |
 | `strategy`, `threshold`, `page_size`, `persist`, `offset`, `degree`, `low`, `high` | Стратегия свободного места, размеры страниц/адресов и границы версий формата; флаги file locking задают поведение блокировок файла. |
 
-- [`document\hdf5\H5Pget_btree_ratios`](../../docs/core_catalog/bindings/document.lm2#L53881)
+- [`document\hdf5\H5Pget_btree_ratios`](../../docs/core_catalog/bindings/document.lm2#L54566)
 
   H5Pget_btree_ratios() возвращает коэффициенты разделения B-дерева для списка свойств передачи dataset.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_btree_ratios`](../../docs/core_catalog/bindings/document.lm2#L53881):**
+  **Форма вызова [`H5Pget_btree_ratios`](../../docs/core_catalog/bindings/document.lm2#L54566):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_btree_ratios(input_plist_id input_left input_middle input_right)
@@ -7442,19 +7443,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1426)
 
-  Источник: [H5Ppublic.h:7864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7864) · [Адаптер LMX: document.lm2:53868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53868) · [H5Ppublic.h:7886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7886) · [Адаптер LMX: document.lm2:53868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53868)
+  Источник: [H5Ppublic.h:7864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7864) · [Адаптер LMX: document.lm2:54555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54555) · [H5Ppublic.h:7886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7886) · [Адаптер LMX: document.lm2:54555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54555)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f58c7231eb35978c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_core_write_tracking`](../../docs/core_catalog/bindings/document.lm2#L54497)
+- [`document\hdf5\H5Pget_core_write_tracking`](../../docs/core_catalog/bindings/document.lm2#L55178)
 
   H5Pget_core_write_tracking() извлекает информацию о функции отслеживания записи, используемой ядром VFD.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_core_write_tracking`](../../docs/core_catalog/bindings/document.lm2#L54497):**
+  **Форма вызова [`H5Pget_core_write_tracking`](../../docs/core_catalog/bindings/document.lm2#L55178):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_core_write_tracking(input_fapl_id input_is_enabled input_page_size)
@@ -7477,19 +7478,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDcore.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.c&lang=ru#line-545)
 
-  Источник: [H5Ppublic.h:3447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3447) · [Адаптер LMX: document.lm2:54486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54486) · [H5Ppublic.h:3485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3485) · [Адаптер LMX: document.lm2:54486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54486)
+  Источник: [H5Ppublic.h:3447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3447) · [Адаптер LMX: document.lm2:55167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55167) · [H5Ppublic.h:3485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3485) · [Адаптер LMX: document.lm2:55167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55167)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_75b343dd9f8a63bc).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_family_offset`](../../docs/core_catalog/bindings/document.lm2#L53974)
+- [`document\hdf5\H5Pget_family_offset`](../../docs/core_catalog/bindings/document.lm2#L54659)
 
   H5Pget_family_offset() извлекает значение offset из списка свойств доступа к файлу `fapl_id`, чтобы пользовательское приложение могло получить file handle для низкоуровневого доступа к определенному member семейства файлов. file handle извлекается отдельным вызовом H5Fget_vfd_handle() (или, в особых случаях, H5FDget_vfd_handle(), см. `VFLTN`).
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_family_offset`](../../docs/core_catalog/bindings/document.lm2#L53974):**
+  **Форма вызова [`H5Pget_family_offset`](../../docs/core_catalog/bindings/document.lm2#L54659):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_family_offset(input_fapl_id input_offset)
@@ -7504,19 +7505,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2043)
 
-  Источник: [H5Ppublic.h:3628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3628) · [Адаптер LMX: document.lm2:53963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53963) · [H5Ppublic.h:3648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3648) · [Адаптер LMX: document.lm2:53963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53963)
+  Источник: [H5Ppublic.h:3628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3628) · [Адаптер LMX: document.lm2:54648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54648) · [H5Ppublic.h:3648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3648) · [Адаптер LMX: document.lm2:54648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54648)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9f3ab950d649881c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_fclose_degree`](../../docs/core_catalog/bindings/document.lm2#L52932)
+- [`document\hdf5\H5Pget_fclose_degree`](../../docs/core_catalog/bindings/document.lm2#L53624)
 
   H5Pget_fclose_degree() возвращает текущую настройку свойства степени закрытия файла `degree` в списке свойств доступа к файлу `fapl_id.` Значение `degree` определяет, насколько агрессивно H5Fclose() обрабатывает object внутри файла, которые остаются открытыми, когда H5Fclose() вызывается для закрытия этого файла.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_fclose_degree`](../../docs/core_catalog/bindings/document.lm2#L52932):**
+  **Форма вызова [`H5Pget_fclose_degree`](../../docs/core_catalog/bindings/document.lm2#L53624):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_fclose_degree(input_fapl_id input_degree)
@@ -7531,19 +7532,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2510)
 
-  Источник: [H5Ppublic.h:3649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3649) · [Адаптер LMX: document.lm2:52920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52920) · [H5Ppublic.h:3669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3669) · [Адаптер LMX: document.lm2:52920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52920)
+  Источник: [H5Ppublic.h:3649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3649) · [Адаптер LMX: document.lm2:53612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53612) · [H5Ppublic.h:3669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3669) · [Адаптер LMX: document.lm2:53612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53612)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_89e9680aa4e9ff11).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_file_image`](../../docs/core_catalog/bindings/document.lm2#L54569)
+- [`document\hdf5\H5Pget_file_image`](../../docs/core_catalog/bindings/document.lm2#L55249)
 
   NULL, \TText{*buf_ptr_ptr} будет содержать pointer на копию исходного изображения, предоставленного при последнем вызове H5Pset_file_image() для предоставленного `fapl_id.`. Если исходное изображение не было установлено, \TText{*buf_ptr_ptr} будет `NULL.` H5Pget_file_image()  позволяет приложению получить копия образа файла, предназначенная для VFD для использования в качестве исходного содержимого файла.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_file_image`](../../docs/core_catalog/bindings/document.lm2#L54569):**
+  **Форма вызова [`H5Pget_file_image`](../../docs/core_catalog/bindings/document.lm2#L55249):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_file_image(input_fapl_id input_buf_ptr_ptr input_buf_len_ptr)
@@ -7567,19 +7568,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:3101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-3101)
 
-  Источник: [H5Ppublic.h:3670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3670) · [Адаптер LMX: document.lm2:54550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54550) · [H5Ppublic.h:3720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3720) · [Адаптер LMX: document.lm2:54550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54550)
+  Источник: [H5Ppublic.h:3670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3670) · [Адаптер LMX: document.lm2:55230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55230) · [H5Ppublic.h:3720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3720) · [Адаптер LMX: document.lm2:55230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55230)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a074e753b3cbbc0c).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_file_image_callbacks`](../../docs/core_catalog/bindings/document.lm2#L52695)
+- [`document\hdf5\H5Pget_file_image_callbacks`](../../docs/core_catalog/bindings/document.lm2#L53387)
 
   H5Pget_file_image_callbacks() извлекает набор подпрограмм callback для работы с изображениями файлов, открытыми со списком свойств доступа к файлам fapl_id.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_file_image_callbacks`](../../docs/core_catalog/bindings/document.lm2#L52695):**
+  **Форма вызова [`H5Pget_file_image_callbacks`](../../docs/core_catalog/bindings/document.lm2#L53387):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_file_image_callbacks(input_fapl_id input_callbacks_ptr)
@@ -7603,19 +7604,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:3288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-3288)
 
-  Источник: [H5Ppublic.h:3721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3721) · [Адаптер LMX: document.lm2:52682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52682) · [H5Ppublic.h:3758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3758) · [Адаптер LMX: document.lm2:52682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52682)
+  Источник: [H5Ppublic.h:3721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3721) · [Адаптер LMX: document.lm2:53374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53374) · [H5Ppublic.h:3758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3758) · [Адаптер LMX: document.lm2:53374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53374)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_287c58657d9d6b37).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_file_locking`](../../docs/core_catalog/bindings/document.lm2#L54463)
+- [`document\hdf5\H5Pget_file_locking`](../../docs/core_catalog/bindings/document.lm2#L55145)
 
   H5Pget_file_locking() извлекает значения свойств блокировки файлов для списка свойств доступа к файлам, указанного `fapl_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_file_locking`](../../docs/core_catalog/bindings/document.lm2#L54463):**
+  **Форма вызова [`H5Pget_file_locking`](../../docs/core_catalog/bindings/document.lm2#L55145):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_file_locking(input_fapl_id input_use_file_locking input_ignore_when_disabled)
@@ -7630,19 +7631,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:5047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5047)
 
-  Источник: [H5Ppublic.h:3759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3759) · [Адаптер LMX: document.lm2:54451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54451) · [H5Ppublic.h:3775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3775) · [Адаптер LMX: document.lm2:54451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54451)
+  Источник: [H5Ppublic.h:3759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3759) · [Адаптер LMX: document.lm2:55134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55134) · [H5Ppublic.h:3775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3775) · [Адаптер LMX: document.lm2:55134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55134)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_21210195f97935ac).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_file_space`](../../docs/core_catalog/bindings/document.lm2#L52948)
+- [`document\hdf5\H5Pget_file_space`](../../docs/core_catalog/bindings/document.lm2#L53640)
 
   Сопоставляется с function H5Pget_file_space_strategy().
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_file_space`](../../docs/core_catalog/bindings/document.lm2#L52948):**
+  **Форма вызова [`H5Pget_file_space`](../../docs/core_catalog/bindings/document.lm2#L53640):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_file_space(input_plist_id input_strategy input_threshold)
@@ -7659,19 +7660,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdeprec.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-659)
 
-  Источник: [H5Ppublic.h:10586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10586) · [Адаптер LMX: document.lm2:52937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52937) · [H5Ppublic.h:10605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10605) · [Адаптер LMX: document.lm2:52937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52937)
+  Источник: [H5Ppublic.h:10586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10586) · [Адаптер LMX: document.lm2:53629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53629) · [H5Ppublic.h:10605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10605) · [Адаптер LMX: document.lm2:53629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53629)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5ffe53412dcb6b21).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_file_space_strategy`](../../docs/core_catalog/bindings/document.lm2#L52985)
+- [`document\hdf5\H5Pget_file_space_strategy`](../../docs/core_catalog/bindings/document.lm2#L53677)
 
   H5Pget_file_space_strategy() извлекает стратегию управления файловым пространством, состояние постоянного свободного пространства и пороговое значение в parameter `strategy`, `persist`  и порог соответственно.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_file_space_strategy`](../../docs/core_catalog/bindings/document.lm2#L52985):**
+  **Форма вызова [`H5Pget_file_space_strategy`](../../docs/core_catalog/bindings/document.lm2#L53677):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_file_space_strategy(input_plist_id input_strategy input_persist input_threshold)
@@ -7692,19 +7693,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:1282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1282)
 
-  Источник: [H5Ppublic.h:2858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2858) · [Адаптер LMX: document.lm2:52971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52971) · [H5Ppublic.h:2887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2887) · [Адаптер LMX: document.lm2:52971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52971)
+  Источник: [H5Ppublic.h:2858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2858) · [Адаптер LMX: document.lm2:53663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53663) · [H5Ppublic.h:2887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2887) · [Адаптер LMX: document.lm2:53663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53663)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4f8e1758e068e562).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_istore_k`](../../docs/core_catalog/bindings/document.lm2#L55053)
+- [`document\hdf5\H5Pget_istore_k`](../../docs/core_catalog/bindings/document.lm2#L55720)
 
   H5Pget_istore_k() запрашивает 1/2 rank индексированного B-дерева storage.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_istore_k`](../../docs/core_catalog/bindings/document.lm2#L55053):**
+  **Форма вызова [`H5Pget_istore_k`](../../docs/core_catalog/bindings/document.lm2#L55720):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_istore_k(input_plist_id input_ik)
@@ -7726,19 +7727,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-621)
 
-  Источник: [H5Ppublic.h:2889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2889) · [Адаптер LMX: document.lm2:55043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55043) · [H5Ppublic.h:2912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2912) · [Адаптер LMX: document.lm2:55043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55043)
+  Источник: [H5Ppublic.h:2889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2889) · [Адаптер LMX: document.lm2:55710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55710) · [H5Ppublic.h:2912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2912) · [Адаптер LMX: document.lm2:55710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55710)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f4685b696cb648e6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L53034)
+- [`document\hdf5\H5Pget_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L53725)
 
   H5Pget_libver_bounds() извлекает нижнюю и верхнюю границы версий выпуска библиотеки HDF5, которые косвенно определяют версии format object, используемые при создании object в файле.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L53034):**
+  **Форма вызова [`H5Pget_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L53725):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_libver_bounds(input_plist_id input_low input_high)
@@ -7760,19 +7761,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2887)
 
-  Источник: [H5Ppublic.h:3798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3798) · [Адаптер LMX: document.lm2:53022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53022) · [H5Ppublic.h:3828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3828) · [Адаптер LMX: document.lm2:53022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53022)
+  Источник: [H5Ppublic.h:3798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3798) · [Адаптер LMX: document.lm2:53714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53714) · [H5Ppublic.h:3828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3828) · [Адаптер LMX: document.lm2:53714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53714)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c39c53deb33aea2e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_local_heap_size_hint`](../../docs/core_catalog/bindings/document.lm2#L54695)
+- [`document\hdf5\H5Pget_local_heap_size_hint`](../../docs/core_catalog/bindings/document.lm2#L55375)
 
   H5Pget_local_heap_size_hint() запрашивает список свойств создания группы, `plist_id`, на предмет ожидаемого размера локальной heap, \p size_hint, для групп исходного стиля, т. е. для групп стиля, использовавшегося до версии HDF5 1.8.0. . См. H5Pset_local_heap_size_hint() для дальнейшего обсуждения.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_local_heap_size_hint`](../../docs/core_catalog/bindings/document.lm2#L54695):**
+  **Форма вызова [`H5Pget_local_heap_size_hint`](../../docs/core_catalog/bindings/document.lm2#L55375):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_local_heap_size_hint(input_plist_id input_size_hint)
@@ -7787,19 +7788,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pgcpl.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-183)
 
-  Источник: [H5Ppublic.h:9018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9018) · [Адаптер LMX: document.lm2:54684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54684) · [H5Ppublic.h:9037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9037) · [Адаптер LMX: document.lm2:54684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54684)
+  Источник: [H5Ppublic.h:9018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9018) · [Адаптер LMX: document.lm2:55364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55364) · [H5Ppublic.h:9037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9037) · [Адаптер LMX: document.lm2:55364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55364)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2af0cfec745332a0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_multi_type`](../../docs/core_catalog/bindings/document.lm2#L52782)
+- [`document\hdf5\H5Pget_multi_type`](../../docs/core_catalog/bindings/document.lm2#L53474)
 
   H5Pget_multi_type() извлекает type настройки данных из списка свойств доступа к файлу или передачи данных. `fapl_id.` Это позволяет пользовательскому приложению указывать type данных, к которым приложение желает получить доступ, чтобы приложение могло получить file handle для низкоуровневого доступа к конкретному member набора файлов MULTI, в которых хранится этот type данных. file handle извлекается отдельным вызовом H5Fget_vfd_handle() (или, в особых случаях, H5FDget_vfd_handle(); дополнительную информацию см. в документации по виртуальному файловому уровню.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_multi_type`](../../docs/core_catalog/bindings/document.lm2#L52782):**
+  **Форма вызова [`H5Pget_multi_type`](../../docs/core_catalog/bindings/document.lm2#L53474):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_multi_type(input_fapl_id input_type)
@@ -7818,19 +7819,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2113)
 
-  Источник: [H5Ppublic.h:4035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4035) · [Адаптер LMX: document.lm2:52770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52770) · [H5Ppublic.h:4067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4067) · [Адаптер LMX: document.lm2:52770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52770)
+  Источник: [H5Ppublic.h:4035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4035) · [Адаптер LMX: document.lm2:53462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53462) · [H5Ppublic.h:4067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4067) · [Адаптер LMX: document.lm2:53462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53462)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f647fa0f13637ef7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_relax_file_integrity_checks`](../../docs/core_catalog/bindings/document.lm2#L55195)
+- [`document\hdf5\H5Pget_relax_file_integrity_checks`](../../docs/core_catalog/bindings/document.lm2#L55861)
 
   H5Pget_relax_file_integrity_checks() извлекает значение ослабленной проверки целостности файла в `flags` для списка свойств доступа к файлу, указанного в `plist_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_relax_file_integrity_checks`](../../docs/core_catalog/bindings/document.lm2#L55195):**
+  **Форма вызова [`H5Pget_relax_file_integrity_checks`](../../docs/core_catalog/bindings/document.lm2#L55861):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_relax_file_integrity_checks(input_plist_id input_flags)
@@ -7845,19 +7846,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:6481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6481)
 
-  Источник: [H5Ppublic.h:5867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5867) · [Адаптер LMX: document.lm2:55185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55185) · [H5Ppublic.h:5884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5884) · [Адаптер LMX: document.lm2:55185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55185)
+  Источник: [H5Ppublic.h:5867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5867) · [Адаптер LMX: document.lm2:55851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55851) · [H5Ppublic.h:5884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5884) · [Адаптер LMX: document.lm2:55851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55851)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bac587d46e3a6406).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_shared_mesg_index`](../../docs/core_catalog/bindings/document.lm2#L56555)
+- [`document\hdf5\H5Pget_shared_mesg_index`](../../docs/core_catalog/bindings/document.lm2#L57192)
 
   H5Pget_shared_mesg_index() извлекает type сообщения и настройки минимального размера сообщения из списка свойств создания файла `plist_id` для index сообщения заголовка общего object, указанного `index_num.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_shared_mesg_index`](../../docs/core_catalog/bindings/document.lm2#L56555):**
+  **Форма вызова [`H5Pget_shared_mesg_index`](../../docs/core_catalog/bindings/document.lm2#L57192):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_shared_mesg_index(input_plist_id input_index_num input_mesg_type_flags input_min_mesg_size)
@@ -7879,19 +7880,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-869)
 
-  Источник: [H5Ppublic.h:2913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2913) · [Адаптер LMX: document.lm2:56541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56541) · [H5Ppublic.h:2944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2944) · [Адаптер LMX: document.lm2:56541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56541)
+  Источник: [H5Ppublic.h:2913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2913) · [Адаптер LMX: document.lm2:57179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-57179) · [H5Ppublic.h:2944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2944) · [Адаптер LMX: document.lm2:57179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-57179)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_17c49682dc2541da).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_shared_mesg_nindexes`](../../docs/core_catalog/bindings/document.lm2#L55068)
+- [`document\hdf5\H5Pget_shared_mesg_nindexes`](../../docs/core_catalog/bindings/document.lm2#L55735)
 
   H5Pget_shared_mesg_nindexes() извлекает количество index сообщений заголовка общего object в указанном списке свойств создания файла `plist_id.`
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_shared_mesg_nindexes`](../../docs/core_catalog/bindings/document.lm2#L55068):**
+  **Форма вызова [`H5Pget_shared_mesg_nindexes`](../../docs/core_catalog/bindings/document.lm2#L55735):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_shared_mesg_nindexes(input_plist_id input_nindexes)
@@ -7908,19 +7909,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-778)
 
-  Источник: [H5Ppublic.h:2946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2946) · [Адаптер LMX: document.lm2:55057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55057) · [H5Ppublic.h:2968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2968) · [Адаптер LMX: document.lm2:55057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55057)
+  Источник: [H5Ppublic.h:2946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2946) · [Адаптер LMX: document.lm2:55724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55724) · [H5Ppublic.h:2968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2968) · [Адаптер LMX: document.lm2:55724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55724)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_53a49e4d3cebb185).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_shared_mesg_phase_change`](../../docs/core_catalog/bindings/document.lm2#L55297)
+- [`document\hdf5\H5Pget_shared_mesg_phase_change`](../../docs/core_catalog/bindings/document.lm2#L55959)
 
   H5Pget_shared_mesg_phase_change() извлекает пороговые значения для хранения index сообщений заголовка общего object в файле. Эти пороговые значения фазового изменения определяют точку, в которой механизм хранения index переходит от более компактного format списка к более ориентированному на производительность format B-дерева и наоборот.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_shared_mesg_phase_change`](../../docs/core_catalog/bindings/document.lm2#L55297):**
+  **Форма вызова [`H5Pget_shared_mesg_phase_change`](../../docs/core_catalog/bindings/document.lm2#L55959):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_shared_mesg_phase_change(input_plist_id input_max_list input_min_btree)
@@ -7941,19 +7942,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:1144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1144)
 
-  Источник: [H5Ppublic.h:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2969) · [Адаптер LMX: document.lm2:55282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55282) · [H5Ppublic.h:3003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3003) · [Адаптер LMX: document.lm2:55282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55282)
+  Источник: [H5Ppublic.h:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2969) · [Адаптер LMX: document.lm2:55945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55945) · [H5Ppublic.h:3003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3003) · [Адаптер LMX: document.lm2:55945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55945)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5b56f7c4d26632f7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_sizes`](../../docs/core_catalog/bindings/document.lm2#L54761)
+- [`document\hdf5\H5Pget_sizes`](../../docs/core_catalog/bindings/document.lm2#L55439)
 
   H5Pget_sizes() извлекает размер offset и длин, используемых в файле HDF5. Эта function действительна только для списков свойств создания файлов.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_sizes`](../../docs/core_catalog/bindings/document.lm2#L54761):**
+  **Форма вызова [`H5Pget_sizes`](../../docs/core_catalog/bindings/document.lm2#L55439):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_sizes(input_plist_id input_sizeof_addr input_sizeof_size)
@@ -7968,19 +7969,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-441)
 
-  Источник: [H5Ppublic.h:3004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3004) · [Адаптер LMX: document.lm2:54749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54749) · [H5Ppublic.h:3025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3025) · [Адаптер LMX: document.lm2:54749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54749)
+  Источник: [H5Ppublic.h:3004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3004) · [Адаптер LMX: document.lm2:55428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55428) · [H5Ppublic.h:3025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3025) · [Адаптер LMX: document.lm2:55428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55428)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_438dacedbc17f2b9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_small_data_block_size`](../../docs/core_catalog/bindings/document.lm2#L53996)
+- [`document\hdf5\H5Pget_small_data_block_size`](../../docs/core_catalog/bindings/document.lm2#L54681)
 
   H5Pget_small_data_block_size() извлекает текущие настройки размера небольшого блока данных.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_small_data_block_size`](../../docs/core_catalog/bindings/document.lm2#L53996):**
+  **Форма вызова [`H5Pget_small_data_block_size`](../../docs/core_catalog/bindings/document.lm2#L54681):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_small_data_block_size(input_fapl_id input_size)
@@ -8009,19 +8010,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2719)
 
-  Источник: [H5Ppublic.h:4146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4146) · [Адаптер LMX: document.lm2:53978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53978) · [H5Ppublic.h:4164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4164) · [Адаптер LMX: document.lm2:53978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53978)
+  Источник: [H5Ppublic.h:4146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4146) · [Адаптер LMX: document.lm2:54663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54663) · [H5Ppublic.h:4164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4164) · [Адаптер LMX: document.lm2:54663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54663)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7fe56921787dc521).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_sym_k`](../../docs/core_catalog/bindings/document.lm2#L55251)
+- [`document\hdf5\H5Pget_sym_k`](../../docs/core_catalog/bindings/document.lm2#L55915)
 
   H5Pget_sym_k() извлекает размер B-дерева таблицы символов 1/2 rank и конечного узла таблицы символов 1/2 size.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_sym_k`](../../docs/core_catalog/bindings/document.lm2#L55251):**
+  **Форма вызова [`H5Pget_sym_k`](../../docs/core_catalog/bindings/document.lm2#L55915):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_sym_k(input_plist_id input_ik input_lk)
@@ -8044,19 +8045,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-539)
 
-  Источник: [H5Ppublic.h:3026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3026) · [Адаптер LMX: document.lm2:55238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55238) · [H5Ppublic.h:3058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3058) · [Адаптер LMX: document.lm2:55238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55238)
+  Источник: [H5Ppublic.h:3026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3026) · [Адаптер LMX: document.lm2:55903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55903) · [H5Ppublic.h:3058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3058) · [Адаптер LMX: document.lm2:55903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55903)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e0ea80df1f444e1f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_userblock`](../../docs/core_catalog/bindings/document.lm2#L54051)
+- [`document\hdf5\H5Pget_userblock`](../../docs/core_catalog/bindings/document.lm2#L54736)
 
   H5Pget_userblock() извлекает размер пользовательского блока в списке свойств создания файла.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_userblock`](../../docs/core_catalog/bindings/document.lm2#L54051):**
+  **Форма вызова [`H5Pget_userblock`](../../docs/core_catalog/bindings/document.lm2#L54736):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_userblock(input_plist_id input_size)
@@ -8071,13 +8072,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-357)
 
-  Источник: [H5Ppublic.h:3059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3059) · [Адаптер LMX: document.lm2:54042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54042) · [H5Ppublic.h:3075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3075) · [Адаптер LMX: document.lm2:54042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54042)
+  Источник: [H5Ppublic.h:3059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3059) · [Адаптер LMX: document.lm2:54727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54727) · [H5Ppublic.h:3075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3075) · [Адаптер LMX: document.lm2:54727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54727)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_416ded0b4a87d470).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_btree_ratios`](../../docs/core_catalog/bindings/document.lm2#L50903)
+- [`document\hdf5\H5Pset_btree_ratios`](../../docs/core_catalog/bindings/document.lm2#L51653)
 
   H5Pset_btree_ratios() устанавливает коэффициенты разделения B-дерева для списка свойств передачи dataset. Коэффициенты разделения определяют, какой процент детей попадает в первый узел, когда узел разделяется.
 
@@ -8087,7 +8088,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_btree_ratios`](../../docs/core_catalog/bindings/document.lm2#L50903):**
+  **Форма вызова [`H5Pset_btree_ratios`](../../docs/core_catalog/bindings/document.lm2#L51653):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_btree_ratios(input_plist_id input_left input_middle input_right)
@@ -8113,13 +8114,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1472)
 
-  Источник: [H5Pdxpl.c:1454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1454) · [H5Ppublic.h:8070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8070) · [Адаптер LMX: document.lm2:50888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50888)
+  Источник: [H5Pdxpl.c:1454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1454) · [H5Ppublic.h:8070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8070) · [Адаптер LMX: document.lm2:51640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51640)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bb41d8c968fb3d57).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_core_write_tracking`](../../docs/core_catalog/bindings/document.lm2#L52386)
+- [`document\hdf5\H5Pset_core_write_tracking`](../../docs/core_catalog/bindings/document.lm2#L53078)
 
   Когда файл создается или открывается для записи с помощью основного драйвера виртуального файла (VFD) с включенной опцией резервного хранилища, основной драйвер можно настроить на отслеживание изменений в файле и запись только измененных byte.
 
@@ -8129,7 +8130,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_core_write_tracking`](../../docs/core_catalog/bindings/document.lm2#L52386):**
+  **Форма вызова [`H5Pset_core_write_tracking`](../../docs/core_catalog/bindings/document.lm2#L53078):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_core_write_tracking(input_fapl_id input_is_enabled input_page_size)
@@ -8170,13 +8171,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDcore.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.c&lang=ru#line-498)
 
-  Источник: [H5FDcore.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.c&lang=ru#line-487) · [H5Ppublic.h:4331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4331) · [Адаптер LMX: document.lm2:52371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52371)
+  Источник: [H5FDcore.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.c&lang=ru#line-487) · [H5Ppublic.h:4331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4331) · [Адаптер LMX: document.lm2:53063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53063)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1b9405339125ec92).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_family_offset`](../../docs/core_catalog/bindings/document.lm2#L51724)
+- [`document\hdf5\H5Pset_family_offset`](../../docs/core_catalog/bindings/document.lm2#L52427)
 
   H5Pset_family_offset() устанавливает свойство offset в списке свойств доступа к файлу `fapl_id`, чтобы пользовательское приложение могло получить file handle для низкоуровневого доступа к определенному member семейства файлов. file handle извлекается отдельным вызовом H5Fget_vfd_handle() (или, в особых случаях, H5FDget_vfd_handle(); см. `VFLTN`).
 
@@ -8187,7 +8188,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_family_offset`](../../docs/core_catalog/bindings/document.lm2#L51724):**
+  **Форма вызова [`H5Pset_family_offset`](../../docs/core_catalog/bindings/document.lm2#L52427):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_family_offset(input_fapl_id input_offset)
@@ -8212,13 +8213,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2009)
 
-  Источник: [H5Pfapl.c:1996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1996) · [H5Ppublic.h:4574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4574) · [Адаптер LMX: document.lm2:51712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51712)
+  Источник: [H5Pfapl.c:1996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1996) · [H5Ppublic.h:4574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4574) · [Адаптер LMX: document.lm2:52415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52415)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ad24e63be792eae9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_fclose_degree`](../../docs/core_catalog/bindings/document.lm2#L46134)
+- [`document\hdf5\H5Pset_fclose_degree`](../../docs/core_catalog/bindings/document.lm2#L46973)
 
   H5Pset_fclose_degree() устанавливает степень свойства степени закрытия файла в списке свойств доступа к файлу `fapl_id.`
 
@@ -8228,7 +8229,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_fclose_degree`](../../docs/core_catalog/bindings/document.lm2#L46134):**
+  **Форма вызова [`H5Pset_fclose_degree`](../../docs/core_catalog/bindings/document.lm2#L46973):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_fclose_degree(input_fapl_id input_degree)
@@ -8282,13 +8283,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2481)
 
-  Источник: [H5Pfapl.c:2471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2471) · [H5Ppublic.h:4606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4606) · [Адаптер LMX: document.lm2:46123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46123)
+  Источник: [H5Pfapl.c:2471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2471) · [H5Ppublic.h:4606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4606) · [Адаптер LMX: document.lm2:46962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46962)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_59fc5087e6e0437a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_file_image`](../../docs/core_catalog/bindings/document.lm2#L53388)
+- [`document\hdf5\H5Pset_file_image`](../../docs/core_catalog/bindings/document.lm2#L54078)
 
   H5Pset_file_image() позволяет приложению предоставить образ файла, который будет использоваться в качестве исходного содержимого файла. Вызов H5Pset_file_image() создает копию buffer, указанного в buf_ptr, размером `buf_len.`.
 
@@ -8298,7 +8299,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_file_image`](../../docs/core_catalog/bindings/document.lm2#L53388):**
+  **Форма вызова [`H5Pset_file_image`](../../docs/core_catalog/bindings/document.lm2#L54078):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_file_image(input_fapl_id input_buf_ptr input_buf_len)
@@ -8338,13 +8339,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2989)
 
-  Источник: [H5Pfapl.c:2978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2978) · [H5Ppublic.h:4667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4667) · [Адаптер LMX: document.lm2:53375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53375)
+  Источник: [H5Pfapl.c:2978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2978) · [H5Ppublic.h:4667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4667) · [Адаптер LMX: document.lm2:54065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54065)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f70b8dabc76cf890).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_file_image_callbacks`](../../docs/core_catalog/bindings/document.lm2#L52707)
+- [`document\hdf5\H5Pset_file_image_callbacks`](../../docs/core_catalog/bindings/document.lm2#L53399)
 
   H5Pset_file_image_callbacks() устанавливает callback для работы с изображениями файлов в memory.
 
@@ -8356,7 +8357,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_file_image_callbacks`](../../docs/core_catalog/bindings/document.lm2#L52707):**
+  **Форма вызова [`H5Pset_file_image_callbacks`](../../docs/core_catalog/bindings/document.lm2#L53399):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_file_image_callbacks(input_fapl_id input_callbacks_ptr)
@@ -8455,13 +8456,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:3186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-3186)
 
-  Источник: [H5Pfapl.c:3172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-3172) · [H5Ppublic.h:4715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4715) · [Адаптер LMX: document.lm2:52682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52682)
+  Источник: [H5Pfapl.c:3172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-3172) · [H5Ppublic.h:4715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4715) · [Адаптер LMX: document.lm2:53374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53374)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_863d23647d694f79).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_file_locking`](../../docs/core_catalog/bindings/document.lm2#L52366)
+- [`document\hdf5\H5Pset_file_locking`](../../docs/core_catalog/bindings/document.lm2#L53058)
 
   H5Pset_file_locking() переопределяет настройку flag блокировки файла по умолчанию, которая была установлена при настройке библиотеки.
 
@@ -8471,7 +8472,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_file_locking`](../../docs/core_catalog/bindings/document.lm2#L52366):**
+  **Форма вызова [`H5Pset_file_locking`](../../docs/core_catalog/bindings/document.lm2#L53058):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_file_locking(input_fapl_id input_use_file_locking input_ignore_when_disabled)
@@ -8501,13 +8502,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:5009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5009)
 
-  Источник: [H5Pfapl.c:4990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4990) · [H5Ppublic.h:4883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4883) · [Адаптер LMX: document.lm2:52354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52354)
+  Источник: [H5Pfapl.c:4990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4990) · [H5Ppublic.h:4883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4883) · [Адаптер LMX: document.lm2:53047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53047)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3f26c1f44d2726f5).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_file_space`](../../docs/core_catalog/bindings/document.lm2#L46152)
+- [`document\hdf5\H5Pset_file_space`](../../docs/core_catalog/bindings/document.lm2#L46991)
 
   Сопоставляется с function H5Pset_file_space_strategy().
 
@@ -8517,7 +8518,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_file_space`](../../docs/core_catalog/bindings/document.lm2#L46152):**
+  **Форма вызова [`H5Pset_file_space`](../../docs/core_catalog/bindings/document.lm2#L46991):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_file_space(input_plist_id input_strategy input_threshold)
@@ -8539,13 +8540,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdeprec.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-525)
 
-  Источник: [H5Pdeprec.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-515) · [H5Ppublic.h:10564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10564) · [Адаптер LMX: document.lm2:46139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46139)
+  Источник: [H5Pdeprec.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-515) · [H5Ppublic.h:10564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10564) · [Адаптер LMX: document.lm2:46978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46978)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_90c4169272d8a2f4).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_file_space_strategy`](../../docs/core_catalog/bindings/document.lm2#L46190)
+- [`document\hdf5\H5Pset_file_space_strategy`](../../docs/core_catalog/bindings/document.lm2#L47029)
 
   H5Pset_file_space_strategy() устанавливает стратегию обработки файлового пространства, определяет наличие или отсутствие свободного пространства (`persist`) и устанавливает размер раздела свободного пространства `threshold` в списке свойств создания файла `plist_id.`.
 
@@ -8555,7 +8556,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_file_space_strategy`](../../docs/core_catalog/bindings/document.lm2#L46190):**
+  **Форма вызова [`H5Pset_file_space_strategy`](../../docs/core_catalog/bindings/document.lm2#L47029):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_file_space_strategy(input_plist_id input_strategy input_persist input_threshold)
@@ -8584,13 +8585,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1215)
 
-  Источник: [H5Pfcpl.c:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1201) · [H5Ppublic.h:3100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3100) · [Адаптер LMX: document.lm2:46174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46174)
+  Источник: [H5Pfcpl.c:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1201) · [H5Ppublic.h:3100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3100) · [Адаптер LMX: document.lm2:47013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47013)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_353a0bfb61fec799).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_istore_k`](../../docs/core_catalog/bindings/document.lm2#L56137)
+- [`document\hdf5\H5Pset_istore_k`](../../docs/core_catalog/bindings/document.lm2#L56782)
 
   H5Pset_istore_k() устанавливает размер parameter, используемого для управления B-деревьями для индексации фрагментированных dataset. Эта function действительна только для списков свойств создания файлов.
 
@@ -8600,7 +8601,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_istore_k`](../../docs/core_catalog/bindings/document.lm2#L56137):**
+  **Форма вызова [`H5Pset_istore_k`](../../docs/core_catalog/bindings/document.lm2#L56782):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_istore_k(input_plist_id input_ik)
@@ -8626,13 +8627,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-577)
 
-  Источник: [H5Pfcpl.c:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-565) · [H5Ppublic.h:3137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3137) · [Адаптер LMX: document.lm2:56126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56126)
+  Источник: [H5Pfcpl.c:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-565) · [H5Ppublic.h:3137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3137) · [Адаптер LMX: document.lm2:56771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56771)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e2d04ba52557a77c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L46225)
+- [`document\hdf5\H5Pset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L47062)
 
   H5Pset_libver_bounds() управляет диапазоном версий библиотеки, которые будут использоваться при создании object в файле. Версии format object определяются косвенно из версий выпуска библиотеки, указанных в вызове.
 
@@ -8642,7 +8643,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L46225):**
+  **Форма вызова [`H5Pset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L47062):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_libver_bounds(input_plist_id input_low input_high)
@@ -8830,13 +8831,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2842)
 
-  Источник: [H5Pfapl.c:2740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2740) · [H5Ppublic.h:4936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4936) · [Адаптер LMX: document.lm2:46211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46211)
+  Источник: [H5Pfapl.c:2740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2740) · [H5Ppublic.h:4936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4936) · [Адаптер LMX: document.lm2:47049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47049)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ffc647897216f222).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_local_heap_size_hint`](../../docs/core_catalog/bindings/document.lm2#L55441)
+- [`document\hdf5\H5Pset_local_heap_size_hint`](../../docs/core_catalog/bindings/document.lm2#L56100)
 
   H5Pset_local_heap_size_hint() используется с группами HDF5 оригинального стиля (см. «Мотивация» ниже) для указания ожидаемого максимального размера локальной heap size_hint для групп, созданных с помощью списка свойств создания группы `plist_id.`. Библиотека HDF5 затем использует \p size_hint для выделения непрерывное локальное пространство heap в файле для каждой группы, созданной с помощью `plist_id.`
 
@@ -8853,7 +8854,7 @@ Property list настраивает создание, доступ и пере�
                        (average_length_of_group_member_link_names + 2)
   ```
 
-  **Форма вызова [`H5Pset_local_heap_size_hint`](../../docs/core_catalog/bindings/document.lm2#L55441):**
+  **Форма вызова [`H5Pset_local_heap_size_hint`](../../docs/core_catalog/bindings/document.lm2#L56100):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_local_heap_size_hint(input_plist_id input_size_hint)
@@ -8890,13 +8891,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pgcpl.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-145)
 
-  Источник: [H5Pgcpl.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-135) · [H5Ppublic.h:9169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9169) · [Адаптер LMX: document.lm2:55428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55428)
+  Источник: [H5Pgcpl.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-135) · [H5Ppublic.h:9169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9169) · [Адаптер LMX: document.lm2:56087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56087)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5c32dd2eb6d02c2e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_multi_type`](../../docs/core_catalog/bindings/document.lm2#L46068)
+- [`document\hdf5\H5Pset_multi_type`](../../docs/core_catalog/bindings/document.lm2#L46907)
 
   H5Pset_multi_type() устанавливает свойство \Emph{type данных} в списке свойств доступа к файлам. `fapl_id.` Этот параметр позволяет пользовательскому приложению указать type данных, к которым приложение желает получить доступ, чтобы приложение могло получить file handle для низкоуровневого доступа к конкретному member набора файлов \TText{MULTI}, в которых хранится этот type данных. file handle извлекается отдельным вызовом H5Fget_vfd_handle() (или, в особых случаях, H5FDget_vfd_handle(); см. `VFLTN`.
 
@@ -8907,7 +8908,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_multi_type`](../../docs/core_catalog/bindings/document.lm2#L46068):**
+  **Форма вызова [`H5Pset_multi_type`](../../docs/core_catalog/bindings/document.lm2#L46907):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_multi_type(input_fapl_id input_type)
@@ -8952,13 +8953,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2079)
 
-  Источник: [H5Pfapl.c:2066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2066) · [H5Ppublic.h:5316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5316) · [Адаптер LMX: document.lm2:46055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46055)
+  Источник: [H5Pfapl.c:2066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2066) · [H5Ppublic.h:5316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5316) · [Адаптер LMX: document.lm2:46894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46894)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d41e8fc8a8f3cbf0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_relax_file_integrity_checks`](../../docs/core_catalog/bindings/document.lm2#L56268)
+- [`document\hdf5\H5Pset_relax_file_integrity_checks`](../../docs/core_catalog/bindings/document.lm2#L56913)
 
   #H5F_RFIC_UNUSUAL_NUM_UNUSED_NUMERIC_BITS подавляет проверки целостности для обнаружения необычно высоких значений количества неиспользуемых bit в class числовых datatype (H5T_INTEGER, H5T_FLOAT,  и H5T_BITFIELD).
 
@@ -8968,7 +8969,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_relax_file_integrity_checks`](../../docs/core_catalog/bindings/document.lm2#L56268):**
+  **Форма вызова [`H5Pset_relax_file_integrity_checks`](../../docs/core_catalog/bindings/document.lm2#L56913):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_relax_file_integrity_checks(input_plist_id input_flags)
@@ -8998,13 +8999,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:6446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6446)
 
-  Источник: [H5Pfapl.c:6434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6434) · [H5Ppublic.h:5813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5813) · [Адаптер LMX: document.lm2:56255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56255)
+  Источник: [H5Pfapl.c:6434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6434) · [H5Ppublic.h:5813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5813) · [Адаптер LMX: document.lm2:56900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56900)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c3960ce5564e2300).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_shared_mesg_index`](../../docs/core_catalog/bindings/document.lm2#L56723)
+- [`document\hdf5\H5Pset_shared_mesg_index`](../../docs/core_catalog/bindings/document.lm2#L57353)
 
   H5Pset_shared_mesg_index() используется для настройки указанного index сообщения заголовка общего object, установки type сообщений, которые могут храниться в index, и минимального размера каждого сообщения.
 
@@ -9014,7 +9015,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_shared_mesg_index`](../../docs/core_catalog/bindings/document.lm2#L56723):**
+  **Форма вызова [`H5Pset_shared_mesg_index`](../../docs/core_catalog/bindings/document.lm2#L57353):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_shared_mesg_index(input_plist_id input_index_num input_mesg_type_flags input_min_mesg_size)
@@ -9079,13 +9080,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-811)
 
-  Источник: [H5Pfcpl.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-796) · [H5Ppublic.h:3167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3167) · [Адаптер LMX: document.lm2:56708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56708)
+  Источник: [H5Pfcpl.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-796) · [H5Ppublic.h:3167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3167) · [Адаптер LMX: document.lm2:57340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-57340)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c03c7cf64b7224cd).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_shared_mesg_nindexes`](../../docs/core_catalog/bindings/document.lm2#L56168)
+- [`document\hdf5\H5Pset_shared_mesg_nindexes`](../../docs/core_catalog/bindings/document.lm2#L56813)
 
   H5Pset_shared_mesg_nindexes() устанавливает количество index сообщений заголовка общего object в указанном списке свойств создания файла.
 
@@ -9095,7 +9096,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_shared_mesg_nindexes`](../../docs/core_catalog/bindings/document.lm2#L56168):**
+  **Форма вызова [`H5Pset_shared_mesg_nindexes`](../../docs/core_catalog/bindings/document.lm2#L56813):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_shared_mesg_nindexes(input_plist_id input_nindexes)
@@ -9124,13 +9125,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-744)
 
-  Источник: [H5Pfcpl.c:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-727) · [H5Ppublic.h:3236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3236) · [Адаптер LMX: document.lm2:56156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56156)
+  Источник: [H5Pfcpl.c:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-727) · [H5Ppublic.h:3236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3236) · [Адаптер LMX: document.lm2:56801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56801)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3d33fad551214512).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_shared_mesg_phase_change`](../../docs/core_catalog/bindings/document.lm2#L56685)
+- [`document\hdf5\H5Pset_shared_mesg_phase_change`](../../docs/core_catalog/bindings/document.lm2#L57318)
 
   H5Pset_shared_mesg_phase_change() устанавливает пороговые значения для хранения index сообщений заголовка общего object в файле. Эти пороговые значения фазового изменения определяют точку, в которой механизм хранения index переходит от более компактного format списка к более ориентированному на производительность format B-дерева и наоборот.
 
@@ -9140,7 +9141,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_shared_mesg_phase_change`](../../docs/core_catalog/bindings/document.lm2#L56685):**
+  **Форма вызова [`H5Pset_shared_mesg_phase_change`](../../docs/core_catalog/bindings/document.lm2#L57318):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_shared_mesg_phase_change(input_plist_id input_max_list input_min_btree)
@@ -9169,13 +9170,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:1095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1095)
 
-  Источник: [H5Pfcpl.c:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1078) · [H5Ppublic.h:3268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3268) · [Адаптер LMX: document.lm2:56669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56669)
+  Источник: [H5Pfcpl.c:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1078) · [H5Ppublic.h:3268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3268) · [Адаптер LMX: document.lm2:57303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-57303)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_66dad18b22368059).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_sizes`](../../docs/core_catalog/bindings/document.lm2#L55753)
+- [`document\hdf5\H5Pset_sizes`](../../docs/core_catalog/bindings/document.lm2#L56409)
 
   H5Pset_sizes() устанавливает размер offset и длины в byte, используемых для адресации object в файле HDF5. Эта function действительна только для списков свойств создания файлов. При передаче значения 0 для одного из parameter сохраняется текущее значение. Значение по умолчанию для обоих значений такое же, как sizeof(hsize_t) в библиотеке (обычно 8 byte). В настоящее время допустимыми значениями являются 2, 4, 8  и 16.
 
@@ -9185,7 +9186,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_sizes`](../../docs/core_catalog/bindings/document.lm2#L55753):**
+  **Форма вызова [`H5Pset_sizes`](../../docs/core_catalog/bindings/document.lm2#L56409):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_sizes(input_plist_id input_sizeof_addr input_sizeof_size)
@@ -9205,13 +9206,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-389)
 
-  Источник: [H5Pfcpl.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-377) · [H5Ppublic.h:3304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3304) · [Адаптер LMX: document.lm2:55738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55738)
+  Источник: [H5Pfcpl.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-377) · [H5Ppublic.h:3304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3304) · [Адаптер LMX: document.lm2:56395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56395)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ef022c151ac168c1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_small_data_block_size`](../../docs/core_catalog/bindings/document.lm2#L51750)
+- [`document\hdf5\H5Pset_small_data_block_size`](../../docs/core_catalog/bindings/document.lm2#L52453)
 
   H5Pset_small_data_block_size() резервирует блоки по byte `size` для непрерывного хранения части необработанных данных dataset \Emph{small}. Затем библиотека HDF5 записывает необработанные данные из небольших dataset в это зарезервированное пространство, тем самым уменьшая ненужные разрывы внутри блоков метаданных и улучшая производительность ввода-вывода.
 
@@ -9221,7 +9222,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_small_data_block_size`](../../docs/core_catalog/bindings/document.lm2#L51750):**
+  **Форма вызова [`H5Pset_small_data_block_size`](../../docs/core_catalog/bindings/document.lm2#L52453):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_small_data_block_size(input_fapl_id input_size)
@@ -9253,13 +9254,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2689)
 
-  Источник: [H5Pfapl.c:2669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2669) · [H5Ppublic.h:5433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5433) · [Адаптер LMX: document.lm2:51728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51728)
+  Источник: [H5Pfapl.c:2669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2669) · [H5Ppublic.h:5433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5433) · [Адаптер LMX: document.lm2:52431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52431)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f650708bdb647574).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_sym_k`](../../docs/core_catalog/bindings/document.lm2#L56635)
+- [`document\hdf5\H5Pset_sym_k`](../../docs/core_catalog/bindings/document.lm2#L57270)
 
   H5Pset_sym_k() устанавливает размер parameter, используемых для управления узлами таблицы символов.
 
@@ -9269,7 +9270,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_sym_k`](../../docs/core_catalog/bindings/document.lm2#L56635):**
+  **Форма вызова [`H5Pset_sym_k`](../../docs/core_catalog/bindings/document.lm2#L57270):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_sym_k(input_plist_id input_ik input_lk)
@@ -9304,13 +9305,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-495)
 
-  Источник: [H5Pfcpl.c:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-472) · [H5Ppublic.h:3328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3328) · [Адаптер LMX: document.lm2:56623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56623)
+  Источник: [H5Pfcpl.c:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-472) · [H5Ppublic.h:3328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3328) · [Адаптер LMX: document.lm2:57259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-57259)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_aecf46cf342dba29).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_userblock`](../../docs/core_catalog/bindings/document.lm2#L51811)
+- [`document\hdf5\H5Pset_userblock`](../../docs/core_catalog/bindings/document.lm2#L52514)
 
   H5Pset_userblock() устанавливает размер пользовательского блока списка свойств создания файла. Размер пользовательского блока по умолчанию — 0; ему может быть присвоена любая степень 2, равная 512 или выше (512, 1024, 2048, etc.).
 
@@ -9320,7 +9321,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_userblock`](../../docs/core_catalog/bindings/document.lm2#L51811):**
+  **Форма вызова [`H5Pset_userblock`](../../docs/core_catalog/bindings/document.lm2#L52514):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_userblock(input_plist_id input_size)
@@ -9340,7 +9341,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-314)
 
-  Источник: [H5Pfcpl.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-303) · [H5Ppublic.h:3370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3370) · [Адаптер LMX: document.lm2:51800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51800)
+  Источник: [H5Pfcpl.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-303) · [H5Ppublic.h:3370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3370) · [Адаптер LMX: document.lm2:52503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52503)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e207fb04d5a4fd1a).
 
@@ -9355,13 +9356,13 @@ Property list настраивает создание, доступ и пере�
 | `func`, `udata` | Callback обхода/преобразования и передаваемое ему пользовательское состояние. Callback получает сведения о текущем объекте по своему контракту. |
 | `expression`, `boundary`, `alloc_func`, `alloc_info`, `free_func`, `free_info`, `selection_io_mode`, `dims` | Выражение преобразования данных, граница вызова append-callback и аллокаторы variable-length данных с их состоянием; selection_io_mode выбирает способ I/O выборки. |
 
-- [`document\hdf5\H5Pget_actual_selection_io_mode`](../../docs/core_catalog/bindings/document.lm2#L55102)
+- [`document\hdf5\H5Pget_actual_selection_io_mode`](../../docs/core_catalog/bindings/document.lm2#L55769)
 
   Мотивация: Пользователь может запросить выполнение выбора ввода-вывода через список свойств передачи данных (DXPL). Это можно использовать для включения коллективного ввода-вывода с преобразованием type или для пользовательских VFD, которые поддерживают векторный или выборочный ввод-вывод. Однако существуют условия, при которых HDF5 может отказаться от выбора или векторного ввода-вывода и вместо этого выполнить устаревший (скалярный) ввод-вывод. Эта function позволяет пользователю определить, какой type или type ввода-вывода были фактически выполнены.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_actual_selection_io_mode`](../../docs/core_catalog/bindings/document.lm2#L55102):**
+  **Форма вызова [`H5Pget_actual_selection_io_mode`](../../docs/core_catalog/bindings/document.lm2#L55769):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_actual_selection_io_mode(input_plist_id input_actual_selection_io_mode)
@@ -9391,19 +9392,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:2474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2474)
 
-  Источник: [H5Ppublic.h:8706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8706) · [Адаптер LMX: document.lm2:55090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55090) · [H5Ppublic.h:8759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8759) · [Адаптер LMX: document.lm2:55090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55090)
+  Источник: [H5Ppublic.h:8706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8706) · [Адаптер LMX: document.lm2:55757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55757) · [H5Ppublic.h:8759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8759) · [Адаптер LMX: document.lm2:55757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55757)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_30d87e7967f1f1a7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_append_flush`](../../docs/core_catalog/bindings/document.lm2#L56417)
+- [`document\hdf5\H5Pget_append_flush`](../../docs/core_catalog/bindings/document.lm2#L57055)
 
   H5Pget_append_flush() получает следующую информацию из списка свойств доступа к dataset, `dapl_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_append_flush`](../../docs/core_catalog/bindings/document.lm2#L56417):**
+  **Форма вызова [`H5Pget_append_flush`](../../docs/core_catalog/bindings/document.lm2#L57055):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_append_flush(input_dapl_id input_dims input_boundary input_func input_udata)
@@ -9422,19 +9423,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1352)
 
-  Источник: [H5Ppublic.h:7310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7310) · [Адаптер LMX: document.lm2:56402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56402) · [H5Ppublic.h:7341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7341) · [Адаптер LMX: document.lm2:56402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56402)
+  Источник: [H5Ppublic.h:7310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7310) · [Адаптер LMX: document.lm2:57040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-57040) · [H5Ppublic.h:7341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7341) · [Адаптер LMX: document.lm2:57040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-57040)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_78bc168b870d169e).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_data_transform`](../../docs/core_catalog/bindings/document.lm2#L53592)
+- [`document\hdf5\H5Pget_data_transform`](../../docs/core_catalog/bindings/document.lm2#L54282)
 
   H5Pget_data_transform() извлекает выражение преобразования данных, ранее установленное в списке свойств передачи dataset `plist_id` с помощью H5Pset_data_transform().
 
   **Результат:** Успех: размер выражения преобразования. Неудача: отрицательное значение.
 
-  **Форма вызова [`H5Pget_data_transform`](../../docs/core_catalog/bindings/document.lm2#L53592):**
+  **Форма вызова [`H5Pget_data_transform`](../../docs/core_catalog/bindings/document.lm2#L54282):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_data_transform(input_plist_id input_expression input_size)
@@ -9457,13 +9458,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1042)
 
-  Источник: [H5Ppublic.h:7911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7911) · [Адаптер LMX: document.lm2:53580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53580) · [H5Ppublic.h:7948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7948) · [Адаптер LMX: document.lm2:53580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53580)
+  Источник: [H5Ppublic.h:7911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7911) · [Адаптер LMX: document.lm2:54270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54270) · [H5Ppublic.h:7948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7948) · [Адаптер LMX: document.lm2:54270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54270)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_208e6134bdfdc7bf).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_edc_check`](../../docs/core_catalog/bindings/document.lm2#L42582)
+- [`document\hdf5\H5Pget_edc_check`](../../docs/core_catalog/bindings/document.lm2#L43600)
 
   H5Pget_edc_check() запрашивает список свойств передачи dataset `plist`, чтобы определить, включено ли обнаружение ошибок для операций чтения данных.
 
@@ -9473,7 +9474,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pget_edc_check`](../../docs/core_catalog/bindings/document.lm2#L42582):**
+  **Форма вызова [`H5Pget_edc_check`](../../docs/core_catalog/bindings/document.lm2#L43600):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_edc_check(input_plist_id)
@@ -9493,19 +9494,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1288)
 
-  Источник: [H5Pdxpl.c:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1275) · [H5Ppublic.h:7949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7949) · [Адаптер LMX: document.lm2:42572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42572)
+  Источник: [H5Pdxpl.c:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1275) · [H5Ppublic.h:7949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7949) · [Адаптер LMX: document.lm2:43590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43590)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_56adafcf48f1dc97).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_hyper_vector_size`](../../docs/core_catalog/bindings/document.lm2#L54644)
+- [`document\hdf5\H5Pget_hyper_vector_size`](../../docs/core_catalog/bindings/document.lm2#L55324)
 
   H5Pget_hyper_vector_size() извлекает количество векторов ввода-вывода, которые необходимо накопить в memory перед их передачей на нижние уровни библиотеки HDF5 для чтения или записи фактических данных.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_hyper_vector_size`](../../docs/core_catalog/bindings/document.lm2#L54644):**
+  **Форма вызова [`H5Pget_hyper_vector_size`](../../docs/core_catalog/bindings/document.lm2#L55324):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_hyper_vector_size(input_fapl_id input_size)
@@ -9522,19 +9523,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1669)
 
-  Источник: [H5Ppublic.h:7968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7968) · [Адаптер LMX: document.lm2:54634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54634) · [H5Ppublic.h:7990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7990) · [Адаптер LMX: document.lm2:54634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54634)
+  Источник: [H5Ppublic.h:7968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7968) · [Адаптер LMX: document.lm2:55314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55314) · [H5Ppublic.h:7990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7990) · [Адаптер LMX: document.lm2:55314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55314)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_da7a3a271905f1d1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_io_threads`](../../docs/core_catalog/bindings/document.lm2#L54352)
+- [`document\hdf5\H5Pget_io_threads`](../../docs/core_catalog/bindings/document.lm2#L55035)
 
   H5Pget_io_threads() получает свойство "I/O threads enabled" из списка свойств передачи dataset. `plist_id.` Это свойство определяет, разрешено ли библиотеке использовать внутреннюю многопоточность для ускорения ввода-вывода. Значение по умолчанию для io_threads_enabled — true. Однако внутренняя многопоточность должна быть включена с помощью H5TSset_internal_threads(), прежде чем библиотека сможет использовать thread для ускорения ввода-вывода.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_io_threads`](../../docs/core_catalog/bindings/document.lm2#L54352):**
+  **Форма вызова [`H5Pget_io_threads`](../../docs/core_catalog/bindings/document.lm2#L55035):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_io_threads(input_plist_id input_io_threads_enabled)
@@ -9551,19 +9552,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:2672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2672)
 
-  Источник: [H5Ppublic.h:8840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8840) · [Адаптер LMX: document.lm2:54341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54341) · [H5Ppublic.h:8865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8865) · [Адаптер LMX: document.lm2:54341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54341)
+  Источник: [H5Ppublic.h:8840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8840) · [Адаптер LMX: document.lm2:55024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55024) · [H5Ppublic.h:8865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8865) · [Адаптер LMX: document.lm2:55024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55024)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c0b4370b58ca3421).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_modify_write_buf`](../../docs/core_catalog/bindings/document.lm2#L54392)
+- [`document\hdf5\H5Pget_modify_write_buf`](../../docs/core_catalog/bindings/document.lm2#L55075)
 
   H5Pget_modify_write_buf() получает свойство "modify write buffer" из списка свойств передачи dataset `plist_id.`. Это свойство определяет, разрешено ли библиотеке изменять содержимое buffer записи, передаваемых в программы HDF5 API , которым передается plist_id. Значение по умолчанию для modify_write_buf — false.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_modify_write_buf`](../../docs/core_catalog/bindings/document.lm2#L54392):**
+  **Форма вызова [`H5Pget_modify_write_buf`](../../docs/core_catalog/bindings/document.lm2#L55075):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_modify_write_buf(input_plist_id input_modify_write_buf)
@@ -9578,19 +9579,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:2604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2604)
 
-  Источник: [H5Ppublic.h:8790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8790) · [Адаптер LMX: document.lm2:54381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54381) · [H5Ppublic.h:8810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8810) · [Адаптер LMX: document.lm2:54381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54381)
+  Источник: [H5Ppublic.h:8790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8790) · [Адаптер LMX: document.lm2:55064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55064) · [H5Ppublic.h:8810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8810) · [Адаптер LMX: document.lm2:55064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55064)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d6fb1133debf9b2a).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_no_selection_io_cause`](../../docs/core_catalog/bindings/document.lm2#L55119)
+- [`document\hdf5\H5Pget_no_selection_io_cause`](../../docs/core_catalog/bindings/document.lm2#L55786)
 
   Мотивация: пользователь может запросить выполнение выбора ввода-вывода через список свойств передачи данных (DXPL). Это можно использовать для включения коллективного ввода-вывода с преобразованием type или для пользовательских VFD, которые поддерживают векторный или выборочный ввод-вывод. Однако существуют условия, при которых HDF5 может отказаться от выбора или векторного ввода-вывода и вместо этого выполнить устаревший (скалярный) ввод-вывод.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_no_selection_io_cause`](../../docs/core_catalog/bindings/document.lm2#L55119):**
+  **Форма вызова [`H5Pget_no_selection_io_cause`](../../docs/core_catalog/bindings/document.lm2#L55786):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_no_selection_io_cause(input_plist_id input_no_selection_io_cause)
@@ -9623,13 +9624,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:2442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2442)
 
-  Источник: [H5Ppublic.h:8644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8644) · [Адаптер LMX: document.lm2:55106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55106) · [H5Ppublic.h:8704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8704) · [Адаптер LMX: document.lm2:55106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55106)
+  Источник: [H5Ppublic.h:8644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8644) · [Адаптер LMX: document.lm2:55773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55773) · [H5Ppublic.h:8704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8704) · [Адаптер LMX: document.lm2:55773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55773)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d6b151632f7ce192).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_preserve`](../../docs/core_catalog/bindings/document.lm2#L42692)
+- [`document\hdf5\H5Pget_preserve`](../../docs/core_catalog/bindings/document.lm2#L43710)
 
   H5Pget_preserve() проверяет состояние списка свойств передачи dataset.
 
@@ -9641,7 +9642,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pget_preserve`](../../docs/core_catalog/bindings/document.lm2#L42692):**
+  **Форма вызова [`H5Pget_preserve`](../../docs/core_catalog/bindings/document.lm2#L43710):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_preserve(input_plist_id)
@@ -9664,19 +9665,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1216)
 
-  Источник: [H5Pdxpl.c:1204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1204) · [H5Ppublic.h:7991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7991) · [Адаптер LMX: document.lm2:42668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42668)
+  Источник: [H5Pdxpl.c:1204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1204) · [H5Ppublic.h:7991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7991) · [Адаптер LMX: document.lm2:43686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_aef44ab37d6c0e60).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_selection_io`](../../docs/core_catalog/bindings/document.lm2#L52609)
+- [`document\hdf5\H5Pget_selection_io`](../../docs/core_catalog/bindings/document.lm2#L53301)
 
   H5Pget_selection_io() запрашивает выбранный режим ввода-вывода, установленный в списке свойств передачи dataset `plist_id.`
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_selection_io`](../../docs/core_catalog/bindings/document.lm2#L52609):**
+  **Форма вызова [`H5Pget_selection_io`](../../docs/core_catalog/bindings/document.lm2#L53301):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_selection_io(input_plist_id input_selection_io_mode)
@@ -9696,19 +9697,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:2412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2412)
 
-  Источник: [H5Ppublic.h:8617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8617) · [Адаптер LMX: document.lm2:52600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52600) · [H5Ppublic.h:8642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8642) · [Адаптер LMX: document.lm2:52600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52600)
+  Источник: [H5Ppublic.h:8617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8617) · [Адаптер LMX: document.lm2:53292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53292) · [H5Ppublic.h:8642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8642) · [Адаптер LMX: document.lm2:53292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53292)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9562cfdc570161f3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_type_conv_cb`](../../docs/core_catalog/bindings/document.lm2#L53211)
+- [`document\hdf5\H5Pget_type_conv_cb`](../../docs/core_catalog/bindings/document.lm2#L53902)
 
   H5Pget_type_conv_cb() получает пользовательскую callback преобразования datatype `op` в списке свойств передачи dataset dxpl_id.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_type_conv_cb`](../../docs/core_catalog/bindings/document.lm2#L53211):**
+  **Форма вызова [`H5Pget_type_conv_cb`](../../docs/core_catalog/bindings/document.lm2#L53902):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_type_conv_cb(input_dxpl_id input_op input_operate_data)
@@ -9729,19 +9730,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1389)
 
-  Источник: [H5Ppublic.h:8016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8016) · [Адаптер LMX: document.lm2:53199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53199) · [H5Ppublic.h:8043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8043) · [Адаптер LMX: document.lm2:53199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53199)
+  Источник: [H5Ppublic.h:8016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8016) · [Адаптер LMX: document.lm2:53890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53890) · [H5Ppublic.h:8043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8043) · [Адаптер LMX: document.lm2:53890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53890)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b5bc4c8f1acfa77b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_vlen_mem_manager`](../../docs/core_catalog/bindings/document.lm2#L53106)
+- [`document\hdf5\H5Pget_vlen_mem_manager`](../../docs/core_catalog/bindings/document.lm2#L53797)
 
   H5Pget_vlen_mem_manager() — это function-компаньон H5Pset_vlen_mem_manager(), возвращающая parameter, установленные этой function.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_vlen_mem_manager`](../../docs/core_catalog/bindings/document.lm2#L53106):**
+  **Форма вызова [`H5Pget_vlen_mem_manager`](../../docs/core_catalog/bindings/document.lm2#L53797):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_vlen_mem_manager(input_plist_id input_alloc_func input_alloc_info input_free_func input_free_info)
@@ -9756,19 +9757,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1588)
 
-  Источник: [H5Ppublic.h:8044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8044) · [Адаптер LMX: document.lm2:53088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53088) · [H5Ppublic.h:8068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8068) · [Адаптер LMX: document.lm2:53088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53088)
+  Источник: [H5Ppublic.h:8044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8044) · [Адаптер LMX: document.lm2:53779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53779) · [H5Ppublic.h:8068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8068) · [Адаптер LMX: document.lm2:53779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53779)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f4dd76efb5a2cfdc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_append_flush`](../../docs/core_catalog/bindings/document.lm2#L56397)
+- [`document\hdf5\H5Pset_append_flush`](../../docs/core_catalog/bindings/document.lm2#L57035)
 
   H5Pset_append_flush() устанавливает следующие два действия для dataset, связанного со списком свойств доступа к dataset `dapl_id`:
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pset_append_flush`](../../docs/core_catalog/bindings/document.lm2#L56397):**
+  **Форма вызова [`H5Pset_append_flush`](../../docs/core_catalog/bindings/document.lm2#L57035):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_append_flush(input_dapl_id input_ndims input_boundary input_func input_udata)
@@ -9809,13 +9810,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1291)
 
-  Источник: [H5Ppublic.h:7496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7496) · [Адаптер LMX: document.lm2:56381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56381) · [H5Ppublic.h:7570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7570) · [Адаптер LMX: document.lm2:56381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56381)
+  Источник: [H5Ppublic.h:7496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7496) · [Адаптер LMX: document.lm2:57019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-57019) · [H5Ppublic.h:7570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7570) · [Адаптер LMX: document.lm2:57019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-57019)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ec50b40c654f475b).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_data_transform`](../../docs/core_catalog/bindings/document.lm2#L47502)
+- [`document\hdf5\H5Pset_data_transform`](../../docs/core_catalog/bindings/document.lm2#L48331)
 
   H5Pset_data_transform() устанавливает преобразование данных, которое будет использоваться для чтения и записи данных. Эта function работает со списком свойств передачи dataset `plist_id.`.
 
@@ -9825,7 +9826,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_data_transform`](../../docs/core_catalog/bindings/document.lm2#L47502):**
+  **Форма вызова [`H5Pset_data_transform`](../../docs/core_catalog/bindings/document.lm2#L48331):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_data_transform(input_plist_id input_expression)
@@ -9850,13 +9851,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-982)
 
-  Источник: [H5Pdxpl.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-972) · [H5Ppublic.h:8147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8147) · [Адаптер LMX: document.lm2:47491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47491)
+  Источник: [H5Pdxpl.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-972) · [H5Ppublic.h:8147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8147) · [Адаптер LMX: document.lm2:48320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48320)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3b03adc77640e8b1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_edc_check`](../../docs/core_catalog/bindings/document.lm2#L46816)
+- [`document\hdf5\H5Pset_edc_check`](../../docs/core_catalog/bindings/document.lm2#L47645)
 
   H5Pset_edc_check() устанавливает список свойств передачи dataset `plist`, чтобы включить или отключить обнаружение ошибок при чтении данных.
 
@@ -9866,7 +9867,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_edc_check`](../../docs/core_catalog/bindings/document.lm2#L46816):**
+  **Форма вызова [`H5Pset_edc_check`](../../docs/core_catalog/bindings/document.lm2#L47645):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_edc_check(input_plist_id input_check)
@@ -9897,13 +9898,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1252)
 
-  Источник: [H5Pdxpl.c:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1239) · [H5Ppublic.h:8181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8181) · [Адаптер LMX: document.lm2:46805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46805)
+  Источник: [H5Pdxpl.c:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1239) · [H5Ppublic.h:8181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8181) · [Адаптер LMX: document.lm2:47634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47634)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b00e2c73e3459964).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_hyper_vector_size`](../../docs/core_catalog/bindings/document.lm2#L55457)
+- [`document\hdf5\H5Pset_hyper_vector_size`](../../docs/core_catalog/bindings/document.lm2#L56116)
 
   H5Pset_hyper_vector_size() устанавливает количество векторов ввода-вывода, которые должны накапливаться в memory перед их передачей на нижние уровни библиотеки HDF5 для чтения или записи фактических данных.
 
@@ -9913,7 +9914,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_hyper_vector_size`](../../docs/core_catalog/bindings/document.lm2#L55457):**
+  **Форма вызова [`H5Pset_hyper_vector_size`](../../docs/core_catalog/bindings/document.lm2#L56116):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_hyper_vector_size(input_plist_id input_size)
@@ -9954,13 +9955,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1636)
 
-  Источник: [H5Pdxpl.c:1617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1617) · [H5Ppublic.h:8259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8259) · [Адаптер LMX: document.lm2:55445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55445)
+  Источник: [H5Pdxpl.c:1617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1617) · [H5Ppublic.h:8259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8259) · [Адаптер LMX: document.lm2:56104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56104)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_cef8a020540d0c95).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_io_threads`](../../docs/core_catalog/bindings/document.lm2#L52255)
+- [`document\hdf5\H5Pset_io_threads`](../../docs/core_catalog/bindings/document.lm2#L52948)
 
   H5Pset_io_threads() устанавливает, разрешено ли библиотеке использовать внутреннюю многопоточность для ускорения ввода-вывода. По умолчанию для этого параметра установлено значение true. Однако внутренняя многопоточность должна быть включена с помощью H5TSset_internal_threads(), прежде чем библиотека сможет использовать thread для ускорения ввода-вывода. H5Pset_io_threads() можно использовать для отключения этого ускорения для конкретной операции, даже если внутренняя обработка thread включена глобально.
 
@@ -9971,7 +9972,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_io_threads`](../../docs/core_catalog/bindings/document.lm2#L52255):**
+  **Форма вызова [`H5Pset_io_threads`](../../docs/core_catalog/bindings/document.lm2#L52948):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_io_threads(input_plist_id input_io_threads_enabled)
@@ -9993,13 +9994,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:2637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2637)
 
-  Источник: [H5Pdxpl.c:2625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2625) · [H5Ppublic.h:8813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8813) · [Адаптер LMX: document.lm2:52242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52242)
+  Источник: [H5Pdxpl.c:2625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2625) · [H5Ppublic.h:8813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8813) · [Адаптер LMX: document.lm2:52935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52935)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_64e71f9f59f500e4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_modify_write_buf`](../../docs/core_catalog/bindings/document.lm2#L52298)
+- [`document\hdf5\H5Pset_modify_write_buf`](../../docs/core_catalog/bindings/document.lm2#L52991)
 
   H5Pset_modify_write_buf() устанавливает, разрешено ли библиотеке изменять содержимое buffer записи, передаваемых в HDF5 API , которым передается список свойств передачи dataset `plist_id.`. Значение по умолчанию для modify_write_buf — false.
 
@@ -10010,7 +10011,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_modify_write_buf`](../../docs/core_catalog/bindings/document.lm2#L52298):**
+  **Форма вызова [`H5Pset_modify_write_buf`](../../docs/core_catalog/bindings/document.lm2#L52991):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_modify_write_buf(input_plist_id input_modify_write_buf)
@@ -10034,13 +10035,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:2571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2571)
 
-  Источник: [H5Pdxpl.c:2559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2559) · [H5Ppublic.h:8761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8761) · [Адаптер LMX: document.lm2:52286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52286)
+  Источник: [H5Pdxpl.c:2559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2559) · [H5Ppublic.h:8761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8761) · [Адаптер LMX: document.lm2:52979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52979)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_64a0928f498b7909).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_preserve`](../../docs/core_catalog/bindings/document.lm2#L52312)
+- [`document\hdf5\H5Pset_preserve`](../../docs/core_catalog/bindings/document.lm2#L53005)
 
   H5Pset_preserve() устанавливает статус списка свойств передачи dataset на 1 или `0.`.
 
@@ -10050,7 +10051,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_preserve`](../../docs/core_catalog/bindings/document.lm2#L52312):**
+  **Форма вызова [`H5Pset_preserve`](../../docs/core_catalog/bindings/document.lm2#L53005):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_preserve(input_plist_id input_status)
@@ -10076,13 +10077,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1183)
 
-  Источник: [H5Pdxpl.c:1169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1169) · [H5Ppublic.h:8292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8292) · [Адаптер LMX: document.lm2:52302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52302)
+  Источник: [H5Pdxpl.c:1169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1169) · [H5Ppublic.h:8292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8292) · [Адаптер LMX: document.lm2:52995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52995)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3e9a48fb1c37fc6b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_selection_io`](../../docs/core_catalog/bindings/document.lm2#L45922)
+- [`document\hdf5\H5Pset_selection_io`](../../docs/core_catalog/bindings/document.lm2#L46761)
 
   H5Pset_selection_io() устанавливает выбранный режим ввода-вывода selection_io_mode в списке свойств передачи dataset `plist_id.`
 
@@ -10093,7 +10094,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_selection_io`](../../docs/core_catalog/bindings/document.lm2#L45922):**
+  **Форма вызова [`H5Pset_selection_io`](../../docs/core_catalog/bindings/document.lm2#L46761):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_selection_io(input_plist_id input_selection_io_mode)
@@ -10126,13 +10127,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:2375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2375)
 
-  Источник: [H5Pdxpl.c:2360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2360) · [H5Ppublic.h:8574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8574) · [Адаптер LMX: document.lm2:45911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45911)
+  Источник: [H5Pdxpl.c:2360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2360) · [H5Ppublic.h:8574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8574) · [Адаптер LMX: document.lm2:46750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46750)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f4e0ee7270c47c0d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_type_conv_cb`](../../docs/core_catalog/bindings/document.lm2#L46641)
+- [`document\hdf5\H5Pset_type_conv_cb`](../../docs/core_catalog/bindings/document.lm2#L47471)
 
   H5Pset_type_conv_cb() устанавливает определяемую пользователем callback преобразования datatype `op` в списке свойств передачи dataset \p dxpl_id
 
@@ -10142,7 +10143,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_type_conv_cb`](../../docs/core_catalog/bindings/document.lm2#L46641):**
+  **Форма вызова [`H5Pset_type_conv_cb`](../../docs/core_catalog/bindings/document.lm2#L47471):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_type_conv_cb(input_dxpl_id input_op input_operate_data)
@@ -10169,13 +10170,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1354)
 
-  Источник: [H5Pdxpl.c:1342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1342) · [H5Ppublic.h:8321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8321) · [Адаптер LMX: document.lm2:46628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46628)
+  Источник: [H5Pdxpl.c:1342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1342) · [H5Ppublic.h:8321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8321) · [Адаптер LMX: document.lm2:47458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47458)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4c3ca7201f92b1ca).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_vlen_mem_manager`](../../docs/core_catalog/bindings/document.lm2#L46353)
+- [`document\hdf5\H5Pset_vlen_mem_manager`](../../docs/core_catalog/bindings/document.lm2#L47189)
 
   H5Pset_vlen_mem_manager() устанавливает диспетчер memory для выделения datatype переменной длины в H5Dread() и освобождает в H5Dvlen_reclaim().
 
@@ -10185,7 +10186,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_vlen_mem_manager`](../../docs/core_catalog/bindings/document.lm2#L46353):**
+  **Форма вызова [`H5Pset_vlen_mem_manager`](../../docs/core_catalog/bindings/document.lm2#L47189):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_vlen_mem_manager(input_plist_id input_alloc_func input_alloc_info input_free_func input_free_info)
@@ -10216,7 +10217,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1558)
 
-  Источник: [H5Pdxpl.c:1541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1541) · [H5Ppublic.h:8351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8351) · [Адаптер LMX: document.lm2:46334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46334)
+  Источник: [H5Pdxpl.c:1541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1541) · [H5Ppublic.h:8351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8351) · [Адаптер LMX: document.lm2:47170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47170)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_04499cd5f28d9be4).
 
@@ -10231,7 +10232,7 @@ Property list настраивает создание, доступ и пере�
 | `op_data`, `func` | Callback обхода/преобразования и передаваемое ему пользовательское состояние. Callback получает сведения о текущем объекте по своему контракту. |
 | `vol_id`, `vol_info`, `new_vol_id`, `new_vol_info`, `cap_flags`, `path` | VOL-коннектор и его настройки; path задаёт путь поиска уже именованного типа, cap_flags получает доступные возможности. |
 
-- [`document\hdf5\H5Padd_merge_committed_dtype_path`](../../docs/core_catalog/bindings/document.lm2#L47548)
+- [`document\hdf5\H5Padd_merge_committed_dtype_path`](../../docs/core_catalog/bindings/document.lm2#L48377)
 
   H5Padd_merge_committed_dtype_path() добавляет путь `path`, который указывает на зафиксированный datatype, в текущий список предлагаемых путей, хранящихся в списке свойств копирования object plist_id. Поиск, описанный в следующем абзаце, эффективен только в том случае, если #H5O_COPY_MERGE_COMMITTED_DTYPE_FLAG включен в списке свойств копирования object с помощью H5Pset_copy_object().
 
@@ -10241,7 +10242,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Padd_merge_committed_dtype_path`](../../docs/core_catalog/bindings/document.lm2#L47548):**
+  **Форма вызова [`H5Padd_merge_committed_dtype_path`](../../docs/core_catalog/bindings/document.lm2#L48377):**
 
   ```lm2
   document\hdf5\hdf5\H5Padd_merge_committed_dtype_path(input_plist_id input_path)
@@ -10310,13 +10311,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpypl.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-680)
 
-  Источник: [H5Pocpypl.c:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-661) · [H5Ppublic.h:9710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9710) · [Адаптер LMX: document.lm2:47535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47535)
+  Источник: [H5Pocpypl.c:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-661) · [H5Ppublic.h:9710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9710) · [Адаптер LMX: document.lm2:48364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48364)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_90e7be70fc7a9cf3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pfree_merge_committed_dtype_paths`](../../docs/core_catalog/bindings/document.lm2#L42627)
+- [`document\hdf5\H5Pfree_merge_committed_dtype_paths`](../../docs/core_catalog/bindings/document.lm2#L43645)
 
   H5Pfree_merge_committed_dtype_paths() очищает предложенные пути, хранящиеся в списке свойств копирования object. `plist_id.` Это предложенные пути, ранее установленные с помощью H5Padd_merge_committed_dtype_path().
 
@@ -10326,7 +10327,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pfree_merge_committed_dtype_paths`](../../docs/core_catalog/bindings/document.lm2#L42627):**
+  **Форма вызова [`H5Pfree_merge_committed_dtype_paths`](../../docs/core_catalog/bindings/document.lm2#L43645):**
 
   ```lm2
   document\hdf5\hdf5\H5Pfree_merge_committed_dtype_paths(input_plist_id)
@@ -10375,19 +10376,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpypl.c:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-739)
 
-  Источник: [H5Pocpypl.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-724) · [H5Ppublic.h:9825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9825) · [Адаптер LMX: document.lm2:42602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42602)
+  Источник: [H5Pocpypl.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-724) · [H5Ppublic.h:9825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9825) · [Адаптер LMX: document.lm2:43620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43620)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_258ab2f880f6f733).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_mcdt_search_cb`](../../docs/core_catalog/bindings/document.lm2#L53176)
+- [`document\hdf5\H5Pget_mcdt_search_cb`](../../docs/core_catalog/bindings/document.lm2#L53867)
 
   H5Pget_mcdt_search_cb() извлекает определяемую пользователем callback и пользовательские данные, которые установлены с помощью H5Pset_mcdt_search_cb() в списке свойств копирования object plist_id.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_mcdt_search_cb`](../../docs/core_catalog/bindings/document.lm2#L53176):**
+  **Форма вызова [`H5Pget_mcdt_search_cb`](../../docs/core_catalog/bindings/document.lm2#L53867):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_mcdt_search_cb(input_plist_id input_func input_op_data)
@@ -10416,13 +10417,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpypl.c:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-829)
 
-  Источник: [H5Ppublic.h:9901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9901) · [Адаптер LMX: document.lm2:53164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53164) · [H5Ppublic.h:9938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9938) · [Адаптер LMX: document.lm2:53164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53164)
+  Источник: [H5Ppublic.h:9901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9901) · [Адаптер LMX: document.lm2:53855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53855) · [H5Ppublic.h:9938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9938) · [Адаптер LMX: document.lm2:53855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53855)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_564b0df34feea6b3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_vol_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L55181)
+- [`document\hdf5\H5Pget_vol_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L55847)
 
   H5Pget_vol_cap_flags() запрашивает текущую информацию о соединителе VOL для FAPL, чтобы получить flag возможностей для stack соединителей VOL, которые будут использоваться в операции открытия или создания файла, использующей этот FAPL.
 
@@ -10433,7 +10434,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pget_vol_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L55181):**
+  **Форма вызова [`H5Pget_vol_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L55847):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_vol_cap_flags(input_plist_id input_cap_flags)
@@ -10464,19 +10465,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:6204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6204)
 
-  Источник: [H5Pfapl.c:6179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6179) · [H5Ppublic.h:5491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5491) · [Адаптер LMX: document.lm2:55170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55170)
+  Источник: [H5Pfapl.c:6179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6179) · [H5Ppublic.h:5491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5491) · [Адаптер LMX: document.lm2:55836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55836)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d85fd4d326c85785).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_vol_id`](../../docs/core_catalog/bindings/document.lm2#L53926)
+- [`document\hdf5\H5Pget_vol_id`](../../docs/core_catalog/bindings/document.lm2#L54611)
 
   H5Pget_vol_id() возвращает идентификатор соединителя VOL `vol_id` для списка свойств доступа к файлу `plist_id.`. Этот идентификатор следует закрыть с помощью H5VLclose().
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_vol_id`](../../docs/core_catalog/bindings/document.lm2#L53926):**
+  **Форма вызова [`H5Pget_vol_id`](../../docs/core_catalog/bindings/document.lm2#L54611):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_vol_id(input_plist_id input_vol_id)
@@ -10503,19 +10504,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:6097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6097)
 
-  Источник: [H5Ppublic.h:4165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4165) · [Адаптер LMX: document.lm2:53916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53916) · [H5Ppublic.h:4182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4182) · [Адаптер LMX: document.lm2:53916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53916)
+  Источник: [H5Ppublic.h:4165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4165) · [Адаптер LMX: document.lm2:54601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54601) · [H5Ppublic.h:4182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4182) · [Адаптер LMX: document.lm2:54601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54601)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ca5e3244b7a679da).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_vol_info`](../../docs/core_catalog/bindings/document.lm2#L54512)
+- [`document\hdf5\H5Pget_vol_info`](../../docs/core_catalog/bindings/document.lm2#L55193)
 
   H5Pget_vol_info() возвращает копию информации VOL `vol_info` для соединителя, указанного в списке свойств доступа к файлу plist_id.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_vol_info`](../../docs/core_catalog/bindings/document.lm2#L54512):**
+  **Форма вызова [`H5Pget_vol_info`](../../docs/core_catalog/bindings/document.lm2#L55193):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_vol_info(input_plist_id input_vol_info)
@@ -10530,13 +10531,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:6142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6142)
 
-  Источник: [H5Ppublic.h:4183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4183) · [Адаптер LMX: document.lm2:54502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54502) · [H5Ppublic.h:4200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4200) · [Адаптер LMX: document.lm2:54502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54502)
+  Источник: [H5Ppublic.h:4183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4183) · [Адаптер LMX: document.lm2:55183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55183) · [H5Ppublic.h:4200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4200) · [Адаптер LMX: document.lm2:55183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55183)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ef04b151d356ba27).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_mcdt_search_cb`](../../docs/core_catalog/bindings/document.lm2#L46372)
+- [`document\hdf5\H5Pset_mcdt_search_cb`](../../docs/core_catalog/bindings/document.lm2#L47208)
 
   H5Pset_mcdt_search_cb() позволяет приложению установить callback `func`, которая будет вызываться перед поиском в целевом файле соответствующего зафиксированного datatype. Процесс глобального поиска по умолчанию описан в H5Padd_merge_committed_dtype_path().
 
@@ -10546,7 +10547,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_mcdt_search_cb`](../../docs/core_catalog/bindings/document.lm2#L46372):**
+  **Форма вызова [`H5Pset_mcdt_search_cb`](../../docs/core_catalog/bindings/document.lm2#L47208):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_mcdt_search_cb(input_plist_id input_func input_op_data)
@@ -10610,13 +10611,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpypl.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-784)
 
-  Источник: [H5Pocpypl.c:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-766) · [H5Ppublic.h:10032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10032) · [Адаптер LMX: document.lm2:46358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46358)
+  Источник: [H5Pocpypl.c:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-766) · [H5Ppublic.h:10032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10032) · [Адаптер LMX: document.lm2:47194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47194)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ffd6160550b5b392).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_vol`](../../docs/core_catalog/bindings/document.lm2#L51099)
+- [`document\hdf5\H5Pset_vol`](../../docs/core_catalog/bindings/document.lm2#L51839)
 
   H5Pset_vol() устанавливает соединитель VOL `new_vol_id` для списка свойств доступа к файлу `plist_id`, используя информацию (optional) VOL  в new_vol_info.
 
@@ -10627,7 +10628,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_vol`](../../docs/core_catalog/bindings/document.lm2#L51099):**
+  **Форма вызова [`H5Pset_vol`](../../docs/core_catalog/bindings/document.lm2#L51839):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_vol(input_plist_id input_new_vol_id input_new_vol_info)
@@ -10647,7 +10648,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:6063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6063)
 
-  Источник: [H5Pfapl.c:6051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6051) · [H5Ppublic.h:5471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5471) · [Адаптер LMX: document.lm2:51086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51086)
+  Источник: [H5Pfapl.c:6051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6051) · [H5Ppublic.h:5471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5471) · [Адаптер LMX: document.lm2:51827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51827)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_49df97fd8599ac14).
 
@@ -10662,12 +10663,12 @@ Property list настраивает создание, доступ и пере�
 | `plist_id`, `fapl_id` | Property lists для создания, доступа и передачи данных. Передают список класса, который указан данным аргументом: например fapl — доступ к файлу, dxpl — передача dataset. |
 | `name`, `size`, `pclass_id`, `value`, `cls_id`, `copy`, `close`, `prp_del` | Класс property list, имя/размер/значение свойства и callbacks его жизненного цикла. Default value используется при создании свойства. |
 
-- [`document\hdf5\H5Pclose`](../../docs/core_catalog/bindings/document.lm2#L42611)
+- [`document\hdf5\H5Pclose`](../../docs/core_catalog/bindings/document.lm2#L43629)
 
   -------------------------------------------------------------------------- Имя H5Pclose
   Цель Процедура закрытия списка свойств. Использование herr_t H5Pclose(plist_id) hid_t plist_id; IN: Список свойств для закрытия Результат Возвращает неотрицательное значение в случае успеха, отрицательное в случае сбоя. описание Закрывает список свойств. Если для class списка свойств существует callback 'close', он вызывается перед уничтожением списка свойств. Если callback 'close' существуют для каких-либо отдельных свойств в списке свойств, они вызываются после callback class 'close'.
 
-  **Форма вызова [`H5Pclose`](../../docs/core_catalog/bindings/document.lm2#L42611):**
+  **Форма вызова [`H5Pclose`](../../docs/core_catalog/bindings/document.lm2#L43629):**
 
   ```lm2
   document\hdf5\hdf5\H5Pclose(input_plist_id)
@@ -10684,17 +10685,17 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:1457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1457)
 
-  Источник: [H5P.c:1435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1435) · [H5Ppublic.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-625) · [Адаптер LMX: document.lm2:42602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42602)
+  Источник: [H5P.c:1435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1435) · [H5Ppublic.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-625) · [Адаптер LMX: document.lm2:43620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43620)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_648d2bc8c02e13c6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pclose_class`](../../docs/core_catalog/bindings/document.lm2#L42618)
+- [`document\hdf5\H5Pclose_class`](../../docs/core_catalog/bindings/document.lm2#L43636)
 
   -------------------------------------------------------------------------- NAME H5Pclose_class  Цель Закрыть class списка свойств. USAGE herr_t H5Pclose_class(cls_id) hid_t cls_id; IN: Список свойств class ID в class
 
-  **Форма вызова [`H5Pclose_class`](../../docs/core_catalog/bindings/document.lm2#L42618):**
+  **Форма вызова [`H5Pclose_class`](../../docs/core_catalog/bindings/document.lm2#L43636):**
 
   ```lm2
   document\hdf5\hdf5\H5Pclose_class(input_plist_id)
@@ -10713,17 +10714,17 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1588)
 
-  Источник: [H5P.c:1569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1569) · [H5Ppublic.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-643) · [Адаптер LMX: document.lm2:42602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42602)
+  Источник: [H5P.c:1569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1569) · [H5Ppublic.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-643) · [Адаптер LMX: document.lm2:43620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43620)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e1113bfb39ed298b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pcopy`](../../docs/core_catalog/bindings/document.lm2#L42529)
+- [`document\hdf5\H5Pcopy`](../../docs/core_catalog/bindings/document.lm2#L43548)
 
   -------------------------------------------------------------------------- NAME Цель H5Pcopy Процедура копирования списка свойств или class USAGE hid_t H5Pcopy(id) hid_t id; IN: Список свойств или class ID для копирования RETURNS Успех: действительный список свойств ID в случае успеха (неотрицательный) Ошибка: H5I_INVALID_HID (отрицательное) описание Скопируйте список свойств или class и верните ID. Эта процедура вызывает callback class 'copy' после вызова любого callback свойства 'copy' (при условии, что все callback свойства 'copy' возвращаются успешно).
 
-  **Форма вызова [`H5Pcopy`](../../docs/core_catalog/bindings/document.lm2#L42529):**
+  **Форма вызова [`H5Pcopy`](../../docs/core_catalog/bindings/document.lm2#L43548):**
 
   ```lm2
   document\hdf5\hdf5\H5Pcopy(input_plist_id)
@@ -10740,19 +10741,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-88)
 
-  Источник: [H5P.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-66) · [H5Ppublic.h:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-660) · [Адаптер LMX: document.lm2:42520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42520)
+  Источник: [H5P.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-66) · [H5Ppublic.h:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-660) · [Адаптер LMX: document.lm2:43539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43539)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3105c0ef8aae735b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pcopy_prop`](../../docs/core_catalog/bindings/document.lm2#L50996)
+- [`document\hdf5\H5Pcopy_prop`](../../docs/core_catalog/bindings/document.lm2#L51743)
 
   H5Pcopy_prop() копирует свойство из одного списка свойств или class в другой.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pcopy_prop`](../../docs/core_catalog/bindings/document.lm2#L50996):**
+  **Форма вызова [`H5Pcopy_prop`](../../docs/core_catalog/bindings/document.lm2#L51743):**
 
   ```lm2
   document\hdf5\hdf5\H5Pcopy_prop(input_dst_id input_src_id input_name)
@@ -10795,17 +10796,17 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:1355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1355)
 
-  Источник: [H5P.c:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1316) · [H5Ppublic.h:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-677) · [Адаптер LMX: document.lm2:50985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50985)
+  Источник: [H5P.c:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1316) · [H5Ppublic.h:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-677) · [Адаптер LMX: document.lm2:51733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51733)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2d826394c0d4a9ba).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pcreate`](../../docs/core_catalog/bindings/document.lm2#L41694)
+- [`document\hdf5\H5Pcreate`](../../docs/core_catalog/bindings/document.lm2#L42730)
 
   1.12.0 Был добавлен class списка свойств #H5P_VOL_INITIALIZE. 1.8.15 Для каждого class было добавлено имя class, возвращаемое функцией H5Pget_class_name(). Обновлен список возможных значений Фортрана. 1.8.0 В этом выпуске были добавлены следующие class списка свойств: #H5P_DATASET_ACCESS, #H5P_GROUP_CREATE, #H5P_GROUP_ACCESS, #H5P_DATATYPE_CREATE, #H5P_DATATYPE_ACCESS, #H5P_ATTRIBUTE_CREATE.
 
-  **Форма вызова [`H5Pcreate`](../../docs/core_catalog/bindings/document.lm2#L41694):**
+  **Форма вызова [`H5Pcreate`](../../docs/core_catalog/bindings/document.lm2#L42730):**
 
   ```lm2
   document\hdf5\hdf5\H5Pcreate(input_cls_id)
@@ -10831,19 +10832,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-228)
 
-  Источник: [H5P.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-205) · [H5Ppublic.h:713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-713) · [Адаптер LMX: document.lm2:41686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41686)
+  Источник: [H5P.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-205) · [H5Ppublic.h:713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-713) · [Адаптер LMX: document.lm2:42722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42722)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c00e08f4144aae1d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pcreate_class`](../../docs/core_catalog/bindings/document.lm2#L47669)
+- [`document\hdf5\H5Pcreate_class`](../../docs/core_catalog/bindings/document.lm2#L48497)
 
   H5Pcreate_class() регистрирует новый class списка свойств в библиотеке.
 
   **Результат:** \hid_t{class списка свойств}
 
-  **Форма вызова [`H5Pcreate_class`](../../docs/core_catalog/bindings/document.lm2#L47669):**
+  **Форма вызова [`H5Pcreate_class`](../../docs/core_catalog/bindings/document.lm2#L48497):**
 
   ```lm2
   document\hdf5\hdf5\H5Pcreate_class(input_parent input_name input_create input_create_data input_copy input_copy_data input_close input_close_data)
@@ -10882,19 +10883,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-164)
 
-  Источник: [H5P.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-129) · [H5Ppublic.h:837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-837) · [Адаптер LMX: document.lm2:47644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47644)
+  Источник: [H5P.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-129) · [H5Ppublic.h:837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-837) · [Адаптер LMX: document.lm2:48472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48472)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_22b3aa43a6a13bcf).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pdecode`](../../docs/core_catalog/bindings/document.lm2#L41508)
+- [`document\hdf5\H5Pdecode`](../../docs/core_catalog/bindings/document.lm2#L42538)
 
   Учитывая описание двоичного списка свойств в buffer, H5Pdecode() реконструирует список свойств HDF5 и возвращает идентификатор нового списка свойств. Двоичное описание списка свойств кодируется с помощью H5Pencode().
 
   **Результат:** \hid_ti{object}
 
-  **Форма вызова [`H5Pdecode`](../../docs/core_catalog/bindings/document.lm2#L41508):**
+  **Форма вызова [`H5Pdecode`](../../docs/core_catalog/bindings/document.lm2#L42538):**
 
   ```lm2
   document\hdf5\hdf5\H5Pdecode(input_buf)
@@ -10927,19 +10928,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-858)
 
-  Источник: [H5P.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-834) · [H5Ppublic.h:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-880) · [Адаптер LMX: document.lm2:41499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41499)
+  Источник: [H5P.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-834) · [H5Ppublic.h:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-880) · [Адаптер LMX: document.lm2:42529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42529)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3bb03368c0905dea).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pencode1`](../../docs/core_catalog/bindings/document.lm2#L53329)
+- [`document\hdf5\H5Pencode1`](../../docs/core_catalog/bindings/document.lm2#L54019)
 
   H5Pencode1() кодирует список свойств `plist_id` в двоичный buffer `buf.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pencode1`](../../docs/core_catalog/bindings/document.lm2#L53329):**
+  **Форма вызова [`H5Pencode1`](../../docs/core_catalog/bindings/document.lm2#L54019):**
 
   ```lm2
   document\hdf5\hdf5\H5Pencode1(input_plist_id input_buf input_nalloc)
@@ -10974,19 +10975,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdeprec.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-491)
 
-  Источник: [H5Pdeprec.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-469) · [H5Ppublic.h:10378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10378) · [Адаптер LMX: document.lm2:53317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53317)
+  Источник: [H5Pdeprec.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-469) · [H5Ppublic.h:10378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10378) · [Адаптер LMX: document.lm2:54007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54007)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e7d0bbf501b7a161).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pencode2`](../../docs/core_catalog/bindings/document.lm2#L53370)
+- [`document\hdf5\H5Pencode2`](../../docs/core_catalog/bindings/document.lm2#L54060)
 
   H5Pencode2() кодирует список свойств `plist_id` в двоичный buffer `buf` в соответствии с настройкой format файла, указанной в списке свойств доступа к файлу `fapl_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pencode2`](../../docs/core_catalog/bindings/document.lm2#L53370):**
+  **Форма вызова [`H5Pencode2`](../../docs/core_catalog/bindings/document.lm2#L54060):**
 
   ```lm2
   document\hdf5\hdf5\H5Pencode2(input_plist_id input_buf input_nalloc input_fapl_id)
@@ -11029,19 +11030,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-811)
 
-  Источник: [H5P.c:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-786) · [H5Ppublic.h:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-909) · [Адаптер LMX: document.lm2:53355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53355)
+  Источник: [H5P.c:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-786) · [H5Ppublic.h:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-909) · [Адаптер LMX: document.lm2:54045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54045)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6c848cdd7d35a39b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pequal`](../../docs/core_catalog/bindings/document.lm2#L42163)
+- [`document\hdf5\H5Pequal`](../../docs/core_catalog/bindings/document.lm2#L43196)
 
   H5Pequal() сравнивает два списка или class свойств, чтобы определить, равны ли они друг другу.
 
   **Результат:** \htri_t
 
-  **Форма вызова [`H5Pequal`](../../docs/core_catalog/bindings/document.lm2#L42163):**
+  **Форма вызова [`H5Pequal`](../../docs/core_catalog/bindings/document.lm2#L43196):**
 
   ```lm2
   document\hdf5\hdf5\H5Pequal(input_id1 input_id2)
@@ -11068,19 +11069,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1002)
 
-  Источник: [H5P.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-981) · [H5Ppublic.h:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-963) · [Адаптер LMX: document.lm2:42154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42154)
+  Источник: [H5P.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-981) · [H5Ppublic.h:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-963) · [Адаптер LMX: document.lm2:43188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43188)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_14ff1ef5a7afaecc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pexist`](../../docs/core_catalog/bindings/document.lm2#L47531)
+- [`document\hdf5\H5Pexist`](../../docs/core_catalog/bindings/document.lm2#L48360)
 
   H5Pexist() определяет, существует ли свойство в списке свойств или class.
 
   **Результат:** \htri_t
 
-  **Форма вызова [`H5Pexist`](../../docs/core_catalog/bindings/document.lm2#L47531):**
+  **Форма вызова [`H5Pexist`](../../docs/core_catalog/bindings/document.lm2#L48360):**
 
   ```lm2
   document\hdf5\hdf5\H5Pexist(input_plist_id input_name)
@@ -11106,19 +11107,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-689)
 
-  Источник: [H5P.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-666) · [H5Ppublic.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-983) · [Адаптер LMX: document.lm2:47522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47522)
+  Источник: [H5P.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-666) · [H5Ppublic.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-983) · [Адаптер LMX: document.lm2:48351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48351)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4eb7059e5eba4337).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget`](../../docs/core_catalog/bindings/document.lm2#L50100)
+- [`document\hdf5\H5Pget`](../../docs/core_catalog/bindings/document.lm2#L50853)
 
   H5Pget() извлекает копию значения свойства в списке свойств. Если для этого свойства зарегистрирована подпрограмма callback `get`, копия значения свойства сначала будет передана в эту подпрограмму, и любые изменения в копии значения будут использоваться при возврате значения свойства из этой подпрограммы.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget`](../../docs/core_catalog/bindings/document.lm2#L50100):**
+  **Форма вызова [`H5Pget`](../../docs/core_catalog/bindings/document.lm2#L50853):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget(input_plist_id input_name input_value)
@@ -11139,13 +11140,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1245)
 
-  Источник: [H5Ppublic.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1001) · [Адаптер LMX: document.lm2:50087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50087) · [H5Ppublic.h:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1032) · [Адаптер LMX: document.lm2:50087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50087)
+  Источник: [H5Ppublic.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1001) · [Адаптер LMX: document.lm2:50840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50840) · [H5Ppublic.h:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1032) · [Адаптер LMX: document.lm2:50840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50840)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_713ed1b627359a10).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_class`](../../docs/core_catalog/bindings/document.lm2#L42535)
+- [`document\hdf5\H5Pget_class`](../../docs/core_catalog/bindings/document.lm2#L43554)
 
   1.6.0 type возвращаемого значения изменен в этом выпуске.
 
@@ -11169,7 +11170,7 @@ Property list настраивает создание, доступ и пере�
            .
   ```
 
-  **Форма вызова [`H5Pget_class`](../../docs/core_catalog/bindings/document.lm2#L42535):**
+  **Форма вызова [`H5Pget_class`](../../docs/core_catalog/bindings/document.lm2#L43554):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_class(input_plist_id)
@@ -11196,17 +11197,17 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-893)
 
-  Источник: [H5P.c:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-872) · [H5Ppublic.h:1033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1033) · [Адаптер LMX: document.lm2:42520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42520)
+  Источник: [H5P.c:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-872) · [H5Ppublic.h:1033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1033) · [Адаптер LMX: document.lm2:43539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43539)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_00d70399d9c5af5c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_class_name`](../../docs/core_catalog/bindings/document.lm2#L42516)
+- [`document\hdf5\H5Pget_class_name`](../../docs/core_catalog/bindings/document.lm2#L43535)
 
   ------------------------------------------------------------------------- NAME H5Pget_class_name function Процедура для запроса имени class списка универсальных свойств USAGE char *H5Pget_class_name(pclass_id) hid_t pclass_id; IN: Property class для запроса RETURNS Успех: pointer на выделенную string, содержащую имя class. Ошибка: NULL описание Эта процедура извлекает имя class списка универсальных свойств. Для успешных вызовов pointer на имя должен быть освобожден пользователем.
 
-  **Форма вызова [`H5Pget_class_name`](../../docs/core_catalog/bindings/document.lm2#L42516):**
+  **Форма вызова [`H5Pget_class_name`](../../docs/core_catalog/bindings/document.lm2#L43535):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_class_name(input_pclass_id)
@@ -11223,17 +11224,17 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1499)
 
-  Источник: [H5P.c:1478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1478) · [H5Ppublic.h:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1096) · [Адаптер LMX: document.lm2:42507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42507)
+  Источник: [H5P.c:1478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1478) · [H5Ppublic.h:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1096) · [Адаптер LMX: document.lm2:43526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43526)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2edbbc46d1dc2f9e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_class_parent`](../../docs/core_catalog/bindings/document.lm2#L42503)
+- [`document\hdf5\H5Pget_class_parent`](../../docs/core_catalog/bindings/document.lm2#L43522)
 
   ------------------------------------------------------------------------- NAME H5Pget_class_parent function для запроса родительского class универсального class свойств USAGE hid_t H5Pget_class_parent(pclass_id) hid_t pclass_id; IN: Property class для запроса RETURNS Успех: ID object родительского class Ошибка: H5I_INVALID_HID (отрицательное) описание Эта процедура получает ID для родительский class class свойств.
 
-  **Форма вызова [`H5Pget_class_parent`](../../docs/core_catalog/bindings/document.lm2#L42503):**
+  **Форма вызова [`H5Pget_class_parent`](../../docs/core_catalog/bindings/document.lm2#L43522):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_class_parent(input_pclass_id)
@@ -11250,19 +11251,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:1538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1538)
 
-  Источник: [H5P.c:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1518) · [H5Ppublic.h:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1240) · [Адаптер LMX: document.lm2:42494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42494)
+  Источник: [H5P.c:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1518) · [H5Ppublic.h:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1240) · [Адаптер LMX: document.lm2:43513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43513)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_eb571e30a8640091).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_evict_on_close`](../../docs/core_catalog/bindings/document.lm2#L54260)
+- [`document\hdf5\H5Pget_evict_on_close`](../../docs/core_catalog/bindings/document.lm2#L54943)
 
   cache метаданных библиотеки довольно консервативен в отношении хранения метаданных object HDF5 (заголовков object, structure index фрагментов и т. д.), что может привести к увеличению размера cache, что приведет к нехватке memory в приложении или системе. Если свойство "evict on close" включено, все метаданные object будут немедленно удалены из cache, если на него не ссылается какой-либо другой открытый object.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_evict_on_close`](../../docs/core_catalog/bindings/document.lm2#L54260):**
+  **Форма вызова [`H5Pget_evict_on_close`](../../docs/core_catalog/bindings/document.lm2#L54943):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_evict_on_close(input_fapl_id input_evict_on_close)
@@ -11279,19 +11280,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:4968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4968)
 
-  Источник: [H5Ppublic.h:3601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3601) · [Адаптер LMX: document.lm2:54248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54248) · [H5Ppublic.h:3627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3627) · [Адаптер LMX: document.lm2:54248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54248)
+  Источник: [H5Ppublic.h:3601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3601) · [Адаптер LMX: document.lm2:54931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54931) · [H5Ppublic.h:3627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3627) · [Адаптер LMX: document.lm2:54931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54931)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9aa4dc8c74086344).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_gc_references`](../../docs/core_catalog/bindings/document.lm2#L54931)
+- [`document\hdf5\H5Pget_gc_references`](../../docs/core_catalog/bindings/document.lm2#L55598)
 
   H5Pget_gc_references() возвращает текущее значение свойства ссылок на garbage collection из указанного списка свойств доступа к файлу. Свойство ссылок на garbage collection устанавливается с помощью H5Pset_gc_references().
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_gc_references`](../../docs/core_catalog/bindings/document.lm2#L54931):**
+  **Форма вызова [`H5Pget_gc_references`](../../docs/core_catalog/bindings/document.lm2#L55598):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_gc_references(input_fapl_id input_gc_ref)
@@ -11306,19 +11307,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2451)
 
-  Источник: [H5Ppublic.h:3776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3776) · [Адаптер LMX: document.lm2:54919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54919) · [H5Ppublic.h:3797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3797) · [Адаптер LMX: document.lm2:54919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54919)
+  Источник: [H5Ppublic.h:3776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3776) · [Адаптер LMX: document.lm2:55586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55586) · [H5Ppublic.h:3797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3797) · [Адаптер LMX: document.lm2:55586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55586)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_48e741a67295ff8b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_map_iterate_hints`](../../docs/core_catalog/bindings/document.lm2#L54745)
+- [`document\hdf5\H5Pget_map_iterate_hints`](../../docs/core_catalog/bindings/document.lm2#L55424)
 
   H5Pget_map_iterate() возвращает подсказки по итерации карты, `key_prefetch_size` и `key_alloc_size`, как установлено H5Pset_map_iterate_hints().
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_map_iterate_hints`](../../docs/core_catalog/bindings/document.lm2#L54745):**
+  **Форма вызова [`H5Pget_map_iterate_hints`](../../docs/core_catalog/bindings/document.lm2#L55424):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_map_iterate_hints(input_mapl_id input_key_prefetch_size input_key_alloc_size)
@@ -11333,19 +11334,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pmapl.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pmapl.c&lang=ru#line-182)
 
-  Источник: [H5Ppublic.h:9260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9260) · [Адаптер LMX: document.lm2:54733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54733) · [H5Ppublic.h:9278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9278) · [Адаптер LMX: document.lm2:54733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54733)
+  Источник: [H5Ppublic.h:9260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9260) · [Адаптер LMX: document.lm2:55413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55413) · [H5Ppublic.h:9278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9278) · [Адаптер LMX: document.lm2:55413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55413)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6ebba2436f9c4161).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L52450)
+- [`document\hdf5\H5Pget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L53142)
 
   field structure #H5AC_cache_config_t показаны ниже: H5ACpublic.h H5AC_cache_config_t_snip \click4more
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L52450):**
+  **Форма вызова [`H5Pget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L53142):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_mdc_config(input_plist_id input_config_ptr)
@@ -11368,19 +11369,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2369)
 
-  Источник: [H5Ppublic.h:3829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3829) · [Адаптер LMX: document.lm2:52439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52439) · [H5Ppublic.h:3866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3866) · [Адаптер LMX: document.lm2:52439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52439)
+  Источник: [H5Ppublic.h:3829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3829) · [Адаптер LMX: document.lm2:53131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53131) · [H5Ppublic.h:3866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3866) · [Адаптер LMX: document.lm2:53131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53131)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f67dd3749cf6ea3d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_mdc_image_config`](../../docs/core_catalog/bindings/document.lm2#L52476)
+- [`document\hdf5\H5Pget_mdc_image_config`](../../docs/core_catalog/bindings/document.lm2#L53168)
 
   H5Pget_mdc_image_config() извлекает значения изображений cache метаданных в `config_ptr` для списка свойств доступа к файлу, указанного в \p plist_id.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_mdc_image_config`](../../docs/core_catalog/bindings/document.lm2#L52476):**
+  **Форма вызова [`H5Pget_mdc_image_config`](../../docs/core_catalog/bindings/document.lm2#L53168):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_mdc_image_config(input_plist_id input_config_ptr)
@@ -11398,19 +11399,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2285)
 
-  Источник: [H5Ppublic.h:3867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3867) · [Адаптер LMX: document.lm2:52466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52466) · [H5Ppublic.h:3887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3887) · [Адаптер LMX: document.lm2:52466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52466)
+  Источник: [H5Ppublic.h:3867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3867) · [Адаптер LMX: document.lm2:53158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53158) · [H5Ppublic.h:3887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3887) · [Адаптер LMX: document.lm2:53158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7ac5f3e548e60a28).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_mdc_log_options`](../../docs/core_catalog/bindings/document.lm2#L54446)
+- [`document\hdf5\H5Pget_mdc_log_options`](../../docs/core_catalog/bindings/document.lm2#L55129)
 
   cache метаданных — это центральная часть библиотеки HDF5, с помощью которой происходит чтение и запись всех метаданных файла. Метаданные файла обычно невидимы для пользователя и используются библиотекой для таких целей, как поиск и индексирование данных. Метаданные файла не следует путать с метаданными пользователя, которые состоят из атрибутов, созданных пользователями и прикрепленных к object HDF5, таким как dataset, с помощью вызовов H5A API .
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_mdc_log_options`](../../docs/core_catalog/bindings/document.lm2#L54446):**
+  **Форма вызова [`H5Pget_mdc_log_options`](../../docs/core_catalog/bindings/document.lm2#L55129):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_mdc_log_options(input_plist_id input_is_enabled input_location input_location_size input_start_on_access)
@@ -11432,19 +11433,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:4670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4670)
 
-  Источник: [H5Ppublic.h:3888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3888) · [Адаптер LMX: document.lm2:54428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54428) · [H5Ppublic.h:3931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3931) · [Адаптер LMX: document.lm2:54428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54428)
+  Источник: [H5Ppublic.h:3888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3888) · [Адаптер LMX: document.lm2:55111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55111) · [H5Ppublic.h:3931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3931) · [Адаптер LMX: document.lm2:55111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55111)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a7a4b4909785621e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_mpi_params`](../../docs/core_catalog/bindings/document.lm2#L53281)
+- [`document\hdf5\H5Pget_mpi_params`](../../docs/core_catalog/bindings/document.lm2#L53971)
 
   H5Pget_mpi_params() получает коммуникатор MPI и информацию, хранящуюся в списке свойств доступа к файлу `fapl_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_mpi_params`](../../docs/core_catalog/bindings/document.lm2#L53281):**
+  **Форма вызова [`H5Pget_mpi_params`](../../docs/core_catalog/bindings/document.lm2#L53971):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_mpi_params(input_fapl_id input_comm input_info)
@@ -11459,19 +11460,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:5290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5290)
 
-  Источник: [H5Ppublic.h:5658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5658) · [Адаптер LMX: document.lm2:53260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53260) · [H5Ppublic.h:5673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5673) · [Адаптер LMX: document.lm2:53260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53260)
+  Источник: [H5Ppublic.h:5658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5658) · [Адаптер LMX: document.lm2:53950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53950) · [H5Ppublic.h:5673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5673) · [Адаптер LMX: document.lm2:53950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53950)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_913b6d730899f946).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_nprops`](../../docs/core_catalog/bindings/document.lm2#L54665)
+- [`document\hdf5\H5Pget_nprops`](../../docs/core_catalog/bindings/document.lm2#L55345)
 
   H5Pget_nprops() извлекает количество свойств в списке свойств или class списка свойств.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_nprops`](../../docs/core_catalog/bindings/document.lm2#L54665):**
+  **Форма вызова [`H5Pget_nprops`](../../docs/core_catalog/bindings/document.lm2#L55345):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_nprops(input_id input_nprops)
@@ -11490,19 +11491,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-948)
 
-  Источник: [H5Ppublic.h:1256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1256) · [Адаптер LMX: document.lm2:54656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54656) · [H5Ppublic.h:1278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1278) · [Адаптер LMX: document.lm2:54656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54656)
+  Источник: [H5Ppublic.h:1256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1256) · [Адаптер LMX: document.lm2:55336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55336) · [H5Ppublic.h:1278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1278) · [Адаптер LMX: document.lm2:55336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55336)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3ac8eaa182438d72).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_obj_track_times`](../../docs/core_catalog/bindings/document.lm2#L54407)
+- [`document\hdf5\H5Pget_obj_track_times`](../../docs/core_catalog/bindings/document.lm2#L55090)
 
   H5Pget_obj_track_times() запрашивает список свойств создания object `plist_id`, чтобы определить, записывается ли время object.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_obj_track_times`](../../docs/core_catalog/bindings/document.lm2#L54407):**
+  **Форма вызова [`H5Pget_obj_track_times`](../../docs/core_catalog/bindings/document.lm2#L55090):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_obj_track_times(input_plist_id input_track_times)
@@ -11525,19 +11526,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-418)
 
-  Источник: [H5Ppublic.h:2222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2222) · [Адаптер LMX: document.lm2:54396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54396) · [H5Ppublic.h:2253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2253) · [Адаптер LMX: document.lm2:54396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54396)
+  Источник: [H5Ppublic.h:2222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2222) · [Адаптер LMX: document.lm2:55079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55079) · [H5Ppublic.h:2253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2253) · [Адаптер LMX: document.lm2:55079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55079)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c8e38660327e8a10).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_size`](../../docs/core_catalog/bindings/document.lm2#L50574)
+- [`document\hdf5\H5Pget_size`](../../docs/core_catalog/bindings/document.lm2#L51326)
 
   H5Pget_size() получает размер значения свойства в byte. Эта function работает как со списками свойств, так и с class свойств.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_size`](../../docs/core_catalog/bindings/document.lm2#L50574):**
+  **Форма вызова [`H5Pget_size`](../../docs/core_catalog/bindings/document.lm2#L51326):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_size(input_id input_name input_size)
@@ -11566,19 +11567,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-747)
 
-  Источник: [H5Ppublic.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1279) · [Адаптер LMX: document.lm2:50562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50562) · [H5Ppublic.h:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1299) · [Адаптер LMX: document.lm2:50562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50562)
+  Источник: [H5Ppublic.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1279) · [Адаптер LMX: document.lm2:51314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51314) · [H5Ppublic.h:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1299) · [Адаптер LMX: document.lm2:51314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51314)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5ef8c4fc68de0889).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pget_version`](../../docs/core_catalog/bindings/document.lm2#L55318)
+- [`document\hdf5\H5Pget_version`](../../docs/core_catalog/bindings/document.lm2#L55977)
 
   H5Pget_version() извлекает информацию о версии различных object для списка свойств создания файла. Любые parameter pointer, передаваемые как NULL, не запрашиваются.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pget_version`](../../docs/core_catalog/bindings/document.lm2#L55318):**
+  **Форма вызова [`H5Pget_version`](../../docs/core_catalog/bindings/document.lm2#L55977):**
 
   ```lm2
   document\hdf5\hdf5\H5Pget_version(input_plist_id input_boot input_freelist input_stab input_shhdr)
@@ -11597,19 +11598,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdeprec.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-442)
 
-  Источник: [H5Ppublic.h:10535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10535) · [Адаптер LMX: document.lm2:55302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55302) · [H5Ppublic.h:10562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10562) · [Адаптер LMX: document.lm2:55302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55302)
+  Источник: [H5Ppublic.h:10535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10535) · [Адаптер LMX: document.lm2:55964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55964) · [H5Ppublic.h:10562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10562) · [Адаптер LMX: document.lm2:55964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55964)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ec7825f4521bfa1d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pinsert1`](../../docs/core_catalog/bindings/document.lm2#L50751)
+- [`document\hdf5\H5Pinsert1`](../../docs/core_catalog/bindings/document.lm2#L51503)
 
   H5Pinsert1() создает новое свойство в списке свойств. Свойство будет существовать только в этом списке свойств и копиях, сделанных из него.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pinsert1`](../../docs/core_catalog/bindings/document.lm2#L50751):**
+  **Форма вызова [`H5Pinsert1`](../../docs/core_catalog/bindings/document.lm2#L51503):**
 
   ```lm2
   document\hdf5\hdf5\H5Pinsert1(input_plist_id input_name input_size input_value input_prp_set input_prp_get input_prp_delete input_prp_copy input_prp_close)
@@ -11758,19 +11759,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdeprec.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-395)
 
-  Источник: [H5Pdeprec.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-255) · [H5Ppublic.h:10264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10264) · [Адаптер LMX: document.lm2:50722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50722)
+  Источник: [H5Pdeprec.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-255) · [H5Ppublic.h:10264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10264) · [Адаптер LMX: document.lm2:51474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51474)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a0c50e7c11ff669b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pinsert2`](../../docs/core_catalog/bindings/document.lm2#L50717)
+- [`document\hdf5\H5Pinsert2`](../../docs/core_catalog/bindings/document.lm2#L51469)
 
   H5Pinsert2() создает новое свойство в списке свойств. Свойство будет существовать только в этом списке свойств и копиях, сделанных из него.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pinsert2`](../../docs/core_catalog/bindings/document.lm2#L50717):**
+  **Форма вызова [`H5Pinsert2`](../../docs/core_catalog/bindings/document.lm2#L51469):**
 
   ```lm2
   document\hdf5\hdf5\H5Pinsert2(input_plist_id input_name input_size input_value input_set input_get input_prp_del input_copy input_compare input_close)
@@ -12041,17 +12042,17 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-585)
 
-  Источник: [H5P.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-445) · [H5Ppublic.h:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1300) · [Адаптер LMX: document.lm2:50688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50688)
+  Источник: [H5P.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-445) · [H5Ppublic.h:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1300) · [Адаптер LMX: document.lm2:51440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51440)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a55eb56463967b6d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pisa_class`](../../docs/core_catalog/bindings/document.lm2#L42556)
+- [`document\hdf5\H5Pisa_class`](../../docs/core_catalog/bindings/document.lm2#L43574)
 
   plist_id является member class списка свойств pclass_id.
 
-  **Форма вызова [`H5Pisa_class`](../../docs/core_catalog/bindings/document.lm2#L42556):**
+  **Форма вызова [`H5Pisa_class`](../../docs/core_catalog/bindings/document.lm2#L43574):**
 
   ```lm2
   document\hdf5\hdf5\H5Pisa_class(input_plist_id input_pclass_id)
@@ -12082,20 +12083,20 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:1062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1062)
 
-  Источник: [H5P.c:1038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1038) · [H5Ppublic.h:1550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1550) · [Адаптер LMX: document.lm2:42548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42548)
+  Источник: [H5P.c:1038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1038) · [H5Ppublic.h:1550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1550) · [Адаптер LMX: document.lm2:43567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43567)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6b933bb69fb85e3e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Piterate`](../../docs/core_catalog/bindings/document.lm2#L54176)
+- [`document\hdf5\H5Piterate`](../../docs/core_catalog/bindings/document.lm2#L54860)
 
   H5Piterate() перебирает свойства object свойства, указанного в `id`, который может быть либо списком свойств, либо class свойств, по очереди выполняя указанную операцию над каждым свойством.
 
   **Результат:** В случае успеха: return value последнего вызова `iter_func`, если оно было ненулевым; ноль, если все свойства обработаны.
   При сбое отрицательное значение
 
-  **Форма вызова [`H5Piterate`](../../docs/core_catalog/bindings/document.lm2#L54176):**
+  **Форма вызова [`H5Piterate`](../../docs/core_catalog/bindings/document.lm2#L54860):**
 
   ```lm2
   document\hdf5\hdf5\H5Piterate(input_id input_idx input_iter_func input_iter_data)
@@ -12152,17 +12153,17 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1175)
 
-  Источник: [H5P.c:1121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1121) · [H5Ppublic.h:1570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1570) · [Адаптер LMX: document.lm2:54161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54161)
+  Источник: [H5P.c:1121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1121) · [H5Ppublic.h:1570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1570) · [Адаптер LMX: document.lm2:54845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54845)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c2cc27f121e395c3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pregister1`](../../docs/core_catalog/bindings/document.lm2#L50645)
+- [`document\hdf5\H5Pregister1`](../../docs/core_catalog/bindings/document.lm2#L51397)
 
   Прототипы function
 
-  **Форма вызова [`H5Pregister1`](../../docs/core_catalog/bindings/document.lm2#L50645):**
+  **Форма вызова [`H5Pregister1`](../../docs/core_catalog/bindings/document.lm2#L51397):**
 
   ```lm2
   document\hdf5\hdf5\H5Pregister1(input_cls_id input_name input_size input_def_value input_prp_create input_prp_set input_prp_get input_prp_del input_prp_copy input_prp_close)
@@ -12261,19 +12262,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdeprec.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-212)
 
-  Источник: [H5Pdeprec.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-72) · [H5Ppublic.h:10259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10259) · [Адаптер LMX: document.lm2:50620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50620)
+  Источник: [H5Pdeprec.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-72) · [H5Ppublic.h:10259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10259) · [Адаптер LMX: document.lm2:51372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51372)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4f521d758ef12f2e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pregister2`](../../docs/core_catalog/bindings/document.lm2#L50683)
+- [`document\hdf5\H5Pregister2`](../../docs/core_catalog/bindings/document.lm2#L51435)
 
   H5Pregister2() регистрирует новое свойство в class списка свойств. Идентификатор `cls_id` можно получить, вызвав H5Pcreate_class(). Свойство будет существовать во всех object списка свойств `cl_id`, созданных после завершения этой процедуры. Имя свойства еще не должно существовать, иначе эта процедура завершится ошибкой. Необходимо указать значение свойства по умолчанию, и во всех новых списках свойств, созданных с использованием этого свойства, для свойства будет установлено значение по умолчанию. Для любой из процедур callback можно установить значение NULL, если они не нужны.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pregister2`](../../docs/core_catalog/bindings/document.lm2#L50683):**
+  **Форма вызова [`H5Pregister2`](../../docs/core_catalog/bindings/document.lm2#L51435):**
 
   ```lm2
   document\hdf5\hdf5\H5Pregister2(input_cls_id input_name input_size input_def_value input_create input_set input_get input_prp_del input_copy input_compare input_close)
@@ -12580,19 +12581,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-402)
 
-  Источник: [H5P.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-247) · [H5Ppublic.h:1616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1616) · [Адаптер LMX: document.lm2:50650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50650)
+  Источник: [H5P.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-247) · [H5Ppublic.h:1616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1616) · [Адаптер LMX: document.lm2:51402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51402)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a855fb73e8b651c5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Premove`](../../docs/core_catalog/bindings/document.lm2#L47518)
+- [`document\hdf5\H5Premove`](../../docs/core_catalog/bindings/document.lm2#L48347)
 
   H5Premove() удаляет свойство из списка свойств. Как свойства, которые существовали на момент создания списка свойств (т. е. свойства, зарегистрированные с помощью H5Pregister()), так и свойства, добавленные в список после его создания (т. е. добавленные с помощью H5Pinsert1(), могут быть удалены из списка свойств. Свойства не нужно удалять из списка свойств до закрытия самого списка; они будут освобождены автоматически при вызове H5Pclose().
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Premove`](../../docs/core_catalog/bindings/document.lm2#L47518):**
+  **Форма вызова [`H5Premove`](../../docs/core_catalog/bindings/document.lm2#L48347):**
 
   ```lm2
   document\hdf5\hdf5\H5Premove(input_plist_id input_name)
@@ -12621,19 +12622,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1295)
 
-  Источник: [H5P.c:1268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1268) · [H5Ppublic.h:1897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1897) · [Адаптер LMX: document.lm2:47506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47506)
+  Источник: [H5P.c:1268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1268) · [H5Ppublic.h:1897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1897) · [Адаптер LMX: document.lm2:48335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48335)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c638a7bb91872e43).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset`](../../docs/core_catalog/bindings/document.lm2#L49253)
+- [`document\hdf5\H5Pset`](../../docs/core_catalog/bindings/document.lm2#L50031)
 
   H5Pset() устанавливает новое значение свойства в списке свойств. Если для этого свойства зарегистрирована процедура callback `set`, `value` будет передана в эту процедуру, и любые изменения в `value` будут использоваться при установке значения свойства. Информация, на которую указывает pointer `value` (возможно, измененная callback `set`), копируется в значение списка свойств и может быть изменена приложением, выполняющим вызов H5Pset(), не затрагивая значение свойства.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Pset`](../../docs/core_catalog/bindings/document.lm2#L49253):**
+  **Форма вызова [`H5Pset`](../../docs/core_catalog/bindings/document.lm2#L50031):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset(input_plist_id input_name input_value)
@@ -12671,13 +12672,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-643)
 
-  Источник: [H5P.c:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-611) · [H5Ppublic.h:1923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1923) · [Адаптер LMX: document.lm2:49240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49240)
+  Источник: [H5P.c:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-611) · [H5Ppublic.h:1923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1923) · [Адаптер LMX: document.lm2:50018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50018)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0f4e2a8a24e54ba9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_dataset_io_hyperslab_selection`](../../docs/core_catalog/bindings/document.lm2#L56313)
+- [`document\hdf5\H5Pset_dataset_io_hyperslab_selection`](../../docs/core_catalog/bindings/document.lm2#L56955)
 
   H5Pset_dataset_io_hyperslab_selection() предназначен для использования вместе с #H5S_PLIST для файлового dataspace ID при вызове H5Dread() или H5Dwrite(). При использовании с #H5S_PLIST выбор, созданный одним или несколькими вызовами этой процедуры, используется для определения того, к каким элементам dataset необходимо получить доступ.
 
@@ -12687,7 +12688,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_dataset_io_hyperslab_selection`](../../docs/core_catalog/bindings/document.lm2#L56313):**
+  **Форма вызова [`H5Pset_dataset_io_hyperslab_selection`](../../docs/core_catalog/bindings/document.lm2#L56955):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_dataset_io_hyperslab_selection(input_plist_id input_rank input_op input_start input_stride input_count input_block)
@@ -12717,13 +12718,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:2259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2259)
 
-  Источник: [H5Pdxpl.c:2235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2235) · [H5Ppublic.h:8535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8535) · [Адаптер LMX: document.lm2:56291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56291)
+  Источник: [H5Pdxpl.c:2235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2235) · [H5Ppublic.h:8535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8535) · [Адаптер LMX: document.lm2:56936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56936)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1f3c06a85b8768a1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_evict_on_close`](../../docs/core_catalog/bindings/document.lm2#L52189)
+- [`document\hdf5\H5Pset_evict_on_close`](../../docs/core_catalog/bindings/document.lm2#L52882)
 
   cache метаданных библиотеки довольно консервативен в отношении хранения метаданных object HDF5 (заголовки object, structure index фрагментов и т. д.), что может привести к увеличению размера cache, что приведет к нехватке memory в приложении или системе. Если свойство "evict on close" включено, оно приведет к удалению всех метаданных object из cache, если на метаданные не ссылается какой-либо другой открытый object.
 
@@ -12733,7 +12734,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_evict_on_close`](../../docs/core_catalog/bindings/document.lm2#L52189):**
+  **Форма вызова [`H5Pset_evict_on_close`](../../docs/core_catalog/bindings/document.lm2#L52882):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_evict_on_close(input_fapl_id input_evict_on_close)
@@ -12763,13 +12764,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:4929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4929)
 
-  Источник: [H5Pfapl.c:4913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4913) · [H5Ppublic.h:4542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4542) · [Адаптер LMX: document.lm2:52177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52177)
+  Источник: [H5Pfapl.c:4913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4913) · [H5Ppublic.h:4542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4542) · [Адаптер LMX: document.lm2:52870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52870)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_54e2d287a91b835f).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_gc_references`](../../docs/core_catalog/bindings/document.lm2#L55987)
+- [`document\hdf5\H5Pset_gc_references`](../../docs/core_catalog/bindings/document.lm2#L56632)
 
   H5Pset_gc_references() устанавливает flag ссылок на сбор мусора для файла.
 
@@ -12779,7 +12780,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_gc_references`](../../docs/core_catalog/bindings/document.lm2#L55987):**
+  **Форма вызова [`H5Pset_gc_references`](../../docs/core_catalog/bindings/document.lm2#L56632):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_gc_references(input_fapl_id input_gc_ref)
@@ -12808,13 +12809,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2421)
 
-  Источник: [H5Pfapl.c:2399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2399) · [H5Ppublic.h:4907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4907) · [Адаптер LMX: document.lm2:55977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55977)
+  Источник: [H5Pfapl.c:2399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2399) · [H5Ppublic.h:4907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4907) · [Адаптер LMX: document.lm2:56622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56622)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3c1a5c86437aa535).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_map_iterate_hints`](../../docs/core_catalog/bindings/document.lm2#L55734)
+- [`document\hdf5\H5Pset_map_iterate_hints`](../../docs/core_catalog/bindings/document.lm2#L56391)
 
   H5Pset_map_iterate_hints() настраивает поведение H5Miterate() при предварительной выборке ключей для итерации. parameter `key_prefetch_size` указывает количество ключей для предварительной выборки за раз во время итерации. parameter `key_alloc_size` указывает начальный размер buffer, выделенного для хранения этих предварительно выбранных ключей. Если этот buffer слишком мал, он будет перераспределен в больший размер, хотя это может привести к дополнительному вводу-выводу.
 
@@ -12823,7 +12824,7 @@ Property list настраивает создание, доступ и пере�
   Неотрицательный в случае успеха/Отрицательный в случае неудачи
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_map_iterate_hints`](../../docs/core_catalog/bindings/document.lm2#L55734):**
+  **Форма вызова [`H5Pset_map_iterate_hints`](../../docs/core_catalog/bindings/document.lm2#L56391):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_map_iterate_hints(input_mapl_id input_key_prefetch_size input_key_alloc_size)
@@ -12845,13 +12846,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pmapl.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pmapl.c&lang=ru#line-151)
 
-  Источник: [H5Pmapl.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pmapl.c&lang=ru#line-133) · [H5Ppublic.h:9236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9236) · [Адаптер LMX: document.lm2:55719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55719)
+  Источник: [H5Pmapl.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pmapl.c&lang=ru#line-133) · [H5Ppublic.h:9236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9236) · [Адаптер LMX: document.lm2:56377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56377)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d7e9ec61045a2dda).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L52461)
+- [`document\hdf5\H5Pset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L53153)
 
   field structure #H5AC_cache_config_t показаны ниже: H5ACpublic.h H5AC_cache_config_t_snip \click4more
 
@@ -12861,7 +12862,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L52461):**
+  **Форма вызова [`H5Pset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L53153):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_mdc_config(input_plist_id input_config_ptr)
@@ -12885,13 +12886,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2326)
 
-  Источник: [H5Pfapl.c:2315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2315) · [H5Ppublic.h:5148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5148) · [Адаптер LMX: document.lm2:52439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52439)
+  Источник: [H5Pfapl.c:2315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2315) · [H5Ppublic.h:5148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5148) · [Адаптер LMX: document.lm2:53131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53131)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e4de44b047b2c53c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_mdc_image_config`](../../docs/core_catalog/bindings/document.lm2#L52486)
+- [`document\hdf5\H5Pset_mdc_image_config`](../../docs/core_catalog/bindings/document.lm2#L53178)
 
   H5Pset_mdc_image_config() устанавливает параметр изображения cache метаданных со значениями конфигурации, указанными `config_ptr`, для списка свойств доступа к файлам, указанного в `plist_id.`.
 
@@ -12901,7 +12902,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_mdc_image_config`](../../docs/core_catalog/bindings/document.lm2#L52486):**
+  **Форма вызова [`H5Pset_mdc_image_config`](../../docs/core_catalog/bindings/document.lm2#L53178):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_mdc_image_config(input_plist_id input_config_ptr)
@@ -12927,13 +12928,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2242)
 
-  Источник: [H5Pfapl.c:2231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2231) · [H5Ppublic.h:5694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5694) · [Адаптер LMX: document.lm2:52466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52466)
+  Источник: [H5Pfapl.c:2231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2231) · [H5Ppublic.h:5694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5694) · [Адаптер LMX: document.lm2:53158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5ec7d8faea5c1417).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_mdc_log_options`](../../docs/core_catalog/bindings/document.lm2#L52349)
+- [`document\hdf5\H5Pset_mdc_log_options`](../../docs/core_catalog/bindings/document.lm2#L53042)
 
   cache метаданных — это центральная часть библиотеки HDF5, с помощью которой происходит чтение и запись всех метаданных файла. Метаданные файла обычно невидимы для пользователя и используются библиотекой для таких целей, как поиск и индексирование данных. Метаданные файла не следует путать с метаданными пользователя, которые состоят из атрибутов, созданных пользователями и прикрепленных к object HDF5, таким как dataset, с помощью вызовов H5A API .
 
@@ -12943,7 +12944,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_mdc_log_options`](../../docs/core_catalog/bindings/document.lm2#L52349):**
+  **Форма вызова [`H5Pset_mdc_log_options`](../../docs/core_catalog/bindings/document.lm2#L53042):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_mdc_log_options(input_plist_id input_is_enabled input_location input_start_on_access)
@@ -12971,13 +12972,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:4626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4626)
 
-  Источник: [H5Pfapl.c:4616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4616) · [H5Ppublic.h:5178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5178) · [Адаптер LMX: document.lm2:52332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52332)
+  Источник: [H5Pfapl.c:4616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4616) · [H5Ppublic.h:5178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5178) · [Адаптер LMX: document.lm2:53025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53025)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3c40b6c7b08087df).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_mpi_params`](../../docs/core_catalog/bindings/document.lm2#L47220)
+- [`document\hdf5\H5Pset_mpi_params`](../../docs/core_catalog/bindings/document.lm2#L48049)
 
   H5Pset_mpi_params() устанавливает коммуникатор MPI и информацию, хранящуюся в списке свойств доступа к файлу `fapl_id.`.
 
@@ -12987,7 +12988,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_mpi_params`](../../docs/core_catalog/bindings/document.lm2#L47220):**
+  **Форма вызова [`H5Pset_mpi_params`](../../docs/core_catalog/bindings/document.lm2#L48049):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_mpi_params(input_fapl_id input_comm input_info)
@@ -13007,13 +13008,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:5325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5325)
 
-  Источник: [H5Pfapl.c:5315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5315) · [H5Ppublic.h:5675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5675) · [Адаптер LMX: document.lm2:47196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47196)
+  Источник: [H5Pfapl.c:5315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5315) · [H5Ppublic.h:5675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5675) · [Адаптер LMX: document.lm2:48025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48025)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f25e5294fc33ae8c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_nbit`](../../docs/core_catalog/bindings/document.lm2#L42644)
+- [`document\hdf5\H5Pset_nbit`](../../docs/core_catalog/bindings/document.lm2#L43662)
 
   Подпрограмма 1.8.8 Fortran, представленная в этом выпуске.
 
@@ -13021,7 +13022,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_nbit`](../../docs/core_catalog/bindings/document.lm2#L42644):**
+  **Форма вызова [`H5Pset_nbit`](../../docs/core_catalog/bindings/document.lm2#L43662):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_nbit(input_plist_id)
@@ -13041,13 +13042,13 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2982)
 
-  Источник: [H5Pdcpl.c:2972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2972) · [H5Ppublic.h:6810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6810) · [Адаптер LMX: document.lm2:42602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42602)
+  Источник: [H5Pdcpl.c:2972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2972) · [H5Ppublic.h:6810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6810) · [Адаптер LMX: document.lm2:43620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43620)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_670a4e9e9dbdf158).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Pset_obj_track_times`](../../docs/core_catalog/bindings/document.lm2#L52327)
+- [`document\hdf5\H5Pset_obj_track_times`](../../docs/core_catalog/bindings/document.lm2#L53020)
 
   H5Pset_obj_track_times() устанавливает свойство в списке свойств создания object `plist_id`, которое управляет записью времени, связанного с object.
 
@@ -13057,7 +13058,7 @@ Property list настраивает создание, доступ и пере�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Pset_obj_track_times`](../../docs/core_catalog/bindings/document.lm2#L52327):**
+  **Форма вызова [`H5Pset_obj_track_times`](../../docs/core_catalog/bindings/document.lm2#L53020):**
 
   ```lm2
   document\hdf5\hdf5\H5Pset_obj_track_times(input_plist_id input_track_times)
@@ -13090,19 +13091,19 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-378)
 
-  Источник: [H5Pocpl.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-354) · [H5Ppublic.h:2805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2805) · [Адаптер LMX: document.lm2:52316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52316)
+  Источник: [H5Pocpl.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-354) · [H5Ppublic.h:2805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2805) · [Адаптер LMX: document.lm2:53009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53009)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b98e2440f807418d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Punregister`](../../docs/core_catalog/bindings/document.lm2#L47487)
+- [`document\hdf5\H5Punregister`](../../docs/core_catalog/bindings/document.lm2#L48316)
 
   H5Punregister() удаляет свойство из class списка свойств. Будущие списки свойств, созданные на основе этого class, не будут содержать это свойство; существующие списки свойств, содержащие это свойство, не затрагиваются.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Punregister`](../../docs/core_catalog/bindings/document.lm2#L47487):**
+  **Форма вызова [`H5Punregister`](../../docs/core_catalog/bindings/document.lm2#L48316):**
 
   ```lm2
   document\hdf5\hdf5\H5Punregister(input_pclass_id input_name)
@@ -13128,7 +13129,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:1414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1414)
 
-  Источник: [H5P.c:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1390) · [H5Ppublic.h:1955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1955) · [Адаптер LMX: document.lm2:47477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47477)
+  Источник: [H5P.c:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1390) · [H5Ppublic.h:1955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1955) · [Адаптер LMX: document.lm2:48306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48306)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_211a53ecf2b6fa72).
 

@@ -1,5 +1,5 @@
 OddBitCount:
     return: int
     run:
-        uint: word 7
+        uint: word := 7
         return: code\channel\libcorrect\parity(word)

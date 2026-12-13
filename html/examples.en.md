@@ -195,6 +195,8 @@ The `depth` argument specifies how many outer array axes to traverse. Compare a 
 
 - [catch_shared_handlers.lmx](../docs/spec/examples/catch_shared_handlers.lmx) — A common header for `catch` handlers, calls to nested methods and delivery of distinct failures.
 
+`CatchExamples\ordinary()` returns 18. The call to `Double(4)` changes its own input and returns 12. Then `Read()` obtains 3 from the active `Chain(3)` frame. The local `saved` in `Chain` still holds 3.
+
 <a id="external-operators"></a>
 ## Operators using external libraries
 

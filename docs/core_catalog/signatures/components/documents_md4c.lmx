@@ -3,13 +3,11 @@
 
 C99SignatureData_documents_md4c:
     d_4a1f5859a775ab0cd584:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
     d_bb5bb1b3a77487eecdeb: ()
     d_d72dc9a713256a037421:
         @BridgeAbi\NativeValue: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
+        @BridgeAbi\Pointer: arg_arg2 arg_arg3
         return: int
     d_e5af77f07838c243b86f:
         @BridgeAbi\NativeValue: arg_arg1

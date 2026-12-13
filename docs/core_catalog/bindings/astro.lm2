@@ -18,10 +18,7 @@ astro:
                     return: c.eraAnpm(a)
             ---
             al_ap_bl_bp:
-                double: al
-                double: ap
-                double: bl
-                double: bp
+                double: al ap bl bp
                 return: double
                 # Arguments:
                 #   al (double): [in] longitude of point A (e.g. RA) in radians
@@ -41,8 +38,7 @@ astro:
                     return: c.eraSeps(al ap bl bp)
             ---
             date1_date2:
-                double: date1
-                double: date2
+                double: date1 date2
                 return: double
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -118,10 +114,7 @@ astro:
                     return: c.eraSp00(date1 date2)
             ---
             date1_date2_epsa_dpsi:
-                double: date1
-                double: date2
-                double: epsa
-                double: dpsi
+                double: date1 date2 epsa dpsi
                 return: double
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -134,12 +127,7 @@ astro:
                     return: c.eraEe00(date1 date2 epsa dpsi)
             ---
             date1_date2_ut_elong_u_v:
-                double: date1
-                double: date2
-                double: ut
-                double: elong
-                double: u
-                double: v
+                double: date1 date2 ut elong u v
                 return: double
                 # Arguments:
                 #   date1 (double): [in] date, TDB (argument 1 of the source group `date1, date2`).
@@ -153,10 +141,7 @@ astro:
                     return: c.eraDtdb(date1 date2 ut elong u v)
             ---
             date1_date2_x_y:
-                double: date1
-                double: date2
-                double: x
-                double: y
+                double: date1 date2 x y
                 return: double
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -176,8 +161,7 @@ astro:
                     return: c.eraS06(date1 date2 x y)
             ---
             dj1_dj2:
-                double: dj1
-                double: dj2
+                double: dj1 dj2
                 return: double
                 # Arguments:
                 #   dj1 (double): [in] Julian Date (argument 1 of the source group `dj1, dj2`).
@@ -205,9 +189,7 @@ astro:
                     return: c.eraGmst82(dj1 dj2)
             ---
             ha_dec_phi:
-                double: ha
-                double: dec
-                double: phi
+                double: ha dec phi
                 return: double
                 # Arguments:
                 #   ha (double): [in] hour angle (radians)
@@ -293,8 +275,7 @@ astro:
                     return: c.eraFave03(t)
             ---
             uta_utb:
-                double: uta
-                double: utb
+                double: uta utb
                 return: double
                 # Arguments:
                 #   uta (double): [in] First part of UT1 as a 2-part Julian Date; the date is `uta + utb`.
@@ -310,10 +291,7 @@ astro:
                     return: c.eraGst94(uta utb)
             ---
             uta_utb_tta_ttb:
-                double: uta
-                double: utb
-                double: tta
-                double: ttb
+                double: uta utb tta ttb
                 return: double
                 # Arguments:
                 #   uta (double): [in] First part of UT1 as a 2-part Julian Date; the date is `uta + utb`.
@@ -350,9 +328,7 @@ astro:
         ---
         double_array_2_by_3_parameter:
             a_b_amb_to_void:
-                @[][3]double: a
-                @[][3]double: b
-                @[][3]double: amb
+                @[][3]double: a b amb
                 # Arguments:
                 #   a (double [ 2 ] [ 3 ]): [in] first pv-vector
                 #   b (double [ 2 ] [ 3 ]): [in] second pv-vector
@@ -362,9 +338,7 @@ astro:
                     c.eraPvmpv(sys\storage(a), sys\storage(b), sys\storage(amb))
             ---
             a_b_apb_to_void:
-                @[][3]double: a
-                @[][3]double: b
-                @[][3]double: apb
+                @[][3]double: a b apb
                 # Arguments:
                 #   a (double [ 2 ] [ 3 ]): [in] first pv-vector
                 #   b (double [ 2 ] [ 3 ]): [in] second pv-vector
@@ -374,9 +348,7 @@ astro:
                     c.eraPvppv(sys\storage(a), sys\storage(b), sys\storage(apb))
             ---
             a_b_axb_to_void:
-                @[][3]double: a
-                @[][3]double: b
-                @[][3]double: axb
+                @[][3]double: a b axb
                 # Arguments:
                 #   a (double [ 2 ] [ 3 ]): [in] first pv-vector
                 #   b (double [ 2 ] [ 3 ]): [in] second pv-vector
@@ -386,8 +358,7 @@ astro:
                     c.eraPvxpv(sys\storage(a), sys\storage(b), sys\storage(axb))
             ---
             pv_c_to_void:
-                @[][3]double: pv
-                @[][3]double: c
+                @[][3]double: pv c
                 # Arguments:
                 #   pv (double [ 2 ] [ 3 ]): [in] position/velocity vector to be copied
                 #   c (double [ 2 ] [ 3 ]): [out] copy
@@ -405,9 +376,7 @@ astro:
         ---
         double_array_3_by_3_parameter:
             a_b_atb_to_void:
-                @[][3]double: a
-                @[][3]double: b
-                @[][3]double: atb
+                @[][3]double: a b atb
                 # Arguments:
                 #   a (double [ 3 ] [ 3 ]): [in] first r-matrix
                 #   b (double [ 3 ] [ 3 ]): [in] second r-matrix
@@ -418,8 +387,7 @@ astro:
                     c.eraRxr(sys\storage(a), sys\storage(b), sys\storage(atb))
             ---
             r_rt_to_void:
-                @[][3]double: r
-                @[][3]double: rt
+                @[][3]double: r rt
                 # Arguments:
                 #   r (double [ 3 ] [ 3 ]): [in] r-matrix
                 #   rt (double [ 3 ] [ 3 ]): [out] transpose
@@ -442,8 +410,7 @@ astro:
                     c.eraZr(sys\storage(r))
             ---
             rc_to_void:
-                @[][3]double: r
-                @[][3]double: c
+                @[][3]double: r c
                 # Arguments:
                 #   r (double [ 3 ] [ 3 ]): [in] r-matrix to be copied
                 #   c (double [ 3 ] [ 3 ]): [out] copy
@@ -453,9 +420,7 @@ astro:
         ---
         double_array_3_parameter:
             a_b_amb_to_void:
-                @[]double: a
-                @[]double: b
-                @[]double: amb
+                @[]double: a b amb
                 # Arguments:
                 #   a (double [ 3 ]): [in] first p-vector
                 #   b (double [ 3 ]): [in] second p-vector
@@ -465,9 +430,7 @@ astro:
                     c.eraPmp(sys\storage(a), sys\storage(b), sys\storage(amb))
             ---
             a_b_apb_to_void:
-                @[]double: a
-                @[]double: b
-                @[]double: apb
+                @[]double: a b apb
                 # Arguments:
                 #   a (double [ 3 ]): [in] first p-vector
                 #   b (double [ 3 ]): [in] second p-vector
@@ -477,9 +440,7 @@ astro:
                     c.eraPpp(sys\storage(a), sys\storage(b), sys\storage(apb))
             ---
             a_b_axb_to_void:
-                @[]double: a
-                @[]double: b
-                @[]double: axb
+                @[]double: a b axb
                 # Arguments:
                 #   a (double [ 3 ]): [in] first p-vector
                 #   b (double [ 3 ]): [in] second p-vector
@@ -489,8 +450,7 @@ astro:
                     c.eraPxp(sys\storage(a), sys\storage(b), sys\storage(axb))
             ---
             ab_to_double:
-                @[]double: a
-                @[]double: b
+                @[]double: a b
                 return: double
                 # Arguments:
                 #   a (double [ 3 ]): [in] direction of reference point
@@ -531,8 +491,7 @@ astro:
                     c.eraZp(sys\storage(p))
             ---
             pc_to_void:
-                @[]double: p
-                @[]double: c
+                @[]double: p c
                 # Arguments:
                 #   p (double [ 3 ]): [in] p-vector to be copied
                 #   c (double [ 3 ]): [out] copy
@@ -542,40 +501,45 @@ astro:
                     c.eraCp(sys\storage(p), sys\storage(c))
         ---
         eraASTROM:
-            []char: lmxType "eraASTROM"
-            []char: cType "eraASTROM"
-            []char: cRole "any"
-            []char: header "erfa.h"
-            []char: binding "native_alias"
-            []char: component "science_extra:erfa"
-            []char: target "LMX::erfa"
-            []char: source "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "eraASTROM"
+                cType := "eraASTROM"
+                cRole := "any"
+                header := "erfa.h"
+                binding := "native_alias"
+                component := "science_extra:erfa"
+                target := "LMX::erfa"
+                source := "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         eraLDBODY:
-            []char: lmxType "eraLDBODY"
-            []char: cType "eraLDBODY"
-            []char: cRole "any"
-            []char: header "erfa.h"
-            []char: binding "native_alias"
-            []char: component "science_extra:erfa"
-            []char: target "LMX::erfa"
-            []char: source "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "eraLDBODY"
+                cType := "eraLDBODY"
+                cRole := "any"
+                header := "erfa.h"
+                binding := "native_alias"
+                component := "science_extra:erfa"
+                target := "LMX::erfa"
+                source := "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         eraLEAPSECOND:
-            []char: lmxType "eraLEAPSECOND"
-            []char: cType "eraLEAPSECOND"
-            []char: cRole "any"
-            []char: header "erfaextra.h"
-            []char: binding "native_alias"
-            []char: component "science_extra:erfa"
-            []char: target "LMX::erfa"
-            []char: source "third_party/lmx_c99_compact/vendor/erfa/src/erfaextra.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "eraLEAPSECOND"
+                cType := "eraLEAPSECOND"
+                cRole := "any"
+                header := "erfaextra.h"
+                binding := "native_alias"
+                component := "science_extra:erfa"
+                target := "LMX::erfa"
+                source := "third_party/lmx_c99_compact/vendor/erfa/src/erfaextra.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mixed_char_int_int_double_ref_double:
             s_ideg_iamin_asec_rad_to_int:
                 char: s
-                int: ideg
-                int: iamin
+                int: ideg iamin
                 double: asec
                 @double: rad
                 return: int
@@ -591,8 +555,7 @@ astro:
             ---
             s_ihour_imin_sec_days_to_int:
                 char: s
-                int: ihour
-                int: imin
+                int: ihour imin
                 double: sec
                 @double: days
                 return: int
@@ -608,8 +571,7 @@ astro:
             ---
             s_ihour_imin_sec_rad_to_int:
                 char: s
-                int: ihour
-                int: imin
+                int: ihour imin
                 double: sec
                 @double: rad
                 return: int
@@ -626,22 +588,8 @@ astro:
         mixed_const_char_ptr_double_double_double_double_double_double_doubl_7a79072aafad:
             type_ob1_ob2_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_rc_dc_to_int:
                 const: @char: type
-                double: ob1
-                double: ob2
-                double: utc1
-                double: utc2
-                double: dut1
-                double: elong
-                double: phi
-                double: hm
-                double: xp
-                double: yp
-                double: phpa
-                double: tc
-                double: rh
-                double: wl
-                @double: rc
-                @double: dc
+                double: ob1 ob2 utc1 utc2 dut1 elong phi hm xp yp phpa tc rh wl
+                @double: rc dc
                 return: int
                 # Arguments:
                 #   type (const char *): [in] type of coordinates - "R", "H" or "A"
@@ -667,22 +615,8 @@ astro:
             ---
             type_ob1_ob2_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_ri_di_to_int:
                 const: @char: type
-                double: ob1
-                double: ob2
-                double: utc1
-                double: utc2
-                double: dut1
-                double: elong
-                double: phi
-                double: hm
-                double: xp
-                double: yp
-                double: phpa
-                double: tc
-                double: rh
-                double: wl
-                @double: ri
-                @double: di
+                double: ob1 ob2 utc1 utc2 dut1 elong phi hm xp yp phpa tc rh wl
+                @double: ri di
                 return: int
                 # Arguments:
                 #   type (const char *): [in] type of coordinates - "R", "H" or "A"
@@ -709,11 +643,9 @@ astro:
         mixed_const_char_ptr_double_double_ref_eraASTROM_ref_double_ref_double:
             type_ob1_ob2_astrom_ri_di_to_void:
                 const: @char: type
-                double: ob1
-                double: ob2
+                double: ob1 ob2
                 @eraASTROM: astrom
-                @double: ri
-                @double: di
+                @double: ri di
                 # Arguments:
                 #   type (const char *): [in] type of coordinates: "R", "H" or "A"
                 #   ob1 (double): [in] observed Az, HA or RA (radians; Az is N=0,E=90)
@@ -729,11 +661,8 @@ astro:
             scale_ndp_d1_d2_iy_im_id_ihmsf_to_int:
                 const: @char: scale
                 int: ndp
-                double: d1
-                double: d2
-                @int: iy
-                @int: im
-                @int: id
+                double: d1 d2
+                @int: iy im id
                 @[]int: ihmsf
                 return: int
                 # Arguments:
@@ -753,14 +682,9 @@ astro:
         mixed_const_char_ptr_int_int_int_int_int_double_ref_double_ref_double:
             scale_iy_im_id_ihr_imn_sec_d1_d2_to_int:
                 const: @char: scale
-                int: iy
-                int: im
-                int: id
-                int: ihr
-                int: imn
+                int: iy im id ihr imn
                 double: sec
-                @double: d1
-                @double: d2
+                @double: d1 d2
                 return: int
                 # Arguments:
                 #   scale (const char *): [in] time scale ID
@@ -778,8 +702,7 @@ astro:
         ---
         mixed_double_array_2_by_3_parameter_double_array_2_by_3_parameter_do_54020430df28:
             a_b_adb_to_void:
-                @[][3]double: a
-                @[][3]double: b
+                @[][3]double: a b
                 @[]double: adb
                 # Arguments:
                 #   a (double [ 2 ] [ 3 ]): [in] first pv-vector
@@ -803,8 +726,7 @@ astro:
         mixed_double_array_2_by_3_parameter_ref_double_ref_double:
             pv_r_s_to_void:
                 @[][3]double: pv
-                @double: r
-                @double: s
+                @double: r s
                 # Arguments:
                 #   pv (double [ 2 ] [ 3 ]): [in] pv-vector
                 #   r (double *): [out] modulus of position component
@@ -816,12 +738,7 @@ astro:
         mixed_double_array_2_by_3_parameter_ref_double_ref_double_ref_double_4bd33b13ff04:
             pv_ra_dec_pmr_pmd_px_rv_to_int:
                 @[][3]double: pv
-                @double: ra
-                @double: dec
-                @double: pmr
-                @double: pmd
-                @double: px
-                @double: rv
+                @double: ra dec pmr pmd px rv
                 return: int
                 # Arguments:
                 #   pv (double [ 2 ] [ 3 ]): [in] pv-vector (au, au/day)
@@ -838,12 +755,7 @@ astro:
             ---
             pv_theta_phi_r_td_pd_rd_to_void:
                 @[][3]double: pv
-                @double: theta
-                @double: phi
-                @double: r
-                @double: td
-                @double: pd
-                @double: rd
+                @double: theta phi r td pd rd
                 # Arguments:
                 #   pv (double [ 2 ] [ 3 ]): [in] pv-vector
                 #   theta (double *): [out] longitude angle (radians)
@@ -870,9 +782,7 @@ astro:
         ---
         mixed_double_array_3_by_3_parameter_double_array_2_by_3_parameter_do_cb1170ba3822:
             r_pv_rpv_to_void:
-                @[][3]double: r
-                @[][3]double: pv
-                @[][3]double: rpv
+                @[][3]double: r pv rpv
                 # Arguments:
                 #   r (double [ 3 ] [ 3 ]): [in] r-matrix
                 #   pv (double [ 2 ] [ 3 ]): [in] pv-vector
@@ -882,9 +792,7 @@ astro:
                     c.eraRxpv(sys\storage(r), sys\storage(pv), sys\storage(rpv))
             ---
             r_pv_trpv_to_void:
-                @[][3]double: r
-                @[][3]double: pv
-                @[][3]double: trpv
+                @[][3]double: r pv trpv
                 # Arguments:
                 #   r (double [ 3 ] [ 3 ]): [in] r-matrix
                 #   pv (double [ 2 ] [ 3 ]): [in] pv-vector
@@ -918,8 +826,7 @@ astro:
         mixed_double_array_3_by_3_parameter_double_array_3_parameter_double_array_3_parameter:
             r_p_rp_to_void:
                 @[][3]double: r
-                @[]double: p
-                @[]double: rp
+                @[]double: p rp
                 # Arguments:
                 #   r (double [ 3 ] [ 3 ]): [in] r-matrix
                 #   p (double [ 3 ]): [in] p-vector
@@ -931,8 +838,7 @@ astro:
             ---
             r_p_trp_to_void:
                 @[][3]double: r
-                @[]double: p
-                @[]double: trp
+                @[]double: p trp
                 # Arguments:
                 #   r (double [ 3 ] [ 3 ]): [in] r-matrix
                 #   p (double [ 3 ]): [in] p-vector
@@ -945,8 +851,7 @@ astro:
             rbpn_gst_rpom_rc2t_to_void:
                 @[][3]double: rbpn
                 double: gst
-                @[][3]double: rpom
-                @[][3]double: rc2t
+                @[][3]double: rpom rc2t
                 # Arguments:
                 #   rbpn (double [ 3 ] [ 3 ]): [in] celestial-to-true matrix
                 #   gst (double): [in] Greenwich (apparent) Sidereal Time (radians)
@@ -959,8 +864,7 @@ astro:
             rc2i_era_rpom_rc2t_to_void:
                 @[][3]double: rc2i
                 double: era
-                @[][3]double: rpom
-                @[][3]double: rc2t
+                @[][3]double: rpom rc2t
                 # Arguments:
                 #   rc2i (double [ 3 ] [ 3 ]): [in] celestial-to-intermediate matrix
                 #   era (double): [in] Earth rotation angle (radians)
@@ -973,8 +877,7 @@ astro:
         mixed_double_array_3_by_3_parameter_ref_double_ref_double:
             rbpn_x_y_to_void:
                 @[][3]double: rbpn
-                @double: x
-                @double: y
+                @double: x y
                 # Arguments:
                 #   rbpn (double [ 3 ] [ 3 ]): [in] celestial-to-true matrix
                 #   x (double *): [out] Celestial Intermediate Pole (argument 1 of the source group `x, y`).
@@ -1007,10 +910,8 @@ astro:
         ---
         mixed_double_array_3_parameter_double_array_3_parameter_double_doubl_93aa9497a46f:
             pnat_v_s_bm1_ppr_to_void:
-                @[]double: pnat
-                @[]double: v
-                double: s
-                double: bm1
+                @[]double: pnat v
+                double: s bm1
                 @[]double: ppr
                 # Arguments:
                 #   pnat (double [ 3 ]): [in] natural direction to the source (unit vector)
@@ -1025,8 +926,7 @@ astro:
         ---
         mixed_double_array_3_parameter_double_array_3_parameter_double_double_array_3_parameter:
             p_e_em_p1_to_void:
-                @[]double: p
-                @[]double: e
+                @[]double: p e
                 double: em
                 @[]double: p1
                 # Arguments:
@@ -1040,10 +940,8 @@ astro:
         ---
         mixed_double_array_3_parameter_double_array_3_parameter_ref_double_ref_double:
             v_v0_xi_eta_to_int:
-                @[]double: v
-                @[]double: v0
-                @double: xi
-                @double: eta
+                @[]double: v v0
+                @double: xi eta
                 return: int
                 # Arguments:
                 #   v (double [ 3 ]): [in] direction cosines of star
@@ -1058,8 +956,7 @@ astro:
             a_s_b_apsb_to_void:
                 @[]double: a
                 double: s
-                @[]double: b
-                @[]double: apsb
+                @[]double: b apsb
                 # Arguments:
                 #   a (double [ 3 ]): [in] first p-vector
                 #   s (double): [in] scalar (multiplier for b)
@@ -1085,8 +982,7 @@ astro:
         mixed_double_array_3_parameter_ref_double_ref_double:
             p_theta_phi_to_void:
                 @[]double: p
-                @double: theta
-                @double: phi
+                @double: theta phi
                 # Arguments:
                 #   p (double [ 3 ]): [in] p-vector
                 #   theta (double *): [out] longitude angle (radians)
@@ -1099,9 +995,7 @@ astro:
         mixed_double_array_3_parameter_ref_double_ref_double_ref_double:
             p_theta_phi_r_to_void:
                 @[]double: p
-                @double: theta
-                @double: phi
-                @double: r
+                @double: theta phi r
                 # Arguments:
                 #   p (double [ 3 ]): [in] p-vector
                 #   theta (double *): [out] longitude angle (radians)
@@ -1114,8 +1008,7 @@ astro:
         mixed_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter:
             dt_pv_upv_to_void:
                 double: dt
-                @[][3]double: pv
-                @[][3]double: upv
+                @[][3]double: pv upv
                 # Arguments:
                 #   dt (double): [in] time interval
                 #   pv (double [ 2 ] [ 3 ]): [in] pv-vector
@@ -1126,8 +1019,7 @@ astro:
             ---
             s_pv_spv_to_void:
                 double: s
-                @[][3]double: pv
-                @[][3]double: spv
+                @[][3]double: pv spv
                 # Arguments:
                 #   s (double): [in] scalar
                 #   pv (double [ 2 ] [ 3 ]): [in] pv-vector
@@ -1235,8 +1127,7 @@ astro:
         mixed_double_double_array_3_parameter_double_array_3_parameter:
             s_p_sp_to_void:
                 double: s
-                @[]double: p
-                @[]double: sp
+                @[]double: p sp
                 # Arguments:
                 #   s (double): [in] scalar
                 #   p (double [ 3 ]): [in] p-vector
@@ -1248,11 +1139,8 @@ astro:
         mixed_double_double_array_3_parameter_double_array_3_parameter_doubl_6cab40351d59:
             bm_p_q_e_em_dlim_p1_to_void:
                 double: bm
-                @[]double: p
-                @[]double: q
-                @[]double: e
-                double: em
-                double: dlim
+                @[]double: p q e
+                double: em dlim
                 @[]double: p1
                 # Arguments:
                 #   bm (double): [in] mass of the gravitating body (solar masses)
@@ -1268,8 +1156,7 @@ astro:
         ---
         mixed_double_double_double_array_2_by_3_parameter:
             date1_date2_pv_to_void:
-                double: date1
-                double: date2
+                double: date1 date2
                 @[][3]double: pv
                 # Arguments:
                 #   date1 (double): [in] TT date part A
@@ -1281,10 +1168,8 @@ astro:
         ---
         mixed_double_double_double_array_2_by_3_parameter_double_array_2_by_1de953b4a0bc:
             date1_date2_pv_ebpv_ehp_astrom_to_void:
-                double: date1
-                double: date2
-                @[][3]double: pv
-                @[][3]double: ebpv
+                double: date1 date2
+                @[][3]double: pv ebpv
                 @[]double: ehp
                 @eraASTROM: astrom
                 # Arguments:
@@ -1300,10 +1185,8 @@ astro:
         ---
         mixed_double_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter:
             date1_date2_pvh_pvb_to_int:
-                double: date1
-                double: date2
-                @[][3]double: pvh
-                @[][3]double: pvb
+                double: date1 date2
+                @[][3]double: pvh pvb
                 return: int
                 # Arguments:
                 #   date1 (double): [in] TDB date (argument 1 of the source group `date1, date2`).
@@ -1316,10 +1199,8 @@ astro:
                     return: c.eraEpv00(date1, date2, sys\storage(pvh), sys\storage(pvb))
             ---
             s1_s2_pv_spv_to_void:
-                double: s1
-                double: s2
-                @[][3]double: pv
-                @[][3]double: spv
+                double: s1 s2
+                @[][3]double: pv spv
                 # Arguments:
                 #   s1 (double): [in] scalar to multiply position component by
                 #   s2 (double): [in] scalar to multiply velocity component by
@@ -1331,22 +1212,10 @@ astro:
         ---
         mixed_double_double_double_array_2_by_3_parameter_double_array_3_par_055611415c04:
             date1_date2_ebpv_ehp_x_y_s_theta_elong_phi_hm_xp_yp_sp_refa_refb_astrom_to_void:
-                double: date1
-                double: date2
+                double: date1 date2
                 @[][3]double: ebpv
                 @[]double: ehp
-                double: x
-                double: y
-                double: s
-                double: theta
-                double: elong
-                double: phi
-                double: hm
-                double: xp
-                double: yp
-                double: sp
-                double: refa
-                double: refb
+                double: x y s theta elong phi hm xp yp sp refa refb
                 @eraASTROM: astrom
                 # Arguments:
                 #   date1 (double): [in] First part of TDB as a 2-part Julian Date; the date is `date1 + date2`.
@@ -1372,13 +1241,10 @@ astro:
         ---
         mixed_double_double_double_array_2_by_3_parameter_double_array_3_par_8afc87e20d8d:
             date1_date2_ebpv_ehp_x_y_s_astrom_to_void:
-                double: date1
-                double: date2
+                double: date1 date2
                 @[][3]double: ebpv
                 @[]double: ehp
-                double: x
-                double: y
-                double: s
+                double: x y s
                 @eraASTROM: astrom
                 # Arguments:
                 #   date1 (double): [in] First part of TDB as a 2-part Julian Date; the date is `date1 + date2`.
@@ -1395,8 +1261,7 @@ astro:
         ---
         mixed_double_double_double_array_2_by_3_parameter_double_array_3_parameter_ref_eraASTROM:
             date1_date2_ebpv_ehp_astrom_to_void:
-                double: date1
-                double: date2
+                double: date1 date2
                 @[][3]double: ebpv
                 @[]double: ehp
                 @eraASTROM: astrom
@@ -1412,8 +1277,7 @@ astro:
         ---
         mixed_double_double_double_array_2_by_3_parameter_ref_eraASTROM:
             date1_date2_pv_astrom_to_void:
-                double: date1
-                double: date2
+                double: date1 date2
                 @[][3]double: pv
                 @eraASTROM: astrom
                 # Arguments:
@@ -1427,8 +1291,7 @@ astro:
         ---
         mixed_double_double_double_array_3_by_3_parameter:
             date1_date2_rbp_to_void:
-                double: date1
-                double: date2
+                double: date1 date2
                 @[][3]double: rbp
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -1446,8 +1309,7 @@ astro:
                     c.eraPmat06(date1, date2, sys\storage(rbp))
             ---
             date1_date2_rbpn_to_void:
-                double: date1
-                double: date2
+                double: date1 date2
                 @[][3]double: rbpn
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -1465,8 +1327,7 @@ astro:
                     c.eraPnm00b(date1, date2, sys\storage(rbpn))
             ---
             date1_date2_rc2i_to_void:
-                double: date1
-                double: date2
+                double: date1 date2
                 @[][3]double: rc2i
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -1491,8 +1352,7 @@ astro:
                     c.eraC2i06a(date1, date2, sys\storage(rc2i))
             ---
             date1_date2_rm_to_void:
-                double: date1
-                double: date2
+                double: date1 date2
                 @[][3]double: rm
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian date; the date is `date1 + date2`.
@@ -1503,8 +1363,7 @@ astro:
                     c.eraEcm06(date1, date2, sys\storage(rm))
             ---
             date1_date2_rmatn_to_void:
-                double: date1
-                double: date2
+                double: date1 date2
                 @[][3]double: rmatn
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -1536,8 +1395,7 @@ astro:
                     c.eraNutm80(date1, date2, sys\storage(rmatn))
             ---
             date1_date2_rmatp_to_void:
-                double: date1
-                double: date2
+                double: date1 date2
                 @[][3]double: rmatp
                 # Arguments:
                 #   date1 (double): [in] ending date, TT (argument 1 of the source group `date1, date2`).
@@ -1548,8 +1406,7 @@ astro:
                     c.eraPmat76(date1, date2, sys\storage(rmatp))
             ---
             date1_date2_rmatpn_to_void:
-                double: date1
-                double: date2
+                double: date1 date2
                 @[][3]double: rmatpn
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -1560,8 +1417,7 @@ astro:
                     c.eraPnm80(date1, date2, sys\storage(rmatpn))
             ---
             date1_date2_rnpb_to_void:
-                double: date1
-                double: date2
+                double: date1 date2
                 @[][3]double: rnpb
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -1573,10 +1429,8 @@ astro:
         ---
         mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_3_parameter:
             date1_date2_rbpn_rc2i_to_void:
-                double: date1
-                double: date2
-                @[][3]double: rbpn
-                @[][3]double: rc2i
+                double: date1 date2
+                @[][3]double: rbpn rc2i
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                 #   date2 (double): [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -1588,11 +1442,8 @@ astro:
         ---
         mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_a6c97bdab488:
             date1_date2_rb_rp_rbp_to_void:
-                double: date1
-                double: date2
-                @[][3]double: rb
-                @[][3]double: rp
-                @[][3]double: rbp
+                double: date1 date2
+                @[][3]double: rb rp rbp
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                 #   date2 (double): [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -1614,8 +1465,7 @@ astro:
         ---
         mixed_double_double_double_array_3_parameter:
             theta_phi_c_to_void:
-                double: theta
-                double: phi
+                double: theta phi
                 @[]double: c
                 # Arguments:
                 #   theta (double): [in] longitude angle (radians)
@@ -1627,11 +1477,8 @@ astro:
         ---
         mixed_double_double_double_array_3_parameter_double_array_3_paramete_b10d892096d0:
             xi_eta_v_v01_v02_to_int:
-                double: xi
-                double: eta
-                @[]double: v
-                @[]double: v01
-                @[]double: v02
+                double: xi eta
+                @[]double: v v01 v02
                 return: int
                 # Arguments:
                 #   xi (double): [in] rectangular coordinates of star image (argument 1 of the source group `xi, eta`).
@@ -1645,10 +1492,8 @@ astro:
         ---
         mixed_double_double_double_array_3_parameter_double_array_3_parameter:
             xi_eta_v0_v_to_void:
-                double: xi
-                double: eta
-                @[]double: v0
-                @[]double: v
+                double: xi eta
+                @[]double: v0 v
                 # Arguments:
                 #   xi (double): [in] rectangular coordinates of star image (argument 1 of the source group `xi, eta`).
                 #   eta (double): [in] rectangular coordinates of star image (argument 2 of the source group `xi, eta`).
@@ -1660,12 +1505,9 @@ astro:
         ---
         mixed_double_double_double_array_3_parameter_ref_double_ref_double_ref_double:
             a_f_xyz_elong_phi_height_to_int:
-                double: a
-                double: f
+                double: a f
                 @[]double: xyz
-                @double: elong
-                @double: phi
-                @double: height
+                @double: elong phi height
                 return: int
                 # Arguments:
                 #   a (double): [in] equatorial radius
@@ -1680,9 +1522,7 @@ astro:
         ---
         mixed_double_double_double_double_array_3_by_3_parameter:
             epsa_dpsi_deps_rmatn_to_void:
-                double: epsa
-                double: dpsi
-                double: deps
+                double: epsa dpsi deps
                 @[][3]double: rmatn
                 # Arguments:
                 #   epsa (double): [in] mean obliquity of date
@@ -1694,9 +1534,7 @@ astro:
                     c.eraNumat(epsa, dpsi, deps, sys\storage(rmatn))
             ---
             x_y_s_rc2i_to_void:
-                double: x
-                double: y
-                double: s
+                double: x y s
                 @[][3]double: rc2i
                 # Arguments:
                 #   x (double): [in] Celestial Intermediate Pole (argument 1 of the source group `x, y`).
@@ -1708,9 +1546,7 @@ astro:
                     c.eraC2ixys(x, y, s, sys\storage(rc2i))
             ---
             xp_yp_sp_rpom_to_void:
-                double: xp
-                double: yp
-                double: sp
+                double: xp yp sp
                 @[][3]double: rpom
                 # Arguments:
                 #   xp (double): [in] coordinates of the pole (radians, Note 1) (argument 1 of the source group `xp, yp`).
@@ -1723,9 +1559,7 @@ astro:
         ---
         mixed_double_double_double_double_array_3_parameter:
             theta_phi_r_p_to_void:
-                double: theta
-                double: phi
-                double: r
+                double: theta phi r
                 @[]double: p
                 # Arguments:
                 #   theta (double): [in] longitude angle (radians)
@@ -1738,10 +1572,7 @@ astro:
         ---
         mixed_double_double_double_double_double_array_3_by_3_parameter:
             date1_date2_x_y_rc2i_to_void:
-                double: date1
-                double: date2
-                double: x
-                double: y
+                double: date1 date2 x y
                 @[][3]double: rc2i
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -1754,10 +1585,7 @@ astro:
                     c.eraC2ixy(date1, date2, x, y, sys\storage(rc2i))
             ---
             gamb_phib_psi_eps_r_to_void:
-                double: gamb
-                double: phib
-                double: psi
-                double: eps
+                double: gamb phib psi eps
                 @[][3]double: r
                 # Arguments:
                 #   gamb (double): [in] F-W angle gamma_bar (radians)
@@ -1770,10 +1598,7 @@ astro:
                     c.eraFw2m(gamb, phib, psi, eps, sys\storage(r))
             ---
             uta_utb_tta_ttb_rnpb:
-                double: uta
-                double: utb
-                double: tta
-                double: ttb
+                double: uta utb tta ttb
                 @[][3]double: rnpb
                 return: double
                 # Arguments:
@@ -1788,11 +1613,7 @@ astro:
         ---
         mixed_double_double_double_double_double_double_array_3_parameter:
             a_f_elong_phi_height_xyz_to_int:
-                double: a
-                double: f
-                double: elong
-                double: phi
-                double: height
+                double: a f elong phi height
                 @[]double: xyz
                 return: int
                 # Arguments:
@@ -1808,12 +1629,7 @@ astro:
         ---
         mixed_double_double_double_double_double_double_double_array_2_by_3_parameter:
             ra_dec_pmr_pmd_px_rv_pv_to_int:
-                double: ra
-                double: dec
-                double: pmr
-                double: pmd
-                double: px
-                double: rv
+                double: ra dec pmr pmd px rv
                 @[][3]double: pv
                 return: int
                 # Arguments:
@@ -1829,12 +1645,7 @@ astro:
                     return: c.eraStarpv(ra, dec, pmr, pmd, px, rv, sys\storage(pv))
             ---
             theta_phi_r_td_pd_rd_pv_to_void:
-                double: theta
-                double: phi
-                double: r
-                double: td
-                double: pd
-                double: rd
+                double: theta phi r td pd rd
                 @[][3]double: pv
                 # Arguments:
                 #   theta (double): [in] longitude angle (radians)
@@ -1850,12 +1661,7 @@ astro:
         ---
         mixed_double_double_double_double_double_double_double_array_3_by_3_parameter:
             tta_ttb_uta_utb_xp_yp_rc2t_to_void:
-                double: tta
-                double: ttb
-                double: uta
-                double: utb
-                double: xp
-                double: yp
+                double: tta ttb uta utb xp yp
                 @[][3]double: rc2t
                 # Arguments:
                 #   tta (double): [in] First part of TT as a 2-part Julian Date; the date is `tta + ttb`.
@@ -1893,13 +1699,7 @@ astro:
         ---
         mixed_double_double_double_double_double_double_double_double_array_2_by_3_parameter:
             elong_phi_height_xp_yp_sp_theta_pv_to_void:
-                double: elong
-                double: phi
-                double: height
-                double: xp
-                double: yp
-                double: sp
-                double: theta
+                double: elong phi height xp yp sp theta
                 @[][3]double: pv
                 # Arguments:
                 #   elong (double): [in] longitude (radians, east +ve, Note 1)
@@ -1916,15 +1716,8 @@ astro:
         ---
         mixed_double_double_double_double_double_double_double_double_array_5e47dad537b1:
             rc_dc_pr_pd_px_rv_pmt_pob_pco_to_void:
-                double: rc
-                double: dc
-                double: pr
-                double: pd
-                double: px
-                double: rv
-                double: pmt
-                @[]double: pob
-                @[]double: pco
+                double: rc dc pr pd px rv pmt
+                @[]double: pob pco
                 # Arguments:
                 #   rc (double): [in] ICRS RA at catalog epoch (radians)
                 #   dc (double): [in] ICRS Dec at catalog epoch (radians)
@@ -1941,14 +1734,7 @@ astro:
         ---
         mixed_double_double_double_double_double_double_double_double_double_1fefc541c34c:
             tta_ttb_uta_utb_dpsi_deps_xp_yp_rc2t_to_void:
-                double: tta
-                double: ttb
-                double: uta
-                double: utb
-                double: dpsi
-                double: deps
-                double: xp
-                double: yp
+                double: tta ttb uta utb dpsi deps xp yp
                 @[][3]double: rc2t
                 # Arguments:
                 #   tta (double): [in] First part of TT as a 2-part Julian Date; the date is `tta + ttb`.
@@ -1965,14 +1751,7 @@ astro:
                     c.eraC2tpe(tta, ttb, uta, utb, dpsi, deps, xp, yp, sys\storage(rc2t))
             ---
             tta_ttb_uta_utb_x_y_xp_yp_rc2t_to_void:
-                double: tta
-                double: ttb
-                double: uta
-                double: utb
-                double: x
-                double: y
-                double: xp
-                double: yp
+                double: tta ttb uta utb x y xp yp
                 @[][3]double: rc2t
                 # Arguments:
                 #   tta (double): [in] First part of TT as a 2-part Julian Date; the date is `tta + ttb`.
@@ -1990,22 +1769,8 @@ astro:
         ---
         mixed_double_double_double_double_double_double_double_double_double_5b5f93298e19:
             ra1_dec1_pmr1_pmd1_px1_rv1_ep1a_ep1b_ep2a_ep2b_ra2_dec2_pmr2_pmd2_px2_rv2_to_int:
-                double: ra1
-                double: dec1
-                double: pmr1
-                double: pmd1
-                double: px1
-                double: rv1
-                double: ep1a
-                double: ep1b
-                double: ep2a
-                double: ep2b
-                @double: ra2
-                @double: dec2
-                @double: pmr2
-                @double: pmd2
-                @double: px2
-                @double: rv2
+                double: ra1 dec1 pmr1 pmd1 px1 rv1 ep1a ep1b ep2a ep2b
+                @double: ra2 dec2 pmr2 pmd2 px2 rv2
                 return: int
                 # Arguments:
                 #   ra1 (double): [in] right ascension (radians), before
@@ -2050,25 +1815,8 @@ astro:
         ---
         mixed_double_double_double_double_double_double_double_double_double_a13186cb1a7d:
             ri_di_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_aob_zob_hob_dob_rob_to_int:
-                double: ri
-                double: di
-                double: utc1
-                double: utc2
-                double: dut1
-                double: elong
-                double: phi
-                double: hm
-                double: xp
-                double: yp
-                double: phpa
-                double: tc
-                double: rh
-                double: wl
-                @double: aob
-                @double: zob
-                @double: hob
-                @double: dob
-                @double: rob
+                double: ri di utc1 utc2 dut1 elong phi hm xp yp phpa tc rh wl
+                @double: aob zob hob dob rob
                 return: int
                 # Arguments:
                 #   ri (double): [in] CIRS right ascension (CIO-based, radians)
@@ -2096,18 +1844,7 @@ astro:
         ---
         mixed_double_double_double_double_double_double_double_double_double_a19ab8a73c1d:
             utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_astrom_eo_to_int:
-                double: utc1
-                double: utc2
-                double: dut1
-                double: elong
-                double: phi
-                double: hm
-                double: xp
-                double: yp
-                double: phpa
-                double: tc
-                double: rh
-                double: wl
+                double: utc1 utc2 dut1 elong phi hm xp yp phpa tc rh wl
                 @eraASTROM: astrom
                 @double: eo
                 return: int
@@ -2132,30 +1869,8 @@ astro:
         ---
         mixed_double_double_double_double_double_double_double_double_double_f285975f640e:
             rc_dc_pr_pd_px_rv_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_ao_200e0ed78e2b:
-                double: rc
-                double: dc
-                double: pr
-                double: pd
-                double: px
-                double: rv
-                double: utc1
-                double: utc2
-                double: dut1
-                double: elong
-                double: phi
-                double: hm
-                double: xp
-                double: yp
-                double: phpa
-                double: tc
-                double: rh
-                double: wl
-                @double: aob
-                @double: zob
-                @double: hob
-                @double: dob
-                @double: rob
-                @double: eo
+                double: rc dc pr pd px rv utc1 utc2 dut1 elong phi hm xp yp phpa tc rh wl
+                @double: aob zob hob dob rob eo
                 return: int
                 # Arguments:
                 #   rc (double): [in] ICRS RA at J2000.0 (radians, Note 1)
@@ -2188,18 +1903,7 @@ astro:
         ---
         mixed_double_double_double_double_double_double_double_double_double_ffa546d500d2:
             utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_astrom_to_int:
-                double: utc1
-                double: utc2
-                double: dut1
-                double: elong
-                double: phi
-                double: hm
-                double: xp
-                double: yp
-                double: phpa
-                double: tc
-                double: rh
-                double: wl
+                double: utc1 utc2 dut1 elong phi hm xp yp phpa tc rh wl
                 @eraASTROM: astrom
                 return: int
                 # Arguments:
@@ -2222,15 +1926,7 @@ astro:
         ---
         mixed_double_double_double_double_double_double_double_double_double_ref_eraASTROM:
             sp_theta_elong_phi_hm_xp_yp_refa_refb_astrom_to_void:
-                double: sp
-                double: theta
-                double: elong
-                double: phi
-                double: hm
-                double: xp
-                double: yp
-                double: refa
-                double: refb
+                double: sp theta elong phi hm xp yp refa refb
                 @eraASTROM: astrom
                 # Arguments:
                 #   sp (double): [in] the TIO locator s' (radians, Note 1)
@@ -2249,17 +1945,8 @@ astro:
         ---
         mixed_double_double_double_double_double_double_double_double_ref_do_9fa0ab9f66c6:
             rc_dc_pr_pd_px_rv_date1_date2_ri_di_eo_to_void:
-                double: rc
-                double: dc
-                double: pr
-                double: pd
-                double: px
-                double: rv
-                double: date1
-                double: date2
-                @double: ri
-                @double: di
-                @double: eo
+                double: rc dc pr pd px rv date1 date2
+                @double: ri di eo
                 # Arguments:
                 #   rc (double): [in] ICRS right ascension at J2000.0 (radians, Note 1)
                 #   dc (double): [in] ICRS declination at J2000.0 (radians, Note 1)
@@ -2278,16 +1965,8 @@ astro:
         ---
         mixed_double_double_double_double_double_double_double_double_ref_double_ref_double:
             rc_dc_pr_pd_px_rv_date1_date2_ra_da_to_void:
-                double: rc
-                double: dc
-                double: pr
-                double: pd
-                double: px
-                double: rv
-                double: date1
-                double: date2
-                @double: ra
-                @double: da
+                double: rc dc pr pd px rv date1 date2
+                @double: ra da
                 # Arguments:
                 #   rc (double): [in] ICRS right ascension at J2000.0 (radians, Note 1)
                 #   dc (double): [in] ICRS declination at J2000.0 (radians, Note 1)
@@ -2305,18 +1984,8 @@ astro:
         ---
         mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc:
             r1950_d1950_dr1950_dd1950_p1950_v1950_r2000_d2000_dr2000_dd2000_p2000_v2000_to_void:
-                double: r1950
-                double: d1950
-                double: dr1950
-                double: dd1950
-                double: p1950
-                double: v1950
-                @double: r2000
-                @double: d2000
-                @double: dr2000
-                @double: dd2000
-                @double: p2000
-                @double: v2000
+                double: r1950 d1950 dr1950 dd1950 p1950 v1950
+                @double: r2000 d2000 dr2000 dd2000 p2000 v2000
                 # Arguments:
                 #   r1950 (double): [in] B1950.0 RA (rad) (all B1950.0, FK4)
                 #   d1950 (double): [in] B1950.0 Dec (rad) (all B1950.0, FK4)
@@ -2340,18 +2009,8 @@ astro:
                     c.eraFk425(r1950 d1950 dr1950 dd1950 p1950 v1950 r2000 d2000 dr2000 dd2000 p2000 v2000)
             ---
             r2000_d2000_dr2000_dd2000_p2000_v2000_r1950_d1950_dr1950_dd1950_p1950_v1950_to_void:
-                double: r2000
-                double: d2000
-                double: dr2000
-                double: dd2000
-                double: p2000
-                double: v2000
-                @double: r1950
-                @double: d1950
-                @double: dr1950
-                @double: dd1950
-                @double: p1950
-                @double: v1950
+                double: r2000 d2000 dr2000 dd2000 p2000 v2000
+                @double: r1950 d1950 dr1950 dd1950 p1950 v1950
                 # Arguments:
                 #   r2000 (double): [in] J2000.0 RA (rad) (all J2000.0, FK5)
                 #   d2000 (double): [in] J2000.0 Dec (rad) (all J2000.0, FK5)
@@ -2374,18 +2033,8 @@ astro:
                     c.eraFk524(r2000 d2000 dr2000 dd2000 p2000 v2000 r1950 d1950 dr1950 dd1950 p1950 v1950)
             ---
             r5_d5_dr5_dd5_px5_rv5_rh_dh_drh_ddh_pxh_rvh_to_void:
-                double: r5
-                double: d5
-                double: dr5
-                double: dd5
-                double: px5
-                double: rv5
-                @double: rh
-                @double: dh
-                @double: drh
-                @double: ddh
-                @double: pxh
-                @double: rvh
+                double: r5 d5 dr5 dd5 px5 rv5
+                @double: rh dh drh ddh pxh rvh
                 # Arguments:
                 #   r5 (double): [in] RA (radians)
                 #   d5 (double): [in] Dec (radians)
@@ -2404,18 +2053,8 @@ astro:
                     c.eraFk52h(r5 d5 dr5 dd5 px5 rv5 rh dh drh ddh pxh rvh)
             ---
             rh_dh_drh_ddh_pxh_rvh_r5_d5_dr5_dd5_px5_rv5_to_void:
-                double: rh
-                double: dh
-                double: drh
-                double: ddh
-                double: pxh
-                double: rvh
-                @double: r5
-                @double: d5
-                @double: dr5
-                @double: dd5
-                @double: px5
-                @double: rv5
+                double: rh dh drh ddh pxh rvh
+                @double: r5 d5 dr5 dd5 px5 rv5
                 # Arguments:
                 #   rh (double): [in] RA (radians)
                 #   dh (double): [in] Dec (radians)
@@ -2435,17 +2074,11 @@ astro:
         ---
         mixed_double_double_double_double_double_double_ref_eraASTROM_int_er_32a19a58f330:
             rc_dc_pr_pd_px_rv_astrom_n_b_ri_di_to_void:
-                double: rc
-                double: dc
-                double: pr
-                double: pd
-                double: px
-                double: rv
+                double: rc dc pr pd px rv
                 @eraASTROM: astrom
                 int: n
                 @[]eraLDBODY: b
-                @double: ri
-                @double: di
+                @double: ri di
                 # Arguments:
                 #   rc (double): [in] ICRS RA at J2000.0 (radians)
                 #   dc (double): [in] ICRS Dec at J2000.0 (radians)
@@ -2464,15 +2097,9 @@ astro:
         ---
         mixed_double_double_double_double_double_double_ref_eraASTROM_ref_double_ref_double:
             rc_dc_pr_pd_px_rv_astrom_ra_da_to_void:
-                double: rc
-                double: dc
-                double: pr
-                double: pd
-                double: px
-                double: rv
+                double: rc dc pr pd px rv
                 @eraASTROM: astrom
-                @double: ra
-                @double: da
+                @double: ra da
                 # Arguments:
                 #   rc (double): [in] ICRS RA at J2000.0 (radians)
                 #   dc (double): [in] ICRS Dec at J2000.0 (radians)
@@ -2488,15 +2115,9 @@ astro:
                     c.eraAtccq(rc dc pr pd px rv astrom ra da)
             ---
             rc_dc_pr_pd_px_rv_astrom_ri_di_to_void:
-                double: rc
-                double: dc
-                double: pr
-                double: pd
-                double: px
-                double: rv
+                double: rc dc pr pd px rv
                 @eraASTROM: astrom
-                @double: ri
-                @double: di
+                @double: ri di
                 # Arguments:
                 #   rc (double): [in] ICRS RA at J2000.0 (radians, Note 1)
                 #   dc (double): [in] ICRS Dec at J2000.0 (radians, Note 1)
@@ -2513,16 +2134,9 @@ astro:
         ---
         mixed_double_double_double_double_ref_double_double_array_3_by_3_par_aa3ae416736d:
             date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void:
-                double: date1
-                double: date2
-                double: dpsi
-                double: deps
+                double: date1 date2 dpsi deps
                 @double: epsa
-                @[][3]double: rb
-                @[][3]double: rp
-                @[][3]double: rbp
-                @[][3]double: rn
-                @[][3]double: rbpn
+                @[][3]double: rb rp rbp rn rbpn
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                 #   date2 (double): [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -2554,12 +2168,8 @@ astro:
         ---
         mixed_double_double_double_double_ref_double_ref_double:
             a_b_a0_b0_xi_eta_to_int:
-                double: a
-                double: b
-                double: a0
-                double: b0
-                @double: xi
-                @double: eta
+                double: a b a0 b0
+                @double: xi eta
                 return: int
                 # Arguments:
                 #   a (double): [in] star's spherical coordinates (argument 1 of the source group `a, b`). (radians)
@@ -2575,12 +2185,8 @@ astro:
                     return: c.eraTpxes(a b a0 b0 xi eta)
             ---
             date1_date2_dl_db_dr_dd_to_void:
-                double: date1
-                double: date2
-                double: dl
-                double: db
-                @double: dr
-                @double: dd
+                double: date1 date2 dl db
+                @double: dr dd
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian date; the date is `date1 + date2`.
                 #   date2 (double): [in] Second part of TT as a 2-part Julian date; the date is `date1 + date2`.
@@ -2594,12 +2200,8 @@ astro:
                     c.eraEceq06(date1 date2 dl db dr dd)
             ---
             date1_date2_dr_dd_dl_db_to_void:
-                double: date1
-                double: date2
-                double: dr
-                double: dd
-                @double: dl
-                @double: db
+                double: date1 date2 dr dd
+                @double: dl db
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian date; the date is `date1 + date2`.
                 #   date2 (double): [in] Second part of TT as a 2-part Julian date; the date is `date1 + date2`.
@@ -2612,12 +2214,8 @@ astro:
                     c.eraEqec06(date1 date2 dr dd dl db)
             ---
             gamb_phib_psi_eps_x_y_to_void:
-                double: gamb
-                double: phib
-                double: psi
-                double: eps
-                @double: x
-                @double: y
+                double: gamb phib psi eps
+                @double: x y
                 # Arguments:
                 #   gamb (double): [in] F-W angle gamma_bar (radians)
                 #   phib (double): [in] F-W angle phi_bar (radians)
@@ -2630,12 +2228,8 @@ astro:
                     c.eraFw2xy(gamb phib psi eps x y)
             ---
             phpa_tc_rh_wl_refa_refb_to_void:
-                double: phpa
-                double: tc
-                double: rh
-                double: wl
-                @double: refa
-                @double: refb
+                double: phpa tc rh wl
+                @double: refa refb
                 # Arguments:
                 #   phpa (double): [in] pressure at the observer (hPa = millibar)
                 #   tc (double): [in] ambient temperature at the observer (deg C)
@@ -2648,12 +2242,8 @@ astro:
                     c.eraRefco(phpa tc rh wl refa refb)
             ---
             r5_d5_date1_date2_rh_dh_to_void:
-                double: r5
-                double: d5
-                double: date1
-                double: date2
-                @double: rh
-                @double: dh
+                double: r5 d5 date1 date2
+                @double: rh dh
                 # Arguments:
                 #   r5 (double): [in] FK5 RA (radians), equinox J2000.0, at date
                 #   d5 (double): [in] FK5 Dec (radians), equinox J2000.0, at date
@@ -2666,12 +2256,8 @@ astro:
                     c.eraFk5hz(r5 d5 date1 date2 rh dh)
             ---
             xi_eta_a0_b0_a_b_to_void:
-                double: xi
-                double: eta
-                double: a0
-                double: b0
-                @double: a
-                @double: b
+                double: xi eta a0 b0
+                @double: a b
                 # Arguments:
                 #   xi (double): [in] rectangular coordinates of star image (argument 1 of the source group `xi, eta`). (radians)
                 #   eta (double): [in] rectangular coordinates of star image (argument 2 of the source group `xi, eta`). (radians)
@@ -2685,13 +2271,8 @@ astro:
         ---
         mixed_double_double_double_double_ref_double_ref_double_ref_double:
             date01_date02_date11_date12_zeta_z_theta_to_void:
-                double: date01
-                double: date02
-                double: date11
-                double: date12
-                @double: zeta
-                @double: z
-                @double: theta
+                double: date01 date02 date11 date12
+                @double: zeta z theta
                 # Arguments:
                 #   date01 (double): [in] TDB starting date (argument 1 of the source group `date01, date02`).
                 #   date02 (double): [in] TDB starting date (argument 2 of the source group `date01, date02`).
@@ -2705,13 +2286,8 @@ astro:
                     c.eraPrec76(date01 date02 date11 date12 zeta z theta)
             ---
             ri_di_date1_date2_rc_dc_eo_to_void:
-                double: ri
-                double: di
-                double: date1
-                double: date2
-                @double: rc
-                @double: dc
-                @double: eo
+                double: ri di date1 date2
+                @double: rc dc eo
                 # Arguments:
                 #   ri (double): [in] CIRS geocentric RA (radians)
                 #   di (double): [in] CIRS geocentric Dec (radians)
@@ -2726,14 +2302,8 @@ astro:
         ---
         mixed_double_double_double_double_ref_double_ref_double_ref_double_ref_double:
             rh_dh_date1_date2_r5_d5_dr5_dd5_to_void:
-                double: rh
-                double: dh
-                double: date1
-                double: date2
-                @double: r5
-                @double: d5
-                @double: dr5
-                @double: dd5
+                double: rh dh date1 date2
+                @double: r5 d5 dr5 dd5
                 # Arguments:
                 #   rh (double): [in] Hipparcos RA (radians)
                 #   dh (double): [in] Hipparcos Dec (radians)
@@ -2748,14 +2318,8 @@ astro:
                     c.eraHfk5z(rh dh date1 date2 r5 d5 dr5 dd5)
             ---
             xi_eta_a_b_a01_b01_a02_b02_to_int:
-                double: xi
-                double: eta
-                double: a
-                double: b
-                @double: a01
-                @double: b01
-                @double: a02
-                @double: b02
+                double: xi eta a b
+                @double: a01 b01 a02 b02
                 return: int
                 # Arguments:
                 #   xi (double): [in] rectangular coordinates of star image (argument 1 of the source group `xi, eta`). (radians)
@@ -2777,11 +2341,8 @@ astro:
         ---
         mixed_double_double_double_ref_double_ref_double:
             az_el_phi_ha_dec_to_void:
-                double: az
-                double: el
-                double: phi
-                @double: ha
-                @double: dec
+                double: az el phi
+                @double: ha dec
                 # Arguments:
                 #   az (double): [in] azimuth (radians)
                 #   el (double): [in] altitude (informally, elevation) (radians)
@@ -2794,11 +2355,8 @@ astro:
                     c.eraAe2hd(az el phi ha dec)
             ---
             epj_dl_db_dr_dd_to_void:
-                double: epj
-                double: dl
-                double: db
-                @double: dr
-                @double: dd
+                double: epj dl db
+                @double: dr dd
                 # Arguments:
                 #   epj (double): [in] Julian epoch (TT)
                 #   dl (double): [in] ecliptic longitude (radians)
@@ -2810,11 +2368,8 @@ astro:
                     c.eraLteceq(epj dl db dr dd)
             ---
             epj_dr_dd_dl_db_to_void:
-                double: epj
-                double: dr
-                double: dd
-                @double: dl
-                @double: db
+                double: epj dr dd
+                @double: dl db
                 # Arguments:
                 #   epj (double): [in] Julian epoch (TT)
                 #   dr (double): [in] ICRS right ascension (radians)
@@ -2826,11 +2381,8 @@ astro:
                     c.eraLteqec(epj dr dd dl db)
             ---
             ha_dec_phi_az_el_to_void:
-                double: ha
-                double: dec
-                double: phi
-                @double: az
-                @double: el
+                double: ha dec phi
+                @double: az el
                 # Arguments:
                 #   ha (double): [in] hour angle (local) (radians)
                 #   dec (double): [in] declination (radians)
@@ -2842,11 +2394,8 @@ astro:
                     c.eraHd2ae(ha dec phi az el)
             ---
             r1950_d1950_bepoch_r2000_d2000_to_void:
-                double: r1950
-                double: d1950
-                double: bepoch
-                @double: r2000
-                @double: d2000
+                double: r1950 d1950 bepoch
+                @double: r2000 d2000
                 # Arguments:
                 #   r1950 (double): [in] B1950.0 FK4 RA at epoch (rad)
                 #   d1950 (double): [in] B1950.0 FK4 Dec at epoch (rad)
@@ -2858,11 +2407,8 @@ astro:
                     c.eraFk45z(r1950 d1950 bepoch r2000 d2000)
             ---
             tai1_tai2_dta_ut11_ut12_to_int:
-                double: tai1
-                double: tai2
-                double: dta
-                @double: ut11
-                @double: ut12
+                double: tai1 tai2 dta
+                @double: ut11 ut12
                 return: int
                 # Arguments:
                 #   tai1 (double): [in] First part of TAI as a 2-part Julian Date; the date is `tai1 + tai2`.
@@ -2875,11 +2421,8 @@ astro:
                     return: c.eraTaiut1(tai1 tai2 dta ut11 ut12)
             ---
             tdb1_tdb2_dtr_tt1_tt2_to_int:
-                double: tdb1
-                double: tdb2
-                double: dtr
-                @double: tt1
-                @double: tt2
+                double: tdb1 tdb2 dtr
+                @double: tt1 tt2
                 return: int
                 # Arguments:
                 #   tdb1 (double): [in] First part of TDB as a 2-part Julian Date; the date is `tdb1 + tdb2`.
@@ -2892,11 +2435,8 @@ astro:
                     return: c.eraTdbtt(tdb1 tdb2 dtr tt1 tt2)
             ---
             tt1_tt2_dt_ut11_ut12_to_int:
-                double: tt1
-                double: tt2
-                double: dt
-                @double: ut11
-                @double: ut12
+                double: tt1 tt2 dt
+                @double: ut11 ut12
                 return: int
                 # Arguments:
                 #   tt1 (double): [in] First part of TT as a 2-part Julian Date; the date is `tt1 + tt2`.
@@ -2909,11 +2449,8 @@ astro:
                     return: c.eraTtut1(tt1 tt2 dt ut11 ut12)
             ---
             tt1_tt2_dtr_tdb1_tdb2_to_int:
-                double: tt1
-                double: tt2
-                double: dtr
-                @double: tdb1
-                @double: tdb2
+                double: tt1 tt2 dtr
+                @double: tdb1 tdb2
                 return: int
                 # Arguments:
                 #   tt1 (double): [in] First part of TT as a 2-part Julian Date; the date is `tt1 + tt2`.
@@ -2926,11 +2463,8 @@ astro:
                     return: c.eraTttdb(tt1 tt2 dtr tdb1 tdb2)
             ---
             ut11_ut12_dt_tt1_tt2_to_int:
-                double: ut11
-                double: ut12
-                double: dt
-                @double: tt1
-                @double: tt2
+                double: ut11 ut12 dt
+                @double: tt1 tt2
                 return: int
                 # Arguments:
                 #   ut11 (double): [in] First part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`.
@@ -2943,11 +2477,8 @@ astro:
                     return: c.eraUt1tt(ut11 ut12 dt tt1 tt2)
             ---
             ut11_ut12_dta_tai1_tai2_to_int:
-                double: ut11
-                double: ut12
-                double: dta
-                @double: tai1
-                @double: tai2
+                double: ut11 ut12 dta
+                @double: tai1 tai2
                 return: int
                 # Arguments:
                 #   ut11 (double): [in] First part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`.
@@ -2960,11 +2491,8 @@ astro:
                     return: c.eraUt1tai(ut11 ut12 dta tai1 tai2)
             ---
             ut11_ut12_dut1_utc1_utc2_to_int:
-                double: ut11
-                double: ut12
-                double: dut1
-                @double: utc1
-                @double: utc2
+                double: ut11 ut12 dut1
+                @double: utc1 utc2
                 return: int
                 # Arguments:
                 #   ut11 (double): [in] First part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`.
@@ -2977,11 +2505,8 @@ astro:
                     return: c.eraUt1utc(ut11 ut12 dut1 utc1 utc2)
             ---
             utc1_utc2_dut1_ut11_ut12_to_int:
-                double: utc1
-                double: utc2
-                double: dut1
-                @double: ut11
-                @double: ut12
+                double: utc1 utc2 dut1
+                @double: ut11 ut12
                 return: int
                 # Arguments:
                 #   utc1 (double): [in] First part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`.
@@ -2995,13 +2520,8 @@ astro:
         ---
         mixed_double_double_double_ref_double_ref_double_ref_double_ref_double:
             r2000_d2000_bepoch_r1950_d1950_dr1950_dd1950_to_void:
-                double: r2000
-                double: d2000
-                double: bepoch
-                @double: r1950
-                @double: d1950
-                @double: dr1950
-                @double: dd1950
+                double: r2000 d2000 bepoch
+                @double: r1950 d1950 dr1950 dd1950
                 # Arguments:
                 #   r2000 (double): [in] J2000.0 FK5 RA (rad)
                 #   d2000 (double): [in] J2000.0 FK5 Dec (rad)
@@ -3018,8 +2538,7 @@ astro:
         ---
         mixed_double_double_int_double_array_2_by_3_parameter:
             date1_date2_np_pv_to_int:
-                double: date1
-                double: date2
+                double: date1 date2
                 int: np
                 @[][3]double: pv
                 return: int
@@ -3034,10 +2553,8 @@ astro:
         ---
         mixed_double_double_ref_double_ref_double:
             date1_date2_dpsi_deps_to_void:
-                double: date1
-                double: date2
-                @double: dpsi
-                @double: deps
+                double: date1 date2
+                @double: dpsi deps
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                 #   date2 (double): [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -3072,10 +2589,8 @@ astro:
                     c.eraNut80(date1 date2 dpsi deps)
             ---
             date1_date2_dpsipr_depspr_to_void:
-                double: date1
-                double: date2
-                @double: dpsipr
-                @double: depspr
+                double: date1 date2
+                @double: dpsipr depspr
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                 #   date2 (double): [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -3086,10 +2601,8 @@ astro:
                     c.eraPr00(date1 date2 dpsipr depspr)
             ---
             date1_date2_x_y_to_void:
-                double: date1
-                double: date2
-                @double: x
-                @double: y
+                double: date1 date2
+                @double: x y
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                 #   date2 (double): [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -3100,10 +2613,8 @@ astro:
                     c.eraXy06(date1 date2 x y)
             ---
             dl_db_dr_dd_to_void:
-                double: dl
-                double: db
-                @double: dr
-                @double: dd
+                double: dl db
+                @double: dr dd
                 # Arguments:
                 #   dl (double): [in] Galactic longitude (radians)
                 #   db (double): [in] Galactic latitude (radians)
@@ -3115,10 +2626,8 @@ astro:
                     c.eraG2icrs(dl db dr dd)
             ---
             dr_dd_dl_db_to_void:
-                double: dr
-                double: dd
-                @double: dl
-                @double: db
+                double: dr dd
+                @double: dl db
                 # Arguments:
                 #   dr (double): [in] ICRS right ascension (radians)
                 #   dd (double): [in] ICRS declination (radians)
@@ -3129,10 +2638,8 @@ astro:
                     c.eraIcrs2g(dr dd dl db)
             ---
             tai1_tai2_tt1_tt2_to_int:
-                double: tai1
-                double: tai2
-                @double: tt1
-                @double: tt2
+                double: tai1 tai2
+                @double: tt1 tt2
                 return: int
                 # Arguments:
                 #   tai1 (double): [in] First part of TAI as a 2-part Julian Date; the date is `tai1 + tai2`.
@@ -3144,10 +2651,8 @@ astro:
                     return: c.eraTaitt(tai1 tai2 tt1 tt2)
             ---
             tai1_tai2_utc1_utc2_to_int:
-                double: tai1
-                double: tai2
-                @double: utc1
-                @double: utc2
+                double: tai1 tai2
+                @double: utc1 utc2
                 return: int
                 # Arguments:
                 #   tai1 (double): [in] First part of TAI as a 2-part Julian Date; the date is `tai1 + tai2`.
@@ -3159,10 +2664,8 @@ astro:
                     return: c.eraTaiutc(tai1 tai2 utc1 utc2)
             ---
             tcb1_tcb2_tdb1_tdb2_to_int:
-                double: tcb1
-                double: tcb2
-                @double: tdb1
-                @double: tdb2
+                double: tcb1 tcb2
+                @double: tdb1 tdb2
                 return: int
                 # Arguments:
                 #   tcb1 (double): [in] First part of TCB as a 2-part Julian Date; the date is `tcb1 + tcb2`.
@@ -3174,10 +2677,8 @@ astro:
                     return: c.eraTcbtdb(tcb1 tcb2 tdb1 tdb2)
             ---
             tcg1_tcg2_tt1_tt2_to_int:
-                double: tcg1
-                double: tcg2
-                @double: tt1
-                @double: tt2
+                double: tcg1 tcg2
+                @double: tt1 tt2
                 return: int
                 # Arguments:
                 #   tcg1 (double): [in] First part of TCG as a 2-part Julian Date; the date is `tcg1 + tcg2`.
@@ -3189,10 +2690,8 @@ astro:
                     return: c.eraTcgtt(tcg1 tcg2 tt1 tt2)
             ---
             tdb1_tdb2_tcb1_tcb2_to_int:
-                double: tdb1
-                double: tdb2
-                @double: tcb1
-                @double: tcb2
+                double: tdb1 tdb2
+                @double: tcb1 tcb2
                 return: int
                 # Arguments:
                 #   tdb1 (double): [in] First part of TDB as a 2-part Julian Date; the date is `tdb1 + tdb2`.
@@ -3204,10 +2703,8 @@ astro:
                     return: c.eraTdbtcb(tdb1 tdb2 tcb1 tcb2)
             ---
             tt1_tt2_tai1_tai2_to_int:
-                double: tt1
-                double: tt2
-                @double: tai1
-                @double: tai2
+                double: tt1 tt2
+                @double: tai1 tai2
                 return: int
                 # Arguments:
                 #   tt1 (double): [in] First part of TT as a 2-part Julian Date; the date is `tt1 + tt2`.
@@ -3219,10 +2716,8 @@ astro:
                     return: c.eraTttai(tt1 tt2 tai1 tai2)
             ---
             tt1_tt2_tcg1_tcg2_to_int:
-                double: tt1
-                double: tt2
-                @double: tcg1
-                @double: tcg2
+                double: tt1 tt2
+                @double: tcg1 tcg2
                 return: int
                 # Arguments:
                 #   tt1 (double): [in] First part of TT as a 2-part Julian Date; the date is `tt1 + tt2`.
@@ -3234,10 +2729,8 @@ astro:
                     return: c.eraTttcg(tt1 tt2 tcg1 tcg2)
             ---
             utc1_utc2_tai1_tai2_to_int:
-                double: utc1
-                double: utc2
-                @double: tai1
-                @double: tai2
+                double: utc1 utc2
+                @double: tai1 tai2
                 return: int
                 # Arguments:
                 #   utc1 (double): [in] First part of UTC as a 2-part quasi Julian Date; the date is `utc1 + utc2`.
@@ -3250,11 +2743,8 @@ astro:
         ---
         mixed_double_double_ref_double_ref_double_ref_double:
             date1_date2_bzeta_bz_btheta_to_void:
-                double: date1
-                double: date2
-                @double: bzeta
-                @double: bz
-                @double: btheta
+                double: date1 date2
+                @double: bzeta bz btheta
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                 #   date2 (double): [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -3266,11 +2756,8 @@ astro:
                     c.eraPb06(date1 date2 bzeta bz btheta)
             ---
             date1_date2_x_y_s_to_void:
-                double: date1
-                double: date2
-                @double: x
-                @double: y
-                @double: s
+                double: date1 date2
+                @double: x y s
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                 #   date2 (double): [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -3301,16 +2788,9 @@ astro:
         ---
         mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f:
             date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void:
-                double: date1
-                double: date2
-                @double: dpsi
-                @double: deps
-                @double: epsa
-                @[][3]double: rb
-                @[][3]double: rp
-                @[][3]double: rbp
-                @[][3]double: rn
-                @[][3]double: rbpn
+                double: date1 date2
+                @double: dpsi deps epsa
+                @[][3]double: rb rp rbp rn rbpn
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                 #   date2 (double): [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -3356,12 +2836,8 @@ astro:
         ---
         mixed_double_double_ref_double_ref_double_ref_double_ref_double:
             date1_date2_gamb_phib_psib_epsa_to_void:
-                double: date1
-                double: date2
-                @double: gamb
-                @double: phib
-                @double: psib
-                @double: epsa
+                double: date1 date2
+                @double: gamb phib psib epsa
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                 #   date2 (double): [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -3375,24 +2851,8 @@ astro:
         ---
         mixed_double_double_ref_double_ref_double_ref_double_ref_double_ref_86eda2ec95aa:
             date1_date2_eps0_psia_oma_bpa_bqa_pia_bpia_epsa_chia_za_zetaa_thetaa_b1dc48606826:
-                double: date1
-                double: date2
-                @double: eps0
-                @double: psia
-                @double: oma
-                @double: bpa
-                @double: bqa
-                @double: pia
-                @double: bpia
-                @double: epsa
-                @double: chia
-                @double: za
-                @double: zetaa
-                @double: thetaa
-                @double: pa
-                @double: gam
-                @double: phi
-                @double: psi
+                double: date1 date2
+                @double: eps0 psia oma bpa bqa pia bpia epsa chia za zetaa thetaa pa gam phi psi
                 # Arguments:
                 #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                 #   date2 (double): [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -3418,8 +2878,7 @@ astro:
         ---
         mixed_double_double_ref_eraASTROM:
             date1_date2_astrom_to_void:
-                double: date1
-                double: date2
+                double: date1 date2
                 @eraASTROM: astrom
                 # Arguments:
                 #   date1 (double): [in] First part of TDB as a 2-part Julian Date; the date is `date1 + date2`.
@@ -3430,8 +2889,7 @@ astro:
                     c.eraApcg13(date1 date2 astrom)
             ---
             ut11_ut12_astrom_to_void:
-                double: ut11
-                double: ut12
+                double: ut11 ut12
                 @eraASTROM: astrom
                 # Arguments:
                 #   ut11 (double): [in] First part of UT1 as a 2-part Julian Date; the date is `ut11 + ut12`.
@@ -3443,13 +2901,11 @@ astro:
         ---
         mixed_double_double_ref_eraASTROM_int_eraLDBODY_array_ref_double_ref_double:
             ri_di_astrom_n_b_rc_dc_to_void:
-                double: ri
-                double: di
+                double: ri di
                 @eraASTROM: astrom
                 int: n
                 @[]eraLDBODY: b
-                @double: rc
-                @double: dc
+                @double: rc dc
                 # Arguments:
                 #   ri (double): [in] CIRS RA (radians)
                 #   di (double): [in] CIRS Dec (radians)
@@ -3464,8 +2920,7 @@ astro:
         ---
         mixed_double_double_ref_eraASTROM_ref_double:
             date1_date2_astrom_eo_to_void:
-                double: date1
-                double: date2
+                double: date1 date2
                 @eraASTROM: astrom
                 @double: eo
                 # Arguments:
@@ -3479,11 +2934,9 @@ astro:
         ---
         mixed_double_double_ref_eraASTROM_ref_double_ref_double:
             rc_dc_astrom_ri_di_to_void:
-                double: rc
-                double: dc
+                double: rc dc
                 @eraASTROM: astrom
-                @double: ri
-                @double: di
+                @double: ri di
                 # Arguments:
                 #   rc (double): [in] ICRS astrometric RA (radians)
                 #   dc (double): [in] ICRS astrometric Dec (radians)
@@ -3495,11 +2948,9 @@ astro:
                     c.eraAtciqz(rc dc astrom ri di)
             ---
             ri_di_astrom_rc_dc_to_void:
-                double: ri
-                double: di
+                double: ri di
                 @eraASTROM: astrom
-                @double: rc
-                @double: dc
+                @double: rc dc
                 # Arguments:
                 #   ri (double): [in] CIRS RA (radians)
                 #   di (double): [in] CIRS Dec (radians)
@@ -3512,14 +2963,9 @@ astro:
         ---
         mixed_double_double_ref_eraASTROM_ref_double_ref_double_ref_double_ref_double_ref_double:
             ri_di_astrom_aob_zob_hob_dob_rob_to_void:
-                double: ri
-                double: di
+                double: ri di
                 @eraASTROM: astrom
-                @double: aob
-                @double: zob
-                @double: hob
-                @double: dob
-                @double: rob
+                @double: aob zob hob dob rob
                 # Arguments:
                 #   ri (double): [in] CIRS right ascension
                 #   di (double): [in] CIRS declination
@@ -3535,11 +2981,8 @@ astro:
         ---
         mixed_double_double_ref_int_ref_int_ref_int_ref_double:
             dj1_dj2_iy_im_id_fd_to_int:
-                double: dj1
-                double: dj2
-                @int: iy
-                @int: im
-                @int: id
+                double: dj1 dj2
+                @int: iy im id
                 @double: fd
                 return: int
                 # Arguments:
@@ -3556,8 +2999,7 @@ astro:
         mixed_double_ref_double_ref_double:
             epb_djm0_djm_to_void:
                 double: epb
-                @double: djm0
-                @double: djm
+                @double: djm0 djm
                 # Arguments:
                 #   epb (double): [in] Besselian Epoch (e.g. 1957.3)
                 #   djm0 (double *): [out] MJD zero-point: always 2400000.5
@@ -3568,8 +3010,7 @@ astro:
             ---
             epj_djm0_djm_to_void:
                 double: epj
-                @double: djm0
-                @double: djm
+                @double: djm0 djm
                 # Arguments:
                 #   epj (double): [in] Julian Epoch (e.g. 1996.8)
                 #   djm0 (double *): [out] MJD zero-point: always 2400000.5
@@ -3593,9 +3034,7 @@ astro:
             n_xyz_elong_phi_height:
                 int: n
                 @[]double: xyz
-                @double: elong
-                @double: phi
-                @double: height
+                @double: elong phi height
                 return: int
                 # Arguments:
                 #   n (int): [in] ellipsoid identifier
@@ -3610,9 +3049,7 @@ astro:
         mixed_int_double_double_double_double_array_3_parameter:
             n_elong_phi_height_xyz:
                 int: n
-                double: elong
-                double: phi
-                double: height
+                double: elong phi height
                 @[]double: xyz
                 return: int
                 # Arguments:
@@ -3628,8 +3065,7 @@ astro:
         mixed_int_double_double_int_array_4_parameter:
             ndp_dj1_dj2_iymdf:
                 int: ndp
-                double: dj1
-                double: dj2
+                double: dj1 dj2
                 @[]int: iymdf
                 return: int
                 # Arguments:
@@ -3689,9 +3125,7 @@ astro:
             n_b_ob_sc_sn_to_void:
                 int: n
                 @[]eraLDBODY: b
-                @[]double: ob
-                @[]double: sc
-                @[]double: sn
+                @[]double: ob sc sn
                 # Arguments:
                 #   n (int): [in] number of bodies
                 #   b (eraLDBODY [ ]): [in] data for each of the n bodies:
@@ -3704,9 +3138,7 @@ astro:
         ---
         mixed_int_int_int_double_ref_double:
             iy_im_id_fd_deltat:
-                int: iy
-                int: im
-                int: id
+                int: iy im id
                 double: fd
                 @double: deltat
                 return: int
@@ -3722,11 +3154,8 @@ astro:
         ---
         mixed_int_int_int_ref_double_ref_double:
             iy_im_id_djm0_djm:
-                int: iy
-                int: im
-                int: id
-                @double: djm0
-                @double: djm
+                int: iy im id
+                @double: djm0 djm
                 return: int
                 # Arguments:
                 #   iy (int): [in] year in Gregorian calendar
@@ -3742,8 +3171,7 @@ astro:
         mixed_int_ref_double_ref_double:
             naf:
                 int: n
-                @double: a
-                @double: f
+                @double: a f
                 return: int
                 # Arguments:
                 #   n (int): [in] ellipsoid identifier
@@ -3804,9 +3232,7 @@ astro:
         ---
         ref_double:
             dpsibi_depsbi_dra_to_void:
-                @double: dpsibi
-                @double: depsbi
-                @double: dra
+                @double: dpsibi depsbi dra
                 # Arguments:
                 #   dpsibi (double *): [out] longitude corrections
                 #   depsbi (double *): [out] obliquity corrections
@@ -4026,8 +3452,9 @@ astro:
         @erfa_mixed_double_array_3_parameter_double_array_3_parameter_double_d132a216da45: eraAb := astro\erfa\mixed_double_array_3_parameter_double_array_3_parameter_double_doubl_93aa9497a46f\pnat_v_s_bm1_ppr_to_void\eraAb
         @erfa_mixed_double_double_double_ref_double_ref_double_az_el_phi_ha_dec_to_void: eraAe2hd := astro\erfa\mixed_double_double_double_ref_double_ref_double\az_el_phi_ha_dec_to_void\eraAe2hd
         @erfa_mixed_char_int_int_double_ref_double_s_ideg_iamin_asec_rad_to_int: eraAf2a := astro\erfa\mixed_char_int_int_double_ref_double\s_ideg_iamin_asec_rad_to_int\eraAf2a
-        @erfa_double_a: eraAnp := astro\erfa\double\a\eraAnp
-        @erfa_double_a: eraAnpm := astro\erfa\double\a\eraAnpm
+        @erfa_double_a:
+            eraAnp := astro\erfa\double\a\eraAnp
+            eraAnpm := astro\erfa\double\a\eraAnpm
         @erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_c0eba7c4582d: eraApcg := astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_3_parameter_ref_eraASTROM\date1_date2_ebpv_ehp_astrom_to_void\eraApcg
         @erfa_mixed_double_double_ref_eraASTROM_date1_date2_astrom_to_void: eraApcg13 := astro\erfa\mixed_double_double_ref_eraASTROM\date1_date2_astrom_to_void\eraApcg13
         @erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_62bcdcd8e8ec: eraApci := astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_3_par_8afc87e20d8d\date1_date2_ebpv_ehp_x_y_s_astrom_to_void\eraApci
@@ -4056,19 +3483,22 @@ astro:
         @erfa_mixed_const_char_ptr_double_double_double_double_double_double_4e801e4b080c: eraAtoi13 := astro\erfa\mixed_const_char_ptr_double_double_double_double_double_double_doubl_7a79072aafad\type_ob1_ob2_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_ri_di_to_int\eraAtoi13
         @erfa_mixed_const_char_ptr_double_double_ref_eraASTROM_ref_double_ref_a5256ae7a90f: eraAtoiq := astro\erfa\mixed_const_char_ptr_double_double_ref_eraASTROM_ref_double_ref_double\type_ob1_ob2_astrom_ri_di_to_void\eraAtoiq
         @erfa_ref_double_dpsibi_depsbi_dra_to_void: eraBi00 := astro\erfa\ref_double\dpsibi_depsbi_dra_to_void\eraBi00
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_double_array_0761c0ae2640: eraBp00 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_a6c97bdab488\date1_date2_rb_rp_rbp_to_void\eraBp00
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_double_array_0761c0ae2640: eraBp06 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_a6c97bdab488\date1_date2_rb_rp_rbp_to_void\eraBp06
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_double_array_0761c0ae2640:
+            eraBp00 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_a6c97bdab488\date1_date2_rb_rp_rbp_to_void\eraBp00
+            eraBp06 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_a6c97bdab488\date1_date2_rb_rp_rbp_to_void\eraBp06
         @erfa_mixed_double_array_3_by_3_parameter_ref_double_ref_double_rbpn_x_y_to_void: eraBpn2xy := astro\erfa\mixed_double_array_3_by_3_parameter_ref_double_ref_double\rbpn_x_y_to_void\eraBpn2xy
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rc2i_to_void: eraC2i00a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i00a
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rc2i_to_void: eraC2i00b := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i00b
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rc2i_to_void: eraC2i06a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i06a
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rc2i_to_void:
+            eraC2i00a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i00a
+            eraC2i00b := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i00b
+            eraC2i06a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i06a
         @erfa_mixed_double_double_double_array_3_by_3_parameter_double_array_4c7a9e5ddbef: eraC2ibpn := astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_3_parameter\date1_date2_rbpn_rc2i_to_void\eraC2ibpn
         @erfa_mixed_double_double_double_double_double_array_3_by_3_parameter_20505b5cc0fb: eraC2ixy := astro\erfa\mixed_double_double_double_double_double_array_3_by_3_parameter\date1_date2_x_y_rc2i_to_void\eraC2ixy
         @erfa_mixed_double_double_double_double_array_3_by_3_parameter_x_y_s_rc2i_to_void: eraC2ixys := astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\x_y_s_rc2i_to_void\eraC2ixys
         @erfa_mixed_double_array_3_parameter_ref_double_ref_double_p_theta_phi_to_void: eraC2s := astro\erfa\mixed_double_array_3_parameter_ref_double_ref_double\p_theta_phi_to_void\eraC2s
-        @erfa_mixed_double_double_double_double_double_double_double_array_3_3dff5b9e610e: eraC2t00a := astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t00a
-        @erfa_mixed_double_double_double_double_double_double_double_array_3_3dff5b9e610e: eraC2t00b := astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t00b
-        @erfa_mixed_double_double_double_double_double_double_double_array_3_3dff5b9e610e: eraC2t06a := astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t06a
+        @erfa_mixed_double_double_double_double_double_double_double_array_3_3dff5b9e610e:
+            eraC2t00a := astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t00a
+            eraC2t00b := astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t00b
+            eraC2t06a := astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t06a
         @erfa_mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_b084c2ae6dc1: eraC2tcio := astro\erfa\mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_param_9773dc124717\rc2i_era_rpom_rc2t_to_void\eraC2tcio
         @erfa_mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_63e21593168d: eraC2teqx := astro\erfa\mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_param_9773dc124717\rbpn_gst_rpom_rc2t_to_void\eraC2teqx
         @erfa_mixed_double_double_double_double_double_double_double_double_d_f8778359c493: eraC2tpe := astro\erfa\mixed_double_double_double_double_double_double_double_double_double_1fefc541c34c\tta_ttb_uta_utb_dpsi_deps_xp_yp_rc2t_to_void\eraC2tpe
@@ -4085,10 +3515,11 @@ astro:
         @erfa_mixed_double_double_double_double_ref_double_ref_double_date1_d_de9bab920141: eraEceq06 := astro\erfa\mixed_double_double_double_double_ref_double_ref_double\date1_date2_dl_db_dr_dd_to_void\eraEceq06
         @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rm_to_void: eraEcm06 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rm_to_void\eraEcm06
         @erfa_double_date1_date2_epsa_dpsi: eraEe00 := astro\erfa\double\date1_date2_epsa_dpsi\eraEe00
-        @erfa_double_date1_date2: eraEe00a := astro\erfa\double\date1_date2\eraEe00a
-        @erfa_double_date1_date2: eraEe00b := astro\erfa\double\date1_date2\eraEe00b
-        @erfa_double_date1_date2: eraEe06a := astro\erfa\double\date1_date2\eraEe06a
-        @erfa_double_date1_date2: eraEect00 := astro\erfa\double\date1_date2\eraEect00
+        @erfa_double_date1_date2:
+            eraEe00a := astro\erfa\double\date1_date2\eraEe00a
+            eraEe00b := astro\erfa\double\date1_date2\eraEe00b
+            eraEe06a := astro\erfa\double\date1_date2\eraEe06a
+            eraEect00 := astro\erfa\double\date1_date2\eraEect00
         @erfa_mixed_int_ref_double_ref_double_naf: eraEform := astro\erfa\mixed_int_ref_double_ref_double\naf\eraEform
         @erfa_double_date1_date2: eraEo06a := astro\erfa\double\date1_date2\eraEo06a
         @erfa_mixed_double_array_3_by_3_parameter_double_rnpb_s_to_double: eraEors := astro\erfa\mixed_double_array_3_by_3_parameter_double\rnpb_s_to_double\eraEors
@@ -4100,20 +3531,21 @@ astro:
         @erfa_mixed_double_double_double_double_ref_double_ref_double_date1_d_82e95f54ab35: eraEqec06 := astro\erfa\mixed_double_double_double_double_ref_double_ref_double\date1_date2_dr_dd_dl_db_to_void\eraEqec06
         @erfa_double_date1_date2: eraEqeq94 := astro\erfa\double\date1_date2\eraEqeq94
         @erfa_double_dj1_dj2: eraEra00 := astro\erfa\double\dj1_dj2\eraEra00
-        @erfa_double_t: eraFad03 := astro\erfa\double\t\eraFad03
-        @erfa_double_t: eraFae03 := astro\erfa\double\t\eraFae03
-        @erfa_double_t: eraFaf03 := astro\erfa\double\t\eraFaf03
-        @erfa_double_t: eraFaju03 := astro\erfa\double\t\eraFaju03
-        @erfa_double_t: eraFal03 := astro\erfa\double\t\eraFal03
-        @erfa_double_t: eraFalp03 := astro\erfa\double\t\eraFalp03
-        @erfa_double_t: eraFama03 := astro\erfa\double\t\eraFama03
-        @erfa_double_t: eraFame03 := astro\erfa\double\t\eraFame03
-        @erfa_double_t: eraFane03 := astro\erfa\double\t\eraFane03
-        @erfa_double_t: eraFaom03 := astro\erfa\double\t\eraFaom03
-        @erfa_double_t: eraFapa03 := astro\erfa\double\t\eraFapa03
-        @erfa_double_t: eraFasa03 := astro\erfa\double\t\eraFasa03
-        @erfa_double_t: eraFaur03 := astro\erfa\double\t\eraFaur03
-        @erfa_double_t: eraFave03 := astro\erfa\double\t\eraFave03
+        @erfa_double_t:
+            eraFad03 := astro\erfa\double\t\eraFad03
+            eraFae03 := astro\erfa\double\t\eraFae03
+            eraFaf03 := astro\erfa\double\t\eraFaf03
+            eraFaju03 := astro\erfa\double\t\eraFaju03
+            eraFal03 := astro\erfa\double\t\eraFal03
+            eraFalp03 := astro\erfa\double\t\eraFalp03
+            eraFama03 := astro\erfa\double\t\eraFama03
+            eraFame03 := astro\erfa\double\t\eraFame03
+            eraFane03 := astro\erfa\double\t\eraFane03
+            eraFaom03 := astro\erfa\double\t\eraFaom03
+            eraFapa03 := astro\erfa\double\t\eraFapa03
+            eraFasa03 := astro\erfa\double\t\eraFasa03
+            eraFaur03 := astro\erfa\double\t\eraFaur03
+            eraFave03 := astro\erfa\double\t\eraFave03
         @erfa_mixed_double_double_double_double_double_double_ref_double_ref_f20a833b872b: eraFk425 := astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\r1950_d1950_dr1950_dd1950_p1950_v1950_r2000_d2000_dr2000_dd2000_p2000_v2000_to_void\eraFk425
         @erfa_mixed_double_double_double_ref_double_ref_double_r1950_d1950_be_00241baaf723: eraFk45z := astro\erfa\mixed_double_double_double_ref_double_ref_double\r1950_d1950_bepoch_r2000_d2000_to_void\eraFk45z
         @erfa_mixed_double_double_double_double_double_double_ref_double_ref_eb80404a226d: eraFk524 := astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\r2000_d2000_dr2000_dd2000_p2000_v2000_r1950_d1950_dr1950_dd1950_p1950_v1950_to_void\eraFk524
@@ -4129,8 +3561,9 @@ astro:
         @erfa_mixed_int_double_double_double_double_array_3_parameter_n_elong_phi_height_xyz: eraGd2gc := astro\erfa\mixed_int_double_double_double_double_array_3_parameter\n_elong_phi_height_xyz\eraGd2gc
         @erfa_mixed_double_double_double_double_double_double_array_3_paramet_e3087e59e69e: eraGd2gce := astro\erfa\mixed_double_double_double_double_double_double_array_3_parameter\a_f_elong_phi_height_xyz_to_int\eraGd2gce
         @erfa_ref_ref_eraLEAPSECOND_leapseconds_to_int: eraGetLeapSeconds := astro\erfa\ref_ref_eraLEAPSECOND\leapseconds_to_int\eraGetLeapSeconds
-        @erfa_double_uta_utb_tta_ttb: eraGmst00 := astro\erfa\double\uta_utb_tta_ttb\eraGmst00
-        @erfa_double_uta_utb_tta_ttb: eraGmst06 := astro\erfa\double\uta_utb_tta_ttb\eraGmst06
+        @erfa_double_uta_utb_tta_ttb:
+            eraGmst00 := astro\erfa\double\uta_utb_tta_ttb\eraGmst00
+            eraGmst06 := astro\erfa\double\uta_utb_tta_ttb\eraGmst06
         @erfa_double_dj1_dj2: eraGmst82 := astro\erfa\double\dj1_dj2\eraGmst82
         @erfa_double_uta_utb_tta_ttb: eraGst00a := astro\erfa\double\uta_utb_tta_ttb\eraGst00a
         @erfa_double_uta_utb: eraGst00b := astro\erfa\double\uta_utb\eraGst00b
@@ -4156,17 +3589,20 @@ astro:
         @erfa_mixed_double_double_array_3_parameter_epj_vec_to_void: eraLtpecl := astro\erfa\mixed_double_double_array_3_parameter\epj_vec_to_void\eraLtpecl
         @erfa_mixed_double_double_array_3_parameter_epj_veq_to_void: eraLtpequ := astro\erfa\mixed_double_double_array_3_parameter\epj_veq_to_void\eraLtpequ
         @erfa_mixed_double_double_double_array_2_by_3_parameter_date1_date2_pv_to_void: eraMoon98 := astro\erfa\mixed_double_double_double_array_2_by_3_parameter\date1_date2_pv_to_void\eraMoon98
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNum00a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum00a
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNum00b := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum00b
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNum06a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum06a
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void:
+            eraNum00a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum00a
+            eraNum00b := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum00b
+            eraNum06a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum06a
         @erfa_mixed_double_double_double_double_array_3_by_3_parameter_epsa_d_624a6fa626b7: eraNumat := astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\epsa_dpsi_deps_rmatn_to_void\eraNumat
-        @erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut00a := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut00a
-        @erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut00b := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut00b
-        @erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut06a := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut06a
-        @erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut80 := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut80
+        @erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void:
+            eraNut00a := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut00a
+            eraNut00b := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut00b
+            eraNut06a := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut06a
+            eraNut80 := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut80
         @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNutm80 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNutm80
-        @erfa_double_date1_date2: eraObl06 := astro\erfa\double\date1_date2\eraObl06
-        @erfa_double_date1_date2: eraObl80 := astro\erfa\double\date1_date2\eraObl80
+        @erfa_double_date1_date2:
+            eraObl06 := astro\erfa\double\date1_date2\eraObl06
+            eraObl80 := astro\erfa\double\date1_date2\eraObl80
         @erfa_mixed_double_double_ref_double_ref_double_ref_double_ref_double_cab1ab814cb4: eraP06e := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_ref_double_ref_86eda2ec95aa\date1_date2_eps0_psia_oma_bpa_bqa_pia_bpia_epsa_chia_za_zetaa_thetaa_b1dc48606826\eraP06e
         @erfa_mixed_double_array_3_parameter_double_array_2_by_3_parameter_p_pv_to_void: eraP2pv := astro\erfa\mixed_double_array_3_parameter_double_array_2_by_3_parameter\p_pv_to_void\eraP2pv
         @erfa_mixed_double_array_3_parameter_ref_double_ref_double_ref_double_869f51d42dfc: eraP2s := astro\erfa\mixed_double_array_3_parameter_ref_double_ref_double_ref_double\p_theta_phi_r_to_void\eraP2s
@@ -4177,20 +3613,23 @@ astro:
         @erfa_mixed_double_double_ref_double_ref_double_ref_double_ref_double_4d355361beb5: eraPfw06 := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_ref_double\date1_date2_gamb_phib_psib_epsa_to_void\eraPfw06
         @erfa_mixed_double_double_int_double_array_2_by_3_parameter_date1_date2_np_pv_to_int: eraPlan94 := astro\erfa\mixed_double_double_int_double_array_2_by_3_parameter\date1_date2_np_pv_to_int\eraPlan94
         @erfa_double_array_3_parameter_p_to_double: eraPm := astro\erfa\double_array_3_parameter\p_to_double\eraPm
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbp_to_void: eraPmat00 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbp_to_void\eraPmat00
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbp_to_void: eraPmat06 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbp_to_void\eraPmat06
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbp_to_void:
+            eraPmat00 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbp_to_void\eraPmat00
+            eraPmat06 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbp_to_void\eraPmat06
         @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatp_to_void: eraPmat76 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatp_to_void\eraPmat76
         @erfa_double_array_3_parameter_a_b_amb_to_void: eraPmp := astro\erfa\double_array_3_parameter\a_b_amb_to_void\eraPmp
         @erfa_mixed_double_double_double_double_double_double_double_double_a_8d9e0ee278ef: eraPmpx := astro\erfa\mixed_double_double_double_double_double_double_double_double_array_5e47dad537b1\rc_dc_pr_pd_px_rv_pmt_pob_pco_to_void\eraPmpx
         @erfa_mixed_double_double_double_double_double_double_double_double_d_47a3823ab73d: eraPmsafe := astro\erfa\mixed_double_double_double_double_double_double_double_double_double_5b5f93298e19\ra1_dec1_pmr1_pmd1_px1_rv1_ep1a_ep1b_ep2a_ep2b_ra2_dec2_pmr2_pmd2_px2_rv2_to_int\eraPmsafe
         @erfa_mixed_double_array_3_parameter_ref_double_double_array_3_parameter_pru_to_void: eraPn := astro\erfa\mixed_double_array_3_parameter_ref_double_double_array_3_parameter\pru_to_void\eraPn
         @erfa_mixed_double_double_double_double_ref_double_double_array_3_by_ea0aaf92f935: eraPn00 := astro\erfa\mixed_double_double_double_double_ref_double_double_array_3_by_3_par_aa3ae416736d\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn00
-        @erfa_mixed_double_double_ref_double_ref_double_ref_double_double_arr_25275f728a31: eraPn00a := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn00a
-        @erfa_mixed_double_double_ref_double_ref_double_ref_double_double_arr_25275f728a31: eraPn00b := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn00b
+        @erfa_mixed_double_double_ref_double_ref_double_ref_double_double_arr_25275f728a31:
+            eraPn00a := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn00a
+            eraPn00b := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn00b
         @erfa_mixed_double_double_double_double_ref_double_double_array_3_by_ea0aaf92f935: eraPn06 := astro\erfa\mixed_double_double_double_double_ref_double_double_array_3_by_3_par_aa3ae416736d\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn06
         @erfa_mixed_double_double_ref_double_ref_double_ref_double_double_arr_25275f728a31: eraPn06a := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn06a
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbpn_to_void: eraPnm00a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbpn_to_void\eraPnm00a
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbpn_to_void: eraPnm00b := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbpn_to_void\eraPnm00b
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbpn_to_void:
+            eraPnm00a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbpn_to_void\eraPnm00a
+            eraPnm00b := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbpn_to_void\eraPnm00b
         @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rnpb_to_void: eraPnm06a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rnpb_to_void\eraPnm06a
         @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatpn_to_void: eraPnm80 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatpn_to_void\eraPnm80
         @erfa_mixed_double_double_double_double_array_3_by_3_parameter_xp_yp_sp_rpom_to_void: eraPom00 := astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\xp_yp_sp_rpom_to_void\eraPom00
@@ -4220,8 +3659,9 @@ astro:
         @erfa_mixed_double_double_array_3_by_3_parameter_theta_r_to_void: eraRy := astro\erfa\mixed_double_double_array_3_by_3_parameter\theta_r_to_void\eraRy
         @erfa_mixed_double_double_array_3_by_3_parameter_psi_r_to_void: eraRz := astro\erfa\mixed_double_double_array_3_by_3_parameter\psi_r_to_void\eraRz
         @erfa_double_date1_date2_x_y: eraS00 := astro\erfa\double\date1_date2_x_y\eraS00
-        @erfa_double_date1_date2: eraS00a := astro\erfa\double\date1_date2\eraS00a
-        @erfa_double_date1_date2: eraS00b := astro\erfa\double\date1_date2\eraS00b
+        @erfa_double_date1_date2:
+            eraS00a := astro\erfa\double\date1_date2\eraS00a
+            eraS00b := astro\erfa\double\date1_date2\eraS00b
         @erfa_double_date1_date2_x_y: eraS06 := astro\erfa\double\date1_date2_x_y\eraS06
         @erfa_double_date1_date2: eraS06a := astro\erfa\double\date1_date2\eraS06a
         @erfa_mixed_double_double_double_array_3_parameter_theta_phi_c_to_void: eraS2c := astro\erfa\mixed_double_double_double_array_3_parameter\theta_phi_c_to_void\eraS2c
@@ -4265,13 +3705,15 @@ astro:
         @erfa_mixed_double_double_ref_double_ref_double_utc1_utc2_tai1_tai2_to_int: eraUtctai := astro\erfa\mixed_double_double_ref_double_ref_double\utc1_utc2_tai1_tai2_to_int\eraUtctai
         @erfa_mixed_double_double_double_ref_double_ref_double_utc1_utc2_dut1_ut11_ut12_to_int: eraUtcut1 := astro\erfa\mixed_double_double_double_ref_double_ref_double\utc1_utc2_dut1_ut11_ut12_to_int\eraUtcut1
         @erfa_none_empty_to_const_char_ptr: eraVersion := astro\erfa\none\empty_to_const_char_ptr\eraVersion
-        @erfa_none_empty_to_int: eraVersionMajor := astro\erfa\none\empty_to_int\eraVersionMajor
-        @erfa_none_empty_to_int: eraVersionMicro := astro\erfa\none\empty_to_int\eraVersionMicro
-        @erfa_none_empty_to_int: eraVersionMinor := astro\erfa\none\empty_to_int\eraVersionMinor
+        @erfa_none_empty_to_int:
+            eraVersionMajor := astro\erfa\none\empty_to_int\eraVersionMajor
+            eraVersionMicro := astro\erfa\none\empty_to_int\eraVersionMicro
+            eraVersionMinor := astro\erfa\none\empty_to_int\eraVersionMinor
         @erfa_mixed_double_double_ref_double_ref_double_date1_date2_x_y_to_void: eraXy06 := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_x_y_to_void\eraXy06
-        @erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date2_x_y_s_to_void: eraXys00a := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys00a
-        @erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date2_x_y_s_to_void: eraXys00b := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys00b
-        @erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date2_x_y_s_to_void: eraXys06a := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys06a
+        @erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date2_x_y_s_to_void:
+            eraXys00a := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys00a
+            eraXys00b := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys00b
+            eraXys06a := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys06a
         @erfa_double_array_3_parameter_p_to_void: eraZp := astro\erfa\double_array_3_parameter\p_to_void\eraZp
         @erfa_double_array_2_by_3_parameter_pv_to_void: eraZpv := astro\erfa\double_array_2_by_3_parameter\pv_to_void\eraZpv
         @erfa_double_array_3_by_3_parameter_r_to_void: eraZr := astro\erfa\double_array_3_by_3_parameter\r_to_void\eraZr
@@ -4280,8 +3722,9 @@ astro:
     @astro\erfa\erfa_mixed_double_array_3_parameter_double_array_3_parameter_double_d132a216da45: eraAb := astro\erfa\mixed_double_array_3_parameter_double_array_3_parameter_double_doubl_93aa9497a46f\pnat_v_s_bm1_ppr_to_void\eraAb
     @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_az_el_phi_ha_dec_to_void: eraAe2hd := astro\erfa\mixed_double_double_double_ref_double_ref_double\az_el_phi_ha_dec_to_void\eraAe2hd
     @astro\erfa\erfa_mixed_char_int_int_double_ref_double_s_ideg_iamin_asec_rad_to_int: eraAf2a := astro\erfa\mixed_char_int_int_double_ref_double\s_ideg_iamin_asec_rad_to_int\eraAf2a
-    @astro\erfa\erfa_double_a: eraAnp := astro\erfa\double\a\eraAnp
-    @astro\erfa\erfa_double_a: eraAnpm := astro\erfa\double\a\eraAnpm
+    @astro\erfa\erfa_double_a:
+        eraAnp := astro\erfa\double\a\eraAnp
+        eraAnpm := astro\erfa\double\a\eraAnpm
     @astro\erfa\erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_c0eba7c4582d: eraApcg := astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_3_parameter_ref_eraASTROM\date1_date2_ebpv_ehp_astrom_to_void\eraApcg
     @astro\erfa\erfa_mixed_double_double_ref_eraASTROM_date1_date2_astrom_to_void: eraApcg13 := astro\erfa\mixed_double_double_ref_eraASTROM\date1_date2_astrom_to_void\eraApcg13
     @astro\erfa\erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_62bcdcd8e8ec: eraApci := astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_3_par_8afc87e20d8d\date1_date2_ebpv_ehp_x_y_s_astrom_to_void\eraApci
@@ -4310,19 +3753,22 @@ astro:
     @astro\erfa\erfa_mixed_const_char_ptr_double_double_double_double_double_double_4e801e4b080c: eraAtoi13 := astro\erfa\mixed_const_char_ptr_double_double_double_double_double_double_doubl_7a79072aafad\type_ob1_ob2_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_ri_di_to_int\eraAtoi13
     @astro\erfa\erfa_mixed_const_char_ptr_double_double_ref_eraASTROM_ref_double_ref_a5256ae7a90f: eraAtoiq := astro\erfa\mixed_const_char_ptr_double_double_ref_eraASTROM_ref_double_ref_double\type_ob1_ob2_astrom_ri_di_to_void\eraAtoiq
     @astro\erfa\erfa_ref_double_dpsibi_depsbi_dra_to_void: eraBi00 := astro\erfa\ref_double\dpsibi_depsbi_dra_to_void\eraBi00
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_double_array_0761c0ae2640: eraBp00 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_a6c97bdab488\date1_date2_rb_rp_rbp_to_void\eraBp00
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_double_array_0761c0ae2640: eraBp06 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_a6c97bdab488\date1_date2_rb_rp_rbp_to_void\eraBp06
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_double_array_0761c0ae2640:
+        eraBp00 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_a6c97bdab488\date1_date2_rb_rp_rbp_to_void\eraBp00
+        eraBp06 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_a6c97bdab488\date1_date2_rb_rp_rbp_to_void\eraBp06
     @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_ref_double_ref_double_rbpn_x_y_to_void: eraBpn2xy := astro\erfa\mixed_double_array_3_by_3_parameter_ref_double_ref_double\rbpn_x_y_to_void\eraBpn2xy
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rc2i_to_void: eraC2i00a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i00a
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rc2i_to_void: eraC2i00b := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i00b
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rc2i_to_void: eraC2i06a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i06a
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rc2i_to_void:
+        eraC2i00a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i00a
+        eraC2i00b := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i00b
+        eraC2i06a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i06a
     @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_double_array_4c7a9e5ddbef: eraC2ibpn := astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_3_parameter\date1_date2_rbpn_rc2i_to_void\eraC2ibpn
     @astro\erfa\erfa_mixed_double_double_double_double_double_array_3_by_3_parameter_20505b5cc0fb: eraC2ixy := astro\erfa\mixed_double_double_double_double_double_array_3_by_3_parameter\date1_date2_x_y_rc2i_to_void\eraC2ixy
     @astro\erfa\erfa_mixed_double_double_double_double_array_3_by_3_parameter_x_y_s_rc2i_to_void: eraC2ixys := astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\x_y_s_rc2i_to_void\eraC2ixys
     @astro\erfa\erfa_mixed_double_array_3_parameter_ref_double_ref_double_p_theta_phi_to_void: eraC2s := astro\erfa\mixed_double_array_3_parameter_ref_double_ref_double\p_theta_phi_to_void\eraC2s
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_array_3_3dff5b9e610e: eraC2t00a := astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t00a
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_array_3_3dff5b9e610e: eraC2t00b := astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t00b
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_array_3_3dff5b9e610e: eraC2t06a := astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t06a
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_array_3_3dff5b9e610e:
+        eraC2t00a := astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t00a
+        eraC2t00b := astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t00b
+        eraC2t06a := astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t06a
     @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_b084c2ae6dc1: eraC2tcio := astro\erfa\mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_param_9773dc124717\rc2i_era_rpom_rc2t_to_void\eraC2tcio
     @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_63e21593168d: eraC2teqx := astro\erfa\mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_param_9773dc124717\rbpn_gst_rpom_rc2t_to_void\eraC2teqx
     @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_d_f8778359c493: eraC2tpe := astro\erfa\mixed_double_double_double_double_double_double_double_double_double_1fefc541c34c\tta_ttb_uta_utb_dpsi_deps_xp_yp_rc2t_to_void\eraC2tpe
@@ -4339,10 +3785,11 @@ astro:
     @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_date1_d_de9bab920141: eraEceq06 := astro\erfa\mixed_double_double_double_double_ref_double_ref_double\date1_date2_dl_db_dr_dd_to_void\eraEceq06
     @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rm_to_void: eraEcm06 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rm_to_void\eraEcm06
     @astro\erfa\erfa_double_date1_date2_epsa_dpsi: eraEe00 := astro\erfa\double\date1_date2_epsa_dpsi\eraEe00
-    @astro\erfa\erfa_double_date1_date2: eraEe00a := astro\erfa\double\date1_date2\eraEe00a
-    @astro\erfa\erfa_double_date1_date2: eraEe00b := astro\erfa\double\date1_date2\eraEe00b
-    @astro\erfa\erfa_double_date1_date2: eraEe06a := astro\erfa\double\date1_date2\eraEe06a
-    @astro\erfa\erfa_double_date1_date2: eraEect00 := astro\erfa\double\date1_date2\eraEect00
+    @astro\erfa\erfa_double_date1_date2:
+        eraEe00a := astro\erfa\double\date1_date2\eraEe00a
+        eraEe00b := astro\erfa\double\date1_date2\eraEe00b
+        eraEe06a := astro\erfa\double\date1_date2\eraEe06a
+        eraEect00 := astro\erfa\double\date1_date2\eraEect00
     @astro\erfa\erfa_mixed_int_ref_double_ref_double_naf: eraEform := astro\erfa\mixed_int_ref_double_ref_double\naf\eraEform
     @astro\erfa\erfa_double_date1_date2: eraEo06a := astro\erfa\double\date1_date2\eraEo06a
     @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_double_rnpb_s_to_double: eraEors := astro\erfa\mixed_double_array_3_by_3_parameter_double\rnpb_s_to_double\eraEors
@@ -4354,20 +3801,21 @@ astro:
     @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_date1_d_82e95f54ab35: eraEqec06 := astro\erfa\mixed_double_double_double_double_ref_double_ref_double\date1_date2_dr_dd_dl_db_to_void\eraEqec06
     @astro\erfa\erfa_double_date1_date2: eraEqeq94 := astro\erfa\double\date1_date2\eraEqeq94
     @astro\erfa\erfa_double_dj1_dj2: eraEra00 := astro\erfa\double\dj1_dj2\eraEra00
-    @astro\erfa\erfa_double_t: eraFad03 := astro\erfa\double\t\eraFad03
-    @astro\erfa\erfa_double_t: eraFae03 := astro\erfa\double\t\eraFae03
-    @astro\erfa\erfa_double_t: eraFaf03 := astro\erfa\double\t\eraFaf03
-    @astro\erfa\erfa_double_t: eraFaju03 := astro\erfa\double\t\eraFaju03
-    @astro\erfa\erfa_double_t: eraFal03 := astro\erfa\double\t\eraFal03
-    @astro\erfa\erfa_double_t: eraFalp03 := astro\erfa\double\t\eraFalp03
-    @astro\erfa\erfa_double_t: eraFama03 := astro\erfa\double\t\eraFama03
-    @astro\erfa\erfa_double_t: eraFame03 := astro\erfa\double\t\eraFame03
-    @astro\erfa\erfa_double_t: eraFane03 := astro\erfa\double\t\eraFane03
-    @astro\erfa\erfa_double_t: eraFaom03 := astro\erfa\double\t\eraFaom03
-    @astro\erfa\erfa_double_t: eraFapa03 := astro\erfa\double\t\eraFapa03
-    @astro\erfa\erfa_double_t: eraFasa03 := astro\erfa\double\t\eraFasa03
-    @astro\erfa\erfa_double_t: eraFaur03 := astro\erfa\double\t\eraFaur03
-    @astro\erfa\erfa_double_t: eraFave03 := astro\erfa\double\t\eraFave03
+    @astro\erfa\erfa_double_t:
+        eraFad03 := astro\erfa\double\t\eraFad03
+        eraFae03 := astro\erfa\double\t\eraFae03
+        eraFaf03 := astro\erfa\double\t\eraFaf03
+        eraFaju03 := astro\erfa\double\t\eraFaju03
+        eraFal03 := astro\erfa\double\t\eraFal03
+        eraFalp03 := astro\erfa\double\t\eraFalp03
+        eraFama03 := astro\erfa\double\t\eraFama03
+        eraFame03 := astro\erfa\double\t\eraFame03
+        eraFane03 := astro\erfa\double\t\eraFane03
+        eraFaom03 := astro\erfa\double\t\eraFaom03
+        eraFapa03 := astro\erfa\double\t\eraFapa03
+        eraFasa03 := astro\erfa\double\t\eraFasa03
+        eraFaur03 := astro\erfa\double\t\eraFaur03
+        eraFave03 := astro\erfa\double\t\eraFave03
     @astro\erfa\erfa_mixed_double_double_double_double_double_double_ref_double_ref_f20a833b872b: eraFk425 := astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\r1950_d1950_dr1950_dd1950_p1950_v1950_r2000_d2000_dr2000_dd2000_p2000_v2000_to_void\eraFk425
     @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_r1950_d1950_be_00241baaf723: eraFk45z := astro\erfa\mixed_double_double_double_ref_double_ref_double\r1950_d1950_bepoch_r2000_d2000_to_void\eraFk45z
     @astro\erfa\erfa_mixed_double_double_double_double_double_double_ref_double_ref_eb80404a226d: eraFk524 := astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\r2000_d2000_dr2000_dd2000_p2000_v2000_r1950_d1950_dr1950_dd1950_p1950_v1950_to_void\eraFk524
@@ -4383,8 +3831,9 @@ astro:
     @astro\erfa\erfa_mixed_int_double_double_double_double_array_3_parameter_n_elong_phi_height_xyz: eraGd2gc := astro\erfa\mixed_int_double_double_double_double_array_3_parameter\n_elong_phi_height_xyz\eraGd2gc
     @astro\erfa\erfa_mixed_double_double_double_double_double_double_array_3_paramet_e3087e59e69e: eraGd2gce := astro\erfa\mixed_double_double_double_double_double_double_array_3_parameter\a_f_elong_phi_height_xyz_to_int\eraGd2gce
     @astro\erfa\erfa_ref_ref_eraLEAPSECOND_leapseconds_to_int: eraGetLeapSeconds := astro\erfa\ref_ref_eraLEAPSECOND\leapseconds_to_int\eraGetLeapSeconds
-    @astro\erfa\erfa_double_uta_utb_tta_ttb: eraGmst00 := astro\erfa\double\uta_utb_tta_ttb\eraGmst00
-    @astro\erfa\erfa_double_uta_utb_tta_ttb: eraGmst06 := astro\erfa\double\uta_utb_tta_ttb\eraGmst06
+    @astro\erfa\erfa_double_uta_utb_tta_ttb:
+        eraGmst00 := astro\erfa\double\uta_utb_tta_ttb\eraGmst00
+        eraGmst06 := astro\erfa\double\uta_utb_tta_ttb\eraGmst06
     @astro\erfa\erfa_double_dj1_dj2: eraGmst82 := astro\erfa\double\dj1_dj2\eraGmst82
     @astro\erfa\erfa_double_uta_utb_tta_ttb: eraGst00a := astro\erfa\double\uta_utb_tta_ttb\eraGst00a
     @astro\erfa\erfa_double_uta_utb: eraGst00b := astro\erfa\double\uta_utb\eraGst00b
@@ -4410,17 +3859,20 @@ astro:
     @astro\erfa\erfa_mixed_double_double_array_3_parameter_epj_vec_to_void: eraLtpecl := astro\erfa\mixed_double_double_array_3_parameter\epj_vec_to_void\eraLtpecl
     @astro\erfa\erfa_mixed_double_double_array_3_parameter_epj_veq_to_void: eraLtpequ := astro\erfa\mixed_double_double_array_3_parameter\epj_veq_to_void\eraLtpequ
     @astro\erfa\erfa_mixed_double_double_double_array_2_by_3_parameter_date1_date2_pv_to_void: eraMoon98 := astro\erfa\mixed_double_double_double_array_2_by_3_parameter\date1_date2_pv_to_void\eraMoon98
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNum00a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum00a
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNum00b := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum00b
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNum06a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum06a
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void:
+        eraNum00a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum00a
+        eraNum00b := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum00b
+        eraNum06a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum06a
     @astro\erfa\erfa_mixed_double_double_double_double_array_3_by_3_parameter_epsa_d_624a6fa626b7: eraNumat := astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\epsa_dpsi_deps_rmatn_to_void\eraNumat
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut00a := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut00a
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut00b := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut00b
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut06a := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut06a
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut80 := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut80
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void:
+        eraNut00a := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut00a
+        eraNut00b := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut00b
+        eraNut06a := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut06a
+        eraNut80 := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut80
     @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNutm80 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNutm80
-    @astro\erfa\erfa_double_date1_date2: eraObl06 := astro\erfa\double\date1_date2\eraObl06
-    @astro\erfa\erfa_double_date1_date2: eraObl80 := astro\erfa\double\date1_date2\eraObl80
+    @astro\erfa\erfa_double_date1_date2:
+        eraObl06 := astro\erfa\double\date1_date2\eraObl06
+        eraObl80 := astro\erfa\double\date1_date2\eraObl80
     @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_ref_double_cab1ab814cb4: eraP06e := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_ref_double_ref_86eda2ec95aa\date1_date2_eps0_psia_oma_bpa_bqa_pia_bpia_epsa_chia_za_zetaa_thetaa_b1dc48606826\eraP06e
     @astro\erfa\erfa_mixed_double_array_3_parameter_double_array_2_by_3_parameter_p_pv_to_void: eraP2pv := astro\erfa\mixed_double_array_3_parameter_double_array_2_by_3_parameter\p_pv_to_void\eraP2pv
     @astro\erfa\erfa_mixed_double_array_3_parameter_ref_double_ref_double_ref_double_869f51d42dfc: eraP2s := astro\erfa\mixed_double_array_3_parameter_ref_double_ref_double_ref_double\p_theta_phi_r_to_void\eraP2s
@@ -4431,20 +3883,23 @@ astro:
     @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_ref_double_4d355361beb5: eraPfw06 := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_ref_double\date1_date2_gamb_phib_psib_epsa_to_void\eraPfw06
     @astro\erfa\erfa_mixed_double_double_int_double_array_2_by_3_parameter_date1_date2_np_pv_to_int: eraPlan94 := astro\erfa\mixed_double_double_int_double_array_2_by_3_parameter\date1_date2_np_pv_to_int\eraPlan94
     @astro\erfa\erfa_double_array_3_parameter_p_to_double: eraPm := astro\erfa\double_array_3_parameter\p_to_double\eraPm
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbp_to_void: eraPmat00 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbp_to_void\eraPmat00
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbp_to_void: eraPmat06 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbp_to_void\eraPmat06
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbp_to_void:
+        eraPmat00 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbp_to_void\eraPmat00
+        eraPmat06 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbp_to_void\eraPmat06
     @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatp_to_void: eraPmat76 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatp_to_void\eraPmat76
     @astro\erfa\erfa_double_array_3_parameter_a_b_amb_to_void: eraPmp := astro\erfa\double_array_3_parameter\a_b_amb_to_void\eraPmp
     @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_a_8d9e0ee278ef: eraPmpx := astro\erfa\mixed_double_double_double_double_double_double_double_double_array_5e47dad537b1\rc_dc_pr_pd_px_rv_pmt_pob_pco_to_void\eraPmpx
     @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_d_47a3823ab73d: eraPmsafe := astro\erfa\mixed_double_double_double_double_double_double_double_double_double_5b5f93298e19\ra1_dec1_pmr1_pmd1_px1_rv1_ep1a_ep1b_ep2a_ep2b_ra2_dec2_pmr2_pmd2_px2_rv2_to_int\eraPmsafe
     @astro\erfa\erfa_mixed_double_array_3_parameter_ref_double_double_array_3_parameter_pru_to_void: eraPn := astro\erfa\mixed_double_array_3_parameter_ref_double_double_array_3_parameter\pru_to_void\eraPn
     @astro\erfa\erfa_mixed_double_double_double_double_ref_double_double_array_3_by_ea0aaf92f935: eraPn00 := astro\erfa\mixed_double_double_double_double_ref_double_double_array_3_by_3_par_aa3ae416736d\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn00
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_double_arr_25275f728a31: eraPn00a := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn00a
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_double_arr_25275f728a31: eraPn00b := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn00b
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_double_arr_25275f728a31:
+        eraPn00a := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn00a
+        eraPn00b := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn00b
     @astro\erfa\erfa_mixed_double_double_double_double_ref_double_double_array_3_by_ea0aaf92f935: eraPn06 := astro\erfa\mixed_double_double_double_double_ref_double_double_array_3_by_3_par_aa3ae416736d\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn06
     @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_double_arr_25275f728a31: eraPn06a := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn06a
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbpn_to_void: eraPnm00a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbpn_to_void\eraPnm00a
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbpn_to_void: eraPnm00b := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbpn_to_void\eraPnm00b
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbpn_to_void:
+        eraPnm00a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbpn_to_void\eraPnm00a
+        eraPnm00b := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbpn_to_void\eraPnm00b
     @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rnpb_to_void: eraPnm06a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rnpb_to_void\eraPnm06a
     @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatpn_to_void: eraPnm80 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatpn_to_void\eraPnm80
     @astro\erfa\erfa_mixed_double_double_double_double_array_3_by_3_parameter_xp_yp_sp_rpom_to_void: eraPom00 := astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\xp_yp_sp_rpom_to_void\eraPom00
@@ -4474,8 +3929,9 @@ astro:
     @astro\erfa\erfa_mixed_double_double_array_3_by_3_parameter_theta_r_to_void: eraRy := astro\erfa\mixed_double_double_array_3_by_3_parameter\theta_r_to_void\eraRy
     @astro\erfa\erfa_mixed_double_double_array_3_by_3_parameter_psi_r_to_void: eraRz := astro\erfa\mixed_double_double_array_3_by_3_parameter\psi_r_to_void\eraRz
     @astro\erfa\erfa_double_date1_date2_x_y: eraS00 := astro\erfa\double\date1_date2_x_y\eraS00
-    @astro\erfa\erfa_double_date1_date2: eraS00a := astro\erfa\double\date1_date2\eraS00a
-    @astro\erfa\erfa_double_date1_date2: eraS00b := astro\erfa\double\date1_date2\eraS00b
+    @astro\erfa\erfa_double_date1_date2:
+        eraS00a := astro\erfa\double\date1_date2\eraS00a
+        eraS00b := astro\erfa\double\date1_date2\eraS00b
     @astro\erfa\erfa_double_date1_date2_x_y: eraS06 := astro\erfa\double\date1_date2_x_y\eraS06
     @astro\erfa\erfa_double_date1_date2: eraS06a := astro\erfa\double\date1_date2\eraS06a
     @astro\erfa\erfa_mixed_double_double_double_array_3_parameter_theta_phi_c_to_void: eraS2c := astro\erfa\mixed_double_double_double_array_3_parameter\theta_phi_c_to_void\eraS2c
@@ -4519,13 +3975,15 @@ astro:
     @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_utc1_utc2_tai1_tai2_to_int: eraUtctai := astro\erfa\mixed_double_double_ref_double_ref_double\utc1_utc2_tai1_tai2_to_int\eraUtctai
     @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_utc1_utc2_dut1_ut11_ut12_to_int: eraUtcut1 := astro\erfa\mixed_double_double_double_ref_double_ref_double\utc1_utc2_dut1_ut11_ut12_to_int\eraUtcut1
     @astro\erfa\erfa_none_empty_to_const_char_ptr: eraVersion := astro\erfa\none\empty_to_const_char_ptr\eraVersion
-    @astro\erfa\erfa_none_empty_to_int: eraVersionMajor := astro\erfa\none\empty_to_int\eraVersionMajor
-    @astro\erfa\erfa_none_empty_to_int: eraVersionMicro := astro\erfa\none\empty_to_int\eraVersionMicro
-    @astro\erfa\erfa_none_empty_to_int: eraVersionMinor := astro\erfa\none\empty_to_int\eraVersionMinor
+    @astro\erfa\erfa_none_empty_to_int:
+        eraVersionMajor := astro\erfa\none\empty_to_int\eraVersionMajor
+        eraVersionMicro := astro\erfa\none\empty_to_int\eraVersionMicro
+        eraVersionMinor := astro\erfa\none\empty_to_int\eraVersionMinor
     @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_date1_date2_x_y_to_void: eraXy06 := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_x_y_to_void\eraXy06
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date2_x_y_s_to_void: eraXys00a := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys00a
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date2_x_y_s_to_void: eraXys00b := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys00b
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date2_x_y_s_to_void: eraXys06a := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys06a
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date2_x_y_s_to_void:
+        eraXys00a := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys00a
+        eraXys00b := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys00b
+        eraXys06a := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys06a
     @astro\erfa\erfa_double_array_3_parameter_p_to_void: eraZp := astro\erfa\double_array_3_parameter\p_to_void\eraZp
     @astro\erfa\erfa_double_array_2_by_3_parameter_pv_to_void: eraZpv := astro\erfa\double_array_2_by_3_parameter\pv_to_void\eraZpv
     @astro\erfa\erfa_double_array_3_by_3_parameter_r_to_void: eraZr := astro\erfa\double_array_3_by_3_parameter\r_to_void\eraZr

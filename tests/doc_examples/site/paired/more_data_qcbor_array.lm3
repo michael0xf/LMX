@@ -12,8 +12,9 @@ QcborArray:
         document\binary\qcbor\UsefulBufC: encoded
         document\binary\qcbor\QCBOREncodeContext: encoder
         document\binary\qcbor\QCBORDecodeContext: decoder
-        int64_t: first 0
-        int64_t: second 0
+        int64_t:
+            first := 0
+            second := 0
         document\binary\QCBOREncode_Init(@encoder, storage)
         document\binary\QCBOREncode_OpenArray(@encoder)
         document\binary\QCBOREncode_AddInt64(@encoder, 7)

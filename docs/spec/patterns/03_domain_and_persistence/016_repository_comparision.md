@@ -20,22 +20,19 @@ Repository:
     int: id
     return: @
     Match:
-        int: id
         @: row
         return: int
         accepts:
             return: row\int\id = id
-    ---
     find:
-        throws: copy(@FxThrows\predicate) copy(@partial\throws)
-        @: found := findFirst(rows, partial(@Match\accepts, (id)))
-        if: found\present != 0
-            return: \found\value
-        @: missing := 0
-        return: missing
+        throws: copy(@FxThrows\predicate)
+        @: found := findFirst(rows @Match\accepts)
+        if: found\int\present
+            return: \found\@\value
+        return: 0
 ```
 
-findFirst выполняет единственный общий поиск; локальный Match задаёт только доменное равенство id. id является явным первым входом Match; partial связывает его перед передачей unary-предиката в findFirst. Общий поиск не ограничен типом ключа. Maybe явно преобразуется в прежний договор клиента: исходная ссылка при успехе и нулевая ссылка при отсутствии. Тело обхода в клиенте не повторяется.
+`Match\accepts` получает строку, а `id` читает из активного вызова `find`. Поиск `findFirst` вызывает предикат синхронно. При первом совпадении `find` возвращает исходную ссылку, при отсутствии возвращает нулевой адрес.
 
 [Отдельный листинг](examples/lmx/016_repository.lm3)
 
@@ -82,7 +79,7 @@ public sealed class Repository(IReadOnlyList<Account> rows) {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 258 | 18 |
+| LMX | 206 | 15 |
 | Python | 189 | 8 |
 | C# | 227 | 7 |
 

@@ -18,9 +18,7 @@ The procedural variant contains the entire Around and uses finally/catch with th
 
 ```lmx
 Around:
-    @: acquire
-    @: release
-    @: action
+    @: acquire release action
     return: int
     use:
         throws: ResourceFailure
@@ -33,11 +31,11 @@ Resource:
     int: value := 42
 
 Trace:
-    int: mode := 0
-    int: events := 0
+    int:
+        mode := 0
+        events := 0
     lib:
-        int: x
-        int: failureMode
+        int: x failureMode
         eval:
             Trace\int\events := Trace\int\events * 10 + x
         code:
@@ -77,7 +75,7 @@ Trace:
                     return: -Trace\int\events
 ```
 
-[Full source](examples/lmx/procedural/084_execute_around.lm3). 745 non-whitespace characters; 56 non-empty lines. All declarations and Throws are included.
+[Full source](examples/lmx/procedural/084_execute_around.lm3). 775 non-whitespace characters; 54 non-empty lines. All declarations and Throws are included.
 
 ## LMX — functional
 
@@ -86,11 +84,11 @@ Resource:
     int: value := 42
 
 Trace:
-    int: mode := 0
-    int: events := 0
+    int:
+        mode := 0
+        events := 0
     lib:
-        int: x
-        int: failureMode
+        int: x failureMode
         eval:
             Trace\int\events := Trace\int\events * 10 + x
         code:
@@ -132,7 +130,7 @@ Trace:
                     return: -Trace\int\events
 ```
 
-[Full source](examples/lmx/084_execute_around.lm3). 623 non-whitespace characters; 47 non-empty lines. All declarations and Throws are included.
+[Full source](examples/lmx/084_execute_around.lm3). 655 non-whitespace characters; 47 non-empty lines. All declarations and Throws are included.
 
 ## Haskell
 
@@ -205,8 +203,8 @@ object ExecuteAroundExample {
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 745 | 56 |
-| LMX — functional | 623 | 47 |
+| LMX — procedural | 775 | 54 |
+| LMX — functional | 655 | 47 |
 | Haskell | 642 | 21 |
 | Scala | <span style="color:#176233"><u>521</u></span> | 27 |
 

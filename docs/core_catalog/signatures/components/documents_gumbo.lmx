@@ -3,8 +3,7 @@
 
 C99SignatureData_documents_gumbo:
     d_4fd37537ba1bc033721d:
-        @BridgeAbi\Pointer: arg_userdata
-        @BridgeAbi\Pointer: arg_ptr
+        @BridgeAbi\Pointer: arg_userdata arg_ptr
     d_a3a3ac3f2b426bea21ea:
         @BridgeAbi\Pointer: arg_userdata
         size_t: arg_size

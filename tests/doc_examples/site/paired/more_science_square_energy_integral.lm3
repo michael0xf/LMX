@@ -6,14 +6,16 @@ SquareEnergyIntegral:
     run:
         [8]double: nodes
         [4]double: weights
-        double: integral 0
-        double: mass 0
+        double:
+            integral := 0
+            mass := 0
         Standard\assert(math\integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
         math\integrate\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])
-        int: i 0
+        int: i := 0
         while: i < 4
-            double: x nodes[2 * i]
-            double: y nodes[2 * i + 1]
+            double:
+                x := nodes[2 * i]
+                y := nodes[2 * i + 1]
             integral := integral + weights[i] * (x * x + y * y)
             mass := mass + weights[i]
             i := i + 1

@@ -1,2 +1,1 @@
-double: observed db\redis\hiredis\redisPollGetNow()
-double: difference observed - reference
+double: observed := db\redis\hiredis\redisPollGetNow(), difference := observed - reference

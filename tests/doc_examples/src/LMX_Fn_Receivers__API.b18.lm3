@@ -1,0 +1,5 @@
+@:
+    unary := `->`(int int)
+    binary := (int -> int int)
+    procedure := `->`(int void)
+f :: int -> int int

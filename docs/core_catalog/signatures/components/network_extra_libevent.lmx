@@ -4,18 +4,14 @@
 C99SignatureData_network_extra_libevent:
     d_0017252324dc3351c2fa:
         int: arg_result
-        @BridgeAbi\Pointer: arg_res
-        @BridgeAbi\Pointer: arg_arg
+        @BridgeAbi\Pointer: arg_res arg_arg
     d_05ec9bd58e9c53bc7232:
         unsigned: arg_locktype
         return: @BridgeAbi\Pointer
     d_08896be2c6da41363a8c:
         return: @BridgeAbi\NativeValue
     d_08e795885401405ad636:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_request
-        @BridgeAbi\Pointer: arg_reply
-        @BridgeAbi\Pointer: arg_arg
+        @BridgeAbi\Pointer: arg_arg1 arg_request arg_reply arg_arg
     d_15dd30fa4ac3ba4916ae:
         @BridgeAbi\Enum: arg_arg1
         @BridgeAbi\Pointer: arg_arg2
@@ -34,26 +30,17 @@ C99SignatureData_network_extra_libevent:
         @BridgeAbi\Pointer: arg_lock
         return: int
     d_1cec42648f6381d179d9:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
-        @BridgeAbi\Pointer: arg_arg4
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2 arg_arg3 arg_arg4
     d_4a1f5859a775ab0cd584:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
     d_5a35e911140d81e3ff37:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
-        @BridgeAbi\Pointer: arg_arg4
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2 arg_arg3 arg_arg4
         return: int
     d_5d22fd9639d7559fbf42:
         @BridgeAbi\Pointer: arg_arg1
         return: int
     d_675352449806ac2d9283:
-        @BridgeAbi\Pointer: arg_buffer
-        @BridgeAbi\Pointer: arg_info
-        @BridgeAbi\Pointer: arg_arg
+        @BridgeAbi\Pointer: arg_buffer arg_info arg_arg
     d_68115a7636b85c824189:
         @BridgeAbi\Pointer: arg_seg
         int: arg_flags
@@ -75,8 +62,7 @@ C99SignatureData_network_extra_libevent:
         return: ulong
     d_ac3a3ef2c0345a0560b4:
         @BridgeAbi\Pointer: arg_buffer
-        size_t: arg_old_len
-        size_t: arg_new_len
+        size_t: arg_old_len arg_new_len
         @BridgeAbi\Pointer: arg_arg
     d_af23f9c9ff6955a7e680:
         int: arg_is_warning
@@ -85,31 +71,24 @@ C99SignatureData_network_extra_libevent:
         size_t: arg_sz
         return: @BridgeAbi\Pointer
     d_b53e5bc39282f8bf3d0c:
-        @BridgeAbi\Pointer: arg_bev
-        @BridgeAbi\Pointer: arg_ctx
+        @BridgeAbi\Pointer: arg_bev arg_ctx
     d_b9a378d0fc23c5290325:
         @BridgeAbi\Pointer: arg_cond
     d_bead2de16cc6b9469169:
-        @BridgeAbi\Pointer: arg_cond
-        @BridgeAbi\Pointer: arg_lock
-        @BridgeAbi\Pointer: arg_timeout
+        @BridgeAbi\Pointer: arg_cond arg_lock arg_timeout
         return: int
     d_c10b43fe2232ec399168:
-        @BridgeAbi\Pointer: arg_buffer
-        @BridgeAbi\Pointer: arg_cb
+        @BridgeAbi\Pointer: arg_buffer arg_cb
     d_c1e3df5911ea87f6dec5:
         @BridgeAbi\Pointer: arg_ptr
     d_c6ba9f89eaa1f056b554:
         int: arg_severity
         @BridgeAbi\Pointer: arg_msg
     d_ca9f8a008723c9b588f2:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2 arg_arg3
         return: int
     d_caafa3b680e6d12f067a:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
         return: int
     d_d3f1326b198978302024:
         @BridgeAbi\Pointer: arg_cond
@@ -120,13 +99,10 @@ C99SignatureData_network_extra_libevent:
     d_d71cdeeedc9819a8bbed:
         int: arg_result
         char: arg_type
-        int: arg_count
-        int: arg_ttl
-        @BridgeAbi\Pointer: arg_addresses
-        @BridgeAbi\Pointer: arg_arg
+        int: arg_count arg_ttl
+        @BridgeAbi\Pointer: arg_addresses arg_arg
     d_dff2ef5bd7ed5321fc91:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
         return: @BridgeAbi\Pointer
     d_f28f2228442ac33ec768:
         @BridgeAbi\NativeValue: arg_arg1
@@ -137,8 +113,7 @@ C99SignatureData_network_extra_libevent:
         size_t: arg_sz
         return: @BridgeAbi\Pointer
     d_f59e71dc885a75f7061d:
-        @BridgeAbi\Pointer: arg_src
-        @BridgeAbi\Pointer: arg_dst
+        @BridgeAbi\Pointer: arg_src arg_dst
         @BridgeAbi\NativeValue: arg_dst_limit
         @BridgeAbi\Enum: arg_mode
         @BridgeAbi\Pointer: arg_ctx

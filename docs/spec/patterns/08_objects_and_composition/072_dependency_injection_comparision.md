@@ -26,10 +26,10 @@ Client:
     execute:
         return: read() * 2
     demo:
-        return: execute(read := @Sources\first) + execute(read := @Sources\second)
+        return: execute(@Sources\first) + execute(@Sources\second)
 ```
 
-Вызов `Client\demo()`. Именованный actual read явно задаёт зависимость; это не неявное автодозаполнение и не скрытый registry.
+`Client\demo()` передаёт адрес источника первым аргументом каждого вызова `execute`. Источники возвращают 5 и 7.
 
 [Отдельный листинг](examples/lmx/072_dependency_injection.lm3)
 
@@ -76,7 +76,7 @@ LMX показывает injection при вызове, Java/Python — чере
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 165 | 13 |
+| LMX | 153 | 13 |
 | Java | 246 | 9 |
 | Python | 154 | 7 |
 

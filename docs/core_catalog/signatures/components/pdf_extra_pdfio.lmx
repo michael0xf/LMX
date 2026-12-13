@@ -3,26 +3,19 @@
 
 C99SignatureData_pdf_extra_pdfio:
     d_0b6d9a17284d52319151:
-        @BridgeAbi\Pointer: arg_pdf
-        @BridgeAbi\Pointer: arg_message
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_pdf arg_message arg_data
         return: _Bool
     d_41b5da0900d0a82bca20:
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_message
+        @BridgeAbi\Pointer: arg_data arg_message
     d_b479da098ae2997189ef:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_ctx arg_data
         size_t: arg_datalen
         return: @BridgeAbi\NativeValue
     d_c0d25d8ec9eda8ee88fe:
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_filename
+        @BridgeAbi\Pointer: arg_data arg_filename
         return: @BridgeAbi\Pointer
     d_deeff9b32b12e376157f:
-        @BridgeAbi\Pointer: arg_dict
-        @BridgeAbi\Pointer: arg_key
-        @BridgeAbi\Pointer: arg_cb_data
+        @BridgeAbi\Pointer: arg_dict arg_key arg_cb_data
         return: _Bool
 
 C99Signatures_pdf_extra_pdfio:

@@ -1,7 +1,6 @@
 Accounts:
     @: db
-    int: id
-    int: cents
+    int: id cents
     return: int
     balance:
         return: db\scalar("SELECT cents FROM account WHERE id = ?" id)

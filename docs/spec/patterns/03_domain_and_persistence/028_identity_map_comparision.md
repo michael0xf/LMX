@@ -14,8 +14,7 @@
 
 ```lmx
 Session:
-    @: cache
-    @: load
+    @: cache load
     int: id
     return: @
     get:
@@ -68,7 +67,7 @@ public sealed class Session(Func<int,object> load) {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 98 | 9 |
+| LMX | 96 | 8 |
 | Python | 148 | 6 |
 | C# | 245 | 12 |
 

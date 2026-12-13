@@ -3,8 +3,7 @@
 
 C99SignatureData_nnabla_c_runtime_nnabla_c_runtime:
     d_43f9caf87c3edfbfc938:
-        @BridgeAbi\Pointer: arg_net
-        @BridgeAbi\Pointer: arg_function_context
+        @BridgeAbi\Pointer: arg_net arg_function_context
         return: @BridgeAbi\NativeValue
     d_c1e3df5911ea87f6dec5:
         @BridgeAbi\Pointer: arg_ptr

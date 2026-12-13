@@ -358,7 +358,7 @@ The same existing dispatcher serves both forms of every operation. P0 already pr
 
 An operator accepting depth receives the common type first, then its supplied sides and finally an explicit named `depth` if present. The required provider is
 `FxKernel\operandDepthContext`; its declaration is
-`FxKernelOperandDepthContextAPI :: (@: frame; @: arguments; return: @)`.
+`FxKernelOperandDepthContextAPI :: (@: frame arguments; return: @)`.
 The kernel supplies this interface when a calculation needs to know its traversal depth.
 
 `policy\@\operandDepthSource` points to the ordinary callable. Slot zero holds the common type. A right-only adapter uses slots 1 and 2 for right and depth. A binary adapter uses 1, 2 and 3 for left, right and depth. Inspect the depth slot without demand so an absent modifier neither reads storage nor triggers autofill.

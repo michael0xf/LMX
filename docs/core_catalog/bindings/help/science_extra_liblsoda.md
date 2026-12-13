@@ -10,8 +10,7 @@ For exponential decay, the derivative is the negative of the current value. Call
 ```lm2
 ExponentialDecay:
     @math\ode\liblsoda\struct_lsoda_context_t: solver
-    @double: value
-    @double: time
+    @double: value time
     return: int
     run:
         double: finish := 1.0
@@ -60,7 +59,7 @@ int lsoda ( struct lsoda_context_t * ctx , double * y , double * t , double tout
 
 **Native result:** `int`.
 
-**Call shape [`lsoda`](../math.lm2#L37232):**
+**Call shape [`lsoda`](../math.lm2#L37377):**
 
 ```lm2
 math\ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
@@ -73,15 +72,14 @@ Continue the same solver from time 1 to time 2.
 
 ```lm2
 double: nextTime := 2.0
-int: status := math\ode\liblsoda\lsoda(solver value time nextTime)
-int: reached := status = 2
+int: status := math\ode\liblsoda\lsoda(solver value time nextTime), reached := status = 2
 ```
 
 Check the status before reading the updated value. Status 2 makes the next sample available.
 
 **C implementation:** [lsoda.c:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-493)
 
-Source: [lsoda.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-490) · [lsoda.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-39) · [LMX adapter: math.lm2:37218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37218)
+Source: [lsoda.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-490) · [lsoda.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-39) · [LMX adapter: math.lm2:37364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37364)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical methods for ordinary differential equations](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations) · [Wikipedia: Ordinary differential equation](https://en.wikipedia.org/wiki/Ordinary_differential_equation) · [Repository: liblsoda](https://github.com/sdwfrost/liblsoda)
 
@@ -101,9 +99,10 @@ ExponentialDecay:
         math\ode\liblsoda\struct_lsoda_opt_t: options
         Standard\memset(@context 0 sizeof(context))
         Standard\memset(@options 0 sizeof(options))
-        [1]double: rtol := [1e-9]
-        [1]double: atol := [1e-11]
-        [1]double: state := [1]
+        [1]double:
+            rtol := [1e-9]
+            atol := [1e-11]
+            state := [1]
         double: time := 0
         context\function := LsodaNative\decayDerivative()
         context\neq := 1
@@ -190,7 +189,7 @@ void lsoda_free ( struct lsoda_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape [`lsoda_free`](../math.lm2#L37259):**
+**Call shape [`lsoda_free`](../math.lm2#L37404):**
 
 ```lm2
 math\ode\liblsoda\lsoda_free(input_ctx)
@@ -211,7 +210,7 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 **C implementation:** [lsoda.c:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-467)
 
-Source: [lsoda.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-463) · [lsoda.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-40) · [LMX adapter: math.lm2:37252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37252)
+Source: [lsoda.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-463) · [lsoda.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-40) · [LMX adapter: math.lm2:37397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37397)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Numerical methods for ordinary differential equations](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations) · [Wikipedia: Ordinary differential equation](https://en.wikipedia.org/wiki/Ordinary_differential_equation) · [Repository: liblsoda](https://github.com/sdwfrost/liblsoda)
 
@@ -231,7 +230,7 @@ void lsoda_free_opt ( struct lsoda_opt_t * opt )
 
 **Native result:** `void`.
 
-**Call shape [`lsoda_free_opt`](../math.lm2#L37276):**
+**Call shape [`lsoda_free_opt`](../math.lm2#L37421):**
 
 ```lm2
 math\ode\liblsoda\lsoda_free_opt(input_opt)
@@ -239,7 +238,7 @@ math\ode\liblsoda\lsoda_free_opt(input_opt)
 
 **C implementation:** [lsoda.c:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-895)
 
-Source: [lsoda.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-41) · [LMX adapter: math.lm2:37271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37271)
+Source: [lsoda.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-41) · [LMX adapter: math.lm2:37416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37416)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Numerical methods for ordinary differential equations](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations) · [Wikipedia: Ordinary differential equation](https://en.wikipedia.org/wiki/Ordinary_differential_equation) · [Repository: liblsoda](https://github.com/sdwfrost/liblsoda)
 
@@ -264,7 +263,7 @@ int lsoda_prepare ( struct lsoda_context_t * ctx , struct lsoda_opt_t * opt )
 
 **Native result:** `int`.
 
-**Call shape [`lsoda_prepare`](../math.lm2#L37247):**
+**Call shape [`lsoda_prepare`](../math.lm2#L37392):**
 
 ```lm2
 math\ode\liblsoda\lsoda_prepare(input_ctx input_opt)
@@ -276,8 +275,7 @@ math\ode\liblsoda\lsoda_prepare(input_ctx input_opt)
 Compare the result of `lsoda_prepare` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := math\ode\liblsoda\lsoda_prepare(ctx opt)
-int: matches := observed = expected
+int: observed := math\ode\liblsoda\lsoda_prepare(ctx opt), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -293,7 +291,7 @@ with lsoda.
 
 **C implementation:** [lsoda.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-436)
 
-Source: [lsoda.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-427) · [lsoda.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-37) · [LMX adapter: math.lm2:37237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37237)
+Source: [lsoda.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-427) · [lsoda.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-37) · [LMX adapter: math.lm2:37382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37382)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical methods for ordinary differential equations](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations) · [Wikipedia: Ordinary differential equation](https://en.wikipedia.org/wiki/Ordinary_differential_equation) · [Repository: liblsoda](https://github.com/sdwfrost/liblsoda)
 
@@ -315,7 +313,7 @@ void lsoda_reset ( struct lsoda_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape [`lsoda_reset`](../math.lm2#L37266):**
+**Call shape [`lsoda_reset`](../math.lm2#L37411):**
 
 ```lm2
 math\ode\liblsoda\lsoda_reset(input_ctx)
@@ -331,6 +329,6 @@ this function merely resets all internal variables to their default value.
 
 **C implementation:** [lsoda.c:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-457)
 
-Source: [lsoda.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-450) · [lsoda.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-38) · [LMX adapter: math.lm2:37252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37252)
+Source: [lsoda.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-450) · [lsoda.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-38) · [LMX adapter: math.lm2:37397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37397)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical methods for ordinary differential equations](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations) · [Wikipedia: Ordinary differential equation](https://en.wikipedia.org/wiki/Ordinary_differential_equation) · [Repository: liblsoda](https://github.com/sdwfrost/liblsoda)

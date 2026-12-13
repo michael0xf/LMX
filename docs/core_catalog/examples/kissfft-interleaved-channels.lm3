@@ -6,8 +6,7 @@ KissfftInterleavedChannels:
     run:
         [8]float: values := [1.0, 2.0, 0.0, 2.0, -1.0, 2.0, 0.0, 2.0]
         [8]math\transform\kissfft\kiss_fft_cpx: interleaved
-        [4]math\transform\kissfft\kiss_fft_cpx: left
-        [4]math\transform\kissfft\kiss_fft_cpx: right
+        [4]math\transform\kissfft\kiss_fft_cpx: left right
         int: i := 0
         while: i < 8
             interleaved[i]\r := values[i]

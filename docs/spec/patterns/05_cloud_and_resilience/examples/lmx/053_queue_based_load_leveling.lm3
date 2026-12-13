@@ -1,7 +1,6 @@
 BufferMessage:
     int: job
-    @: queue
-    @: process
+    @: queue process
     accept:
         queue\push(job)
     tick:

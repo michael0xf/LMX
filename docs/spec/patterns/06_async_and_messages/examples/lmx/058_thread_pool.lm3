@@ -1,8 +1,6 @@
 PoolMessage:
-    int: job
-    int: next := 0
-    @: worker0
-    @: worker1
+    int: job next := 0
+    @: worker0 worker1
     submit:
         @: selected := worker0
         if: node\int\next = 1

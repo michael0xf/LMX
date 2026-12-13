@@ -2,5 +2,5 @@ TextWidth:
     const: @document\pdf\pdfgen\struct_pdf_doc: page
     return: float
     run:
-        float: width document\pdf\pdfgen\pdf_width(page)
+        float: width := document\pdf\pdfgen\pdf_width(page)
         return: width - 40.0

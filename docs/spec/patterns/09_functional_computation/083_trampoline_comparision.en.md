@@ -29,7 +29,7 @@ Steps:
             return: value
 ```
 
-[Full source](examples/lmx/procedural/083_trampoline.lm3). 82 non-whitespace characters; 10 non-empty lines. All declarations and Throws are included.
+[Full source](examples/lmx/procedural/083_trampoline.lm3). 84 non-whitespace characters; 10 non-empty lines. All declarations and Throws are included.
 
 ## LMX — functional
 
@@ -39,8 +39,7 @@ Trampoline:
     return: @
     Throws: copy(@partial\throws) FxCallFailure
     lib:
-        int: x
-        int: n
+        int: x n
         @: next
         f:
             throws: copy(@Throws)
@@ -62,7 +61,7 @@ Trampoline:
             return: \trampoline(evenStep(n))
 ```
 
-[Full source](examples/lmx/083_trampoline.lm3). 357 non-whitespace characters; 26 non-empty lines. All declarations and Throws are included.
+[Full source](examples/lmx/083_trampoline.lm3). 353 non-whitespace characters; 25 non-empty lines. All declarations and Throws are included.
 
 ## Haskell
 
@@ -103,8 +102,8 @@ object TrampolineExample {
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | <span style="color:#176233"><u>82</u></span> | 10 |
-| LMX — functional | 357 | 26 |
+| LMX — procedural | <span style="color:#176233"><u>84</u></span> | 10 |
+| LMX — functional | 353 | 25 |
 | Haskell | 307 | 10 |
 | Scala | 265 | 8 |
 

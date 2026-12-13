@@ -56,16 +56,16 @@ def main():
     check(re.search(r'catch:\n +@: error\n +FxCallFailure:', functional) and 'sys\\assert' not in functional,'084 functional: closed callback-failure set without handwritten text comparison')
     for style in ['procedural','functional']:
         code=by[84]['lmx_variants'][style]['code']
-        check(code.count('Trace\\events := Trace\\events * 10 + x')==1,'084/'+style+': one shared trace update')
-        check('    lib:\n        int: x\n        int: failureMode\n' in code
-              and '            eval(x)\n' in code and 'if: Trace\\mode = failureMode' in code
+        check(code.count('Trace\\int\\events := Trace\\int\\events * 10 + x')==1,'084/'+style+': one shared trace update')
+        check('    lib:\n        int: x failureMode\n' in code
+              and '            eval()\n' in code and 'if: Trace\\int\\mode = failureMode' in code
               and 'lib\\code(1 2)' in code and 'lib\\code(2 1)' in code and 'lib\\eval(3)' in code
               and not re.search(r'\bint: x [123]\b',code),
               '084/'+style+': explicit shared trace inputs and failure mode')
     check('while: n > 0' in by[83]['lmx_variants']['procedural']['code'],'083 procedural: actual iterative parity state')
     check(by[83]['lmx_variants']['functional']['code'].count('return: more(')==1,'083 functional: one shared step body')
     trampoline=by[83]['lmx_variants']['functional']['code']
-    check('    lib:\n        int: x\n        int: n\n        @: next\n        f:\n' in trampoline
+    check('    lib:\n        int: x n\n        @: next\n        f:\n' in trampoline
           and 'return: lib\\f(1, n, @oddStep)' in trampoline and 'return: lib\\f(0, n, @evenStep)' in trampoline
           and 'int: x 1' not in trampoline and 'int: x 0' not in trampoline,
           '083 functional: x, n and next are explicit arguments to the single shared lib/f body')
@@ -78,7 +78,7 @@ def main():
           and 'Steps\\Throws' not in (ROOT/'FAILURE_BOUNDARIES.md').read_text(),
           '083 failure boundary: current Trampoline namespace')
     check(' bind @half bind @half' in by[82]['lmx_variants']['functional']['code'],'082 functional: compact bind chain')
-    check('if: result\\present = 0' in by[82]['lmx_variants']['procedural']['code'],'082 procedural: explicit absence branch')
+    check('if: result\\int\\present = 0' in by[82]['lmx_variants']['procedural']['code'],'082 procedural: explicit absence branch')
     check('curry(@Addition\\apply)' in by[85]['lmx_variants']['functional']['code'],'085 functional: common curry')
     check('CapturePrototype:' in by[85]['lmx_variants']['procedural']['code'],'085 procedural: complete direct capture environment')
     cases=json.loads((ROOT/'acceptance_cases.json').read_text())['cases']

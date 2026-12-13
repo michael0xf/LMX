@@ -26,7 +26,8 @@ def declarations(adapters):
     names.update({key: row["cType"] for key, row in load_table().by_name.items()})
     for file in sorted({row["file"] for row in adapters}):
         source = (TYPED / file).read_text(encoding="utf-8")
-        local = dict(re.findall(r'\[\]char: lmxType "(\w+)"\s+\[\]char: cType "([^"]+)"', source))
+        local = dict(re.findall(
+            r'^\s*\[\]char:\n +lmxType := "(\w+)"\n +cType := "([^"]+)"$', source, re.M))
 
         def ctype(name):
             qualifier, constructors, base = split_public_type(name)

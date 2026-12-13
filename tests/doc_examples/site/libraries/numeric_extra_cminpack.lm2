@@ -2,5 +2,5 @@ ResidualLength:
     const: @double: residuals
     return: double
     run:
-        int: count 2
+        int: count := 2
         return: math\fit\cminpack\enorm(count residuals)

@@ -22,35 +22,36 @@ The existing graphlib.TopologicalSorter accepts predecessor relations, has a sep
 
 ## LMX: shared contract of the two forms
 
-TopoCount, TopoEnqueue, and TopoRemove are each written once. The procedural form explicitly traverses rows and the queue. The functional form uses map for rows and initial vertices, foldl for each edge row, and collect until the queue is exhausted. Both forms call the same shared Topological\run, which distinguishes none from some(empty array). Python None and Java null mean absence in the fixture, not an empty successful result.
+The procedure follows the three passes in Python. It counts incoming edges, queues the initially available vertices in index order and releases neighbors as vertices leave the queue. The queue also holds the result. The functional version uses `map`, `foldl` and `collect` for these steps.
 
 | Style | Ordinary call after startup |
 | --- | --- |
-| Procedural | `Topological\run(graph TopoProcedural\run)` |
+| Procedural | `TopoProcedural\run(graph)` |
 | Functional | `Topological\run(graph TopoFunctional\run)` |
 
 [Shared AlgorithmArray — complete body](README.md#общая-подготовка-массива), [source](examples/lmx/common/array.lm3), allocates an array and explicitly fills it using [core fill](../LMX_Fn_Receivers/src/fill.lmx). Its body is included once in the complete boundary of each style. It does not assume a zero-valued resize result and does not hide the task algorithm.
 
-### Shared preparation and step implementation
+### Functional helpers
 
-[Source](examples/lmx/common/102_topological_sort.lm3). This is a necessary part of both complete listings; its cost does not disappear in the comparison.
+[Source](examples/lmx/common/102_topological_sort.lm3). Only the functional version uses these definitions. Its size includes their full source.
 
 ```lmx
 TopoState:
-    @: graph := 0
-    int: n := 0
-    @: degree := 0
-    @: queue := 0
-    int: head := 0
-    int: tail := 0
+    @:
+        graph := 0
+        degree := 0
+        queue := 0
+    int:
+        n := 0
+        head := 0
+        tail := 0
 
 Topological:
-    @: graph
-    @: traverse
+    @: graph traverse
     return: @FxMaybe
     run:
         throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) copy(@FxApply\apply\throws) FxRecordArity
-        @: state := (@: graph := 0; int: n := 0; @: degree := 0; @: queue := 0; int: head := 0; int: tail := 0)
+        @: state := (merge(@TopoState, ()))
         state\@\graph := graph
         state\int\n := length(graph)
         state\@\degree := AlgorithmArray\make([]int, state\int\n, (0 record))
@@ -62,8 +63,7 @@ Topological:
 
 TopoCount:
     @: state
-    int: ignored
-    int: vertex
+    int: ignored vertex
     return: int
     run:
         throws: ReceiverIndex
@@ -83,8 +83,7 @@ TopoEnqueue:
 
 TopoRemove:
     @: state
-    int: tail
-    int: vertex
+    int: tail vertex
     return: int
     run:
         throws: ReceiverIndex
@@ -97,35 +96,49 @@ TopoRemove:
 
 ## LMX — procedural
 
-[Source](examples/lmx/procedural/102_topological_sort.lm3); the shared part above is required.
+[Source](examples/lmx/procedural/102_topological_sort.lm3). The listing also uses `AlgorithmArray`.
 
 ```lmx
 TopoProcedural:
-    @: state
-    return: int
+    @: graph
+    return: @FxMaybe
     run:
-        throws: copy(@TopoCount\run\throws) copy(@TopoEnqueue\run\throws) copy(@TopoRemove\run\throws)
-        int: i := 0
-        while: i < state\n
-            @: row := state\graph[i]
-            int: j := 0
+        throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) ReceiverIndex FxRecordArity
+        int: n := length(graph)
+        @:
+            degree := AlgorithmArray\make([]int, n, (0 record))
+            order := FxSeqAllocate\make([]int n)
+        int: i := 0, j := 0
+        @: row
+        while: i < n
+            row := graph[i]
+            j := 0
             while: j < length(row)
-                TopoCount\run(state, 0, row[j])
+                degree[row[j]] += 1
                 j += 1
             i += 1
+        int: tail := 0
         i := 0
-        while: i < state\n
-            TopoEnqueue\run(state i)
+        while: i < n
+            if: degree[i] = 0
+                order[tail] := i
+                tail += 1
             i += 1
-        while: state\head < state\tail
-            @: row := state\graph[state\queue[state\head]]
-            state\head += 1
-            int: j := 0
+        int: head := 0
+        while: head < tail
+            row := graph[order[head]]
+            head += 1
+            j := 0
             while: j < length(row)
-                state\tail := TopoRemove\run(state, state\tail, row[j])
+                int: vertex := row[j]
+                degree[vertex] -= 1
+                if: degree[vertex] = 0
+                    order[tail] := vertex
+                    tail += 1
                 j += 1
-        ---
-        return: 0
+        if: tail != n
+            return: none()
+        return: some(order)
 ```
 
 ## LMX — functional
@@ -134,8 +147,7 @@ TopoProcedural:
 
 ```lmx
 TopoRow:
-    @: state
-    @: row
+    @: state row
     return: int
     count:
         throws: copy(@foldl\throws) copy(@partial\throws)
@@ -146,11 +158,11 @@ TopoVisit:
     return: int
     next:
         throws: copy(@foldl\throws) copy(@partial\throws) Stop ReceiverIndex
-        if: state\head = state\tail
+        if: state\int\head = state\int\tail
             throw: Stop()
-        int: vertex := state\queue[state\head]
-        state\head += 1
-        state\tail := \foldl(state\graph[vertex], (state\tail record), partial(@TopoRemove\run, (state)))
+        int: vertex := state\@\queue[state\int\head]
+        state\int\head += 1
+        state\int\tail := \foldl(state\@\graph[vertex], (state\int\tail record), partial(@TopoRemove\run, (state)))
         return: vertex
 
 TopoFunctional:
@@ -158,8 +170,8 @@ TopoFunctional:
     return: int
     run:
         throws: copy(@map\throws) copy(@range\throws) copy(@collect\throws) copy(@partial\throws)
-        map(state\graph, partial(@TopoRow\count, (state)))
-        map(range(0 state\n), partial(@TopoEnqueue\run, (state)))
+        map(state\@\graph, partial(@TopoRow\count, (state)))
+        map(range(0 state\int\n), partial(@TopoEnqueue\run, (state)))
         collect(partial(@TopoVisit\next, (state)))
         return: 0
 ```
@@ -227,9 +239,9 @@ All fixed cases for this task from [cases.json](tests/cases.json) are shown belo
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 1576 | 88 |
-| LMX — functional | 1826 | 89 |
+| LMX — procedural | 791 | 49 |
+| LMX — functional | 1868 | 87 |
 | Python | <span style="color:#176233"><u>333</u></span> | 15 |
 | Java | 423 | 18 |
 
-Each size includes the shared code, the code specific to that version and all failure declarations. [Counting rules](../COMPARISON_METHODOLOGY.en.md).
+Each size includes all source fragments used by that version, including its error declarations.

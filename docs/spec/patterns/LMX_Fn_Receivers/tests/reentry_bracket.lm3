@@ -5,20 +5,21 @@
 # A case returns observations, not a PASS verdict for an unexecuted runtime.
 
 FxReentryBracketJournal:
-    int: demands := 0
-    int: acquires := 0
-    int: releases := 0
-    int: actions := 0
-    int: releaseTrace := 0
-    int: outerAcquires := 0
-    int: innerAcquires := 0
-    int: outerReleases := 0
-    int: innerReleases := 0
-    int: outerActions := 0
-    int: innerActions := 0
-    int: outerResource := 0
-    int: innerResource := 0
-    int: innerResult := 0
+    int:
+        demands := 0
+        acquires := 0
+        releases := 0
+        actions := 0
+        releaseTrace := 0
+        outerAcquires := 0
+        innerAcquires := 0
+        outerReleases := 0
+        innerReleases := 0
+        outerActions := 0
+        innerActions := 0
+        outerResource := 0
+        innerResource := 0
+        innerResult := 0
     @: failure := 0
 
 FxReentryBracketReset:
@@ -88,8 +89,7 @@ FxReentryControlProducer:
 # Its producer receives the original journal explicitly, so copying lexical
 # owners does not redirect the observed counter to a copied graph field.
 FxReentryDeferredControls:
-    @: probe
-    @: release := FxReentryControlProducer\fail(probe)
+    @: probe release := FxReentryControlProducer\fail(probe)
 
 FxReentryDeferredAround: merge(@FxAround @FxReentryDeferredControls)
 
@@ -101,8 +101,7 @@ FxReentryInnerAcquire:
         return: 20
 
 FxReentryInnerAction:
-    int: resource
-    int: bias
+    int: resource bias
     return: int
     run:
         FxReentryBracketJournal\int\actions += 1
@@ -130,8 +129,7 @@ FxReentryOuterAcquire:
         return: 10
 
 FxReentryOuterAction:
-    int: resource
-    int: bias
+    int: resource bias
     return: int
     run:
         FxReentryBracketJournal\int\actions += 1

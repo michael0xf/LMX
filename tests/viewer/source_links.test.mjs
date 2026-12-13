@@ -129,7 +129,7 @@ test("C header templates, C++ filename aliases and ordinary LMX files are suppor
 
 test("indexed text tables, receipts, build helpers and vendor notices keep the common source route", () => {
   const names = ["index.tsv", "run-default.log", "FILES.sha256", "sources.list", "revision.patch",
-    "config.guess", "config.sub", "configure", "compile", "missing", "DISCLAIMER", "WARNING",
+    "cabal.project", "lmx-examples.cabal", "READ.ME", "config.guess", "config.sub", "configure", "compile", "missing", "DISCLAIMER", "WARNING",
     "LICENCE", "PATENTS", "Copyright", "COPYRIGHT", "NOTICES", "LICENSE-APACHE-2.0",
     "LIBHYDROGEN_LICENSE", "STROBE_LICENSE", "TCL_LICENSE_TERMS", "BSD-3-Clause", "BSD-LICENSE",
     "THIRD_PARTY_NOTICES", "BZIP2_LICENSE", "stb_image_resize_LICENSE", "stb_sprintf_LICENSE"];
@@ -144,7 +144,7 @@ test("indexed text tables, receipts, build helpers and vendor notices keep the c
 });
 
 test("extra text names do not admit arbitrary binaries or unsafe paths", () => {
-  for (const path of ["image.png", "archive.zip", "library.so", "program.exe", "unknown-binary",
+  for (const path of ["image.png", "archive.zip", "library.so", "program.exe", "unknown-binary", "unrelated.project", "unrelated.me",
     "../config.guess", "published/../configure", "published/%2e%2e/index.tsv", "published\\COPYRIGHT"])
     assert.equal(isRepositoryTextPath(path), false, path);
 });

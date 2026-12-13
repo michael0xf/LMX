@@ -24,8 +24,7 @@ ProducerMessage:
                 consumer\finish()
 
 ConsumerMessage:
-    int: value
-    int: total := 0
+    int: value total := 0
     @: sink
     accept:
         node\int\total += value
@@ -79,7 +78,7 @@ LMX и Erlang выражают consumer владельцем состояния;
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 225 | 17 |
+| LMX | 231 | 16 |
 | Go | 154 | 7 |
 | Erlang | 276 | 11 |
 

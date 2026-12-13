@@ -5,13 +5,14 @@ include: "../bindings/extensions/mpack.lm2"
 MpackRecord:
     return: int
     run:
-        []char: nameKey "name\0"
-        []char: personName "Ada\0"
-        []char: retriesKey "retries\0"
+        []char:
+            nameKey := "name\0"
+            personName := "Ada\0"
+            retriesKey := "retries\0"
         document\binary\mpack\mpack_writer_t: writer
         document\binary\mpack\mpack_tree_t: tree
-        @char: data 0
-        size_t: bytes 0
+        @char: data := 0
+        size_t: bytes := 0
         document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
         document\binary\mpack_start_map(@writer, 2)
         document\binary\mpack_write_cstr(@writer, @nameKey[0])
@@ -24,8 +25,9 @@ MpackRecord:
         document\binary\mpack_tree_init_data(@tree, data, bytes)
         document\binary\mpack_tree_parse(@tree)
         Standard\assert(document\binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
-        document\binary\mpack\mpack_node_t: root document\binary\mpack_tree_root(@tree)
-        document\binary\mpack\mpack_node_t: name document\binary\mpack_node_map_cstr(root, @nameKey[0])
+        document\binary\mpack\mpack_node_t:
+            root := document\binary\mpack_tree_root(@tree)
+            name := document\binary\mpack_node_map_cstr(root, @nameKey[0])
         Standard\assert(document\binary\mpack_node_strlen(name) = 3)
         Standard\assert(Standard\memcmp(document\binary\mpack_node_str(name), "Ada", 3) = 0)
         Standard\assert(document\binary\mpack_node_u32(document\binary\mpack_node_map_cstr(root, @retriesKey[0])) = 4)

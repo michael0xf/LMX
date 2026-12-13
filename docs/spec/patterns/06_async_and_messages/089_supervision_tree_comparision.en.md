@@ -14,11 +14,8 @@ Budget policies differ: LMX/Go allow one restart over the lifetime of the exampl
 
 ```lmx
 SupervisorMessage:
-    int: failed
-    int: restarts := 0
-    @: template
-    @: lifecycle
-    @: child := 0
+    int: failed restarts := 0
+    @: template lifecycle child := 0
     stopped:
         if: failed = 0
             return
@@ -77,7 +74,7 @@ LMX uses the standard direct-parent relationship; the restart strategy remains a
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 205 | 14 |
+| LMX | 211 | 11 |
 | Go | 181 | 10 |
 | Erlang | 269 | 6 |
 

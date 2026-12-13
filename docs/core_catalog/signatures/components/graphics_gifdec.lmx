@@ -4,20 +4,13 @@
 C99SignatureData_graphics_gifdec:
     d_12a619feb5192f70ffae:
         @BridgeAbi\Pointer: arg_gif
-        @BridgeAbi\NativeArray: arg_id
-        @BridgeAbi\NativeArray: arg_auth
+        @BridgeAbi\NativeArray: arg_id arg_auth
     d_43ee8bb717645233a5f9:
         @BridgeAbi\Pointer: arg_gif
     d_5aa8ee40bd3f16f732b6:
         @BridgeAbi\Pointer: arg_gif
-        u16: arg_tx
-        u16: arg_ty
-        u16: arg_tw
-        u16: arg_th
-        u8: arg_cw
-        u8: arg_ch
-        u8: arg_fg
-        u8: arg_bg
+        u16: arg_tx arg_ty arg_tw arg_th
+        u8: arg_cw arg_ch arg_fg arg_bg
 
 C99Signatures_graphics_gifdec:
     Facades:

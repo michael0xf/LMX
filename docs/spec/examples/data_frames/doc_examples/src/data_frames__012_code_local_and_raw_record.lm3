@@ -1,7 +1,7 @@
 CodeGraph:
     return: int
     readSource:
-        return: CodeGraph\run\int\local
+        return: CodeGraph\run\[0]int\local
     run:
         int: local := 5
         local := 9

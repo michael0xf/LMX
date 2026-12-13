@@ -1,45 +1,51 @@
 C99Help_network_extra_libevent:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "network_extra:libevent"
-    []char: revision "2026-12-06"
-    []char: adapterFile "net.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/network_extra_libevent.lmx"
-    []char: methodGuide "help/network_extra_libevent.md#method-capi_72cf4e02aeee7df6"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "network_extra:libevent"
+        revision := "2026-12-06"
+        adapterFile := "net.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/network_extra_libevent.lmx"
+        methodGuide := "help/network_extra_libevent.md#method-capi_72cf4e02aeee7df6"
     Brief:
-        []char: title "libevent: buffered bytes"
-        []char: summary "Portable event dispatch and buffered I/O. An evbuffer owns queued bytes independently of a socket."
-        []char: operation "Count three bytes queued in an evbuffer without opening a network connection."
-        []char: nativeSymbol "evbuffer_get_length"
-        []char: cDeclaration "EVENT2_EXPORT_SYMBOL size_t evbuffer_get_length ( const struct evbuffer * buf )"
-        []char: nativeResult "size_t"
-        []char: resultModel "size_t"
-        []char: adapterResult "size_t"
-        []char: version "2.1.13-stable"
-        []char: license "BSD-3-Clause and retained per-file ISC/BSD notices"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "libevent: buffered bytes"
+            summary := "Portable event dispatch and buffered I/O. An evbuffer owns queued bytes independently of a socket."
+            operation := "Count three bytes queued in an evbuffer without opening a network connection."
+            nativeSymbol := "evbuffer_get_length"
+            cDeclaration := "EVENT2_EXPORT_SYMBOL size_t evbuffer_get_length ( const struct evbuffer * buf )"
+            nativeResult := "size_t"
+            resultModel := "size_t"
+            adapterResult := "size_t"
+            version := "2.1.13-stable"
+            license := "BSD-3-Clause and retained per-file ISC/BSD notices"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "libevent — байты в буфере"
-            []char: summary "Переносимая обработка событий и буферный ввод-вывод. evbuffer владеет очередью байтов независимо от сокета."
-            []char: operation "Подсчёт трёх байтов в evbuffer без сетевого соединения."
+            []char:
+                title := "libevent — байты в буфере"
+                summary := "Переносимая обработка событий и буферный ввод-вывод. evbuffer владеет очередью байтов независимо от сокета."
+                operation := "Подсчёт трёх байтов в evbuffer без сетевого соединения."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-        []char: condition00 "The fixture checks allocation and evbuffer_add before calling the accessor; no event loop is running on this buffer."
-        []char: condition01 "The fixture owns the evbuffer and releases it with evbuffer_free after the accessor returns; the call borrows it."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+            condition00 := "The fixture checks allocation and evbuffer_add before calling the accessor; no event loop is running on this buffer."
+            condition01 := "The fixture owns the evbuffer and releases it with evbuffer_free after the accessor returns; the call borrows it."
     ---
     Fixture:
-        []char: entry "capi_72cf4e02aeee7df6"
-        []char: adapter "net\\event\\evbuffer_get_length"
-        []char: call "net\\event\\evbuffer_get_length"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_72cf4e02aeee7df6"
+            adapter := "net\\event\\evbuffer_get_length"
+            call := "net\\event\\evbuffer_get_length"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "buf"
-            []char: meaning "A live evbuffer created by evbuffer_new, then populated by a successful evbuffer_add with the three bytes LMX."
+            []char:
+                name := "buf"
+                meaning := "A live evbuffer created by evbuffer_new, then populated by a successful evbuffer_add with the three bytes LMX."
     ---
     Examples:
         usage:
@@ -49,47 +55,53 @@ C99Help_network_extra_libevent:
                 return: net\event\evbuffer_get_length(buf)
     ---
     Tests:
-        []char: file "network_extra_libevent.help.lm2"
-        []char: entry "C99Help_network_extra_libevent\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_network_extra_libevent\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "Count three bytes queued in an evbuffer without opening a network connection."
+        []char:
+            file := "network_extra_libevent.help.lm2"
+            entry := "C99Help_network_extra_libevent\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_network_extra_libevent\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "Count three bytes queued in an evbuffer without opening a network connection."
         behavior:
             const: @net\event\libevent\struct_evbuffer: buf
             return: int
             check:
-                const: @net\event\libevent\struct_evbuffer: input00_00 buf
-                size_t: actual00 C99Help_network_extra_libevent\Examples\usage\run(input00_00)
+                const: @net\event\libevent\struct_evbuffer: input00_00 := buf
+                size_t: actual00 := C99Help_network_extra_libevent\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h"
-            int: line 234
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Pinned declaration for evbuffer_get_length."
-            []char: sha256 "ca0e01cd9996615a5a1f755e23371941703be4fb4439b25f8408184a06b08e4f"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h"
+            int: line := 234
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "Pinned declaration for evbuffer_get_length."
+                sha256 := "ca0e01cd9996615a5a1f755e23371941703be4fb4439b25f8408184a06b08e4f"
         local001:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/libevent/buffer.c"
-            int: line 607
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "The accessor returns buffer->total_len under the buffer lock."
-            []char: sha256 "cd14a8cd659db4146ffe548ef5d63dd5d809eff9d98db015faf908bf1b9f8ba5"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/libevent/buffer.c"
+            int: line := 607
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "The accessor returns buffer->total_len under the buffer lock."
+                sha256 := "cd14a8cd659db4146ffe548ef5d63dd5d809eff9d98db015faf908bf1b9f8ba5"
         upstream000:
-            []char: url "https://libevent.org/"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://libevent.org/"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char: url "https://github.com/libevent/libevent/releases/download/release-2.1.13-stable/libevent-2.1.13-stable.tar.gz"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/libevent/libevent/releases/download/release-2.1.13-stable/libevent-2.1.13-stable.tar.gz"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/libevent/buffer.c"
-            int: line 607
-            []char: kind "c_source"
-            []char: symbol "evbuffer_get_length"
-            []char: sha256 "cd14a8cd659db4146ffe548ef5d63dd5d809eff9d98db015faf908bf1b9f8ba5"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-607"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-607"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/libevent/buffer.c"
+            int: line := 607
+            []char:
+                kind := "c_source"
+                symbol := "evbuffer_get_length"
+                sha256 := "cd14a8cd659db4146ffe548ef5d63dd5d809eff9d98db015faf908bf1b9f8ba5"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-607"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-607"

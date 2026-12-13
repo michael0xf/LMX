@@ -1,6 +1,5 @@
 CounterMessage:
-    int: delta
-    int: total := 0
+    int: delta total := 0
     return: int
     add:
         node\int\total += delta

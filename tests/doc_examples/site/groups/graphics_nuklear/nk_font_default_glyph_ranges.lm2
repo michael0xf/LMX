@@ -1,2 +1,2 @@
-const: @ui\nuklear\nk_rune: address ui\nuklear\nk_font_default_glyph_ranges()
-int: hasAddress address != 0
+const: @ui\nuklear\nk_rune: address := ui\nuklear\nk_font_default_glyph_ranges()
+int: hasAddress := address != 0

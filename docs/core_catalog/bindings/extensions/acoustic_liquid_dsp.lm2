@@ -8,4 +8,4 @@ LiquidDspNative:
             return: c.LIQUID_OK
     ---
     OkayCallSignature :: OkayCall
-    @OkayCallSignature: okay OkayCall\run
+    @OkayCallSignature: okay := OkayCall\run

@@ -680,8 +680,8 @@ DATA-родителя. `NewContainer: ExistingCode` сохраняет ссыл�
 вычисляемым типом сохраняются.
 
 ```lmx
-SumSignature :: (int: a; int: b; return: int)
-SameSignature :: (int: first := 7; int: second := defaultValue(); return: int)
+SumSignature :: (int: a b; return: int)
+SameSignature :: (int: first := 7, second := defaultValue(); return: int)
 f :: (int -> (int int))
 ```
 

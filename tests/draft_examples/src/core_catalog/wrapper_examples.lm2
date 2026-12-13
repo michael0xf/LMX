@@ -14,14 +14,14 @@ mathExample:
             L2:
                 return: c.sqrt(value)
     ---
-    @: sqrt @sqrtContext\sqrt
+    @: sqrt := @sqrtContext\sqrt
 
 # Ordinary L3 caller; the catch is in the caller's block and is not a
 # silently manufactured Result envelope. This declaration alone executes nothing.
 SqrtExampleClient:
     return: double
     run:
-        return: mathExample\sqrt(9.0)
+        return: mathExample\@\sqrt(9.0)
         catch:
             NumericDomain:
                 return: -1.0

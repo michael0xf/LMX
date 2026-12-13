@@ -136,8 +136,10 @@ class UserOperand:
         return object
 
     def invoke(self, common, left, right, namespace, evaluate, *, depth=expr.ABSENT):
-        if left is expr.ABSENT or depth is not expr.ABSENT:
-            raise ValueError("these whole-object methods require left and omit depth")
+        # Binding.required has already checked both occurrences before the
+        # projection to method inputs. Only depth still uses the ABSENT marker.
+        if depth is not expr.ABSENT:
+            raise ValueError("these whole-object methods do not accept depth")
         # ONE selected right group is consumed by this domain adapter. The
         # grouper did not collect a right tail or execute these inputs.
         group = expr.prepared_value(right)

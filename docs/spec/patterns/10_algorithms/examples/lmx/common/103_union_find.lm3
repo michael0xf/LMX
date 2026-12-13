@@ -1,18 +1,18 @@
 DsuState:
     int: n := 0
-    @: pairs := 0
-    @: parent := 0
-    @: size := 0
-    @: labels := 0
+    @:
+        pairs := 0
+        parent := 0
+        size := 0
+        labels := 0
 
 UnionFind:
     int: n
-    @: pairs
-    @: traverse
+    @: pairs traverse
     return: @
     run:
         throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) copy(@FxApply\apply\throws)
-        @: state := (int: n := 0; @: pairs := 0; @: parent := 0; @: size := 0; @: labels := 0)
+        @: state := (merge(@DsuState, ()))
         state\int\n := n
         state\@\pairs := pairs
         state\@\parent := FxSeqAllocate\make([]int, n)
@@ -48,8 +48,7 @@ DsuJoin:
     return: int
     run:
         throws: copy(@DsuRoot\run\throws)
-        int: a := DsuRoot\run(state, pair[0])
-        int: b := DsuRoot\run(state, pair[1])
+        int: a := DsuRoot\run(state, pair[0]), b := DsuRoot\run(state, pair[1])
         if: a = b
             return: count
         if: state\@\size[a] < state\@\size[b]

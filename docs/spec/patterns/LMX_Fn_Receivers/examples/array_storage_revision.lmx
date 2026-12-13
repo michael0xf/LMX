@@ -4,8 +4,7 @@
 FxArrayRevisionAssignment:
     return: int
     run:
-        [3]int: target := [1 2 3]
-        [3]int: source := [7 8 9]
+        [3]int: target := [1 2 3], source := [7 8 9]
         @[]int: descriptor := @target
         target := source
         return: @target = descriptor && target[0] = 7 && target[1] = 8 && target[2] = 9
@@ -13,8 +12,7 @@ FxArrayRevisionAssignment:
 FxArrayRevisionPointer:
     return: int
     run:
-        [3]int: target := [1 2 3]
-        [3]int: source := [7 8 9]
+        [3]int: target := [1 2 3], source := [7 8 9]
         [2]int: other := [4 5]
         @[]int: pointer := @target
         # Array RHS writes into target; the pointer retains its address.
@@ -53,8 +51,7 @@ FxArrayRevisionFixedReplaceRange:
 # The harness supplies target=[1 2 3] with fixed TYPE [3]int, and replacement=[9].
 # Observe target from the owning harness after the ordinary failure.
 FxArrayRevisionFixedSizeChange:
-    @[]int: target
-    @[]int: replacement
+    @[]int: target replacement
     run:
         throws: copy(@FxThrows\mutation)
         FxSeqReplaceRange\replaceRange(target 1 1 replacement)
@@ -62,8 +59,7 @@ FxArrayRevisionFixedSizeChange:
 # The harness supplies fixed target=[1 2 3] and source=[8 9].
 # Shape/length admission fails before the first element write.
 FxArrayRevisionLengthMismatch:
-    @[]int: target
-    @[]int: source
+    @[]int: target source
     run:
         target := \source
 

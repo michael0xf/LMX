@@ -5,7 +5,7 @@ include: "../bindings/extensions/xlsxio_expat.lm2"
 ExpatEvents:
     return: int
     run:
-        document\markup\expat\XML_Parser: parser document\markup\XML_ParserCreate(0)
+        document\markup\expat\XML_Parser: parser := document\markup\XML_ParserCreate(0)
         ExpatNative\Events: events
         Standard\memset(@events, 0, sizeof(events))
         Standard\assert(parser != 0)

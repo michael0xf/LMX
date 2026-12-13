@@ -3,19 +3,15 @@
 
 C99SignatureData_xlsxio_xlsxio:
     d_0f27cfab65bb3493dcdc:
-        size_t: arg_row
-        size_t: arg_col
-        @BridgeAbi\Pointer: arg_value
-        @BridgeAbi\Pointer: arg_callbackdata
+        size_t: arg_row arg_col
+        @BridgeAbi\Pointer: arg_value arg_callbackdata
         return: int
     d_eba128e7cfab70d2a300:
-        size_t: arg_row
-        size_t: arg_maxcol
+        size_t: arg_row arg_maxcol
         @BridgeAbi\Pointer: arg_callbackdata
         return: int
     d_fc2e078eb4f89fba5682:
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_callbackdata
+        @BridgeAbi\Pointer: arg_name arg_callbackdata
         return: int
 
 C99Signatures_xlsxio_xlsxio:

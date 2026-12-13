@@ -30,14 +30,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "WriteMessage:\n    int: balance := 0\n    int: amount\n    @: transport\n    add:\n        throws: Amount\n        if: amount < 0\n            throw: Amount()\n        node\\int\\balance += amount\n        node\\@\\transport\\publish(node\\int\\balance)\n\nReadMessage:\n    int: visible := 0\n    int: snapshot\n    return: int\n    apply:\n        node\\int\\visible := snapshot\n        return: query()\n    query:\n        return: node\\int\\visible\n",
+          "code": "WriteMessage:\n    int:\n        balance := 0\n        amount\n    @: transport\n    add:\n        throws: Amount\n        if: amount < 0\n            throw: Amount()\n        node\\int\\balance += amount\n        node\\@\\transport\\publish(node\\int\\balance)\n\nReadMessage:\n    int:\n        visible := 0\n        snapshot\n    return: int\n    apply:\n        node\\int\\visible := snapshot\n        return: query()\n    query:\n        return: node\\int\\visible\n",
           "notes_ru": "WriteMessage и ReadMessage — шаблоны двух отдельных исполняемых Message. transport.publish(snapshot) — явный адаптер к post/Message, с единственным получателем проекции. Он может использовать HTTP §32 с application/lmx и корреляцией; это не отсутствующая в LMX возможность.",
           "notes_en": "The two templates are launched as separate executing Messages. transport.publish is an explicit post/Message adapter to the projection. It can use the existing HTTP application/lmx profile and correlation.",
           "metrics": {
-            "characters": 279,
-            "nonblank_lines": 19,
-            "utf8_bytes": 424,
-            "sha256": "2f0203915e8cfb7305e42a3037b0575814f49ed824abcf953c989c5d99f3b4b9"
+            "characters": 271,
+            "nonblank_lines": 21,
+            "utf8_bytes": 438,
+            "sha256": "de021d561b329751de5705e80afb794e103d3cc91c8f929b0517dd1f1c505428"
           }
         },
         {
@@ -98,14 +98,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "EventMessage:\n    @: store\n    int: expected\n    int: delta\n    return: int\n    balance:\n        @: events := node\\@\\store\\read()\n        int: result := 0\n        int: i := 0\n        while: i < length(events)\n            result += events[i]\n            i += 1\n        return: result\n    append:\n        throws: Conflict\n        if: !node\\@\\store\\append(expected delta)\n            throw: Conflict()\n        return: balance()\n",
+          "code": "EventMessage:\n    @: store\n    int: expected delta\n    return: int\n    balance:\n        @: events := node\\@\\store\\read()\n        int: result := 0, i := 0\n        while: i < length(events)\n            result += events[i]\n            i += 1\n        return: result\n    append:\n        throws: Conflict\n        if: !node\\@\\store\\append(expected delta)\n            throw: Conflict()\n        return: balance()\n",
           "notes_ru": "EventMessage владеет обработкой команд. store.read() возвращает упорядоченный массив int; append(expected,delta) атомарно проверяет версию и надёжно добавляет событие. Это явный event-store порт, не свойство арены.",
           "notes_en": "EventMessage owns command handling. store.read returns ordered int deltas; append atomically checks version and durably appends. This explicit event-store contract is not an arena property.",
           "metrics": {
-            "characters": 257,
-            "nonblank_lines": 18,
-            "utf8_bytes": 425,
-            "sha256": "0d53a42886f5705b03b590848bc6b71e5387ea46669d9a2fc53499bb3a0d096f"
+            "characters": 250,
+            "nonblank_lines": 16,
+            "utf8_bytes": 404,
+            "sha256": "069fd9d51de9f0ca8285e4c011bf3e305b1961c1145071ac388abe6ae99d12a8"
           }
         },
         {
@@ -162,14 +162,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "SagaMessage:\n    int: phase := 0\n    int: kind\n    int: ok\n    @: transport\n    handle:\n        int: action := 0\n        if: kind = 0 && node\\int\\phase = 0\n            action := 1\n        if: kind = 1 && node\\int\\phase = 1\n            if: ok\n                action := 2\n            else:\n                action := 4\n        ---\n        if: kind = 2 && node\\int\\phase = 2\n            if: ok\n                action := 5\n            else:\n                action := 3\n        ---\n        if: kind = 3 && node\\int\\phase = 3 && ok\n            action := 4\n        if: action != 0\n            node\\int\\phase := action\n            node\\@\\transport\\publish(action)\n",
+          "code": "SagaMessage:\n    int:\n        phase := 0\n        kind\n        ok\n    @: transport\n    handle:\n        int: action := 0\n        if: kind = 0 && node\\int\\phase = 0\n            action := 1\n        if: kind = 1 && node\\int\\phase = 1\n            if: ok\n                action := 2\n            else:\n                action := 4\n        ---\n        if: kind = 2 && node\\int\\phase = 2\n            if: ok\n                action := 5\n            else:\n                action := 3\n        ---\n        if: kind = 3 && node\\int\\phase = 3 && ok\n            action := 4\n        if: action != 0\n            node\\int\\phase := action\n            node\\@\\transport\\publish(action)\n",
           "notes_ru": "SagaMessage — отдельный владелец. kind=0 start,1 reserved,2 charged,3 released; ok=0/1. transport.publish(action) посылает обычный Message с saga-id и командой участнику. Номера действий описаны в общей фикстуре: 1 reserve,2 charge,3 release,4 failed,5 done.",
           "notes_en": "SagaMessage is one owner. kind 0/1/2/3 means start/reserved/charged/released; ok is 0/1. The explicit transport port sends a Message containing saga-id and action: 1 reserve,2 charge,3 release,4 failed,5 done.",
           "metrics": {
-            "characters": 327,
-            "nonblank_lines": 26,
-            "utf8_bytes": 655,
-            "sha256": "7f56cb4701a01bcd3917f53b3c1ff7046027b19616dfaf3b23d360cf0a71567f"
+            "characters": 319,
+            "nonblank_lines": 27,
+            "utf8_bytes": 661,
+            "sha256": "30f6e64a45e9c626101a095619bfbc9d90e33265d629ab148422d44c7ed05670"
           }
         },
         {
@@ -230,14 +230,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "OutboxMessage:\n    @: db\n    int: accountId\n    int: cents\n    int: eventId\n    write:\n        db\\updateAccount(accountId cents)\n        db\\insertOutbox(eventId accountId cents)\n    execute:\n        throws: copy(@partial\\throws)\n        db\\atomic(body := partial(@write, (db; accountId; cents; eventId)))\n\nRelayMessage:\n    @: db\n    @: transport\n    relay:\n        @: batch := node\\@\\db\\pending()\n        int: i := 0\n        while: i < length(batch)\n            @: event := batch[i]\n            node\\@\\transport\\publish(event := event)\n            node\\@\\db\\markSent(event\\id)\n            i += 1\n",
+          "code": "OutboxMessage:\n    @: db\n    int: accountId cents eventId\n    write:\n        db\\updateAccount(accountId cents)\n        db\\insertOutbox(eventId accountId cents)\n    execute:\n        db\\atomic(@write)\n\nRelayMessage:\n    @: db transport\n    relay:\n        @: batch := node\\@\\db\\pending()\n        int: i := 0\n        while: i < length(batch)\n            @: event := batch[i]\n            node\\@\\transport\\publish(event := event)\n            node\\@\\db\\markSent(event\\int\\id)\n            i += 1\n",
           "notes_ru": "OutboxMessage и RelayMessage — отдельные владельцы. db.atomic(write) синхронно вызывает write; бизнес-строка и outbox находятся в одной транзакционной БД. transport.publish — адаптер к Message/post либо HTTP-профилю; его успешный возврат означает оговорённое подтверждение брокера, а не исполнение потребителем. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.",
           "notes_en": "OutboxMessage and RelayMessage are separate owners. db.atomic invokes write synchronously; both rows share a transaction. The transport port uses Message/post or HTTP; successful publish means the chosen broker acknowledgement, not consumer execution. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.",
           "metrics": {
-            "characters": 402,
-            "nonblank_lines": 22,
-            "utf8_bytes": 597,
-            "sha256": "5b8cd03a4efe4344b7fa8f40b81061ab265e6c5d280a6646f3662a254e93097a"
+            "characters": 324,
+            "nonblank_lines": 18,
+            "utf8_bytes": 488,
+            "sha256": "557c2810efcd3bde55d4195f66cdf50181c39d63fb9919568bf70dc4139aa1bb"
           }
         },
         {
@@ -296,14 +296,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "ProjectionMessage:\n    int: total := 0\n    int: last := 0\n    int: seq\n    int: delta\n    return: int\n    apply:\n        throws: Gap\n        if: seq <= node\\int\\last\n            return: query()\n        if: seq != node\\int\\last + 1\n            throw: Gap()\n        node\\int\\total += delta\n        node\\int\\last := seq\n        return: query()\n    query:\n        return: node\\int\\total\n",
+          "code": "ProjectionMessage:\n    int:\n        total := 0\n        last := 0\n        seq\n        delta\n    return: int\n    apply:\n        throws: Gap\n        if: seq <= node\\int\\last\n            return: query()\n        if: seq != node\\int\\last + 1\n            throw: Gap()\n        node\\int\\total += delta\n        node\\int\\last := seq\n        return: query()\n    query:\n        return: node\\int\\total\n",
           "notes_ru": "Один Message владеет total/last. Параметры seq/delta приходят по Message или HTTP intake, apply изменяет только собственный граф. Возврат query не сканирует исходный журнал.",
           "notes_en": "One Message owns total/last. Events arrive through Message or HTTP intake. apply changes its own graph; query does not rescan the event log.",
           "metrics": {
-            "characters": 232,
-            "nonblank_lines": 17,
-            "utf8_bytes": 383,
-            "sha256": "99d50d4d9b92f0c43d2ab1f79036df0b94f72ba40d5170fa4057be4cb21dd6cc"
+            "characters": 220,
+            "nonblank_lines": 18,
+            "utf8_bytes": 388,
+            "sha256": "c126062a9eb8bd1b4b2dd549ddd836acb4adbc2f84a7fbc7c958d5302316fbd9"
           }
         },
         {
@@ -430,14 +430,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "CandidateMessage:\n    @: coordinator\n    @: resource\n    int: id\n    return: int\n    attempt:\n        int: token := coordinator\\acquire(id)\n        if: token = 0\n            return: 0\n        int: result := resource\\writeIfCurrent(token id)\n        coordinator\\release(id token)\n        return: result\n",
+          "code": "CandidateMessage:\n    @: coordinator resource\n    int: id\n    return: int\n    attempt:\n        int: token := coordinator\\acquire(id)\n        if: token = 0\n            return: 0\n        int: result := resource\\writeIfCurrent(token id)\n        coordinator\\release(id token)\n        return: result\n",
           "notes_ru": "CandidateMessage — участник. coordinator.acquire(id) и resource.writeIfCurrent(token,id) — явные порты распределённой координации. Сервис атомарно проверяет актуальное владение и fencing при записи; один локальный Message или HTTP timeout не доказывает остановку прежнего лидера.",
           "notes_en": "CandidateMessage is one participant. Coordinator and protected-resource operations are explicit distributed ports. The resource atomically validates current ownership and fencing; a local Message or HTTP timeout cannot establish that an old leader stopped.",
           "metrics": {
-            "characters": 201,
-            "nonblank_lines": 12,
-            "utf8_bytes": 302,
-            "sha256": "9fe68372d5ea4d30276919f9ea21c234b29ed9658281788102fa5803b9c7e162"
+            "characters": 199,
+            "nonblank_lines": 11,
+            "utf8_bytes": 295,
+            "sha256": "fe13e5bdb9c61307f19f4a964c3bcb884355892d514c0aa10fe188693f671047"
           }
         },
         {
@@ -493,8 +493,8 @@
       "scenario_en": "Store 10000 ASCII characters and publish only ticket(key,length). The receiver uses its authorized store port to fetch and validate length.",
       "expected_ru": "Через очередь/HTTP идёт маленький DTO из двух чисел; обработчик получает исходный payload длиной 10000. Несовпадение длины выдаёт Payload.",
       "expected_en": "The queue/HTTP carries two integers; the consumer obtains the original 10000-character payload. A length mismatch raises Payload.",
-      "lmx_notes_ru": "`SenderMessage` и `ConsumerMessage` владеют разными данными. `blobs\\put` сохраняет большой объект и возвращает переносимый ключ, по которому `blobs\\get` затем читает его. В сообщение входит только квитанция `ticket` с ключом и длиной.\n\nОтправитель сначала записывает готовые `key` и `size` в квитанцию, затем публикует её. Поэтому получатель получает сами значения; ему не нужны локальные переменные завершившегося отправителя. `receivePayload` проверяет длину прочитанного объекта и передаёт его в `consume`.",
-      "lmx_notes_en": "`SenderMessage` and `ConsumerMessage` own separate data. `blobs\\put` stores the large object and returns a portable key; `blobs\\get` later reads it by that key. Only the ticket containing the key and length travels in the message.\n\nThe sender writes the ready `key` and `size` values into the ticket before publishing it. The receiver therefore needs no locals from the sender's completed call. `receivePayload` checks the length of the retrieved object and passes it to `consume`.",
+      "lmx_notes_ru": "`SenderMessage` делает независимую глубокую копию `TicketData` через `merge`. В неё попадают только ключ сохранённого объекта и его размер. `ConsumerMessage` проверяет размер до передачи данных обработчику.",
+      "lmx_notes_en": "`SenderMessage` creates an independent deep copy of `TicketData` with `merge` and fills in the stored object’s key and size. `ConsumerMessage` checks the size before forwarding the payload.",
       "comparison_ru": "Во всех вариантах сначала завершается сохранение blob, затем публикуется ticket. Это согласуется с LMX HTTP-профилем, допускающим cursor/range для большого тела.",
       "comparison_en": "All versions persist the blob before publishing the ticket. LMX HTTP also supports cursor/range bodies for this role.",
       "limits_ru": "ASCII фиксирует одинаковую длину в char/UTF-16/байтах. Длина не заменяет digest. Доступ, retention, cleanup сирот, повторное чтение и expiry токена задаются хранилищем; ticket сам не выдаёт полномочия.",
@@ -502,14 +502,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "independent: TicketData:\n    int: key := 0\n    int: size := 0\n\nSenderMessage:\n    @: blobs\n    @: transport\n    []char: payload\n    send:\n        int: key := blobs\\put(payload)\n        @: ticket := (int: key := 0; int: size := 0)\n        ticket\\int\\key := key\n        ticket\\int\\size := length(payload)\n        transport\\publish(ticket := ticket)\n\nConsumerMessage:\n    @: blobs\n    @: consume\n    @: ticket\n    receivePayload:\n        throws: Payload\n        @: payload := blobs\\get(ticket\\int\\key)\n        if: length(payload) != ticket\\int\\size\n            throw: Payload()\n        consume(payload := payload)\n",
-          "notes_ru": "`SenderMessage` и `ConsumerMessage` владеют разными данными. `blobs\\put` сохраняет большой объект и возвращает переносимый ключ, по которому `blobs\\get` затем читает его. В сообщение входит только квитанция `ticket` с ключом и длиной.\n\nОтправитель сначала записывает готовые `key` и `size` в квитанцию, затем публикует её. Поэтому получатель получает сами значения; ему не нужны локальные переменные завершившегося отправителя. `receivePayload` проверяет длину прочитанного объекта и передаёт его в `consume`.",
-          "notes_en": "`SenderMessage` and `ConsumerMessage` own separate data. `blobs\\put` stores the large object and returns a portable key; `blobs\\get` later reads it by that key. Only the ticket containing the key and length travels in the message.\n\nThe sender writes the ready `key` and `size` values into the ticket before publishing it. The receiver therefore needs no locals from the sender's completed call. `receivePayload` checks the length of the retrieved object and passes it to `consume`.",
+          "code": "independent: TicketData:\n    int:\n        key := 0\n        size := 0\n\nSenderMessage:\n    @: blobs transport\n    []char: payload\n    send:\n        int: key := blobs\\put(payload)\n        @: ticket := (merge(@TicketData, ()))\n        ticket\\int\\key := key\n        ticket\\int\\size := length(payload)\n        transport\\publish(ticket := ticket)\n\nConsumerMessage:\n    @: blobs consume ticket\n    receivePayload:\n        throws: Payload\n        @: payload := blobs\\get(ticket\\int\\key)\n        if: length(payload) != ticket\\int\\size\n            throw: Payload()\n        consume(payload := payload)\n",
+          "notes_ru": "`SenderMessage` делает независимую глубокую копию `TicketData` через `merge`. В неё попадают только ключ сохранённого объекта и его размер. `ConsumerMessage` проверяет размер до передачи данных обработчику.",
+          "notes_en": "`SenderMessage` creates an independent deep copy of `TicketData` with `merge` and fills in the stored object’s key and size. `ConsumerMessage` checks the size before forwarding the payload.",
           "metrics": {
-            "characters": 420,
-            "nonblank_lines": 23,
-            "utf8_bytes": 611,
-            "sha256": "83ab6c934a4e8002d89841d77e186d76680a200d6483cdacf93772f218e3a361"
+            "characters": 409,
+            "nonblank_lines": 21,
+            "utf8_bytes": 590,
+            "sha256": "3dc4df4b5b169dc326024a2c13d2a8ed78b8b2e6d6a91c289bfbe236faf6b584"
           }
         },
         {
@@ -568,14 +568,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "InboxMessage:\n    @: db\n    @: broker\n    int: subscriber\n    int: eventId\n    int: delta\n    apply:\n        if: db\\tryInsert(subscriber eventId)\n            db\\addBalance(delta)\n    ---\n    receiveEvent:\n        throws: copy(@partial\\throws)\n        db\\atomic(body := partial(@apply, (db; broker; subscriber; eventId; delta)))\n        broker\\ack(eventId)\n",
+          "code": "InboxMessage:\n    @: db broker\n    int: subscriber eventId delta\n    apply:\n        if: db\\tryInsert(subscriber eventId)\n            db\\addBalance(delta)\n    ---\n    receiveEvent:\n        db\\atomic(@apply)\n        broker\\ack(eventId)\n",
           "notes_ru": "InboxMessage — единственный владелец обработчика, но дедупликация хранится в БД. tryInsert(subscriber,event) использует unique key и возвращает false при уже committed записи; изменение баланса и вставка входят в один db.atomic. ack — явный broker-порт после commit. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.",
           "notes_en": "InboxMessage owns the handler, while deduplication lives in the database. tryInsert uses a unique key and reports a committed duplicate; marker and balance update share db.atomic. Broker ACK happens after commit. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.",
           "metrics": {
-            "characters": 251,
-            "nonblank_lines": 14,
-            "utf8_bytes": 356,
-            "sha256": "986357e91d9ebeea0840ccaafd59d29a197fdd942cc606f4de936053268245d2"
+            "characters": 161,
+            "nonblank_lines": 10,
+            "utf8_bytes": 234,
+            "sha256": "8b586f90c62ac9050a7de435c29f0630bb1d1759b239075581c2191bd3be6ab3"
           }
         },
         {

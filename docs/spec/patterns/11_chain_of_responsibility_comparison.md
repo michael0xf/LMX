@@ -13,17 +13,12 @@
 ```lmx
 chain:
     int: value
-    @: first := @negative
-    @: second := @even
+    @: first := @negative, second := @even
     return: int
     negative:
-        if: value < 0
-            return: 1
-        return: 0
+        return: value < 0
     even:
-        if: value % 2 = 0
-            return: 2
-        return: 0
+        return: 2 * (value % 2 = 0)
     dispatch:
         int: result := first(value)
         if: result
@@ -284,14 +279,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 309 | 531 | 24 | 1.00× |
-| Python | 297 | 401 | 18 | 0.96× |
-| Java | 549 | 773 | 29 | 1.78× |
-| C++ | 361 | 484 | 23 | 1.17× |
-| C# | 461 | 688 | 29 | 1.49× |
-| TypeScript | 437 | 566 | 23 | 1.41× |
-| Go | 441 | 628 | 37 | 1.43× |
-| Rust | 434 | 597 | 29 | 1.40× |
+| LMX | 296 | 471 | 19 | 1.00× |
+| Python | 297 | 401 | 18 | 1.00× |
+| Java | 549 | 773 | 29 | 1.85× |
+| C++ | 361 | 484 | 23 | 1.22× |
+| C# | 461 | 688 | 29 | 1.56× |
+| TypeScript | 437 | 566 | 23 | 1.48× |
+| Go | 441 | 628 | 37 | 1.49× |
+| Rust | 434 | 597 | 29 | 1.47× |
 
 Общая таблица серии доступна в [Excel](LMX_Comparison_10-18.xlsx) и [PDF](LMX_Comparison_10-18.pdf).
 

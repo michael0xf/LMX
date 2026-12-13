@@ -58,7 +58,7 @@ These methods build and invoke other methods: bind arguments, compose computatio
 | `call\contract` | `contract(operation, pre, post)` | Add a precondition and postcondition to an existing signature. |
 | `call\fix` | `fix(operation)` | Bind self to the resulting method for recursive calls. |
 | `call\guard` | `guard(operation, accepts)` | Check a precondition over arguments before invoking the method. |
-| `call\identity` | `identity(typeToken)` | Build a T → T method that returns its supplied value. |
+| `call\identity` | `identity(T arg)` | Return `arg` with type `T`. For example, `identity(type(x) x)` returns `x`. |
 | `call\memoize` | `memoize(operation, sameKey)` | Cache successful results by argument snapshots and the selected equality. Defaults: `sameKey` — `0`. |
 | `call\overload` | `overload(candidates, accepts, contract)` | Select exactly one variant using explicit predicates and a shared external contract. |
 | `call\permute` | `permute(operation, permutation)` | Reorder method inputs together with their types and actual values. |
@@ -113,8 +113,7 @@ The actual parent of a method supplies its DATA. Even with a common header each 
 
 ```lmx
 SumData:
-    int: a
-    int: b
+    int: a b
     return: int
 
 SumSignature :: @SumData

@@ -15,26 +15,22 @@ One relay, an ordered pending batch, and a unique event-id. Parallel relays requ
 ```lmx
 OutboxMessage:
     @: db
-    int: accountId
-    int: cents
-    int: eventId
+    int: accountId cents eventId
     write:
         db\updateAccount(accountId cents)
         db\insertOutbox(eventId accountId cents)
     execute:
-        throws: copy(@partial\throws)
-        db\atomic(body := partial(@write, (db; accountId; cents; eventId)))
+        db\atomic(@write)
 
 RelayMessage:
-    @: db
-    @: transport
+    @: db transport
     relay:
         @: batch := node\@\db\pending()
         int: i := 0
         while: i < length(batch)
             @: event := batch[i]
             node\@\transport\publish(event := event)
-            node\@\db\markSent(event\id)
+            node\@\db\markSent(event\int\id)
             i += 1
 ```
 
@@ -108,7 +104,7 @@ Every version explicitly writes to the outbox before commit and calls markSent a
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 390 | 22 |
+| LMX | 324 | 18 |
 | Java | 563 | 21 |
 | Go | 588 | 23 |
 

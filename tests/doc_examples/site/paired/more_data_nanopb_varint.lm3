@@ -6,7 +6,7 @@ NanopbVarint:
     return: int
     run:
         [16]uint8_t: bytes
-        document\binary\nanopb\pb_ostream_t: output document\binary\pb_ostream_from_buffer(@bytes[0], 16)
+        document\binary\nanopb\pb_ostream_t: output := document\binary\pb_ostream_from_buffer(@bytes[0], 16)
         document\binary\nanopb\pb_istream_t: input
         document\binary\nanopb\pb_wire_type_t: wire
         uint32_t: field

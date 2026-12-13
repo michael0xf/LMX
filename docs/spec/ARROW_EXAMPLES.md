@@ -63,8 +63,8 @@ f :: `->`(int int int)
 Приоритет `::` равен `sys\priority(":=")`, приоритет `->` — `sys\priority("+")`. Поэтому внешний конструктор группируется справа от `::`. Явный вызов ресивера `->` сохраняет свой вызовный договор; ограничение одного right относится к операндной форме. Порядок TYPE не меняется.
 
 ```lmx
-Binary :: (int: a; int: b; return: int)
-AlsoBinary :: (int: first := 7; int: second := makeDefault(); return: int)
+Binary :: (int: a b; return: int)
+AlsoBinary :: (int: first := 7, second := makeDefault(); return: int)
 WithHelper :: (int: item := makeDefault(); Helper: int: extra := 3; return: int)
 ```
 
@@ -76,8 +76,7 @@ Binary и AlsoBinary совпадают по типовой сигнатуре. 
 Binary :: int -> (int int)
 
 Addition:
-    int: first
-    int: second
+    int: first second
     return: int
     apply:
         return: first + second

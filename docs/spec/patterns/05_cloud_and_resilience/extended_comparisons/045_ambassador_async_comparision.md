@@ -24,9 +24,7 @@ AmbassadorPolicy:
         return: \outcome\value = 503
 
 AmbassadorMessage:
-    @: catalogWorker
-    @: clock
-    @: sink
+    @: catalogWorker clock sink
     return: @
     catalog:
         throws: FxIndex

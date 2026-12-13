@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only merged catalogue audit: original patterns scope plus explicit docs/spec/ARROW_EXAMPLES.md.
+"""Read-only merged catalogue audit: patterns and comparision plus explicit docs/spec/ARROW_EXAMPLES.md.
 
 Run:
   python -B audit_merged_catalogue.py LMX_ROOT --output OUTSIDE_ROOT/catalogue_audit.json
@@ -91,7 +91,7 @@ def text_diff(expected: bytes, actual: bytes):
 
 def audit(root: Path):
     catalogue = root / "tests/doc_examples"
-    patterns = root / "docs/spec/patterns"
+    source_roots = (root / "docs/spec/patterns", root / "docs/spec/comparision")
     index_all = rows(catalogue / "index.tsv")
     metadata = [r for r in index_all if r["id"].startswith("#")]
     index = [r for r in index_all if not r["id"].startswith("#")]
@@ -140,7 +140,7 @@ def audit(root: Path):
 
     blocks = []
     related_labels = []
-    md_files = sorted(p for p in patterns.rglob("*") if p.is_file() and p.suffix.lower() == ".md")
+    md_files = sorted(p for folder in source_roots for p in folder.rglob("*") if p.is_file() and p.suffix.lower() == ".md")
     extra = root / "docs/spec/ARROW_EXAMPLES.md"
     if extra.is_file():
         md_files.append(extra)
@@ -161,9 +161,9 @@ def audit(root: Path):
     outside_scope = []
     for path in all_code_files:
         rel = path.relative_to(root)
-        if not path.is_relative_to(patterns):
+        if not any(path.is_relative_to(folder) for folder in source_roots):
             outside_scope.append(rel.as_posix())
-        elif path.suffix.lower() == ".lmx" and "LMX_Fn_Receivers" in path.relative_to(patterns).parts:
+        elif path.suffix.lower() == ".lmx" and "LMX_Fn_Receivers" in rel.parts:
             excluded_files.append(rel.as_posix())
         else:
             expected_files.append(rel.as_posix())
@@ -179,7 +179,7 @@ def audit(root: Path):
         ident = place["id"]
         line = int(place["line"])
         doc = place["doc"]
-        if not doc.startswith("docs/spec/patterns/") and doc != "docs/spec/ARROW_EXAMPLES.md":
+        if not doc.startswith(("docs/spec/patterns/", "docs/spec/comparision/")) and doc != "docs/spec/ARROW_EXAMPLES.md":
             issue("unexpected_place_prefix", place=place)
             continue
         kind = place["kind"]
@@ -294,7 +294,7 @@ def audit(root: Path):
     report = {
         "schema": "lmx-catalogue-audit-v1",
         "root": str(root),
-        "scope": "tests/doc_examples versus all .lm3, all .lmx outside LMX_Fn_Receivers, and all LMX fenced blocks under docs/spec/patterns plus explicit docs/spec/ARROW_EXAMPLES.md",
+        "scope": "tests/doc_examples versus all .lm3, all .lmx outside LMX_Fn_Receivers, and all LMX fenced blocks under docs/spec/patterns and docs/spec/comparision plus explicit docs/spec/ARROW_EXAMPLES.md",
         "source_read_only": True,
         "parser_or_runtime_executed": False,
         "normalization": "CRLF/CR to LF, retain spaces and all non-newline bytes, exactly one final LF",

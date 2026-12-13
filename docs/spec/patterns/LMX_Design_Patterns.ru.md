@@ -44,8 +44,7 @@
 
 ```lmx
 cycles:
-    @: iteration
-    @: body
+    @: iteration body
     iterate:
         while: 1
             iteration()
@@ -97,27 +96,22 @@ Python-функции twice, thrice, apply и demo стали методами �
 ```lmx
 strategy:
     int: value
-    @: operation := @twice
+    @: selected := @twice
     return: int
     twice:
         return: value * 2
     thrice:
         return: value * 3
     apply:
-        return: operation(value)
+        return: selected(value)
     demo:
-        @: selected := @twice
-        int: first := apply(5 selected)
+        int: first := apply(5)
         selected := @thrice
-        return: first + apply(5 selected)
+        return: first + apply(5)
 ```
 **Вызов:** `strategy\demo()`. **Ожидаемый результат: 25.**
 
-Вызов `apply(5 selected)` заполняет два поля общего DATA: `value` получает число 5, а `operation` — выбранный метод. Затем `operation(value)` передаёт число этому методу. Арифметическим методам нужно только поле `value`, хотя остальные объявления общего DATA тоже доступны.
-
-Запись `@: selected := @twice` сохраняет ссылку, не вызывая метод. Поэтому первый `apply` возвращает 10. После `selected := @thrice` та же форма вызова возвращает 15, и сумма равна 25. Изменился выбранный алгоритм, а код `apply` остался прежним.
-
-**Значение по умолчанию.** При новом независимом входе `apply(5)` выбирает `twice`. В уже активном общем DATA пропущенный аргумент сохраняет последнее явно переданное `operation`. Одноимённая локальная переменная CODE не подменяет это поле. Такой порядок следует общим [правилам аргументов и кадров DATA](../LMX_semantics.ru.md#retained-data-frame).
+`apply(5)` получает `value = 5` явно, а пропущенное `selected` берёт из действующего кадра `demo`. Сначала `selected(value)` вызывает `twice`. После `selected := @thrice` тот же вызов даёт 15. Первый результат равен 10, сумма равна 25. При самостоятельном вызове `apply(5)` начальным значением служит `@twice`.
 
 [Полное сравнение на восьми языках](02_strategy_comparison.md).
 
@@ -142,29 +136,22 @@ Product:
     create:
         return: Product
         small:
-            Product\int\payload := 10
-            return: (merge(@Product, ()))
+            return: derive(@Product, (int: payload := 10))
         large:
-            Product\int\payload := 20
-            return: (merge(@Product, ()))
+            return: derive(@Product, (int: payload := 20))
 
 add1:
-    @: product := @Product
+    @: product
     return: int
     execute:
         return: product\read() + 1
     demo:
-        import: Product
-        int: first := execute(create\small())
-        return: first + execute(create\large())
+        int: first := execute(Product\create\small())
+        return: first + execute(Product\create\large())
 ```
 **Вызов:** `add1\demo()`. **Ожидаемый результат: 32.**
 
-Product\payload выбирает готовое поле прототипа Product с начальным значением 0. Каждый метод записывает 10 либо 20 до (copy(Product)), поэтому продукты остаются независимыми. Поле product потребителя получает созданный продукт явно. demo не обязан обращаться к каждому полю своего DATA. import: Product открывает create, а execute уже виден в собственном DATA.
-
-small возвращает продукт с payload = 10, large — с payload = 20; потребитель возвращает 11 и 21. Если удержать оба продукта, поздний large не меняет значение первого. Исходный прототип после серии содержит 20.
-
-**Границы:** Это фабричные методы с копированием прототипа. Сравнивается независимость одного числового поля и возможность вызвать read у продукта. Общая графовая семантика copy не приравнивается к поверхностному копированию произвольных вложенных объектов других языков.
+`derive` собирает результат `merge` прототипа `Product` с полем `int: payload`. Значения 10 и 20 принадлежат разным продуктам. Изначальное `Product\int\payload` остаётся равным 0. Метод `execute` читает каждый продукт и прибавляет единицу.
 
 [Полное сравнение на восьми языках](03_factory_method_node_prototype_comparison.md).
 
@@ -182,15 +169,17 @@ small возвращает продукт с payload = 10, large — с payload 
 
 ```lmx
 legacy:
-    int: right
-    int: left
+    int:
+        right
+        left
     return: int
     subtract:
         return: left - right
 
 adapter:
-    int: left
-    int: right
+    int:
+        left
+        right
     return: int
     subtract:
         return: legacy\subtract(right left)
@@ -221,37 +210,28 @@ Python хранит одно состояние и две ссылки на об
 
 ```lmx
 observer:
-    int: value
-    int: last := 0
-    int: total := 0
-    @: first := @remember
-    @: second := @accumulate
+    int:
+        last := 0
+        total := 0
     return: int
-    remember:
-        node\int\last := value
-    accumulate:
-        node\int\total += value
-    notify:
-        first(value)
-        second(value)
+    events:
+        int: value
+        @: first := @remember, second := @accumulate
+        remember:
+            last := value
+        accumulate:
+            total += value
+        notify:
+            first(value)
+            second(value)
     demo:
-        node\int\last := 0
-        node\int\total := 0
-        notify(3)
-        notify(8)
-        return: node\int\total
+        events\notify(3)
+        events\notify(8)
+        return: total
 ```
 **Вызов:** `observer\demo()`. **Ожидаемый результат: 11.**
 
-`remember` сохраняет последнее значение, а `accumulate` прибавляет его к сумме. Метод `notify` вызывает оба обработчика через ссылки `first` и `second`. В LMX все эти методы собраны в `observer`, потому что работают с одним состоянием.
-
-Вызовы `notify(3)` и `notify(8)` явно передают значение общего DATA. Обработчики получают его через `first(value)` и `second(value)`. Пути `node\last` и `node\total` выбирают хранимые поля, поэтому состояние сохраняется между уведомлениями. Перед новой серией `demo` сбрасывает его.
-
-Результат нужен только `demo`: он возвращает итоговую сумму. `notify` и обработчики вызываются ради изменения состояния, поэтому их вызовы не требуют отдельного возвращаемого числа.
-
-Событие 3 даёт last = 3 и total = 3; событие 8 — last = 8 и total = 11. По два обработчика на событие: четыре вызова. Повторный demo начинает новую серию с явного сброса состояния.
-
-**Границы:** Два синхронных callback-слота и одно состояние. Очередь, динамический список подписок, отписка и политика ошибок требуют дополнительной логики. Python и другие варианты могут представлять состояние и издателя отдельными объектами; LMX объединяет их в одной группе для данного сценария.
+Метод `events\notify` передаёт значение каждому из двух обработчиков. У `events` нет своих `last` и `total`. Обработчики меняют эти переменные в текущем кадре `demo`. После события 3 оба значения равны 3. После события 8 последнее значение равно 8, сумма равна 11. При следующем запуске оба счётчика снова начинаются с нуля.
 
 [Полное сравнение на восьми языках](05_observer_comparison.md).
 
@@ -296,39 +276,32 @@ with_three(10) вызывает with_one(value), тот вызывает base(va
 
 Команда представляет действие как значение, которое можно сохранить и передать исполнителю.
 
-В `CommandState` хранится число, вначале равное нулю. Первый вызов `invoke` по умолчанию выбирает `add_two` и получает 2. Во втором вызове явно передаём `@twice`. Команда удваивает уже изменённое число.
+Каждый вызов `demo` начинает с `value = 0`. Вызов `actions\invoke()` по умолчанию прибавляет 2. Затем передаём `@actions\twice` и удваиваем результат. Обе команды меняют одну переменную кадра `demo`, как при `nonlocal value` в Python.
 
 [Сравнить восемь решений](07_command_comparison.md)
 
-Python demo содержит локальный счётчик, две команды и invoke. В LMX связанные методы находятся в commands, а изменяемая value остаётся локальной в demo. invoke получает это место до вызова выбранной команды.
+У каждого запуска свой счётчик. Команды можно передавать исполнителю по ссылке.
 
 ```lmx
-CommandState:
-    int: value := 0
-
 commands:
-    @: state
-    @: command := @add_two
+    int: value := 0
     return: int
-    add_two:
-        state\int\value += 2
-    twice:
-        state\int\value *= 2
-    invoke:
-        command(state)
+    actions:
+        lmx: command := @add_two
+        add_two:
+            value += 2
+        twice:
+            value *= 2
+        invoke:
+            command()
     demo:
-        @: state := (int: value := 0)
-        invoke(state)
-        invoke(state, @twice)
-        return: state\int\value
+        actions\invoke()
+        actions\invoke(@actions\twice)
+        return: value
 ```
 **Вызов:** `commands\demo()`. **Ожидаемый результат: 4.**
 
-Структура commands собирает связанные методы. Объявление @: command @add_two задаёт обычную ссылку со значением по умолчанию. demo создаёт отдельный CommandState, а invoke(state command) передаёт ту же ссылку выбранной команде. add_two и twice изменяют state\value: 0 → 2 → 4. Новый demo создаёт новое состояние. Простая передача состояния выражена аргументами; промежуточных динамических переменных здесь нет. Общее return:int описывает числовой результат demo; результаты действий не потребляются.
-
-В начале demo создан CommandState с value = 0. invoke(state) использует add_two и меняет state\value на 2. invoke(state, @twice) явно выбирает вторую команду и меняет то же поле на 4. Повторный demo создаёт новое состояние.
-
-**Границы:** Синхронное исполнение двух команд при доступном локальном контексте. Очередь, undo и сериализация не входят в пример. Обычная ссылка на метод сама по себе не продлевает время жизни локальной переменной.
+Шапка `actions` задаёт команду по умолчанию. У `add_two` и `twice` нет собственного `value`. Оба меняют одно лексически связанное место в кадре `demo`. Сначала 0 становится 2, затем 2 становится 4.
 
 [Полное сравнение на восьми языках](07_command_comparison.md).
 
@@ -347,8 +320,7 @@ Python increment / twice / square / pipeline / demo собраны в групп
 ```lmx
 pipeline:
     int: value
-    @: prepare
-    @: finish
+    @: prepare finish
     return: int
     increment:
         return: value + 1
@@ -405,8 +377,7 @@ Nodes:
             return: on_number()
     ---
     Pair:
-        int: left := 4
-        int: right := 5
+        int: left := 4, right := 5
         return: int
         accept:
             throws: NoAction
@@ -451,8 +422,8 @@ Actions:
 | Место непосредственного вызывающего и дальнейший alias | Command |
 | Callable-имена в контексте вызывающего | Visitor |
 | Переданное объявление и общее место тела | Iterator |
-| Лексическое хранимое состояние | Iterator, Factory, Observer |
-| Структурное требование и copy | Factory |
+| Лексическое хранимое состояние | Iterator |
+| Структурное требование и merge | Factory |
 
 Содержание задачи остаётся в коде: кого уведомлять, какой элемент считать следующим, как переставить аргументы, какой продукт создавать и в каком порядке вызывать шаги. Общие механизмы уменьшают количество описаний, необходимых для соединения этих частей.
 
@@ -467,12 +438,12 @@ Actions:
 | Передача iteration до первого шага | next ещё не вызван; за обход три значения и один Stop |
 | Stop из тела iterate | Завершает тот же цикл по обычной области catch |
 | Strategy: apply(5) | Используется default twice |
-| Strategy: selected меняется на thrice | Явная передача выбирает утроение; результат второго вызова 15 |
-| Factory: удержать оба продукта | read возвращает 10 и 20; прототип содержит 20 |
+| Strategy: selected меняется на thrice | Смена ссылки выбирает утроение; результат второго вызова 15 |
+| Factory: удержать оба продукта | read возвращает 10 и 20; прототип сохраняет 0 |
 | Прямой legacy.subtract(8 3) без адаптера | Получается −5 вместо 5 |
 | Observer: два уведомления | Четыре вызова обработчиков, last = 8, total = 11 |
 | Decorator: base / with_one / with_three от 10 | 20 / 21 / 63 |
-| Command: оба вызова invoke | Одно state\value меняется 0 → 2 → 4 |
+| Command: оба вызова invoke | Одно value меняется 0 → 2 → 4 |
 | Command: новый demo | Новое состояние начинается с value = 0 |
 | Template Method: сменить только finish | Общий порядок сохранён, результаты проходов 10 и 25 |
 | Visitor: убрать Actions.on_pair | Nodes.on_pair выдаёт NoAction, результат −1 |
@@ -488,21 +459,21 @@ Actions:
 
 | Шаблон | LMX | Python | Java | C++ | C# | TypeScript | Go | Rust |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Iterator | 287 | 363 | 524 | 375 | 389 | 413 | 391 | 424 |
-| Strategy | 207 | 204 | 428 | 304 | 360 | 345 | 318 | 305 |
-| Factory | 324 | 328 | 411 | 297 | 395 | 394 | 390 | 364 |
-| Adapter | 161 | 160 | 203 | 165 | 209 | 217 | 179 | 165 |
-| Observer | 232 | 425 | 565 | 469 | 552 | 543 | 468 | 662 |
+| Iterator | 307 | 363 | 524 | 375 | 389 | 413 | 391 | 424 |
+| Strategy | 177 | 204 | 428 | 304 | 360 | 345 | 318 | 305 |
+| Factory | 312 | 328 | 411 | 297 | 395 | 394 | 390 | 364 |
+| Adapter | 153 | 160 | 203 | 165 | 209 | 217 | 179 | 165 |
+| Observer | 216 | 425 | 565 | 469 | 552 | 543 | 468 | 662 |
 | Decorator | 138 | 140 | 197 | 153 | 203 | 213 | 176 | 151 |
-| Command | 204 | 185 | 317 | 252 | 250 | 210 | 214 | 281 |
+| Command | 169 | 185 | 317 | 252 | 250 | 210 | 214 | 281 |
 | Template Method | 247 | 305 | 543 | 376 | 458 | 478 | 397 | 381 |
-| Visitor | 463 | 482 | 717 | 627 | 597 | 619 | 716 | 713 |
-| **Сумма** | **2263** | **2592** | **3905** | **3018** | **3413** | **3432** | **3249** | **3446** |
-| **Сумма / LMX** | 1.000× | 1.145× | 1.726× | 1.334× | 1.508× | 1.517× | 1.436× | 1.523× |
+| Visitor | 468 | 482 | 717 | 627 | 597 | 619 | 716 | 713 |
+| **Сумма** | **2187** | **2592** | **3905** | **3018** | **3413** | **3432** | **3249** | **3446** |
+| **Сумма / LMX** | 1.000× | 1.185× | 1.786× | 1.380× | 1.561× | 1.569× | 1.486× | 1.576× |
 
 «Сумма / LMX» делит сумму данного столбца на 2263. Значение больше 1 означает более длинную сумму показанных листингов.
 
-В этой подборке LMX суммарно на **12,69% короче Python**, на **25,02% короче C++** и на **42,05% короче Java**. Минимальный размер среди показанных вариантов у LMX в пяти строках. В Strategy, Adapter и Command короче Python, а в Factory — C++. Эти отношения относятся к данным листингам и выбранным сценариям.
+Первые девять листингов LMX занимают 2 355 непробельных символов, Python — 2 592. Разница составляет 9,14% от размера Python.
 
 ### Сопоставимость и проверки
 

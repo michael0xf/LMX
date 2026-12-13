@@ -82,7 +82,7 @@ Java and Python check nominal membership. LMX checks the explicitly required str
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 178 | 13 |
+| LMX | 180 | 13 |
 | Java | 238 | 7 |
 | Python | 177 | 10 |
 

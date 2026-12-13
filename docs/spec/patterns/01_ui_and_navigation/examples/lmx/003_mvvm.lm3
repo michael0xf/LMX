@@ -1,12 +1,14 @@
 Screen:
-    int: shown := 0
-    int: value
+    int:
+        shown := 0
+        value
     show:
         node\int\shown := value
 
 ViewModel:
-    int: count := 0
-    int: value
+    int:
+        count := 0
+        value
     @: changed := @Screen\show
     set:
         node\int\count := value

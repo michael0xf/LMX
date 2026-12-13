@@ -4,11 +4,13 @@ include: "../bindings/math.lm2"
 KissfftRealTone:
     return: int
     run:
-        [8]math\transform\kissfft\kiss_fft_scalar: input := [1.0, 0.0, -1.0, 0.0, 1.0, 0.0, -1.0, 0.0]
-        [8]math\transform\kissfft\kiss_fft_scalar: restored
+        [8]math\transform\kissfft\kiss_fft_scalar:
+            input := [1.0, 0.0, -1.0, 0.0, 1.0, 0.0, -1.0, 0.0]
+            restored
         [5]math\transform\kissfft\kiss_fft_cpx: spectrum
-        math\transform\kissfft\kiss_fftr_cfg: forward := math\transform\kiss_fftr_alloc(8 0 0 0)
-        math\transform\kissfft\kiss_fftr_cfg: inverse := math\transform\kiss_fftr_alloc(8 1 0 0)
+        math\transform\kissfft\kiss_fftr_cfg:
+            forward := math\transform\kiss_fftr_alloc(8 0 0 0)
+            inverse := math\transform\kiss_fftr_alloc(8 1 0 0)
         Standard\assert(forward != 0)
         Standard\assert(inverse != 0)
         math\transform\kiss_fftr(forward @input[0] @spectrum[0])

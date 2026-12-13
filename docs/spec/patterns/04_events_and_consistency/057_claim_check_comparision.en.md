@@ -14,24 +14,22 @@ ASCII ensures the same length in chars/UTF-16/bytes. Length is no substitute for
 
 ```lmx
 independent: TicketData:
-    int: key := 0
-    int: size := 0
+    int:
+        key := 0
+        size := 0
 
 SenderMessage:
-    @: blobs
-    @: transport
+    @: blobs transport
     []char: payload
     send:
         int: key := blobs\put(payload)
-        @: ticket := (int: key := 0; int: size := 0)
+        @: ticket := (merge(@TicketData, ()))
         ticket\int\key := key
         ticket\int\size := length(payload)
         transport\publish(ticket := ticket)
 
 ConsumerMessage:
-    @: blobs
-    @: consume
-    @: ticket
+    @: blobs consume ticket
     receivePayload:
         throws: Payload
         @: payload := blobs\get(ticket\int\key)
@@ -40,9 +38,7 @@ ConsumerMessage:
         consume(payload := payload)
 ```
 
-`SenderMessage` and `ConsumerMessage` own separate data. `blobs\put` stores the large object and returns a portable key; `blobs\get` later reads it by that key. Only the ticket containing the key and length travels in the message.
-
-The sender writes the ready `key` and `size` values into the ticket before publishing it. The receiver therefore needs no locals from the sender's completed call. `receivePayload` checks the length of the retrieved object and passes it to `consume`.
+`SenderMessage` creates an independent deep copy of `TicketData` with `merge` and fills in the stored object’s key and size. `ConsumerMessage` checks the size before forwarding the payload.
 
 [Standalone listing](examples/lmx/057_claim_check.lm3)
 
@@ -95,7 +91,7 @@ In all variants, blob storage completes first and the ticket is then published. 
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 390 | 23 |
+| LMX | 409 | 21 |
 | Java | 488 | 14 |
 | Go | 476 | 13 |
 

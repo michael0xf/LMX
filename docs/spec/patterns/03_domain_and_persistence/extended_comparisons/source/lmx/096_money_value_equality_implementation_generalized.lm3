@@ -1,7 +1,5 @@
 FxEqualFields:
-    @: first
-    @: second
-    @: same := 0
+    @: first second same := 0
     return: int
     equalFields:
         throws: copy(@FxThrows\predicate)

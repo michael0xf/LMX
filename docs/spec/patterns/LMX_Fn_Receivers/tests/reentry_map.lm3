@@ -3,8 +3,7 @@
 # Read its typed-record elements by ordinary dereference: 31, then 32.
 
 FxReentryMapJournal:
-    int: outerCalls := 0
-    int: innerCalls := 0
+    int: outerCalls := 0, innerCalls := 0
 
 FxReentryMapIdentity:
     int: value

@@ -3,13 +3,11 @@
 
 C99SignatureData_text_hash_extra_libtess2:
     d_078a438453576f1c63c3:
-        @BridgeAbi\Pointer: arg_userData
-        @BridgeAbi\Pointer: arg_ptr
+        @BridgeAbi\Pointer: arg_userData arg_ptr
         unsigned: arg_size
         return: @BridgeAbi\Pointer
     d_96c9057140868b83a1b0:
-        @BridgeAbi\Pointer: arg_userData
-        @BridgeAbi\Pointer: arg_ptr
+        @BridgeAbi\Pointer: arg_userData arg_ptr
     d_d7ed48224857e50730c2:
         @BridgeAbi\Pointer: arg_userData
         unsigned: arg_size

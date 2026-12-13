@@ -6,8 +6,7 @@
 
 FusedUpdate:
     []: values
-    dynamic: scale
-    dynamic: bias
+    dynamic: scale bias
     return: @
     run:
         throws: copy(@fuse\throws) copy(@`:=`\throws) copy(@`*`\throws) copy(@`+`\throws)
@@ -17,8 +16,7 @@ FusedUpdate:
 ConditionalFusion:
     []: values
     int: enabled
-    dynamic: scale
-    dynamic: bias
+    dynamic: scale bias
     return: @
     run:
         throws: copy(@fuse\throws) copy(@`*`\throws) copy(@`+`\throws)

@@ -40,9 +40,10 @@ Example:
     return: @
     run:
         throws: copy(@`:=`\throws)
-        int: a := 1
-        int: b := 2
-        int: c := 3
+        int:
+            a := 1
+            b := 2
+            c := 3
         (a b c) := (b c a)
         a := 9
         return: (a b c)
@@ -75,10 +76,11 @@ Example:
     return: @
     run:
         DepthSource\int\calls := 0
-        int: infix := 5 .(DepthSource\get())DepthProbe\apply 6
-        int: prefix := (.(1 + 9)DepthProbe\apply 5)
-        int: x := 5
-        int: receiver := DepthProbe\apply(type(x), x, 6, depth := 10)
+        int:
+            infix := 5 .(DepthSource\get())DepthProbe\apply 6
+            prefix := (.(1 + 9)DepthProbe\apply 5)
+            x := 5
+            receiver := DepthProbe\apply(type(x), x, 6, depth := 10)
         return: (infix prefix receiver DepthSource\int\calls)
 ```
 
@@ -112,9 +114,10 @@ Example:
     run:
         throws: copy(@`+`\throws)
         DepthSource\int\calls := 0
-        int: conjunction := 0 && (5 .(DepthSource\get())+ 6)
-        int: disjunction := 1 || (5 .(DepthSource\get())+ 6)
-        int: chosen := 1 ? 42 : (5 .(DepthSource\get())+ 6)
+        int:
+            conjunction := 0 && (5 .(DepthSource\get())+ 6)
+            disjunction := 1 || (5 .(DepthSource\get())+ 6)
+            chosen := 1 ? 42 : (5 .(DepthSource\get())+ 6)
         return: (conjunction disjunction chosen DepthSource\int\calls)
 ```
 

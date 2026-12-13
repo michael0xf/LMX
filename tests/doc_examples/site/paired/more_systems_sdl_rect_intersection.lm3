@@ -4,9 +4,7 @@ include: "../bindings/standard.lm2"
 MoreSystemsSdlRectIntersection:
     return: int
     run:
-        image\sdl\SDL_Rect: first
-        image\sdl\SDL_Rect: second
-        image\sdl\SDL_Rect: overlap
+        image\sdl\SDL_Rect: first second overlap
         first\x := 0
         first\y := 0
         first\w := 10

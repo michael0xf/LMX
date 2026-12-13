@@ -1,3 +1,0 @@
-@: scores fuse(2 * left + right * right)
-@: mask scores >= limit
-return: compress(scores mask)

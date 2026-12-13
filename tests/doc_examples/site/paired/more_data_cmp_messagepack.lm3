@@ -5,12 +5,12 @@ include: "../bindings/extensions/archives_cmp.lm2"
 CmpMessagepack:
     return: int
     run:
-        @Standard\File: file Standard\tmpfile()
-        document\binary\cmp\cmp_ctx_t: writer
-        document\binary\cmp\cmp_ctx_t: reader
-        uint32_t: count 0
-        uint32_t: capacity 8
-        int32_t: number 0
+        @Standard\File: file := Standard\tmpfile()
+        document\binary\cmp\cmp_ctx_t: writer reader
+        uint32_t:
+            count := 0
+            capacity := 8
+        int32_t: number := 0
         [8]char: text
         Standard\assert(file != 0)
         document\binary\cmp_init(@writer, file, CmpNative\readerCallback(), CmpNative\skipCallback(), CmpNative\writerCallback())

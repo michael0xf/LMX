@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/graphics_lodepng.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L71151).
+Адаптеры: [image](../bindings/image.lm2#L70523).
 
 Версия: `7b2893e35891`.
 Записей: **79**; кандидатов вызова: **76**; scalar prototypes: **0**.

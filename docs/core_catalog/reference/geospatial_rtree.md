@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/geospatial_rtree.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [geo](../bindings/geo.lm2#L4182).
+Адаптеры: [geo](../bindings/geo.lm2#L4209).
 
 Версия: `0.6.1`.
 Записей: **14**; кандидатов вызова: **14**; scalar prototypes: **0**.

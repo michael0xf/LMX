@@ -2,5 +2,5 @@ FitsOneFrame:
     const: @audio\modem\quiet\quiet_encoder: encoder
     return: int
     run:
-        size_t: capacity audio\modem\quiet\quiet_encoder_get_frame_len(encoder)
+        size_t: capacity := audio\modem\quiet\quiet_encoder_get_frame_len(encoder)
         return: capacity >= 60

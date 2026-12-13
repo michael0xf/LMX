@@ -3,18 +3,12 @@
 
 C99SignatureData_graphics_olive:
     d_b5589ceaf9935b33752d:
-        u32: arg_c1
-        u32: arg_c2
-        int: arg_u1
-        int: arg_det
+        u32: arg_c1 arg_c2
+        int: arg_u1 arg_det
         return: u32
     d_cb7bf6819d803e3f16d2:
-        u32: arg_c1
-        u32: arg_c2
-        u32: arg_c3
-        int: arg_u1
-        int: arg_u2
-        int: arg_det
+        u32: arg_c1 arg_c2 arg_c3
+        int: arg_u1 arg_u2 arg_det
         return: u32
 
 C99Signatures_graphics_olive:

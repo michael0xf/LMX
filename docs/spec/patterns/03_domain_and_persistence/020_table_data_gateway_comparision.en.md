@@ -15,8 +15,7 @@ The ? syntax in the instructional driver is a positional placeholder; the adapte
 ```lmx
 Accounts:
     @: db
-    int: id
-    int: cents
+    int: id cents
     return: int
     balance:
         return: db\scalar("SELECT cents FROM account WHERE id = ?" id)
@@ -64,7 +63,7 @@ LMX groups the operations in a structure, while Python and C# use a class. This 
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 166 | 9 |
+| LMX | 162 | 8 |
 | Python | 214 | 6 |
 | C# | 280 | 8 |
 

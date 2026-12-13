@@ -9,8 +9,9 @@ FlashdbKey:
         db\flash\flashdb\struct_fdb_default_kv: defaults
         Standard\memset(@database, 0, sizeof(database))
         Standard\memset(@defaults, 0, sizeof(defaults))
-        uint32_t: sectorSize := 4096
-        uint32_t: maximumSize := 16384
+        uint32_t:
+            sectorSize := 4096
+            maximumSize := 16384
         native_bool: fileMode := true
         db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_SEC_SIZE(), @sectorSize)
         db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_MAX_SIZE(), @maximumSize)

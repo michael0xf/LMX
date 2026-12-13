@@ -7,12 +7,11 @@
 # Каждый run возвращает 1 при выполнении всех проверок.
 
 # Готовые записи. Индекс Structure выдаёт указатель на саму запись.
-# sys\typeof(FxFnReadySamples[i]) возвращает готовый int с КОДОМ её типа.
-# Этот код не фиксируется числом и не равен автоматически типу int-токена.
+# type получает объявленный тип записи через обычное обращение к полю.
 FxFnReadySamples:
-    int: number 7
-    double: scale 1.5
-    @: reference 0
+    int: number := 7
+    double: scale := 1.5
+    @: reference := 0
 
 # Эти три записи имеют только uninit:T-тег, без байтов значения.
 # Каждый вложенный контейнер содержит ровно одну запись, поэтому [0]
@@ -39,21 +38,21 @@ FxFnMixedTarget:
 FxFnExpectedMixed :: (int: p0; double: p1; @: p2; return: int)
 
 # 1. Настоящее операндное применение квалифицированного метода.
-# left = запись int-кода первого входа int.
+# left = тип первого входа int.
 # right = типы остальных входов double, @ и последний тип результата int.
-# Проверка приёма target выявляет ошибку «все токены сами являются int,
-# значит все входы должны быть int»; последний правый токен задаёт результат.
+# Проверка приёма target различает все три требования по полному типу.
 FxFnReadyCodesExample:
     return: int
     run:
         throws: copy(@FxThrows\fixture)
-        @: made (sys\typeof(FxFnReadySamples[0]) FxToOperand\`->` (sys\typeof(FxFnReadySamples[1]) sys\typeof(FxFnReadySamples[2]) sys\typeof(FxFnReadySamples[0])))
-        @: info FxKernel\signature(subject := made)
+        @:
+            made := (type(FxFnReadySamples\int\number) FxToOperand\`->` (type(FxFnReadySamples\double\scale) type(FxFnReadySamples\@\reference) type(FxFnReadySamples\int\number)))
+            info := FxKernel\signature(subject := made)
         sys\assert(length(info\inputTypes) = 3)
         sys\assert(info\hasResult = 1)
-        @made: selected @FxFnMixedTarget\run
+        @made: selected := @FxFnMixedTarget\run
         sys\assert(selected(p0 := 7, p1 := 1.5, p2 := @FxFnReadySamples) = 7)
-        @FxFnExpectedMixed: oldStyle @FxFnMixedTarget\run
+        @FxFnExpectedMixed: oldStyle := @FxFnMixedTarget\run
         sys\assert(oldStyle(p0 := 9, p1 := 2.0, p2 := @FxFnReadySamples) = 9)
         return: 1
 
@@ -65,34 +64,36 @@ FxFnUninitExample:
     return: int
     run:
         throws: copy(@FxThrows\capture)
-        @: integralTag sys\typeof(FxFnUninitSamples\integral[0])
-        @: realTag sys\typeof(FxFnUninitSamples\real[0])
-        @: referenceTag sys\typeof(FxFnUninitSamples\reference[0])
-        []@: tokens []
+        lmx:
+            integralTag := type(\FxFnUninitSamples\integral\int[0])
+            realTag := type(\FxFnUninitSamples\real\double[0])
+            referenceTag := type(\FxFnUninitSamples\reference\@[0])
+        []@: tokens := []
         sys\resize(tokens 3)
-        tokens[0] := FxFnUninitSamples\integral[0]
-        tokens[1] := FxFnUninitSamples\real[0]
-        tokens[2] := FxFnUninitSamples\reference[0]
-        @: made FxToTypes\`->`(inputs := tokens, result := FxFnUninitSamples\integral[0])
-        @: info FxKernel\signature(subject := made)
+        tokens[0] := FxFnUninitSamples\integral\int[0]
+        tokens[1] := FxFnUninitSamples\real\double[0]
+        tokens[2] := FxFnUninitSamples\reference\@[0]
+        @:
+            made := FxToTypes\`->`(inputs := tokens, result := FxFnUninitSamples\integral\int[0])
+            info := FxKernel\signature(subject := made)
         sys\assert(length(info\inputTypes) = 3)
         sys\assert(info\hasResult = 1)
-        @made: selected @FxFnMixedTarget\run
+        @made: selected := @FxFnMixedTarget\run
         sys\assert(selected(p0 := 11, p1 := 3.0, p2 := @FxFnReadySamples) = 11)
-        sys\assert(sys\typeof(FxFnUninitSamples\integral[0]) = integralTag)
-        sys\assert(sys\typeof(FxFnUninitSamples\real[0]) = realTag)
-        sys\assert(sys\typeof(FxFnUninitSamples\reference[0]) = referenceTag)
+        sys\assert(type(\FxFnUninitSamples\integral\int[0]) = integralTag)
+        sys\assert(type(\FxFnUninitSamples\real\double[0]) = realTag)
+        sys\assert(type(\FxFnUninitSamples\reference\@[0]) = referenceTag)
         return: 1
 
 # Для контроля нульарной процедуры нужен настоящий callable без return в DATA.
 # Создание сигнатуры не должно исполнять его тело.
 FxFnProcedureState:
-    int: calls 0
+    int: calls := 0
 
 FxFnProcedureTarget:
     run:
         throws: copy(@FxThrows\fixture)
-        FxFnProcedureState\calls += 1
+        FxFnProcedureState\int\calls += 1
 
 # 3. Полное описание void берётся из согласованного результата signature.
 # Мы не выдумываем недокументированный литерал void, void: x или int-код void.
@@ -101,18 +102,19 @@ FxFnProcedureExample:
     return: int
     run:
         throws: copy(@FxThrows\capture)
-        FxFnProcedureState\calls := 0
-        @: original FxKernel\signature(subject := @FxFnProcedureTarget\run)
+        FxFnProcedureState\int\calls := 0
+        @: original := FxKernel\signature(subject := @FxFnProcedureTarget\run)
         sys\assert(original\hasResult = 0)
-        []@: tokens []
-        @: made FxToTypes\`->`(inputs := tokens, result := original\resultType)
-        @: info FxKernel\signature(subject := made)
+        []@: tokens := []
+        @:
+            made := FxToTypes\`->`(inputs := tokens, result := original\resultType)
+            info := FxKernel\signature(subject := made)
         sys\assert(length(info\inputTypes) = 0)
         sys\assert(info\hasResult = 0)
-        sys\assert(FxFnProcedureState\calls = 0)
-        @made: selected @FxFnProcedureTarget\run
+        sys\assert(FxFnProcedureState\int\calls = 0)
+        @made: selected := @FxFnProcedureTarget\run
         selected()
-        sys\assert(FxFnProcedureState\calls = 1)
+        sys\assert(FxFnProcedureState\int\calls = 1)
         return: 1
 
 # 4. Правая группа даёт три старых значения до первой записи.
@@ -122,9 +124,10 @@ FxGroupRotateExample:
     return: int
     run:
         throws: copy(@FxThrows\fixture)
-        int: a 1
-        int: b 2
-        int: c 3
+        int:
+            a := 1
+            b := 2
+            c := 3
         (a b c) := (b c a)
         sys\assert(a = 2)
         sys\assert(b = 3)
@@ -133,9 +136,10 @@ FxGroupRotateExample:
 
 # Имена полей намеренно не совпадают с именами получателей присваивания.
 FxAssignmentSource:
-    int: first 4
-    int: second 5
-    int: third 6
+    int:
+        first := 4
+        second := 5
+        third := 6
 
 # 5. copy(s) даёт явный поток полей для позиционной записи; внешняя группа
 # справа не нужна. Группировщик сохраняет дерево и текущий уровень потока,
@@ -144,17 +148,18 @@ FxGroupCopyExample:
     return: int
     run:
         throws: copy(@FxThrows\fixture)
-        int: a 0
-        int: b 0
-        int: c 0
-        @: s @FxAssignmentSource
+        int:
+            a := 0
+            b := 0
+            c := 0
+        @: s := @FxAssignmentSource
         (a b c) := (copy(s))
         sys\assert(a = 4)
         sys\assert(b = 5)
         sys\assert(c = 6)
-        sys\assert(FxAssignmentSource\first = 4)
-        sys\assert(FxAssignmentSource\second = 5)
-        sys\assert(FxAssignmentSource\third = 6)
+        sys\assert(FxAssignmentSource\int\first = 4)
+        sys\assert(FxAssignmentSource\int\second = 5)
+        sys\assert(FxAssignmentSource\int\third = 6)
         return: 1
 
 FxFnAndAssignmentExamples:

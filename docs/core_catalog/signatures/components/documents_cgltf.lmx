@@ -9,8 +9,7 @@ C99SignatureData_documents_cgltf:
         return: float
     d_01c2d9e5d94f8ab020a2:
         @BridgeAbi\Pointer: arg_element
-        @BridgeAbi\NativeValue: arg_type
-        @BridgeAbi\NativeValue: arg_component_type
+        @BridgeAbi\NativeValue: arg_type arg_component_type
         @BridgeAbi\Pointer: arg_out
         size_t: arg_element_size
         return: int
@@ -18,226 +17,165 @@ C99SignatureData_documents_cgltf:
         char: arg_ch
         return: int
     d_05ac11881284fe20bff9:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_variant
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_variant
         return: int
     d_05fbdeaa6d980e7c3f75:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_attributes
-        @BridgeAbi\Pointer: arg_out_attributes_count
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_attributes arg_out_attributes_count
         return: int
     d_061eed91abc5a14a8b07:
-        @BridgeAbi\Pointer: arg_file
-        @BridgeAbi\Pointer: arg_json_buf
+        @BridgeAbi\Pointer: arg_file arg_json_buf
         size_t: arg_json_size
         @BridgeAbi\Pointer: arg_bin_buf
         size_t: arg_bin_size
     d_089b4eba2f66cc8e3d18:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_view
+        @BridgeAbi\Pointer: arg_context arg_view
     d_09489b259e025ec7aad3:
         @BridgeAbi\NativeValue: arg_camera_type
         return: @BridgeAbi\Pointer
     d_096546a46e94e5752ec9:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_line
+        @BridgeAbi\Pointer: arg_context arg_line
     d_0a12e557307cc0d64b58:
         @BridgeAbi\Pointer: arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_emissive_strength
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_emissive_strength
         return: int
     d_0cdc7871b56a7acd5411:
         @BridgeAbi\Pointer: arg_element
-        @BridgeAbi\NativeValue: arg_type
-        @BridgeAbi\NativeValue: arg_component_type
+        @BridgeAbi\NativeValue: arg_type arg_component_type
         int: arg_normalized
         @BridgeAbi\Pointer: arg_out
         size_t: arg_element_size
         return: int
     d_131fbaa964f35fc93675:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_iridescence
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_iridescence
         return: int
     d_1534da6d753cecfdbf0a:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_animation
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_animation
         return: int
     d_189cd500e38cffc856b1:
         @BridgeAbi\NativeValue: arg_path_type
         return: @BridgeAbi\Pointer
     d_1d3a7885ac6fe7591ba8:
-        @BridgeAbi\Pointer: arg_parser
-        @BridgeAbi\Pointer: arg_js
+        @BridgeAbi\Pointer: arg_parser arg_js
         size_t: arg_len
         @BridgeAbi\Pointer: arg_tokens
         size_t: arg_num_tokens
         return: int
     d_1f039ada4b6f00c4a9bd:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_camera
+        @BridgeAbi\Pointer: arg_context arg_camera
     d_1fb4d7bd7e221cd9a21d:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_image
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_image
         return: int
     d_2044092802a8155d02b9:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_extension
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_extension
         return: int
     d_238f273f107d99ac03c5:
         @BridgeAbi\Pointer: arg_tokens
         int: arg_i
         return: int
     d_24169415075810d77171:
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_out_type
-        @BridgeAbi\Pointer: arg_out_index
+        @BridgeAbi\Pointer: arg_name arg_out_type arg_out_index
     d_2504127a9f712cae9d82:
         @BridgeAbi\NativeValue: arg_alpha_mode
         return: @BridgeAbi\Pointer
     d_27ce354375fc4937a1fb:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_animation
-        @BridgeAbi\Pointer: arg_animation_channel
+        @BridgeAbi\Pointer: arg_context arg_animation arg_animation_channel
     d_2c7776160b11629831b6:
-        @BridgeAbi\Pointer: arg_user
-        @BridgeAbi\Pointer: arg_ptr
+        @BridgeAbi\Pointer: arg_user arg_ptr
     d_2cc93fdb3ba974cf0207:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_material
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_material
         return: int
     d_2d2db46b22c9a034c59f:
         @BridgeAbi\NativeValue: arg_light_type
         return: @BridgeAbi\Pointer
     d_2db3c02ed33c92530147:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_extras
+        @BridgeAbi\Pointer: arg_context arg_extras
     d_3069d25cc2fab384b59d:
-        @BridgeAbi\Pointer: arg_tok
-        @BridgeAbi\Pointer: arg_json_chunk
+        @BridgeAbi\Pointer: arg_tok arg_json_chunk
         return: int
     d_308b64f1bdfe0d09f571:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_extras
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_extras
         return: int
     d_318065de8ad00eb12d4f:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_meshopt_compression
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_meshopt_compression
         return: int
     d_327835489949866d09f9:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_label
-        int: arg_val
-        int: arg_def
+        @BridgeAbi\Pointer: arg_context arg_label
+        int: arg_val arg_def
     d_356b05e5e13aa9c26281:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_texture_view
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_texture_view
         return: int
     d_38dcbd0afb3466730a44:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_animation_sampler
+        @BridgeAbi\Pointer: arg_context arg_animation_sampler
     d_3b20b6c727e8026c9857:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_anisotropy
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_anisotropy
         return: int
     d_3bb7551e20a69687a9f5:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_specular
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_specular
         return: int
     d_4a205b5ca27bfff9b743:
-        @BridgeAbi\Pointer: arg_tok
-        @BridgeAbi\Pointer: arg_json_chunk
+        @BridgeAbi\Pointer: arg_tok arg_json_chunk
         return: float
     d_526213b16de735ef2b4f:
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_extras
+        @BridgeAbi\Pointer: arg_data arg_extras
     d_5343c33ba79685109d47:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_scene
+        @BridgeAbi\Pointer: arg_context arg_scene
     d_5648ddcd00b509b9f190:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_buffer
+        @BridgeAbi\Pointer: arg_context arg_buffer
     d_5765af18cf70b229a8bd:
-        @BridgeAbi\Pointer: arg_tok
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_str
+        @BridgeAbi\Pointer: arg_tok arg_json_chunk arg_str
         return: int
     d_578af15273251d79dc76:
-        @BridgeAbi\Pointer: arg_memory_options
-        @BridgeAbi\Pointer: arg_file_options
-        @BridgeAbi\Pointer: arg_path
-        @BridgeAbi\Pointer: arg_size
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_memory_options arg_file_options arg_path arg_size arg_data
         return: @BridgeAbi\NativeValue
     d_5e0ede4621c0d64f2071:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_transmission
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_transmission
         return: int
     d_608ffa93348f09418908:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_pbr
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_pbr
         return: int
     d_61d2de8e5d26c7602666:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_label
-        _Bool: arg_val
-        _Bool: arg_def
+        @BridgeAbi\Pointer: arg_context arg_label
+        _Bool: arg_val arg_def
     d_67508b76ce2dab5daca1:
-        @BridgeAbi\Pointer: arg_parser
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_parser arg_tokens
         size_t: arg_num_tokens
         return: @BridgeAbi\Pointer
     d_6a593197041c4037941f:
         @BridgeAbi\Pointer: arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_texture_transform
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_texture_transform
         return: int
     d_6af5eb05f74382edf959:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_animation
+        @BridgeAbi\Pointer: arg_context arg_animation
     d_7099dc4ffbfcd9a97480:
         @BridgeAbi\Pointer: arg_buffer_view
         size_t: arg_offset
@@ -245,28 +183,20 @@ C99SignatureData_documents_cgltf:
         size_t: arg_count
         return: size_t
     d_70a958c7d62f51f696c1:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_transform
+        @BridgeAbi\Pointer: arg_context arg_transform
     d_7317ba74b396780598f3:
-        @BridgeAbi\Pointer: arg_data
-        @BridgeAbi\Pointer: arg_extensions
+        @BridgeAbi\Pointer: arg_data arg_extensions
         size_t: arg_extensions_count
     d_73cedde135f4a9eda0fb:
-        @BridgeAbi\Pointer: arg_memory_options
-        @BridgeAbi\Pointer: arg_file_options
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_memory_options arg_file_options arg_data
     d_73fa721b2f01c3fc62c6:
-        @BridgeAbi\Pointer: arg_tok
-        @BridgeAbi\Pointer: arg_json_chunk
+        @BridgeAbi\Pointer: arg_tok arg_json_chunk
         return: @BridgeAbi\NativeValue
     d_76f265f34ad757ffeed9:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_label
-        size_t: arg_val
-        size_t: arg_def
+        @BridgeAbi\Pointer: arg_context arg_label
+        size_t: arg_val arg_def
     d_789aad4cca0705cd2664:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_prim
+        @BridgeAbi\Pointer: arg_context arg_prim
     d_79105cd6f6ba8235b4aa:
         @BridgeAbi\NativeValue: arg_type
         return: size_t
@@ -280,238 +210,172 @@ C99SignatureData_documents_cgltf:
         @BridgeAbi\NativeValue: arg_component_type
         return: size_t
     d_7ad230d521f30651cd8c:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
         @BridgeAbi\Pointer: arg_json_chunk
         size_t: arg_element_size
-        @BridgeAbi\Pointer: arg_out_array
-        @BridgeAbi\Pointer: arg_out_size
+        @BridgeAbi\Pointer: arg_out_array arg_out_size
         return: int
     d_7c70b25c0f9c29b4009c:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_label
-        @BridgeAbi\Pointer: arg_val
+        @BridgeAbi\Pointer: arg_context arg_label arg_val
     d_7ecc70e353a023e57dcc:
         @BridgeAbi\Pointer: arg_context
     d_8038f542ea6720f4f3d2:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_data
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_data
         return: int
     d_81a9a6061e249f25c65e:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_label
-        float: arg_val
-        float: arg_def
+        @BridgeAbi\Pointer: arg_context arg_label
+        float: arg_val arg_def
     d_82b144fa9d8575c5c6e3:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_buffer_view
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_buffer_view
         return: int
     d_830994d82d44c86239c0:
         @BridgeAbi\Pointer: arg_out_array
         int: arg_size
         float: arg_value
     d_836294f844f1cd541934:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_material
+        @BridgeAbi\Pointer: arg_context arg_material
     d_84b132f457087d5f64f9:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_mesh_gpu_instancing
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_mesh_gpu_instancing
         return: int
     d_8b25e2cda2fffee87d21:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_texture
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_texture
         return: int
     d_8b3fe3b1fe3d698ec916:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_buffer
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_buffer
         return: int
     d_92dc4690915408d9c0f3:
         @BridgeAbi\Pointer: arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_dispersion
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_dispersion
         return: int
     d_93a1a748c753ddf78b50:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_volume
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_volume
         return: int
     d_95e4987897fc795aab97:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_sheen
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_sheen
         return: int
     d_987520d59e8d6a4a3087:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_array
-        @BridgeAbi\Pointer: arg_out_size
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_array arg_out_size
         return: int
     d_98c0547411e8bb1c30f7:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_texture
+        @BridgeAbi\Pointer: arg_context arg_texture
     d_9973c1196014fefc5556:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_node
+        @BridgeAbi\Pointer: arg_context arg_node
     d_9a0150eb2b5ce8314e6e:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_accessor
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_accessor
         return: int
     d_9ae3b25a4b34598a4f6e:
         @BridgeAbi\Pointer: arg_options
-        size_t: arg_element_size
-        size_t: arg_count
+        size_t: arg_element_size arg_count
         return: @BridgeAbi\Pointer
     d_9c1c5c3df1992af8ed29:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_sampler
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_sampler
         return: int
     d_9cd55484210183dd8408:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_mappings
-        @BridgeAbi\Pointer: arg_offset
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_mappings arg_offset
         return: int
     d_a3ecc539e5abf1b3043a:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_diff_transmission
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_diff_transmission
         return: int
     d_a66a736cb07c819ff5ed:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_channel
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_channel
         return: int
     d_a77823b84082aaf6f955:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_clearcoat
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_clearcoat
         return: int
     d_a7c59bf1f01f43ebc694:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_accessor
+        @BridgeAbi\Pointer: arg_context arg_accessor
     d_ab751689aa5a6730845c:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_skin
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_skin
         return: int
     d_abc891ff59fc0d75b220:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_prim
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_prim
         return: int
     d_b05412911738109d59fc:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_node
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_node
         return: int
     d_b599dfafa83514ae83c3:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_scene
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_scene
         return: int
     d_b799ba867ab9f2ee838c:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_label
-        @BridgeAbi\Pointer: arg_vals
+        @BridgeAbi\Pointer: arg_context arg_label arg_vals
         size_t: arg_dim
     d_b7d6624909c58224b881:
         @BridgeAbi\Pointer: arg_in
         @BridgeAbi\NativeValue: arg_component_type
         return: unsigned
     d_bca7bf8430b75cbf40af:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_variant
+        @BridgeAbi\Pointer: arg_context arg_variant
     d_be0a00dd2a088b5df144:
-        @BridgeAbi\Pointer: arg_tok
-        @BridgeAbi\Pointer: arg_json_chunk
+        @BridgeAbi\Pointer: arg_tok arg_json_chunk
         return: size_t
     d_c47b39d9433c00754de0:
         @BridgeAbi\Pointer: arg_context
         u32: arg_extension_flags
     d_c7ad0fea45e8021debe6:
-        @BridgeAbi\Pointer: arg_path
-        @BridgeAbi\Pointer: arg_base
-        @BridgeAbi\Pointer: arg_uri
+        @BridgeAbi\Pointer: arg_path arg_base arg_uri
     d_c9e00fac47b93094fc1b:
         @BridgeAbi\Pointer: arg_options
         size_t: arg_size
-        @BridgeAbi\Pointer: arg_uri
-        @BridgeAbi\Pointer: arg_gltf_path
-        @BridgeAbi\Pointer: arg_out_data
+        @BridgeAbi\Pointer: arg_uri arg_gltf_path arg_out_data
         return: @BridgeAbi\NativeValue
     d_c9e29ed668fa95a99848:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_image
+        @BridgeAbi\Pointer: arg_context arg_image
     d_ca945f503e81f76e1b37:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_draco_mesh_compression
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_draco_mesh_compression
         return: int
     d_cd452f6be1c358439ef0:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_light
+        @BridgeAbi\Pointer: arg_context arg_light
     d_cfed0354a3fb568802e9:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_label
+        @BridgeAbi\Pointer: arg_context arg_label
         @BridgeAbi\NativeValue: arg_interpolation_type
     d_d1537122672e8227b81a:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_mesh
+        @BridgeAbi\Pointer: arg_context arg_mesh
     d_d2e6119ed4b4b4b9bf49:
         @BridgeAbi\Pointer: arg_token
         @BridgeAbi\NativeValue: arg_type
-        @BridgeAbi\Integer: arg_start
-        @BridgeAbi\Integer: arg_end
+        @BridgeAbi\Integer: arg_start arg_end
     d_d5308fc3105b6e34867e:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_skin
+        @BridgeAbi\Pointer: arg_context arg_skin
     d_de4322106433de71e3b5:
         @BridgeAbi\NativeValue: arg_interpolation_type
         return: @BridgeAbi\Pointer
@@ -520,25 +384,19 @@ C99SignatureData_documents_cgltf:
         @BridgeAbi\NativeValue: arg_component_type
         return: llong
     d_e33ef024c4e9d3edfd73:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_asset
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_asset
         return: int
     d_e3ac4ef8b5bee14539d0:
         @BridgeAbi\Pointer: arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_sparse
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_sparse
         return: int
     d_e71eded914b520b31754:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_extensions_count
-        @BridgeAbi\Pointer: arg_out_extensions
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_extensions_count arg_out_extensions
         return: int
     d_eba73475ab2ffd3b2580:
         @BridgeAbi\NativeValue: arg_type
@@ -546,35 +404,27 @@ C99SignatureData_documents_cgltf:
     d_f01350cc1bd1faab82d0:
         @BridgeAbi\Pointer: arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_ior
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_ior
         return: int
     d_f165cfbcbaff2561e4cf:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_camera
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_camera
         return: int
     d_f2377e005c85c06e9af3:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_asset
+        @BridgeAbi\Pointer: arg_context arg_asset
     d_f6df9eeb71280bd653f1:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_string
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_string
         return: int
     d_f77479820deae1e2ced5:
         @BridgeAbi\NativeValue: arg_ctype
         return: int
     d_f8037c9db3460ea4a6c5:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_item
+        @BridgeAbi\Pointer: arg_context arg_item
     d_f8c09dbd4d05d78b688a:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_label
+        @BridgeAbi\Pointer: arg_context arg_label
         @BridgeAbi\NativeValue: arg_path_type
     d_f9df8566c40ad7fd7f9d:
         @BridgeAbi\Pointer: arg_user
@@ -583,26 +433,20 @@ C99SignatureData_documents_cgltf:
     d_fabf60e531c028bd8681:
         @BridgeAbi\Pointer: arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_array
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_array
         int: arg_size
         return: int
     d_fb76ab647ac173e913ee:
-        @BridgeAbi\Pointer: arg_context
-        @BridgeAbi\Pointer: arg_sampler
+        @BridgeAbi\Pointer: arg_context arg_sampler
     d_fcdd7c075e503bb566c2:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_mesh
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_mesh
         return: int
     d_fe91b76e89d09916e006:
-        @BridgeAbi\Pointer: arg_options
-        @BridgeAbi\Pointer: arg_tokens
+        @BridgeAbi\Pointer: arg_options arg_tokens
         int: arg_i
-        @BridgeAbi\Pointer: arg_json_chunk
-        @BridgeAbi\Pointer: arg_out_light
+        @BridgeAbi\Pointer: arg_json_chunk arg_out_light
         return: int
 
 C99Signatures_documents_cgltf:

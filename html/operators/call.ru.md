@@ -58,7 +58,7 @@
 | `call\contract` | `contract(operation, pre, post)` | Добавить предусловие и постусловие к существующей сигнатуре. |
 | `call\fix` | `fix(operation)` | Связать вход self с получаемым методом для рекурсивных вызовов. |
 | `call\guard` | `guard(operation, accepts)` | Проверить предусловие над аргументами перед вызовом метода. |
-| `call\identity` | `identity(typeToken)` | Построить метод T → T, возвращающий переданное значение. |
+| `call\identity` | `identity(T arg)` | Вернуть `arg` типа `T`. Например, `identity(type(x) x)` возвращает `x`. |
 | `call\memoize` | `memoize(operation, sameKey)` | Кешировать успешные результаты по снимкам аргументов и выбранному сравнению. По умолчанию: `sameKey` — `0`. |
 | `call\overload` | `overload(candidates, accepts, contract)` | Выбрать ровно один вариант по явным предикатам и общему внешнему контракту. |
 | `call\permute` | `permute(operation, permutation)` | Переставить входные позиции метода вместе с их типами и передаваемыми значениями. |
@@ -113,8 +113,7 @@
 
 ```lmx
 SumData:
-    int: a
-    int: b
+    int: a b
     return: int
 
 SumSignature :: @SumData

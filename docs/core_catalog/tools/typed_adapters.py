@@ -14,6 +14,22 @@ from native_type_table import read_table, split_public_type
 MANIFEST = "help/typed_adapters.json"
 
 
+def _alias_tokens(code, number):
+    """Read an inline alias or a member of an indented @Signature block."""
+    line = code[number - 1]
+    tokens = line.split()
+    if len(tokens) == 3 and tokens[1] == ":=":
+        depth = len(line) - len(line.lstrip())
+        for previous in reversed(code[:number - 1]):
+            if not previous.strip() or previous.lstrip().startswith("#"):
+                continue
+            if len(previous) - len(previous.lstrip()) < depth:
+                if re.fullmatch(r"@[A-Za-z_]\w*:", previous.strip()):
+                    return [previous.strip(), *tokens]
+                break
+    return tokens
+
+
 def load_adapters(root, snapshots=None):
     from build_adapter_drafts import source_locations
 
@@ -45,10 +61,10 @@ def load_adapters(root, snapshots=None):
                     read((root / source).with_name(name))
         code, loc = files[source]
         namespace, name = path.rsplit("\\", 1)
-        alias = code[loc[path] - 1].split()
+        alias = _alias_tokens(code, loc[path])
         body = alias[-1]
         group = body.rsplit("\\", 1)[0]
-        if (len(alias) != 3 or not alias[0].startswith("@") or alias[1] != name
+        if (len(alias) != 4 or alias[2] != ":=" or not alias[0].startswith("@") or alias[1] != name
                 or not body.endswith("\\" + name) or not group.startswith(namespace + "\\")
                 or code[loc[namespace + "\\" + alias[0][1:-1]] - 1].split()[-1] != group):
             raise ValueError("Typed adapter alias differs from its DATA: " + path)
@@ -60,8 +76,11 @@ def load_adapters(root, snapshots=None):
             if raw.strip().startswith("return: "):
                 returns = raw.strip()[len("return: "):]
                 break
-            typ, field = raw.strip().rsplit(": ", 1)
-            data.append({"name": field, "type": typ})
+            typ, fields = raw.strip().rsplit(": ", 1)
+            for field in fields.split():
+                if not re.fullmatch(r"[A-Za-z_]\w*", field):
+                    raise ValueError("Invalid typed adapter parameter in " + path)
+                data.append({"name": field, "type": typ})
         if not returns or [a["name"] for a in data] != list(entry["arguments"]):
             raise ValueError("Review typed adapter parameters: " + path)
         for typ in [returns, *(a["type"] for a in data)]:

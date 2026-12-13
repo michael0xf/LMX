@@ -3,20 +3,21 @@ include: "lmx_native/control_extra_pid.h"
 control:
     pid:
         PIDController:
-            []char: lmxType "PIDController"
-            []char: cType "PIDController"
-            []char: cRole "any"
-            []char: header "PID.h"
-            []char: binding "native_alias"
-            []char: component "control_extra:pid"
-            []char: target "LMX::pid"
-            []char: source "third_party/lmx_c99_compact/vendor/pid/PID.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "PIDController"
+                cType := "PIDController"
+                cRole := "any"
+                header := "PID.h"
+                binding := "native_alias"
+                component := "control_extra:pid"
+                target := "LMX::pid"
+                source := "third_party/lmx_c99_compact/vendor/pid/PID.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mixed_ref_PIDController_float_float:
             pid_setpoint_measurement_to_float:
                 @PIDController: pid
-                float: setpoint
-                float: measurement
+                float: setpoint measurement
                 return: float
                 # Arguments:
                 #   pid (PIDController *): PID controller with proportional/integral/derivative gains, filter and sampling

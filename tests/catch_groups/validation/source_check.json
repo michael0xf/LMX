@@ -14,14 +14,14 @@
   "pending_cases": 9,
   "errors": [],
   "fingerprints": {
-    "docs/short/SEMANTICS.md": "fe06c6b18384a1aa2d0ee15c4c2300142c5a669736f287a370841c1529f2bf85",
-    "docs/spec/LMX_semantics.en.md": "b905532b2f31ff467cfb44ca32c81114c2280a57a9f7e46c0acd1eeb6b738c81",
-    "docs/spec/LMX_semantics.ru.md": "ba11e2d9f3b8b403fb09255165f6ed3b2ebb352cb455abc09285d84f55ca6a58",
-    "docs/spec/examples/catch_shared_handlers.lmx": "7c7ece8f52d8a7df3c96dc2d6831789553d7c02c164502469831a9690a90e3e7",
-    "tests/catch_groups/README.md": "12ccf386adc01cfb97cf55c07a4f9f6b91cf825ac4c415b7d1d383ca2cf2dc24",
+    "docs/short/SEMANTICS.md": "5fcbc4e381e1fa778090911c155a5124239908903598c456144326c4cb2f89a0",
+    "docs/spec/LMX_semantics.en.md": "8791e08283bf8be20eff0a9bbca1dec4d3a757be580166bf990d18163d5b2663",
+    "docs/spec/LMX_semantics.ru.md": "ce6bc0104b5838dff82b31a81ff7b041cb81cca819acd0b4d981e6b3184b647e",
+    "docs/spec/examples/catch_shared_handlers.lmx": "8e9cd12a445d0d21dca22ecfa5e3e7829c343d30d6e5523b6a5d2f4aa3a558e0",
+    "tests/catch_groups/README.md": "c9f481929d609cc757787158cf5bfd258f4742314de1927fde0644f27b5a8625",
     "tests/catch_groups/check_sources.py": "13f81326bd89474ab0cc7344d519e9e88ae689ab58c923aa38de72499ceb25fd",
-    "tests/catch_groups/pending.json": "017f8a6f0c2c765d330455c29e6b3e229d8ce81f7ddfd6b48ed68d89ea229f2e",
-    "tests/catch_groups/src/catch_shared_handlers.lmx": "7c7ece8f52d8a7df3c96dc2d6831789553d7c02c164502469831a9690a90e3e7",
-    "tests/catch_groups/src/no_code_local_capture.lmx": "81e8e9b5c681c29ea6610afb58b0e3f96b62e094dc5b3043af122a3798e459c6"
+    "tests/catch_groups/pending.json": "77571bec05ba3b75c2c112a20c808153f8c20bdd83cf07415562e0e37c24eaeb",
+    "tests/catch_groups/src/catch_shared_handlers.lmx": "8e9cd12a445d0d21dca22ecfa5e3e7829c343d30d6e5523b6a5d2f4aa3a558e0",
+    "tests/catch_groups/src/no_code_local_capture.lmx": "5d1b6fd3b37989cb26d3a9cfb1391fba9b8816253b2c18262a7995b7e24b0cef"
   }
 }

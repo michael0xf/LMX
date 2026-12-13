@@ -36,7 +36,7 @@ parser без предварительного поиска конца, зате
 
 ## Произвольные Arrays
 
-[Полный исходник двух примеров](examples/lmx/unified_operations.lmx) не содержит локальных копий поиска, сравнения или Pattern-движка:
+[Полный исходник двух примеров](../comparision/lmx/unified_operations.lmx) не содержит локальных копий поиска, сравнения или Pattern-движка:
 
 ```lmx
 GenericUnique:
@@ -47,9 +47,7 @@ GenericUnique:
         return: unique(items)
 
 SequencePattern:
-    []: items
-    []: prefix
-    []: suffix
+    []: items prefix suffix
     return: @
     run:
         throws: copy(@FxThrows\pattern)

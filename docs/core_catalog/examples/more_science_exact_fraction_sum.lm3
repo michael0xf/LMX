@@ -4,9 +4,10 @@ include: "../bindings/extensions/numeric_extra_imath.lm2"
 ExactFractionSum:
     return: int
     run:
-        number\bigint\imath\mp_rat: a := number\bigint\mp_rat_alloc()
-        number\bigint\imath\mp_rat: b := number\bigint\mp_rat_alloc()
-        number\bigint\imath\mp_rat: sum := number\bigint\mp_rat_alloc()
+        number\bigint\imath\mp_rat:
+            a := number\bigint\mp_rat_alloc()
+            b := number\bigint\mp_rat_alloc()
+            sum := number\bigint\mp_rat_alloc()
         Standard\assert(a != 0 && b != 0 && sum != 0)
         [32]char: text
         Standard\assert(number\bigint\mp_rat_set_value(a 1 6) = ImathNative\okay())

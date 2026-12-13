@@ -5,8 +5,9 @@ include: "../bindings/extensions/systems_libssh2.lm2"
 MoreSystemsSshKnownHost:
     return: int
     run:
-        []char: key := "AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
-        []char: line := "example.test ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
+        []char:
+            key := "AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
+            line := "example.test ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
         Standard\assert(net\ssh\libssh2\init(0) = 0)
         @net\ssh\libssh2\LIBSSH2_SESSION: session := SshNative\createSession()
         Standard\assert(session != 0)

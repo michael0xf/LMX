@@ -459,7 +459,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxApply:\n    @: operation\n    @: args\n    return: @"
+          "source_declaration": "FxApply:\n    @: operation args\n    return: @"
         }
       }
     ],
@@ -546,7 +546,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxPartial:\n    @: operation\n    @: prefix\n    return: @"
+          "source_declaration": "FxPartial:\n    @: operation prefix\n    return: @"
         }
       }
     ],
@@ -637,7 +637,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxUncurry:\n    @: operation\n    @: contract\n    @: failures\n    return: @"
+          "source_declaration": "FxUncurry:\n    @: operation contract failures\n    return: @"
         }
       }
     ],
@@ -799,7 +799,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxCompose:\n    @: outer\n    @: inner\n    return: @"
+          "source_declaration": "FxCompose:\n    @: outer inner\n    return: @"
         }
       }
     ],
@@ -811,8 +811,8 @@
     "public_name": "identity",
     "api": "FxIdentity\\identity",
     "source": "src/generic_combinators.lmx",
-    "signature": "identity(typeToken)",
-    "scope": "typed T -> T for any valid value type",
+    "signature": "identity(T arg)",
+    "scope": "Return arg directly with declared type T, supplied as the first lmx input",
     "status": "BODY_WITH_BRIDGE",
     "implementation_layer": "core",
     "availability": "source_and_publication_contract",
@@ -823,14 +823,16 @@
         "target": "FxIdentity\\identity",
         "route": "existing-receiver",
         "argument_roles": [
-          "TYPE"
+          "TYPE",
+          "VALUE"
         ]
       },
       "operand": {
         "target": "FxIdentity\\identity",
         "route": "role-aware-translator",
         "argument_roles": [
-          "TYPE"
+          "TYPE",
+          "VALUE"
         ],
         "depth_policy": "declared-role-contract"
       }
@@ -841,44 +843,44 @@
         "api": "FxIdentity\\identity",
         "source": "src/generic_combinators.lmx",
         "roles": [
-          "TYPE"
+          "TYPE",
+          "VALUE"
         ],
-        "result": "exact selected signature; record-result adapters retain the actual profile",
-        "throws": "finite declared source contract plus actually reached adaptive preparation",
+        "result": "T",
+        "throws": "No explicit throws in the body. Ordinary argument admission applies.",
         "publication_status": "source_and_contract_integrated; runtime_NOT_RUN",
         "call": {
           "target": "FxIdentity\\identity",
           "route": "existing-receiver",
           "argument_roles": [
-            "TYPE"
+            "TYPE",
+            "VALUE"
           ]
         },
         "operand": {
           "target": "FxIdentity\\identity",
           "route": "role-aware-translator",
           "argument_roles": [
-            "TYPE"
+            "TYPE",
+            "VALUE"
           ],
           "depth_policy": "declared-role-contract"
         },
         "implementation_contract": {
           "source": "src/generic_combinators.lmx",
           "declared_inputs": [
-            "@: typeToken"
+            "lmx: T",
+            "T: arg"
           ],
-          "computed_type_inputs": [],
+          "computed_type_inputs": [
+            "T: arg"
+          ],
           "declaration_copies": [],
           "required": [],
-          "result_declaration": "@",
-          "declared_throws": [
-            "FxIndex",
-            "FxKernelFailure",
-            "FxTypeToken",
-            "ReceiverIndex",
-            "SequenceSize"
-          ],
+          "result_declaration": "T",
+          "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxIdentity:\n    @: typeToken\n    return: @"
+          "source_declaration": "FxIdentity:\n    lmx: T\n    T: arg\n    return: T"
         }
       }
     ],
@@ -958,7 +960,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxMap:\n    @: items\n    @: transform\n    return: @"
+          "source_declaration": "FxMap:\n    @: items transform\n    return: @"
         }
       }
     ],
@@ -1038,7 +1040,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxFilter:\n    @: items\n    @: accepts\n    return: @"
+          "source_declaration": "FxFilter:\n    @: items accepts\n    return: @"
         }
       }
     ],
@@ -1118,7 +1120,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxFold:\n    @: items\n    @: seed\n    @: step\n    return: @"
+          "source_declaration": "FxFold:\n    @: items seed step\n    return: @"
         }
       }
     ],
@@ -1197,7 +1199,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxZip:\n    @: first\n    @: second\n    return: @"
+          "source_declaration": "FxZip:\n    @: first second\n    return: @"
         }
       }
     ],
@@ -1278,7 +1280,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxZipWith:\n    @: first\n    @: second\n    @: combine\n    return: @"
+          "source_declaration": "FxZipWith:\n    @: first second combine\n    return: @"
         }
       }
     ],
@@ -1359,7 +1361,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxScan:\n    @: items\n    @: seed\n    @: step\n    return: @"
+          "source_declaration": "FxScan:\n    @: items seed step\n    return: @"
         }
       }
     ],
@@ -1618,7 +1620,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTraverse:\n    @: items\n    @: next\n    return: @"
+          "source_declaration": "FxTraverse:\n    @: items next\n    return: @"
         }
       }
     ],
@@ -1699,7 +1701,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxMemo:\n    @: operation\n    @: sameKey := 0\n    return: @"
+          "source_declaration": "FxMemo:\n    @: operation sameKey := 0\n    return: @"
         }
       }
     ],
@@ -1859,7 +1861,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxSelect:\n    @: source\n    @: indices\n    return: @"
+          "source_declaration": "RxSelect:\n    @: source indices\n    return: @"
         }
       }
     ],
@@ -1938,7 +1940,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxOmit:\n    @: source\n    @: indices\n    return: @"
+          "source_declaration": "RxOmit:\n    @: source indices\n    return: @"
         }
       }
     ],
@@ -2018,7 +2020,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxRename:\n    @: source\n    @: indices\n    @: labels\n    return: @"
+          "source_declaration": "RxRename:\n    @: source indices labels\n    return: @"
         }
       }
     ],
@@ -2098,7 +2100,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxReorder:\n    @: source\n    @: permutation\n    return: @"
+          "source_declaration": "RxReorder:\n    @: source permutation\n    return: @"
         }
       }
     ],
@@ -2177,7 +2179,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxProject:\n    @: source\n    @: indices\n    return: @"
+          "source_declaration": "RxProject:\n    @: source indices\n    return: @"
         }
       }
     ],
@@ -2251,7 +2253,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxDefaults:\n    @: source\n    @: fallback\n    return: @"
+          "source_declaration": "RxDefaults:\n    @: source fallback\n    return: @"
         }
       }
     ],
@@ -2325,7 +2327,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxDiff:\n    []@: before\n    []@: after\n    return: @"
+          "source_declaration": "RxDiff:\n    []@: before after\n    return: @"
         }
       }
     ],
@@ -2478,7 +2480,7 @@
             "ReceiverParent"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxBindFields:\n    @: operation\n    @: bindings\n    return: @"
+          "source_declaration": "RxBindFields:\n    @: operation bindings\n    return: @"
         }
       }
     ],
@@ -2552,7 +2554,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxDerive:\n    @: base\n    @: extension\n    return: @"
+          "source_declaration": "RxDerive:\n    @: base extension\n    return: @"
         }
       }
     ],
@@ -2714,7 +2716,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxGroupBy:\n    @: items\n    @: keyOf := 0\n    @: sameKey := 0\n    return: @"
+          "source_declaration": "FxGroupBy:\n    @:\n        items\n        keyOf := 0\n        sameKey := 0\n    return: @"
         }
       }
     ],
@@ -3114,7 +3116,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxUntil:\n    @: step\n    @: finished\n    @: initial\n    return: @"
+          "source_declaration": "FxUntil:\n    @: step finished initial\n    return: @"
         }
       }
     ],
@@ -3295,7 +3297,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxAround:\n    @: acquire\n    @: release\n    @: action\n    @: arguments := ()\n    return: @"
+          "source_declaration": "FxAround:\n    @: acquire release action arguments := ()\n    return: @"
         }
       }
     ],
@@ -3376,7 +3378,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxRecover:\n    @: operation\n    @: handler\n    return: @"
+          "source_declaration": "FxRecover:\n    @: operation handler\n    return: @"
         }
       }
     ],
@@ -3459,7 +3461,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxAdapter:\n    @: operation\n    @: before\n    @: after\n    @: contract\n    return: @"
+          "source_declaration": "FxAdapter:\n    @: operation before after contract\n    return: @"
         }
       }
     ],
@@ -3541,7 +3543,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxPermute:\n    @: operation\n    @: permutation\n    return: @"
+          "source_declaration": "FxPermute:\n    @: operation permutation\n    return: @"
         }
       }
     ],
@@ -3623,7 +3625,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxOverload:\n    @: candidates\n    @: accepts\n    @: contract\n    return: @"
+          "source_declaration": "FxOverload:\n    @: candidates accepts contract\n    return: @"
         }
       }
     ],
@@ -3784,7 +3786,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxGuard:\n    @: operation\n    @: accepts\n    return: @"
+          "source_declaration": "FxGuard:\n    @: operation accepts\n    return: @"
         }
       }
     ],
@@ -3865,7 +3867,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTrace:\n    @: operation\n    @: sink\n    return: @"
+          "source_declaration": "FxTrace:\n    @: operation sink\n    return: @"
         }
       }
     ],
@@ -3947,7 +3949,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxContract:\n    @: operation\n    @: pre\n    @: post\n    return: @"
+          "source_declaration": "FxContract:\n    @: operation pre post\n    return: @"
         }
       }
     ],
@@ -4023,7 +4025,7 @@
             "ReceiverParent"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxComposeData:\n    @: code\n    @: overlay\n    return: @"
+          "source_declaration": "RxComposeData:\n    @: code overlay\n    return: @"
         }
       }
     ],
@@ -4774,7 +4776,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqRange:\n    int: start\n    int: stop\n    int: step := 1\n    return: @"
+          "source_declaration": "FxSeqRange:\n    int: start stop step := 1\n    return: @"
         }
       },
       {
@@ -4825,7 +4827,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxProfileRange:\n    @: start\n    @: stop\n    @: step\n    @FxRangeProfile: profile\n    return: @"
+          "source_declaration": "FxProfileRange:\n    @: start stop step\n    @FxRangeProfile: profile\n    return: @"
         }
       }
     ],
@@ -4905,7 +4907,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqSlice:\n    @: source\n    int: begin\n    int: end\n    return: @"
+          "source_declaration": "FxSeqSlice:\n    @: source\n    int: begin end\n    return: @"
         }
       }
     ],
@@ -5142,7 +5144,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqCompress:\n    @: source\n    @: mask\n    return: @"
+          "source_declaration": "FxSeqCompress:\n    @: source mask\n    return: @"
         }
       }
     ],
@@ -5222,7 +5224,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqAny:\n    @: items\n    @: accepts\n    return: int"
+          "source_declaration": "FxSeqAny:\n    @: items accepts\n    return: int"
         }
       }
     ],
@@ -5302,7 +5304,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqAll:\n    @: items\n    @: accepts\n    return: int"
+          "source_declaration": "FxSeqAll:\n    @: items accepts\n    return: int"
         }
       }
     ],
@@ -5383,7 +5385,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqIndex:\n    @: items\n    @: accepts\n    return: @"
+          "source_declaration": "FxSeqIndex:\n    @: items accepts\n    return: @"
         }
       }
     ],
@@ -5463,7 +5465,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqCount:\n    @: items\n    @: accepts\n    return: int"
+          "source_declaration": "FxSeqCount:\n    @: items accepts\n    return: int"
         }
       }
     ],
@@ -5545,7 +5547,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqReplaceRange:\n    @: target\n    int: begin\n    int: end\n    @: values\n    return: @"
+          "source_declaration": "FxSeqReplaceRange:\n    @: target\n    int: begin end\n    @: values\n    return: @"
         }
       }
     ],
@@ -5627,7 +5629,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqSplice:\n    @: target\n    int: begin\n    int: end\n    @: values\n    return: @"
+          "source_declaration": "FxSeqSplice:\n    @: target\n    int: begin end\n    @: values\n    return: @"
         }
       }
     ],
@@ -5707,7 +5709,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqAppend:\n    @: target\n    @: values\n    return: @"
+          "source_declaration": "FxSeqAppend:\n    @: target values\n    return: @"
         }
       }
     ],
@@ -5869,7 +5871,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqDeleteAt:\n    @: target\n    int: begin\n    int: end\n    return: @"
+          "source_declaration": "FxSeqDeleteAt:\n    @: target\n    int: begin end\n    return: @"
         }
       }
     ],
@@ -6173,7 +6175,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxWithin:\n    @: first\n    @: last\n    @: order := 0\n    return: @"
+          "source_declaration": "RxWithin:\n    @: first last order := 0\n    return: @"
         }
       }
     ],
@@ -7454,7 +7456,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxMatchAt:\n    @: source\n    @: pattern\n    int: position\n    return: @"
+          "source_declaration": "RxMatchAt:\n    @: source pattern\n    int: position\n    return: @"
         }
       }
     ],
@@ -7543,7 +7545,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxWholeMatch:\n    @: source\n    @: pattern\n    return: @"
+          "source_declaration": "RxWholeMatch:\n    @: source pattern\n    return: @"
         }
       }
     ],
@@ -7632,7 +7634,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxFind:\n    @: source\n    @: pattern\n    return: @"
+          "source_declaration": "RxFind:\n    @: source pattern\n    return: @"
         }
       }
     ],
@@ -7721,7 +7723,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxEachMatch:\n    @: source\n    @: pattern\n    return: @"
+          "source_declaration": "RxEachMatch:\n    @: source pattern\n    return: @"
         }
       }
     ],
@@ -7810,7 +7812,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxContains:\n    @: source\n    @: pattern\n    return: int"
+          "source_declaration": "RxContains:\n    @: source pattern\n    return: int"
         }
       }
     ],
@@ -7899,7 +7901,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxHasPrefix:\n    @: source\n    @: pattern\n    return: int"
+          "source_declaration": "RxHasPrefix:\n    @: source pattern\n    return: int"
         }
       }
     ],
@@ -7988,7 +7990,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxHasSuffix:\n    @: source\n    @: pattern\n    return: int"
+          "source_declaration": "RxHasSuffix:\n    @: source pattern\n    return: int"
         }
       }
     ],
@@ -8077,7 +8079,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxMatches:\n    @: source\n    @: pattern\n    return: int"
+          "source_declaration": "RxMatches:\n    @: source pattern\n    return: int"
         }
       }
     ],
@@ -8619,7 +8621,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxReplaceFirst:\n    @: source\n    @: pattern\n    @RxReplacementInput: replacement\n    return: @"
+          "source_declaration": "RxReplaceFirst:\n    @: source pattern\n    @RxReplacementInput: replacement\n    return: @"
         }
       }
     ],
@@ -8719,7 +8721,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxReplace:\n    @: source\n    @: pattern\n    @RxReplacementInput: replacement\n    return: @"
+          "source_declaration": "RxReplace:\n    @: source pattern\n    @RxReplacementInput: replacement\n    return: @"
         }
       }
     ],
@@ -8808,7 +8810,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxSplit:\n    @: source\n    @: pattern\n    return: @"
+          "source_declaration": "RxSplit:\n    @: source pattern\n    return: @"
         }
       }
     ],
@@ -9255,7 +9257,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxFindFirst:\n    @: items\n    @: accepts\n    return: @"
+          "source_declaration": "FxFindFirst:\n    @: items accepts\n    return: @"
         }
       }
     ],
@@ -9336,7 +9338,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxAllOf:\n    @: predicates\n    @: contract := 0\n    return: @"
+          "source_declaration": "FxAllOf:\n    @:\n        predicates\n        contract := 0\n    return: @"
         }
       }
     ],
@@ -9417,7 +9419,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxEqualFields:\n    @: first\n    @: second\n    @: same := 0\n    return: int"
+          "source_declaration": "FxEqualFields:\n    @: first second same := 0\n    return: int"
         }
       }
     ],
@@ -9499,7 +9501,7 @@
             "FxIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxRetryPost:\n    @: request\n    @: retryOn\n    int: attempts\n    @: delay\n    int: firstDelay\n    int: maxDelay\n    int: timeoutMs\n    @: complete\n    return: @"
+          "source_declaration": "FxRetryPost:\n    @: request retryOn\n    int: attempts\n    @: delay\n    int: firstDelay maxDelay timeoutMs\n    @: complete\n    return: @"
         }
       }
     ],
@@ -9661,7 +9663,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxIterateUntilStop:\n    @: iteration\n    @: body"
+          "source_declaration": "FxIterateUntilStop:\n    @: iteration body"
         }
       }
     ],
@@ -9742,7 +9744,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSort:\n    @: items\n    @: compare\n    return: @"
+          "source_declaration": "FxSort:\n    @: items compare\n    return: @"
         }
       }
     ],
@@ -9824,7 +9826,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxUnique:\n    @: items\n    @: same := 0\n    return: @"
+          "source_declaration": "FxUnique:\n    @: items same := 0\n    return: @"
         }
       }
     ],
@@ -10142,7 +10144,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdPrefix:\n    @: items\n    @: accepts\n    return: @"
+          "source_declaration": "FxStdPrefix:\n    @: items accepts\n    return: @"
         }
       }
     ],
@@ -10223,7 +10225,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdPrefix:\n    @: items\n    @: accepts\n    return: @"
+          "source_declaration": "FxStdPrefix:\n    @: items accepts\n    return: @"
         }
       }
     ],
@@ -10304,7 +10306,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdPrefix:\n    @: items\n    @: accepts\n    return: @"
+          "source_declaration": "FxStdPrefix:\n    @: items accepts\n    return: @"
         }
       }
     ],
@@ -10392,7 +10394,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdPartition:\n    @: items\n    @: accepts\n    return: @"
+          "source_declaration": "FxStdPartition:\n    @: items accepts\n    return: @"
         }
       }
     ],
@@ -10563,7 +10565,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdWindows:\n    @: items\n    int: width := 2\n    int: step := 1\n    int: partial := 0\n    return: @"
+          "source_declaration": "FxStdWindows:\n    @: items\n    int:\n        width := 2\n        step := 1\n        partial := 0\n    return: @"
         }
       }
     ],
@@ -10646,7 +10648,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdChunks:\n    @: items\n    int: size\n    int: strict := 0\n    return: @"
+          "source_declaration": "FxStdChunks:\n    @: items\n    int: size strict := 0\n    return: @"
         }
       }
     ],
@@ -10726,7 +10728,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdIntersperse:\n    @: items\n    @: separator\n    return: @"
+          "source_declaration": "FxStdIntersperse:\n    @: items separator\n    return: @"
         }
       }
     ],
@@ -10806,7 +10808,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdJoin:\n    @: parts\n    @: separator\n    return: @"
+          "source_declaration": "FxStdJoin:\n    @: parts separator\n    return: @"
         }
       },
       {
@@ -11019,7 +11021,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdRightFold:\n    @: items\n    @: seed\n    @: step\n    return: @"
+          "source_declaration": "FxStdRightFold:\n    @: items seed step\n    return: @"
         }
       }
     ],
@@ -11108,7 +11110,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdRightFold:\n    @: items\n    @: seed\n    @: step\n    return: @"
+          "source_declaration": "FxStdRightFold:\n    @: items seed step\n    return: @"
         }
       }
     ],
@@ -11189,7 +11191,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdMaybeMap:\n    @: items\n    @: transform\n    return: @"
+          "source_declaration": "FxStdMaybeMap:\n    @: items transform\n    return: @"
         }
       }
     ],
@@ -11270,7 +11272,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdMaybeMap:\n    @: items\n    @: transform\n    return: @"
+          "source_declaration": "FxStdMaybeMap:\n    @: items transform\n    return: @"
         }
       }
     ],
@@ -11351,7 +11353,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdMaybeMap:\n    @: items\n    @: transform\n    return: @"
+          "source_declaration": "FxStdMaybeMap:\n    @: items transform\n    return: @"
         }
       }
     ],
@@ -11432,7 +11434,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdMapAccum:\n    @: items\n    @: seed\n    @: step\n    return: @"
+          "source_declaration": "FxStdMapAccum:\n    @: items seed step\n    return: @"
         }
       }
     ],
@@ -11513,7 +11515,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdMapAccum:\n    @: items\n    @: seed\n    @: step\n    return: @"
+          "source_declaration": "FxStdMapAccum:\n    @: items seed step\n    return: @"
         }
       }
     ],
@@ -11602,7 +11604,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdGroupAdjacent:\n    @: items\n    @: keyOf := 0\n    @: sameKey := 0\n    return: @"
+          "source_declaration": "FxStdGroupAdjacent:\n    @:\n        items\n        keyOf := 0\n        sameKey := 0\n    return: @"
         }
       }
     ],
@@ -11760,7 +11762,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdCycle:\n    @: items\n    int: count\n    int: rejectNegative := 0\n    return: @"
+          "source_declaration": "FxStdCycle:\n    @: items\n    int: count rejectNegative := 0\n    return: @"
         }
       },
       {
@@ -11806,7 +11808,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTextCycle:\n    []char: items\n    int: count\n    int: rejectNegative := 0\n    return: []char"
+          "source_declaration": "FxTextCycle:\n    []char: items\n    int: count rejectNegative := 0\n    return: []char"
         }
       }
     ],
@@ -11886,7 +11888,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdStarMap:\n    @: rows\n    @: operation\n    return: @"
+          "source_declaration": "FxStdStarMap:\n    @: rows operation\n    return: @"
         }
       }
     ],
@@ -11966,7 +11968,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdZipLongest:\n    @: first\n    @: second\n    @: fill\n    return: @"
+          "source_declaration": "FxStdZipLongest:\n    @: first second fill\n    return: @"
         }
       }
     ],
@@ -12129,7 +12131,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdMembership:\n    @: items\n    @: value\n    @: same := 0\n    return: int"
+          "source_declaration": "FxStdMembership:\n    @: items value same := 0\n    return: int"
         }
       }
     ],
@@ -12218,7 +12220,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdAdjoin:\n    @: items\n    @: value\n    @: same := 0\n    return: @"
+          "source_declaration": "FxStdAdjoin:\n    @: items value same := 0\n    return: @"
         }
       }
     ],
@@ -12307,7 +12309,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same := 0\n    return: @"
+          "source_declaration": "FxStdSets:\n    @: first second same := 0\n    return: @"
         }
       }
     ],
@@ -12396,7 +12398,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same := 0\n    return: @"
+          "source_declaration": "FxStdSets:\n    @: first second same := 0\n    return: @"
         }
       }
     ],
@@ -12485,7 +12487,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same := 0\n    return: @"
+          "source_declaration": "FxStdSets:\n    @: first second same := 0\n    return: @"
         }
       }
     ],
@@ -12574,7 +12576,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same := 0\n    return: @"
+          "source_declaration": "FxStdSets:\n    @: first second same := 0\n    return: @"
         }
       }
     ],
@@ -12663,7 +12665,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdSubset:\n    @: first\n    @: second\n    @: same := 0\n    return: int"
+          "source_declaration": "FxStdSubset:\n    @: first second same := 0\n    return: int"
         }
       }
     ],
@@ -13130,7 +13132,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxFoldOption:\n    @FxMaybe: input\n    @: whenEmpty\n    @: whenPresent\n    return: @"
+          "source_declaration": "FxFoldOption:\n    @FxMaybe: input\n    @: whenEmpty whenPresent\n    return: @"
         }
       }
     ],
@@ -13516,7 +13518,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxFoldResult:\n    @FxResult: input\n    @: onError\n    @: onSuccess\n    return: @"
+          "source_declaration": "FxFoldResult:\n    @FxResult: input\n    @: onError onSuccess\n    return: @"
         }
       }
     ],
@@ -13594,7 +13596,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxAttemptResult:\n    @: operation\n    @: args := ()\n    return: @"
+          "source_declaration": "FxAttemptResult:\n    @: operation args := ()\n    return: @"
         }
       }
     ],
@@ -13672,7 +13674,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTap:\n    @: value\n    @: action\n    return: @"
+          "source_declaration": "FxTap:\n    @: value action\n    return: @"
         }
       }
     ],
@@ -13992,7 +13994,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxAssoc:\n    @: rows\n    @: key\n    @: same := 0\n    int: keyIndex := 0\n    return: @"
+          "source_declaration": "FxAssoc:\n    @: rows key same := 0\n    int: keyIndex := 0\n    return: @"
         }
       }
     ],
@@ -14073,7 +14075,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxPairlis:\n    @: keys\n    @: values\n    @: tail := ()\n    return: @"
+          "source_declaration": "FxPairlis:\n    @: keys values tail := ()\n    return: @"
         }
       }
     ],
@@ -14155,7 +14157,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxGetProperty:\n    @: properties\n    @: key\n    @: same := 0\n    return: @"
+          "source_declaration": "FxGetProperty:\n    @: properties key same := 0\n    return: @"
         }
       }
     ],
@@ -14240,7 +14242,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSetProperty:\n    @: properties\n    @: key\n    @: value\n    @: same := 0\n    return: @"
+          "source_declaration": "FxSetProperty:\n    @: properties key value same := 0\n    return: @"
         }
       }
     ],
@@ -14324,7 +14326,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxRemoveProperty:\n    @: properties\n    @: key\n    @: same := 0\n    return: int"
+          "source_declaration": "FxRemoveProperty:\n    @: properties key same := 0\n    return: int"
         }
       }
     ],
@@ -14406,7 +14408,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxGetProperties:\n    @: properties\n    @: indicators\n    @: same := 0\n    return: @"
+          "source_declaration": "FxGetProperties:\n    @: properties indicators same := 0\n    return: @"
         }
       }
     ],
@@ -14568,7 +14570,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxMismatch:\n    @: first\n    @: second\n    @: same := 0\n    return: @"
+          "source_declaration": "FxMismatch:\n    @: first second same := 0\n    return: @"
         }
       }
     ],
@@ -14651,7 +14653,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSearchSequence:\n    @: items\n    @: pattern\n    @: same := 0\n    int: start := 0\n    return: @"
+          "source_declaration": "FxSearchSequence:\n    @: items pattern same := 0\n    int: start := 0\n    return: @"
         }
       }
     ],
@@ -14735,7 +14737,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSubstitute:\n    @: items\n    @: oldValue\n    @: newValue\n    @: same := 0\n    return: @"
+          "source_declaration": "FxSubstitute:\n    @: items oldValue newValue same := 0\n    return: @"
         }
       }
     ],
@@ -14817,7 +14819,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxIndexOf:\n    @: text\n    @: part\n    int: start := 0\n    @: same := 0\n    return: int"
+          "source_declaration": "FxIndexOf:\n    @: text part\n    int: start := 0\n    @: same := 0\n    return: int"
         }
       }
     ],
@@ -14899,7 +14901,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxLastIndexOf:\n    @: text\n    @: part\n    int: start := length(text)\n    @: same := 0\n    return: int"
+          "source_declaration": "FxLastIndexOf:\n    @: text part\n    int: start := length(text)\n    @: same := 0\n    return: int"
         }
       }
     ],
@@ -14980,7 +14982,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxCompare:\n    @: first\n    @: second\n    @: order := 0\n    return: int"
+          "source_declaration": "FxCompare:\n    @: first second order := 0\n    return: int"
         }
       }
     ],
@@ -15111,7 +15113,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTextTrim:\n    []char: text\n    []char: chars := \" \\t\\r\\n\\v\\f\"\n    @: predicate := 0\n    @: same := 0\n    return: []char"
+          "source_declaration": "FxTextTrim:\n    []char: text chars := \" \\t\\r\\n\\v\\f\"\n    @: predicate := 0, same := 0\n    return: []char"
         }
       }
     ],
@@ -15242,7 +15244,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTextTrim:\n    []char: text\n    []char: chars := \" \\t\\r\\n\\v\\f\"\n    @: predicate := 0\n    @: same := 0\n    return: []char"
+          "source_declaration": "FxTextTrim:\n    []char: text chars := \" \\t\\r\\n\\v\\f\"\n    @: predicate := 0, same := 0\n    return: []char"
         }
       }
     ],
@@ -15373,7 +15375,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTextTrim:\n    []char: text\n    []char: chars := \" \\t\\r\\n\\v\\f\"\n    @: predicate := 0\n    @: same := 0\n    return: []char"
+          "source_declaration": "FxTextTrim:\n    []char: text chars := \" \\t\\r\\n\\v\\f\"\n    @: predicate := 0, same := 0\n    return: []char"
         }
       }
     ],
@@ -15706,7 +15708,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTranslate:\n    @: text\n    @: from\n    @: to\n    @: same := 0\n    return: @"
+          "source_declaration": "FxTranslate:\n    @: text from to same := 0\n    return: @"
         }
       }
     ],
@@ -15833,7 +15835,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxProfileFormat:\n    @: value\n    @: profile\n    @: arguments := ()\n    return: @"
+          "source_declaration": "FxProfileFormat:\n    @: value profile arguments := ()\n    return: @"
         }
       }
     ],
@@ -15963,7 +15965,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxProfileParse:\n    @: source\n    @: profile\n    @: arguments := ()\n    return: @"
+          "source_declaration": "FxProfileParse:\n    @: source profile arguments := ()\n    return: @"
         }
       }
     ],
@@ -16203,7 +16205,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSum:\n    @: items\n    @: initial := (0 record)\n    return: @"
+          "source_declaration": "FxSum:\n    @: items initial := (0 record)\n    return: @"
         }
       }
     ],
@@ -16283,7 +16285,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxProduct:\n    @: items\n    @: initial := (1 record)\n    return: @"
+          "source_declaration": "FxProduct:\n    @: items initial := (1 record)\n    return: @"
         }
       }
     ],
@@ -16752,7 +16754,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxMin:\n    @: first\n    @: second\n    return: @"
+          "source_declaration": "FxMin:\n    @: first second\n    return: @"
         }
       }
     ],
@@ -16826,7 +16828,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxMax:\n    @: first\n    @: second\n    return: @"
+          "source_declaration": "FxMax:\n    @: first second\n    return: @"
         }
       }
     ],
@@ -16900,7 +16902,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxMinMax:\n    @: first\n    @: second\n    return: @"
+          "source_declaration": "FxMinMax:\n    @: first second\n    return: @"
         }
       }
     ],
@@ -16977,7 +16979,7 @@
             "NumericDomain"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxClamp:\n    @: value\n    @: lower\n    @: upper\n    return: @"
+          "source_declaration": "FxClamp:\n    @: value lower upper\n    return: @"
         }
       }
     ],
@@ -17124,7 +17126,7 @@
           "result_declaration": "bigint",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxGcd:\n    bigint: first\n    bigint: second\n    return: bigint"
+          "source_declaration": "FxGcd:\n    bigint: first second\n    return: bigint"
         }
       }
     ],
@@ -17198,7 +17200,7 @@
           "result_declaration": "bigint",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxLcm:\n    bigint: first\n    bigint: second\n    return: bigint"
+          "source_declaration": "FxLcm:\n    bigint: first second\n    return: bigint"
         }
       }
     ],
@@ -17274,7 +17276,7 @@
             "NumericDomain"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxDivMod:\n    bigint: dividend\n    bigint: divisor\n    return: @"
+          "source_declaration": "FxDivMod:\n    bigint: dividend divisor\n    return: @"
         }
       }
     ],
@@ -17594,7 +17596,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxEquals:\n    @: first\n    @: second\n    @: projection := 0\n    @: same := 0\n    return: int"
+          "source_declaration": "FxEquals:\n    @:\n        first\n        second\n        projection := 0\n        same := 0\n    return: int"
         }
       }
     ],
@@ -17681,7 +17683,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxPipe:\n    @: value\n    @: stages\n    return: @"
+          "source_declaration": "FxPipe:\n    @: value stages\n    return: @"
         }
       }
     ],
@@ -17768,7 +17770,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxRetryValue:\n    @: operation\n    @: retryOn\n    int: limit\n    @: delay := 0\n    @: arguments := ()\n    return: @"
+          "source_declaration": "FxRetryValue:\n    @: operation retryOn\n    int: limit\n    @: delay := 0, arguments := ()\n    return: @"
         }
       }
     ],
@@ -17847,7 +17849,7 @@
             "SequenceElement"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxArrayFill:\n    @: target\n    @: value\n    return: @"
+          "source_declaration": "FxArrayFill:\n    @: target value\n    return: @"
         }
       }
     ],
@@ -17928,7 +17930,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxLowerBound:\n    @: items\n    @: needle\n    @: less\n    return: int"
+          "source_declaration": "FxLowerBound:\n    @: items needle less\n    return: int"
         }
       }
     ],
@@ -18088,7 +18090,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxMapMany:\n    @: sources\n    @: transform\n    return: @"
+          "source_declaration": "FxMapMany:\n    @: sources transform\n    return: @"
         }
       }
     ],

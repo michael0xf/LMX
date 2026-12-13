@@ -1,2 +1,3 @@
-int: measured geo\tessellation\libtess2\tessGetVertexCount(tess)
-int: atLeast16 measured >= 16
+int:
+    measured := geo\tessellation\libtess2\tessGetVertexCount(tess)
+    atLeast16 := measured >= 16

@@ -1,6 +1,5 @@
 Policy:
-    int: income
-    int: expense
+    int: income expense
     return: int
     eligible:
         return: income - expense >= 30
@@ -14,8 +13,7 @@ Presenter:
         return: 422
 
 UseCase:
-    int: income
-    int: expense
+    int: income expense
     @: output
     return: int
     execute:

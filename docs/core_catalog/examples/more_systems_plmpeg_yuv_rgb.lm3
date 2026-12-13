@@ -4,9 +4,10 @@ include: "../bindings/standard.lm2"
 MoreSystemsPlmpegYuvRgb:
     return: int
     run:
-        []uchar: luma := [16 235 16 235]
-        []uchar: cb := [128]
-        []uchar: cr := [128]
+        []uchar:
+            luma := [16 235 16 235]
+            cb := [128]
+            cr := [128]
         [12]uchar: rgb
         video\pl_mpeg\plm_frame_t: frame
         Standard\memset(@frame 0 sizeof(frame))

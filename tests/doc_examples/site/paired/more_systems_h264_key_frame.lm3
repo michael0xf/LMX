@@ -12,12 +12,13 @@ MoreSystemsH264KeyFrame:
         config\gop := 1
         config\const_input_flag := 1
         config\num_layers := 1
-        int: persistentSize 0
-        int: scratchSize 0
+        int:
+            persistentSize := 0
+            scratchSize := 0
         Standard\assert(video\minih264\H264E_sizeof(@config @persistentSize @scratchSize) = Minih264Native\H264E_STATUS_SUCCESS())
-        @video\minih264\H264E_persist_t: encoder Standard\malloc(persistentSize)
-        @video\minih264\H264E_scratch_t: scratch Standard\malloc(scratchSize)
-        @uchar: pixels Standard\malloc(384)
+        @video\minih264\H264E_persist_t: encoder := Standard\malloc(persistentSize)
+        @video\minih264\H264E_scratch_t: scratch := Standard\malloc(scratchSize)
+        @uchar: pixels := Standard\malloc(384)
         Standard\assert(encoder != 0 && scratch != 0 && pixels != 0)
         Standard\memset(pixels 128 384)
         Standard\assert(video\minih264\H264E_init(encoder @config) = Minih264Native\H264E_STATUS_SUCCESS())
@@ -35,17 +36,18 @@ MoreSystemsH264KeyFrame:
         options\desired_frame_bytes := 1000
         options\qp_min := 10
         options\qp_max := 20
-        @uchar: encoded 0
-        int: size 0
-        int: sps 0
-        int: pps 0
-        int: idr 0
+        @uchar: encoded := 0
+        int:
+            size := 0
+            sps := 0
+            pps := 0
+            idr := 0
         Standard\assert(video\minih264\H264E_encode(encoder scratch @options @frame @encoded @size) = Minih264Native\H264E_STATUS_SUCCESS())
         Standard\assert(encoded != 0 && size > 8)
-        int: i 0
+        int: i := 0
         while: i + 3 < size
             if: encoded[i] = 0 && encoded[i + 1] = 0 && encoded[i + 2] = 1
-                int: kind encoded[i + 3] & 31
+                int: kind := encoded[i + 3] & 31
                 sps := sps | (kind = 7)
                 pps := pps | (kind = 8)
                 idr := idr | (kind = 5)

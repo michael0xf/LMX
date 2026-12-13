@@ -69,7 +69,7 @@ Balking returns a refusal, whereas Guarded Suspension retains the wait. LMX chec
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 106 | 11 |
+| LMX | 120 | 11 |
 | Java | 211 | 6 |
 | Rust | 296 | 9 |
 

@@ -5,8 +5,7 @@ include: "../bindings/extensions/media_dr_wav.lm2"
 MoreSystemsWavMemory:
     return: int
     run:
-        audio\dr_wav\drwav: writer
-        audio\dr_wav\drwav: reader
+        audio\dr_wav\drwav: writer reader
         DrWavNative\Format: format
         format\container := DrWavNative\drwav_container_riff()
         format\format := DrWavNative\DR_WAVE_FORMAT_PCM()

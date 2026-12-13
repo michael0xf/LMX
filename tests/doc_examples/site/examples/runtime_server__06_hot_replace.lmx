@@ -20,7 +20,7 @@ LmxServerExampleReplace:
     return: @LmxServerReceipt
     replace:
         throws: copy(@LmxServerPortThrows)
-        return: service\replaceHandler(replacement := LmxServerExampleTextOnlyHandler\execute)
+        return: service\replaceHandler(replacement := @LmxServerExampleTextOnlyHandler\execute)
 
 # A local agent posts the stable replace entry to the Service owner lane.
 # Calls subsequently reaching submitText/submitGraph read the new slot there.
@@ -31,7 +31,7 @@ LmxServerExamplePostReplace:
     replace:
         post:
             ask:
-                service\replaceHandler(replacement := LmxServerExampleTextOnlyHandler\execute)
+                service\replaceHandler(replacement := @LmxServerExampleTextOnlyHandler\execute)
             answer:
                 sink\Receiver\accept
             catch:

@@ -5,10 +5,11 @@ include: "../bindings/extensions/jansson.lm2"
 JanssonStrictDecode:
     return: int
     run:
-        []char: duplicateKeysJson := "{\"mode\":\"safe\",\"mode\":\"fast\"}\0"
-        []char: validJson := "{\"name\":\"\\u03b1\",\"count\":42}\0"
-        []char: nameKey := "name\0"
-        []char: countKey := "count\0"
+        []char:
+            duplicateKeysJson := "{\"mode\":\"safe\",\"mode\":\"fast\"}\0"
+            validJson := "{\"name\":\"\\u03b1\",\"count\":42}\0"
+            nameKey := "name\0"
+            countKey := "count\0"
         @document\json\jansson\json_t: invalid := document\json\loads(@duplicateKeysJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
         Standard\assert(invalid = 0)
         @document\json\jansson\json_t: root := document\json\loads(@validJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)

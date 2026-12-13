@@ -13,18 +13,14 @@ The listing does not execute a network round trip. The transport profile specifi
 ## LMX
 
 ```lmx
-independent: AccountDto:
-    int: id := 0
-    int: cents := 0
-
 Export:
     @: account
     return: @
     dto:
-        return: (merge(@AccountDto, (int: id := account\int\id; int: cents := account\int\cents)))
+        return: (int: id := account\int\id, cents := account\int\cents)
 ```
 
-AccountDto is an independent template of two ready-made primitive fields. dto copies it, explicitly writes the computed values into the slots, and returns the completed DTO. The LMX HTTP profile already carries application/lmx; projection precedes serialization and Message intake. simplification: One merge initializes both independent DTO fields; the source account is not returned.
+`dto` constructs a two-integer record. It retains no account link, token or domain method.
 
 [Standalone listing](examples/lmx/023_dto.lm3)
 
@@ -62,7 +58,7 @@ Projection is explicit in all three variants. The mere presence of a serializer 
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 137 | 8 |
+| LMX | 84 | 5 |
 | Python | 145 | 7 |
 | C# | 197 | 5 |
 

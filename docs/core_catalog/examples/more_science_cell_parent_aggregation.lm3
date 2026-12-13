@@ -4,8 +4,7 @@ include: "../bindings/extensions/geospatial_h3.lm2"
 CellParentAggregation:
     return: int
     run:
-        geo\h3\H3Index: cell
-        geo\h3\H3Index: parent
+        geo\h3\H3Index: cell parent
         [17]char: text
         Standard\assert(geo\stringToH3("8928308280fffff" @cell) = H3Native\success())
         Standard\assert(geo\isValidCell(cell) && geo\getResolution(cell) = 9)

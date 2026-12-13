@@ -3,8 +3,7 @@
 
 C99SignatureData_systems_microtar:
     d_786ef7c27e5cc19f545a:
-        @BridgeAbi\Pointer: arg_tar
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_tar arg_data
         unsigned: arg_size
         return: int
     d_841c03108e8a42b927cc:

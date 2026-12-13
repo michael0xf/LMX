@@ -3,111 +3,67 @@
 
 C99SignatureData_tensors_utensil:
     d_0308340c09fac4069df7:
-        @BridgeAbi\Pointer: arg_o
-        @BridgeAbi\Pointer: arg_s
-        @BridgeAbi\Pointer: arg_a
+        @BridgeAbi\Pointer: arg_o arg_s arg_a
         return: @BridgeAbi\Pointer
     d_0a16fc467927ae539fcc:
-        @BridgeAbi\Pointer: arg_objs
-        @BridgeAbi\Pointer: arg_keys
+        @BridgeAbi\Pointer: arg_objs arg_keys
         int: arg_n
         return: @BridgeAbi\Pointer
     d_1b15a67f9173f168902d:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2 arg_arg3
         int: arg_arg4
     d_1e47a92a825c573a44e1:
-        @BridgeAbi\Pointer: arg_ctx
-        @BridgeAbi\Pointer: arg_graph
-        @BridgeAbi\Pointer: arg_feed_keys
-        @BridgeAbi\Pointer: arg_feed_bufs
-        @BridgeAbi\Pointer: arg_feed_shapes
+        @BridgeAbi\Pointer: arg_ctx arg_graph arg_feed_keys arg_feed_bufs arg_feed_shapes
         int: arg_nfeeds
-        @BridgeAbi\Pointer: arg_res_keys
-        @BridgeAbi\Pointer: arg_res_bufs
-        @BridgeAbi\Pointer: arg_res_shapes
+        @BridgeAbi\Pointer: arg_res_keys arg_res_bufs arg_res_shapes
         int: arg_nres
     d_36eefd88b6a1dedabad7:
-        @BridgeAbi\Pointer: arg_buf
-        @BridgeAbi\Pointer: arg_shape
+        @BridgeAbi\Pointer: arg_buf arg_shape
         return: @BridgeAbi\Pointer
     d_3e5797ab6689c93fd2a1:
-        @BridgeAbi\Pointer: arg_graph
-        @BridgeAbi\Pointer: arg_shape
+        @BridgeAbi\Pointer: arg_graph arg_shape
         return: @BridgeAbi\Pointer
     d_3e7eba019dd0e2fc2c66:
-        @BridgeAbi\Pointer: arg_o
-        @BridgeAbi\Pointer: arg_s
+        @BridgeAbi\Pointer: arg_o arg_s
         return: @BridgeAbi\Pointer
     d_454f9f7f09d5d2db21cf:
-        @BridgeAbi\Pointer: arg_o
-        @BridgeAbi\Pointer: arg_s
-        @BridgeAbi\Pointer: arg_a
+        @BridgeAbi\Pointer: arg_o arg_s arg_a
     d_4ca2836ee25cffc21b72:
-        @BridgeAbi\Pointer: arg_o
-        @BridgeAbi\Pointer: arg_s
-        long: arg_a
-        long: arg_b
-        long: arg_c
-        long: arg_d
+        @BridgeAbi\Pointer: arg_o arg_s
+        long: arg_a arg_b arg_c arg_d
         return: @BridgeAbi\Pointer
     d_626bd31c008fc6f377ee:
         @BridgeAbi\Pointer: arg_ctx
     d_86887bb5ebb6c9d0b691:
         return: @BridgeAbi\Pointer
     d_8978509aca97b084b0b7:
-        @BridgeAbi\Pointer: arg_o
-        @BridgeAbi\Pointer: arg_s
+        @BridgeAbi\Pointer: arg_o arg_s
     d_8dd35f6e797693b1d35a:
         @BridgeAbi\Pointer: arg_objs
         int: arg_n
         return: @BridgeAbi\Pointer
     d_916c1b44666aac0efecd:
-        int: arg_a
-        int: arg_b
-        int: arg_c
-        int: arg_d
+        int: arg_a arg_b arg_c arg_d
         return: @BridgeAbi\Pointer
     d_a8188c8d35376e6f8c92:
         @BridgeAbi\Pointer: arg_slot
-        int: arg_N
-        int: arg_C
-        int: arg_H
-        int: arg_W
-        int: arg_Cout
-        int: arg_KH
-        int: arg_KW
-        int: arg_stride
-        int: arg_pad
+        int: arg_N arg_C arg_H arg_W arg_Cout arg_KH arg_KW arg_stride arg_pad
         return: @BridgeAbi\Pointer
     d_ab6e7017219f0ccdd601:
-        @BridgeAbi\Pointer: arg_o
-        @BridgeAbi\Pointer: arg_s
-        long: arg_a
-        long: arg_b
+        @BridgeAbi\Pointer: arg_o arg_s
+        long: arg_a arg_b
         return: @BridgeAbi\Pointer
     d_ac46213560ceaea88faa:
         @BridgeAbi\Pointer: arg_g
     d_b957610b78f2178e0595:
-        @BridgeAbi\Pointer: arg_c
-        @BridgeAbi\Pointer: arg_name
+        @BridgeAbi\Pointer: arg_c arg_name
         return: @BridgeAbi\Pointer
     d_bb5bb1b3a77487eecdeb: ()
     d_bd47dbfd8e2d57fe5cdb:
-        int: arg_N
-        int: arg_C
-        int: arg_H
-        int: arg_W
-        int: arg_Cout
-        int: arg_KH
-        int: arg_KW
-        int: arg_stride
-        int: arg_pad
+        int: arg_N arg_C arg_H arg_W arg_Cout arg_KH arg_KW arg_stride arg_pad
         return: @BridgeAbi\Pointer
     d_c0bc049367439afabb08:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
         int: arg_arg3
     d_cb75457edbef177963fa:
         @BridgeAbi\Pointer: arg_c
@@ -116,8 +72,7 @@ C99SignatureData_tensors_utensil:
         long: arg_v
         return: @BridgeAbi\Pointer
     d_ea0f68529152a06f3754:
-        @BridgeAbi\Pointer: arg_o
-        @BridgeAbi\Pointer: arg_s
+        @BridgeAbi\Pointer: arg_o arg_s
         return: ulong
 
 C99Signatures_tensors_utensil:

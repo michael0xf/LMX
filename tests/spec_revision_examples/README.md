@@ -1,9 +1,9 @@
 # Тестовые зеркала изменённых блоков спецификации
 
-Редакция 2026-12-11-editorial: **30 различных текстов**, **36 действующих мест**
-и **46 текстов в истории без действующего места**. Идентичный код EN/RU
+Редакция 2026-12-13: **30 различных текстов**, **36 действующих мест**
+и **70 текстов в истории без действующего места**. Идентичный код EN/RU
 может иметь один тестовый исходник и несколько точных мест происхождения.
-Область tests/doc_examples (patterns и ARROW_EXAMPLES) остаётся отдельной.
+Примеры из `patterns`, `comparision` и `ARROW_EXAMPLES.md` входят в отдельный каталог [tests/doc_examples](../doc_examples/README.md).
 
 [manifest.json](manifest.json) перечисляет текущие документы, номера блоков,
 строки, SHA-256 документа и нормализованного кода. [source_selection.json](source_selection.json)
@@ -42,7 +42,7 @@ ID; старые нормативные наблюдения и результа
 
 После завершения правок документов:
 
-    python3 -B tests/spec_revision_examples/sync_from_sources.py --baseline /path/to/immutable/LMX
+    python3 -B tests/spec_revision_examples/sync_from_sources.py --baseline /path/to/immutable/LMX --revision 2026-12-13
 
 Для повторной проверки плана без записи добавить --check. Инструмент сравнивает
 старые тексты целиком, сохраняет историю, затем обновляет src и manifest вместе.

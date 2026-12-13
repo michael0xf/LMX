@@ -1,2 +1,1 @@
-int: observed db\redis\hiredis\redisLibevAttach(ac)
-int: matches observed = expected
+int: observed := db\redis\hiredis\redisLibevAttach(ac), matches := observed = expected

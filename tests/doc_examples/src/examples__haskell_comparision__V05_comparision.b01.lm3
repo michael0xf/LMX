@@ -1,0 +1,43 @@
+Indicator:
+    int:
+        command
+        fault := 0
+        commanded := 0
+        sensed := 0
+        writes := 0
+        reads := 0
+        trace := 0
+    return: int
+    mark:
+        node\int\trace := node\int\trace * 10 + command
+        return: 1
+    set:
+        node\int\commanded := command
+        node\int\writes += 1
+        mark(command)
+        if: node\int\fault = 0
+            node\int\sensed := command
+        if: node\int\fault = 1
+            node\int\sensed := 0
+        if: node\int\fault = 2
+            node\int\sensed := 1
+        return: 1
+    observe:
+        node\int\reads += 1
+        mark(2)
+        return: node\int\sensed
+
+Commissioning:
+    @: candidate
+    int: command
+    return: int
+    cycle:
+        int:
+            ack := candidate\set(command := command)
+            seen := candidate\observe()
+        return: ack = 1 && seen = command
+    check:
+        int:
+            on := cycle(candidate := candidate, command := 1)
+            off := cycle(candidate := candidate, command := 0)
+        return: on && off

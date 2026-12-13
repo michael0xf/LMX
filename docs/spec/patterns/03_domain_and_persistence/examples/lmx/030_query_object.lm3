@@ -1,6 +1,5 @@
 RangeQuery:
-    int: minimum
-    int: maximum
+    int: minimum maximum
     @: db
     return: @
     execute:

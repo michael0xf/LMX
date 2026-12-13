@@ -8,4 +8,4 @@ SpngNative:
             return: c.SPNG_FMT_RGBA8
     ---
     SPNG_FMT_RGBA8CallSignature :: SPNG_FMT_RGBA8Call
-    @SPNG_FMT_RGBA8CallSignature: SPNG_FMT_RGBA8 SPNG_FMT_RGBA8Call\run
+    @SPNG_FMT_RGBA8CallSignature: SPNG_FMT_RGBA8 := SPNG_FMT_RGBA8Call\run

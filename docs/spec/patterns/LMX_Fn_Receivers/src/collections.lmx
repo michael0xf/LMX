@@ -13,8 +13,7 @@ FxMapOutput:
     return: @
     make:
         throws: copy(@FxThrows\sequence)
-        int: count := 0
-        int: j := 0
+        int: count := 0, j := 0
         while: j < length(columns)
             @: source := columns[j]
             FxSeqInfo\get(source)
@@ -26,17 +25,15 @@ FxMapOutput:
 
 # Keep the current traversal in CODE locals across nested callback calls.
 FxMapRows:
-    @: columns
-    @: output
-    @: transform
+    @: columns output transform
     return: @
     fill:
         throws: copy(@FxThrows\traversal)
-        @: inputs := columns
-        @: result := output
-        @: callback := transform
-        int: width := length(inputs)
-        int: i := 0
+        @:
+            inputs := columns
+            result := output
+            callback := transform
+        int: width := length(inputs), i := 0
         while: i < length(result)
             @: args := FxSeqAllocate\make([]@, width)
             int: j := 0
@@ -48,8 +45,7 @@ FxMapRows:
         return: result
 
 FxMapMany:
-    @: sources
-    @: transform
+    @: sources transform
     return: @
     mapMany:
         throws: copy(@FxThrows\traversal) FxArity
@@ -62,35 +58,32 @@ FxMapMany:
         return: FxMapRows\fill(columns result transform)
 
 FxMap:
-    @: items
-    @: transform
+    @: items transform
     return: @
     map:
         throws: copy(@FxThrows\traversal)
-        @: columns := FxOne\make(items)
-        @: result := FxMapOutput\make(columns)
+        @: columns := FxOne\make(items), result := FxMapOutput\make(columns)
         if: length(result) = 0
             return: result
         return: FxMapRows\fill(columns result transform)
 
 FxFilter:
-    @: items
-    @: accepts
+    @: items accepts
     return: @
     filter:
         throws: copy(@FxThrows\traversal)
-        @: sourceItems := items
-        @: info := FxSeqInfo\get(sourceItems)
+        @: sourceItems := items, info := FxSeqInfo\get(sourceItems)
         int: count := length(sourceItems)
-        @: result := FxSeqAllocate\make(info\arrayType count)
+        @: result := FxSeqAllocate\make(info\lmx\arrayType count)
         int: used := 0
         if: count = 0
             return: result
         @: callback := accepts
         int: i := 0
         while: i < count
-            @: item := FxSeqRead\read(sourceItems i)
-            @: flagRecord := FxApply\apply(callback, FxOne\make(item))
+            @:
+                item := FxSeqRead\read(sourceItems i)
+                flagRecord := FxApply\apply(callback, FxOne\make(item))
             # Keep filter's established ordinary int-result admission channel.
             int: flag := \flagRecord
             if: flag != 0
@@ -101,9 +94,7 @@ FxFilter:
         return: result
 
 FxFold:
-    @: items
-    @: seed
-    @: step
+    @: items seed step
     return: @
     fold:
         throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex
@@ -122,12 +113,12 @@ FxFold:
         return: accumulator
 
 FxPair:
-    @: first := 0
-    @: second := 0
+    @:
+        first := 0
+        second := 0
 
 FxZip:
-    @: first
-    @: second
+    @: first second
     return: @
     zip:
         throws: copy(@FxThrows\sequence)
@@ -139,7 +130,7 @@ FxZip:
         @: result := FxSeqAllocate\make([]@, count)
         int: i := 0
         while: i < count
-            @: pair := (@: first := 0; @: second := 0)
+            @: pair := (merge(@FxPair, ()))
             pair\@\first := FxSeqRead\read(first i)
             pair\@\second := FxSeqRead\read(second i)
             result[i] := pair
@@ -147,31 +138,25 @@ FxZip:
         return: result
 
 FxZipWith:
-    @: first
-    @: second
-    @: combine
+    @: first second combine
     return: @
     zipWith:
         throws: copy(@FxThrows\traversal)
-        @: columns := FxTwo\make(first second)
-        @: result := FxMapOutput\make(columns)
+        @: columns := FxTwo\make(first second), result := FxMapOutput\make(columns)
         if: length(result) = 0
             return: result
         return: FxMapRows\fill(columns result combine)
 
 FxScan:
-    @: items
-    @: seed
-    @: step
+    @: items seed step
     return: @
     scan:
         throws: copy(@FxThrows\traversal)
         @: sourceItems := items
         FxSeqInfo\get(sourceItems)
         int: count := length(sourceItems)
-        @: result := FxSeqAllocate\make([]@, 0)
-        @: info := FxSeqInfo\get(result)
-        int: total := FxSeqSize\sum(count 1 info\maxLength)
+        @: result := FxSeqAllocate\make([]@, 0), info := FxSeqInfo\get(result)
+        int: total := FxSeqSize\sum(count 1 info\int\maxLength)
         sys\resize(result total)
         @: accumulator := seed
         result[0] := accumulator
@@ -187,8 +172,7 @@ FxScan:
         return: result
 
 FxTraverse:
-    @: items
-    @: next
+    @: items next
     return: @
     traverse:
         throws: copy(@FxThrows\traversal)
@@ -201,8 +185,9 @@ FxTraverse:
         @: callback := next
         int: i := 0
         while: i < count
-            @: item := FxSeqRead\read(sourceItems i)
-            @: record := FxApply\apply(callback, FxOne\make(item))
+            @:
+                item := FxSeqRead\read(sourceItems i)
+                record := FxApply\apply(callback, FxOne\make(item))
             @FxMaybe: answer := record
             if: answer\int\present = 0
                 return: answer
@@ -224,8 +209,7 @@ FxTranspose:
             return: result
         @: first := FxSeqRead\read(rows 0)
         FxSeqInfo\get(first)
-        int: width := length(first)
-        int: i := 0
+        int: width := length(first), i := 0
         while: i < height
             @: row := FxSeqRead\read(rows i)
             FxSeqInfo\get(row)
@@ -233,7 +217,7 @@ FxTranspose:
                 throw: FxShape()
             i += 1
         @: resultInfo := FxSeqInfo\get(result)
-        FxSeqSize\sum(0 width resultInfo\maxLength)
+        FxSeqSize\sum(0 width resultInfo\int\maxLength)
         sys\resize(result width)
         int: j := 0
         while: j < width
@@ -248,13 +232,15 @@ FxTranspose:
         return: result
 
 FxGroup:
-    @: key := 0
-    @: items := 0
+    @:
+        key := 0
+        items := 0
 
 FxGroupBy:
-    @: items
-    @: keyOf := 0
-    @: sameKey := 0
+    @:
+        items
+        keyOf := 0
+        sameKey := 0
     return: @
     groupBy:
         throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
@@ -264,15 +250,15 @@ FxGroupBy:
         @: result := FxSeqAllocate\make([]@, 0)
         if: count = 0
             return: result
-        @: projectKey := keyOf
-        @: equalKey := 0
+        @: projectKey := keyOf, equalKey := 0
         if: count > 1
             equalKey := sameKey
         int: i := 0
         while: i < count
-            @: item := FxSeqRead\read(sourceItems i)
-            @: key := FxProjectValue\get(item projectKey)
-            @: group := 0
+            @:
+                item := FxSeqRead\read(sourceItems i)
+                key := FxProjectValue\get(item projectKey)
+                group := 0
             int: j := 0
             while: j < length(result)
                 @FxGroup: candidate := result[j]
@@ -282,11 +268,11 @@ FxGroupBy:
                     break
                 j += 1
             if: group = 0
-                @: freshGroup := (@: key := 0; @: items := 0)
+                @: freshGroup := (merge(@FxGroup, ()))
                 group := freshGroup
-                group\key := key
-                group\items := FxSeqAllocate\make([]@, 0)
+                group\@\key := key
+                group\@\items := FxSeqAllocate\make([]@, 0)
                 FxSeqPush\append(result group)
-            FxSeqPush\append(group\items item)
+            FxSeqPush\append(group\@\items item)
             i += 1
         return: result

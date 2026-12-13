@@ -72,7 +72,7 @@ class Validator:
     def __init__(self, patterns, baseline, source_review=None):
         self.patterns = patterns.resolve()
         self.spec = self.patterns.parent
-        self.examples = self.patterns / 'examples'
+        self.examples = self.patterns / '../comparision'
         self.baseline = baseline.resolve()
         self.checks = []
         self.errors = []
@@ -336,9 +336,12 @@ class Validator:
     def haskell(self):
         directory = self.examples / 'haskell_comparision'
         index = self.read(directory / 'comparison_index.json')
-        baseline_index_path = self.baseline / 'patterns/examples/haskell_comparision/comparison_index.json'
+        baseline_examples = self.baseline / 'comparision'
+        if not baseline_examples.is_dir():
+            baseline_examples = self.baseline / 'patterns/examples'
+        baseline_index_path = baseline_examples / 'haskell_comparision/comparison_index.json'
         if not baseline_index_path.is_file():
-            baseline_index_path = self.baseline / 'patterns/examples/haskell/comparison_index.json'
+            baseline_index_path = baseline_examples / 'haskell/comparison_index.json'
         baseline_index = self.read(baseline_index_path)
         original = {item['id']: item for item in baseline_index.get('entries', [])}
         entries = index.get('entries', [])
@@ -367,7 +370,7 @@ class Validator:
                 now_names = source_files(now)
                 self.check(len(old_names) == len(now_names), label + '/' + style + ': baseline boundary cardinality')
                 for old_name, new_name in zip(old_names, now_names):
-                    before = self.baseline / 'patterns/examples' / old_name
+                    before = baseline_examples / old_name
                     after = self.examples / new_name
                     old_bytes = before.read_bytes() if before.is_file() else None
                     new_bytes = after.read_bytes() if after.is_file() else None
@@ -571,7 +574,7 @@ class Validator:
                     if total:
                         csv_expected.append([str(v) if v is not None else '' for v in total['values']])
                     csv_expected.append([])
-            if stem in {'STATISTICS_2026-11-22', 'examples/STATISTICS'}:
+            if stem in {'STATISTICS_2026-11-22', '../comparision/STATISTICS'}:
                 observed = list(csv.reader(self.text(self.patterns / (stem + '.csv')).lstrip('\ufeff').splitlines()))
                 if csv_expected and csv_expected[-1] == []:
                     csv_expected.pop()

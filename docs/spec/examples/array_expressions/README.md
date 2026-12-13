@@ -31,26 +31,21 @@
 # and rank two; ordinary operators select scalar cells at maximum depth (explicit depth zero).
 
 MatrixExpression:
-    @: a
-    @: b
-    @: e
+    @: a b e
     return: @
     run:
         throws: copy(@`[*]`\throws) copy(@`+`\throws)
         return: a [*] b + e
 
 ElementwiseExpression:
-    @: a
-    @: b
-    @: e
+    @: a b e
     return: @
     run:
         throws: copy(@fuse\throws) copy(@`*`\throws) copy(@`+`\throws)
         return: fuse(a * b + e)
 
 SameCoordinates:
-    @: left
-    @: right
+    @: left right
     return: @
     run:
         throws: copy(@`=`\throws)
@@ -76,8 +71,7 @@ SameCoordinates:
 
 FusedUpdate:
     []: values
-    dynamic: scale
-    dynamic: bias
+    dynamic: scale bias
     return: @
     run:
         throws: copy(@fuse\throws) copy(@`:=`\throws) copy(@`*`\throws) copy(@`+`\throws)
@@ -87,8 +81,7 @@ FusedUpdate:
 ConditionalFusion:
     []: values
     int: enabled
-    dynamic: scale
-    dynamic: bias
+    dynamic: scale bias
     return: @
     run:
         throws: copy(@fuse\throws) copy(@`*`\throws) copy(@`+`\throws)
@@ -112,9 +105,10 @@ Rotation:
     return: @
     run:
         throws: copy(@`:=`\throws)
-        int: a := 1
-        int: b := 2
-        int: c := 3
+        int:
+            a := 1
+            b := 2
+            c := 3
         (a b c) := (b c a)
         return: (a b c)
 ```
@@ -133,16 +127,14 @@ FlatDepth:
     return: @
     run:
         throws: copy(@`[*]`\throws) copy(@`*`\throws)
-        [2][2]int: a := [1 2; 3 4]
-        [2][2]int: b := [[5 6] [7 8]]
+        [2][2]int: a := [1 2; 3 4], b := [[5 6] [7 8]]
         return: (a [*] b; a .(1)[*] b; a * b)
 
 FlatDepthFusion:
     return: @
     run:
         throws: copy(@fuse\throws) copy(@`*`\throws) copy(@`+`\throws)
-        [2][2]int: a := [1 2; 3 4]
-        [2][2]int: b := [[5 6] [7 8]]
+        [2][2]int: a := [1 2; 3 4], b := [[5 6] [7 8]]
         return: fuse(a * b + 1)
 ```
 
@@ -160,17 +152,17 @@ InlineChain:
     return: @
     run:
         throws: copy(@`+`\throws)
-        int: a := 1
-        int: b := 2
-        int: d := 4
+        int:
+            a := 1
+            b := 2
+            d := 4
         return: a + b + [10 20] + d
 
 InlineMatrixChain:
     return: @
     run:
         throws: copy(@`[+]`\throws)
-        [1][2]int: arr0 := [1 2]
-        [1][2]int: arr1 := [10 20]
+        [1][2]int: arr0 := [1 2], arr1 := [10 20]
         return: arr0 [+] arr1 [+] ([1][2]int: [100 200])
 ```
 
@@ -187,9 +179,10 @@ InlineSingletonMismatch:
     return: @
     run:
         throws: copy(@`+`\throws)
-        @: arr0 := [1 2]
-        @: arr1 := [10 20]
-        @: arr2 := [100 200]
+        @:
+            arr0 := [1 2]
+            arr1 := [10 20]
+            arr2 := [100 200]
         return: arr0 + arr1 + [arr2]
 ```
 
@@ -248,7 +241,7 @@ EmptyMatrixPower:
 
 [Полный исходник](matrix_bridge_models.lm3).
 
-Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. Типы входят в пути графа. В `Tensor` два вхождения `@`, поэтому `view\[0]@\array` получает адрес массива `@values`, а `view\[1]@\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.
+Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. Типы входят в пути графа. В `Tensor` оба поля лежат под одной головой `@`. Поле `view\@\array` получает адрес массива `@values`, а `view\@\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.
 
 - `ReverseMatrixView\make(reverseAxisAccess := @ProvidedReverseAxis)`: {"model": "BridgeData\\Tensor", "source_type": "[2][3]double", "declared_shape_source": "shared actual Array TYPE", "tensor_fields": ["array", "access"], "resolved_access": {"shape": [2, 3], "strides": [3, -1], "offset": 2, "reachable_range": [0, 5]}, "logical_flat": [3, 2, 1, 6, 5, 4], "native_admission": "REQUIRE_IMPLEMENTATION"}.
 - `PlanarComplexVector\make()`: {"model": "BridgeData\\ComplexBuffer", "layout": "planar", "profile": "double", "component_shape": [2, 3], "logical_shape": [3], "real": [1, 2, 3], "imaginary": [10, 20, 30], "component_shape_source": "shared [2][3]double Array TYPE; Tensor.access=0"}.
@@ -272,8 +265,8 @@ ReverseMatrixView:
         throws: BridgeLowerError
         [2][3]double: values := [1 2 3; 4 5 6]
         @: view := (merge(@BridgeData\Tensor, ()))
-        view\[0]@\array := @values
-        view\[1]@\access := reverseAxisAccess(array := @values, axis := 1)
+        view\@\array := @values
+        view\@\access := reverseAxisAccess(array := @values, axis := 1)
         # Logical rows are [3 2 1] and [6 5 4]. Shape (2,3) remains in TYPE;
         # effective signed strides (3,-1), offset 2 belong to the access plan.
         return: view
@@ -285,14 +278,14 @@ PlanarComplexVector:
     make:
         [2][3]double: values := [1 2 3; 10 20 30]
         @: view := (merge(@BridgeData\Tensor, ()))
-        view\[0]@\array := @values
+        view\@\array := @values
         # access=0 uses the source TYPE and its normal dense access plan.
         @: result := (merge(@BridgeData\ComplexBuffer, ()))
         result\@BridgeData\Tensor\components := view
-        sys\resize(result\[0][]char\layout 6)
-        result\[0][]char\layout := "planar"
-        sys\resize(result\[1][]char\profile 6)
-        result\[1][]char\profile := "double"
+        sys\resize(result\[]char\layout 6)
+        result\[]char\layout := "planar"
+        sys\resize(result\[]char\profile 6)
+        result\[]char\profile := "double"
         return: result
 
 # CSR rows [10,0,20] and [0,30,0], zero-based indices and nnz=3.
@@ -302,15 +295,15 @@ SparseMatrixData:
         [3]double: values := [10 20 30]
         @: entries := (merge(@BridgeData\Buffer, ()))
         entries\@\array := @values
-        entries\[1]size_t\count := 3
+        entries\size_t\count := 3
         @: result := (merge(@BridgeData\SparseMatrix, ()))
         sys\resize(result\[]char\format 3)
         result\[]char\format := "csr"
         result\[2]size_t\shape := ([2]size_t: [2 3])
         result\@\values := entries
-        sys\resize(result\[0][]size_t\indices 3)
-        result\[0][]size_t\indices := ([]size_t: [0 2 1])
-        sys\resize(result\[1][]size_t\pointers 3)
-        result\[1][]size_t\pointers := ([]size_t: [0 2 3])
+        sys\resize(result\[]size_t\indices 3)
+        result\[]size_t\indices := ([]size_t: [0 2 1])
+        sys\resize(result\[]size_t\pointers 3)
+        result\[]size_t\pointers := ([]size_t: [0 2 3])
         return: result
 ```

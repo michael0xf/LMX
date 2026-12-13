@@ -14,8 +14,7 @@ C99SignatureData_control_extra_libcanard:
         @BridgeAbi\Pointer: arg_self
         i64: arg_timestamp
         @BridgeAbi\NativeValue: arg_priority
-        @BridgeAbi\Integer: arg_source_node_id
-        @BridgeAbi\Integer: arg_transfer_id
+        @BridgeAbi\Integer: arg_source_node_id arg_transfer_id
         @BridgeAbi\NativeValue: arg_payload
     d_8be702d4ae83c34ef518:
         @BridgeAbi\Pointer: arg_arg1
@@ -26,8 +25,7 @@ C99SignatureData_control_extra_libcanard:
         @BridgeAbi\Pointer: arg_filters
         return: _Bool
     d_fbb9daf9de47748fcd7b:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_user_context
+        @BridgeAbi\Pointer: arg_arg1 arg_user_context
         i64: arg_deadline
         @BridgeAbi\Integer: arg_iface_index
         _Bool: arg_fd

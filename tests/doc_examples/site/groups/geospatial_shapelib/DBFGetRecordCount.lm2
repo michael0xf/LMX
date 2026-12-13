@@ -1,2 +1,1 @@
-int: measured geo\shapelib\DBFGetRecordCount(psDBF)
-int: atLeast16 measured >= 16
+int: measured := geo\shapelib\DBFGetRecordCount(psDBF), atLeast16 := measured >= 16

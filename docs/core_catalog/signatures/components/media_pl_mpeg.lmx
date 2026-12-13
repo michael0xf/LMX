@@ -7,30 +7,24 @@ C99SignatureData_media_pl_mpeg:
         int: arg_bit_count
         return: int
     d_6295d1b84f798db3b8bb:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_user
+        @BridgeAbi\Pointer: arg_self arg_user
     d_6710c5fa68ca2f610e45:
         int: arg_n
         return: u8
     d_76eddb7448b92f3fc66b:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_user
+        @BridgeAbi\Pointer: arg_self arg_user
         return: size_t
     d_8ef469a34074081a98cb:
         @BridgeAbi\Pointer: arg_self
         return: int
     d_ce43833434be33609c30:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_frame
-        @BridgeAbi\Pointer: arg_user
+        @BridgeAbi\Pointer: arg_self arg_frame arg_user
     d_d0f53cb82122b1221f8c:
         @BridgeAbi\Pointer: arg_self
         size_t: arg_offset
         @BridgeAbi\Pointer: arg_user
     d_d1b15b675e3a808ec9d0:
-        @BridgeAbi\Pointer: arg_self
-        @BridgeAbi\Pointer: arg_samples
-        @BridgeAbi\Pointer: arg_user
+        @BridgeAbi\Pointer: arg_self arg_samples arg_user
     d_d67b7426553989fc1cb6:
         @BridgeAbi\Pointer: arg_self
         int: arg_code

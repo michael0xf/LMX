@@ -14,8 +14,9 @@ WriteMessage принимает add(5). Пока событие не доста�
 
 ```lmx
 WriteMessage:
-    int: balance := 0
-    int: amount
+    int:
+        balance := 0
+        amount
     @: transport
     add:
         throws: Amount
@@ -25,8 +26,9 @@ WriteMessage:
         node\@\transport\publish(node\int\balance)
 
 ReadMessage:
-    int: visible := 0
-    int: snapshot
+    int:
+        visible := 0
+        snapshot
     return: int
     apply:
         node\int\visible := snapshot
@@ -89,7 +91,7 @@ func (r *ReadModel) Query() int { return r.Visible }
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 257 | 19 |
+| LMX | 271 | 21 |
 | Java | 395 | 16 |
 | Go | 347 | 12 |
 

@@ -14,10 +14,8 @@
 
 ```lmx
 Work:
-    @: dirty
-    @: db
-    int: id
-    int: cents
+    @: dirty db
+    int: id cents
     mark:
         node\@\dirty\set(id cents)
     writeAll:
@@ -84,7 +82,7 @@ Python использует dict, C# Dictionary, LMX — переданную к
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 224 | 18 |
+| LMX | 242 | 16 |
 | Python | 233 | 11 |
 | C# | 339 | 14 |
 

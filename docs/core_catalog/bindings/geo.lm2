@@ -11,29 +11,32 @@ geo:
     collision:
         cute_c2:
             C2_TYPE:
-                []char: lmxType "C2_TYPE"
-                []char: cType "C2_TYPE"
-                []char: cRole "any"
-                []char: header "cute_c2.h"
-                []char: binding "native_alias"
-                []char: component "bundles_extra:cute_c2"
-                []char: target "LMX::cute_c2"
-                []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "C2_TYPE"
+                    cType := "C2_TYPE"
+                    cRole := "any"
+                    header := "cute_c2.h"
+                    binding := "native_alias"
+                    component := "bundles_extra:cute_c2"
+                    target := "LMX::cute_c2"
+                    source := "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             c2AABB:
-                []char: lmxType "c2AABB"
-                []char: cType "c2AABB"
-                []char: cRole "any"
-                []char: header "cute_c2.h"
-                []char: binding "native_alias"
-                []char: component "bundles_extra:cute_c2"
-                []char: target "LMX::cute_c2"
-                []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "c2AABB"
+                    cType := "c2AABB"
+                    cRole := "any"
+                    header := "cute_c2.h"
+                    binding := "native_alias"
+                    component := "bundles_extra:cute_c2"
+                    target := "LMX::cute_c2"
+                    source := "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             c2AABB_arguments:
                 AB_to_int:
-                    c2AABB: A
-                    c2AABB: B
+                    c2AABB: A B
                     return: int
                     # Arguments:
                     #   A (c2AABB): First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon
@@ -44,19 +47,20 @@ geo:
                         return: c.c2AABBtoAABB(A B)
             ---
             c2Capsule:
-                []char: lmxType "c2Capsule"
-                []char: cType "c2Capsule"
-                []char: cRole "any"
-                []char: header "cute_c2.h"
-                []char: binding "native_alias"
-                []char: component "bundles_extra:cute_c2"
-                []char: target "LMX::cute_c2"
-                []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "c2Capsule"
+                    cType := "c2Capsule"
+                    cRole := "any"
+                    header := "cute_c2.h"
+                    binding := "native_alias"
+                    component := "bundles_extra:cute_c2"
+                    target := "LMX::cute_c2"
+                    source := "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             c2Capsule_arguments:
                 AB_to_int:
-                    c2Capsule: A
-                    c2Capsule: B
+                    c2Capsule: A B
                     return: int
                     # Arguments:
                     #   A (c2Capsule): First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon
@@ -67,19 +71,20 @@ geo:
                         return: c.c2CapsuletoCapsule(A B)
             ---
             c2Circle:
-                []char: lmxType "c2Circle"
-                []char: cType "c2Circle"
-                []char: cRole "any"
-                []char: header "cute_c2.h"
-                []char: binding "native_alias"
-                []char: component "bundles_extra:cute_c2"
-                []char: target "LMX::cute_c2"
-                []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "c2Circle"
+                    cType := "c2Circle"
+                    cRole := "any"
+                    header := "cute_c2.h"
+                    binding := "native_alias"
+                    component := "bundles_extra:cute_c2"
+                    target := "LMX::cute_c2"
+                    source := "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             c2Circle_arguments:
                 AB_to_int:
-                    c2Circle: A
-                    c2Circle: B
+                    c2Circle: A B
                     return: int
                     # Arguments:
                     #   A (c2Circle): First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon
@@ -91,75 +96,89 @@ geo:
                         return: c.c2CircletoCircle(A B)
             ---
             c2GJKCache:
-                []char: lmxType "c2GJKCache"
-                []char: cType "c2GJKCache"
-                []char: cRole "any"
-                []char: header "cute_c2.h"
-                []char: binding "native_alias"
-                []char: component "bundles_extra:cute_c2"
-                []char: target "LMX::cute_c2"
-                []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "c2GJKCache"
+                    cType := "c2GJKCache"
+                    cRole := "any"
+                    header := "cute_c2.h"
+                    binding := "native_alias"
+                    component := "bundles_extra:cute_c2"
+                    target := "LMX::cute_c2"
+                    source := "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             c2Manifold:
-                []char: lmxType "c2Manifold"
-                []char: cType "c2Manifold"
-                []char: cRole "any"
-                []char: header "cute_c2.h"
-                []char: binding "native_alias"
-                []char: component "bundles_extra:cute_c2"
-                []char: target "LMX::cute_c2"
-                []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "c2Manifold"
+                    cType := "c2Manifold"
+                    cRole := "any"
+                    header := "cute_c2.h"
+                    binding := "native_alias"
+                    component := "bundles_extra:cute_c2"
+                    target := "LMX::cute_c2"
+                    source := "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             c2Poly:
-                []char: lmxType "c2Poly"
-                []char: cType "c2Poly"
-                []char: cRole "any"
-                []char: header "cute_c2.h"
-                []char: binding "native_alias"
-                []char: component "bundles_extra:cute_c2"
-                []char: target "LMX::cute_c2"
-                []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "c2Poly"
+                    cType := "c2Poly"
+                    cRole := "any"
+                    header := "cute_c2.h"
+                    binding := "native_alias"
+                    component := "bundles_extra:cute_c2"
+                    target := "LMX::cute_c2"
+                    source := "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             c2Ray:
-                []char: lmxType "c2Ray"
-                []char: cType "c2Ray"
-                []char: cRole "any"
-                []char: header "cute_c2.h"
-                []char: binding "native_alias"
-                []char: component "bundles_extra:cute_c2"
-                []char: target "LMX::cute_c2"
-                []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "c2Ray"
+                    cType := "c2Ray"
+                    cRole := "any"
+                    header := "cute_c2.h"
+                    binding := "native_alias"
+                    component := "bundles_extra:cute_c2"
+                    target := "LMX::cute_c2"
+                    source := "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             c2Raycast:
-                []char: lmxType "c2Raycast"
-                []char: cType "c2Raycast"
-                []char: cRole "any"
-                []char: header "cute_c2.h"
-                []char: binding "native_alias"
-                []char: component "bundles_extra:cute_c2"
-                []char: target "LMX::cute_c2"
-                []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "c2Raycast"
+                    cType := "c2Raycast"
+                    cRole := "any"
+                    header := "cute_c2.h"
+                    binding := "native_alias"
+                    component := "bundles_extra:cute_c2"
+                    target := "LMX::cute_c2"
+                    source := "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             c2TOIResult:
-                []char: lmxType "c2TOIResult"
-                []char: cType "c2TOIResult"
-                []char: cRole "any"
-                []char: header "cute_c2.h"
-                []char: binding "native_alias"
-                []char: component "bundles_extra:cute_c2"
-                []char: target "LMX::cute_c2"
-                []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "c2TOIResult"
+                    cType := "c2TOIResult"
+                    cRole := "any"
+                    header := "cute_c2.h"
+                    binding := "native_alias"
+                    component := "bundles_extra:cute_c2"
+                    target := "LMX::cute_c2"
+                    source := "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             c2h:
-                []char: lmxType "c2h"
-                []char: cType "c2h"
-                []char: cRole "any"
-                []char: header "cute_c2.h"
-                []char: binding "native_alias"
-                []char: component "bundles_extra:cute_c2"
-                []char: target "LMX::cute_c2"
-                []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "c2h"
+                    cType := "c2h"
+                    cRole := "any"
+                    header := "cute_c2.h"
+                    binding := "native_alias"
+                    component := "bundles_extra:cute_c2"
+                    target := "LMX::cute_c2"
+                    source := "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             c2h_arguments:
                 h_to_c2v:
                     c2h: h
@@ -172,19 +191,20 @@ geo:
                         return: c.c2Origin(h)
             ---
             c2m:
-                []char: lmxType "c2m"
-                []char: cType "c2m"
-                []char: cRole "any"
-                []char: header "cute_c2.h"
-                []char: binding "native_alias"
-                []char: component "bundles_extra:cute_c2"
-                []char: target "LMX::cute_c2"
-                []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "c2m"
+                    cType := "c2m"
+                    cRole := "any"
+                    header := "cute_c2.h"
+                    binding := "native_alias"
+                    component := "bundles_extra:cute_c2"
+                    target := "LMX::cute_c2"
+                    source := "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             c2m_arguments:
                 ab:
-                    c2m: a
-                    c2m: b
+                    c2m: a b
                     return: c2m
                     # Arguments:
                     #   a (c2m): 2×2 matrix applied to the right operand, inversely or transposed in the T variant.
@@ -200,19 +220,20 @@ geo:
                         return: c.c2MulmmT(a b)
             ---
             c2r:
-                []char: lmxType "c2r"
-                []char: cType "c2r"
-                []char: cRole "any"
-                []char: header "cute_c2.h"
-                []char: binding "native_alias"
-                []char: component "bundles_extra:cute_c2"
-                []char: target "LMX::cute_c2"
-                []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "c2r"
+                    cType := "c2r"
+                    cRole := "any"
+                    header := "cute_c2.h"
+                    binding := "native_alias"
+                    component := "bundles_extra:cute_c2"
+                    target := "LMX::cute_c2"
+                    source := "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             c2r_arguments:
                 ab:
-                    c2r: a
-                    c2r: b
+                    c2r: a b
                     return: c2r
                     # Arguments:
                     #   a (c2r): Rotation represented by sine and cosine applied to the right operand, inversely or transposed in the
@@ -244,15 +265,17 @@ geo:
                         return: c.c2RotY(r)
             ---
             c2v:
-                []char: lmxType "c2v"
-                []char: cType "c2v"
-                []char: cRole "any"
-                []char: header "cute_c2.h"
-                []char: binding "native_alias"
-                []char: component "bundles_extra:cute_c2"
-                []char: target "LMX::cute_c2"
-                []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "c2v"
+                    cType := "c2v"
+                    cRole := "any"
+                    header := "cute_c2.h"
+                    binding := "native_alias"
+                    component := "bundles_extra:cute_c2"
+                    target := "LMX::cute_c2"
+                    source := "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             c2v_arguments:
                 a:
                     c2v: a
@@ -289,9 +312,7 @@ geo:
                         return: c.c2Skew(a)
                 ---
                 a_lo_hi:
-                    c2v: a
-                    c2v: lo
-                    c2v: hi
+                    c2v: a lo hi
                     return: c2v
                     # Arguments:
                     #   a (c2v): Vector whose coordinates are clamped independently.
@@ -321,8 +342,7 @@ geo:
                         return: c.c2Len(a)
                 ---
                 ab:
-                    c2v: a
-                    c2v: b
+                    c2v: a b
                     return: c2v
                     # Arguments:
                     #   a (c2v): First two-dimensional vector operand.
@@ -356,8 +376,7 @@ geo:
                         return: c.c2Sub(a b)
                 ---
                 ab_to_float:
-                    c2v: a
-                    c2v: b
+                    c2v: a b
                     return: float
                     # Arguments:
                     #   a (c2v): First two-dimensional vector operand.
@@ -373,19 +392,20 @@ geo:
                         return: c.c2Dot(a b)
             ---
             c2x:
-                []char: lmxType "c2x"
-                []char: cType "c2x"
-                []char: cRole "any"
-                []char: header "cute_c2.h"
-                []char: binding "native_alias"
-                []char: component "bundles_extra:cute_c2"
-                []char: target "LMX::cute_c2"
-                []char: source "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "c2x"
+                    cType := "c2x"
+                    cRole := "any"
+                    header := "cute_c2.h"
+                    binding := "native_alias"
+                    component := "bundles_extra:cute_c2"
+                    target := "LMX::cute_c2"
+                    source := "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             c2x_arguments:
                 ab:
-                    c2x: a
-                    c2x: b
+                    c2x: a b
                     return: c2x
                     # Arguments:
                     #   a (c2x): Rigid transform containing rotation and translation applied to the right operand, inversely or
@@ -414,8 +434,7 @@ geo:
                         return: c.c2Rot(radians)
                 ---
                 xy_to_c2v:
-                    float: x
-                    float: y
+                    float: x y
                     return: c2v
                     # Arguments:
                     #   x (float): Horizontal coordinate of the constructed vector.
@@ -429,8 +448,7 @@ geo:
             ---
             mixed_c2AABB_c2AABB_ref_c2Manifold:
                 ABm_to_void:
-                    c2AABB: A
-                    c2AABB: B
+                    c2AABB: A B
                     @c2Manifold: m
                     # Arguments:
                     #   A (c2AABB): First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon
@@ -506,8 +524,7 @@ geo:
             ---
             mixed_c2Capsule_c2Capsule_ref_c2Manifold:
                 ABm_to_void:
-                    c2Capsule: A
-                    c2Capsule: B
+                    c2Capsule: A B
                     @c2Manifold: m
                     # Arguments:
                     #   A (c2Capsule): First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon
@@ -610,8 +627,7 @@ geo:
             ---
             mixed_c2Circle_c2Circle_ref_c2Manifold:
                 ABm_to_void:
-                    c2Circle: A
-                    c2Circle: B
+                    c2Circle: A B
                     @c2Manifold: m
                     # Arguments:
                     #   A (c2Circle): First collision shape, represented by its bounds, centre/radius, capsule endpoints or polygon
@@ -804,8 +820,7 @@ geo:
             ---
             mixed_c2v_c2v_float:
                 a_b_kTol_to_int:
-                    c2v: a
-                    c2v: b
+                    c2v: a b
                     float: kTol
                     return: int
                     # Arguments:
@@ -817,8 +832,7 @@ geo:
                         return: c.c2Parallel(a b kTol)
                 ---
                 abt:
-                    c2v: a
-                    c2v: b
+                    c2v: a b
                     float: t
                     return: c2v
                     # Arguments:
@@ -831,10 +845,8 @@ geo:
             ---
             mixed_c2v_c2v_float_float:
                 a_b_da_db:
-                    c2v: a
-                    c2v: b
-                    float: da
-                    float: db
+                    c2v: a b
+                    float: da db
                     return: c2v
                     # Arguments:
                     #   a (c2v): One endpoint of the segment intersecting the clipping boundary.
@@ -953,8 +965,7 @@ geo:
                     const: @: B
                     C2_TYPE: typeB
                     const: @c2x: bx_ptr
-                    @c2v: outA
-                    @c2v: outB
+                    @c2v: outA outB
                     int: use_radius
                     @int: iterations
                     @c2GJKCache: cache
@@ -1035,8 +1046,7 @@ geo:
             mixed_float_ref_float_ref_float:
                 radians_s_c_to_void:
                     float: radians
-                    @float: s
-                    @float: c
+                    @float: s c
                     # Arguments:
                     #   radians (float): Rotation angle measured in radians.
                     #   s (float *): Receives the sine of the supplied angle.
@@ -1086,8 +1096,7 @@ geo:
             ---
             mixed_ref_c2v_ref_c2v_int:
                 verts_norms_count_to_void:
-                    @c2v: verts
-                    @c2v: norms
+                    @c2v: verts norms
                     int: count
                     # Arguments:
                     #   verts (c2v *): Ordered polygon vertices from which edge normals are calculated.
@@ -1261,34 +1270,44 @@ geo:
             @cute_c2_mixed_c2v_float_ab: c2Div := geo\collision\cute_c2\mixed_c2v_float\ab\c2Div
             @cute_c2_c2v_arguments_ab_to_float: c2Dot := geo\collision\cute_c2\c2v_arguments\ab_to_float\c2Dot
             @cute_c2_mixed_const_void_ptr_C2_TYPE_ref_const_c2x_const_void_ptr_C2_f6e3286a0bc6: c2GJK := geo\collision\cute_c2\mixed_const_void_ptr_C2_TYPE_ref_const_c2x_const_void_ptr_C2_TYPE_re_72fa6a570144\A_typeA_ax_ptr_B_typeB_bx_ptr_outA_outB_use_radius_iterations_cache_to_float\c2GJK
-            @cute_c2_c2v_arguments_a_to_float: c2Hmax := geo\collision\cute_c2\c2v_arguments\a_to_float\c2Hmax
-            @cute_c2_c2v_arguments_a_to_float: c2Hmin := geo\collision\cute_c2\c2v_arguments\a_to_float\c2Hmin
+            @cute_c2_c2v_arguments_a_to_float:
+                c2Hmax := geo\collision\cute_c2\c2v_arguments\a_to_float\c2Hmax
+                c2Hmin := geo\collision\cute_c2\c2v_arguments\a_to_float\c2Hmin
             @cute_c2_mixed_ref_c2v_int_verts_count_to_int: c2Hull := geo\collision\cute_c2\mixed_ref_c2v_int\verts_count_to_int\c2Hull
             @cute_c2_mixed_ref__C2_TYPE_float_shape_type_skin_factor_to_void: c2Inflate := geo\collision\cute_c2\mixed_ref__C2_TYPE_float\shape_type_skin_factor_to_void\c2Inflate
             @cute_c2_mixed_c2v_c2v_float_float_a_b_da_db: c2Intersect := geo\collision\cute_c2\mixed_c2v_c2v_float_float\a_b_da_db\c2Intersect
             @cute_c2_c2v_arguments_a_to_float: c2Len := geo\collision\cute_c2\c2v_arguments\a_to_float\c2Len
             @cute_c2_mixed_c2v_c2v_float_abt: c2Lerp := geo\collision\cute_c2\mixed_c2v_c2v_float\abt\c2Lerp
             @cute_c2_ref_c2Poly_p_to_void: c2MakePoly := geo\collision\cute_c2\ref_c2Poly\p_to_void\c2MakePoly
-            @cute_c2_c2v_arguments_ab: c2Maxv := geo\collision\cute_c2\c2v_arguments\ab\c2Maxv
-            @cute_c2_c2v_arguments_ab: c2Minv := geo\collision\cute_c2\c2v_arguments\ab\c2Minv
-            @cute_c2_c2m_arguments_ab: c2Mulmm := geo\collision\cute_c2\c2m_arguments\ab\c2Mulmm
-            @cute_c2_c2m_arguments_ab: c2MulmmT := geo\collision\cute_c2\c2m_arguments\ab\c2MulmmT
-            @cute_c2_mixed_c2m_c2v_ab_to_c2v: c2Mulmv := geo\collision\cute_c2\mixed_c2m_c2v\ab_to_c2v\c2Mulmv
-            @cute_c2_mixed_c2m_c2v_ab_to_c2v: c2MulmvT := geo\collision\cute_c2\mixed_c2m_c2v\ab_to_c2v\c2MulmvT
-            @cute_c2_c2r_arguments_ab: c2Mulrr := geo\collision\cute_c2\c2r_arguments\ab\c2Mulrr
-            @cute_c2_c2r_arguments_ab: c2MulrrT := geo\collision\cute_c2\c2r_arguments\ab\c2MulrrT
-            @cute_c2_mixed_c2r_c2v_ab_to_c2v: c2Mulrv := geo\collision\cute_c2\mixed_c2r_c2v\ab_to_c2v\c2Mulrv
-            @cute_c2_mixed_c2r_c2v_ab_to_c2v: c2MulrvT := geo\collision\cute_c2\mixed_c2r_c2v\ab_to_c2v\c2MulrvT
+            @cute_c2_c2v_arguments_ab:
+                c2Maxv := geo\collision\cute_c2\c2v_arguments\ab\c2Maxv
+                c2Minv := geo\collision\cute_c2\c2v_arguments\ab\c2Minv
+            @cute_c2_c2m_arguments_ab:
+                c2Mulmm := geo\collision\cute_c2\c2m_arguments\ab\c2Mulmm
+                c2MulmmT := geo\collision\cute_c2\c2m_arguments\ab\c2MulmmT
+            @cute_c2_mixed_c2m_c2v_ab_to_c2v:
+                c2Mulmv := geo\collision\cute_c2\mixed_c2m_c2v\ab_to_c2v\c2Mulmv
+                c2MulmvT := geo\collision\cute_c2\mixed_c2m_c2v\ab_to_c2v\c2MulmvT
+            @cute_c2_c2r_arguments_ab:
+                c2Mulrr := geo\collision\cute_c2\c2r_arguments\ab\c2Mulrr
+                c2MulrrT := geo\collision\cute_c2\c2r_arguments\ab\c2MulrrT
+            @cute_c2_mixed_c2r_c2v_ab_to_c2v:
+                c2Mulrv := geo\collision\cute_c2\mixed_c2r_c2v\ab_to_c2v\c2Mulrv
+                c2MulrvT := geo\collision\cute_c2\mixed_c2r_c2v\ab_to_c2v\c2MulrvT
             @cute_c2_mixed_c2v_float_ab: c2Mulvs := geo\collision\cute_c2\mixed_c2v_float\ab\c2Mulvs
             @cute_c2_c2v_arguments_ab: c2Mulvv := geo\collision\cute_c2\c2v_arguments\ab\c2Mulvv
-            @cute_c2_mixed_c2x_c2h_ab_to_c2h: c2Mulxh := geo\collision\cute_c2\mixed_c2x_c2h\ab_to_c2h\c2Mulxh
-            @cute_c2_mixed_c2x_c2h_ab_to_c2h: c2MulxhT := geo\collision\cute_c2\mixed_c2x_c2h\ab_to_c2h\c2MulxhT
-            @cute_c2_mixed_c2x_c2v_ab_to_c2v: c2Mulxv := geo\collision\cute_c2\mixed_c2x_c2v\ab_to_c2v\c2Mulxv
-            @cute_c2_mixed_c2x_c2v_ab_to_c2v: c2MulxvT := geo\collision\cute_c2\mixed_c2x_c2v\ab_to_c2v\c2MulxvT
-            @cute_c2_c2x_arguments_ab: c2Mulxx := geo\collision\cute_c2\c2x_arguments\ab\c2Mulxx
-            @cute_c2_c2x_arguments_ab: c2MulxxT := geo\collision\cute_c2\c2x_arguments\ab\c2MulxxT
-            @cute_c2_c2v_arguments_a: c2Neg := geo\collision\cute_c2\c2v_arguments\a\c2Neg
-            @cute_c2_c2v_arguments_a: c2Norm := geo\collision\cute_c2\c2v_arguments\a\c2Norm
+            @cute_c2_mixed_c2x_c2h_ab_to_c2h:
+                c2Mulxh := geo\collision\cute_c2\mixed_c2x_c2h\ab_to_c2h\c2Mulxh
+                c2MulxhT := geo\collision\cute_c2\mixed_c2x_c2h\ab_to_c2h\c2MulxhT
+            @cute_c2_mixed_c2x_c2v_ab_to_c2v:
+                c2Mulxv := geo\collision\cute_c2\mixed_c2x_c2v\ab_to_c2v\c2Mulxv
+                c2MulxvT := geo\collision\cute_c2\mixed_c2x_c2v\ab_to_c2v\c2MulxvT
+            @cute_c2_c2x_arguments_ab:
+                c2Mulxx := geo\collision\cute_c2\c2x_arguments\ab\c2Mulxx
+                c2MulxxT := geo\collision\cute_c2\c2x_arguments\ab\c2MulxxT
+            @cute_c2_c2v_arguments_a:
+                c2Neg := geo\collision\cute_c2\c2v_arguments\a\c2Neg
+                c2Norm := geo\collision\cute_c2\c2v_arguments\a\c2Norm
             @cute_c2_mixed_ref_c2v_ref_c2v_int_verts_norms_count_to_void: c2Norms := geo\collision\cute_c2\mixed_ref_c2v_ref_c2v_int\verts_norms_count_to_void\c2Norms
             @cute_c2_c2h_arguments_h_to_c2v: c2Origin := geo\collision\cute_c2\c2h_arguments\h_to_c2v\c2Origin
             @cute_c2_mixed_c2v_c2v_float_a_b_kTol_to_int: c2Parallel := geo\collision\cute_c2\mixed_c2v_c2v_float\a_b_kTol_to_int\c2Parallel
@@ -1301,8 +1320,9 @@ geo:
             @cute_c2_mixed_c2Ray_ref_const_c2Poly_ref_const_c2x_ref_c2Raycast_A_B_bx_ptr_out_to_int: c2RaytoPoly := geo\collision\cute_c2\mixed_c2Ray_ref_const_c2Poly_ref_const_c2x_ref_c2Raycast\A_B_bx_ptr_out_to_int\c2RaytoPoly
             @cute_c2_float_radians_to_c2r: c2Rot := geo\collision\cute_c2\float\radians_to_c2r\c2Rot
             @cute_c2_none_empty_to_c2r: c2RotIdentity := geo\collision\cute_c2\none\empty_to_c2r\c2RotIdentity
-            @cute_c2_c2r_arguments_r_to_c2v: c2RotX := geo\collision\cute_c2\c2r_arguments\r_to_c2v\c2RotX
-            @cute_c2_c2r_arguments_r_to_c2v: c2RotY := geo\collision\cute_c2\c2r_arguments\r_to_c2v\c2RotY
+            @cute_c2_c2r_arguments_r_to_c2v:
+                c2RotX := geo\collision\cute_c2\c2r_arguments\r_to_c2v\c2RotX
+                c2RotY := geo\collision\cute_c2\c2r_arguments\r_to_c2v\c2RotY
             @cute_c2_c2v_arguments_a: c2SafeNorm := geo\collision\cute_c2\c2v_arguments\a\c2SafeNorm
             @cute_c2_mixed_float_ref_float_ref_float_radians_s_c_to_void: c2SinCos := geo\collision\cute_c2\mixed_float_ref_float_ref_float\radians_s_c_to_void\c2SinCos
             @cute_c2_c2v_arguments_a: c2Skew := geo\collision\cute_c2\c2v_arguments\a\c2Skew
@@ -1313,59 +1333,68 @@ geo:
             @cute_c2_none_empty_to_c2x: c2xIdentity := geo\collision\cute_c2\none\empty_to_c2x\c2xIdentity
         libccd:
             ccd_inline_ccd_real_t:
-                []char: lmxType "ccd_inline_ccd_real_t"
-                []char: cType "_ccd_inline ccd_real_t"
-                []char: cRole "any"
-                []char: header "ccd/quat.h|ccd/vec3.h"
-                []char: binding "native_alias"
-                []char: component "text_hash_extra:libccd"
-                []char: target "LMX::ccd"
-                []char: source "third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h|third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "ccd_inline_ccd_real_t"
+                    cType := "_ccd_inline ccd_real_t"
+                    cRole := "any"
+                    header := "ccd/quat.h|ccd/vec3.h"
+                    binding := "native_alias"
+                    component := "text_hash_extra:libccd"
+                    target := "LMX::ccd"
+                    source := "third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h|third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             ccd_inline_int:
-                []char: lmxType "ccd_inline_int"
-                []char: cType "_ccd_inline int"
-                []char: cRole "any"
-                []char: header "ccd/quat.h|ccd/vec3.h"
-                []char: binding "native_alias"
-                []char: component "text_hash_extra:libccd"
-                []char: target "LMX::ccd"
-                []char: source "third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h|third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "ccd_inline_int"
+                    cType := "_ccd_inline int"
+                    cRole := "any"
+                    header := "ccd/quat.h|ccd/vec3.h"
+                    binding := "native_alias"
+                    component := "text_hash_extra:libccd"
+                    target := "LMX::ccd"
+                    source := "third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h|third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             ccd_inline_void:
-                []char: lmxType "ccd_inline_void"
-                []char: cType "_ccd_inline void"
-                []char: cRole "any"
-                []char: header "ccd/quat.h|ccd/vec3.h"
-                []char: binding "native_alias"
-                []char: component "text_hash_extra:libccd"
-                []char: target "LMX::ccd"
-                []char: source "third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h|third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "ccd_inline_void"
+                    cType := "_ccd_inline void"
+                    cRole := "any"
+                    header := "ccd/quat.h|ccd/vec3.h"
+                    binding := "native_alias"
+                    component := "text_hash_extra:libccd"
+                    target := "LMX::ccd"
+                    source := "third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h|third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             ccd_quat_t:
-                []char: lmxType "ccd_quat_t"
-                []char: cType "ccd_quat_t"
-                []char: cRole "any"
-                []char: header "ccd/quat.h"
-                []char: binding "native_alias"
-                []char: component "text_hash_extra:libccd"
-                []char: target "LMX::ccd"
-                []char: source "third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "ccd_quat_t"
+                    cType := "ccd_quat_t"
+                    cRole := "any"
+                    header := "ccd/quat.h"
+                    binding := "native_alias"
+                    component := "text_hash_extra:libccd"
+                    target := "LMX::ccd"
+                    source := "third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             ccd_real_t:
-                []char: lmxType "ccd_real_t"
-                []char: cType "ccd_real_t"
-                []char: cRole "any"
-                []char: header "ccd/ccd.h|ccd/quat.h|ccd/vec3.h"
-                []char: binding "native_alias"
-                []char: component "text_hash_extra:libccd"
-                []char: target "LMX::ccd"
-                []char: source "third_party/lmx_c99_compact/vendor/libccd/src/ccd/ccd.h|third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h|third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "ccd_real_t"
+                    cType := "ccd_real_t"
+                    cRole := "any"
+                    header := "ccd/ccd.h|ccd/quat.h|ccd/vec3.h"
+                    binding := "native_alias"
+                    component := "text_hash_extra:libccd"
+                    target := "LMX::ccd"
+                    source := "third_party/lmx_c99_compact/vendor/libccd/src/ccd/ccd.h|third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h|third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             ccd_real_t_arguments:
                 ab_to_ccd_inline_int:
-                    ccd_real_t: a
-                    ccd_real_t: b
+                    ccd_real_t: a b
                     return: ccd_inline_int
                     # Arguments:
                     #   a (ccd_real_t): Real values compared using the library floating-point tolerance.
@@ -1392,29 +1421,32 @@ geo:
                         return: c.ccdSign(val)
             ---
             ccd_t:
-                []char: lmxType "ccd_t"
-                []char: cType "ccd_t"
-                []char: cRole "any"
-                []char: header "ccd/ccd.h"
-                []char: binding "native_alias"
-                []char: component "text_hash_extra:libccd"
-                []char: target "LMX::ccd"
-                []char: source "third_party/lmx_c99_compact/vendor/libccd/src/ccd/ccd.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "ccd_t"
+                    cType := "ccd_t"
+                    cRole := "any"
+                    header := "ccd/ccd.h"
+                    binding := "native_alias"
+                    component := "text_hash_extra:libccd"
+                    target := "LMX::ccd"
+                    source := "third_party/lmx_c99_compact/vendor/libccd/src/ccd/ccd.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             ccd_vec3_t:
-                []char: lmxType "ccd_vec3_t"
-                []char: cType "ccd_vec3_t"
-                []char: cRole "any"
-                []char: header "ccd/ccd.h|ccd/quat.h|ccd/vec3.h"
-                []char: binding "native_alias"
-                []char: component "text_hash_extra:libccd"
-                []char: target "LMX::ccd"
-                []char: source "third_party/lmx_c99_compact/vendor/libccd/src/ccd/ccd.h|third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h|third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "ccd_vec3_t"
+                    cType := "ccd_vec3_t"
+                    cRole := "any"
+                    header := "ccd/ccd.h|ccd/quat.h|ccd/vec3.h"
+                    binding := "native_alias"
+                    component := "text_hash_extra:libccd"
+                    target := "LMX::ccd"
+                    source := "third_party/lmx_c99_compact/vendor/libccd/src/ccd/ccd.h|third_party/lmx_c99_compact/vendor/libccd/src/ccd/quat.h|third_party/lmx_c99_compact/vendor/libccd/src/ccd/vec3.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             mixed_const_void_ptr_const_void_ptr_ref_ccd_vec3_t:
                 o1_o2_dir_to_void:
-                    const: @: o1
-                    const: @: o2
+                    const: @: o1 o2
                     @ccd_vec3_t: dir
                     # Arguments:
                     #   o1 (const void *): Object arguments of the initial-direction callback; the default implementation ignores
@@ -1429,8 +1461,7 @@ geo:
             ---
             mixed_const_void_ptr_const_void_ptr_ref_const_ccd_t:
                 obj1_obj2_ccd_to_int:
-                    const: @: obj1
-                    const: @: obj2
+                    const: @: obj1 obj2
                     const: @ccd_t: ccd
                     return: int
                     # Arguments:
@@ -1454,12 +1485,10 @@ geo:
             ---
             mixed_const_void_ptr_const_void_ptr_ref_const_ccd_t_ref_ccd_real_t_r_1c4fe6fdae57:
                 obj1_obj2_ccd_depth_dir_pos_to_int:
-                    const: @: obj1
-                    const: @: obj2
+                    const: @: obj1 obj2
                     const: @ccd_t: ccd
                     @ccd_real_t: depth
-                    @ccd_vec3_t: dir
-                    @ccd_vec3_t: pos
+                    @ccd_vec3_t: dir pos
                     return: int
                     # Arguments:
                     #   obj1 (const void *): First or second convex object, interpreted by the support/center callbacks in ccd.
@@ -1492,8 +1521,7 @@ geo:
             ---
             mixed_const_void_ptr_const_void_ptr_ref_const_ccd_t_ref_ccd_vec3_t:
                 obj1_obj2_ccd_sep_to_int:
-                    const: @: obj1
-                    const: @: obj2
+                    const: @: obj1 obj2
                     const: @ccd_t: ccd
                     @ccd_vec3_t: sep
                     return: int
@@ -1526,10 +1554,7 @@ geo:
             mixed_ref_ccd_quat_t_ccd_real_t_ccd_real_t_ccd_real_t_ccd_real_t:
                 qxyzw_to_ccd_inline_void:
                     @ccd_quat_t: q
-                    ccd_real_t: x
-                    ccd_real_t: y
-                    ccd_real_t: z
-                    ccd_real_t: w
+                    ccd_real_t: x y z w
                     return: ccd_inline_void
                     # Arguments:
                     #   q (ccd_quat_t *): Destination quaternion receiving the supplied components, axis-angle rotation or product
@@ -1596,8 +1621,7 @@ geo:
             mixed_ref_ccd_quat_t_ref_const_ccd_quat_t_ref_const_ccd_quat_t:
                 qab_to_ccd_inline_void:
                     @ccd_quat_t: q
-                    const: @ccd_quat_t: a
-                    const: @ccd_quat_t: b
+                    const: @ccd_quat_t: a b
                     return: ccd_inline_void
                     # Arguments:
                     #   q (ccd_quat_t *): Destination quaternion receiving the supplied components, axis-angle rotation or product
@@ -1625,9 +1649,7 @@ geo:
             mixed_ref_ccd_vec3_t_ccd_real_t_ccd_real_t_ccd_real_t:
                 vxyz_to_ccd_inline_void:
                     @ccd_vec3_t: v
-                    ccd_real_t: x
-                    ccd_real_t: y
-                    ccd_real_t: z
+                    ccd_real_t: x y z
                     return: ccd_inline_void
                     # Arguments:
                     #   v (ccd_vec3_t *): Destination vector receiving the supplied x, y and z components.
@@ -1681,8 +1703,7 @@ geo:
             mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t_ref_const_ccd_vec3_t:
                 dab_to_ccd_inline_void:
                     @ccd_vec3_t: d
-                    const: @ccd_vec3_t: a
-                    const: @ccd_vec3_t: b
+                    const: @ccd_vec3_t: a b
                     return: ccd_inline_void
                     # Arguments:
                     #   d (ccd_vec3_t *): Destination vector receiving a cross b.
@@ -1697,8 +1718,7 @@ geo:
                 ---
                 dvw_to_ccd_inline_void:
                     @ccd_vec3_t: d
-                    const: @ccd_vec3_t: v
-                    const: @ccd_vec3_t: w
+                    const: @ccd_vec3_t: v w
                     return: ccd_inline_void
                     # Arguments:
                     #   d (ccd_vec3_t *): Destination vector receiving v minus w.
@@ -1711,10 +1731,7 @@ geo:
             ---
             mixed_ref_const_ccd_vec3_t_ref_const_ccd_vec3_t_ref_const_ccd_vec3_t_cbd2dbeab50b:
                 P_a_b_c_witness_to_ccd_real_t:
-                    const: @ccd_vec3_t: P
-                    const: @ccd_vec3_t: a
-                    const: @ccd_vec3_t: b
-                    const: @ccd_vec3_t: c
+                    const: @ccd_vec3_t: P a b c
                     @ccd_vec3_t: witness
                     return: ccd_real_t
                     # Arguments:
@@ -1731,9 +1748,7 @@ geo:
             ---
             mixed_ref_const_ccd_vec3_t_ref_const_ccd_vec3_t_ref_const_ccd_vec3_t_ref_ccd_vec3_t:
                 P_a_b_witness_to_ccd_real_t:
-                    const: @ccd_vec3_t: P
-                    const: @ccd_vec3_t: a
-                    const: @ccd_vec3_t: b
+                    const: @ccd_vec3_t: P a b
                     @ccd_vec3_t: witness
                     return: ccd_real_t
                     # Arguments:
@@ -1794,8 +1809,7 @@ geo:
             ---
             ref_const_ccd_vec3_t:
                 ab_to_ccd_inline_ccd_real_t:
-                    const: @ccd_vec3_t: a
-                    const: @ccd_vec3_t: b
+                    const: @ccd_vec3_t: a b
                     return: ccd_inline_ccd_real_t
                     # Arguments:
                     #   a (const ccd_vec3_t *): Input three-dimensional vectors used for the scalar product, distance, comparison or
@@ -1817,8 +1831,7 @@ geo:
                         return: c.ccdVec3Dot(a b)
                 ---
                 ab_to_ccd_inline_int:
-                    const: @ccd_vec3_t: a
-                    const: @ccd_vec3_t: b
+                    const: @ccd_vec3_t: a b
                     return: ccd_inline_int
                     # Arguments:
                     #   a (const ccd_vec3_t *): Input three-dimensional vectors used for the scalar product, distance, comparison or
@@ -1893,8 +1906,9 @@ geo:
             @libccd_mixed_ref_ccd_quat_t_ref_const_ccd_quat_t_dest_src_to_ccd_inline_void: ccdQuatCopy := geo\collision\libccd\mixed_ref_ccd_quat_t_ref_const_ccd_quat_t\dest_src_to_ccd_inline_void\ccdQuatCopy
             @libccd_ref_ccd_quat_t_q_to_ccd_inline_int: ccdQuatInvert := geo\collision\libccd\ref_ccd_quat_t\q_to_ccd_inline_int\ccdQuatInvert
             @libccd_mixed_ref_ccd_quat_t_ref_const_ccd_quat_t_dest_src_to_ccd_inline_int: ccdQuatInvert2 := geo\collision\libccd\mixed_ref_ccd_quat_t_ref_const_ccd_quat_t\dest_src_to_ccd_inline_int\ccdQuatInvert2
-            @libccd_ref_const_ccd_quat_t_q_to_ccd_inline_ccd_real_t: ccdQuatLen := geo\collision\libccd\ref_const_ccd_quat_t\q_to_ccd_inline_ccd_real_t\ccdQuatLen
-            @libccd_ref_const_ccd_quat_t_q_to_ccd_inline_ccd_real_t: ccdQuatLen2 := geo\collision\libccd\ref_const_ccd_quat_t\q_to_ccd_inline_ccd_real_t\ccdQuatLen2
+            @libccd_ref_const_ccd_quat_t_q_to_ccd_inline_ccd_real_t:
+                ccdQuatLen := geo\collision\libccd\ref_const_ccd_quat_t\q_to_ccd_inline_ccd_real_t\ccdQuatLen
+                ccdQuatLen2 := geo\collision\libccd\ref_const_ccd_quat_t\q_to_ccd_inline_ccd_real_t\ccdQuatLen2
             @libccd_mixed_ref_ccd_quat_t_ref_const_ccd_quat_t_q_q2_to_ccd_inline_void: ccdQuatMul := geo\collision\libccd\mixed_ref_ccd_quat_t_ref_const_ccd_quat_t\q_q2_to_ccd_inline_void\ccdQuatMul
             @libccd_mixed_ref_ccd_quat_t_ref_const_ccd_quat_t_ref_const_ccd_quat_500d4fcb5b2e: ccdQuatMul2 := geo\collision\libccd\mixed_ref_ccd_quat_t_ref_const_ccd_quat_t_ref_const_ccd_quat_t\qab_to_ccd_inline_void\ccdQuatMul2
             @libccd_ref_ccd_quat_t_q_to_ccd_inline_int: ccdQuatNormalize := geo\collision\libccd\ref_ccd_quat_t\q_to_ccd_inline_int\ccdQuatNormalize
@@ -1903,11 +1917,13 @@ geo:
             @libccd_mixed_ref_ccd_quat_t_ccd_real_t_ccd_real_t_ccd_real_t_ccd_rea_45d787c09c93: ccdQuatSet := geo\collision\libccd\mixed_ref_ccd_quat_t_ccd_real_t_ccd_real_t_ccd_real_t_ccd_real_t\qxyzw_to_ccd_inline_void\ccdQuatSet
             @libccd_mixed_ref_ccd_quat_t_ccd_real_t_ref_const_ccd_vec3_t_q_angle_7cfdd7dfdb23: ccdQuatSetAngleAxis := geo\collision\libccd\mixed_ref_ccd_quat_t_ccd_real_t_ref_const_ccd_vec3_t\q_angle_axis_to_ccd_inline_void\ccdQuatSetAngleAxis
             @libccd_ccd_real_t_arguments_val_to_ccd_inline_int: ccdSign := geo\collision\libccd\ccd_real_t_arguments\val_to_ccd_inline_int\ccdSign
-            @libccd_mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t_vw_to_ccd_inline_void: ccdVec3Add := geo\collision\libccd\mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t\vw_to_ccd_inline_void\ccdVec3Add
-            @libccd_mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t_vw_to_ccd_inline_void: ccdVec3Copy := geo\collision\libccd\mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t\vw_to_ccd_inline_void\ccdVec3Copy
+            @libccd_mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t_vw_to_ccd_inline_void:
+                ccdVec3Add := geo\collision\libccd\mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t\vw_to_ccd_inline_void\ccdVec3Add
+                ccdVec3Copy := geo\collision\libccd\mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t\vw_to_ccd_inline_void\ccdVec3Copy
             @libccd_mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t_ref_const_ccd_vec3_e9c3ac32512a: ccdVec3Cross := geo\collision\libccd\mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t_ref_const_ccd_vec3_t\dab_to_ccd_inline_void\ccdVec3Cross
-            @libccd_ref_const_ccd_vec3_t_ab_to_ccd_inline_ccd_real_t: ccdVec3Dist2 := geo\collision\libccd\ref_const_ccd_vec3_t\ab_to_ccd_inline_ccd_real_t\ccdVec3Dist2
-            @libccd_ref_const_ccd_vec3_t_ab_to_ccd_inline_ccd_real_t: ccdVec3Dot := geo\collision\libccd\ref_const_ccd_vec3_t\ab_to_ccd_inline_ccd_real_t\ccdVec3Dot
+            @libccd_ref_const_ccd_vec3_t_ab_to_ccd_inline_ccd_real_t:
+                ccdVec3Dist2 := geo\collision\libccd\ref_const_ccd_vec3_t\ab_to_ccd_inline_ccd_real_t\ccdVec3Dist2
+                ccdVec3Dot := geo\collision\libccd\ref_const_ccd_vec3_t\ab_to_ccd_inline_ccd_real_t\ccdVec3Dot
             @libccd_ref_const_ccd_vec3_t_ab_to_ccd_inline_int: ccdVec3Eq := geo\collision\libccd\ref_const_ccd_vec3_t\ab_to_ccd_inline_int\ccdVec3Eq
             @libccd_ref_const_ccd_vec3_t_v_to_ccd_inline_ccd_real_t: ccdVec3Len2 := geo\collision\libccd\ref_const_ccd_vec3_t\v_to_ccd_inline_ccd_real_t\ccdVec3Len2
             @libccd_ref_ccd_vec3_t_d_to_ccd_inline_void: ccdVec3Normalize := geo\collision\libccd\ref_ccd_vec3_t\d_to_ccd_inline_void\ccdVec3Normalize
@@ -1917,9 +1933,11 @@ geo:
             @libccd_mixed_ref_ccd_vec3_t_ccd_real_t_ccd_real_t_ccd_real_t_vxyz_to_ccd_inline_void: ccdVec3Set := geo\collision\libccd\mixed_ref_ccd_vec3_t_ccd_real_t_ccd_real_t_ccd_real_t\vxyz_to_ccd_inline_void\ccdVec3Set
             @libccd_mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t_vw_to_ccd_inline_void: ccdVec3Sub := geo\collision\libccd\mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t\vw_to_ccd_inline_void\ccdVec3Sub
             @libccd_mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t_ref_const_ccd_vec3_4401d26c9d0f: ccdVec3Sub2 := geo\collision\libccd\mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t_ref_const_ccd_vec3_t\dvw_to_ccd_inline_void\ccdVec3Sub2
-            @libccd_ref_const_ccd_vec3_t_v_to_ccd_inline_ccd_real_t: ccdVec3X := geo\collision\libccd\ref_const_ccd_vec3_t\v_to_ccd_inline_ccd_real_t\ccdVec3X
-            @libccd_ref_const_ccd_vec3_t_v_to_ccd_inline_ccd_real_t: ccdVec3Y := geo\collision\libccd\ref_const_ccd_vec3_t\v_to_ccd_inline_ccd_real_t\ccdVec3Y
-            @libccd_ref_const_ccd_vec3_t_v_to_ccd_inline_ccd_real_t: ccdVec3Z := geo\collision\libccd\ref_const_ccd_vec3_t\v_to_ccd_inline_ccd_real_t\ccdVec3Z
+            @libccd_ref_const_ccd_vec3_t_v_to_ccd_inline_ccd_real_t:
+                ccdVec3X := geo\collision\libccd\ref_const_ccd_vec3_t\v_to_ccd_inline_ccd_real_t\ccdVec3X
+                ccdVec3Y := geo\collision\libccd\ref_const_ccd_vec3_t\v_to_ccd_inline_ccd_real_t\ccdVec3Y
+                ccdVec3Z := geo\collision\libccd\ref_const_ccd_vec3_t\v_to_ccd_inline_ccd_real_t\ccdVec3Z
+        ---
         @geo\collision\cute_c2\cute_c2_c2AABB_arguments_AB_to_int: c2AABBtoAABB := geo\collision\cute_c2\c2AABB_arguments\AB_to_int\c2AABBtoAABB
         @geo\collision\cute_c2\cute_c2_mixed_c2AABB_c2AABB_ref_c2Manifold_ABm_to_void: c2AABBtoAABBManifold := geo\collision\cute_c2\mixed_c2AABB_c2AABB_ref_c2Manifold\ABm_to_void\c2AABBtoAABBManifold
         @geo\collision\cute_c2\cute_c2_mixed_c2AABB_c2Capsule_AB_to_int: c2AABBtoCapsule := geo\collision\cute_c2\mixed_c2AABB_c2Capsule\AB_to_int\c2AABBtoCapsule
@@ -1951,34 +1969,44 @@ geo:
         @geo\collision\cute_c2\cute_c2_mixed_c2v_float_ab: c2Div := geo\collision\cute_c2\mixed_c2v_float\ab\c2Div
         @geo\collision\cute_c2\cute_c2_c2v_arguments_ab_to_float: c2Dot := geo\collision\cute_c2\c2v_arguments\ab_to_float\c2Dot
         @geo\collision\cute_c2\cute_c2_mixed_const_void_ptr_C2_TYPE_ref_const_c2x_const_void_ptr_C2_f6e3286a0bc6: c2GJK := geo\collision\cute_c2\mixed_const_void_ptr_C2_TYPE_ref_const_c2x_const_void_ptr_C2_TYPE_re_72fa6a570144\A_typeA_ax_ptr_B_typeB_bx_ptr_outA_outB_use_radius_iterations_cache_to_float\c2GJK
-        @geo\collision\cute_c2\cute_c2_c2v_arguments_a_to_float: c2Hmax := geo\collision\cute_c2\c2v_arguments\a_to_float\c2Hmax
-        @geo\collision\cute_c2\cute_c2_c2v_arguments_a_to_float: c2Hmin := geo\collision\cute_c2\c2v_arguments\a_to_float\c2Hmin
+        @geo\collision\cute_c2\cute_c2_c2v_arguments_a_to_float:
+            c2Hmax := geo\collision\cute_c2\c2v_arguments\a_to_float\c2Hmax
+            c2Hmin := geo\collision\cute_c2\c2v_arguments\a_to_float\c2Hmin
         @geo\collision\cute_c2\cute_c2_mixed_ref_c2v_int_verts_count_to_int: c2Hull := geo\collision\cute_c2\mixed_ref_c2v_int\verts_count_to_int\c2Hull
         @geo\collision\cute_c2\cute_c2_mixed_ref__C2_TYPE_float_shape_type_skin_factor_to_void: c2Inflate := geo\collision\cute_c2\mixed_ref__C2_TYPE_float\shape_type_skin_factor_to_void\c2Inflate
         @geo\collision\cute_c2\cute_c2_mixed_c2v_c2v_float_float_a_b_da_db: c2Intersect := geo\collision\cute_c2\mixed_c2v_c2v_float_float\a_b_da_db\c2Intersect
         @geo\collision\cute_c2\cute_c2_c2v_arguments_a_to_float: c2Len := geo\collision\cute_c2\c2v_arguments\a_to_float\c2Len
         @geo\collision\cute_c2\cute_c2_mixed_c2v_c2v_float_abt: c2Lerp := geo\collision\cute_c2\mixed_c2v_c2v_float\abt\c2Lerp
         @geo\collision\cute_c2\cute_c2_ref_c2Poly_p_to_void: c2MakePoly := geo\collision\cute_c2\ref_c2Poly\p_to_void\c2MakePoly
-        @geo\collision\cute_c2\cute_c2_c2v_arguments_ab: c2Maxv := geo\collision\cute_c2\c2v_arguments\ab\c2Maxv
-        @geo\collision\cute_c2\cute_c2_c2v_arguments_ab: c2Minv := geo\collision\cute_c2\c2v_arguments\ab\c2Minv
-        @geo\collision\cute_c2\cute_c2_c2m_arguments_ab: c2Mulmm := geo\collision\cute_c2\c2m_arguments\ab\c2Mulmm
-        @geo\collision\cute_c2\cute_c2_c2m_arguments_ab: c2MulmmT := geo\collision\cute_c2\c2m_arguments\ab\c2MulmmT
-        @geo\collision\cute_c2\cute_c2_mixed_c2m_c2v_ab_to_c2v: c2Mulmv := geo\collision\cute_c2\mixed_c2m_c2v\ab_to_c2v\c2Mulmv
-        @geo\collision\cute_c2\cute_c2_mixed_c2m_c2v_ab_to_c2v: c2MulmvT := geo\collision\cute_c2\mixed_c2m_c2v\ab_to_c2v\c2MulmvT
-        @geo\collision\cute_c2\cute_c2_c2r_arguments_ab: c2Mulrr := geo\collision\cute_c2\c2r_arguments\ab\c2Mulrr
-        @geo\collision\cute_c2\cute_c2_c2r_arguments_ab: c2MulrrT := geo\collision\cute_c2\c2r_arguments\ab\c2MulrrT
-        @geo\collision\cute_c2\cute_c2_mixed_c2r_c2v_ab_to_c2v: c2Mulrv := geo\collision\cute_c2\mixed_c2r_c2v\ab_to_c2v\c2Mulrv
-        @geo\collision\cute_c2\cute_c2_mixed_c2r_c2v_ab_to_c2v: c2MulrvT := geo\collision\cute_c2\mixed_c2r_c2v\ab_to_c2v\c2MulrvT
+        @geo\collision\cute_c2\cute_c2_c2v_arguments_ab:
+            c2Maxv := geo\collision\cute_c2\c2v_arguments\ab\c2Maxv
+            c2Minv := geo\collision\cute_c2\c2v_arguments\ab\c2Minv
+        @geo\collision\cute_c2\cute_c2_c2m_arguments_ab:
+            c2Mulmm := geo\collision\cute_c2\c2m_arguments\ab\c2Mulmm
+            c2MulmmT := geo\collision\cute_c2\c2m_arguments\ab\c2MulmmT
+        @geo\collision\cute_c2\cute_c2_mixed_c2m_c2v_ab_to_c2v:
+            c2Mulmv := geo\collision\cute_c2\mixed_c2m_c2v\ab_to_c2v\c2Mulmv
+            c2MulmvT := geo\collision\cute_c2\mixed_c2m_c2v\ab_to_c2v\c2MulmvT
+        @geo\collision\cute_c2\cute_c2_c2r_arguments_ab:
+            c2Mulrr := geo\collision\cute_c2\c2r_arguments\ab\c2Mulrr
+            c2MulrrT := geo\collision\cute_c2\c2r_arguments\ab\c2MulrrT
+        @geo\collision\cute_c2\cute_c2_mixed_c2r_c2v_ab_to_c2v:
+            c2Mulrv := geo\collision\cute_c2\mixed_c2r_c2v\ab_to_c2v\c2Mulrv
+            c2MulrvT := geo\collision\cute_c2\mixed_c2r_c2v\ab_to_c2v\c2MulrvT
         @geo\collision\cute_c2\cute_c2_mixed_c2v_float_ab: c2Mulvs := geo\collision\cute_c2\mixed_c2v_float\ab\c2Mulvs
         @geo\collision\cute_c2\cute_c2_c2v_arguments_ab: c2Mulvv := geo\collision\cute_c2\c2v_arguments\ab\c2Mulvv
-        @geo\collision\cute_c2\cute_c2_mixed_c2x_c2h_ab_to_c2h: c2Mulxh := geo\collision\cute_c2\mixed_c2x_c2h\ab_to_c2h\c2Mulxh
-        @geo\collision\cute_c2\cute_c2_mixed_c2x_c2h_ab_to_c2h: c2MulxhT := geo\collision\cute_c2\mixed_c2x_c2h\ab_to_c2h\c2MulxhT
-        @geo\collision\cute_c2\cute_c2_mixed_c2x_c2v_ab_to_c2v: c2Mulxv := geo\collision\cute_c2\mixed_c2x_c2v\ab_to_c2v\c2Mulxv
-        @geo\collision\cute_c2\cute_c2_mixed_c2x_c2v_ab_to_c2v: c2MulxvT := geo\collision\cute_c2\mixed_c2x_c2v\ab_to_c2v\c2MulxvT
-        @geo\collision\cute_c2\cute_c2_c2x_arguments_ab: c2Mulxx := geo\collision\cute_c2\c2x_arguments\ab\c2Mulxx
-        @geo\collision\cute_c2\cute_c2_c2x_arguments_ab: c2MulxxT := geo\collision\cute_c2\c2x_arguments\ab\c2MulxxT
-        @geo\collision\cute_c2\cute_c2_c2v_arguments_a: c2Neg := geo\collision\cute_c2\c2v_arguments\a\c2Neg
-        @geo\collision\cute_c2\cute_c2_c2v_arguments_a: c2Norm := geo\collision\cute_c2\c2v_arguments\a\c2Norm
+        @geo\collision\cute_c2\cute_c2_mixed_c2x_c2h_ab_to_c2h:
+            c2Mulxh := geo\collision\cute_c2\mixed_c2x_c2h\ab_to_c2h\c2Mulxh
+            c2MulxhT := geo\collision\cute_c2\mixed_c2x_c2h\ab_to_c2h\c2MulxhT
+        @geo\collision\cute_c2\cute_c2_mixed_c2x_c2v_ab_to_c2v:
+            c2Mulxv := geo\collision\cute_c2\mixed_c2x_c2v\ab_to_c2v\c2Mulxv
+            c2MulxvT := geo\collision\cute_c2\mixed_c2x_c2v\ab_to_c2v\c2MulxvT
+        @geo\collision\cute_c2\cute_c2_c2x_arguments_ab:
+            c2Mulxx := geo\collision\cute_c2\c2x_arguments\ab\c2Mulxx
+            c2MulxxT := geo\collision\cute_c2\c2x_arguments\ab\c2MulxxT
+        @geo\collision\cute_c2\cute_c2_c2v_arguments_a:
+            c2Neg := geo\collision\cute_c2\c2v_arguments\a\c2Neg
+            c2Norm := geo\collision\cute_c2\c2v_arguments\a\c2Norm
         @geo\collision\cute_c2\cute_c2_mixed_ref_c2v_ref_c2v_int_verts_norms_count_to_void: c2Norms := geo\collision\cute_c2\mixed_ref_c2v_ref_c2v_int\verts_norms_count_to_void\c2Norms
         @geo\collision\cute_c2\cute_c2_c2h_arguments_h_to_c2v: c2Origin := geo\collision\cute_c2\c2h_arguments\h_to_c2v\c2Origin
         @geo\collision\cute_c2\cute_c2_mixed_c2v_c2v_float_a_b_kTol_to_int: c2Parallel := geo\collision\cute_c2\mixed_c2v_c2v_float\a_b_kTol_to_int\c2Parallel
@@ -1991,8 +2019,9 @@ geo:
         @geo\collision\cute_c2\cute_c2_mixed_c2Ray_ref_const_c2Poly_ref_const_c2x_ref_c2Raycast_A_B_bx_ptr_out_to_int: c2RaytoPoly := geo\collision\cute_c2\mixed_c2Ray_ref_const_c2Poly_ref_const_c2x_ref_c2Raycast\A_B_bx_ptr_out_to_int\c2RaytoPoly
         @geo\collision\cute_c2\cute_c2_float_radians_to_c2r: c2Rot := geo\collision\cute_c2\float\radians_to_c2r\c2Rot
         @geo\collision\cute_c2\cute_c2_none_empty_to_c2r: c2RotIdentity := geo\collision\cute_c2\none\empty_to_c2r\c2RotIdentity
-        @geo\collision\cute_c2\cute_c2_c2r_arguments_r_to_c2v: c2RotX := geo\collision\cute_c2\c2r_arguments\r_to_c2v\c2RotX
-        @geo\collision\cute_c2\cute_c2_c2r_arguments_r_to_c2v: c2RotY := geo\collision\cute_c2\c2r_arguments\r_to_c2v\c2RotY
+        @geo\collision\cute_c2\cute_c2_c2r_arguments_r_to_c2v:
+            c2RotX := geo\collision\cute_c2\c2r_arguments\r_to_c2v\c2RotX
+            c2RotY := geo\collision\cute_c2\c2r_arguments\r_to_c2v\c2RotY
         @geo\collision\cute_c2\cute_c2_c2v_arguments_a: c2SafeNorm := geo\collision\cute_c2\c2v_arguments\a\c2SafeNorm
         @geo\collision\cute_c2\cute_c2_mixed_float_ref_float_ref_float_radians_s_c_to_void: c2SinCos := geo\collision\cute_c2\mixed_float_ref_float_ref_float\radians_s_c_to_void\c2SinCos
         @geo\collision\cute_c2\cute_c2_c2v_arguments_a: c2Skew := geo\collision\cute_c2\c2v_arguments\a\c2Skew
@@ -2012,8 +2041,9 @@ geo:
         @geo\collision\libccd\libccd_mixed_ref_ccd_quat_t_ref_const_ccd_quat_t_dest_src_to_ccd_inline_void: ccdQuatCopy := geo\collision\libccd\mixed_ref_ccd_quat_t_ref_const_ccd_quat_t\dest_src_to_ccd_inline_void\ccdQuatCopy
         @geo\collision\libccd\libccd_ref_ccd_quat_t_q_to_ccd_inline_int: ccdQuatInvert := geo\collision\libccd\ref_ccd_quat_t\q_to_ccd_inline_int\ccdQuatInvert
         @geo\collision\libccd\libccd_mixed_ref_ccd_quat_t_ref_const_ccd_quat_t_dest_src_to_ccd_inline_int: ccdQuatInvert2 := geo\collision\libccd\mixed_ref_ccd_quat_t_ref_const_ccd_quat_t\dest_src_to_ccd_inline_int\ccdQuatInvert2
-        @geo\collision\libccd\libccd_ref_const_ccd_quat_t_q_to_ccd_inline_ccd_real_t: ccdQuatLen := geo\collision\libccd\ref_const_ccd_quat_t\q_to_ccd_inline_ccd_real_t\ccdQuatLen
-        @geo\collision\libccd\libccd_ref_const_ccd_quat_t_q_to_ccd_inline_ccd_real_t: ccdQuatLen2 := geo\collision\libccd\ref_const_ccd_quat_t\q_to_ccd_inline_ccd_real_t\ccdQuatLen2
+        @geo\collision\libccd\libccd_ref_const_ccd_quat_t_q_to_ccd_inline_ccd_real_t:
+            ccdQuatLen := geo\collision\libccd\ref_const_ccd_quat_t\q_to_ccd_inline_ccd_real_t\ccdQuatLen
+            ccdQuatLen2 := geo\collision\libccd\ref_const_ccd_quat_t\q_to_ccd_inline_ccd_real_t\ccdQuatLen2
         @geo\collision\libccd\libccd_mixed_ref_ccd_quat_t_ref_const_ccd_quat_t_q_q2_to_ccd_inline_void: ccdQuatMul := geo\collision\libccd\mixed_ref_ccd_quat_t_ref_const_ccd_quat_t\q_q2_to_ccd_inline_void\ccdQuatMul
         @geo\collision\libccd\libccd_mixed_ref_ccd_quat_t_ref_const_ccd_quat_t_ref_const_ccd_quat_500d4fcb5b2e: ccdQuatMul2 := geo\collision\libccd\mixed_ref_ccd_quat_t_ref_const_ccd_quat_t_ref_const_ccd_quat_t\qab_to_ccd_inline_void\ccdQuatMul2
         @geo\collision\libccd\libccd_ref_ccd_quat_t_q_to_ccd_inline_int: ccdQuatNormalize := geo\collision\libccd\ref_ccd_quat_t\q_to_ccd_inline_int\ccdQuatNormalize
@@ -2022,11 +2052,13 @@ geo:
         @geo\collision\libccd\libccd_mixed_ref_ccd_quat_t_ccd_real_t_ccd_real_t_ccd_real_t_ccd_rea_45d787c09c93: ccdQuatSet := geo\collision\libccd\mixed_ref_ccd_quat_t_ccd_real_t_ccd_real_t_ccd_real_t_ccd_real_t\qxyzw_to_ccd_inline_void\ccdQuatSet
         @geo\collision\libccd\libccd_mixed_ref_ccd_quat_t_ccd_real_t_ref_const_ccd_vec3_t_q_angle_7cfdd7dfdb23: ccdQuatSetAngleAxis := geo\collision\libccd\mixed_ref_ccd_quat_t_ccd_real_t_ref_const_ccd_vec3_t\q_angle_axis_to_ccd_inline_void\ccdQuatSetAngleAxis
         @geo\collision\libccd\libccd_ccd_real_t_arguments_val_to_ccd_inline_int: ccdSign := geo\collision\libccd\ccd_real_t_arguments\val_to_ccd_inline_int\ccdSign
-        @geo\collision\libccd\libccd_mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t_vw_to_ccd_inline_void: ccdVec3Add := geo\collision\libccd\mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t\vw_to_ccd_inline_void\ccdVec3Add
-        @geo\collision\libccd\libccd_mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t_vw_to_ccd_inline_void: ccdVec3Copy := geo\collision\libccd\mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t\vw_to_ccd_inline_void\ccdVec3Copy
+        @geo\collision\libccd\libccd_mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t_vw_to_ccd_inline_void:
+            ccdVec3Add := geo\collision\libccd\mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t\vw_to_ccd_inline_void\ccdVec3Add
+            ccdVec3Copy := geo\collision\libccd\mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t\vw_to_ccd_inline_void\ccdVec3Copy
         @geo\collision\libccd\libccd_mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t_ref_const_ccd_vec3_e9c3ac32512a: ccdVec3Cross := geo\collision\libccd\mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t_ref_const_ccd_vec3_t\dab_to_ccd_inline_void\ccdVec3Cross
-        @geo\collision\libccd\libccd_ref_const_ccd_vec3_t_ab_to_ccd_inline_ccd_real_t: ccdVec3Dist2 := geo\collision\libccd\ref_const_ccd_vec3_t\ab_to_ccd_inline_ccd_real_t\ccdVec3Dist2
-        @geo\collision\libccd\libccd_ref_const_ccd_vec3_t_ab_to_ccd_inline_ccd_real_t: ccdVec3Dot := geo\collision\libccd\ref_const_ccd_vec3_t\ab_to_ccd_inline_ccd_real_t\ccdVec3Dot
+        @geo\collision\libccd\libccd_ref_const_ccd_vec3_t_ab_to_ccd_inline_ccd_real_t:
+            ccdVec3Dist2 := geo\collision\libccd\ref_const_ccd_vec3_t\ab_to_ccd_inline_ccd_real_t\ccdVec3Dist2
+            ccdVec3Dot := geo\collision\libccd\ref_const_ccd_vec3_t\ab_to_ccd_inline_ccd_real_t\ccdVec3Dot
         @geo\collision\libccd\libccd_ref_const_ccd_vec3_t_ab_to_ccd_inline_int: ccdVec3Eq := geo\collision\libccd\ref_const_ccd_vec3_t\ab_to_ccd_inline_int\ccdVec3Eq
         @geo\collision\libccd\libccd_ref_const_ccd_vec3_t_v_to_ccd_inline_ccd_real_t: ccdVec3Len2 := geo\collision\libccd\ref_const_ccd_vec3_t\v_to_ccd_inline_ccd_real_t\ccdVec3Len2
         @geo\collision\libccd\libccd_ref_ccd_vec3_t_d_to_ccd_inline_void: ccdVec3Normalize := geo\collision\libccd\ref_ccd_vec3_t\d_to_ccd_inline_void\ccdVec3Normalize
@@ -2036,28 +2068,30 @@ geo:
         @geo\collision\libccd\libccd_mixed_ref_ccd_vec3_t_ccd_real_t_ccd_real_t_ccd_real_t_vxyz_to_ccd_inline_void: ccdVec3Set := geo\collision\libccd\mixed_ref_ccd_vec3_t_ccd_real_t_ccd_real_t_ccd_real_t\vxyz_to_ccd_inline_void\ccdVec3Set
         @geo\collision\libccd\libccd_mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t_vw_to_ccd_inline_void: ccdVec3Sub := geo\collision\libccd\mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t\vw_to_ccd_inline_void\ccdVec3Sub
         @geo\collision\libccd\libccd_mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t_ref_const_ccd_vec3_4401d26c9d0f: ccdVec3Sub2 := geo\collision\libccd\mixed_ref_ccd_vec3_t_ref_const_ccd_vec3_t_ref_const_ccd_vec3_t\dvw_to_ccd_inline_void\ccdVec3Sub2
-        @geo\collision\libccd\libccd_ref_const_ccd_vec3_t_v_to_ccd_inline_ccd_real_t: ccdVec3X := geo\collision\libccd\ref_const_ccd_vec3_t\v_to_ccd_inline_ccd_real_t\ccdVec3X
-        @geo\collision\libccd\libccd_ref_const_ccd_vec3_t_v_to_ccd_inline_ccd_real_t: ccdVec3Y := geo\collision\libccd\ref_const_ccd_vec3_t\v_to_ccd_inline_ccd_real_t\ccdVec3Y
-        @geo\collision\libccd\libccd_ref_const_ccd_vec3_t_v_to_ccd_inline_ccd_real_t: ccdVec3Z := geo\collision\libccd\ref_const_ccd_vec3_t\v_to_ccd_inline_ccd_real_t\ccdVec3Z
+        @geo\collision\libccd\libccd_ref_const_ccd_vec3_t_v_to_ccd_inline_ccd_real_t:
+            ccdVec3X := geo\collision\libccd\ref_const_ccd_vec3_t\v_to_ccd_inline_ccd_real_t\ccdVec3X
+            ccdVec3Y := geo\collision\libccd\ref_const_ccd_vec3_t\v_to_ccd_inline_ccd_real_t\ccdVec3Y
+            ccdVec3Z := geo\collision\libccd\ref_const_ccd_vec3_t\v_to_ccd_inline_ccd_real_t\ccdVec3Z
+    ---
     geodesic:
         double_GEOD_DLL:
-            []char: lmxType "double_GEOD_DLL"
-            []char: cType "double GEOD_DLL"
-            []char: cRole "any"
-            []char: header "geodesic.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:geodesic"
-            []char: target "LMX::geodesic"
-            []char: source "third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "double_GEOD_DLL"
+                cType := "double GEOD_DLL"
+                cRole := "any"
+                header := "geodesic.h"
+                binding := "native_alias"
+                component := "geospatial:geodesic"
+                target := "LMX::geodesic"
+                source := "third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mixed_ref_const_struct_geod_geodesic_double_array_parameter_double_a_00fbd9a675aa:
             g_lats_lons_n_pA_pP_to_void_GEOD_DLL:
                 const: @struct_geod_geodesic: g
-                @[]double: lats
-                @[]double: lons
+                @[]double: lats lons
                 int: n
-                @double: pA
-                @double: pP
+                @double: pA pP
                 return: void_GEOD_DLL
                 # Arguments:
                 #   g (const struct geod_geodesic *): [in] a pointer to the geod_geodesic object specifying the ellipsoid.
@@ -2074,13 +2108,8 @@ geo:
         mixed_ref_const_struct_geod_geodesic_double_double_double_double_ref_169197bfeff8:
             g_lat1_lon1_azi1_s12_plat2_plon2_pazi2_to_void_GEOD_DLL:
                 const: @struct_geod_geodesic: g
-                double: lat1
-                double: lon1
-                double: azi1
-                double: s12
-                @double: plat2
-                @double: plon2
-                @double: pazi2
+                double: lat1 lon1 azi1 s12
+                @double: plat2 plon2 pazi2
                 return: void_GEOD_DLL
                 # Arguments:
                 #   g (const struct geod_geodesic *): [in] a pointer to the geod_geodesic object specifying the ellipsoid.
@@ -2098,13 +2127,8 @@ geo:
             ---
             g_lat1_lon1_lat2_lon2_ps12_pazi1_pazi2_to_void_GEOD_DLL:
                 const: @struct_geod_geodesic: g
-                double: lat1
-                double: lon1
-                double: lat2
-                double: lon2
-                @double: ps12
-                @double: pazi1
-                @double: pazi2
+                double: lat1 lon1 lat2 lon2
+                @double: ps12 pazi1 pazi2
                 return: void_GEOD_DLL
                 # Arguments:
                 #   g (const struct geod_geodesic *): [in] a pointer to the geod_geodesic object specifying the ellipsoid.
@@ -2123,17 +2147,8 @@ geo:
         mixed_ref_const_struct_geod_geodesic_double_double_double_double_ref_567f1db4c18e:
             g_lat1_lon1_lat2_lon2_ps12_pazi1_pazi2_pm12_pM12_pM21_pS12_to_double_GEOD_DLL:
                 const: @struct_geod_geodesic: g
-                double: lat1
-                double: lon1
-                double: lat2
-                double: lon2
-                @double: ps12
-                @double: pazi1
-                @double: pazi2
-                @double: pm12
-                @double: pM12
-                @double: pM21
-                @double: pS12
+                double: lat1 lon1 lat2 lon2
+                @double: ps12 pazi1 pazi2 pm12 pM12 pM21 pS12
                 return: double_GEOD_DLL
                 # Arguments:
                 #   g (const struct geod_geodesic *): [in] a pointer to the geod_geodesic object specifying the ellipsoid.
@@ -2157,19 +2172,10 @@ geo:
         mixed_ref_const_struct_geod_geodesic_double_double_double_uint_doubl_3b5b33e290a5:
             g_lat1_lon1_azi1_flags_s12_a12_plat2_plon2_pazi2_ps12_pm12_pM12_pM21_6312541f1de1:
                 const: @struct_geod_geodesic: g
-                double: lat1
-                double: lon1
-                double: azi1
+                double: lat1 lon1 azi1
                 uint: flags
                 double: s12_a12
-                @double: plat2
-                @double: plon2
-                @double: pazi2
-                @double: ps12
-                @double: pm12
-                @double: pM12
-                @double: pM21
-                @double: pS12
+                @double: plat2 plon2 pazi2 ps12 pm12 pM12 pM21 pS12
                 return: double_GEOD_DLL
                 # Arguments:
                 #   g (const struct geod_geodesic *): [in] a pointer to the geod_geodesic object specifying the ellipsoid.
@@ -2198,12 +2204,9 @@ geo:
             g_p_azi_s_reverse_sign_pA_pP_to_unsigned_GEOD_DLL:
                 const: @struct_geod_geodesic: g
                 const: @struct_geod_polygon: p
-                double: azi
-                double: s
-                int: reverse
-                int: sign
-                @double: pA
-                @double: pP
+                double: azi s
+                int: reverse sign
+                @double: pA pP
                 return: unsigned_GEOD_DLL
                 # Arguments:
                 #   g (const struct geod_geodesic *): [in] a pointer to the geod_geodesic object specifying the ellipsoid.
@@ -2228,12 +2231,9 @@ geo:
             g_p_lat_lon_reverse_sign_pA_pP_to_unsigned_GEOD_DLL:
                 const: @struct_geod_geodesic: g
                 const: @struct_geod_polygon: p
-                double: lat
-                double: lon
-                int: reverse
-                int: sign
-                @double: pA
-                @double: pP
+                double: lat lon
+                int: reverse sign
+                @double: pA pP
                 return: unsigned_GEOD_DLL
                 # Arguments:
                 #   g (const struct geod_geodesic *): [in] a pointer to the geod_geodesic object specifying the ellipsoid.
@@ -2260,10 +2260,8 @@ geo:
             g_p_reverse_sign_pA_pP_to_unsigned_GEOD_DLL:
                 const: @struct_geod_geodesic: g
                 const: @struct_geod_polygon: p
-                int: reverse
-                int: sign
-                @double: pA
-                @double: pP
+                int: reverse sign
+                @double: pA pP
                 return: unsigned_GEOD_DLL
                 # Arguments:
                 #   g (const struct geod_geodesic *): [in] a pointer to the geod_geodesic object specifying the ellipsoid.
@@ -2289,8 +2287,7 @@ geo:
             g_p_azi_s_to_void_GEOD_DLL:
                 const: @struct_geod_geodesic: g
                 @struct_geod_polygon: p
-                double: azi
-                double: s
+                double: azi s
                 return: void_GEOD_DLL
                 # Arguments:
                 #   g (const struct geod_geodesic *): [in] a pointer to the geod_geodesic object specifying the ellipsoid.
@@ -2305,8 +2302,7 @@ geo:
             g_p_lat_lon_to_void_GEOD_DLL:
                 const: @struct_geod_geodesic: g
                 @struct_geod_polygon: p
-                double: lat
-                double: lon
+                double: lat lon
                 return: void_GEOD_DLL
                 # Arguments:
                 #   g (const struct geod_geodesic *): [in] a pointer to the geod_geodesic object specifying the ellipsoid.
@@ -2322,9 +2318,7 @@ geo:
             l_s12_plat2_plon2_pazi2_to_void_GEOD_DLL:
                 const: @struct_geod_geodesicline: l
                 double: s12
-                @double: plat2
-                @double: plon2
-                @double: pazi2
+                @double: plat2 plon2 pazi2
                 return: void_GEOD_DLL
                 # Arguments:
                 #   l (const struct geod_geodesicline *): [in] a pointer to the geod_geodesicline object specifying the geodesic
@@ -2344,14 +2338,7 @@ geo:
                 const: @struct_geod_geodesicline: l
                 uint: flags
                 double: s12_a12
-                @double: plat2
-                @double: plon2
-                @double: pazi2
-                @double: ps12
-                @double: pm12
-                @double: pM12
-                @double: pM21
-                @double: pS12
+                @double: plat2 plon2 pazi2 ps12 pm12 pM12 pM21 pS12
                 return: double_GEOD_DLL
                 # Arguments:
                 #   l (const struct geod_geodesicline *): [in] a pointer to the geod_geodesicline object specifying the geodesic
@@ -2384,8 +2371,7 @@ geo:
         mixed_ref_struct_geod_geodesic_double_double:
             gaf_to_void_GEOD_DLL:
                 @struct_geod_geodesic: g
-                double: a
-                double: f
+                double: a f
                 return: void_GEOD_DLL
                 # Arguments:
                 #   g (struct geod_geodesic *): [out] a pointer to the object to be initialized.
@@ -2415,10 +2401,7 @@ geo:
             l_g_lat1_lon1_azi1_s12_caps_to_void_GEOD_DLL:
                 @struct_geod_geodesicline: l
                 const: @struct_geod_geodesic: g
-                double: lat1
-                double: lon1
-                double: azi1
-                double: s12
+                double: lat1 lon1 azi1 s12
                 uint: caps
                 return: void_GEOD_DLL
                 # Arguments:
@@ -2441,10 +2424,7 @@ geo:
             l_g_lat1_lon1_lat2_lon2_caps_to_void_GEOD_DLL:
                 @struct_geod_geodesicline: l
                 const: @struct_geod_geodesic: g
-                double: lat1
-                double: lon1
-                double: lat2
-                double: lon2
+                double: lat1 lon1 lat2 lon2
                 uint: caps
                 return: void_GEOD_DLL
                 # Arguments:
@@ -2468,9 +2448,7 @@ geo:
             l_g_lat1_lon1_azi1_flags_s12_a12_caps_to_void_GEOD_DLL:
                 @struct_geod_geodesicline: l
                 const: @struct_geod_geodesic: g
-                double: lat1
-                double: lon1
-                double: azi1
+                double: lat1 lon1 azi1
                 uint: flags
                 double: s12_a12
                 uint: caps
@@ -2499,9 +2477,7 @@ geo:
             l_g_lat1_lon1_azi1_caps_to_void_GEOD_DLL:
                 @struct_geod_geodesicline: l
                 const: @struct_geod_geodesic: g
-                double: lat1
-                double: lon1
-                double: azi1
+                double: lat1 lon1 azi1
                 uint: caps
                 return: void_GEOD_DLL
                 # Arguments:
@@ -2570,55 +2546,65 @@ geo:
                     return: c.geod_polygon_clear(p)
         ---
         struct_geod_geodesic:
-            []char: lmxType "struct_geod_geodesic"
-            []char: cType "struct geod_geodesic"
-            []char: cRole "any"
-            []char: header "geodesic.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:geodesic"
-            []char: target "LMX::geodesic"
-            []char: source "third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_geod_geodesic"
+                cType := "struct geod_geodesic"
+                cRole := "any"
+                header := "geodesic.h"
+                binding := "native_alias"
+                component := "geospatial:geodesic"
+                target := "LMX::geodesic"
+                source := "third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_geod_geodesicline:
-            []char: lmxType "struct_geod_geodesicline"
-            []char: cType "struct geod_geodesicline"
-            []char: cRole "any"
-            []char: header "geodesic.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:geodesic"
-            []char: target "LMX::geodesic"
-            []char: source "third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_geod_geodesicline"
+                cType := "struct geod_geodesicline"
+                cRole := "any"
+                header := "geodesic.h"
+                binding := "native_alias"
+                component := "geospatial:geodesic"
+                target := "LMX::geodesic"
+                source := "third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_geod_polygon:
-            []char: lmxType "struct_geod_polygon"
-            []char: cType "struct geod_polygon"
-            []char: cRole "any"
-            []char: header "geodesic.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:geodesic"
-            []char: target "LMX::geodesic"
-            []char: source "third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_geod_polygon"
+                cType := "struct geod_polygon"
+                cRole := "any"
+                header := "geodesic.h"
+                binding := "native_alias"
+                component := "geospatial:geodesic"
+                target := "LMX::geodesic"
+                source := "third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         unsigned_GEOD_DLL:
-            []char: lmxType "unsigned_GEOD_DLL"
-            []char: cType "unsigned GEOD_DLL"
-            []char: cRole "any"
-            []char: header "geodesic.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:geodesic"
-            []char: target "LMX::geodesic"
-            []char: source "third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "unsigned_GEOD_DLL"
+                cType := "unsigned GEOD_DLL"
+                cRole := "any"
+                header := "geodesic.h"
+                binding := "native_alias"
+                component := "geospatial:geodesic"
+                target := "LMX::geodesic"
+                source := "third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         void_GEOD_DLL:
-            []char: lmxType "void_GEOD_DLL"
-            []char: cType "void GEOD_DLL"
-            []char: cRole "any"
-            []char: header "geodesic.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:geodesic"
-            []char: target "LMX::geodesic"
-            []char: source "third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "void_GEOD_DLL"
+                cType := "void GEOD_DLL"
+                cRole := "any"
+                header := "geodesic.h"
+                binding := "native_alias"
+                component := "geospatial:geodesic"
+                target := "LMX::geodesic"
+                source := "third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         geodesic_mixed_ref_const_struct_geod_geodesic_double_array_parameter_2533eceee7a3 :: geo\geodesic\mixed_ref_const_struct_geod_geodesic_double_array_parameter_double_a_00fbd9a675aa\g_lats_lons_n_pA_pP_to_void_GEOD_DLL
         geodesic_mixed_ref_const_struct_geod_geodesic_double_double_double_d_3962066b4b49 :: geo\geodesic\mixed_ref_const_struct_geod_geodesic_double_double_double_double_ref_567f1db4c18e\g_lat1_lon1_lat2_lon2_ps12_pazi1_pazi2_pm12_pM12_pM21_pS12_to_double_GEOD_DLL
         geodesic_mixed_ref_const_struct_geod_geodesic_double_double_double_d_982b60f6495a :: geo\geodesic\mixed_ref_const_struct_geod_geodesic_double_double_double_double_ref_169197bfeff8\g_lat1_lon1_azi1_s12_plat2_plon2_pazi2_to_void_GEOD_DLL
@@ -2663,45 +2649,53 @@ geo:
         @geodesic_mixed_ref_struct_geod_geodesicline_double_l_s13_to_void_GEOD_DLL: geod_setdistance := geo\geodesic\mixed_ref_struct_geod_geodesicline_double\l_s13_to_void_GEOD_DLL\geod_setdistance
     h3:
         CellBoundary:
-            []char: lmxType "CellBoundary"
-            []char: cType "CellBoundary"
-            []char: cRole "any"
-            []char: header "h3api.h.in"
-            []char: binding "native_alias"
-            []char: component "geospatial:h3"
-            []char: target "LMX::h3"
-            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "CellBoundary"
+                cType := "CellBoundary"
+                cRole := "any"
+                header := "h3api.h.in"
+                binding := "native_alias"
+                component := "geospatial:h3"
+                target := "LMX::h3"
+                source := "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         CoordIJ:
-            []char: lmxType "CoordIJ"
-            []char: cType "CoordIJ"
-            []char: cRole "any"
-            []char: header "h3api.h.in"
-            []char: binding "native_alias"
-            []char: component "geospatial:h3"
-            []char: target "LMX::h3"
-            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "CoordIJ"
+                cType := "CoordIJ"
+                cRole := "any"
+                header := "h3api.h.in"
+                binding := "native_alias"
+                component := "geospatial:h3"
+                target := "LMX::h3"
+                source := "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         GeoPolygon:
-            []char: lmxType "GeoPolygon"
-            []char: cType "GeoPolygon"
-            []char: cRole "any"
-            []char: header "h3api.h.in"
-            []char: binding "native_alias"
-            []char: component "geospatial:h3"
-            []char: target "LMX::h3"
-            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "GeoPolygon"
+                cType := "GeoPolygon"
+                cRole := "any"
+                header := "h3api.h.in"
+                binding := "native_alias"
+                component := "geospatial:h3"
+                target := "LMX::h3"
+                source := "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         H3Error:
-            []char: lmxType "H3Error"
-            []char: cType "H3Error"
-            []char: cRole "any"
-            []char: header "h3api.h.in"
-            []char: binding "native_alias"
-            []char: component "geospatial:h3"
-            []char: target "LMX::h3"
-            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "H3Error"
+                cType := "H3Error"
+                cRole := "any"
+                header := "h3api.h.in"
+                binding := "native_alias"
+                component := "geospatial:h3"
+                target := "LMX::h3"
+                source := "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         H3Error_arguments:
             err_to_const_char_ptr:
                 H3Error: err
@@ -2713,15 +2707,17 @@ geo:
                     return: c.describeH3Error(err)
         ---
         H3Index:
-            []char: lmxType "H3Index"
-            []char: cType "H3Index"
-            []char: cRole "any"
-            []char: header "h3api.h.in"
-            []char: binding "native_alias"
-            []char: component "geospatial:h3"
-            []char: target "LMX::h3"
-            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "H3Index"
+                cType := "H3Index"
+                cRole := "any"
+                header := "h3api.h.in"
+                binding := "native_alias"
+                component := "geospatial:h3"
+                target := "LMX::h3"
+                source := "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         H3Index_arguments:
             edge_to_int:
                 H3Index: edge
@@ -2776,25 +2772,29 @@ geo:
                     return: c.isValidVertex(vertex)
         ---
         LatLng:
-            []char: lmxType "LatLng"
-            []char: cType "LatLng"
-            []char: cRole "any"
-            []char: header "h3api.h.in"
-            []char: binding "native_alias"
-            []char: component "geospatial:h3"
-            []char: target "LMX::h3"
-            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "LatLng"
+                cType := "LatLng"
+                cRole := "any"
+                header := "h3api.h.in"
+                binding := "native_alias"
+                component := "geospatial:h3"
+                target := "LMX::h3"
+                source := "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         LinkedGeoPolygon:
-            []char: lmxType "LinkedGeoPolygon"
-            []char: cType "LinkedGeoPolygon"
-            []char: cRole "any"
-            []char: header "h3api.h.in"
-            []char: binding "native_alias"
-            []char: component "geospatial:h3"
-            []char: target "LMX::h3"
-            []char: source "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "LinkedGeoPolygon"
+                cType := "LinkedGeoPolygon"
+                cRole := "any"
+                header := "h3api.h.in"
+                binding := "native_alias"
+                component := "geospatial:h3"
+                target := "LMX::h3"
+                source := "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         double:
             degrees:
                 double: degrees
@@ -2816,8 +2816,7 @@ geo:
         ---
         mixed_H3Index_H3Index_ref_H3Index:
             origin_destination_out_to_H3Error:
-                H3Index: origin
-                H3Index: destination
+                H3Index: origin destination
                 @H3Index: out
                 return: H3Error
                 # Arguments:
@@ -2829,8 +2828,7 @@ geo:
                     return: c.cellsToDirectedEdge(origin destination out)
             ---
             start_end_out_to_H3Error:
-                H3Index: start
-                H3Index: end
+                H3Index: start end
                 @H3Index: out
                 return: H3Error
                 # Arguments:
@@ -2843,8 +2841,7 @@ geo:
         ---
         mixed_H3Index_H3Index_ref_int:
             origin_destination_out_to_H3Error:
-                H3Index: origin
-                H3Index: destination
+                H3Index: origin destination
                 @int: out
                 return: H3Error
                 # Arguments:
@@ -2857,8 +2854,7 @@ geo:
         ---
         mixed_H3Index_H3Index_ref_int64_t:
             origin_h3_distance_to_H3Error:
-                H3Index: origin
-                H3Index: h3
+                H3Index: origin h3
                 @int64_t: distance
                 return: H3Error
                 # Arguments:
@@ -2870,8 +2866,7 @@ geo:
                     return: c.gridDistance(origin h3 distance)
             ---
             start_end_size_to_H3Error:
-                H3Index: start
-                H3Index: end
+                H3Index: start end
                 @int64_t: size
                 return: H3Error
                 # Arguments:
@@ -2884,8 +2879,7 @@ geo:
         ---
         mixed_H3Index_H3Index_uint32_t_ref_CoordIJ:
             origin_h3_mode_out_to_H3Error:
-                H3Index: origin
-                H3Index: h3
+                H3Index: origin h3
                 uint32_t: mode
                 @CoordIJ: out
                 return: H3Error
@@ -3142,8 +3136,7 @@ geo:
         mixed_H3Index_ref_H3Index_ref_H3Index:
             edge_v1_v2_to_H3Error:
                 H3Index: edge
-                @H3Index: v1
-                @H3Index: v2
+                @H3Index: v1 v2
                 return: H3Error
                 # Arguments:
                 #   edge (H3Index): H3 index identifying a cell, edge or vertex as required by the selected operation.
@@ -3301,8 +3294,7 @@ geo:
         ---
         mixed_int_int_const_int_ptr_ref_H3Index:
             res_baseCellNumber_digits_out_to_H3Error:
-                int: res
-                int: baseCellNumber
+                int: res baseCellNumber
                 const: @int: digits
                 @H3Index: out
                 return: H3Error
@@ -3389,8 +3381,7 @@ geo:
         mixed_ref_H3Index_int_int_ref_H3Index:
             h3Set_length_k_out_to_H3Error:
                 @H3Index: h3Set
-                int: length
-                int: k
+                int: length k
                 @H3Index: out
                 return: H3Error
                 # Arguments:
@@ -3585,8 +3576,7 @@ geo:
         ---
         ref_const_LatLng:
             ab_to_double:
-                const: @LatLng: a
-                const: @LatLng: b
+                const: @LatLng: a b
                 return: double
                 # Arguments:
                 #   a (const LatLng *): Geographic latitude/longitude coordinate.
@@ -3664,9 +3654,10 @@ geo:
         h3_ref_LinkedGeoPolygon_polygon_to_void :: geo\h3\ref_LinkedGeoPolygon\polygon_to_void
         h3_ref_const_LatLng_ab_to_double :: geo\h3\ref_const_LatLng\ab_to_double
         @h3_mixed_H3Index_H3Index_ref_int_origin_destination_out_to_H3Error: areNeighborCells := geo\h3\mixed_H3Index_H3Index_ref_int\origin_destination_out_to_H3Error\areNeighborCells
-        @h3_mixed_H3Index_ref_double_h_out_to_H3Error: cellAreaKm2 := geo\h3\mixed_H3Index_ref_double\h_out_to_H3Error\cellAreaKm2
-        @h3_mixed_H3Index_ref_double_h_out_to_H3Error: cellAreaM2 := geo\h3\mixed_H3Index_ref_double\h_out_to_H3Error\cellAreaM2
-        @h3_mixed_H3Index_ref_double_h_out_to_H3Error: cellAreaRads2 := geo\h3\mixed_H3Index_ref_double\h_out_to_H3Error\cellAreaRads2
+        @h3_mixed_H3Index_ref_double_h_out_to_H3Error:
+            cellAreaKm2 := geo\h3\mixed_H3Index_ref_double\h_out_to_H3Error\cellAreaKm2
+            cellAreaM2 := geo\h3\mixed_H3Index_ref_double\h_out_to_H3Error\cellAreaM2
+            cellAreaRads2 := geo\h3\mixed_H3Index_ref_double\h_out_to_H3Error\cellAreaRads2
         @h3_mixed_H3Index_ref_CellBoundary_h3_gp_to_H3Error: cellToBoundary := geo\h3\mixed_H3Index_ref_CellBoundary\h3_gp_to_H3Error\cellToBoundary
         @h3_mixed_H3Index_int_ref_H3Index_h_childRes_child_to_H3Error: cellToCenterChild := geo\h3\mixed_H3Index_int_ref_H3Index\h_childRes_child_to_H3Error\cellToCenterChild
         @h3_mixed_H3Index_int_ref_int64_t_child_parentRes_out_to_H3Error: cellToChildPos := geo\h3\mixed_H3Index_int_ref_int64_t\child_parentRes_out_to_H3Error\cellToChildPos
@@ -3687,49 +3678,57 @@ geo:
         @h3_ref_LinkedGeoPolygon_polygon_to_void: destroyLinkedMultiPolygon := geo\h3\ref_LinkedGeoPolygon\polygon_to_void\destroyLinkedMultiPolygon
         @h3_mixed_H3Index_ref_CellBoundary_edge_gb_to_H3Error: directedEdgeToBoundary := geo\h3\mixed_H3Index_ref_CellBoundary\edge_gb_to_H3Error\directedEdgeToBoundary
         @h3_mixed_H3Index_ref_H3Index_edge_originDestination_to_H3Error: directedEdgeToCells := geo\h3\mixed_H3Index_ref_H3Index\edge_originDestination_to_H3Error\directedEdgeToCells
-        @h3_mixed_H3Index_ref_double_edge_length_to_H3Error: edgeLengthKm := geo\h3\mixed_H3Index_ref_double\edge_length_to_H3Error\edgeLengthKm
-        @h3_mixed_H3Index_ref_double_edge_length_to_H3Error: edgeLengthM := geo\h3\mixed_H3Index_ref_double\edge_length_to_H3Error\edgeLengthM
-        @h3_mixed_H3Index_ref_double_edge_length_to_H3Error: edgeLengthRads := geo\h3\mixed_H3Index_ref_double\edge_length_to_H3Error\edgeLengthRads
+        @h3_mixed_H3Index_ref_double_edge_length_to_H3Error:
+            edgeLengthKm := geo\h3\mixed_H3Index_ref_double\edge_length_to_H3Error\edgeLengthKm
+            edgeLengthM := geo\h3\mixed_H3Index_ref_double\edge_length_to_H3Error\edgeLengthM
+            edgeLengthRads := geo\h3\mixed_H3Index_ref_double\edge_length_to_H3Error\edgeLengthRads
         @h3_mixed_H3Index_ref_H3Index_ref_H3Index_edge_v1_v2_to_H3Error: edgeToVertexes := geo\h3\mixed_H3Index_ref_H3Index_ref_H3Index\edge_v1_v2_to_H3Error\edgeToVertexes
         @h3_H3Index_arguments_h_to_int: getBaseCellNumber := geo\h3\H3Index_arguments\h_to_int\getBaseCellNumber
-        @h3_mixed_H3Index_ref_H3Index_edge_out_to_H3Error: getDirectedEdgeDestination := geo\h3\mixed_H3Index_ref_H3Index\edge_out_to_H3Error\getDirectedEdgeDestination
-        @h3_mixed_H3Index_ref_H3Index_edge_out_to_H3Error: getDirectedEdgeOrigin := geo\h3\mixed_H3Index_ref_H3Index\edge_out_to_H3Error\getDirectedEdgeOrigin
-        @h3_mixed_int_ref_double_res_out_to_H3Error: getHexagonAreaAvgKm2 := geo\h3\mixed_int_ref_double\res_out_to_H3Error\getHexagonAreaAvgKm2
-        @h3_mixed_int_ref_double_res_out_to_H3Error: getHexagonAreaAvgM2 := geo\h3\mixed_int_ref_double\res_out_to_H3Error\getHexagonAreaAvgM2
-        @h3_mixed_int_ref_double_res_out_to_H3Error: getHexagonEdgeLengthAvgKm := geo\h3\mixed_int_ref_double\res_out_to_H3Error\getHexagonEdgeLengthAvgKm
-        @h3_mixed_int_ref_double_res_out_to_H3Error: getHexagonEdgeLengthAvgM := geo\h3\mixed_int_ref_double\res_out_to_H3Error\getHexagonEdgeLengthAvgM
+        @h3_mixed_H3Index_ref_H3Index_edge_out_to_H3Error:
+            getDirectedEdgeDestination := geo\h3\mixed_H3Index_ref_H3Index\edge_out_to_H3Error\getDirectedEdgeDestination
+            getDirectedEdgeOrigin := geo\h3\mixed_H3Index_ref_H3Index\edge_out_to_H3Error\getDirectedEdgeOrigin
+        @h3_mixed_int_ref_double_res_out_to_H3Error:
+            getHexagonAreaAvgKm2 := geo\h3\mixed_int_ref_double\res_out_to_H3Error\getHexagonAreaAvgKm2
+            getHexagonAreaAvgM2 := geo\h3\mixed_int_ref_double\res_out_to_H3Error\getHexagonAreaAvgM2
+            getHexagonEdgeLengthAvgKm := geo\h3\mixed_int_ref_double\res_out_to_H3Error\getHexagonEdgeLengthAvgKm
+            getHexagonEdgeLengthAvgM := geo\h3\mixed_int_ref_double\res_out_to_H3Error\getHexagonEdgeLengthAvgM
         @h3_mixed_H3Index_ref_int_h3_out_to_H3Error: getIcosahedronFaces := geo\h3\mixed_H3Index_ref_int\h3_out_to_H3Error\getIcosahedronFaces
         @h3_mixed_H3Index_int_ref_int_h_res_out_to_H3Error: getIndexDigit := geo\h3\mixed_H3Index_int_ref_int\h_res_out_to_H3Error\getIndexDigit
         @h3_mixed_int_ref_int64_t_res_out_to_H3Error: getNumCells := geo\h3\mixed_int_ref_int64_t\res_out_to_H3Error\getNumCells
         @h3_mixed_int_ref_H3Index_res_out_to_H3Error: getPentagons := geo\h3\mixed_int_ref_H3Index\res_out_to_H3Error\getPentagons
         @h3_ref_H3Index_out_to_H3Error: getRes0Cells := geo\h3\ref_H3Index\out_to_H3Error\getRes0Cells
         @h3_H3Index_arguments_h_to_int: getResolution := geo\h3\H3Index_arguments\h_to_int\getResolution
-        @h3_ref_const_LatLng_ab_to_double: greatCircleDistanceKm := geo\h3\ref_const_LatLng\ab_to_double\greatCircleDistanceKm
-        @h3_ref_const_LatLng_ab_to_double: greatCircleDistanceM := geo\h3\ref_const_LatLng\ab_to_double\greatCircleDistanceM
-        @h3_ref_const_LatLng_ab_to_double: greatCircleDistanceRads := geo\h3\ref_const_LatLng\ab_to_double\greatCircleDistanceRads
+        @h3_ref_const_LatLng_ab_to_double:
+            greatCircleDistanceKm := geo\h3\ref_const_LatLng\ab_to_double\greatCircleDistanceKm
+            greatCircleDistanceM := geo\h3\ref_const_LatLng\ab_to_double\greatCircleDistanceM
+            greatCircleDistanceRads := geo\h3\ref_const_LatLng\ab_to_double\greatCircleDistanceRads
         @h3_mixed_H3Index_int_ref_H3Index_origin_k_out_to_H3Error: gridDisk := geo\h3\mixed_H3Index_int_ref_H3Index\origin_k_out_to_H3Error\gridDisk
-        @h3_mixed_H3Index_int_ref_H3Index_ref_int_origin_k_out_distances_to_H3Error: gridDiskDistances := geo\h3\mixed_H3Index_int_ref_H3Index_ref_int\origin_k_out_distances_to_H3Error\gridDiskDistances
-        @h3_mixed_H3Index_int_ref_H3Index_ref_int_origin_k_out_distances_to_H3Error: gridDiskDistancesSafe := geo\h3\mixed_H3Index_int_ref_H3Index_ref_int\origin_k_out_distances_to_H3Error\gridDiskDistancesSafe
-        @h3_mixed_H3Index_int_ref_H3Index_ref_int_origin_k_out_distances_to_H3Error: gridDiskDistancesUnsafe := geo\h3\mixed_H3Index_int_ref_H3Index_ref_int\origin_k_out_distances_to_H3Error\gridDiskDistancesUnsafe
+        @h3_mixed_H3Index_int_ref_H3Index_ref_int_origin_k_out_distances_to_H3Error:
+            gridDiskDistances := geo\h3\mixed_H3Index_int_ref_H3Index_ref_int\origin_k_out_distances_to_H3Error\gridDiskDistances
+            gridDiskDistancesSafe := geo\h3\mixed_H3Index_int_ref_H3Index_ref_int\origin_k_out_distances_to_H3Error\gridDiskDistancesSafe
+            gridDiskDistancesUnsafe := geo\h3\mixed_H3Index_int_ref_H3Index_ref_int\origin_k_out_distances_to_H3Error\gridDiskDistancesUnsafe
         @h3_mixed_H3Index_int_ref_H3Index_origin_k_out_to_H3Error: gridDiskUnsafe := geo\h3\mixed_H3Index_int_ref_H3Index\origin_k_out_to_H3Error\gridDiskUnsafe
         @h3_mixed_ref_H3Index_int_int_ref_H3Index_h3Set_length_k_out_to_H3Error: gridDisksUnsafe := geo\h3\mixed_ref_H3Index_int_int_ref_H3Index\h3Set_length_k_out_to_H3Error\gridDisksUnsafe
         @h3_mixed_H3Index_H3Index_ref_int64_t_origin_h3_distance_to_H3Error: gridDistance := geo\h3\mixed_H3Index_H3Index_ref_int64_t\origin_h3_distance_to_H3Error\gridDistance
         @h3_mixed_H3Index_H3Index_ref_H3Index_start_end_out_to_H3Error: gridPathCells := geo\h3\mixed_H3Index_H3Index_ref_H3Index\start_end_out_to_H3Error\gridPathCells
         @h3_mixed_H3Index_H3Index_ref_int64_t_start_end_size_to_H3Error: gridPathCellsSize := geo\h3\mixed_H3Index_H3Index_ref_int64_t\start_end_size_to_H3Error\gridPathCellsSize
-        @h3_mixed_H3Index_int_ref_H3Index_origin_k_out_to_H3Error: gridRing := geo\h3\mixed_H3Index_int_ref_H3Index\origin_k_out_to_H3Error\gridRing
-        @h3_mixed_H3Index_int_ref_H3Index_origin_k_out_to_H3Error: gridRingUnsafe := geo\h3\mixed_H3Index_int_ref_H3Index\origin_k_out_to_H3Error\gridRingUnsafe
+        @h3_mixed_H3Index_int_ref_H3Index_origin_k_out_to_H3Error:
+            gridRing := geo\h3\mixed_H3Index_int_ref_H3Index\origin_k_out_to_H3Error\gridRing
+            gridRingUnsafe := geo\h3\mixed_H3Index_int_ref_H3Index\origin_k_out_to_H3Error\gridRingUnsafe
         @h3_mixed_H3Index_ref_char_size_t_h_str_sz_to_H3Error: h3ToString := geo\h3\mixed_H3Index_ref_char_size_t\h_str_sz_to_H3Error\h3ToString
-        @h3_H3Index_arguments_h_to_int: isPentagon := geo\h3\H3Index_arguments\h_to_int\isPentagon
-        @h3_H3Index_arguments_h_to_int: isResClassIII := geo\h3\H3Index_arguments\h_to_int\isResClassIII
-        @h3_H3Index_arguments_h_to_int: isValidCell := geo\h3\H3Index_arguments\h_to_int\isValidCell
+        @h3_H3Index_arguments_h_to_int:
+            isPentagon := geo\h3\H3Index_arguments\h_to_int\isPentagon
+            isResClassIII := geo\h3\H3Index_arguments\h_to_int\isResClassIII
+            isValidCell := geo\h3\H3Index_arguments\h_to_int\isValidCell
         @h3_H3Index_arguments_edge_to_int: isValidDirectedEdge := geo\h3\H3Index_arguments\edge_to_int\isValidDirectedEdge
         @h3_H3Index_arguments_h_to_int: isValidIndex := geo\h3\H3Index_arguments\h_to_int\isValidIndex
         @h3_H3Index_arguments_vertex_to_int: isValidVertex := geo\h3\H3Index_arguments\vertex_to_int\isValidVertex
         @h3_mixed_ref_const_LatLng_int_ref_H3Index_g_res_out_to_H3Error: latLngToCell := geo\h3\mixed_ref_const_LatLng_int_ref_H3Index\g_res_out_to_H3Error\latLngToCell
         @h3_mixed_H3Index_ref_const_CoordIJ_uint32_t_ref_H3Index_origin_ij_mode_out_to_H3Error: localIjToCell := geo\h3\mixed_H3Index_ref_const_CoordIJ_uint32_t_ref_H3Index\origin_ij_mode_out_to_H3Error\localIjToCell
         @h3_mixed_H3Index_ref_int_h3_out_to_H3Error: maxFaceCount := geo\h3\mixed_H3Index_ref_int\h3_out_to_H3Error\maxFaceCount
-        @h3_mixed_int_ref_int64_t_k_out_to_H3Error: maxGridDiskSize := geo\h3\mixed_int_ref_int64_t\k_out_to_H3Error\maxGridDiskSize
-        @h3_mixed_int_ref_int64_t_k_out_to_H3Error: maxGridRingSize := geo\h3\mixed_int_ref_int64_t\k_out_to_H3Error\maxGridRingSize
+        @h3_mixed_int_ref_int64_t_k_out_to_H3Error:
+            maxGridDiskSize := geo\h3\mixed_int_ref_int64_t\k_out_to_H3Error\maxGridDiskSize
+            maxGridRingSize := geo\h3\mixed_int_ref_int64_t\k_out_to_H3Error\maxGridRingSize
         @h3_mixed_ref_const_GeoPolygon_int_uint32_t_ref_int64_t_geoPolygon_re_dbf5cb02bf0b: maxPolygonToCellsSize := geo\h3\mixed_ref_const_GeoPolygon_int_uint32_t_ref_int64_t\geoPolygon_res_flags_out_to_H3Error\maxPolygonToCellsSize
         @h3_mixed_ref_const_GeoPolygon_int_uint32_t_ref_int64_t_polygon_res_flags_out_to_H3Error: maxPolygonToCellsSizeExperimental := geo\h3\mixed_ref_const_GeoPolygon_int_uint32_t_ref_int64_t\polygon_res_flags_out_to_H3Error\maxPolygonToCellsSizeExperimental
         @h3_mixed_H3Index_ref_H3Index_origin_edges_to_H3Error: originToDirectedEdges := geo\h3\mixed_H3Index_ref_H3Index\origin_edges_to_H3Error\originToDirectedEdges
@@ -3768,15 +3767,17 @@ geo:
                     return: c.minmea_checksum(sentence)
         ---
         enum_minmea_sentence_id:
-            []char: lmxType "enum_minmea_sentence_id"
-            []char: cType "enum minmea_sentence_id"
-            []char: cRole "any"
-            []char: header "minmea.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:minmea"
-            []char: target "LMX::minmea"
-            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "enum_minmea_sentence_id"
+                cType := "enum minmea_sentence_id"
+                cRole := "any"
+                header := "minmea.h"
+                binding := "native_alias"
+                component := "geospatial:minmea"
+                target := "LMX::minmea"
+                source := "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         enum_minmea_sentence_id_arguments:
             id_to_const_char_ptr:
                 enum_minmea_sentence_id: id
@@ -4021,125 +4022,149 @@ geo:
                     return: c.minmea_tofloat(f)
         ---
         struct_minmea_date:
-            []char: lmxType "struct_minmea_date"
-            []char: cType "struct minmea_date"
-            []char: cRole "any"
-            []char: header "minmea.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:minmea"
-            []char: target "LMX::minmea"
-            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_minmea_date"
+                cType := "struct minmea_date"
+                cRole := "any"
+                header := "minmea.h"
+                binding := "native_alias"
+                component := "geospatial:minmea"
+                target := "LMX::minmea"
+                source := "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_minmea_float:
-            []char: lmxType "struct_minmea_float"
-            []char: cType "struct minmea_float"
-            []char: cRole "any"
-            []char: header "minmea.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:minmea"
-            []char: target "LMX::minmea"
-            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_minmea_float"
+                cType := "struct minmea_float"
+                cRole := "any"
+                header := "minmea.h"
+                binding := "native_alias"
+                component := "geospatial:minmea"
+                target := "LMX::minmea"
+                source := "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_minmea_sentence_gbs:
-            []char: lmxType "struct_minmea_sentence_gbs"
-            []char: cType "struct minmea_sentence_gbs"
-            []char: cRole "any"
-            []char: header "minmea.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:minmea"
-            []char: target "LMX::minmea"
-            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_minmea_sentence_gbs"
+                cType := "struct minmea_sentence_gbs"
+                cRole := "any"
+                header := "minmea.h"
+                binding := "native_alias"
+                component := "geospatial:minmea"
+                target := "LMX::minmea"
+                source := "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_minmea_sentence_gga:
-            []char: lmxType "struct_minmea_sentence_gga"
-            []char: cType "struct minmea_sentence_gga"
-            []char: cRole "any"
-            []char: header "minmea.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:minmea"
-            []char: target "LMX::minmea"
-            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_minmea_sentence_gga"
+                cType := "struct minmea_sentence_gga"
+                cRole := "any"
+                header := "minmea.h"
+                binding := "native_alias"
+                component := "geospatial:minmea"
+                target := "LMX::minmea"
+                source := "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_minmea_sentence_gll:
-            []char: lmxType "struct_minmea_sentence_gll"
-            []char: cType "struct minmea_sentence_gll"
-            []char: cRole "any"
-            []char: header "minmea.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:minmea"
-            []char: target "LMX::minmea"
-            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_minmea_sentence_gll"
+                cType := "struct minmea_sentence_gll"
+                cRole := "any"
+                header := "minmea.h"
+                binding := "native_alias"
+                component := "geospatial:minmea"
+                target := "LMX::minmea"
+                source := "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_minmea_sentence_gsa:
-            []char: lmxType "struct_minmea_sentence_gsa"
-            []char: cType "struct minmea_sentence_gsa"
-            []char: cRole "any"
-            []char: header "minmea.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:minmea"
-            []char: target "LMX::minmea"
-            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_minmea_sentence_gsa"
+                cType := "struct minmea_sentence_gsa"
+                cRole := "any"
+                header := "minmea.h"
+                binding := "native_alias"
+                component := "geospatial:minmea"
+                target := "LMX::minmea"
+                source := "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_minmea_sentence_gst:
-            []char: lmxType "struct_minmea_sentence_gst"
-            []char: cType "struct minmea_sentence_gst"
-            []char: cRole "any"
-            []char: header "minmea.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:minmea"
-            []char: target "LMX::minmea"
-            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_minmea_sentence_gst"
+                cType := "struct minmea_sentence_gst"
+                cRole := "any"
+                header := "minmea.h"
+                binding := "native_alias"
+                component := "geospatial:minmea"
+                target := "LMX::minmea"
+                source := "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_minmea_sentence_gsv:
-            []char: lmxType "struct_minmea_sentence_gsv"
-            []char: cType "struct minmea_sentence_gsv"
-            []char: cRole "any"
-            []char: header "minmea.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:minmea"
-            []char: target "LMX::minmea"
-            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_minmea_sentence_gsv"
+                cType := "struct minmea_sentence_gsv"
+                cRole := "any"
+                header := "minmea.h"
+                binding := "native_alias"
+                component := "geospatial:minmea"
+                target := "LMX::minmea"
+                source := "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_minmea_sentence_rmc:
-            []char: lmxType "struct_minmea_sentence_rmc"
-            []char: cType "struct minmea_sentence_rmc"
-            []char: cRole "any"
-            []char: header "minmea.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:minmea"
-            []char: target "LMX::minmea"
-            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_minmea_sentence_rmc"
+                cType := "struct minmea_sentence_rmc"
+                cRole := "any"
+                header := "minmea.h"
+                binding := "native_alias"
+                component := "geospatial:minmea"
+                target := "LMX::minmea"
+                source := "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_minmea_sentence_vtg:
-            []char: lmxType "struct_minmea_sentence_vtg"
-            []char: cType "struct minmea_sentence_vtg"
-            []char: cRole "any"
-            []char: header "minmea.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:minmea"
-            []char: target "LMX::minmea"
-            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_minmea_sentence_vtg"
+                cType := "struct minmea_sentence_vtg"
+                cRole := "any"
+                header := "minmea.h"
+                binding := "native_alias"
+                component := "geospatial:minmea"
+                target := "LMX::minmea"
+                source := "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_minmea_sentence_zda:
-            []char: lmxType "struct_minmea_sentence_zda"
-            []char: cType "struct minmea_sentence_zda"
-            []char: cRole "any"
-            []char: header "minmea.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:minmea"
-            []char: target "LMX::minmea"
-            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_minmea_sentence_zda"
+                cType := "struct minmea_sentence_zda"
+                cRole := "any"
+                header := "minmea.h"
+                binding := "native_alias"
+                component := "geospatial:minmea"
+                target := "LMX::minmea"
+                source := "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_minmea_time:
-            []char: lmxType "struct_minmea_time"
-            []char: cType "struct minmea_time"
-            []char: cRole "any"
-            []char: header "minmea.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:minmea"
-            []char: target "LMX::minmea"
-            []char: source "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_minmea_time"
+                cType := "struct minmea_time"
+                cRole := "any"
+                header := "minmea.h"
+                binding := "native_alias"
+                component := "geospatial:minmea"
+                target := "LMX::minmea"
+                source := "third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         minmea_char_c_to_native_bool :: geo\minmea\char\c_to_native_bool
         minmea_const_char_ptr_sentence_to_uint8_t :: geo\minmea\const_char_ptr\sentence_to_uint8_t
         minmea_enum_minmea_sentence_id_arguments_id_to_const_char_ptr :: geo\minmea\enum_minmea_sentence_id_arguments\id_to_const_char_ptr
@@ -4177,8 +4202,10 @@ geo:
         @minmea_enum_minmea_sentence_id_arguments_id_to_const_char_ptr: minmea_sentence := geo\minmea\enum_minmea_sentence_id_arguments\id_to_const_char_ptr\minmea_sentence
         @minmea_mixed_const_char_ptr_native_bool_sentence_strict_to_enum_minmea_sentence_id: minmea_sentence_id := geo\minmea\mixed_const_char_ptr_native_bool\sentence_strict_to_enum_minmea_sentence_id\minmea_sentence_id
         @minmea_mixed_char_array_3_parameter_const_char_ptr_talker_sentence_to_native_bool: minmea_talker_id := geo\minmea\mixed_char_array_3_parameter_const_char_ptr\talker_sentence_to_native_bool\minmea_talker_id
-        @minmea_ref_const_struct_minmea_float_f_to_float: minmea_tocoord := geo\minmea\ref_const_struct_minmea_float\f_to_float\minmea_tocoord
-        @minmea_ref_const_struct_minmea_float_f_to_float: minmea_tofloat := geo\minmea\ref_const_struct_minmea_float\f_to_float\minmea_tofloat
+        @minmea_ref_const_struct_minmea_float_f_to_float:
+            minmea_tocoord := geo\minmea\ref_const_struct_minmea_float\f_to_float\minmea_tocoord
+            minmea_tofloat := geo\minmea\ref_const_struct_minmea_float\f_to_float\minmea_tofloat
+    ---
     rtree:
         mixed_allocator_rtree_new_with_allocator_free_callback:
             malloc_free_to_ref_struct_rtree:
@@ -4196,8 +4223,7 @@ geo:
         mixed_ref_const_struct_rtree_const_double_ptr_const_double_ptr_rtree_2e08438e1bd0:
             tr_min_max_iter_udata_to_void:
                 const: @struct_rtree: tr
-                const: @double: min
-                const: @double: max
+                const: @double: min max
                 rtree_search_iter_callback: iter
                 @: udata
                 # Arguments:
@@ -4232,8 +4258,7 @@ geo:
         mixed_ref_struct_rtree_const_double_ptr_const_double_ptr_const_void_cab5595691ad:
             tr_min_max_data_compare_udata_to_native_bool:
                 @struct_rtree: tr
-                const: @double: min
-                const: @double: max
+                const: @double: min max
                 const: @: data
                 rtree_delete_with_comparator_compare_callback: compare
                 @: udata
@@ -4257,8 +4282,7 @@ geo:
         mixed_ref_struct_rtree_const_double_ptr_const_double_ptr_const_void_ptr:
             tr_min_max_data_to_native_bool:
                 @struct_rtree: tr
-                const: @double: min
-                const: @double: max
+                const: @double: min max
                 const: @: data
                 return: native_bool
                 # Arguments:
@@ -4296,8 +4320,7 @@ geo:
         mixed_ref_struct_rtree_ref_double_ref_double:
             tr_min_max_to_void:
                 @struct_rtree: tr
-                @double: min
-                @double: max
+                @double: min max
                 # Arguments:
                 #   tr (struct rtree *): Spatial index holding bounding rectangles and their associated application item pointers.
                 #   min (double *): Receives the minimum coordinate on each axis of the tree's overall bounding rectangle.
@@ -4373,75 +4396,89 @@ geo:
                     c.rtree_opt_relaxed_atomics(tr)
         ---
         rtree_delete_with_comparator_compare_callback:
-            []char: lmxType "rtree_delete_with_comparator_compare_callback"
-            []char: cType "int ( * ) ( const void * a , const void * b , void * udata )"
-            []char: cRole "parameter"
-            []char: header "rtree.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:rtree"
-            []char: target "LMX::rtree"
-            []char: source "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "rtree_delete_with_comparator_compare_callback"
+                cType := "int ( * ) ( const void * a , const void * b , void * udata )"
+                cRole := "parameter"
+                header := "rtree.h"
+                binding := "native_alias"
+                component := "geospatial:rtree"
+                target := "LMX::rtree"
+                source := "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         rtree_new_with_allocator_free_callback:
-            []char: lmxType "rtree_new_with_allocator_free_callback"
-            []char: cType "void ( * ) ( void * )"
-            []char: cRole "parameter"
-            []char: header "rtree.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:rtree"
-            []char: target "LMX::rtree"
-            []char: source "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "rtree_new_with_allocator_free_callback"
+                cType := "void ( * ) ( void * )"
+                cRole := "parameter"
+                header := "rtree.h"
+                binding := "native_alias"
+                component := "geospatial:rtree"
+                target := "LMX::rtree"
+                source := "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         rtree_scan_iter_callback:
-            []char: lmxType "rtree_scan_iter_callback"
-            []char: cType "bool ( * ) ( const double * min , const double * max , const void * data , void * udata )"
-            []char: cRole "parameter"
-            []char: header "rtree.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:rtree"
-            []char: target "LMX::rtree"
-            []char: source "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "rtree_scan_iter_callback"
+                cType := "bool ( * ) ( const double * min , const double * max , const void * data , void * udata )"
+                cRole := "parameter"
+                header := "rtree.h"
+                binding := "native_alias"
+                component := "geospatial:rtree"
+                target := "LMX::rtree"
+                source := "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         rtree_search_iter_callback:
-            []char: lmxType "rtree_search_iter_callback"
-            []char: cType "bool ( * ) ( const double * min , const double * max , const void * data , void * udata )"
-            []char: cRole "parameter"
-            []char: header "rtree.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:rtree"
-            []char: target "LMX::rtree"
-            []char: source "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "rtree_search_iter_callback"
+                cType := "bool ( * ) ( const double * min , const double * max , const void * data , void * udata )"
+                cRole := "parameter"
+                header := "rtree.h"
+                binding := "native_alias"
+                component := "geospatial:rtree"
+                target := "LMX::rtree"
+                source := "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         rtree_set_item_callbacks_clone_callback:
-            []char: lmxType "rtree_set_item_callbacks_clone_callback"
-            []char: cType "bool ( * ) ( const void * item , void * * into , void * udata )"
-            []char: cRole "parameter"
-            []char: header "rtree.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:rtree"
-            []char: target "LMX::rtree"
-            []char: source "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "rtree_set_item_callbacks_clone_callback"
+                cType := "bool ( * ) ( const void * item , void * * into , void * udata )"
+                cRole := "parameter"
+                header := "rtree.h"
+                binding := "native_alias"
+                component := "geospatial:rtree"
+                target := "LMX::rtree"
+                source := "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         rtree_set_item_callbacks_free_callback:
-            []char: lmxType "rtree_set_item_callbacks_free_callback"
-            []char: cType "void ( * ) ( const void * item , void * udata )"
-            []char: cRole "parameter"
-            []char: header "rtree.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:rtree"
-            []char: target "LMX::rtree"
-            []char: source "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "rtree_set_item_callbacks_free_callback"
+                cType := "void ( * ) ( const void * item , void * udata )"
+                cRole := "parameter"
+                header := "rtree.h"
+                binding := "native_alias"
+                component := "geospatial:rtree"
+                target := "LMX::rtree"
+                source := "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_rtree:
-            []char: lmxType "struct_rtree"
-            []char: cType "struct rtree"
-            []char: cRole "any"
-            []char: header "rtree.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:rtree"
-            []char: target "LMX::rtree"
-            []char: source "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_rtree"
+                cType := "struct rtree"
+                cRole := "any"
+                header := "rtree.h"
+                binding := "native_alias"
+                component := "geospatial:rtree"
+                target := "LMX::rtree"
+                source := "third_party/lmx_c99_compact/vendor/rtree/rtree.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         rtree_mixed_allocator_rtree_new_with_allocator_free_callback_malloc_cd48262821da :: geo\rtree\mixed_allocator_rtree_new_with_allocator_free_callback\malloc_free_to_ref_struct_rtree
         rtree_mixed_ref_const_struct_rtree_const_double_ptr_const_double_ptr_5931c417738c :: geo\rtree\mixed_ref_const_struct_rtree_const_double_ptr_const_double_ptr_rtree_2e08438e1bd0\tr_min_max_iter_udata_to_void
         rtree_mixed_ref_const_struct_rtree_rtree_scan_iter_callback_ref__tr_iter_udata_to_void :: geo\rtree\mixed_ref_const_struct_rtree_rtree_scan_iter_callback_ref_\tr_iter_udata_to_void
@@ -4470,25 +4507,29 @@ geo:
         @rtree_mixed_ref_struct_rtree_ref__tr_udata_to_void: rtree_set_udata := geo\rtree\mixed_ref_struct_rtree_ref_\tr_udata_to_void\rtree_set_udata
     shapelib:
         DBFFieldType:
-            []char: lmxType "DBFFieldType"
-            []char: cType "DBFFieldType"
-            []char: cRole "any"
-            []char: header "shapefil.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:shapelib"
-            []char: target "LMX::shapelib"
-            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "DBFFieldType"
+                cType := "DBFFieldType"
+                cRole := "any"
+                header := "shapefil.h"
+                binding := "native_alias"
+                component := "geospatial:shapelib"
+                target := "LMX::shapelib"
+                source := "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         DBFHandle:
-            []char: lmxType "DBFHandle"
-            []char: cType "DBFHandle"
-            []char: cRole "any"
-            []char: header "shapefil.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:shapelib"
-            []char: target "LMX::shapelib"
-            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "DBFHandle"
+                cType := "DBFHandle"
+                cRole := "any"
+                header := "shapefil.h"
+                binding := "native_alias"
+                component := "geospatial:shapelib"
+                target := "LMX::shapelib"
+                source := "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         DBFHandle_arguments:
             hDBF_to_void:
                 DBFHandle: hDBF
@@ -4504,25 +4545,29 @@ geo:
                     c.DBFUpdateHeader(hDBF)
         ---
         SAHooks:
-            []char: lmxType "SAHooks"
-            []char: cType "SAHooks"
-            []char: cRole "any"
-            []char: header "shapefil.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:shapelib"
-            []char: target "LMX::shapelib"
-            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SAHooks"
+                cType := "SAHooks"
+                cRole := "any"
+                header := "shapefil.h"
+                binding := "native_alias"
+                component := "geospatial:shapelib"
+                target := "LMX::shapelib"
+                source := "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SBNSearchHandle:
-            []char: lmxType "SBNSearchHandle"
-            []char: cType "SBNSearchHandle"
-            []char: cRole "any"
-            []char: header "shapefil.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:shapelib"
-            []char: target "LMX::shapelib"
-            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SBNSearchHandle"
+                cType := "SBNSearchHandle"
+                cRole := "any"
+                header := "shapefil.h"
+                binding := "native_alias"
+                component := "geospatial:shapelib"
+                target := "LMX::shapelib"
+                source := "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SBNSearchHandle_arguments:
             hSBN_to_void:
                 SBNSearchHandle: hSBN
@@ -4533,25 +4578,29 @@ geo:
                     c.SBNCloseDiskTree(hSBN)
         ---
         SHPDate:
-            []char: lmxType "SHPDate"
-            []char: cType "SHPDate"
-            []char: cRole "any"
-            []char: header "shapefil.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:shapelib"
-            []char: target "LMX::shapelib"
-            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SHPDate"
+                cType := "SHPDate"
+                cRole := "any"
+                header := "shapefil.h"
+                binding := "native_alias"
+                component := "geospatial:shapelib"
+                target := "LMX::shapelib"
+                source := "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SHPHandle:
-            []char: lmxType "SHPHandle"
-            []char: cType "SHPHandle"
-            []char: cRole "any"
-            []char: header "shapefil.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:shapelib"
-            []char: target "LMX::shapelib"
-            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SHPHandle"
+                cType := "SHPHandle"
+                cRole := "any"
+                header := "shapefil.h"
+                binding := "native_alias"
+                component := "geospatial:shapelib"
+                target := "LMX::shapelib"
+                source := "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SHPHandle_arguments:
             hSHP_to_void:
                 SHPHandle: hSHP
@@ -4567,35 +4616,41 @@ geo:
                     c.SHPWriteHeader(hSHP)
         ---
         SHPObject:
-            []char: lmxType "SHPObject"
-            []char: cType "SHPObject"
-            []char: cRole "any"
-            []char: header "shapefil.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:shapelib"
-            []char: target "LMX::shapelib"
-            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SHPObject"
+                cType := "SHPObject"
+                cRole := "any"
+                header := "shapefil.h"
+                binding := "native_alias"
+                component := "geospatial:shapelib"
+                target := "LMX::shapelib"
+                source := "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SHPTree:
-            []char: lmxType "SHPTree"
-            []char: cType "SHPTree"
-            []char: cRole "any"
-            []char: header "shapefil.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:shapelib"
-            []char: target "LMX::shapelib"
-            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SHPTree"
+                cType := "SHPTree"
+                cRole := "any"
+                header := "shapefil.h"
+                binding := "native_alias"
+                component := "geospatial:shapelib"
+                target := "LMX::shapelib"
+                source := "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SHPTreeDiskHandle:
-            []char: lmxType "SHPTreeDiskHandle"
-            []char: cType "SHPTreeDiskHandle"
-            []char: cRole "any"
-            []char: header "shapefil.h"
-            []char: binding "native_alias"
-            []char: component "geospatial:shapelib"
-            []char: target "LMX::shapelib"
-            []char: source "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "SHPTreeDiskHandle"
+                cType := "SHPTreeDiskHandle"
+                cRole := "any"
+                header := "shapefil.h"
+                binding := "native_alias"
+                component := "geospatial:shapelib"
+                target := "LMX::shapelib"
+                source := "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         SHPTreeDiskHandle_arguments:
             hDiskTree_to_void:
                 SHPTreeDiskHandle: hDiskTree
@@ -4622,8 +4677,7 @@ geo:
         ---
         const_char_ptr:
             pszDBFFile_pszAccess_to_DBFHandle:
-                const: @char: pszDBFFile
-                const: @char: pszAccess
+                const: @char: pszDBFFile pszAccess
                 return: DBFHandle
                 # Arguments:
                 #   pszDBFFile (const char *): Filesystem path of the DBF attribute file to open or create.
@@ -4634,8 +4688,7 @@ geo:
                     return: c.DBFOpen(pszDBFFile pszAccess)
             ---
             pszDBFFile_pszCodePage_to_DBFHandle:
-                const: @char: pszDBFFile
-                const: @char: pszCodePage
+                const: @char: pszDBFFile pszCodePage
                 return: DBFHandle
                 # Arguments:
                 #   pszDBFFile (const char *): Filesystem path of the DBF attribute file to open or create.
@@ -4654,8 +4707,7 @@ geo:
                     return: c.DBFCreate(pszDBFFile)
             ---
             pszShapeFile_pszAccess_to_SHPHandle:
-                const: @char: pszShapeFile
-                const: @char: pszAccess
+                const: @char: pszShapeFile pszAccess
                 return: SHPHandle
                 # Arguments:
                 #   pszShapeFile (const char *): Filesystem base path of the shapefile geometry dataset.
@@ -4670,8 +4722,7 @@ geo:
                 DBFHandle: hDBF
                 const: @char: pszFieldName
                 DBFFieldType: eType
-                int: nWidth
-                int: nDecimals
+                int: nWidth nDecimals
                 return: int
                 # Arguments:
                 #   hDBF (DBFHandle): Opened DBF attribute table.
@@ -4688,8 +4739,7 @@ geo:
                 DBFHandle: hDBF
                 const: @char: pszFieldName
                 char: chType
-                int: nWidth
-                int: nDecimals
+                int: nWidth nDecimals
                 return: int
                 # Arguments:
                 #   hDBF (DBFHandle): Opened DBF attribute table.
@@ -4741,8 +4791,7 @@ geo:
                 int: iField
                 const: @char: pszFieldName
                 char: chType
-                int: nWidth
-                int: nDecimals
+                int: nWidth nDecimals
                 return: int
                 # Arguments:
                 #   psDBF (DBFHandle): Opened DBF attribute table.
@@ -4772,8 +4821,7 @@ geo:
         mixed_DBFHandle_int_int:
             hDBF_iShape_iField_to_SHPDate:
                 DBFHandle: hDBF
-                int: iShape
-                int: iField
+                int: iShape iField
                 return: SHPDate
                 # Arguments:
                 #   hDBF (DBFHandle): Opened DBF attribute table.
@@ -4785,8 +4833,7 @@ geo:
             ---
             hDBF_iShape_iField_to_double:
                 DBFHandle: hDBF
-                int: iShape
-                int: iField
+                int: iShape iField
                 return: double
                 # Arguments:
                 #   hDBF (DBFHandle): Opened DBF attribute table.
@@ -4798,8 +4845,7 @@ geo:
             ---
             hDBF_iShape_iField_to_int:
                 DBFHandle: hDBF
-                int: iShape
-                int: iField
+                int: iShape iField
                 return: int
                 # Arguments:
                 #   hDBF (DBFHandle): Opened DBF attribute table.
@@ -4818,8 +4864,7 @@ geo:
             ---
             psDBF_iShape_bIsDeleted_to_int:
                 DBFHandle: psDBF
-                int: iShape
-                int: bIsDeleted
+                int: iShape bIsDeleted
                 return: int
                 # Arguments:
                 #   psDBF (DBFHandle): Opened DBF attribute table.
@@ -4832,8 +4877,7 @@ geo:
         mixed_DBFHandle_int_int_const_char:
             hDBF_iShape_iField_lFieldValue_to_int:
                 DBFHandle: hDBF
-                int: iShape
-                int: iField
+                int: iShape iField
                 const: char: lFieldValue
                 return: int
                 # Arguments:
@@ -4848,8 +4892,7 @@ geo:
         mixed_DBFHandle_int_int_const_char_ptr:
             hDBF_iShape_iField_pszFieldValue_to_int:
                 DBFHandle: hDBF
-                int: iShape
-                int: iField
+                int: iShape iField
                 const: @char: pszFieldValue
                 return: int
                 # Arguments:
@@ -4864,8 +4907,7 @@ geo:
         mixed_DBFHandle_int_int_const_void_ptr:
             psDBF_hEntity_iField_pValue_to_int:
                 DBFHandle: psDBF
-                int: hEntity
-                int: iField
+                int: hEntity iField
                 const: @: pValue
                 return: int
                 # Arguments:
@@ -4880,8 +4922,7 @@ geo:
         mixed_DBFHandle_int_int_double:
             hDBF_iShape_iField_dFieldValue_to_int:
                 DBFHandle: hDBF
-                int: iShape
-                int: iField
+                int: iShape iField
                 double: dFieldValue
                 return: int
                 # Arguments:
@@ -4896,9 +4937,7 @@ geo:
         mixed_DBFHandle_int_int_int:
             hDBF_iShape_iField_nFieldValue_to_int:
                 DBFHandle: hDBF
-                int: iShape
-                int: iField
-                int: nFieldValue
+                int: iShape iField nFieldValue
                 return: int
                 # Arguments:
                 #   hDBF (DBFHandle): Opened DBF attribute table.
@@ -4911,9 +4950,7 @@ geo:
             ---
             psDBF_nYYSince1900_nMM_nDD_to_void:
                 DBFHandle: psDBF
-                int: nYYSince1900
-                int: nMM
-                int: nDD
+                int: nYYSince1900 nMM nDD
                 # Arguments:
                 #   psDBF (DBFHandle): Opened DBF attribute table.
                 #   nYYSince1900 (int): Modification year stored as the number of years since 1900.
@@ -4926,8 +4963,7 @@ geo:
         mixed_DBFHandle_int_int_ref_const_SHPDate:
             hDBF_iShape_iField_dateFieldValue_to_int:
                 DBFHandle: hDBF
-                int: iShape
-                int: iField
+                int: iShape iField
                 const: @SHPDate: dateFieldValue
                 return: int
                 # Arguments:
@@ -5014,8 +5050,7 @@ geo:
         mixed_const_DBFHandle_int_int:
             hDBF_iShape_iField_to_int:
                 const: DBFHandle: hDBF
-                int: iShape
-                int: iField
+                int: iShape iField
                 return: int
                 # Arguments:
                 #   hDBF (const DBFHandle): Opened DBF attribute table.
@@ -5030,8 +5065,7 @@ geo:
                 const: DBFHandle: psDBF
                 int: iField
                 @char: pszFieldName
-                @int: pnWidth
-                @int: pnDecimals
+                @int: pnWidth pnDecimals
                 return: DBFFieldType
                 # Arguments:
                 #   psDBF (const DBFHandle): Opened DBF attribute table.
@@ -5058,10 +5092,8 @@ geo:
         mixed_const_SHPHandle_ref_int_ref_int_ref_double_ref_double:
             hSHP_pnEntities_pnShapeType_padfMinBound_padfMaxBound_to_void:
                 const: SHPHandle: hSHP
-                @int: pnEntities
-                @int: pnShapeType
-                @double: padfMinBound
-                @double: padfMaxBound
+                @int: pnEntities pnShapeType
+                @double: padfMinBound padfMaxBound
                 # Arguments:
                 #   hSHP (const SHPHandle): Opened Shapefile geometry dataset.
                 #   pnEntities (int *): Receives the number of geometry records in the dataset.
@@ -5074,8 +5106,7 @@ geo:
         ---
         mixed_const_char_ptr_const_char_ptr_ref_const_SAHooks:
             pszDBFFile_pszAccess_psHooks_to_DBFHandle:
-                const: @char: pszDBFFile
-                const: @char: pszAccess
+                const: @char: pszDBFFile pszAccess
                 const: @SAHooks: psHooks
                 return: DBFHandle
                 # Arguments:
@@ -5088,8 +5119,7 @@ geo:
                     return: c.DBFOpenLL(pszDBFFile pszAccess psHooks)
             ---
             pszDBFFile_pszCodePage_psHooks_to_DBFHandle:
-                const: @char: pszDBFFile
-                const: @char: pszCodePage
+                const: @char: pszDBFFile pszCodePage
                 const: @SAHooks: psHooks
                 return: DBFHandle
                 # Arguments:
@@ -5102,8 +5132,7 @@ geo:
                     return: c.DBFCreateLL(pszDBFFile pszCodePage psHooks)
             ---
             pszShapeFile_pszAccess_psHooks_to_SHPHandle:
-                const: @char: pszShapeFile
-                const: @char: pszAccess
+                const: @char: pszShapeFile pszAccess
                 const: @SAHooks: psHooks
                 return: SHPHandle
                 # Arguments:
@@ -5116,8 +5145,7 @@ geo:
                     return: c.SHPOpenLL(pszShapeFile pszAccess psHooks)
             ---
             pszShapeFile_pszAccess_psHooks_to_int:
-                const: @char: pszShapeFile
-                const: @char: pszAccess
+                const: @char: pszShapeFile pszAccess
                 const: @SAHooks: psHooks
                 return: int
                 # Arguments:
@@ -5131,8 +5159,7 @@ geo:
         ---
         mixed_const_char_ptr_const_char_ptr_ref_const_SAHooks_int:
             pszShapeFile_pszAccess_psHooks_bRestoreSHX_to_SHPHandle:
-                const: @char: pszShapeFile
-                const: @char: pszAccess
+                const: @char: pszShapeFile pszAccess
                 const: @SAHooks: psHooks
                 int: bRestoreSHX
                 return: SHPHandle
@@ -5200,10 +5227,7 @@ geo:
         ---
         mixed_const_double_ptr_const_double_ptr_const_double_ptr_const_double_ptr_int:
             arg1_arg2_arg3_arg4_arg5_to_int:
-                const: @double: arg1
-                const: @double: arg2
-                const: @double: arg3
-                const: @double: arg4
+                const: @double: arg1 arg2 arg3 arg4
                 int: arg5
                 return: int
                 # Arguments:
@@ -5394,8 +5418,9 @@ geo:
         @shapelib_mixed_DBFHandle_int_int_hDBF_iShape_iField_to_int: DBFWriteNULLAttribute := geo\shapelib\mixed_DBFHandle_int_int\hDBF_iShape_iField_to_int\DBFWriteNULLAttribute
         @shapelib_mixed_DBFHandle_int_int_const_char_ptr_hDBF_iShape_iField_pszFieldValue_to_int: DBFWriteStringAttribute := geo\shapelib\mixed_DBFHandle_int_int_const_char_ptr\hDBF_iShape_iField_pszFieldValue_to_int\DBFWriteStringAttribute
         @shapelib_mixed_DBFHandle_int_const_void_ptr_psDBF_hEntity_pRawTuple_to_int: DBFWriteTuple := geo\shapelib\mixed_DBFHandle_int_const_void_ptr\psDBF_hEntity_pRawTuple_to_int\DBFWriteTuple
-        @shapelib_ref_SAHooks_psHooks_to_void: SASetupDefaultHooks := geo\shapelib\ref_SAHooks\psHooks_to_void\SASetupDefaultHooks
-        @shapelib_ref_SAHooks_psHooks_to_void: SASetupUtf8Hooks := geo\shapelib\ref_SAHooks\psHooks_to_void\SASetupUtf8Hooks
+        @shapelib_ref_SAHooks_psHooks_to_void:
+            SASetupDefaultHooks := geo\shapelib\ref_SAHooks\psHooks_to_void\SASetupDefaultHooks
+            SASetupUtf8Hooks := geo\shapelib\ref_SAHooks\psHooks_to_void\SASetupUtf8Hooks
         @shapelib_SBNSearchHandle_arguments_hSBN_to_void: SBNCloseDiskTree := geo\shapelib\SBNSearchHandle_arguments\hSBN_to_void\SBNCloseDiskTree
         @shapelib_mixed_const_char_ptr_ref_const_SAHooks_pszSBNFilename_psHoo_f460027ab83a: SBNOpenDiskTree := geo\shapelib\mixed_const_char_ptr_ref_const_SAHooks\pszSBNFilename_psHooks_to_SBNSearchHandle\SBNOpenDiskTree
         @shapelib_ref_int_panShapeId_to_void: SBNSearchFreeIds := geo\shapelib\ref_int\panShapeId_to_void\SBNSearchFreeIds
@@ -5424,62 +5449,71 @@ geo:
     tessellation:
         libtess2:
             TESSalloc:
-                []char: lmxType "TESSalloc"
-                []char: cType "TESSalloc"
-                []char: cRole "any"
-                []char: header "tesselator.h"
-                []char: binding "native_alias"
-                []char: component "text_hash_extra:libtess2"
-                []char: target "LMX::tess2"
-                []char: source "third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "TESSalloc"
+                    cType := "TESSalloc"
+                    cRole := "any"
+                    header := "tesselator.h"
+                    binding := "native_alias"
+                    component := "text_hash_extra:libtess2"
+                    target := "LMX::tess2"
+                    source := "third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             TESSindex:
-                []char: lmxType "TESSindex"
-                []char: cType "TESSindex"
-                []char: cRole "any"
-                []char: header "tesselator.h"
-                []char: binding "native_alias"
-                []char: component "text_hash_extra:libtess2"
-                []char: target "LMX::tess2"
-                []char: source "third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "TESSindex"
+                    cType := "TESSindex"
+                    cRole := "any"
+                    header := "tesselator.h"
+                    binding := "native_alias"
+                    component := "text_hash_extra:libtess2"
+                    target := "LMX::tess2"
+                    source := "third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             TESSreal:
-                []char: lmxType "TESSreal"
-                []char: cType "TESSreal"
-                []char: cRole "any"
-                []char: header "tesselator.h"
-                []char: binding "native_alias"
-                []char: component "text_hash_extra:libtess2"
-                []char: target "LMX::tess2"
-                []char: source "third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "TESSreal"
+                    cType := "TESSreal"
+                    cRole := "any"
+                    header := "tesselator.h"
+                    binding := "native_alias"
+                    component := "text_hash_extra:libtess2"
+                    target := "LMX::tess2"
+                    source := "third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             TESSstatus:
-                []char: lmxType "TESSstatus"
-                []char: cType "TESSstatus"
-                []char: cRole "any"
-                []char: header "tesselator.h"
-                []char: binding "native_alias"
-                []char: component "text_hash_extra:libtess2"
-                []char: target "LMX::tess2"
-                []char: source "third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "TESSstatus"
+                    cType := "TESSstatus"
+                    cRole := "any"
+                    header := "tesselator.h"
+                    binding := "native_alias"
+                    component := "text_hash_extra:libtess2"
+                    target := "LMX::tess2"
+                    source := "third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             TESStesselator:
-                []char: lmxType "TESStesselator"
-                []char: cType "TESStesselator"
-                []char: cRole "any"
-                []char: header "tesselator.h"
-                []char: binding "native_alias"
-                []char: component "text_hash_extra:libtess2"
-                []char: target "LMX::tess2"
-                []char: source "third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+                []char:
+                    lmxType := "TESStesselator"
+                    cType := "TESStesselator"
+                    cRole := "any"
+                    header := "tesselator.h"
+                    binding := "native_alias"
+                    component := "text_hash_extra:libtess2"
+                    target := "LMX::tess2"
+                    source := "third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h"
+                    status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            ---
             mixed_ref_TESStesselator_int_const_void_ptr_int_int:
                 tess_size_pointer_stride_count_to_void:
                     @TESStesselator: tess
                     int: size
                     const: @: pointer
-                    int: stride
-                    int: count
+                    int: stride count
                     # Arguments:
                     #   tess (TESStesselator *): pointer to tesselator object.
                     #   size (int): number of coordinates per vertex. Must be 2 or 3.
@@ -5497,8 +5531,7 @@ geo:
             mixed_ref_TESStesselator_int_int:
                 tess_option_value_to_void:
                     @TESStesselator: tess
-                    int: option
-                    int: value
+                    int: option value
                     # Arguments:
                     #   tess (TESStesselator *): Tessellator state holding input contours, generated vertices/elements, options and
                     #   operation status.
@@ -5513,10 +5546,7 @@ geo:
             mixed_ref_TESStesselator_int_int_int_int_ref_const_TESSreal:
                 tess_windingRule_elementType_polySize_vertexSize_normal_to_int:
                     @TESStesselator: tess
-                    int: windingRule
-                    int: elementType
-                    int: polySize
-                    int: vertexSize
+                    int: windingRule elementType polySize vertexSize
                     const: @TESSreal: normal
                     return: int
                     # Arguments:
@@ -5684,8 +5714,9 @@ geo:
     @geo\shapelib\shapelib_mixed_DBFHandle_int_int_hDBF_iShape_iField_to_int: DBFWriteNULLAttribute := geo\shapelib\mixed_DBFHandle_int_int\hDBF_iShape_iField_to_int\DBFWriteNULLAttribute
     @geo\shapelib\shapelib_mixed_DBFHandle_int_int_const_char_ptr_hDBF_iShape_iField_pszFieldValue_to_int: DBFWriteStringAttribute := geo\shapelib\mixed_DBFHandle_int_int_const_char_ptr\hDBF_iShape_iField_pszFieldValue_to_int\DBFWriteStringAttribute
     @geo\shapelib\shapelib_mixed_DBFHandle_int_const_void_ptr_psDBF_hEntity_pRawTuple_to_int: DBFWriteTuple := geo\shapelib\mixed_DBFHandle_int_const_void_ptr\psDBF_hEntity_pRawTuple_to_int\DBFWriteTuple
-    @geo\shapelib\shapelib_ref_SAHooks_psHooks_to_void: SASetupDefaultHooks := geo\shapelib\ref_SAHooks\psHooks_to_void\SASetupDefaultHooks
-    @geo\shapelib\shapelib_ref_SAHooks_psHooks_to_void: SASetupUtf8Hooks := geo\shapelib\ref_SAHooks\psHooks_to_void\SASetupUtf8Hooks
+    @geo\shapelib\shapelib_ref_SAHooks_psHooks_to_void:
+        SASetupDefaultHooks := geo\shapelib\ref_SAHooks\psHooks_to_void\SASetupDefaultHooks
+        SASetupUtf8Hooks := geo\shapelib\ref_SAHooks\psHooks_to_void\SASetupUtf8Hooks
     @geo\shapelib\shapelib_SBNSearchHandle_arguments_hSBN_to_void: SBNCloseDiskTree := geo\shapelib\SBNSearchHandle_arguments\hSBN_to_void\SBNCloseDiskTree
     @geo\shapelib\shapelib_mixed_const_char_ptr_ref_const_SAHooks_pszSBNFilename_psHoo_f460027ab83a: SBNOpenDiskTree := geo\shapelib\mixed_const_char_ptr_ref_const_SAHooks\pszSBNFilename_psHooks_to_SBNSearchHandle\SBNOpenDiskTree
     @geo\shapelib\shapelib_ref_int_panShapeId_to_void: SBNSearchFreeIds := geo\shapelib\ref_int\panShapeId_to_void\SBNSearchFreeIds
@@ -5712,9 +5743,10 @@ geo:
     @geo\shapelib\shapelib_mixed_ref_SHPTree_const_char_ptr_hTree_pszFilename_to_int: SHPWriteTree := geo\shapelib\mixed_ref_SHPTree_const_char_ptr\hTree_pszFilename_to_int\SHPWriteTree
     @geo\shapelib\shapelib_mixed_ref_SHPTree_const_char_ptr_ref_const_SAHooks_hTree_ps_82853e8ab8a3: SHPWriteTreeLL := geo\shapelib\mixed_ref_SHPTree_const_char_ptr_ref_const_SAHooks\hTree_pszFilename_psHooks_to_int\SHPWriteTreeLL
     @geo\h3\h3_mixed_H3Index_H3Index_ref_int_origin_destination_out_to_H3Error: areNeighborCells := geo\h3\mixed_H3Index_H3Index_ref_int\origin_destination_out_to_H3Error\areNeighborCells
-    @geo\h3\h3_mixed_H3Index_ref_double_h_out_to_H3Error: cellAreaKm2 := geo\h3\mixed_H3Index_ref_double\h_out_to_H3Error\cellAreaKm2
-    @geo\h3\h3_mixed_H3Index_ref_double_h_out_to_H3Error: cellAreaM2 := geo\h3\mixed_H3Index_ref_double\h_out_to_H3Error\cellAreaM2
-    @geo\h3\h3_mixed_H3Index_ref_double_h_out_to_H3Error: cellAreaRads2 := geo\h3\mixed_H3Index_ref_double\h_out_to_H3Error\cellAreaRads2
+    @geo\h3\h3_mixed_H3Index_ref_double_h_out_to_H3Error:
+        cellAreaKm2 := geo\h3\mixed_H3Index_ref_double\h_out_to_H3Error\cellAreaKm2
+        cellAreaM2 := geo\h3\mixed_H3Index_ref_double\h_out_to_H3Error\cellAreaM2
+        cellAreaRads2 := geo\h3\mixed_H3Index_ref_double\h_out_to_H3Error\cellAreaRads2
     @geo\h3\h3_mixed_H3Index_ref_CellBoundary_h3_gp_to_H3Error: cellToBoundary := geo\h3\mixed_H3Index_ref_CellBoundary\h3_gp_to_H3Error\cellToBoundary
     @geo\h3\h3_mixed_H3Index_int_ref_H3Index_h_childRes_child_to_H3Error: cellToCenterChild := geo\h3\mixed_H3Index_int_ref_H3Index\h_childRes_child_to_H3Error\cellToCenterChild
     @geo\h3\h3_mixed_H3Index_int_ref_int64_t_child_parentRes_out_to_H3Error: cellToChildPos := geo\h3\mixed_H3Index_int_ref_int64_t\child_parentRes_out_to_H3Error\cellToChildPos
@@ -5735,9 +5767,10 @@ geo:
     @geo\h3\h3_ref_LinkedGeoPolygon_polygon_to_void: destroyLinkedMultiPolygon := geo\h3\ref_LinkedGeoPolygon\polygon_to_void\destroyLinkedMultiPolygon
     @geo\h3\h3_mixed_H3Index_ref_CellBoundary_edge_gb_to_H3Error: directedEdgeToBoundary := geo\h3\mixed_H3Index_ref_CellBoundary\edge_gb_to_H3Error\directedEdgeToBoundary
     @geo\h3\h3_mixed_H3Index_ref_H3Index_edge_originDestination_to_H3Error: directedEdgeToCells := geo\h3\mixed_H3Index_ref_H3Index\edge_originDestination_to_H3Error\directedEdgeToCells
-    @geo\h3\h3_mixed_H3Index_ref_double_edge_length_to_H3Error: edgeLengthKm := geo\h3\mixed_H3Index_ref_double\edge_length_to_H3Error\edgeLengthKm
-    @geo\h3\h3_mixed_H3Index_ref_double_edge_length_to_H3Error: edgeLengthM := geo\h3\mixed_H3Index_ref_double\edge_length_to_H3Error\edgeLengthM
-    @geo\h3\h3_mixed_H3Index_ref_double_edge_length_to_H3Error: edgeLengthRads := geo\h3\mixed_H3Index_ref_double\edge_length_to_H3Error\edgeLengthRads
+    @geo\h3\h3_mixed_H3Index_ref_double_edge_length_to_H3Error:
+        edgeLengthKm := geo\h3\mixed_H3Index_ref_double\edge_length_to_H3Error\edgeLengthKm
+        edgeLengthM := geo\h3\mixed_H3Index_ref_double\edge_length_to_H3Error\edgeLengthM
+        edgeLengthRads := geo\h3\mixed_H3Index_ref_double\edge_length_to_H3Error\edgeLengthRads
     @geo\h3\h3_mixed_H3Index_ref_H3Index_ref_H3Index_edge_v1_v2_to_H3Error: edgeToVertexes := geo\h3\mixed_H3Index_ref_H3Index_ref_H3Index\edge_v1_v2_to_H3Error\edgeToVertexes
     @geo\geodesic\geodesic_mixed_ref_const_struct_geod_geodesic_double_double_double_d_982b60f6495a: geod_direct := geo\geodesic\mixed_ref_const_struct_geod_geodesic_double_double_double_double_ref_169197bfeff8\g_lat1_lon1_azi1_s12_plat2_plon2_pazi2_to_void_GEOD_DLL\geod_direct
     @geo\geodesic\geodesic_mixed_ref_struct_geod_geodesicline_ref_const_struct_geod_ge_9fe5aeaaed67: geod_directline := geo\geodesic\mixed_ref_struct_geod_geodesicline_ref_const_struct_geod_geodesic_do_22eefe68cc63\l_g_lat1_lon1_azi1_s12_caps_to_void_GEOD_DLL\geod_directline
@@ -5761,44 +5794,51 @@ geo:
     @geo\geodesic\geodesic_mixed_ref_const_struct_geod_geodesicline_double_ref_double_a92c9dd945d4: geod_position := geo\geodesic\mixed_ref_const_struct_geod_geodesicline_double_ref_double_ref_double_ref_double\l_s12_plat2_plon2_pazi2_to_void_GEOD_DLL\geod_position
     @geo\geodesic\geodesic_mixed_ref_struct_geod_geodesicline_double_l_s13_to_void_GEOD_DLL: geod_setdistance := geo\geodesic\mixed_ref_struct_geod_geodesicline_double\l_s13_to_void_GEOD_DLL\geod_setdistance
     @geo\h3\h3_H3Index_arguments_h_to_int: getBaseCellNumber := geo\h3\H3Index_arguments\h_to_int\getBaseCellNumber
-    @geo\h3\h3_mixed_H3Index_ref_H3Index_edge_out_to_H3Error: getDirectedEdgeDestination := geo\h3\mixed_H3Index_ref_H3Index\edge_out_to_H3Error\getDirectedEdgeDestination
-    @geo\h3\h3_mixed_H3Index_ref_H3Index_edge_out_to_H3Error: getDirectedEdgeOrigin := geo\h3\mixed_H3Index_ref_H3Index\edge_out_to_H3Error\getDirectedEdgeOrigin
-    @geo\h3\h3_mixed_int_ref_double_res_out_to_H3Error: getHexagonAreaAvgKm2 := geo\h3\mixed_int_ref_double\res_out_to_H3Error\getHexagonAreaAvgKm2
-    @geo\h3\h3_mixed_int_ref_double_res_out_to_H3Error: getHexagonAreaAvgM2 := geo\h3\mixed_int_ref_double\res_out_to_H3Error\getHexagonAreaAvgM2
-    @geo\h3\h3_mixed_int_ref_double_res_out_to_H3Error: getHexagonEdgeLengthAvgKm := geo\h3\mixed_int_ref_double\res_out_to_H3Error\getHexagonEdgeLengthAvgKm
-    @geo\h3\h3_mixed_int_ref_double_res_out_to_H3Error: getHexagonEdgeLengthAvgM := geo\h3\mixed_int_ref_double\res_out_to_H3Error\getHexagonEdgeLengthAvgM
+    @geo\h3\h3_mixed_H3Index_ref_H3Index_edge_out_to_H3Error:
+        getDirectedEdgeDestination := geo\h3\mixed_H3Index_ref_H3Index\edge_out_to_H3Error\getDirectedEdgeDestination
+        getDirectedEdgeOrigin := geo\h3\mixed_H3Index_ref_H3Index\edge_out_to_H3Error\getDirectedEdgeOrigin
+    @geo\h3\h3_mixed_int_ref_double_res_out_to_H3Error:
+        getHexagonAreaAvgKm2 := geo\h3\mixed_int_ref_double\res_out_to_H3Error\getHexagonAreaAvgKm2
+        getHexagonAreaAvgM2 := geo\h3\mixed_int_ref_double\res_out_to_H3Error\getHexagonAreaAvgM2
+        getHexagonEdgeLengthAvgKm := geo\h3\mixed_int_ref_double\res_out_to_H3Error\getHexagonEdgeLengthAvgKm
+        getHexagonEdgeLengthAvgM := geo\h3\mixed_int_ref_double\res_out_to_H3Error\getHexagonEdgeLengthAvgM
     @geo\h3\h3_mixed_H3Index_ref_int_h3_out_to_H3Error: getIcosahedronFaces := geo\h3\mixed_H3Index_ref_int\h3_out_to_H3Error\getIcosahedronFaces
     @geo\h3\h3_mixed_H3Index_int_ref_int_h_res_out_to_H3Error: getIndexDigit := geo\h3\mixed_H3Index_int_ref_int\h_res_out_to_H3Error\getIndexDigit
     @geo\h3\h3_mixed_int_ref_int64_t_res_out_to_H3Error: getNumCells := geo\h3\mixed_int_ref_int64_t\res_out_to_H3Error\getNumCells
     @geo\h3\h3_mixed_int_ref_H3Index_res_out_to_H3Error: getPentagons := geo\h3\mixed_int_ref_H3Index\res_out_to_H3Error\getPentagons
     @geo\h3\h3_ref_H3Index_out_to_H3Error: getRes0Cells := geo\h3\ref_H3Index\out_to_H3Error\getRes0Cells
     @geo\h3\h3_H3Index_arguments_h_to_int: getResolution := geo\h3\H3Index_arguments\h_to_int\getResolution
-    @geo\h3\h3_ref_const_LatLng_ab_to_double: greatCircleDistanceKm := geo\h3\ref_const_LatLng\ab_to_double\greatCircleDistanceKm
-    @geo\h3\h3_ref_const_LatLng_ab_to_double: greatCircleDistanceM := geo\h3\ref_const_LatLng\ab_to_double\greatCircleDistanceM
-    @geo\h3\h3_ref_const_LatLng_ab_to_double: greatCircleDistanceRads := geo\h3\ref_const_LatLng\ab_to_double\greatCircleDistanceRads
+    @geo\h3\h3_ref_const_LatLng_ab_to_double:
+        greatCircleDistanceKm := geo\h3\ref_const_LatLng\ab_to_double\greatCircleDistanceKm
+        greatCircleDistanceM := geo\h3\ref_const_LatLng\ab_to_double\greatCircleDistanceM
+        greatCircleDistanceRads := geo\h3\ref_const_LatLng\ab_to_double\greatCircleDistanceRads
     @geo\h3\h3_mixed_H3Index_int_ref_H3Index_origin_k_out_to_H3Error: gridDisk := geo\h3\mixed_H3Index_int_ref_H3Index\origin_k_out_to_H3Error\gridDisk
-    @geo\h3\h3_mixed_H3Index_int_ref_H3Index_ref_int_origin_k_out_distances_to_H3Error: gridDiskDistances := geo\h3\mixed_H3Index_int_ref_H3Index_ref_int\origin_k_out_distances_to_H3Error\gridDiskDistances
-    @geo\h3\h3_mixed_H3Index_int_ref_H3Index_ref_int_origin_k_out_distances_to_H3Error: gridDiskDistancesSafe := geo\h3\mixed_H3Index_int_ref_H3Index_ref_int\origin_k_out_distances_to_H3Error\gridDiskDistancesSafe
-    @geo\h3\h3_mixed_H3Index_int_ref_H3Index_ref_int_origin_k_out_distances_to_H3Error: gridDiskDistancesUnsafe := geo\h3\mixed_H3Index_int_ref_H3Index_ref_int\origin_k_out_distances_to_H3Error\gridDiskDistancesUnsafe
+    @geo\h3\h3_mixed_H3Index_int_ref_H3Index_ref_int_origin_k_out_distances_to_H3Error:
+        gridDiskDistances := geo\h3\mixed_H3Index_int_ref_H3Index_ref_int\origin_k_out_distances_to_H3Error\gridDiskDistances
+        gridDiskDistancesSafe := geo\h3\mixed_H3Index_int_ref_H3Index_ref_int\origin_k_out_distances_to_H3Error\gridDiskDistancesSafe
+        gridDiskDistancesUnsafe := geo\h3\mixed_H3Index_int_ref_H3Index_ref_int\origin_k_out_distances_to_H3Error\gridDiskDistancesUnsafe
     @geo\h3\h3_mixed_H3Index_int_ref_H3Index_origin_k_out_to_H3Error: gridDiskUnsafe := geo\h3\mixed_H3Index_int_ref_H3Index\origin_k_out_to_H3Error\gridDiskUnsafe
     @geo\h3\h3_mixed_ref_H3Index_int_int_ref_H3Index_h3Set_length_k_out_to_H3Error: gridDisksUnsafe := geo\h3\mixed_ref_H3Index_int_int_ref_H3Index\h3Set_length_k_out_to_H3Error\gridDisksUnsafe
     @geo\h3\h3_mixed_H3Index_H3Index_ref_int64_t_origin_h3_distance_to_H3Error: gridDistance := geo\h3\mixed_H3Index_H3Index_ref_int64_t\origin_h3_distance_to_H3Error\gridDistance
     @geo\h3\h3_mixed_H3Index_H3Index_ref_H3Index_start_end_out_to_H3Error: gridPathCells := geo\h3\mixed_H3Index_H3Index_ref_H3Index\start_end_out_to_H3Error\gridPathCells
     @geo\h3\h3_mixed_H3Index_H3Index_ref_int64_t_start_end_size_to_H3Error: gridPathCellsSize := geo\h3\mixed_H3Index_H3Index_ref_int64_t\start_end_size_to_H3Error\gridPathCellsSize
-    @geo\h3\h3_mixed_H3Index_int_ref_H3Index_origin_k_out_to_H3Error: gridRing := geo\h3\mixed_H3Index_int_ref_H3Index\origin_k_out_to_H3Error\gridRing
-    @geo\h3\h3_mixed_H3Index_int_ref_H3Index_origin_k_out_to_H3Error: gridRingUnsafe := geo\h3\mixed_H3Index_int_ref_H3Index\origin_k_out_to_H3Error\gridRingUnsafe
+    @geo\h3\h3_mixed_H3Index_int_ref_H3Index_origin_k_out_to_H3Error:
+        gridRing := geo\h3\mixed_H3Index_int_ref_H3Index\origin_k_out_to_H3Error\gridRing
+        gridRingUnsafe := geo\h3\mixed_H3Index_int_ref_H3Index\origin_k_out_to_H3Error\gridRingUnsafe
     @geo\h3\h3_mixed_H3Index_ref_char_size_t_h_str_sz_to_H3Error: h3ToString := geo\h3\mixed_H3Index_ref_char_size_t\h_str_sz_to_H3Error\h3ToString
-    @geo\h3\h3_H3Index_arguments_h_to_int: isPentagon := geo\h3\H3Index_arguments\h_to_int\isPentagon
-    @geo\h3\h3_H3Index_arguments_h_to_int: isResClassIII := geo\h3\H3Index_arguments\h_to_int\isResClassIII
-    @geo\h3\h3_H3Index_arguments_h_to_int: isValidCell := geo\h3\H3Index_arguments\h_to_int\isValidCell
+    @geo\h3\h3_H3Index_arguments_h_to_int:
+        isPentagon := geo\h3\H3Index_arguments\h_to_int\isPentagon
+        isResClassIII := geo\h3\H3Index_arguments\h_to_int\isResClassIII
+        isValidCell := geo\h3\H3Index_arguments\h_to_int\isValidCell
     @geo\h3\h3_H3Index_arguments_edge_to_int: isValidDirectedEdge := geo\h3\H3Index_arguments\edge_to_int\isValidDirectedEdge
     @geo\h3\h3_H3Index_arguments_h_to_int: isValidIndex := geo\h3\H3Index_arguments\h_to_int\isValidIndex
     @geo\h3\h3_H3Index_arguments_vertex_to_int: isValidVertex := geo\h3\H3Index_arguments\vertex_to_int\isValidVertex
     @geo\h3\h3_mixed_ref_const_LatLng_int_ref_H3Index_g_res_out_to_H3Error: latLngToCell := geo\h3\mixed_ref_const_LatLng_int_ref_H3Index\g_res_out_to_H3Error\latLngToCell
     @geo\h3\h3_mixed_H3Index_ref_const_CoordIJ_uint32_t_ref_H3Index_origin_ij_mode_out_to_H3Error: localIjToCell := geo\h3\mixed_H3Index_ref_const_CoordIJ_uint32_t_ref_H3Index\origin_ij_mode_out_to_H3Error\localIjToCell
     @geo\h3\h3_mixed_H3Index_ref_int_h3_out_to_H3Error: maxFaceCount := geo\h3\mixed_H3Index_ref_int\h3_out_to_H3Error\maxFaceCount
-    @geo\h3\h3_mixed_int_ref_int64_t_k_out_to_H3Error: maxGridDiskSize := geo\h3\mixed_int_ref_int64_t\k_out_to_H3Error\maxGridDiskSize
-    @geo\h3\h3_mixed_int_ref_int64_t_k_out_to_H3Error: maxGridRingSize := geo\h3\mixed_int_ref_int64_t\k_out_to_H3Error\maxGridRingSize
+    @geo\h3\h3_mixed_int_ref_int64_t_k_out_to_H3Error:
+        maxGridDiskSize := geo\h3\mixed_int_ref_int64_t\k_out_to_H3Error\maxGridDiskSize
+        maxGridRingSize := geo\h3\mixed_int_ref_int64_t\k_out_to_H3Error\maxGridRingSize
     @geo\h3\h3_mixed_ref_const_GeoPolygon_int_uint32_t_ref_int64_t_geoPolygon_re_dbf5cb02bf0b: maxPolygonToCellsSize := geo\h3\mixed_ref_const_GeoPolygon_int_uint32_t_ref_int64_t\geoPolygon_res_flags_out_to_H3Error\maxPolygonToCellsSize
     @geo\h3\h3_mixed_ref_const_GeoPolygon_int_uint32_t_ref_int64_t_polygon_res_flags_out_to_H3Error: maxPolygonToCellsSizeExperimental := geo\h3\mixed_ref_const_GeoPolygon_int_uint32_t_ref_int64_t\polygon_res_flags_out_to_H3Error\maxPolygonToCellsSizeExperimental
     @geo\minmea\minmea_mixed_const_char_ptr_native_bool_sentence_strict_to_native_bool: minmea_check := geo\minmea\mixed_const_char_ptr_native_bool\sentence_strict_to_native_bool\minmea_check
@@ -5819,8 +5859,9 @@ geo:
     @geo\minmea\minmea_enum_minmea_sentence_id_arguments_id_to_const_char_ptr: minmea_sentence := geo\minmea\enum_minmea_sentence_id_arguments\id_to_const_char_ptr\minmea_sentence
     @geo\minmea\minmea_mixed_const_char_ptr_native_bool_sentence_strict_to_enum_minmea_sentence_id: minmea_sentence_id := geo\minmea\mixed_const_char_ptr_native_bool\sentence_strict_to_enum_minmea_sentence_id\minmea_sentence_id
     @geo\minmea\minmea_mixed_char_array_3_parameter_const_char_ptr_talker_sentence_to_native_bool: minmea_talker_id := geo\minmea\mixed_char_array_3_parameter_const_char_ptr\talker_sentence_to_native_bool\minmea_talker_id
-    @geo\minmea\minmea_ref_const_struct_minmea_float_f_to_float: minmea_tocoord := geo\minmea\ref_const_struct_minmea_float\f_to_float\minmea_tocoord
-    @geo\minmea\minmea_ref_const_struct_minmea_float_f_to_float: minmea_tofloat := geo\minmea\ref_const_struct_minmea_float\f_to_float\minmea_tofloat
+    @geo\minmea\minmea_ref_const_struct_minmea_float_f_to_float:
+        minmea_tocoord := geo\minmea\ref_const_struct_minmea_float\f_to_float\minmea_tocoord
+        minmea_tofloat := geo\minmea\ref_const_struct_minmea_float\f_to_float\minmea_tofloat
     @geo\h3\h3_mixed_H3Index_ref_H3Index_origin_edges_to_H3Error: originToDirectedEdges := geo\h3\mixed_H3Index_ref_H3Index\origin_edges_to_H3Error\originToDirectedEdges
     @geo\h3\h3_none_empty_to_int: pentagonCount := geo\h3\none\empty_to_int\pentagonCount
     @geo\h3\h3_mixed_ref_const_GeoPolygon_int_uint32_t_ref_H3Index_geoPolygon_re_2090aaecfb63: polygonToCells := geo\h3\mixed_ref_const_GeoPolygon_int_uint32_t_ref_H3Index\geoPolygon_res_flags_out_to_H3Error\polygonToCells

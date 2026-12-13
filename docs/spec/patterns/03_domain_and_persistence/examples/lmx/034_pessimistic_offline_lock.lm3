@@ -1,10 +1,6 @@
 Edit:
-    @: locks
-    @: db
-    int: id
-    int: session
-    int: token
-    int: cents
+    @: locks db
+    int: id session token cents
     return: int
     acquire:
         return: locks\reserve(id session)

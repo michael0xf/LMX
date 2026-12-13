@@ -30,16 +30,15 @@ FxSeqRead:
 # This empty-then-resize helper admits unconstrained linear Array types only.
 # Shaped tensor outputs use the prepared full-type allocation context instead.
 FxSeqAllocate:
-    @: arrayType
+    lmx: arrayType
     int: count
     return: @
     make:
         throws: FxKernelFailure FxTypeToken SequenceSize
         if: count < 0
             throw: SequenceSize()
-        @: out := (arrayType: [])
-        @: info := FxSeqInfo\get(out)
-        if: count > info\maxLength
+        @: out := (arrayType: []), info := FxSeqInfo\get(out)
+        if: count > info\int\maxLength
             throw: SequenceSize()
         sys\resize(out count)
         return: out
@@ -50,14 +49,12 @@ FxSeqEmpty:
     make:
         throws: FxKernelFailure FxTypeToken SequenceSize
         @: info := FxSeqInfo\get(source)
-        return: FxSeqAllocate\make(info\arrayType 0)
+        return: FxSeqAllocate\make(info\lmx\arrayType 0)
 
 # Check before adding. The limit is supplied by actual element layout; no
 # fixed native word size or fixed upper bound occurs in the algorithms.
 FxSeqSize:
-    int: base
-    int: extra
-    int: limit
+    int: base extra limit
     return: int
     sum:
         throws: SequenceSize
@@ -69,8 +66,7 @@ FxSeqSize:
 
 FxSeqBounds:
     @: source
-    int: begin
-    int: end
+    int: begin end
     return: int
     count:
         throws: FxKernelFailure FxTypeToken ReceiverIndex
@@ -84,8 +80,7 @@ FxSeqBounds:
 # stay in this preparation phase; the later prepared write cannot repeat them.
 # []@ accepts the direct value reference, independently of former slot content.
 FxSeqAdmit:
-    @: target
-    @: value
+    @: target value
     return: @
     admit:
         throws: FxKernelFailure FxTypeToken SequenceElement
@@ -101,15 +96,14 @@ FxSeqStore:
         FxKernel\arrayWrite(target := target, index := index, value := ready)
 
 FxSeqPush:
-    @: target
-    @: value
+    @: target value
     return: @
     append:
         throws: copy(@FxThrows\mutation)
-        @: info := FxSeqInfo\get(target)
-        @: ready := FxSeqAdmit\admit(target value)
-        int: oldSize := length(target)
-        int: newSize := FxSeqSize\sum(oldSize 1 info\maxLength)
+        @: info := FxSeqInfo\get(target), ready := FxSeqAdmit\admit(target value)
+        int:
+            oldSize := length(target)
+            newSize := FxSeqSize\sum(oldSize 1 info\int\maxLength)
         sys\resize(target newSize)
         FxKernel\arrayWrite(target := target, index := oldSize, value := ready)
         return: target

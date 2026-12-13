@@ -17,8 +17,8 @@ import re
 from lmx_style_variants import STYLES, measure, validate_variants
 
 ROOT = Path(__file__).resolve().parents[1]
-EXAMPLES = ROOT / 'examples'
-DATE = '2026-11-27'
+EXAMPLES = ROOT / '../comparision'
+DATE = '2026-12-13'
 LANGUAGES = ['LMX', 'Python', 'Java', 'C++', 'C#', 'TypeScript', 'Go', 'Rust']
 STATUS = {'complete_pair':'Полная пара', 'related_analogy':'Аналогия', 'lmx_only':'Только LMX'}
 METHOD = (
@@ -233,11 +233,11 @@ def build():
     # Preserve the sheet order of the supplied workbook, including its SBCL tab.
     existing_order=['Обзор','Haskell','Julia','Perl','Реализации','SBCL']
     example_sheets.sort(key=lambda view:existing_order.index(view['name']))
-    docs.append(document('examples/STATISTICS','LMX: все примеры',example_sheets))
+    docs.append(document('../comparision/STATISTICS','LMX: все примеры',example_sheets))
     for suite,dirname,label in [('haskell','haskell_comparision','Haskell'),('julia','julia_comparison','Julia'),('perl','perl_comparison','Perl'),('sbcl','SBCL_comparison','SBCL')]:
         cases=suite_cases[suite]
         shname='Сравнения' if suite=='sbcl' else 'Примеры'
-        docs.append(document(f'examples/{dirname}/LMX_Comparison_{label}', 'LMX / '+suite_labels[suite],
+        docs.append(document(f'../comparision/{dirname}/LMX_Comparison_{label}', 'LMX / '+suite_labels[suite],
                              [sheet(shname,'LMX / '+suite_labels[suite],[case_table(cases,suite_labels[suite])],[STYLE_METHOD,METHOD,RUNTIME]),
                               sheet('Реализации','Общие реализации',[implementation_table([r for r in implementations if r['suite']==suite])])]))
 
@@ -291,7 +291,7 @@ def build():
             'style_policy':STYLE_METHOD,'winner_policy':'Green underline on every equal minimum among comparable full listings',
             'lmx_style_clients':len(all_cases),'lmx_style_listings':2*len(all_cases),
             'groups':groups,'suite_summaries':summaries,'cases':all_cases,
-            'documents':docs,'mirrors':[{'source':'examples/STATISTICS','target':'examples/LMX_Examples_Statistics_2026-11-23'}],
+            'documents':docs,'mirrors':[{'source':'../comparision/STATISTICS','target':'../comparision/LMX_Examples_Statistics_2026-11-23'}],
             'errors':errors,'lmx_parser_execution':'NOT_RUN','lmx_runtime_execution':'NOT_RUN'}
 
 
@@ -313,6 +313,54 @@ def md_table(tab):
     return '\n'.join(out)
 
 
+def refresh_linked_summary(path, doc):
+    """Keep translated scenario labels, links and notes. Refresh all numeric cells."""
+    if not path.is_file():
+        return False
+    source = path.read_text()
+    if '_compari' not in source or '](' not in source:
+        return False
+    tables = [tab for view in doc['sheets'] for tab in view['tables']]
+    if not all(tab['headers'][0] == 'ID' for tab in tables):
+        return False
+    measured = {}
+    totals = {}
+    for tab in tables:
+        lines = md_table(tab).splitlines()[2:]
+        for values, line in zip(tab['rows'], lines):
+            measured[int(values[0])] = (values, line[2:-2].split(' | '))
+        if tab.get('total'):
+            totals[int(tab['rows'][-1][0])] = (tab['total']['values'], lines[-1][2:-2].split(' | '))
+    seen = set()
+    last = None
+    lines = source.splitlines(keepends=True)
+    for number, line in enumerate(lines):
+        if not line.startswith('| ') or not line.rstrip().endswith(' |'):
+            continue
+        cells = line.rstrip()[2:-2].split(' | ')
+        if cells[0].isdigit() and '](' in cells[1]:
+            last = int(cells[0])
+            if last in seen or last not in measured:
+                raise ValueError(f'{path}: unexpected comparison {last}')
+            seen.add(last)
+            values, fresh = measured[last]
+        elif cells[0].strip('*') in ('Итого', 'Сумма', 'Total') and last in totals:
+            values, fresh = totals[last]
+        else:
+            continue
+        if len(values) != len(cells) or len(fresh) != len(cells):
+            raise ValueError(f'{path}: columns differ for {last}')
+        for i, value in enumerate(values):
+            if i >= 2 and isinstance(value, (int, float)):
+                cells[i] = fresh[i]
+        lines[number] = '| ' + ' | '.join(cells) + ' |\n'
+    if seen != set(measured):
+        raise ValueError(f'{path}: missing comparison rows {set(measured)-seen}')
+    path.write_text(''.join(lines), encoding='utf-8')
+    return True
+
+
+
 def publish_text(model, selected_stems=None):
     for doc in model['documents']:
         if selected_stems is not None and doc['stem'] not in selected_stems:
@@ -320,6 +368,10 @@ def publish_text(model, selected_stems=None):
         # Suite-specific narrative/source comparisons belong to their own builders.
         # Only publication summary tables are emitted here.
         target=ROOT/(doc['stem']+'.md')
+        if not doc['stem'].startswith('../') and refresh_linked_summary(target, doc):
+            if not refresh_linked_summary(target.with_suffix('.en.md'), doc):
+                raise ValueError(f'Missing linked English summary for {target}')
+            continue
         lines=['# '+doc['title'],f"Редакция {edition_label(doc['edition'])} года. Полные размеры листингов."]
         for view in doc['sheets']:
             lines.extend(['## '+view['title']])
@@ -327,13 +379,12 @@ def publish_text(model, selected_stems=None):
                 lines.extend(['### '+tab['title'],md_table(tab)])
                 if tab['note']: lines.append(tab['note'])
             lines.extend(note for note in view['notes'] if note)
-        lines.append('Одинаковые числовые данные используются в Markdown, PDF и XLSX. '
-                     'Машинный источник — PUBLICATION_DATA.json в корне каталога patterns; '
-                     'генератор — tools/build_publication_data.py.')
+        lines.append('В Markdown, PDF и XLSX используются одни и те же числа. '
+                     'Все форматы строятся из `patterns/PUBLICATION_DATA.json`.')
         target.write_text('\n\n'.join(lines)+'\n',encoding='utf-8')
         # Per-suite/group CSV schemas are maintained with their source generators.
         # The two cross-suite summaries contain explicit section headers.
-        if doc['stem'] not in {'STATISTICS_2026-11-22', 'examples/STATISTICS'}:
+        if doc['stem'] not in {'STATISTICS_2026-11-22', '../comparision/STATISTICS'}:
             continue
         csv_path=ROOT/(doc['stem']+'.csv')
         with csv_path.open('w',encoding='utf-8-sig',newline='') as stream:

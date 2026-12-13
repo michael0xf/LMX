@@ -10,8 +10,8 @@
       "scope": "stable nonmutating generic merge sort; three-way int comparator; fresh outer array preserving source profile and element identity; empty/singleton supported; callback failure does not modify input",
       "source_file": "src/corePerlExamples.lmx",
       "definition": "FxSort",
-      "characters": 1080,
-      "sha256": "52e0dd1a208fa263e9f466494c91a8f4ce3020bbdb802ca2f551bdd7b8b6d77d",
+      "characters": 1097,
+      "sha256": "c06b204dff6d507283230ef7e3f00889ebc58eea6b282fedacc743e85c7465cf",
       "family": "default",
       "call": {
         "target": "FxSort\\sort",
@@ -21,7 +21,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\sort",
+        "target": "StandardOperands\\const\\@\\sort",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -47,7 +47,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxSort:\n    @: items\n    @: compare\n    return: @"
+        "source_declaration": "FxSort:\n    @: items compare\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -59,8 +59,8 @@
       "scope": "stable storage-preserving distinct values; optional shared equality; finite acyclic sequence recursion",
       "source_file": "src/corePerlExamples.lmx",
       "definition": "FxUnique",
-      "characters": 541,
-      "sha256": "dbb95dfb0a7220defa69fb12c40d606a8de7d5177751a82be8b685ed82b7ce05",
+      "characters": 551,
+      "sha256": "15455a46adaf731f64c1f65b3eea040a479b26dee2691dc1ffc5f21521702d6d",
       "family": "default",
       "call": {
         "target": "FxUnique\\unique",
@@ -70,7 +70,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\unique",
+        "target": "StandardOperands\\const\\@\\unique",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -81,7 +81,7 @@
         "source": "src/corePerlExamples.lmx",
         "declared_inputs": [
           "@: items",
-          "@: same 0"
+          "@: same := 0"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -97,7 +97,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxUnique:\n    @: items\n    @: same 0\n    return: @"
+        "source_declaration": "FxUnique:\n    @: items same := 0\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     }

@@ -22,55 +22,52 @@ The main metric counts non-whitespace characters in each complete displayed prog
 
 | Pattern | LMX | Python | Java | C++ | C# | TypeScript | Go | Rust |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| State | 273 | 250 | 326 | 307 | 267 | 283 | 325 | 340 |
-| Chain of Responsibility | 309 | 297 | 549 | 361 | 461 | 437 | 441 | 434 |
-| Composite | 301 | 295 | 480 | 453 | 469 | 499 | 312 | 379 |
-| Proxy | 198 | 181 | 346 | 209 | 274 | 256 | 217 | 220 |
-| Facade | 205 | 204 | 274 | 236 | 286 | 316 | 244 | 235 |
-| Builder | 360 | 499 | 574 | 436 | 581 | 514 | 543 | 565 |
-| Prototype | 181 | 209 | 280 | 165 | 273 | 219 | 199 | 225 |
-| Memento | 343 | 396 | 460 | 381 | 450 | 440 | 450 | 456 |
-| Bridge | 315 | 320 | 645 | 399 | 487 | 490 | 413 | 425 |
-| **Total** | **2485** | **2651** | **3934** | **2947** | **3548** | **3454** | **3144** | **3279** |
-| **Total / LMX** | 1.000× | 1.067× | 1.583× | 1.186× | 1.428× | 1.390× | 1.265× | 1.320× |
+| State | 222 | 250 | 326 | 307 | 267 | 283 | 325 | 340 |
+| Chain of Responsibility | 296 | 297 | 549 | 361 | 461 | 437 | 441 | 434 |
+| Composite | 311 | 295 | 480 | 453 | 469 | 499 | 312 | 379 |
+| Proxy | 183 | 181 | 346 | 209 | 274 | 256 | 217 | 220 |
+| Facade | 155 | 204 | 274 | 236 | 286 | 316 | 244 | 235 |
+| Builder | 382 | 499 | 574 | 436 | 581 | 514 | 543 | 565 |
+| Prototype | 187 | 209 | 280 | 165 | 273 | 219 | 199 | 225 |
+| Memento | 345 | 396 | 460 | 381 | 450 | 440 | 450 | 456 |
+| Bridge | 313 | 320 | 645 | 399 | 487 | 490 | 413 | 425 |
+| **Total** | **2394** | **2651** | **3934** | **2947** | **3548** | **3454** | **3144** | **3279** |
+| **Total / LMX** | 1.000× | 1.107× | 1.643× | 1.231× | 1.482× | 1.443× | 1.313× | 1.370× |
 
 ## 10. State
 
 In State, the current state determines the next action of an object.
 
-`current` holds a method reference. `closed` returns 0 and selects `opened`. In turn, `opened` returns 1 and selects `closed`. Three calls produce 0, 1 and 0. The example returns their sum.
+The `state` field of `machine` initially points to `closed`. Each `demo` creates its own machine `m`. The `closed` method selects `opened` and returns 0. The `opened` method selects `closed` and returns 1. Three calls produce 0, 1 and 0.
 
 [Compare eight solutions](10_state_comparison.en.md)
 
 The current state chooses the behavior of the next call.
 
 ```lmx
-MachineState:
-    @: current := @machine\closed
-
 machine:
-    @: state
     return: int
     closed:
-        state\@\current := @opened
+        node\lmx\state := @opened
         return: 0
     opened:
-        state\@\current := @closed
+        node\lmx\state := @closed
         return: 1
+    lmx: state := @closed
     demo:
-        @: state := (@: current := @machine\closed)
-        int: result := state\current(state)
-        result += state\current(state)
-        result += state\current(state)
+        @: m := (merge(@machine, ()))
+        int: result := m\lmx\state()
+        result += m\lmx\state()
+        result += m\lmx\state()
         return: result
 ```
 **Invocation:** `machine\demo()`. **Expected result: 1.**
 
-demo starts with MachineState.current = closed. The first call returns 0 and selects opened, the second returns 1 and selects closed, and the third returns 0. Three statements make effect order explicit. Their sum is 1.
+`merge` copies the machine graph and remaps its `parent` links. A write to `node\lmx\state` therefore changes the field that the next `m\lmx\state()` reads. Empty parentheses call the selected method without arguments. After the third call `m` points to `opened` and the `machine` prototype still points to `closed`.
 
-States are callable behaviors; a separate State class hierarchy is not required. Every demonstration creates a fresh MachineState and passes it explicitly to the selected behavior. Each method replaces state\current, which selects the next behavior.
+`import` uses the source declarations and `copy` transfers the addresses held in source slots. Both retain the original parent of the method. This example requires an independent instance for each run.
 
-**LMX: 273** non-whitespace characters. [Eight-language comparison](10_state_comparison.md).
+**LMX: 222** non-whitespace characters. [Eight-language comparison](10_state_comparison.md).
 
 [Refactoring.Guru — State in Python, conceptual example](https://refactoring.guru/design-patterns/state/python/example)
 
@@ -87,17 +84,12 @@ Two replaceable handlers: the second receives a request only if the first declin
 ```lmx
 chain:
     int: value
-    @: first := @negative
-    @: second := @even
+    @: first := @negative, second := @even
     return: int
     negative:
-        if: value < 0
-            return: 1
-        return: 0
+        return: value < 0
     even:
-        if: value % 2 = 0
-            return: 2
-        return: 0
+        return: 2 * (value % 2 = 0)
     dispatch:
         int: result := first(value)
         if: result
@@ -116,7 +108,7 @@ With the default order, requests -2, 4, 3 yield 1, 2, 0. An explicit reverse ord
 
 A minimal chain of exactly two configurable handlers. The first accepting handler ends processing; if both decline, the result is 0. Arbitrary chain length, an empty chain and asynchronous handlers are outside this scenario.
 
-**LMX: 309** non-whitespace characters. [Eight-language comparison](11_chain_of_responsibility_comparison.md).
+**LMX: 296** non-whitespace characters. [Eight-language comparison](11_chain_of_responsibility_comparison.md).
 
 [Refactoring.Guru — Chain of Responsibility in Python, conceptual example](https://refactoring.guru/design-patterns/chain-of-responsibility/python/example)
 
@@ -138,17 +130,19 @@ Leaf:
         return: value
 
 Pair:
-    @: left
-    @: right
+    @:
+        left
+        right
     return: int
     total:
         return: left\total() + right\total()
     demo:
-        @: a := derive(@Leaf, (int: value := 2))
-        @: b := derive(@Leaf, (int: value := 3))
-        @: c := derive(@Leaf, (int: value := 5))
-        @: inner := derive(@Pair, (@: left := b; @: right := c))
-        @: tree := derive(@Pair, (@: left := a; @: right := inner))
+        @:
+            a := derive(@Leaf, (int: value := 2))
+            b := derive(@Leaf, (int: value := 3))
+            c := derive(@Leaf, (int: value := 5))
+            inner := derive(@Pair, (@: left := b, right := c))
+            tree := derive(@Pair, (@: left := a, right := inner))
         return: tree\total()
 ```
 Each derive applies the same structural construction as the former collected merge: it takes the model and overlay, producing one object for the corresponding reference variable. The core implementation is disclosed alongside the receiver sources; all original fields and construction values remain present.
@@ -159,7 +153,7 @@ Leaves a=2, b=3, c=5 are created; inner pairs b with c, and tree pairs a with in
 
 A finite acyclic binary tree: every internal node has exactly two children and depth is arbitrary. LMX merge copies the used graph and redirects references, rather than sharing mutable a/b/c objects. Other versions use references or borrows. The comparison covers construction and reading without later leaf changes; copying costs and tree-editing semantics are not equated.
 
-**LMX: 301** non-whitespace characters. [Eight-language comparison](12_composite_comparison.md).
+**LMX: 311** non-whitespace characters. [Eight-language comparison](12_composite_comparison.md).
 
 [Refactoring.Guru — Composite in Python, conceptual example](https://refactoring.guru/design-patterns/composite/python/example)
 
@@ -174,17 +168,17 @@ Leaf:
         return: value
 
 Pair:
-    @: left
-    @: right
+    @: left right
     return: int
     total:
         return: left\total() + right\total()
     demo:
-        @: a := (merge(@Leaf, (int: value := 2)))
-        @: b := (merge(@Leaf, (int: value := 3)))
-        @: c := (merge(@Leaf, (int: value := 5)))
-        @: inner := (merge(@Pair, (@: left := b; @: right := c)))
-        @: tree := (merge(@Pair, (@: left := a; @: right := inner)))
+        @:
+            a := (merge(@Leaf, (int: value := 2)))
+            b := (merge(@Leaf, (int: value := 3)))
+            c := (merge(@Leaf, (int: value := 5)))
+            inner := (merge(@Pair, (@: left := b, right := c)))
+            tree := (merge(@Pair, (@: left := a, right := inner)))
         return: tree\total()
 ```
 ## 13. Proxy
@@ -206,13 +200,13 @@ requests:
     proxy:
         if: value < 0
             return: 0
-        return: real(value)
+        return: real()
     demo:
         @: request := @proxy
-        int: denied := request(-3)
-        int: allowed := request(7)
+        int: total := request(-3)
+        total += request(7)
         request := @real
-        return: denied + allowed + request(-3)
+        return: total + request(-3)
 ```
 **Invocation:** `requests\demo()`. **Expected result: 8.**
 
@@ -220,7 +214,7 @@ Through proxy, request(-3) returns 0 without calling real. request(7) delegates 
 
 This is a minimal protection proxy with a fixed service and a numeric admission rule. It preserves rejection and delegation; authentication, caching and a general proxy constructor are outside the scenario. The example defines the policy, not the language.
 
-**LMX: 198** non-whitespace characters. [Eight-language comparison](13_proxy_comparison.md).
+**LMX: 183** non-whitespace characters. [Eight-language comparison](13_proxy_comparison.md).
 
 [Refactoring.Guru — Proxy in Python, conceptual example](https://refactoring.guru/design-patterns/proxy/python/example)
 
@@ -228,7 +222,7 @@ This is a minimal protection proxy with a fixed service and a numeric admission 
 
 A facade brings several operations together behind a single call.
 
-`quote` calculates the cost of an order. Three items at 10 cost 30. Shipping depends on weight and zone and costs 2 × 2 + 1 × 5 = 9. The named arguments `weight` and `zone` pass these inputs to `fee`.
+`quote(3 10 2 1)` sets all four inputs. The calls `subtotal()` and `fee()` share its DATA declarations and start with the values from the active frame. The items cost 3 × 10 = 30 and shipping costs 2 × 2 + 1 × 5 = 9.
 
 [Compare eight solutions](14_facade_comparison.en.md)
 
@@ -236,17 +230,18 @@ An order quote combines product pricing and shipping; the client calls one quote
 
 ```lmx
 checkout:
-    int: quantity
-    int: price
-    int: weight
-    int: zone
+    int:
+        quantity
+        price
+        weight
+        zone
     return: int
     subtotal:
         return: quantity * price
     fee:
         return: weight * 2 + zone * 5
     quote:
-        return: subtotal(quantity price) + fee(weight := weight, zone := zone)
+        return: subtotal() + fee()
     demo:
         return: quote(3 10 2 1)
 ```
@@ -256,7 +251,7 @@ quote(3 10 2 1) obtains subtotal = 30 and fee = 9, then returns 39. The addition
 
 The facade coordinates two independently callable operations for product pricing and shipping. They need no separate namespace or class to remain separate operations: as in Python, they share one group. Payment, inventory transactions and rounding rules are outside the task.
 
-**LMX: 205** non-whitespace characters. [Eight-language comparison](14_facade_comparison.md).
+**LMX: 155** non-whitespace characters. [Eight-language comparison](14_facade_comparison.md).
 
 [Refactoring.Guru — Facade in Python, conceptual example](https://refactoring.guru/design-patterns/facade/python/example)
 
@@ -272,8 +267,9 @@ Stepwise rectangle construction that returns an independent finished product.
 
 ```lmx
 Rectangle:
-    int: width := 0
-    int: height := 0
+    int:
+        width := 0
+        height := 0
     return: int
     area:
         return: width * height
@@ -281,9 +277,9 @@ Rectangle:
         int: value
         return: Rectangle
         set_width:
-            node\int\width := value
+            Rectangle\int\width := value
         set_height:
-            node\int\height := value
+            Rectangle\int\height := value
         finish:
             return: (merge(@Rectangle, ()))
     ---
@@ -302,7 +298,7 @@ After the first two steps, first has dimensions 3 and 4. Updating the workpiece 
 
 One product type, two steps, builder reuse and independent results. A separate Director and multiple product representations are outside the example. Dimensions are ordinary integers; geometric validation is not added in any language.
 
-**LMX: 360** non-whitespace characters. [Eight-language comparison](15_builder_comparison.md).
+**LMX: 382** non-whitespace characters. [Eight-language comparison](15_builder_comparison.md).
 
 [Refactoring.Guru — Builder](https://refactoring.guru/design-patterns/builder) · [Refactoring.Guru — Builder in Python](https://refactoring.guru/design-patterns/builder/python/example)
 
@@ -319,15 +315,17 @@ Copy an already configured instance, preserving its behavior and independent fie
 <!-- counted-lmx: primary -->
 ```lmx
 Point:
-    int: x := 3
-    int: y := 4
+    int:
+        x := 3
+        y := 4
     return: int
     score:
         return: x * 10 + y
     demo:
         throws: ReceiverParent
-        @: original := bindFields(@Point\score, (int: x := 7))
-        @: replica := bindFields(original, (int: y := 9))
+        @:
+            original := bindFields(@Point\score, (int: x := 7))
+            replica := bindFields(original, (int: y := 9))
         return: original() + replica()
 ```
 **Invocation:** `Point\demo()`. **Expected result: 153.**
@@ -336,7 +334,7 @@ The DATA of original contains (7,4), while replica owns (7,9). The references no
 
 One concrete type with two scalar fields is cloned. The example does not compare deep copying of nested mutable objects, external resources or arbitrary subtype hierarchies. copy has a broader graph contract; this comparison exercises only the scenario shared by all programs.
 
-**LMX: 181** non-whitespace characters. [Eight-language comparison](16_prototype_comparison.md).
+**LMX: 187** non-whitespace characters. [Eight-language comparison](16_prototype_comparison.md).
 
 [Refactoring.Guru — Prototype](https://refactoring.guru/design-patterns/prototype) · [Refactoring.Guru — Prototype in Python](https://refactoring.guru/design-patterns/prototype/python/example)
 
@@ -345,8 +343,7 @@ One concrete type with two scalar fields is cloned. The example does not compare
 <!-- uncounted-lmx: procedural -->
 ```lmx
 Point:
-    int: x := 3
-    int: y := 4
+    int: x := 3, y := 4
     return: int
     score:
         return: x * 10 + y
@@ -373,8 +370,9 @@ The state owner creates two snapshots and restores them when the caretaker reque
 
 ```lmx
 Editor:
-    int: value
-    int: state := 0
+    int:
+        value
+        state := 0
     return: int
     set:
         node\int\state := value
@@ -386,7 +384,7 @@ Editor:
         save:
             return: (merge(@Editor, ()))
         restore:
-            node\int\state := snapshot\int\state
+            Editor\int\state := snapshot\int\state
     ---
     demo:
         set(5)
@@ -394,9 +392,9 @@ Editor:
         set(9)
         @: second := history\save()
         set(13)
-        history\restore(snapshot := first)
+        history\restore(first)
         int: low := read()
-        history\restore(snapshot := second)
+        history\restore(second)
         return: low * 10 + read()
 ```
 **Invocation:** `Editor\demo()`. **Expected result: 59.**
@@ -405,7 +403,7 @@ The first save captures 5 and the second captures 9. set(13) changes only the cu
 
 This is a minimal Memento with a cooperative API contract: the caretaker neither reads nor changes snapshot internals. Protection against deliberate access, snapshot immutability, owner validation and history limits are not claimed for any version. State consists of one number; no external resources are copied.
 
-**LMX: 343** non-whitespace characters. [Eight-language comparison](17_memento_comparison.md).
+**LMX: 345** non-whitespace characters. [Eight-language comparison](17_memento_comparison.md).
 
 [Refactoring.Guru — Memento](https://refactoring.guru/design-patterns/memento) · [Refactoring.Guru — Memento in Python](https://refactoring.guru/design-patterns/memento/python/example)
 
@@ -431,11 +429,10 @@ bridge:
     basic:
         return: output(level)
     boost:
-        level += 1
-        return: output(level)
+        return: output(level + 1)
     demo:
         @: control := @basic
-        @: output := @radio
+        output := @radio
         int: total := control(4 output)
         output := @speaker
         total += control(4 output)
@@ -450,6 +447,6 @@ At level = 4, basic/radio returns 8, basic/speaker 12, boost/speaker 15 and boos
 
 This is a functional Bridge: independently varying abstractions and implementations are functions, not mandatory class hierarchies. The demo exercises both axes, rather than only one operation with a replaceable strategy. Returned numbers model device output; no real drivers are implemented.
 
-**LMX: 315** non-whitespace characters. [Eight-language comparison](18_bridge_comparison.md).
+**LMX: 313** non-whitespace characters. [Eight-language comparison](18_bridge_comparison.md).
 
 [Refactoring.Guru — Bridge in Python, conceptual example](https://refactoring.guru/design-patterns/bridge/python/example)

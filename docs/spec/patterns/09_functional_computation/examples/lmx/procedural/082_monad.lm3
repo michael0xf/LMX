@@ -9,6 +9,6 @@ Example:
     run:
         throws: copy(@half\throws)
         @: result := half()
-        if: result\present = 0
+        if: result\int\present = 0
             return: result
         return: half(\result\value)

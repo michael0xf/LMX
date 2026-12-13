@@ -1,6 +1,5 @@
 Front:
-    int: admitted
-    int: route
+    int: admitted route
     return: int
     handle:
         if: admitted = 0

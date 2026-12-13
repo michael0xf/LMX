@@ -4,9 +4,7 @@
 C99SignatureData_science_extra_liblsoda:
     d_8ebeb438f615008f67e7:
         double: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
-        @BridgeAbi\Pointer: arg_arg4
+        @BridgeAbi\Pointer: arg_arg2 arg_arg3 arg_arg4
         return: int
 
 C99Signatures_science_extra_liblsoda:

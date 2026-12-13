@@ -1,0 +1,95 @@
+RxSourceDomain:
+    @:
+        literalUnits := 0
+        rangeUnit := 0
+        slice := 0
+
+RxPreparedSource:
+    @:
+        view := 0
+        units := 0
+        profile := 0
+    @RxSourceDomain: domain := 0
+
+Pattern :: (@RxPreparedSource: source; int: position; @: captures; return: @)
+
+ArrayView:
+    @:
+        items := 0
+        prepare := @RxArrayPrepare\make
+
+RxArrayProfile:
+
+RxArrayView:
+    @: items
+    return: @
+    arrayView:
+        throws: copy(@FxThrows\pattern)
+        FxSeqInfo\get(items)
+        @: view := (merge(@ArrayView, ()))
+        view\@\items := items
+        return: view
+
+RxSourceMake:
+    @: view units
+    @RxSourceDomain: domain
+    @: profile
+    return: @
+    make:
+        @: source := (merge(@RxPreparedSource, ()))
+        source\@\view := view
+        source\@\units := units
+        source\@RxSourceDomain\domain := domain
+        source\@\profile := profile
+        return: source
+
+RxArrayLiteralUnits:
+    @: value profile
+    return: @
+    make:
+        throws: copy(@FxThrows\pattern)
+        FxSeqInfo\get(value)
+        return: value
+
+RxTextLiteralUnits:
+    @: value
+    @RxPreparedText: profile
+    return: @
+    make:
+        throws: copy(@FxThrows\pattern)
+        []char: text := \value
+        @: prepared := RxTextBuild\make(text profile\int\profile)
+        return: prepared\[]int\units
+
+RxArrayDomain:
+    @:
+        literalUnits := @RxArrayLiteralUnits\make
+        rangeUnit := @RxArrayRangeUnit\get
+        slice := @RxArraySourceSlice\copyValue
+
+RxTextDomain:
+    @:
+        literalUnits := @RxTextLiteralUnits\make
+        rangeUnit := @RxTextRangeUnit\get
+        slice := @RxTextSourceSlice\copyValue
+
+RxArrayPrepare:
+    @ArrayView: source
+    return: @
+    make:
+        throws: copy(@FxThrows\pattern)
+        FxSeqInfo\get(source\@\items)
+        return: RxSourceMake\make(
+            source,
+            source\@\items,
+            @RxArrayDomain,
+            @RxArrayProfile
+        )
+
+RxTextPrepareSource:
+    @TextView: source
+    return: @
+    make:
+        throws: copy(@FxThrows\pattern)
+        @: text := RxPrepare\make(source)
+        return: RxSourceMake\make(source, text\[]int\units, @RxTextDomain, text)

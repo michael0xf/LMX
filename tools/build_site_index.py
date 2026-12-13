@@ -722,7 +722,12 @@ def adapter_source_links(base, refresh=False):
             if row.get("data"):
                 first = row["data"][0]
                 declaration_line = row["data_line"] + 1
-                if sources[source][declaration_line - 1].strip() != first["type"] + ": " + first["name"]:
+                parameters = []
+                for field in row["data"]:
+                    if field["type"] != first["type"]:
+                        break
+                    parameters.append(field["name"])
+                if sources[source][declaration_line - 1].strip() != first["type"] + ": " + " ".join(parameters):
                     raise ValueError(f"Regenerate the first adapter parameter: {source}#L{declaration_line}")
                 paired_adapter_lines[source].add(declaration_line)
         libraries[source, component][row["package"]] = row["library_line"]

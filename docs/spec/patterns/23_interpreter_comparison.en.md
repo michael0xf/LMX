@@ -13,10 +13,14 @@ The call `operands\example\demo()` returns **20**.
 <!-- counted-code: LMX -->
 ```lmx
 operands:
-    copy: sys\OPERANDS_TEMPLATE
-    return: int
+    lmx: T
+    T: left
+    operatorPriority: "+"
+    T: right
+    required: left right
+    return: T
     add:
-        return: \left + \right
+        return: left + right
     example:
         int: n
         return: int
@@ -30,16 +34,6 @@ operands:
 
 The first `lmx` input receives the common operation type. `operatorPriority` separates at most one left input from at most one right input. The supplied sides determine the use, subject to `required`. Only explicit depth adds a final named argument. The operation declares its own result type. [Expression grouping](../EXPRESSION_GROUPING.md).
 
-<!-- uncounted-code: kernel-reference -->
-```lmx
-sys:
-    OPERANDS_TEMPLATE:
-        lmx: T
-        @: left
-        operatorPriority: "+"
-        @: right
-        required: left right
-```
 
 ## 2. Python
 
@@ -244,14 +238,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 159 | 266 | 12 | 1.00× |
-| Python | 185 | 247 | 13 | 1.16× |
-| Java | 406 | 540 | 23 | 2.55× |
-| C++ | 312 | 404 | 21 | 1.96× |
-| C# | 379 | 509 | 23 | 2.38× |
-| TypeScript | 324 | 421 | 19 | 2.04× |
-| Go | 286 | 381 | 21 | 1.80× |
-| Rust | 340 | 502 | 24 | 2.14× |
+| LMX | 182 | 314 | 16 | 1.00× |
+| Python | 185 | 247 | 13 | 1.02× |
+| Java | 406 | 540 | 23 | 2.23× |
+| C++ | 312 | 404 | 21 | 1.71× |
+| C# | 379 | 509 | 23 | 2.08× |
+| TypeScript | 324 | 421 | 19 | 1.78× |
+| Go | 286 | 381 | 21 | 1.57× |
+| Rust | 340 | 502 | 24 | 1.87× |
 
 The combined table for these five patterns is available in [Excel](LMX_Comparison_19-23.xlsx) and [PDF](LMX_Comparison_19-23.pdf).
 

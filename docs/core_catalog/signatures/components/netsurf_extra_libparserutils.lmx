@@ -5,8 +5,7 @@ C99SignatureData_netsurf_extra_libparserutils:
     d_a086e1364ee46227b8ac:
         @BridgeAbi\Pointer: arg_data
         size_t: arg_len
-        @BridgeAbi\Pointer: arg_mibenum
-        @BridgeAbi\Pointer: arg_source
+        @BridgeAbi\Pointer: arg_mibenum arg_source
         return: @BridgeAbi\NativeValue
 
 C99Signatures_netsurf_extra_libparserutils:

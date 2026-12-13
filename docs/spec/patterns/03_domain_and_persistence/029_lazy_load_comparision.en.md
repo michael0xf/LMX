@@ -14,14 +14,14 @@ Serialized access; thread safety does not follow from checking the flag twice. I
 
 ```lmx
 Holder:
-    int: loaded := 0
-    int: value := 0
+    int:
+        loaded := 0
+        value := 0
     @: load
     return: int
     get:
         if: !node\int\loaded
-            int: result := node\load()
-            node\int\value := result
+            node\int\value := node\@\load()
             node\int\loaded := 1
         return: node\int\value
 ```
@@ -73,7 +73,7 @@ All versions have the same marker and the same order: compute, store, then mark 
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 133 | 11 |
+| LMX | 135 | 11 |
 | Python | 176 | 8 |
 | C# | 155 | 13 |
 

@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/scientific_formats_netcdf.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\json](../bindings/document.lm2#L66072) · [document\netcdf](../bindings/document.lm2#L70224) · [seq](../bindings/seq.lm2#L4817).
+Адаптеры: [document\json](../bindings/document.lm2#L66737) · [document\netcdf](../bindings/document.lm2#L71031) · [seq](../bindings/seq.lm2#L4913).
 
 Версия: `4.10.1`.
 Записей: **631**; кандидатов вызова: **514**; scalar prototypes: **0**.

@@ -6,8 +6,7 @@ XlsxioCells:
     return: int
     run:
         document\sheet\xlsxio\xlsxiowriter: writer := document\sheet\xlsxiowrite_open("values.xlsx", "Measures")
-        int64_t: first
-        int64_t: second
+        int64_t: first second
         Standard\assert(writer != 0)
         document\sheet\xlsxiowrite_add_cell_int(writer, 12)
         document\sheet\xlsxiowrite_add_cell_int(writer, 30)

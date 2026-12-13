@@ -12,9 +12,10 @@ CreateSmallGif:
     const: @char: filename
     return: image\jo_gif\jo_gif_t
     run:
-        short: width := 16
-        short: height := 16
-        short: repeat := 0
+        short:
+            width := 16
+            height := 16
+            repeat := 0
         int: colors := 32
         return: image\jo_gif\jo_gif_start(filename width height repeat colors)
 ```
@@ -52,7 +53,7 @@ extern void jo_gif_end ( jo_gif_t * gif )
 
 **Native result:** `void`.
 
-**Call shape [`jo_gif_end`](../image.lm2#L66580):**
+**Call shape [`jo_gif_end`](../image.lm2#L65857):**
 
 ```lm2
 image\jo_gif\jo_gif_end(input_gif)
@@ -83,7 +84,7 @@ extern void jo_gif_frame ( jo_gif_t * gif , unsigned char * rgba , short delayCs
 
 **Native result:** `void`.
 
-**Call shape [`jo_gif_frame`](../image.lm2#L66570):**
+**Call shape [`jo_gif_frame`](../image.lm2#L65847):**
 
 ```lm2
 image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalette)
@@ -117,7 +118,7 @@ extern jo_gif_t jo_gif_start ( const char * filename , short width , short heigh
 
 **Native result:** `jo_gif_t`.
 
-**Call shape [`jo_gif_start`](../image.lm2#L66551):**
+**Call shape [`jo_gif_start`](../image.lm2#L65828):**
 
 ```lm2
 image\jo_gif\jo_gif_start(input_filename input_width input_height input_repeat input_palSize)

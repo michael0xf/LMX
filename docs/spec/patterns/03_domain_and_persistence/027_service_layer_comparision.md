@@ -14,20 +14,17 @@ CLI и HTTP-обработчик вызывают checkout(accountId=7,amount=30
 
 ```lmx
 Checkout:
-    @: db
-    @: repository
-    int: accountId
-    int: amount
+    @: db repository
+    int: accountId amount
     body:
         @: account := repository\load(accountId)
         account\debit(amount := amount)
         repository\save(account := account)
     execute:
-        throws: copy(@partial\throws)
-        db\atomic(body := partial(@body, (db; repository; accountId; amount)))
+        db\atomic(@body)
 ```
 
-db.atomic, repository.load/save и доменный account.debit заданы портами. load даёт свежую копию; поэтому неуспешный запрос не портит общий identity map. Для HTTP используются существующий профиль и Message intake перед сервисом. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.
+`atomic` принимает адрес `body` и вызывает метод до возврата из `execute`. Входы общей шапки заполняются значениями активного вызова. `load` даёт свежую копию счёта. `debit` проверяет сумму, затем `save` сохраняет результат.
 
 [Отдельный листинг](examples/lmx/027_service_layer.lm3)
 
@@ -75,7 +72,7 @@ public static class Checkout {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 250 | 12 |
+| LMX | 170 | 9 |
 | Python | 150 | 6 |
 | C# | 387 | 16 |
 

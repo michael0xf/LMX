@@ -14,8 +14,7 @@ A получает lease/token=10, B временно не получает. П�
 
 ```lmx
 CandidateMessage:
-    @: coordinator
-    @: resource
+    @: coordinator resource
     int: id
     return: int
     attempt:
@@ -77,7 +76,7 @@ func Attempt(c Coordinator,r Resource,id int) bool {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 197 | 12 |
+| LMX | 199 | 11 |
 | Java | 319 | 14 |
 | Go | 278 | 10 |
 

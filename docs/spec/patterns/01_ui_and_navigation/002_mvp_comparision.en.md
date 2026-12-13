@@ -17,14 +17,14 @@ Model:
     int: count := 5
 
 Screen:
-    int: shown := 0
-    int: value
+    int:
+        shown := 0
+        value
     show:
         node\int\shown := value
 
 Presenter:
-    @: model := @Model
-    @: view := @Screen
+    @: model := @Model, view := @Screen
     int: delta
     click:
         model\int\count += delta
@@ -106,7 +106,7 @@ The key difference from the MVC example is that the screen does not read the mod
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 254 | 20 |
+| LMX | 281 | 20 |
 | TypeScript | 390 | 17 |
 | C# | 478 | 21 |
 

@@ -1,8 +1,6 @@
 Work:
-    @: dirty
-    @: db
-    int: id
-    int: cents
+    @: dirty db
+    int: id cents
     mark:
         node\@\dirty\set(id cents)
     writeAll:

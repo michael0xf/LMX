@@ -2,5 +2,5 @@ FoundQr:
     const: @image\code\quirc\struct_quirc: decoder
     return: int
     run:
-        int: count image\code\quirc\quirc_count(decoder)
+        int: count := image\code\quirc\quirc_count(decoder)
         return: count > 0

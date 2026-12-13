@@ -9,4 +9,4 @@ QuircNative:
             return: c.QUIRC_SUCCESS
     ---
     QUIRC_SUCCESSCallSignature :: QUIRC_SUCCESSCall
-    @QUIRC_SUCCESSCallSignature: QUIRC_SUCCESS QUIRC_SUCCESSCall\run
+    @QUIRC_SUCCESSCallSignature: QUIRC_SUCCESS := QUIRC_SUCCESSCall\run

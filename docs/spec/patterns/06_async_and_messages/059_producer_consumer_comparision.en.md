@@ -24,8 +24,7 @@ ProducerMessage:
                 consumer\finish()
 
 ConsumerMessage:
-    int: value
-    int: total := 0
+    int: value total := 0
     @: sink
     accept:
         node\int\total += value
@@ -83,7 +82,7 @@ LMX and Erlang express the consumer as the owner of state; Go shows a channel be
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 225 | 17 |
+| LMX | 231 | 16 |
 | Go | 154 | 7 |
 | Erlang | 276 | 11 |
 

@@ -1,49 +1,56 @@
 C99Help_core_helpers_ryu:
-    int: formatVersion 2
-    []char: language "en"
-    []char: component "core_helpers:ryu"
-    []char: revision "2026-12-06"
-    []char: adapterFile "text.lm2"
-    []char: typeSettings "../types/type_table.lmx"
-    []char: nativeFile "native/core_helpers_ryu.lmx"
-    []char: methodGuide "help/core_helpers_ryu.md#method-capi_03546f11cfae0158"
+    int: formatVersion := 2
+    []char:
+        language := "en"
+        component := "core_helpers:ryu"
+        revision := "2026-12-06"
+        adapterFile := "text.lm2"
+        typeSettings := "../types/type_table.lmx"
+        nativeFile := "native/core_helpers_ryu.lmx"
+        methodGuide := "help/core_helpers_ryu.md#method-capi_03546f11cfae0158"
     Brief:
-        []char: title "Ryu number formatting"
-        []char: summary "Shortest round-trip binary-floating-point conversion plus fixed/exponential formatting. Buffered functions write to caller-owned storage and return the length without a terminating zero."
-        []char: operation "Format the double value 1 into scientific shortest-round-trip form."
-        []char: nativeSymbol "d2s_buffered_n"
-        []char: cDeclaration "int d2s_buffered_n ( double f , char * result )"
-        []char: nativeResult "int"
-        []char: resultModel "int"
-        []char: adapterResult "int"
-        []char: version "pinned snapshot 2026-02-09 (upstream CMake version 2.0)"
-        []char: license "Apache-2.0"
-        []char: nativeAvailability "declared_source_profile_not_link_checked"
+        []char:
+            title := "Ryu number formatting"
+            summary := "Shortest round-trip binary-floating-point conversion plus fixed/exponential formatting. Buffered functions write to caller-owned storage and return the length without a terminating zero."
+            operation := "Format the double value 1 into scientific shortest-round-trip form."
+            nativeSymbol := "d2s_buffered_n"
+            cDeclaration := "int d2s_buffered_n ( double f , char * result )"
+            nativeResult := "int"
+            resultModel := "int"
+            adapterResult := "int"
+            version := "pinned snapshot 2026-02-09 (upstream CMake version 2.0)"
+            license := "Apache-2.0"
+            nativeAvailability := "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char: title "Ryu — форматирование чисел"
-            []char: summary "Кратчайшая запись числа с плавающей точкой, восстанавливающая исходное значение, а также фиксированный и экспоненциальный форматы. Буферные функции пишут в память вызывающего и возвращают длину без завершающего нуля."
-            []char: operation "Запись double со значением 1 в кратчайшем экспоненциальном формате с точным обратным преобразованием."
+            []char:
+                title := "Ryu — форматирование чисел"
+                summary := "Кратчайшая запись числа с плавающей точкой, восстанавливающая исходное значение, а также фиксированный и экспоненциальный форматы. Буферные функции пишут в память вызывающего и возвращают длину без завершающего нуля."
+                operation := "Запись double со значением 1 в кратчайшем экспоненциальном формате с точным обратным преобразованием."
     ---
     Requirements:
-        []char: load "Load the component native declarations and the named package adapter under the selected C header/build profile."
-        []char: inputs "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-        []char: observations "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
-        []char: observationScope "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+        []char:
+            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+            observations := "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+            observationScope := "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
     ---
     Fixture:
-        []char: entry "capi_03546f11cfae0158"
-        []char: adapter "text\\d2s_buffered_n"
-        []char: call "text\\d2s_buffered_n"
-        []char: state "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        []char:
+            entry := "capi_03546f11cfae0158"
+            adapter := "text\\d2s_buffered_n"
+            call := "text\\d2s_buffered_n"
+            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char: name "f"
-            []char: meaning "An exactly representable double value."
-            []char: valueNotation "1.0"
+            []char:
+                name := "f"
+                meaning := "An exactly representable double value."
+                valueNotation := "1.0"
         argument01:
-            []char: name "result"
-            []char: meaning "A writable native char buffer with at least 25 bytes of capacity."
+            []char:
+                name := "result"
+                meaning := "A writable native char buffer with at least 25 bytes of capacity."
     ---
     Contracts:
         ObserveOutputBytes :: (double: input0; @char: input1; int: nativeResult; return: []uint8_t)
@@ -57,17 +64,19 @@ C99Help_core_helpers_ryu:
                 return: text\d2s_buffered_n(f result)
     ---
     Tests:
-        []char: file "core_helpers_ryu.help.lm2"
-        []char: entry "C99Help_core_helpers_ryu\\Tests\\behavior\\check"
-        []char: exampleEntry "C99Help_core_helpers_ryu\\Examples\\usage\\run"
-        []char: status "NOT_RUN"
-        []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-        []char: oracle "Format the double value 1 into scientific shortest-round-trip form."
+        []char:
+            file := "core_helpers_ryu.help.lm2"
+            entry := "C99Help_core_helpers_ryu\\Tests\\behavior\\check"
+            exampleEntry := "C99Help_core_helpers_ryu\\Examples\\usage\\run"
+            status := "NOT_RUN"
+            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+            oracle := "Format the double value 1 into scientific shortest-round-trip form."
         observationOutputBytes:
-            []char: argument "observeOutputBytes"
-            []char: meaning "The first three bytes are ASCII 1E0; no terminator is promised by d2s_buffered_n. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
-            []char: resultType "[]uint8_t"
-            []char: expected "[49, 69, 48]"
+            []char:
+                argument := "observeOutputBytes"
+                meaning := "The first three bytes are ASCII 1E0; no terminator is promised by d2s_buffered_n. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
+                resultType := "[]uint8_t"
+                expected := "[49, 69, 48]"
         behavior:
             double: f
             @char: result
@@ -75,13 +84,13 @@ C99Help_core_helpers_ryu:
             return: int
             check:
                 throws: copy(@observeOutputBytes\throws)
-                @C99Help_core_helpers_ryu\Contracts\ObserveOutputBytes: savedOutputBytes observeOutputBytes
-                double: input00_00 f
-                @char: input00_01 result
-                int: actual00 C99Help_core_helpers_ryu\Examples\usage\run(input00_00 input00_01)
+                @C99Help_core_helpers_ryu\Contracts\ObserveOutputBytes: savedOutputBytes := observeOutputBytes
+                double: input00_00 := f
+                @char: input00_01 := result
+                int: actual00 := C99Help_core_helpers_ryu\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (3)
                     return: 0
-                []uint8_t: observed0OutputBytes savedOutputBytes(input00_00 input00_01 actual00)
+                []uint8_t: observed0OutputBytes := savedOutputBytes(input00_00 input00_01 actual00)
                 if: length(observed0OutputBytes) != 3
                     return: 0
                 if: observed0OutputBytes[0] != 49
@@ -94,23 +103,27 @@ C99Help_core_helpers_ryu:
     ---
     Sources:
         local000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/ryu/ryu/d2s.c"
-            int: line 454
-            []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "The buffered conversion returns the number of produced characters; 1 is formatted as 1E0."
-            []char: sha256 "d24323c7eb77d63f1e52c415212b50060b776f0883525d907d04954fcd48cf64"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/ryu/ryu/d2s.c"
+            int: line := 454
+            []char:
+                role := "Source of this example and its expected behavior; not the LMX test entry."
+                note := "The buffered conversion returns the number of produced characters; 1 is formatted as 1E0."
+                sha256 := "d24323c7eb77d63f1e52c415212b50060b776f0883525d907d04954fcd48cf64"
         upstream000:
-            []char: url "https://github.com/ulfjack/ryu"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://github.com/ulfjack/ryu"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char: url "https://codeload.github.com/ulfjack/ryu/tar.gz/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f"
-            []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            []char:
+                url := "https://codeload.github.com/ulfjack/ryu/tar.gz/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f"
+                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file "../../../third_party/lmx_c99_compact/vendor/ryu/ryu/d2s.c"
-            int: line 454
-            []char: kind "c_source"
-            []char: symbol "d2s_buffered_n"
-            []char: sha256 "d24323c7eb77d63f1e52c415212b50060b776f0883525d907d04954fcd48cf64"
-            []char: role "Native implementation source; source variants do not select a build profile."
-            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2s.c&lang=en#line-454"
-            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2s.c&lang=ru#line-454"
+            []char: file := "../../../third_party/lmx_c99_compact/vendor/ryu/ryu/d2s.c"
+            int: line := 454
+            []char:
+                kind := "c_source"
+                symbol := "d2s_buffered_n"
+                sha256 := "d24323c7eb77d63f1e52c415212b50060b776f0883525d907d04954fcd48cf64"
+                role := "Native implementation source; source variants do not select a build profile."
+                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2s.c&lang=en#line-454"
+                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2s.c&lang=ru#line-454"

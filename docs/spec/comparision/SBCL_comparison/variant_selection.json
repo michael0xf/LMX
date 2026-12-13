@@ -1,0 +1,725 @@
+{
+  "methodology": "Both full procedural and functional LMX variants are primary. Current full counts; no shortened Throws metric.",
+  "examples": [
+    {
+      "id": "S01",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/procedural/S01.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 261,
+          "characters_all": 445,
+          "nonblank_lines": 17,
+          "utf8_bytes": 445,
+          "sha256": "b4d12d69ba6dfa26e199159d88206cafc18a59a69305e2737418734cf45f6420"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S01.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 120,
+          "characters_all": 174,
+          "nonblank_lines": 7,
+          "utf8_bytes": 174,
+          "sha256": "021c5a2439f777e84331b0d4a1fefe870f87f635423e3f864cf032c74a6deb81"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "distinct",
+      "style_note": "Процедурная форма выполняет один цикл и одновременно накапливает итог. Функциональная строит откалиброванный массив элементным Expression и затем вычисляет сумму общего потока.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S02",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/procedural/S02.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 320,
+          "characters_all": 574,
+          "nonblank_lines": 21,
+          "utf8_bytes": 574,
+          "sha256": "136bd9a9e14cc69df5d3e9c8ae85c4254cc57be7e762f7541766351e419594ae"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S02.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 296,
+          "characters_all": 398,
+          "nonblank_lines": 13,
+          "utf8_bytes": 398,
+          "sha256": "dad9e6c7a5cb63c532fec94359671827f57be09426c0b79d7e12741bbb165337"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "distinct",
+      "style_note": "Процедурный проход явно отбирает, сохраняет и суммирует. Функциональный объединяет filter и sum, сохраняя порядок и повторные подходящие заявки.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S03",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/procedural/S03.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 219,
+          "characters_all": 437,
+          "nonblank_lines": 18,
+          "utf8_bytes": 437,
+          "sha256": "b927b123d0ca24d8f6e8f4ddfd302ad0b7d7b7e73c90fb7c37b46bbe7078474a"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S03.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 313,
+          "characters_all": 487,
+          "nonblank_lines": 19,
+          "utf8_bytes": 487,
+          "sha256": "6fb0f1d332b19f007010cfa626f49ca0426eb2478ab1cc65d72823d48355de91"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "distinct",
+      "style_note": "Процедурный вариант изменяет три локальных значения; функциональный foldl передаёт структуру состояния между шагами и возвращает новую структуру на каждом шаге.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S04",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/procedural/S04.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 347,
+          "characters_all": 568,
+          "nonblank_lines": 19,
+          "utf8_bytes": 568,
+          "sha256": "af534901ecbf47d364623c12927fdbe7a76f0d161b7e50f3ffaf0614a8086538"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S04.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 224,
+          "characters_all": 299,
+          "nonblank_lines": 8,
+          "utf8_bytes": 299,
+          "sha256": "584fea8f8be8df7e110e19bed56f29b5406ef98c8fb67628fdfc747adb8abf98"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "distinct",
+      "style_note": "Оба стиля возвращают строки счёта и сверку длины входов; процедурный вычисляет общий итог в том же цикле, функциональный применяет zipWith и sum.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S05",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/procedural/S05.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 218,
+          "characters_all": 365,
+          "nonblank_lines": 16,
+          "utf8_bytes": 365,
+          "sha256": "44a073fc70c8bdc17766cd1e0ae202bd2f6cef638204237be1911620915da71f"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S05.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 298,
+          "characters_all": 492,
+          "nonblank_lines": 20,
+          "utf8_bytes": 492,
+          "sha256": "7ed9d7d36c31abc3588ffd36e5024f0292771a98e60be640d611c9bb6ac984fe"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "distinct",
+      "style_note": "Обе записи сохраняют полный договор; процедурная раскрывает прикладной обход, функциональная использует общие операции/Expression без копии ядрового алгоритма.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S06",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/procedural/S06.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 297,
+          "characters_all": 532,
+          "nonblank_lines": 20,
+          "utf8_bytes": 532,
+          "sha256": "0dcf8f10a57af9c3bf83ebd9d0a3000dfc7cfd36408b2b0b4fab578b49837bb9"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S06.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 326,
+          "characters_all": 509,
+          "nonblank_lines": 19,
+          "utf8_bytes": 509,
+          "sha256": "342432fd5e16fad6f086e4149a0f00bed5b298d19d921665b5a9409621cbdbb3"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "distinct",
+      "style_note": "Процедурная форма останавливает один цикл; функциональная находит границу через index, выделяет take и суммирует выбранную часть.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S07",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/procedural/S07.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 388,
+          "characters_all": 709,
+          "nonblank_lines": 25,
+          "utf8_bytes": 709,
+          "sha256": "e41ec80a8c6adbb6f8ce83d41a0ffa301f21c001ceba3f0ce48f83ffdd11a744"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S07.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 258,
+          "characters_all": 397,
+          "nonblank_lines": 16,
+          "utf8_bytes": 397,
+          "sha256": "5c649e9d61223891e2ed5fa20492ff5bdf98bbd7112f0bbe0a6ad1e9d95c2a71"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "distinct",
+      "style_note": "Процедурный вариант раскрывает стабильную сортировку вставками и ограничение длины; функциональный соединяет стабильный sort и take. Оба сохраняют ссылки на исходные пары.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S08",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/procedural/S08.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 496,
+          "characters_all": 984,
+          "nonblank_lines": 33,
+          "utf8_bytes": 984,
+          "sha256": "e7c5fcd981fb4ae6288c7c66420902f03107a2a0ec8fcbc00b4962b0ef54f05a"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S08.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 234,
+          "characters_all": 322,
+          "nonblank_lines": 9,
+          "utf8_bytes": 322,
+          "sha256": "fce069ba2f81d4bee086af7194690f2a0b3d1c40d61fe61be11fac5f442a5d66"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "distinct",
+      "style_note": "Процедурный код явно ведёт seen и проверяет completed. Функциональный использует обобщённые unique и difference, а не вводит новый int-only уникализатор.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S09",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/procedural/S09.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 346,
+          "characters_all": 608,
+          "nonblank_lines": 22,
+          "utf8_bytes": 608,
+          "sha256": "47635253490a89be1dc54fd4b5f8e2a696fdb67adc9f4c62118007bb05ba7d2a"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S09.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 234,
+          "characters_all": 318,
+          "nonblank_lines": 10,
+          "utf8_bytes": 318,
+          "sha256": "3ba37c25ef6a4e86048f9024bdc56d5a15ee55ec93fe0dd5ffed70d7ba00356f"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "distinct",
+      "style_note": "Процедурный цикл одновременно создаёт копию и отчёт. Функциональный вариант применяет replaceRange к независимой копии и строит сводку элементными выражениями и sum.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S10",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/procedural/S10.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 280,
+          "characters_all": 441,
+          "nonblank_lines": 20,
+          "utf8_bytes": 441,
+          "sha256": "4469d4971c2e522897c3b2d19d8078b3b060212ed1f2c613282bb2fdf70df7ec"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S10.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 166,
+          "characters_all": 250,
+          "nonblank_lines": 12,
+          "utf8_bytes": 250,
+          "sha256": "e573fbdff7dbc2642ee9d84c7b4a4f3a0c40a3de42ebdbacd31f038535d7c233"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "distinct",
+      "style_note": "Обе записи сохраняют полный договор; процедурная раскрывает прикладной обход, функциональная использует общие операции/Expression без копии ядрового алгоритма.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S11",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/procedural/S11.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 262,
+          "characters_all": 452,
+          "nonblank_lines": 20,
+          "utf8_bytes": 452,
+          "sha256": "fd02e5500587d5af9f3d57d44fd1a9e499bcf424d026c374583b531e0151ed05"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S11.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 158,
+          "characters_all": 242,
+          "nonblank_lines": 9,
+          "utf8_bytes": 242,
+          "sha256": "a4062453b663614ca15a4e46e2de2ece8d47a816fc35252bd81e1f94d05f45dd"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "distinct",
+      "style_note": "Процедурный стиль использует один локальный цикл суммирования повторно. Функциональный записывает обе вариадические суммы через общий Expression, затем строит финансовую сводку без повторного вычисления сумм.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S12",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/S12.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 166,
+          "characters_all": 255,
+          "nonblank_lines": 12,
+          "utf8_bytes": 255,
+          "sha256": "2e7411e733b3a9bd475e8cf243d646ca6faeeeafc598f0410de7c8096bb05a2d"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S12.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 166,
+          "characters_all": 255,
+          "nonblank_lines": 12,
+          "utf8_bytes": 255,
+          "sha256": "2e7411e733b3a9bd475e8cf243d646ca6faeeeafc598f0410de7c8096bb05a2d"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "same_minimal_form",
+      "style_note": "Оба стиля сохраняют непосредственные именованные actuals, их обратный порядок и отсутствие height во втором вызове. Это уже минимальная форма проверки default/omission; позиционный адаптер изменил бы демонстрируемый договор.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S13",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/S13.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 217,
+          "characters_all": 333,
+          "nonblank_lines": 17,
+          "utf8_bytes": 333,
+          "sha256": "636a48b92332301d7446449153ea77c6fb3fa83e7d7cdb239fefcb021427a940"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S13.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 217,
+          "characters_all": 333,
+          "nonblank_lines": 17,
+          "utf8_bytes": 333,
+          "sha256": "636a48b92332301d7446449153ea77c6fb3fa83e7d7cdb239fefcb021427a940"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "same_minimal_form",
+      "style_note": "Оба стиля используют те же реальные свободные имена и forwarding-call для наблюдения динамического связывания и восстановления внешнего scale. Отдельный context object или передача scale аргументом изменили бы этот договор.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S14",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/S14.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 148,
+          "characters_all": 283,
+          "nonblank_lines": 14,
+          "utf8_bytes": 283,
+          "sha256": "fec57660e39a0b4ce1a0457dccde7552d01a1189cc0d4cb3d6d1775b5a8c7ebe"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S14.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 148,
+          "characters_all": 283,
+          "nonblank_lines": 14,
+          "utf8_bytes": 283,
+          "sha256": "fec57660e39a0b4ce1a0457dccde7552d01a1189cc0d4cb3d6d1775b5a8c7ebe"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "same_minimal_form",
+      "style_note": "Обе формы используют helper в DATA Example\\Factorial и CODE-local factor перед рекурсией; вычисление не захватывает локальное поле чужого CODE. Замена рекурсии product/range означала бы другой механизм.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S15",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/procedural/S15.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 191,
+          "characters_all": 342,
+          "nonblank_lines": 13,
+          "utf8_bytes": 342,
+          "sha256": "3a353caa798fa35f0e6f50f371cc02103dc304be5b2ed88bd78d583e05b60d49"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S15.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 159,
+          "characters_all": 244,
+          "nonblank_lines": 8,
+          "utf8_bytes": 244,
+          "sha256": "595e48af3cc274f7c5b4836ed6c3f383e519cab4511ccae4635e98c8cea46e4b"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "distinct",
+      "style_note": "Процедурная форма явно добавляет неполную коробку ветвлением. Функциональная выражает дополнительную коробку и свободные места скалярными выражениями. Обе формы теперь различаются и решают завершённую прикладную задачу.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S16",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/S16.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 77,
+          "characters_all": 121,
+          "nonblank_lines": 6,
+          "utf8_bytes": 121,
+          "sha256": "385dc24e5a151f3988e566f2c85834757438b3ec7b681e23d865676d956c9a7f"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S16.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 77,
+          "characters_all": 121,
+          "nonblank_lines": 6,
+          "utf8_bytes": 121,
+          "sha256": "385dc24e5a151f3988e566f2c85834757438b3ec7b681e23d865676d956c9a7f"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "same_minimal_form",
+      "style_note": "Обычные пути полей сохраняют точную форму [a,[b,c]] без автоматического рекурсивного раскрытия. Один скалярный Expression является минимальной формой обоих стилей.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S17",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/procedural/S17.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 136,
+          "characters_all": 285,
+          "nonblank_lines": 13,
+          "utf8_bytes": 285,
+          "sha256": "36665b11e6b1b567dd03fb50d1a8db6017e1f1fd5670954cc973285ce3896ea4"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S17.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 123,
+          "characters_all": 182,
+          "nonblank_lines": 7,
+          "utf8_bytes": 182,
+          "sha256": "19fc5688ab0d1864949e581fd6637ca2cb2eafd468e5e5e42fc46e07ae5e0d88"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "distinct",
+      "style_note": "Обе записи сохраняют полный договор; процедурная раскрывает прикладной обход, функциональная использует общие операции/Expression без копии ядрового алгоритма.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S18",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/S18.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 393,
+          "characters_all": 590,
+          "nonblank_lines": 24,
+          "utf8_bytes": 590,
+          "sha256": "a6a20952f5bc3a4237c90edf8eff087873881929b72c4cde75a25195542e111e"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S18.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 393,
+          "characters_all": 590,
+          "nonblank_lines": 24,
+          "utf8_bytes": 590,
+          "sha256": "a6a20952f5bc3a4237c90edf8eff087873881929b72c4cde75a25195542e111e"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "same_minimal_form",
+      "style_note": "Объекты с полями и реальными methods создаются и вызываются полностью. Функциональная свёртка по двум заранее известным объектам добавила бы обход, не сокращая object/dispatch договор; обе формы оставлены минимальными.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S19",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/S19.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 326,
+          "characters_all": 467,
+          "nonblank_lines": 17,
+          "utf8_bytes": 467,
+          "sha256": "d037297f953594ff203076ecdeb085fb7943231d4cd923e9f89c3abe67007921"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S19.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 326,
+          "characters_all": 467,
+          "nonblank_lines": 17,
+          "utf8_bytes": 467,
+          "sha256": "d037297f953594ff203076ecdeb085fb7943231d4cd923e9f89c3abe67007921"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "same_minimal_form",
+      "style_note": "Обновление настоящего width в скопированном владельце и чтение height/area входят в договор. Последовательность этих stateful операций уже минимальна, поэтому обе формы совпадают.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S20",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/procedural/S20.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 230,
+          "characters_all": 345,
+          "nonblank_lines": 16,
+          "utf8_bytes": 345,
+          "sha256": "dcf6c6fe58bd4273d9c93cef5ebc4e48864bd114abaaa6101618597b928dcf98"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S20.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 210,
+          "characters_all": 313,
+          "nonblank_lines": 15,
+          "utf8_bytes": 313,
+          "sha256": "95203a10974d1137ddd765a3df07a6ce250e8fe8c85d368c3557f506d7d3baa6"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "distinct",
+      "style_note": "Один сохранённый результат, использованный дважды, и одно вычисление producer с умножением на 2 дают одинаковый int-результат и число вызовов на заявленном домене; произвольный macroexpand не сравнивается.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S21",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/procedural/S21.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 186,
+          "characters_all": 321,
+          "nonblank_lines": 16,
+          "utf8_bytes": 321,
+          "sha256": "f77ae64faca171fc393a6fe1a6feeda497a894e131e4f6e206615eb7ff49fcca"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S21.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 354,
+          "characters_all": 523,
+          "nonblank_lines": 24,
+          "utf8_bytes": 523,
+          "sha256": "2fb9a784ac761884854ee479f734fecde9d845c74e9a9d32ea21668f141881ef"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "distinct",
+      "style_note": "Обе записи сохраняют полный договор; процедурная раскрывает прикладной обход, функциональная использует общие операции/Expression без копии ядрового алгоритма.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S22",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/procedural/S22.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 527,
+          "characters_all": 863,
+          "nonblank_lines": 36,
+          "utf8_bytes": 863,
+          "sha256": "0887f1513d074e87cd56168be2fc147260574d4ad7f8126e3355044bcd8bc162"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S22.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 830,
+          "characters_all": 1257,
+          "nonblank_lines": 49,
+          "utf8_bytes": 1257,
+          "sha256": "7b5682b1be424d23258762ee7b7cdbb1a0533f7713001f88f34d0b8b84f36b71"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "distinct",
+      "style_note": "Обе записи сохраняют полный договор; процедурная раскрывает прикладной обход, функциональная использует общие операции/Expression без копии ядрового алгоритма.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S23",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/procedural/S23.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 374,
+          "characters_all": 722,
+          "nonblank_lines": 25,
+          "utf8_bytes": 722,
+          "sha256": "b0cb1553df4791aa88411497681a98314b97fb4289c0a9f04e004d691f96c3b0"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S23.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 242,
+          "characters_all": 358,
+          "nonblank_lines": 15,
+          "utf8_bytes": 358,
+          "sha256": "065795c8139e882bb935816dc7ef886368ca53afa72135f7decfb5e8dcfdc75b"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "distinct",
+      "style_note": "Обе записи сохраняют полный договор; процедурная раскрывает прикладной обход, функциональная использует общие операции/Expression без копии ядрового алгоритма.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    },
+    {
+      "id": "S24",
+      "variants": [
+        {
+          "style": "procedural",
+          "path": "source/lmx/procedural/S24.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 445,
+          "characters_all": 853,
+          "nonblank_lines": 39,
+          "utf8_bytes": 853,
+          "sha256": "ab9de8f1b7a0cebb4369de0e6f4fd9e62cb433469f80d28ae0492b05e7e87d12"
+        },
+        {
+          "style": "functional",
+          "path": "source/lmx/S24.lm3",
+          "compared": true,
+          "characters_nonwhitespace": 584,
+          "characters_all": 1042,
+          "nonblank_lines": 45,
+          "utf8_bytes": 1042,
+          "sha256": "b73b7347d9422e474478032a48c11e73cd05554066f3c31c7009acc47cf800a0"
+        }
+      ],
+      "alternatives": [],
+      "style_relation": "distinct",
+      "style_note": "Оба стиля используют один owning Message и тот же FIFO post/reply. Функциональный foldl только обходит конечный вход, каждый Send посылает один Add; Finish идёт после него. S24 остаётся протокольной аналогией, runtime NOT_RUN.",
+      "metrics_status": "current",
+      "selection_rule": "Both complete LMX styles are compared; size never selects or discards a style"
+    }
+  ]
+}

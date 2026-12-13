@@ -16,7 +16,10 @@
   let patternDocuments = new Set();
   const address = new URL(location.href);
   const page = document.body.dataset.page;
-  const requested = address.searchParams.get("doc") || "";
+  // Keep existing reader bookmarks usable. A pinned path belongs to its own revision.
+  const originalDoc = address.searchParams.get("doc") || "";
+  const requested = address.searchParams.has("ref") ? originalDoc :
+    originalDoc.replace(/^(?:\.\.\/)?docs\/spec\/patterns\/examples\//, "docs/spec/comparision/");
   const requestedKey = page === "reader" ? requested : page;
   const key = requestedKey === "catalog" ? "introduction" : requestedKey;
   const entries = {
@@ -414,8 +417,8 @@
       "Lingvamyxa (LMX) — самоприменимый акторный язык для программирования в ходе исполнения. Введение в модель данных, грамматику языка и примеры реализации шаблонов."
     ],
     "patterns": [
-      "Compare implementations of 131 design patterns and algorithms in Lingvamyxa (LMX) and other languages, with code listings and comparison tables.",
-      "Сравнение 131 примера реализации шаблонов и алгоритмов на Lingvamyxa (LMX) и других языках. Исходные тексты, условия сравнения и таблицы размеров."
+      "Compare implementations of 135 design patterns and algorithms in Lingvamyxa (LMX) and other languages, with code listings and comparison tables.",
+      "Сравнение 135 примеров реализации шаблонов и алгоритмов на Lingvamyxa (LMX) и других языках. Исходные тексты, условия сравнения и таблицы размеров."
     ],
     "examples": [
       "LMX source code examples grouped by topic: calls, binding, assignment, arrays, expressions and failure handling, with comments and complete source files.",

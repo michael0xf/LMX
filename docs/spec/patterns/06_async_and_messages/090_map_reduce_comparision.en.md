@@ -15,9 +15,7 @@ There is no spill-to-disk, restart of failed map tasks, deduplication, key sorti
 ```lmx
 MapperMessage:
     int: value
-    @: even
-    @: odd
-    @: barrier
+    @: even odd barrier
     map:
         @: reducer := even
         if: value % 2 = 1
@@ -93,7 +91,7 @@ LMX expresses shuffle by explicitly selecting the Message that owns the key; Go 
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 216 | 22 |
+| LMX | 224 | 20 |
 | Go | 290 | 16 |
 | Erlang | 267 | 7 |
 

@@ -24,12 +24,10 @@ FxKernelAttemptAcceptedAPI :: (@: form; return: @)
 # The declaration and its body share this receiving execution's live places.
 # Only source Stop terminates; a body Stop is preserved as FxCallFailure.
 FxIterateUntilStop:
-    @: iteration
-    @: body
+    @: iteration body
     iterateUntilStop:
         throws: copy(@FxThrows\call)
-        @: heldIteration := iteration
-        @: heldBody := body
+        @: heldIteration := iteration, heldBody := body
         while: 1
             @: step := FxKernel\attemptAccepted(heldIteration)
             if: step\ok = 0
@@ -37,5 +35,5 @@ FxIterateUntilStop:
                     break
                 throw: FxCallFailure(step)
             @: result := FxKernel\attemptAccepted(heldBody)
-            if: result\ok = 0
+            if: result\int\ok = 0
                 throw: FxCallFailure(result)

@@ -3,12 +3,8 @@
 
 C99SignatureData_base_cmpfit:
     d_2d566593b44ab2e8294b:
-        int: arg_m
-        int: arg_n
-        @BridgeAbi\Pointer: arg_x
-        @BridgeAbi\Pointer: arg_fvec
-        @BridgeAbi\Pointer: arg_dvec
-        @BridgeAbi\Pointer: arg_private_data
+        int: arg_m arg_n
+        @BridgeAbi\Pointer: arg_x arg_fvec arg_dvec arg_private_data
         return: int
     d_bb5bb1b3a77487eecdeb: ()
 

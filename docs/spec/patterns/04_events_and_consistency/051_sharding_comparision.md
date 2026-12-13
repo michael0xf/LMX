@@ -68,7 +68,7 @@ func Get(targets []string,transport Transport,id int) (any,error) {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 171 | 11 |
+| LMX | 173 | 11 |
 | Java | 291 | 9 |
 | Go | 240 | 7 |
 

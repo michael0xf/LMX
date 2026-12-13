@@ -15,9 +15,10 @@ Example:
     return: []int
     run:
         import: operators
-        int: prefix := acceleration 8
-        int: suffix := 8 acceleration
-        int: both := 8 acceleration 3
-        int: zero := 0 acceleration 8
-        int: again := acceleration 8
+        int:
+            prefix := acceleration 8
+            suffix := 8 acceleration
+            both := 8 acceleration 3
+            zero := 0 acceleration 8
+            again := acceleration 8
         return: [prefix suffix both zero again]

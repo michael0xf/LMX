@@ -3,20 +3,16 @@
 
 C99SignatureData_platform_extra_apr:
     d_0c86c8bd2bad30a935e3:
-        @BridgeAbi\Pointer: arg_hash
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_hash arg_data
         @BridgeAbi\NativeValue: arg_bytes
     d_1c0f3687e3e7d89326b5:
-        @BridgeAbi\Pointer: arg_rec
-        @BridgeAbi\Pointer: arg_key
+        @BridgeAbi\Pointer: arg_rec arg_key
         @BridgeAbi\NativeValue: arg_klen
         @BridgeAbi\Pointer: arg_value
         return: int
     d_314fa6cc2e35e6d08c19:
         @BridgeAbi\Pointer: arg_object
-        @BridgeAbi\NativeValue: arg_perms
-        @BridgeAbi\NativeValue: arg_uid
-        @BridgeAbi\NativeValue: arg_gid
+        @BridgeAbi\NativeValue: arg_perms arg_uid arg_gid
         return: int
     d_4d605436a31375ce1d91:
         int: arg_signum
@@ -31,8 +27,7 @@ C99SignatureData_platform_extra_apr:
     d_64b3de73a2b1e1f01f02:
         int: arg_arg1
     d_96e8d47ea39cf561f197:
-        @BridgeAbi\Pointer: arg_baton
-        @BridgeAbi\Pointer: arg_descriptor
+        @BridgeAbi\Pointer: arg_baton arg_descriptor
         return: int
     d_ada5bc33eeea2392256d:
         @BridgeAbi\Pointer: arg_proc
@@ -43,34 +38,26 @@ C99SignatureData_platform_extra_apr:
         int: arg_retcode
         return: int
     d_caafa3b680e6d12f067a:
-        @BridgeAbi\Pointer: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
+        @BridgeAbi\Pointer: arg_arg1 arg_arg2
         return: int
     d_d25ddab4d43e7945e69e:
-        @BridgeAbi\Pointer: arg_key
-        @BridgeAbi\Pointer: arg_klen
+        @BridgeAbi\Pointer: arg_key arg_klen
         return: unsigned
     d_e515c622935390c44a7f:
         @BridgeAbi\Pointer: arg_b
         return: int
     d_e93173f9fe6911bb2656:
-        @BridgeAbi\Pointer: arg_rec
-        @BridgeAbi\Pointer: arg_key
-        @BridgeAbi\Pointer: arg_value
+        @BridgeAbi\Pointer: arg_rec arg_key arg_value
         return: int
     d_e9d64a4d55ebf629e045:
         @BridgeAbi\Pointer: arg_hash
     d_f923d191e15f0219dc6a:
-        @BridgeAbi\Pointer: arg_p
-        @BridgeAbi\Pointer: arg_key
+        @BridgeAbi\Pointer: arg_p arg_key
         @BridgeAbi\NativeValue: arg_klen
-        @BridgeAbi\Pointer: arg_h1_val
-        @BridgeAbi\Pointer: arg_h2_val
-        @BridgeAbi\Pointer: arg_data
+        @BridgeAbi\Pointer: arg_h1_val arg_h2_val arg_data
         return: @BridgeAbi\Pointer
     d_fbeff3d671f021e2910a:
-        @BridgeAbi\Pointer: arg_hash
-        @BridgeAbi\Pointer: arg_result
+        @BridgeAbi\Pointer: arg_hash arg_result
     d_fbf8a8ad40905a24570e:
         @BridgeAbi\Pointer: arg_arg1
 

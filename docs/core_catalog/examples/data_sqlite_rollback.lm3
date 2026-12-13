@@ -5,11 +5,12 @@ include: "../bindings/extensions/sqlite3.lm2"
 SqliteRollback:
     return: int
     run:
-        []char: databasePath := ":memory:\0"
-        []char: createAccountSql := "CREATE TABLE account(balance INT); INSERT INTO account VALUES(50)\0"
-        []char: withdrawSql := "BEGIN; UPDATE account SET balance=balance-20\0"
-        []char: rollbackSql := "ROLLBACK\0"
-        []char: readBalanceSql := "SELECT balance FROM account\0"
+        []char:
+            databasePath := ":memory:\0"
+            createAccountSql := "CREATE TABLE account(balance INT); INSERT INTO account VALUES(50)\0"
+            withdrawSql := "BEGIN; UPDATE account SET balance=balance-20\0"
+            rollbackSql := "ROLLBACK\0"
+            readBalanceSql := "SELECT balance FROM account\0"
         @db\sql\sqlite3\sqlite3: connection := 0
         @db\sql\sqlite3\sqlite3_stmt: query := 0
         Standard\assert(db\sql\open(@databasePath[0], @connection) = SqliteNative\SQLITE_OK())

@@ -1,6 +1,5 @@
 Session:
-    @: cache
-    @: load
+    @: cache load
     int: id
     return: @
     get:

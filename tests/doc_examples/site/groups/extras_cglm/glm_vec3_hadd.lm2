@@ -1,2 +1,1 @@
-float: observed math\linear\cglm\vec3_hadd(v)
-float: difference observed - reference
+float: observed := math\linear\cglm\vec3_hadd(v), difference := observed - reference

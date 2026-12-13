@@ -46,7 +46,18 @@ Full algorithms and the exact frame lifecycle are in [ADAPTER_IMPLEMENTATION.md]
 
 ## Whole-value construction, bind and value pipelines
 
-`FxRecordAdapter` is the single input capture algorithm. It accepts the actual complete T once and passes its record to one constructor position. `some/ok/err/done` retain exact reference results; `type` shares capture and returns its actual canonical TypeRef. Internal ready-record calls do not apply capture again. Dynamic binding and copy preserve their ordinary roles.
+`FxIdentity\identity(type(x) x)` binds `T` to the declared type of `x` and
+returns `arg` directly. For example, an integer zero remains an integer zero.
+The method needs no generated body, stored state or second call.
+
+`FxCaptureOne` receives an existing requirement and record. It resolves the
+requirement to `T` and calls `FxCaptureValue\capture(T \sourceRecord)`.
+Here the result is a reference to the admitted record, so the body applies
+`record` once. The usual lifetime rule keeps the returned local available.
+
+`FxRecordAdapter` builds callable adapters for constructors such as
+`some/ok/err/done`. Their chosen signatures and failure sets depend on the
+constructor. `type(x)` reads the declared type of `x`. Internal ready-record calls do not apply capture again. Dynamic binding and copy preserve their ordinary roles.
 
 `bind` publishes distinct Maybe, Result and Array requirements under one name. The ordinary and operand paths share each family's existing body. Maybe and Result short-circuit; Array bind concatenates one level into the declared reference-record Array. No field-count test or speculative callback chooses a family. `then` belongs to generic Pattern composition.
 

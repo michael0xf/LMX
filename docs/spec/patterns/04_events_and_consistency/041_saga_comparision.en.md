@@ -14,9 +14,10 @@ A deterministic protocol core without process failures is shown. In production, 
 
 ```lmx
 SagaMessage:
-    int: phase := 0
-    int: kind
-    int: ok
+    int:
+        phase := 0
+        kind
+        ok
     @: transport
     handle:
         int: action := 0
@@ -99,7 +100,7 @@ All three listings have the same state machine operating in the owner's sequenti
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 301 | 26 |
+| LMX | 319 | 27 |
 | Java | 452 | 18 |
 | Go | 359 | 14 |
 

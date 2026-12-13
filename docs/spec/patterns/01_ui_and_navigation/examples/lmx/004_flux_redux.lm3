@@ -1,13 +1,13 @@
 Reducer:
-    int: state
-    int: delta
+    int: state delta
     return: int
     reduce:
         return: state + delta
 
 Store:
-    int: state := 0
-    int: delta
+    int:
+        state := 0
+        delta
     dispatch:
         node\int\state := Reducer\reduce(node\int\state delta)
 

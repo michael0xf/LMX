@@ -14,8 +14,9 @@ Debit and save are separate calls. The example promises neither an automatic tra
 
 ```lmx
 Account:
-    int: id := 7
-    int: cents := 100
+    int:
+        id := 7
+        cents := 100
     @: db
     int: amount
     debit:
@@ -71,7 +72,7 @@ Active Record combines debit rules and persistence in one object. Unlike Data Ma
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 158 | 12 |
+| LMX | 176 | 13 |
 | Python | 229 | 8 |
 | C# | 300 | 10 |
 

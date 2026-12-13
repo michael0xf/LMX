@@ -14,15 +14,15 @@ Integers do not demonstrate the cost of immutable trees. Middleware, subscribers
 
 ```lmx
 Reducer:
-    int: state
-    int: delta
+    int: state delta
     return: int
     reduce:
         return: state + delta
 
 Store:
-    int: state := 0
-    int: delta
+    int:
+        state := 0
+        delta
     dispatch:
         node\int\state := Reducer\reduce(node\int\state delta)
 
@@ -94,7 +94,7 @@ TypeScript uses an action object, C# a value record, and LMX a structural call w
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 272 | 19 |
+| LMX | 288 | 19 |
 | TypeScript | 402 | 14 |
 | C# | 366 | 14 |
 

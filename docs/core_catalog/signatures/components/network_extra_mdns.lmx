@@ -7,16 +7,10 @@ C99SignatureData_network_extra_mdns:
         @BridgeAbi\Pointer: arg_from
         size_t: arg_addrlen
         @BridgeAbi\NativeValue: arg_entry
-        u16: arg_query_id
-        u16: arg_rtype
-        u16: arg_rclass
+        u16: arg_query_id arg_rtype arg_rclass
         u32: arg_ttl
         @BridgeAbi\Pointer: arg_data
-        size_t: arg_size
-        size_t: arg_name_offset
-        size_t: arg_name_length
-        size_t: arg_record_offset
-        size_t: arg_record_length
+        size_t: arg_size arg_name_offset arg_name_length arg_record_offset arg_record_length
         @BridgeAbi\Pointer: arg_user_data
         return: int
 

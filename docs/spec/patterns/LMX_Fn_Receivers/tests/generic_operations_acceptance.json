@@ -1693,38 +1693,38 @@
           "target": "FxIdentity\\identity",
           "route": "existing-receiver",
           "argument_roles": [
-            "TYPE"
+            "TYPE",
+            "VALUE"
           ]
         },
         "operand": {
           "target": "FxIdentity\\identity",
           "route": "role-aware-translator",
           "argument_roles": [
-            "TYPE"
+            "TYPE",
+            "VALUE"
           ],
           "depth_policy": "declared-role-contract"
         },
         "roles": [
-          "TYPE"
+          "TYPE",
+          "VALUE"
         ],
         "contract": {
           "source": "src/generic_combinators.lmx",
           "declared_inputs": [
-            "@: typeToken"
+            "lmx: T",
+            "T: arg"
           ],
-          "computed_type_inputs": [],
+          "computed_type_inputs": [
+            "T: arg"
+          ],
           "declaration_copies": [],
           "required": [],
-          "result_declaration": "@",
-          "declared_throws": [
-            "FxIndex",
-            "FxKernelFailure",
-            "FxTypeToken",
-            "ReceiverIndex",
-            "SequenceSize"
-          ],
+          "result_declaration": "T",
+          "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxIdentity:\n    @: typeToken\n    return: @"
+          "source_declaration": "FxIdentity:\n    lmx: T\n    T: arg\n    return: T"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7219,7 +7219,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxAllOf:\n    @: predicates\n    @: contract := 0\n    return: @"
+          "source_declaration": "FxAllOf:\n    @:\n        predicates\n        contract := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },

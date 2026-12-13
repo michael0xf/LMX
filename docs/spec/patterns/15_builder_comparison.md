@@ -12,8 +12,9 @@
 
 ```lmx
 Rectangle:
-    int: width := 0
-    int: height := 0
+    int:
+        width := 0
+        height := 0
     return: int
     area:
         return: width * height
@@ -21,9 +22,9 @@ Rectangle:
         int: value
         return: Rectangle
         set_width:
-            node\int\width := value
+            Rectangle\int\width := value
         set_height:
-            node\int\height := value
+            Rectangle\int\height := value
         finish:
             return: (merge(@Rectangle, ()))
     ---
@@ -353,14 +354,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 360 | 575 | 24 | 1.00× |
-| Python | 499 | 680 | 32 | 1.39× |
-| Java | 574 | 922 | 39 | 1.59× |
-| C++ | 436 | 617 | 34 | 1.21× |
-| C# | 581 | 925 | 40 | 1.61× |
-| TypeScript | 514 | 704 | 35 | 1.43× |
-| Go | 543 | 685 | 36 | 1.51× |
-| Rust | 565 | 767 | 41 | 1.57× |
+| LMX | 382 | 612 | 25 | 1.00× |
+| Python | 499 | 680 | 32 | 1.31× |
+| Java | 574 | 922 | 39 | 1.50× |
+| C++ | 436 | 617 | 34 | 1.14× |
+| C# | 581 | 925 | 40 | 1.52× |
+| TypeScript | 514 | 704 | 35 | 1.35× |
+| Go | 543 | 685 | 36 | 1.42× |
+| Rust | 565 | 767 | 41 | 1.48× |
 
 Общая таблица серии доступна в [Excel](LMX_Comparison_10-18.xlsx) и [PDF](LMX_Comparison_10-18.pdf).
 

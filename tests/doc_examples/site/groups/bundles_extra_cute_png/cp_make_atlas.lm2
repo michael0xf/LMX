@@ -1,6 +1,5 @@
 ReadCpMakeAtlas:
-    int: atlasWidth
-    int: atlasHeight
+    int: atlasWidth atlasHeight
     const: @image\cute_png\cp_image_t: pngs
     int: png_count
     @image\cute_png\cp_atlas_image_t: imgs_out

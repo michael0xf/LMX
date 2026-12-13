@@ -22,8 +22,7 @@
 
 ```lmx
 ClientMessage:
-    @: service
-    @: sink
+    @: service sink
     start:
         post:
             ask:

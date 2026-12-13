@@ -15,23 +15,20 @@ The same atomicity and locking contract is specified for all variants. Exception
 ```lmx
 Transfer:
     @: db
-    int: fromId
-    int: toId
-    int: amount
+    int: fromId toId amount
     body:
         throws: Funds
-        int: a := db\readLocked(fromId)
-        int: b := db\readLocked(toId)
+        int: a := db\readLocked(fromId), b := db\readLocked(toId)
         if: amount < 0 || fromId = toId || a < amount
             throw: Funds()
         db\write(fromId, a - amount)
         db\write(toId, b + amount)
     execute:
-        throws: copy(@partial\throws)
-        db\atomic(body := partial(@body, (db; fromId; toId; amount)))
+        throws: Funds
+        db\atomic(@body)
 ```
 
-db.atomic calls body synchronously; readLocked locks the required row until the transaction ends. In the scenario, fromId < toId; the general case requires a consistent acquisition order. All db methods form an adapter port. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract.
+`atomic` calls `body()` synchronously. Omitted inputs take their values from the active `execute` frame with the same header. `readLocked` holds the locks until the transaction ends. This case assumes `fromId < toId`. General transfers need a consistent locking order.
 
 [Standalone listing](examples/lmx/025_transaction_script.lm3)
 
@@ -81,7 +78,7 @@ The rule and the sequence of database operations reside in a single procedure in
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 294 | 16 |
+| LMX | 232 | 13 |
 | Python | 222 | 8 |
 | C# | 387 | 16 |
 

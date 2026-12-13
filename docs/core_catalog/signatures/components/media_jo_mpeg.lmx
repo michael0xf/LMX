@@ -4,23 +4,14 @@
 C99SignatureData_media_jo_mpeg:
     d_09d1ddc4386716c59f98:
         @BridgeAbi\Pointer: arg_b
-        int: arg_value
-        int: arg_count
+        int: arg_value arg_count
     d_881c6ac4c1227b58177e:
         @BridgeAbi\Pointer: arg_bits
-        @BridgeAbi\NativeArray: arg_A
-        @BridgeAbi\NativeArray: arg_htdc
+        @BridgeAbi\NativeArray: arg_A arg_htdc
         int: arg_DC
         return: int
     d_bb4b844e1dc1ecd5488c:
-        @BridgeAbi\Pointer: arg_d0
-        @BridgeAbi\Pointer: arg_d1
-        @BridgeAbi\Pointer: arg_d2
-        @BridgeAbi\Pointer: arg_d3
-        @BridgeAbi\Pointer: arg_d4
-        @BridgeAbi\Pointer: arg_d5
-        @BridgeAbi\Pointer: arg_d6
-        @BridgeAbi\Pointer: arg_d7
+        @BridgeAbi\Pointer: arg_d0 arg_d1 arg_d2 arg_d3 arg_d4 arg_d5 arg_d6 arg_d7
 
 C99Signatures_media_jo_mpeg:
     Facades:

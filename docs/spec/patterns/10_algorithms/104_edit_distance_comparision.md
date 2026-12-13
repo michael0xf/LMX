@@ -18,37 +18,36 @@ Python — естественный контроль для последоват
 
 Ровно n*m вызовов same, O(n*m+n+m) всех шагов с учётом пустых сторон и начальной строки; O(m) одновременно нужных элементов строк DP. Каждая строка создаётся заново, поэтому совокупный объём выделений — O(n*m); освобождение завершённых строк зависит от runtime. Функциональный внешний fold также создаёт range длины n, внутренний — range длины m: логическая дополнительная память функциональной формы O(n+m), а не безусловно O(m).
 
-Python min и JavaScript Math.min не скрывают DP: все три кандидата вычисляются в листинге. В LMX generic min/minimum уже есть в ядре; в единственном общем EditCell показаны обычные ветви, чтобы процедурный стиль не получил функционального обхода через служебный helper.
+Python и JavaScript выбирают минимум вызовом функции. Цикл LMX явно сравнивает те же три стоимости.
 
 ## LMX: общий договор двух форм
 
-Общий EditCell вычисляет единственную клетку. Процедурная форма использует два while и явное заполнение начальной строки; функциональная — вложенные foldl по range. Последняя сохраняет приватную текущую строку и записывает результат клетки, чтобы не копировать растущий префикс при каждом шаге. В коде нет ограничения токенов типом int и нет встроенного сравнения строк вместо переданного same.
+Процедура хранит предыдущую и текущую строки в локальных переменных. Как и в Python, для каждой клетки она сравнивает стоимость удаления, вставки и замены. Предикат `same` получает пару токенов. В функциональной версии строки и клетки вычисляют две вложенные свёртки.
 
 | Стиль | Вызов |
 | --- | --- |
 | Процедурный | `EditDistance\run(left right same)` |
 | Функциональный | `EditDistance\run(left right same)` |
 
-### Общая реализация подготовки и шага
+### Вспомогательные методы функциональной версии
 
-[Исходник](examples/lmx/common/104_edit_distance.lm3). Это необходимая часть обоих полных листингов; её стоимость не исчезает при сравнении.
+[Исходник](examples/lmx/common/104_edit_distance.lm3). Эти определения нужны только функциональной версии и целиком входят в её размер.
 
 ```lmx
 EditState:
-    @: left := 0
-    @: right := 0
-    @: same := 0
-    @: previous := 0
-    @: current := 0
+    @:
+        left := 0
+        right := 0
+        same := 0
+        previous := 0
+        current := 0
     int: i := 0
 
 EditPrepare:
-    @: left
-    @: right
-    @: same
+    @: left right same
     return: @
     make:
-        @: state := (@: left := 0; @: right := 0; @: same := 0; @: previous := 0; @: current := 0; int: i := 0)
+        @: state := (merge(@EditState, ()))
         state\@\left := left
         state\@\right := right
         state\@\same := same
@@ -56,14 +55,14 @@ EditPrepare:
 
 EditCell:
     @: state
-    int: west
-    int: j
+    int: west j
     return: int
     value:
         throws: copy(@FxSeqRead\read\throws) copy(@FxApply\apply\throws) copy(@FxSeqPredicate\truth\throws) ReceiverIndex
-        @: first := FxSeqRead\read(state\@\left, state\int\i - 1)
-        @: second := FxSeqRead\read(state\@\right, j - 1)
-        @: flag := FxApply\apply(state\@\same, FxTwo\make(first second))
+        @:
+            first := FxSeqRead\read(state\@\left, state\int\i - 1)
+            second := FxSeqRead\read(state\@\right, j - 1)
+            flag := FxApply\apply(state\@\same, FxTwo\make(first second))
         int: cost := 1
         if: FxSeqPredicate\truth(flag) != 0
             cost := 0
@@ -77,34 +76,43 @@ EditCell:
 
 ## LMX — процедурный
 
-[Исходник](examples/lmx/procedural/104_edit_distance.lm3); требуется общая часть выше.
+[Исходник](examples/lmx/procedural/104_edit_distance.lm3).
 
 ```lmx
 EditDistance:
-    @: left
-    @: right
-    @: same
+    @: left right same
     return: int
     run:
-        throws: copy(@FxSeqAllocate\make\throws) copy(@EditCell\value\throws)
-        @: state := EditPrepare\make(left right same)
+        throws: copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxApply\apply\throws) copy(@FxSeqPredicate\truth\throws) ReceiverIndex
         int: m := length(right)
-        state\previous := FxSeqAllocate\make([]int, m + 1)
+        @: previous := FxSeqAllocate\make([]int, m + 1)
         int: j := 0
         while: j <= m
-            state\previous[j] := j
+            previous[j] := j
             j += 1
-        state\i := 1
-        while: state\i <= length(left)
-            state\current := FxSeqAllocate\make([]int, m + 1)
-            state\current[0] := state\i
+        int: i := 1
+        while: i <= length(left)
+            @: current := FxSeqAllocate\make([]int, m + 1)
+            current[0] := i
+            @: first := FxSeqRead\read(left, i - 1)
             j := 1
             while: j <= m
-                state\current[j] := EditCell\value(state, state\current[j - 1], j)
+                @:
+                    second := FxSeqRead\read(right, j - 1)
+                    flag := FxApply\apply(same, FxTwo\make(first second))
+                int: cost := 1
+                if: FxSeqPredicate\truth(flag)
+                    cost := 0
+                int: best := previous[j] + 1
+                if: current[j - 1] + 1 < best
+                    best := current[j - 1] + 1
+                if: previous[j - 1] + cost < best
+                    best := previous[j - 1] + cost
+                current[j] := best
                 j += 1
-            state\previous := state\current
-            state\i += 1
-        return: state\previous[m]
+            previous := current
+            i += 1
+        return: previous[m]
 ```
 
 ## LMX — функциональный
@@ -114,38 +122,35 @@ EditDistance:
 ```lmx
 EditWrite:
     @: state
-    int: west
-    int: j
+    int: west j
     return: int
     cell:
         throws: copy(@EditCell\value\throws)
-        state\current[j] := EditCell\value(state west j)
-        return: state\current[j]
+        state\@\current[j] := EditCell\value(state west j)
+        return: state\@\current[j]
 
 EditRow:
-    @: state
-    @: previous
+    @: state previous
     int: i
     return: @
     build:
         throws: copy(@FxSeqAllocate\make\throws) copy(@range\throws) copy(@foldl\throws) copy(@partial\throws) ReceiverIndex
         state\@\previous := previous
         state\int\i := i
-        state\current := FxSeqAllocate\make([]int, length(state\@\right) + 1)
-        state\current[0] := i
+        state\@\current := FxSeqAllocate\make([]int, length(state\@\right) + 1)
+        state\@\current[0] := i
         foldl(range(1, length(state\@\right) + 1), (i record), partial(@EditWrite\cell, (state)))
-        return: state\current
+        return: state\@\current
 
 EditDistance:
-    @: left
-    @: right
-    @: same
+    @: left right same
     return: int
     run:
         throws: copy(@range\throws) copy(@foldl\throws) copy(@partial\throws) ReceiverIndex
-        @: state := EditPrepare\make(left right same)
-        @: initial := range(0, length(right) + 1)
-        @: previous := \foldl(range(1, length(left) + 1), (initial record), partial(@EditRow\build, (state)))
+        @:
+            state := EditPrepare\make(left right same)
+            initial := range(0, length(right) + 1)
+            previous := \foldl(range(1, length(left) + 1), (initial record), partial(@EditRow\build, (state)))
         return: previous[length(right)]
 ```
 
@@ -207,9 +212,9 @@ module.exports = {editDistance};
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 1194 | 62 |
-| LMX — функциональный | 1525 | 70 |
+| LMX — процедурный | 714 | 34 |
+| LMX — функциональный | 1529 | 66 |
 | Python | <span style="color:#176233"><u>296</u></span> | 11 |
 | JavaScript | 388 | 14 |
 
-Размер каждой версии включает общую часть, её собственный код и объявления возможных отказов. [Как считать размер](../COMPARISON_METHODOLOGY.ru.md).
+Для каждой версии учтены все используемые ею фрагменты кода, включая объявления возможных ошибок.

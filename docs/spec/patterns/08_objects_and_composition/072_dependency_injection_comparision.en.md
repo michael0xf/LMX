@@ -26,10 +26,10 @@ Client:
     execute:
         return: read() * 2
     demo:
-        return: execute(read := @Sources\first) + execute(read := @Sources\second)
+        return: execute(@Sources\first) + execute(@Sources\second)
 ```
 
-Call `Client\demo()`. The named actual read explicitly specifies the dependency; this is neither implicit autofill nor a hidden registry.
+`Client\demo()` passes the source address as the first argument of each `execute` call. The sources return 5 and 7.
 
 [Standalone listing](examples/lmx/072_dependency_injection.lm3)
 
@@ -76,7 +76,7 @@ LMX shows injection at the call site; Java/Python show it through an object cons
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 165 | 13 |
+| LMX | 153 | 13 |
 | Java | 246 | 9 |
 | Python | 154 | 7 |
 

@@ -1,2 +1,1 @@
-int: measured db\sql\sqlite3\str_length(inputSqlite3Str1)
-int: atLeast16 measured >= 16
+int: measured := db\sql\sqlite3\str_length(inputSqlite3Str1), atLeast16 := measured >= 16

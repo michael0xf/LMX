@@ -22,15 +22,16 @@ Plugins:
         return: value * 3
 
 Kernel:
-    @: extension := @Plugins\twice
-    @: implementation
+    @:
+        extension := @Plugins\twice
+        implementation
     int: value
     return: int
     install:
         node\@\extension := implementation
         return: 1
     execute:
-        return: node\extension(value := value)
+        return: node\@\extension(value)
     demo:
         install(implementation := @Plugins\twice)
         int: first := execute(value := 5)
@@ -88,7 +89,7 @@ func demo() int {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 364 | 22 |
+| LMX | 363 | 23 |
 | Java | 356 | 14 |
 | Go | 326 | 10 |
 

@@ -1,0 +1,6 @@
+FxPreparedOperands:
+    lmx: T
+    @: left
+    operatorPriority: "+"
+    @: right
+    required: left right

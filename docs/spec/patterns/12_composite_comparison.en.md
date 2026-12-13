@@ -18,17 +18,19 @@ Leaf:
         return: value
 
 Pair:
-    @: left
-    @: right
+    @:
+        left
+        right
     return: int
     total:
         return: left\total() + right\total()
     demo:
-        @: a := derive(@Leaf, (int: value := 2))
-        @: b := derive(@Leaf, (int: value := 3))
-        @: c := derive(@Leaf, (int: value := 5))
-        @: inner := derive(@Pair, (@: left := b; @: right := c))
-        @: tree := derive(@Pair, (@: left := a; @: right := inner))
+        @:
+            a := derive(@Leaf, (int: value := 2))
+            b := derive(@Leaf, (int: value := 3))
+            c := derive(@Leaf, (int: value := 5))
+            inner := derive(@Pair, (@: left := b, right := c))
+            tree := derive(@Pair, (@: left := a, right := inner))
         return: tree\total()
 ```
 
@@ -294,14 +296,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 296 | 452 | 19 | 1.00× |
-| Python | 295 | 430 | 22 | 1.00× |
-| Java | 480 | 756 | 33 | 1.62× |
-| C++ | 453 | 592 | 24 | 1.53× |
-| C# | 469 | 746 | 33 | 1.58× |
-| TypeScript | 499 | 673 | 32 | 1.69× |
-| Go | 312 | 426 | 28 | 1.05× |
-| Rust | 379 | 530 | 29 | 1.28× |
+| LMX | 311 | 512 | 21 | 1.00× |
+| Python | 295 | 430 | 22 | 0.95× |
+| Java | 480 | 756 | 33 | 1.54× |
+| C++ | 453 | 592 | 24 | 1.46× |
+| C# | 469 | 746 | 33 | 1.51× |
+| TypeScript | 499 | 673 | 32 | 1.60× |
+| Go | 312 | 426 | 28 | 1.00× |
+| Rust | 379 | 530 | 29 | 1.22× |
 
 The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
 

@@ -1,2 +1,1 @@
-int: observed db\redis\hiredis\redisReconnect(c)
-int: matches observed = expected
+int: observed := db\redis\hiredis\redisReconnect(c), matches := observed = expected

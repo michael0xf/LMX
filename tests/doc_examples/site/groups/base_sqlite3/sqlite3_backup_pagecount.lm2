@@ -1,2 +1,1 @@
-int: measured db\sql\sqlite3\backup_pagecount(p)
-int: atLeast16 measured >= 16
+int: measured := db\sql\sqlite3\backup_pagecount(p), atLeast16 := measured >= 16

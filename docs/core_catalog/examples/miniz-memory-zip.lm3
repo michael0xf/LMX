@@ -4,11 +4,11 @@ include: "../bindings/archive.lm2"
 MinizMemoryZip:
     return: int
     run:
-        []char: payload := "mode=offline"
-        []char: entryName := "config.txt\0"
-        []char: missingName := "missing.txt\0"
-        archive\miniz\mz_zip_archive: writer
-        archive\miniz\mz_zip_archive: reader
+        []char:
+            payload := "mode=offline"
+            entryName := "config.txt\0"
+            missingName := "missing.txt\0"
+        archive\miniz\mz_zip_archive: writer reader
         Standard\memset(@writer 0 sizeof(writer))
         Standard\memset(@reader 0 sizeof(reader))
         @: zipData := 0

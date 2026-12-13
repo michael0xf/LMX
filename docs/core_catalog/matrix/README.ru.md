@@ -68,7 +68,7 @@
 <a id="liquid"></a>
 ### 3.1. liquid-dsp: наиболее широкое покрытие, но важны реальные тела
 
-[Каталог](../catalog/acoustic_liquid_dsp.lmx), [LMX-тела](../bindings/audio.lm2#L4768), target `LMX::liquid_dsp`, commit `10041f70cebbe3b97887e75bb41e48b73dda1b23`.
+[Каталог](../catalog/acoustic_liquid_dsp.lmx), [LMX-тела](../bindings/audio.lm2#L4873), target `LMX::liquid_dsp`, commit `10041f70cebbe3b97887e75bb41e48b73dda1b23`.
 
 Семейства `matrixf`, `matrix`, `matrixcf`, `matrixc` используют соответственно `float`, `double`, `float complex`, `double complex`. Матрицы — плоские row-major массивы; размеры передаются отдельно как `unsigned int`, arbitrary strides/offset API не принимает. Shape, products и byte lengths проверяются до narrowing. Исходные данные заимствуются только при доказанном layout/ABI; иначе используется управляемая упаковка.
 
@@ -102,18 +102,18 @@
 <a id="small-float"></a>
 ### 3.2. linmath и cglm: малые матрицы с layout-контрактом
 
-[linmath-каталог](../catalog/base_linmath.lmx), [тела](../bindings/math.lm2#L33876), target `LMX::linmath`; [pinned header](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru&ref=main#line-165) ([Адаптер LMX: math.lm2:34089](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru&ref=main#line-34089)).
+[linmath-каталог](../catalog/base_linmath.lmx), [тела](../bindings/math.lm2#L33728), target `LMX::linmath`; [pinned header](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru&ref=main#line-165) ([Адаптер LMX: math.lm2:33926](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru&ref=main#line-33926)).
 
 `mat4x4` — `float`, четыре столбца `vec4`. `mat4x4_mul` использует временную матрицу, поэтому точное alias выхода со входом допустимо внутри native API. `mat4x4_transpose` прямо требует раздельных буферов. `mat4x4_mul_vec4` нельзя автоматически считать безопасным при перекрытии v/result. `mat4x4_invert` не возвращает singular status. `mat4x4_from_vec3_mul_outer` строит специальную 4×4 форму из vec3: это не общий `[*: ()]` с результатом `(m,n)`.
 
-[cglm-каталог](../catalog/extras_cglm.lmx), [тела](../bindings/math.lm2#L8999), target `LMX::cglm`; pinned [types.h](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Ftypes.h&lang=ru&ref=main#line-90) ([Адаптер LMX: math.lm2:12884](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru&ref=main#line-12884)) и [mat4.h](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru&ref=main#line-317) ([Адаптер LMX: math.lm2:12884](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru&ref=main#line-12884)).
+[cglm-каталог](../catalog/extras_cglm.lmx), [тела](../bindings/math.lm2#L8826), target `LMX::cglm`; pinned [types.h](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Ftypes.h&lang=ru&ref=main#line-90) ([Адаптер LMX: math.lm2:12659](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru&ref=main#line-12659)) и [mat4.h](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru&ref=main#line-317) ([Адаптер LMX: math.lm2:12659](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru&ref=main#line-12659)).
 
 cglm предлагает float-векторы, mat2/mat3/mat4 и некоторые несquare формы. Индексация column-major; имя `mat4x3` означает четыре столбца и три строки. Inline `glm_*`, linked `glmc_*` и struct API — разные ABI-поверхности. Выравнивание выбирается actual сборкой (`mat4`: обычно 16, при AVX 32 bytes; возможен согласованный unaligned-profile). Строка `layout` не подтверждает адресное выравнивание. Для общего adapter безопасный default — отдельный выход; native in-place разрешается только по конкретной функции. Graphics `inv` без диагностического результата не закрывает общий `solve`.
 
 <a id="fixed"></a>
 ### 3.3. libfixmatrix: осмысленная fixed-point альтернатива
 
-[Каталог](../catalog/numeric_extra_libfixmatrix.lmx), [тела](../bindings/math.lm2#L33097), target `LMX::fixmatrix`; [header](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru&ref=main#line-72) ([Адаптер LMX: math.lm2:33309](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru&ref=main#line-33309)) и [implementation](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.c).
+[Каталог](../catalog/numeric_extra_libfixmatrix.lmx), [тела](../bindings/math.lm2#L32954), target `LMX::fixmatrix`; [header](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru&ref=main#line-72) ([Адаптер LMX: math.lm2:33166](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru&ref=main#line-33166)) и [implementation](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.c).
 
 Это Q16.16, положительные dimensions до build-specific `FIXMATRIX_MAX_SIZE` (**default 8**), внутри полный padded row-major блок. `rows`/`columns` — `uint8_t`; профиль должен согласовать макрос размера и ABI. Произвольный `Tensor` сначала проходит `fixedPoint` с явным rounding/range/saturation договором.
 
@@ -124,18 +124,18 @@ QR — modified Gram–Schmidt с явным `reorthogonalize`, economy при `
 <a id="dense-tensors"></a>
 ### 3.4. Mint и Utensil: dense float kernels без общего tensor-контракта LMX
 
-Mint: [каталог](../catalog/tensors_mint.lmx), [тела](../bindings/tensor.lm2#L5), `LMX::mint`, [pinned mint.h](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru&ref=main#line-256) ([Адаптер LMX: tensor.lm2:718](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru&ref=main#line-718)).
+Mint: [каталог](../catalog/tensors_mint.lmx), [тела](../bindings/tensor.lm2#L5), `LMX::mint`, [pinned mint.h](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru&ref=main#line-256) ([Адаптер LMX: tensor.lm2:714](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru&ref=main#line-714)).
 
 `mt_tensor` содержит `data`, `ndim`, фиксированный shape-массив; native stride-поля нет. Для `mt_matmul` здесь принимается только rank2×rank2 с dense row-major storage и проверенными `int`-размерами/произведениями. Ветви rank1 в pinned коде не совпадают со всеми LMX vector-promotion случаями; они не используются для автоматического matvec. Default `mt_float=float`; изменение typedef/macro само по себе не доказывает корректность всех SGEMM/SIMD-путей. `mt__*` — внутренние helpers, не публичный контракт вместо `mt_matmul`. Результат владеет native data и освобождается `mt_tensor_free`; wrapper не должен освобождать таким способом заимствованный LMX buffer. Assertions и непроверенные allocation paths upstream требуют реального bridge-допуска; запись `NOT_RUN` не снимается одной конверсией типов.
 
-Utensil: [каталог](../catalog/tensors_utensil.lmx), [тела](../bindings/tensor.lm2#L1005), `LMX::utensil`, [pinned utensil.h](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru&ref=main#line-1250) ([Адаптер LMX: tensor.lm2:2559](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru&ref=main#line-2559)).
+Utensil: [каталог](../catalog/tensors_utensil.lmx), [тела](../bindings/tensor.lm2#L1001), `LMX::utensil`, [pinned utensil.h](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru&ref=main#line-1250) ([Адаптер LMX: tensor.lm2:2481](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru&ref=main#line-2481)).
 
 `float`, максимум четыре shape-оси, `int` dimensions/nelem. Публичный `ut_matmul` принимает rank2 и equal-batch rank3; результат новый, mismatch — `NULL`. Generic stride/broadcast не следует из наличия stride-массива: конкретный matmul индексирует плотные блоки. `ut_matmul_t` — `static` helper, а не обещание стабильного внешнего transpose API. Native `ut_retain`/`ut_free` и `owner` удерживают views; это отдельный lifetime от LMX ссылки. `ut_transpose` материализует результат. CPU/Metal выбор и синхронизация являются частью профиля; Текущий adapter прямо выбирает `LMX_UTENSIL_CPU_ONLY=1`; Metal этим target не предоставляется. Shared native refcount/device-state не объявляются thread-safe без проверки.
 
 <a id="cminpack"></a>
 ### 3.5. CMINPACK: альтернатива QR, а не универсальная LAPACK
 
-[Каталог](../catalog/numeric_extra_cminpack.lmx), [тела](../bindings/math.lm2#L2006), `LMX::cminpack`, commit `49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c`. Точная [C-поверхность](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru&ref=main#line-363) ([Адаптер LMX: math.lm2:2690](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru&ref=main#line-2690)) в каталоге раскрыта как double-profile; другие macro-precision builds требуют отдельной проверки.
+[Каталог](../catalog/numeric_extra_cminpack.lmx), [тела](../bindings/math.lm2#L2019), `LMX::cminpack`, commit `49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c`. Точная [C-поверхность](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru&ref=main#line-363) ([Адаптер LMX: math.lm2:2643](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru&ref=main#line-2643)) в каталоге раскрыта как double-profile; другие macro-precision builds требуют отдельной проверки.
 
 [`qrfac`](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/src/qrfac.c) поддерживает rectangular Householder QR и optional column pivoting. A хранится column-major с `lda≥m`, изменяется на компактный набор отражений и часть R; диагональ R возвращается отдельно. `ipvt` **1-based**, так что перенос в обычную нулевую `Permutation` явный и проверяемый. `m,n,lda,lipvt` — C `int`; никакого implicit `size_t*→int*`. Для явного Q вызывается `qform` с достаточной ёмкостью полного/выбранного результата; нельзя считать исходный compact A готовым Q.
 
@@ -146,7 +146,7 @@ Utensil: [каталог](../catalog/tensors_utensil.lmx), [тела](../binding
 <a id="klib"></a>
 ### 3.6. klib: узкая спектральная альтернатива
 
-[Каталог](../catalog/base_klib.lmx), [тела](../bindings/seq.lm2#L2488), `LMX::klib`; pinned [keigen.h](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=ru&ref=main#line-22) ([Адаптер LMX: seq.lm2:3291](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru&ref=main#line-3291)) и [keigen.c](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/keigen.c).
+[Каталог](../catalog/base_klib.lmx), [тела](../bindings/seq.lm2#L2548), `LMX::klib`; pinned [keigen.h](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=ru&ref=main#line-22) ([Адаптер LMX: seq.lm2:3397](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru&ref=main#line-3397)) и [keigen.c](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/keigen.c).
 
 `ke_eigen_sd(n,a,v,cal_ev,eps,max_iter)` принимает dense real symmetric `double`, row-major scratch `a`, отдельный vector собственных значений `v`. При `cal_ev` eigenvectors размещаются в a по столбцам; исходная A теряется. Требуются `n>0`, checked native `int`/`n*n`, symmetry/finite policy и неперекрывающиеся outputs. `0` означает завершение, `KE_EXCESS_ITER=-1` — незавершение, которое не публикуется как полный eig. Upstream default eps/iteration нельзя молча выдавать за выбранную точность LMX. Требуемые ordering, нормировка, residual и привязка eigenvectors к values проверяются адаптером. General complex/generalized eigenproblem, Hermitian complex и Schur этим API не покрыты; пустой случай решается до C-вызова.
 
@@ -170,20 +170,18 @@ Utensil: [каталог](../catalog/tensors_utensil.lmx), [тела](../binding
 ## 5. Добавленные LMX-связи
 
 - [ports.lmx](ports.lmx): именованные сигнатуры и **незаполненные** typed slots `prepare`/`finish`. Они требуют настоящих реализаций; тела, возвращающего фиктивный успех, нет.
-- [backend_profiles.lmx](backend_profiles.lmx): обычные DATA-описания **26** узких профилей, каждый с реальной ссылкой на существующий библиотечный метод группы `prepared`, каталог и entry. Строки описывают контракт и не служат runtime-dispatch ключом.
-- [calls.lm2](calls.lm2): реальное LMX-тело `MatrixBackendCall\run` вызывает допущенный CODE и передаёт фактический результат на проверку. Также показаны конкретные named native calls для multiplication, transpose/adjoint, fixed-point и Householder QR, а также Gram и core-этапов symmetric eigen.
+- [backend_profiles.lmx](backend_profiles.lmx) содержит **26** профилей. Каждый указывает на каталог и конкретную запись. При обращении к записи путь `Entries\[n]@\capi_…` учитывает номер одноимённой головы `@` от нуля. Комментарий указывает публичное имя прямого адаптера.
+- [calls.lm2](calls.lm2) показывает, как `MatrixBackendCall\run` передаёт операнды в `prepare`, вызывает полученный метод и передаёт результат в `finish`. У каждого из этих вызовов свой кадр.
 
-`prepare` возвращает обычный `MatrixPreparedCall`: уже выбранный CODE, managed `CallRequest`, profile/context. Native frame не удерживается между этапами. Единственный его владелец — существующий `BridgeLower`, чьё `finally/release` действует при любом выходе. `finish` сохраняет native failure и проверяет фактические outputs; нет второго native bridge и нет копирования каталога на каждый вызов.
+Прямой адаптер принимает параметры нативной функции. Например, у `matrixf_mul` девять входов. Договор `MatrixNativeCallAPI` принимает один `CallRequest` и возвращает `CallResult`. Для каждого используемого профиля поставщик должен связать поле `@MatrixNativeCallAPI: call` с реализацией этого договора и обеспечить проверку входов, преобразование аргументов и освобождение ресурсов. До связывания поле остаётся неинициализированным. Пакеты прямых адаптеров не предоставляют группу `prepared`.
 
-Например, соответствие трёх готовых записей видно напрямую:
-
-| Профиль | Существующий native entry | Конкретный LMX CODE |
+| Профиль | Прямой адаптер | Поле для вызова с `CallRequest` |
 |---|---|---|
-| `liquidFloatMul` | `matrixf_mul` | `audio\dsp\liquid_dsp\prepared\matrixf_mul` |
-| `liquidComplexFloatTranspose` | `matrixcf_hermitian` | `audio\dsp\liquid_dsp\prepared\matrixcf_hermitian` |
-| `liquidComplexFloatAdjoint` | `matrixcf_trans` | `audio\dsp\liquid_dsp\prepared\matrixcf_trans` |
+| `liquidFloatMul` | `audio\dsp\liquid_dsp\matrixf_mul` | `MatrixBackendProfiles\liquidFloatMul\@MatrixNativeCallAPI\call` |
+| `liquidComplexFloatTranspose` | `audio\dsp\liquid_dsp\matrixcf_hermitian` | `MatrixBackendProfiles\liquidComplexFloatTranspose\@MatrixNativeCallAPI\call` |
+| `liquidComplexFloatAdjoint` | `audio\dsp\liquid_dsp\matrixcf_trans` | `MatrixBackendProfiles\liquidComplexFloatAdjoint\@MatrixNativeCallAPI\call` |
 
-Типы actual аргументов C и их порядок берутся из конкретной canonical entry, не из этой обзорной таблицы. Нельзя запускать `MatrixNativePrepared` с произвольным request только потому, что он структурно похож на `CallRequest`.
+Типы аргументов C и их порядок задаёт запись каталога. Перед вызовом `MatrixNativePrepared` поставщик проверяет соответствие запроса этой записи и выбранной сборке.
 
 ## 6. Следующий проверяемый шаг интеграции
 
@@ -220,7 +218,7 @@ CMake executable в окружении не обнаружен: сборка ш�
 
 Проверены форма, rank, result dtype, transpose/adjoint, whole/pointwise distinction, степени и solve, комплексная и сингулярная область, пустые формы, alias/lifetime, запись в существующее назначение и фактический статус каждого из 74 M-пунктов. Полная опись операций и профилей: [MATRIX.md](../../spec/reviews/2026-12-02-drafts/MATRIX.md) и [MATRIX.json](../../spec/reviews/2026-12-02-drafts/MATRIX.json).
 
-Исправлены явные ссылки `@` на CODE/catalog/entry и throws-структуры. Список operands в `MatrixPrepareAPI`/`MatrixBackendCall` передаётся как `@[]@`: `@actualOperands` или уже полученный указатель. Это удерживает существующий Array аргументов, не пытаясь присвоить переменную длину в пустой Array активного DATA. Пример построения Tensor использует глубокий `merge` для независимых mutable fields, указатель `@values` и общий TYPE; `copy` не объявлен глубокой копией.
+Ссылки на каталог и запись заданы явно. Поле `call` заполняет поставщик. Список operands в `MatrixPrepareAPI`/`MatrixBackendCall` передаётся как `@[]@`: `@actualOperands` или уже полученный указатель. Это удерживает существующий Array аргументов, не пытаясь присвоить переменную длину в пустой Array активного DATA. Пример построения Tensor использует глубокий `merge` для независимых mutable fields, указатель `@values` и общий TYPE; `copy` не объявлен глубокой копией.
 
 Добавлены три source-связи: complex-float Gram по столбцам, real symmetric tridiagonalization и core tridiagonal eigen. [Черновики](EXTENSIONS_DRAFT.ru.md) определяют их форму, результаты, численную область и возможную композицию, а также полный ограниченный договор diagonal-regularized least squares из уже имеющегося CMINPACK. Подтверждённые блокеры liquid/klib/NNabla не скрыты допуском по имени API.
 

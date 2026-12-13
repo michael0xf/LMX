@@ -5,16 +5,16 @@
 # it cannot be kept by an adapter after that call, copied or serialized.
 
 FxInputPolicy:
-    @: source := 0
-    @: positions := 0
-    @: boundPositions := 0
-    @: boundValues := 0
-    @: pendingPositions := 0
+    @:
+        source := 0
+        positions := 0
+        boundPositions := 0
+        boundValues := 0
+        pendingPositions := 0
     int: sourcePolicy := 0
 
 FxIndices:
-    int: start
-    int: count
+    int: start count
     return: @
     make:
         throws: FxIndex
@@ -36,13 +36,13 @@ FxOwnPolicy:
     return: @
     make:
         throws: FxIndex FxKernelFailure FxTypeToken
-        @: info := FxKernel\signature(contract)
-        @: out := (@: source := 0; @: positions := 0; @: boundPositions := 0; @: boundValues := 0; @: pendingPositions := 0; int: sourcePolicy := 0)
+        @: info := FxKernel\signature(contract), out := (merge(@FxInputPolicy, ()))
         out\@\source := contract
         out\@\positions := FxIndices\make(0, length(info\inputTypes))
-        @: emptyBoundPositions := ()
-        @: emptyBoundValues := ()
-        @: emptyPendingPositions := ()
+        @:
+            emptyBoundPositions := ()
+            emptyBoundValues := ()
+            emptyPendingPositions := ()
         out\@\boundPositions := emptyBoundPositions
         out\@\boundValues := emptyBoundValues
         out\@\pendingPositions := emptyPendingPositions
@@ -54,11 +54,7 @@ FxOwnPolicy:
 # the current unary contract selects only its current declaration. Their first
 # value demand, if any, still uses the ordinary source declaration/uninit rule.
 FxSourcePolicy:
-    @: operation
-    @: positions
-    @: boundPositions
-    @: boundValues
-    @: pendingPositions
+    @: operation positions boundPositions boundValues pendingPositions
     return: @
     make:
         throws: copy(@FxThrows\adapter)
@@ -91,7 +87,7 @@ FxSourcePolicy:
             if: \covered[i] = 0
                 throw: FxArity()
             i += 1
-        @: out := (@: source := 0; @: positions := 0; @: boundPositions := 0; @: boundValues := 0; @: pendingPositions := 0; int: sourcePolicy := 0)
+        @: out := (merge(@FxInputPolicy, ()))
         out\@\source := operation
         out\@\positions := FxSlice\slice(positions, 0, length(positions))
         out\@\boundPositions := FxSlice\slice(boundPositions, 0, length(boundPositions))
@@ -105,19 +101,16 @@ FxFullPolicy:
     return: @
     make:
         throws: copy(@FxThrows\adapter)
-        @: info := FxKernel\signature(operation)
-        @: empty := (copy(()))
+        @: info := FxKernel\signature(operation), empty := (copy(()))
         return: FxSourcePolicy\make(operation, FxIndices\make(0, length(info\inputTypes)), empty, empty, empty)
 
 FxPrefixPolicy:
-    @: operation
-    @: captured
+    @: operation captured
     return: @
     make:
         throws: copy(@FxThrows\adapter)
         @: info := FxKernel\signature(operation)
-        int: n := length(info\inputTypes)
-        int: k := length(captured)
+        int: n := length(info\inputTypes), k := length(captured)
         if: k > n
             throw: FxArity()
         return: FxSourcePolicy\make(operation, FxIndices\make(k, n - k), FxIndices\make(0 k), captured, (copy(())))
@@ -131,23 +124,26 @@ FxPrefixPolicy:
 # this separate integration requirement is still NOT_RUN (acceptance PA01).
 FxTransportKinds:
     const:
-        int: ready := 0
-        int: place := 1
-        int: actual := 2
+        int:
+            ready := 0
+            place := 1
+            actual := 2
 
 FxTransportEntry:
-    int: position := 0
-    int: kind := 0
-    @: value := 0
-    @: frame := 0
-    int: sourcePosition := 0
+    int:
+        position := 0
+        kind := 0
+        sourcePosition := 0
+    @:
+        value := 0
+        frame := 0
 
 FxReadyEntry:
     int: position
     @: value
     return: @
     make:
-        @: out := (int: position := 0; int: kind := 0; @: value := 0; @: frame := 0; int: sourcePosition := 0)
+        @: out := (merge(@FxTransportEntry, ()))
         out\int\position := position
         out\int\kind := FxTransportKinds\const\ready
         out\@\value := value
@@ -159,7 +155,7 @@ FxPlaceEntry:
     int: sourcePosition
     return: @
     make:
-        @: out := (int: position := 0; int: kind := 0; @: value := 0; @: frame := 0; int: sourcePosition := 0)
+        @: out := (merge(@FxTransportEntry, ()))
         out\int\position := position
         out\int\kind := FxTransportKinds\const\place
         out\@\frame := frame
@@ -215,41 +211,37 @@ FxFrameApply:
     apply:
         throws: copy(@FxThrows\call)
         @: outcome := FxFrameAttempt\attempt(frame)
-        if: outcome\ok = 0
+        if: outcome\int\ok = 0
             throw: FxCallFailure(outcome)
-        return: outcome\value
+        return: outcome\@\value
 
 # No factory/global context parameter. This is an ordinary invocation at the
 # reached call site. The source-frame link belongs only to an explicit actual;
 # additional optional inputs of the callback follow its own normal call chain.
 FxInvokeEntries:
-    @: operation
-    @: entries
-    @: failures
+    @: operation entries failures
     return: @
     attempt:
         throws: copy(@FxThrows\kernel)
-        @: callFailures := failures
-        @: prepared := FxKernel\prepare(operation entries)
+        @: callFailures := failures, prepared := FxKernel\prepare(operation entries)
         finally:
             FxKernel\releaseCall(prepared)
         return: FxKernel\enter(prepared callFailures)
 
 FxApplyEntries:
-    @: operation
-    @: entries
+    @: operation entries
     return: @
     apply:
         throws: copy(@FxThrows\call)
-        @: info := FxKernel\signature(operation)
-        @: outcome := FxInvokeEntries\attempt(operation entries info\throws)
-        if: outcome\ok = 0
+        @:
+            info := FxKernel\signature(operation)
+            outcome := FxInvokeEntries\attempt(operation entries info\throws)
+        if: outcome\int\ok = 0
             throw: FxCallFailure(outcome)
-        return: outcome\value
+        return: outcome\@\value
 
 FxApplyPlaces:
-    @: operation
-    @: frame
+    @: operation frame
     return: @
     apply:
         throws: copy(@FxThrows\call)
@@ -263,8 +255,7 @@ FxFrameSnapshot:
     return: @
     snapshot:
         throws: copy(@FxThrows\snapshot)
-        @: activeFrame := frame
-        @: out := (copy(()))
+        @: activeFrame := frame, out := (copy(()))
         sys\resize(out, length(activeFrame\inputTypes))
         int: i := 0
         while: i < length(out)
@@ -274,15 +265,17 @@ FxFrameSnapshot:
         return: out
 
 FxArgumentObservation:
-    int: position := 0
-    int: supplied := 0
-    int: ready := 0
-    int: declaration := 0
-    int: ownPlace := 0
-    int: transparentPlace := 0
+    int:
+        position := 0
+        supplied := 0
+        ready := 0
+        declaration := 0
+        ownPlace := 0
+        transparentPlace := 0
     []char: state := ""
-    @: requirement := 0
-    @: value
+    @:
+        requirement := 0
+        value
 
 # Observation contains NO live frame/cell/context capability. A ready value is
 # available; a non-ready value is absent, not represented by an explicit @0.
@@ -296,8 +289,9 @@ FxFrameObserve:
         sys\resize(out, length(frame\inputTypes))
         int: i := 0
         while: i < length(out)
-            @: slot := FxKernel\frameSlot(frame, i, demand := 0)
-            @: observation := (int: position := 0; int: supplied := 0; int: ready := 0; int: declaration := 0; int: ownPlace := 0; int: transparentPlace := 0; []char: state := ""; @: requirement := 0; @: value)
+            @:
+                slot := FxKernel\frameSlot(frame, i, demand := 0)
+                observation := (merge(@FxArgumentObservation, ()))
             observation\int\position := i
             observation\int\supplied := slot\supplied
             observation\int\ready := slot\ready
@@ -308,16 +302,13 @@ FxFrameObserve:
             observation\[]char\state := slot\state
             observation\@\requirement := slot\requirement
             if: slot\ready != 0
-                @: readyObservation := (merge(observation, (@: value := 0)))
-                observation := readyObservation
                 observation\@\value := slot\value
             out[i] := observation
             i += 1
         return: out
 
 FxForwardEngine:
-    @: state
-    @: frame
+    @: state frame
     return: @
     run:
         throws: copy(@FxThrows\call)

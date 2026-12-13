@@ -12,65 +12,77 @@ include: "lmx_native/platform_extra_sdl3.h"
 random:
     apr:
         apr_crypto_hash_t:
-            []char: lmxType "apr_crypto_hash_t"
-            []char: cType "apr_crypto_hash_t"
-            []char: cRole "any"
-            []char: header "apr_random.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_random.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_crypto_hash_t"
+                cType := "apr_crypto_hash_t"
+                cRole := "any"
+                header := "apr_random.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_random.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_pool_t:
-            []char: lmxType "apr_pool_t"
-            []char: cType "apr_pool_t"
-            []char: cRole "any"
-            []char: header "apr_random.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_random.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_pool_t"
+                cType := "apr_pool_t"
+                cRole := "any"
+                header := "apr_random.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_random.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_proc_t:
-            []char: lmxType "apr_proc_t"
-            []char: cType "apr_proc_t"
-            []char: cRole "any"
-            []char: header "apr_random.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_random.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_proc_t"
+                cType := "apr_proc_t"
+                cRole := "any"
+                header := "apr_random.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_random.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_random_t:
-            []char: lmxType "apr_random_t"
-            []char: cType "apr_random_t"
-            []char: cRole "any"
-            []char: header "apr_random.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_random.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_random_t"
+                cType := "apr_random_t"
+                cRole := "any"
+                header := "apr_random.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_random.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_size_t:
-            []char: lmxType "apr_size_t"
-            []char: cType "apr_size_t"
-            []char: cRole "any"
-            []char: header "apr_random.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_random.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_size_t"
+                cType := "apr_size_t"
+                cRole := "any"
+                header := "apr_random.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_random.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_status_t:
-            []char: lmxType "apr_status_t"
-            []char: cType "apr_status_t"
-            []char: cRole "any"
-            []char: header "apr_random.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr"
-            []char: target "LMX::apr"
-            []char: source "third_party/lmx_c99_compact/vendor/apr/include/apr_random.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_status_t"
+                cType := "apr_status_t"
+                cRole := "any"
+                header := "apr_random.h"
+                binding := "native_alias"
+                component := "platform_extra:apr"
+                target := "LMX::apr"
+                source := "third_party/lmx_c99_compact/vendor/apr/include/apr_random.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mixed_ref_apr_random_t_const_void_ptr_apr_size_t:
             g_entropy__bytes_to_void:
                 @apr_random_t: g
@@ -112,9 +124,7 @@ random:
             g_p_pool_hash_key_hash_prng_hash_to_void:
                 @apr_random_t: g
                 @apr_pool_t: p
-                @apr_crypto_hash_t: pool_hash
-                @apr_crypto_hash_t: key_hash
-                @apr_crypto_hash_t: prng_hash
+                @apr_crypto_hash_t: pool_hash key_hash prng_hash
                 # Arguments:
                 #   g (apr_random_t *): The PRNG state
                 #   p (apr_pool_t *): The pool to allocate from
@@ -206,25 +216,29 @@ random:
         @apr_ref_apr_pool_t_p_to_ref_apr_random_t: random_standard_new := random\apr\ref_apr_pool_t\p_to_ref_apr_random_t\random_standard_new
     apr_util:
         apr_status_t:
-            []char: lmxType "apr_status_t"
-            []char: cType "apr_status_t"
-            []char: cRole "any"
-            []char: header "apr_uuid.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_uuid.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_status_t"
+                cType := "apr_status_t"
+                cRole := "any"
+                header := "apr_uuid.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_uuid.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         apr_uuid_t:
-            []char: lmxType "apr_uuid_t"
-            []char: cType "apr_uuid_t"
-            []char: cRole "any"
-            []char: header "apr_uuid.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_uuid.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "apr_uuid_t"
+                cType := "apr_uuid_t"
+                cRole := "any"
+                header := "apr_uuid.h"
+                binding := "native_alias"
+                component := "platform_extra:apr_util"
+                target := "LMX::apr_util"
+                source := "third_party/lmx_c99_compact/vendor/apr-util/include/apr_uuid.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mixed_ref_apr_uuid_t_const_char_ptr:
             uuid_uuid_str_to_apr_status_t:
                 @apr_uuid_t: uuid
@@ -304,50 +318,57 @@ random:
         @ea_libc_uint_seed_to_void: lmx_ea_srand := random\ea_libc\uint\seed_to_void\lmx_ea_srand
     gb:
         f64:
-            []char: lmxType "f64"
-            []char: cType "f64"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "f64"
+                cType := "f64"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         gbRandom:
-            []char: lmxType "gbRandom"
-            []char: cType "gbRandom"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "gbRandom"
+                cType := "gbRandom"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         i64:
-            []char: lmxType "i64"
-            []char: cType "i64"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "i64"
+                cType := "i64"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         isize:
-            []char: lmxType "isize"
-            []char: cType "isize"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "isize"
+                cType := "isize"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mixed_ref_gbRandom_f64_f64:
             r_lower_inc_higher_inc_to_f64:
                 @gbRandom: r
-                f64: lower_inc
-                f64: higher_inc
+                f64: lower_inc higher_inc
                 return: f64
                 # Arguments:
                 #   r (gbRandom *): Pseudorandom-number generator state.
@@ -360,8 +381,7 @@ random:
         mixed_ref_gbRandom_i64_i64:
             r_lower_inc_higher_inc_to_i64:
                 @gbRandom: r
-                i64: lower_inc
-                i64: higher_inc
+                i64: lower_inc higher_inc
                 return: i64
                 # Arguments:
                 #   r (gbRandom *): Pseudorandom-number generator state.
@@ -374,8 +394,7 @@ random:
         mixed_ref_gbRandom_isize_isize:
             r_lower_inc_higher_inc_to_isize:
                 @gbRandom: r
-                isize: lower_inc
-                isize: higher_inc
+                isize: lower_inc higher_inc
                 return: isize
                 # Arguments:
                 #   r (gbRandom *): Pseudorandom-number generator state.
@@ -428,25 +447,29 @@ random:
                     c.gb_random_init(r)
         ---
         u32:
-            []char: lmxType "u32"
-            []char: cType "u32"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "u32"
+                cType := "u32"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         u64:
-            []char: lmxType "u64"
-            []char: cType "u64"
-            []char: cRole "any"
-            []char: header "gb.h"
-            []char: binding "native_alias"
-            []char: component "bundles_extra:gb"
-            []char: target "LMX::gb"
-            []char: source "third_party/lmx_c99_compact/vendor/gb/gb.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "u64"
+                cType := "u64"
+                cRole := "any"
+                header := "gb.h"
+                binding := "native_alias"
+                component := "bundles_extra:gb"
+                target := "LMX::gb"
+                source := "third_party/lmx_c99_compact/vendor/gb/gb.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         gb_mixed_ref_gbRandom_f64_f64_r_lower_inc_higher_inc_to_f64 :: random\gb\mixed_ref_gbRandom_f64_f64\r_lower_inc_higher_inc_to_f64
         gb_mixed_ref_gbRandom_i64_i64_r_lower_inc_higher_inc_to_i64 :: random\gb\mixed_ref_gbRandom_i64_i64\r_lower_inc_higher_inc_to_i64
         gb_mixed_ref_gbRandom_isize_isize_r_lower_inc_higher_inc_to_isize :: random\gb\mixed_ref_gbRandom_isize_isize\r_lower_inc_higher_inc_to_isize
@@ -455,8 +478,9 @@ random:
         gb_ref_gbRandom_r_to_u64 :: random\gb\ref_gbRandom\r_to_u64
         gb_ref_gbRandom_r_to_void :: random\gb\ref_gbRandom\r_to_void
         @gb_ref_gbRandom_r_to_isize: random_gen_isize := random\gb\ref_gbRandom\r_to_isize\random_gen_isize
-        @gb_ref_gbRandom_r_to_u32: random_gen_u32 := random\gb\ref_gbRandom\r_to_u32\random_gen_u32
-        @gb_ref_gbRandom_r_to_u32: random_gen_u32_unique := random\gb\ref_gbRandom\r_to_u32\random_gen_u32_unique
+        @gb_ref_gbRandom_r_to_u32:
+            random_gen_u32 := random\gb\ref_gbRandom\r_to_u32\random_gen_u32
+            random_gen_u32_unique := random\gb\ref_gbRandom\r_to_u32\random_gen_u32_unique
         @gb_ref_gbRandom_r_to_u64: random_gen_u64 := random\gb\ref_gbRandom\r_to_u64\random_gen_u64
         @gb_ref_gbRandom_r_to_void: random_init := random\gb\ref_gbRandom\r_to_void\random_init
         @gb_mixed_ref_gbRandom_f64_f64_r_lower_inc_higher_inc_to_f64: random_range_f64 := random\gb\mixed_ref_gbRandom_f64_f64\r_lower_inc_higher_inc_to_f64\random_range_f64
@@ -551,15 +575,17 @@ random:
                     c.randombytes_stir()
         ---
         randombytes_implementation:
-            []char: lmxType "randombytes_implementation"
-            []char: cType "randombytes_implementation"
-            []char: cRole "any"
-            []char: header "sodium/randombytes.h"
-            []char: binding "native_alias"
-            []char: component "base:libsodium"
-            []char: target "LMX::sodium"
-            []char: source "third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/randombytes.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "randombytes_implementation"
+                cType := "randombytes_implementation"
+                cRole := "any"
+                header := "sodium/randombytes.h"
+                binding := "native_alias"
+                component := "base:libsodium"
+                target := "LMX::sodium"
+                source := "third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/randombytes.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ref_const_randombytes_implementation:
             impl_to_int:
                 const: @randombytes_implementation: impl
@@ -612,25 +638,29 @@ random:
                     return: c.mbedtls_entropy_source_self_test(verbose)
         ---
         mbedtls_entropy_context:
-            []char: lmxType "mbedtls_entropy_context"
-            []char: cType "mbedtls_entropy_context"
-            []char: cRole "any"
-            []char: header "mbedtls/entropy.h"
-            []char: binding "native_alias"
-            []char: component "base:mbedtls"
-            []char: target "LMX::mbedtls"
-            []char: source "third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "mbedtls_entropy_context"
+                cType := "mbedtls_entropy_context"
+                cRole := "any"
+                header := "mbedtls/entropy.h"
+                binding := "native_alias"
+                component := "base:mbedtls"
+                target := "LMX::mbedtls"
+                source := "third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mbedtls_entropy_f_source_ptr:
-            []char: lmxType "mbedtls_entropy_f_source_ptr"
-            []char: cType "mbedtls_entropy_f_source_ptr"
-            []char: cRole "any"
-            []char: header "mbedtls/entropy.h"
-            []char: binding "native_alias"
-            []char: component "base:mbedtls"
-            []char: target "LMX::mbedtls"
-            []char: source "third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "mbedtls_entropy_f_source_ptr"
+                cType := "mbedtls_entropy_f_source_ptr"
+                cRole := "any"
+                header := "mbedtls/entropy.h"
+                binding := "native_alias"
+                component := "base:mbedtls"
+                target := "LMX::mbedtls"
+                source := "third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mixed_ref__ref_uchar_size_t:
             data_output_len_to_int:
                 @: data
@@ -755,12 +785,15 @@ random:
         @mbedtls_mixed_ref__ref_uchar_size_t_data_output_len_to_int: mbedtls_entropy_func := random\mbedtls\mixed_ref__ref_uchar_size_t\data_output_len_to_int\mbedtls_entropy_func
         @mbedtls_ref_mbedtls_entropy_context_ctx_to_int: mbedtls_entropy_gather := random\mbedtls\ref_mbedtls_entropy_context\ctx_to_int\mbedtls_entropy_gather
         @mbedtls_ref_mbedtls_entropy_context_ctx_to_void: mbedtls_entropy_init := random\mbedtls\ref_mbedtls_entropy_context\ctx_to_void\mbedtls_entropy_init
-        @mbedtls_int_verbose: mbedtls_entropy_self_test := random\mbedtls\int\verbose\mbedtls_entropy_self_test
-        @mbedtls_int_verbose: mbedtls_entropy_source_self_test := random\mbedtls\int\verbose\mbedtls_entropy_source_self_test
+        @mbedtls_int_verbose:
+            mbedtls_entropy_self_test := random\mbedtls\int\verbose\mbedtls_entropy_self_test
+            mbedtls_entropy_source_self_test := random\mbedtls\int\verbose\mbedtls_entropy_source_self_test
         @mbedtls_mixed_ref_mbedtls_entropy_context_const_uchar_ptr_size_t_ctx_data_len_to_int: mbedtls_entropy_update_manual := random\mbedtls\mixed_ref_mbedtls_entropy_context_const_uchar_ptr_size_t\ctx_data_len_to_int\mbedtls_entropy_update_manual
         @mbedtls_ref_mbedtls_entropy_context_ctx_to_int: mbedtls_entropy_update_nv_seed := random\mbedtls\ref_mbedtls_entropy_context\ctx_to_int\mbedtls_entropy_update_nv_seed
-        @mbedtls_mixed_ref_mbedtls_entropy_context_const_char_ptr_ctx_path_to_int: mbedtls_entropy_update_seed_file := random\mbedtls\mixed_ref_mbedtls_entropy_context_const_char_ptr\ctx_path_to_int\mbedtls_entropy_update_seed_file
-        @mbedtls_mixed_ref_mbedtls_entropy_context_const_char_ptr_ctx_path_to_int: mbedtls_entropy_write_seed_file := random\mbedtls\mixed_ref_mbedtls_entropy_context_const_char_ptr\ctx_path_to_int\mbedtls_entropy_write_seed_file
+        @mbedtls_mixed_ref_mbedtls_entropy_context_const_char_ptr_ctx_path_to_int:
+            mbedtls_entropy_update_seed_file := random\mbedtls\mixed_ref_mbedtls_entropy_context_const_char_ptr\ctx_path_to_int\mbedtls_entropy_update_seed_file
+            mbedtls_entropy_write_seed_file := random\mbedtls\mixed_ref_mbedtls_entropy_context_const_char_ptr\ctx_path_to_int\mbedtls_entropy_write_seed_file
+    ---
     pcg_c:
         mixed_pcg128_t_uint:
             value_rot:
@@ -1411,8 +1444,7 @@ random:
         mixed_ref_struct_pcg_state_setseq_128_pcg128_t_pcg128_t:
             rng_initstate_initseq_to_void:
                 @struct_pcg_state_setseq_128: rng
-                pcg128_t: initstate
-                pcg128_t: initseq
+                pcg128_t: initstate initseq
                 # Arguments:
                 #   rng (struct pcg_state_setseq_128 *): State of the selected PCG pseudorandom-number generator.
                 #   initstate (pcg128_t): Initial state seed for the PCG generator.
@@ -1476,8 +1508,7 @@ random:
         mixed_ref_struct_pcg_state_setseq_16_uint16_t_uint16_t:
             rng_initstate_initseq_to_void:
                 @struct_pcg_state_setseq_16: rng
-                uint16_t: initstate
-                uint16_t: initseq
+                uint16_t: initstate initseq
                 # Arguments:
                 #   rng (struct pcg_state_setseq_16 *): State of the selected PCG pseudorandom-number generator.
                 #   initstate (uint16_t): Initial state seed for the PCG generator.
@@ -1559,8 +1590,7 @@ random:
         mixed_ref_struct_pcg_state_setseq_32_uint32_t_uint32_t:
             rng_initstate_initseq_to_void:
                 @struct_pcg_state_setseq_32: rng
-                uint32_t: initstate
-                uint32_t: initseq
+                uint32_t: initstate initseq
                 # Arguments:
                 #   rng (struct pcg_state_setseq_32 *): State of the selected PCG pseudorandom-number generator.
                 #   initstate (uint32_t): Initial state seed for the PCG generator.
@@ -1630,8 +1660,7 @@ random:
         mixed_ref_struct_pcg_state_setseq_64_uint64_t_uint64_t:
             rng_initstate_initseq_to_void:
                 @struct_pcg_state_setseq_64: rng
-                uint64_t: initstate
-                uint64_t: initseq
+                uint64_t: initstate initseq
                 # Arguments:
                 #   rng (struct pcg_state_setseq_64 *): State of the selected PCG pseudorandom-number generator.
                 #   initstate (uint64_t): Initial state seed for the PCG generator.
@@ -1665,8 +1694,7 @@ random:
         mixed_ref_struct_pcg_state_setseq_8_uint8_t_uint8_t:
             rng_initstate_initseq_to_void:
                 @struct_pcg_state_setseq_8: rng
-                uint8_t: initstate
-                uint8_t: initseq
+                uint8_t: initstate initseq
                 # Arguments:
                 #   rng (struct pcg_state_setseq_8 *): State of the selected PCG pseudorandom-number generator.
                 #   initstate (uint8_t): Initial state seed for the PCG generator.
@@ -1742,15 +1770,17 @@ random:
                     return: c.pcg64_random()
         ---
         pcg128_t:
-            []char: lmxType "pcg128_t"
-            []char: cType "pcg128_t"
-            []char: cRole "any"
-            []char: header "pcg_variants.h"
-            []char: binding "native_alias"
-            []char: component "numeric_extra:pcg-c"
-            []char: target "LMX::pcg"
-            []char: source "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "pcg128_t"
+                cType := "pcg128_t"
+                cRole := "any"
+                header := "pcg_variants.h"
+                binding := "native_alias"
+                component := "numeric_extra:pcg-c"
+                target := "LMX::pcg"
+                source := "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         pcg128_t_arguments:
             delta_to_void:
                 pcg128_t: delta
@@ -1761,8 +1791,7 @@ random:
                     c.pcg64_advance(delta)
             ---
             seed_seq_to_void:
-                pcg128_t: seed
-                pcg128_t: seq
+                pcg128_t: seed seq
                 # Arguments:
                 #   seed (pcg128_t): Seed used to initialize the pseudorandom-number state.
                 #   seq (pcg128_t): Sequence selector that chooses the PCG random stream independently of the initial state seed.
@@ -1785,10 +1814,7 @@ random:
                     return: c.pcg_output_xsl_rr_rr_128_128(state)
             ---
             state_delta_cur_mult_cur_plus:
-                pcg128_t: state
-                pcg128_t: delta
-                pcg128_t: cur_mult
-                pcg128_t: cur_plus
+                pcg128_t: state delta cur_mult cur_plus
                 return: pcg128_t
                 # Arguments:
                 #   state (pcg128_t): PCG state value being transformed by the output or stepping function.
@@ -2425,105 +2451,125 @@ random:
                     c.pcg_setseq_8_step_r(rng)
         ---
         struct_pcg_state_128:
-            []char: lmxType "struct_pcg_state_128"
-            []char: cType "struct pcg_state_128"
-            []char: cRole "any"
-            []char: header "pcg_variants.h"
-            []char: binding "native_alias"
-            []char: component "numeric_extra:pcg-c"
-            []char: target "LMX::pcg"
-            []char: source "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_pcg_state_128"
+                cType := "struct pcg_state_128"
+                cRole := "any"
+                header := "pcg_variants.h"
+                binding := "native_alias"
+                component := "numeric_extra:pcg-c"
+                target := "LMX::pcg"
+                source := "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_pcg_state_16:
-            []char: lmxType "struct_pcg_state_16"
-            []char: cType "struct pcg_state_16"
-            []char: cRole "any"
-            []char: header "pcg_variants.h"
-            []char: binding "native_alias"
-            []char: component "numeric_extra:pcg-c"
-            []char: target "LMX::pcg"
-            []char: source "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_pcg_state_16"
+                cType := "struct pcg_state_16"
+                cRole := "any"
+                header := "pcg_variants.h"
+                binding := "native_alias"
+                component := "numeric_extra:pcg-c"
+                target := "LMX::pcg"
+                source := "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_pcg_state_32:
-            []char: lmxType "struct_pcg_state_32"
-            []char: cType "struct pcg_state_32"
-            []char: cRole "any"
-            []char: header "pcg_variants.h"
-            []char: binding "native_alias"
-            []char: component "numeric_extra:pcg-c"
-            []char: target "LMX::pcg"
-            []char: source "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_pcg_state_32"
+                cType := "struct pcg_state_32"
+                cRole := "any"
+                header := "pcg_variants.h"
+                binding := "native_alias"
+                component := "numeric_extra:pcg-c"
+                target := "LMX::pcg"
+                source := "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_pcg_state_64:
-            []char: lmxType "struct_pcg_state_64"
-            []char: cType "struct pcg_state_64"
-            []char: cRole "any"
-            []char: header "pcg_variants.h"
-            []char: binding "native_alias"
-            []char: component "numeric_extra:pcg-c"
-            []char: target "LMX::pcg"
-            []char: source "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_pcg_state_64"
+                cType := "struct pcg_state_64"
+                cRole := "any"
+                header := "pcg_variants.h"
+                binding := "native_alias"
+                component := "numeric_extra:pcg-c"
+                target := "LMX::pcg"
+                source := "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_pcg_state_8:
-            []char: lmxType "struct_pcg_state_8"
-            []char: cType "struct pcg_state_8"
-            []char: cRole "any"
-            []char: header "pcg_variants.h"
-            []char: binding "native_alias"
-            []char: component "numeric_extra:pcg-c"
-            []char: target "LMX::pcg"
-            []char: source "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_pcg_state_8"
+                cType := "struct pcg_state_8"
+                cRole := "any"
+                header := "pcg_variants.h"
+                binding := "native_alias"
+                component := "numeric_extra:pcg-c"
+                target := "LMX::pcg"
+                source := "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_pcg_state_setseq_128:
-            []char: lmxType "struct_pcg_state_setseq_128"
-            []char: cType "struct pcg_state_setseq_128"
-            []char: cRole "any"
-            []char: header "pcg_variants.h"
-            []char: binding "native_alias"
-            []char: component "numeric_extra:pcg-c"
-            []char: target "LMX::pcg"
-            []char: source "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_pcg_state_setseq_128"
+                cType := "struct pcg_state_setseq_128"
+                cRole := "any"
+                header := "pcg_variants.h"
+                binding := "native_alias"
+                component := "numeric_extra:pcg-c"
+                target := "LMX::pcg"
+                source := "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_pcg_state_setseq_16:
-            []char: lmxType "struct_pcg_state_setseq_16"
-            []char: cType "struct pcg_state_setseq_16"
-            []char: cRole "any"
-            []char: header "pcg_variants.h"
-            []char: binding "native_alias"
-            []char: component "numeric_extra:pcg-c"
-            []char: target "LMX::pcg"
-            []char: source "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_pcg_state_setseq_16"
+                cType := "struct pcg_state_setseq_16"
+                cRole := "any"
+                header := "pcg_variants.h"
+                binding := "native_alias"
+                component := "numeric_extra:pcg-c"
+                target := "LMX::pcg"
+                source := "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_pcg_state_setseq_32:
-            []char: lmxType "struct_pcg_state_setseq_32"
-            []char: cType "struct pcg_state_setseq_32"
-            []char: cRole "any"
-            []char: header "pcg_variants.h"
-            []char: binding "native_alias"
-            []char: component "numeric_extra:pcg-c"
-            []char: target "LMX::pcg"
-            []char: source "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_pcg_state_setseq_32"
+                cType := "struct pcg_state_setseq_32"
+                cRole := "any"
+                header := "pcg_variants.h"
+                binding := "native_alias"
+                component := "numeric_extra:pcg-c"
+                target := "LMX::pcg"
+                source := "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_pcg_state_setseq_64:
-            []char: lmxType "struct_pcg_state_setseq_64"
-            []char: cType "struct pcg_state_setseq_64"
-            []char: cRole "any"
-            []char: header "pcg_variants.h"
-            []char: binding "native_alias"
-            []char: component "numeric_extra:pcg-c"
-            []char: target "LMX::pcg"
-            []char: source "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_pcg_state_setseq_64"
+                cType := "struct pcg_state_setseq_64"
+                cRole := "any"
+                header := "pcg_variants.h"
+                binding := "native_alias"
+                component := "numeric_extra:pcg-c"
+                target := "LMX::pcg"
+                source := "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         struct_pcg_state_setseq_8:
-            []char: lmxType "struct_pcg_state_setseq_8"
-            []char: cType "struct pcg_state_setseq_8"
-            []char: cRole "any"
-            []char: header "pcg_variants.h"
-            []char: binding "native_alias"
-            []char: component "numeric_extra:pcg-c"
-            []char: target "LMX::pcg"
-            []char: source "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "struct_pcg_state_setseq_8"
+                cType := "struct pcg_state_setseq_8"
+                cRole := "any"
+                header := "pcg_variants.h"
+                binding := "native_alias"
+                component := "numeric_extra:pcg-c"
+                target := "LMX::pcg"
+                source := "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         uint16_t:
             state:
                 uint16_t: state
@@ -2535,10 +2581,7 @@ random:
                     return: c.pcg_output_rxs_m_xs_16_16(state)
             ---
             state_delta_cur_mult_cur_plus:
-                uint16_t: state
-                uint16_t: delta
-                uint16_t: cur_mult
-                uint16_t: cur_plus
+                uint16_t: state delta cur_mult cur_plus
                 return: uint16_t
                 # Arguments:
                 #   state (uint16_t): PCG state value being transformed by the output or stepping function.
@@ -2592,10 +2635,7 @@ random:
                     return: c.pcg_output_rxs_m_xs_32_32(state)
             ---
             state_delta_cur_mult_cur_plus:
-                uint32_t: state
-                uint32_t: delta
-                uint32_t: cur_mult
-                uint32_t: cur_plus
+                uint32_t: state delta cur_mult cur_plus
                 return: uint32_t
                 # Arguments:
                 #   state (uint32_t): PCG state value being transformed by the output or stepping function.
@@ -2645,8 +2685,7 @@ random:
                     c.pcg32_advance(delta)
             ---
             seed_seq_to_void:
-                uint64_t: seed
-                uint64_t: seq
+                uint64_t: seed seq
                 # Arguments:
                 #   seed (uint64_t): Seed used to initialize the pseudorandom-number state.
                 #   seq (uint64_t): Sequence selector that chooses the PCG random stream independently of the initial state seed.
@@ -2670,10 +2709,7 @@ random:
                     return: c.pcg_output_xsl_rr_rr_64_64(state)
             ---
             state_delta_cur_mult_cur_plus:
-                uint64_t: state
-                uint64_t: delta
-                uint64_t: cur_mult
-                uint64_t: cur_plus
+                uint64_t: state delta cur_mult cur_plus
                 return: uint64_t
                 # Arguments:
                 #   state (uint64_t): PCG state value being transformed by the output or stepping function.
@@ -2722,10 +2758,7 @@ random:
                     return: c.pcg_output_rxs_m_xs_8_8(state)
             ---
             state_delta_cur_mult_cur_plus:
-                uint8_t: state
-                uint8_t: delta
-                uint8_t: cur_mult
-                uint8_t: cur_plus
+                uint8_t: state delta cur_mult cur_plus
                 return: uint8_t
                 # Arguments:
                 #   state (uint8_t): PCG state value being transformed by the output or stepping function.
@@ -3083,15 +3116,17 @@ random:
         @pcg_c_ref_struct_pcg_state_8_rng_to_void: pcg_unique_8_step_r := random\pcg_c\ref_struct_pcg_state_8\rng_to_void\pcg_unique_8_step_r
     sdl:
         Sint32:
-            []char: lmxType "Sint32"
-            []char: cType "Sint32"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_stdinc.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "Sint32"
+                cType := "Sint32"
+                cRole := "any"
+                header := "SDL3/SDL_stdinc.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         Sint32_arguments:
             n:
                 Sint32: n
@@ -3105,25 +3140,29 @@ random:
                     return: c.SDL_rand(n)
         ---
         Uint32:
-            []char: lmxType "Uint32"
-            []char: cType "Uint32"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_stdinc.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "Uint32"
+                cType := "Uint32"
+                cRole := "any"
+                header := "SDL3/SDL_stdinc.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         Uint64:
-            []char: lmxType "Uint64"
-            []char: cType "Uint64"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_stdinc.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "Uint64"
+                cType := "Uint64"
+                cRole := "any"
+                header := "SDL3/SDL_stdinc.h"
+                binding := "native_alias"
+                component := "platform_extra:sdl3"
+                target := "LMX::sdl3|SDL3::SDL3-static"
+                source := "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         Uint64_arguments:
             seed_to_void:
                 Uint64: seed
@@ -3238,9 +3277,7 @@ random:
                     return: c.lmx_sobol_tau_sobol(dim_num)
             ---
             m_n_skip_to_ref_double:
-                int: m
-                int: n
-                int: skip
+                int: m n skip
                 return: @double
                 # Arguments:
                 #   m (int): Number of coordinates per generated Sobol point.
@@ -3251,9 +3288,7 @@ random:
                     return: c.lmx_sobol_i8_sobol_generate(m n skip)
             ---
             m_n_skip_to_ref_float:
-                int: m
-                int: n
-                int: skip
+                int: m n skip
                 return: @float
                 # Arguments:
                 #   m (int): Number of coordinates per generated Sobol point.
@@ -3280,8 +3315,7 @@ random:
         ---
         longlong:
             i1_i2:
-                longlong: i1
-                longlong: i2
+                longlong: i1 i2
                 return: longlong
                 # Arguments:
                 #   i1 (long long int): One of the two integers compared to select the maximum or minimum.
@@ -3313,8 +3347,7 @@ random:
         mixed_const_char_ptr_int_int_double_array_parameter:
             output_filename_m_n_table_to_void:
                 const: @char: output_filename
-                int: m
-                int: n
+                int: m n
                 @[]double: table
                 # Arguments:
                 #   output_filename (const char *): [in] the output filename.
@@ -3327,8 +3360,7 @@ random:
         ---
         mixed_int_int_ref_int:
             b_c_seed:
-                int: b
-                int: c
+                int: b c
                 @int: seed
                 return: int
                 # Arguments:
@@ -3369,8 +3401,7 @@ random:
         ---
         mixed_longlong_longlong_ref_int:
             b_c_seed:
-                longlong: b
-                longlong: c
+                longlong: b c
                 @int: seed
                 return: longlong
                 # Arguments:
@@ -3419,15 +3450,18 @@ random:
         sobol_mixed_longlong_longlong_ref_int_b_c_seed :: random\sobol\mixed_longlong_longlong_ref_int\b_c_seed
         sobol_ref_int_seed_to_double :: random\sobol\ref_int\seed_to_double
         sobol_ref_int_seed_to_float :: random\sobol\ref_int\seed_to_float
-        @sobol_int_n: lmx_sobol_i4_bit_hi1 := random\sobol\int\n\lmx_sobol_i4_bit_hi1
-        @sobol_int_n: lmx_sobol_i4_bit_lo0 := random\sobol\int\n\lmx_sobol_i4_bit_lo0
+        @sobol_int_n:
+            lmx_sobol_i4_bit_hi1 := random\sobol\int\n\lmx_sobol_i4_bit_hi1
+            lmx_sobol_i4_bit_lo0 := random\sobol\int\n\lmx_sobol_i4_bit_lo0
         @sobol_mixed_int_ref_int_float_array_parameter_dim_num_seed_quasi_to_void: lmx_sobol_i4_sobol := random\sobol\mixed_int_ref_int_float_array_parameter\dim_num_seed_quasi_to_void\lmx_sobol_i4_sobol
         @sobol_int_m_n_skip_to_ref_float: lmx_sobol_i4_sobol_generate := random\sobol\int\m_n_skip_to_ref_float\lmx_sobol_i4_sobol_generate
         @sobol_mixed_int_int_ref_int_b_c_seed: lmx_sobol_i4_uniform := random\sobol\mixed_int_int_ref_int\b_c_seed\lmx_sobol_i4_uniform
-        @sobol_longlong_n_to_int: lmx_sobol_i8_bit_hi1 := random\sobol\longlong\n_to_int\lmx_sobol_i8_bit_hi1
-        @sobol_longlong_n_to_int: lmx_sobol_i8_bit_lo0 := random\sobol\longlong\n_to_int\lmx_sobol_i8_bit_lo0
-        @sobol_longlong_i1_i2: lmx_sobol_i8_max := random\sobol\longlong\i1_i2\lmx_sobol_i8_max
-        @sobol_longlong_i1_i2: lmx_sobol_i8_min := random\sobol\longlong\i1_i2\lmx_sobol_i8_min
+        @sobol_longlong_n_to_int:
+            lmx_sobol_i8_bit_hi1 := random\sobol\longlong\n_to_int\lmx_sobol_i8_bit_hi1
+            lmx_sobol_i8_bit_lo0 := random\sobol\longlong\n_to_int\lmx_sobol_i8_bit_lo0
+        @sobol_longlong_i1_i2:
+            lmx_sobol_i8_max := random\sobol\longlong\i1_i2\lmx_sobol_i8_max
+            lmx_sobol_i8_min := random\sobol\longlong\i1_i2\lmx_sobol_i8_min
         @sobol_mixed_int_ref_longlong_double_array_parameter_dim_num_seed_quasi_to_void: lmx_sobol_i8_sobol := random\sobol\mixed_int_ref_longlong_double_array_parameter\dim_num_seed_quasi_to_void\lmx_sobol_i8_sobol
         @sobol_int_m_n_skip_to_ref_double: lmx_sobol_i8_sobol_generate := random\sobol\int\m_n_skip_to_ref_double\lmx_sobol_i8_sobol_generate
         @sobol_mixed_longlong_longlong_ref_int_b_c_seed: lmx_sobol_i8_uniform := random\sobol\mixed_longlong_longlong_ref_int\b_c_seed\lmx_sobol_i8_uniform
@@ -3439,15 +3473,17 @@ random:
         @sobol_int_dim_num: lmx_sobol_tau_sobol := random\sobol\int\dim_num\lmx_sobol_tau_sobol
     xoshiro:
         lmx_rng:
-            []char: lmxType "lmx_rng"
-            []char: cType "lmx_rng"
-            []char: cRole "any"
-            []char: header "c99_gsl.h|lmx_rng.h"
-            []char: binding "native_alias"
-            []char: component "base:xoshiro"
-            []char: target "LMX::rng"
-            []char: source "third_party/lmx_c99_compact/include/c99_gsl.h|third_party/lmx_c99_compact/include/lmx_rng.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "lmx_rng"
+                cType := "lmx_rng"
+                cRole := "any"
+                header := "c99_gsl.h|lmx_rng.h"
+                binding := "native_alias"
+                component := "base:xoshiro"
+                target := "LMX::rng"
+                source := "third_party/lmx_c99_compact/include/c99_gsl.h|third_party/lmx_c99_compact/include/lmx_rng.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mixed_ref_lmx_rng_const_uint64_t_array_4_parameter:
             rng_jump_to_void:
                 @lmx_rng: rng
@@ -3561,15 +3597,18 @@ random:
     @random\xoshiro\xoshiro_ref_lmx_rng_rng_to_uint64_t: lmx_rng_next := random\xoshiro\ref_lmx_rng\rng_to_uint64_t\lmx_rng_next
     @random\xoshiro\xoshiro_mixed_ref_lmx_rng_uint64_t_rng_seed_to_void: lmx_rng_seed := random\xoshiro\mixed_ref_lmx_rng_uint64_t\rng_seed_to_void\lmx_rng_seed
     @random\xoshiro\xoshiro_ref_lmx_rng_rng_to_double: lmx_rng_uniform := random\xoshiro\ref_lmx_rng\rng_to_double\lmx_rng_uniform
-    @random\sobol\sobol_int_n: lmx_sobol_i4_bit_hi1 := random\sobol\int\n\lmx_sobol_i4_bit_hi1
-    @random\sobol\sobol_int_n: lmx_sobol_i4_bit_lo0 := random\sobol\int\n\lmx_sobol_i4_bit_lo0
+    @random\sobol\sobol_int_n:
+        lmx_sobol_i4_bit_hi1 := random\sobol\int\n\lmx_sobol_i4_bit_hi1
+        lmx_sobol_i4_bit_lo0 := random\sobol\int\n\lmx_sobol_i4_bit_lo0
     @random\sobol\sobol_mixed_int_ref_int_float_array_parameter_dim_num_seed_quasi_to_void: lmx_sobol_i4_sobol := random\sobol\mixed_int_ref_int_float_array_parameter\dim_num_seed_quasi_to_void\lmx_sobol_i4_sobol
     @random\sobol\sobol_int_m_n_skip_to_ref_float: lmx_sobol_i4_sobol_generate := random\sobol\int\m_n_skip_to_ref_float\lmx_sobol_i4_sobol_generate
     @random\sobol\sobol_mixed_int_int_ref_int_b_c_seed: lmx_sobol_i4_uniform := random\sobol\mixed_int_int_ref_int\b_c_seed\lmx_sobol_i4_uniform
-    @random\sobol\sobol_longlong_n_to_int: lmx_sobol_i8_bit_hi1 := random\sobol\longlong\n_to_int\lmx_sobol_i8_bit_hi1
-    @random\sobol\sobol_longlong_n_to_int: lmx_sobol_i8_bit_lo0 := random\sobol\longlong\n_to_int\lmx_sobol_i8_bit_lo0
-    @random\sobol\sobol_longlong_i1_i2: lmx_sobol_i8_max := random\sobol\longlong\i1_i2\lmx_sobol_i8_max
-    @random\sobol\sobol_longlong_i1_i2: lmx_sobol_i8_min := random\sobol\longlong\i1_i2\lmx_sobol_i8_min
+    @random\sobol\sobol_longlong_n_to_int:
+        lmx_sobol_i8_bit_hi1 := random\sobol\longlong\n_to_int\lmx_sobol_i8_bit_hi1
+        lmx_sobol_i8_bit_lo0 := random\sobol\longlong\n_to_int\lmx_sobol_i8_bit_lo0
+    @random\sobol\sobol_longlong_i1_i2:
+        lmx_sobol_i8_max := random\sobol\longlong\i1_i2\lmx_sobol_i8_max
+        lmx_sobol_i8_min := random\sobol\longlong\i1_i2\lmx_sobol_i8_min
     @random\sobol\sobol_mixed_int_ref_longlong_double_array_parameter_dim_num_seed_quasi_to_void: lmx_sobol_i8_sobol := random\sobol\mixed_int_ref_longlong_double_array_parameter\dim_num_seed_quasi_to_void\lmx_sobol_i8_sobol
     @random\sobol\sobol_int_m_n_skip_to_ref_double: lmx_sobol_i8_sobol_generate := random\sobol\int\m_n_skip_to_ref_double\lmx_sobol_i8_sobol_generate
     @random\sobol\sobol_mixed_longlong_longlong_ref_int_b_c_seed: lmx_sobol_i8_uniform := random\sobol\mixed_longlong_longlong_ref_int\b_c_seed\lmx_sobol_i8_uniform
@@ -3584,12 +3623,14 @@ random:
     @random\mbedtls\mbedtls_mixed_ref__ref_uchar_size_t_data_output_len_to_int: mbedtls_entropy_func := random\mbedtls\mixed_ref__ref_uchar_size_t\data_output_len_to_int\mbedtls_entropy_func
     @random\mbedtls\mbedtls_ref_mbedtls_entropy_context_ctx_to_int: mbedtls_entropy_gather := random\mbedtls\ref_mbedtls_entropy_context\ctx_to_int\mbedtls_entropy_gather
     @random\mbedtls\mbedtls_ref_mbedtls_entropy_context_ctx_to_void: mbedtls_entropy_init := random\mbedtls\ref_mbedtls_entropy_context\ctx_to_void\mbedtls_entropy_init
-    @random\mbedtls\mbedtls_int_verbose: mbedtls_entropy_self_test := random\mbedtls\int\verbose\mbedtls_entropy_self_test
-    @random\mbedtls\mbedtls_int_verbose: mbedtls_entropy_source_self_test := random\mbedtls\int\verbose\mbedtls_entropy_source_self_test
+    @random\mbedtls\mbedtls_int_verbose:
+        mbedtls_entropy_self_test := random\mbedtls\int\verbose\mbedtls_entropy_self_test
+        mbedtls_entropy_source_self_test := random\mbedtls\int\verbose\mbedtls_entropy_source_self_test
     @random\mbedtls\mbedtls_mixed_ref_mbedtls_entropy_context_const_uchar_ptr_size_t_ctx_data_len_to_int: mbedtls_entropy_update_manual := random\mbedtls\mixed_ref_mbedtls_entropy_context_const_uchar_ptr_size_t\ctx_data_len_to_int\mbedtls_entropy_update_manual
     @random\mbedtls\mbedtls_ref_mbedtls_entropy_context_ctx_to_int: mbedtls_entropy_update_nv_seed := random\mbedtls\ref_mbedtls_entropy_context\ctx_to_int\mbedtls_entropy_update_nv_seed
-    @random\mbedtls\mbedtls_mixed_ref_mbedtls_entropy_context_const_char_ptr_ctx_path_to_int: mbedtls_entropy_update_seed_file := random\mbedtls\mixed_ref_mbedtls_entropy_context_const_char_ptr\ctx_path_to_int\mbedtls_entropy_update_seed_file
-    @random\mbedtls\mbedtls_mixed_ref_mbedtls_entropy_context_const_char_ptr_ctx_path_to_int: mbedtls_entropy_write_seed_file := random\mbedtls\mixed_ref_mbedtls_entropy_context_const_char_ptr\ctx_path_to_int\mbedtls_entropy_write_seed_file
+    @random\mbedtls\mbedtls_mixed_ref_mbedtls_entropy_context_const_char_ptr_ctx_path_to_int:
+        mbedtls_entropy_update_seed_file := random\mbedtls\mixed_ref_mbedtls_entropy_context_const_char_ptr\ctx_path_to_int\mbedtls_entropy_update_seed_file
+        mbedtls_entropy_write_seed_file := random\mbedtls\mixed_ref_mbedtls_entropy_context_const_char_ptr\ctx_path_to_int\mbedtls_entropy_write_seed_file
     @random\pcg_c\pcg_c_uint64_t_delta_to_void: pcg32_advance := random\pcg_c\uint64_t\delta_to_void\pcg32_advance
     @random\pcg_c\pcg_c_uint32_t_bound: pcg32_boundedrand := random\pcg_c\uint32_t\bound\pcg32_boundedrand
     @random\pcg_c\pcg_c_none_empty_to_uint32_t: pcg32_random := random\pcg_c\none\empty_to_uint32_t\pcg32_random
@@ -3851,8 +3892,9 @@ random:
     @random\apr\apr_ref_apr_proc_t_proc_to_void: random_after_fork := random\apr\ref_apr_proc_t\proc_to_void\random_after_fork
     @random\apr\apr_ref_apr_random_t_g_to_void: random_barrier := random\apr\ref_apr_random_t\g_to_void\random_barrier
     @random\gb\gb_ref_gbRandom_r_to_isize: random_gen_isize := random\gb\ref_gbRandom\r_to_isize\random_gen_isize
-    @random\gb\gb_ref_gbRandom_r_to_u32: random_gen_u32 := random\gb\ref_gbRandom\r_to_u32\random_gen_u32
-    @random\gb\gb_ref_gbRandom_r_to_u32: random_gen_u32_unique := random\gb\ref_gbRandom\r_to_u32\random_gen_u32_unique
+    @random\gb\gb_ref_gbRandom_r_to_u32:
+        random_gen_u32 := random\gb\ref_gbRandom\r_to_u32\random_gen_u32
+        random_gen_u32_unique := random\gb\ref_gbRandom\r_to_u32\random_gen_u32_unique
     @random\gb\gb_ref_gbRandom_r_to_u64: random_gen_u64 := random\gb\ref_gbRandom\r_to_u64\random_gen_u64
     @random\apr\apr_mixed_ref_apr_random_t_ref_apr_pool_t_ref_apr_crypto_hash_t_ref_b462f59b5358: random_init := random\apr_random_init
     @random\apr\apr_mixed_ref_apr_random_t_ref__apr_size_t_g_random_bytes_to_apr_status_t: random_insecure_bytes := random\apr\mixed_ref_apr_random_t_ref__apr_size_t\g_random_bytes_to_apr_status_t\random_insecure_bytes

@@ -14,8 +14,7 @@ Only the range grammar for a single column is specified; this is not a universal
 
 ```lmx
 RangeQuery:
-    int: minimum
-    int: maximum
+    int: minimum maximum
     @: db
     return: @
     execute:
@@ -67,7 +66,7 @@ A query object need not build a string through concatenation. All implementation
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 176 | 10 |
+| LMX | 172 | 9 |
 | Python | 254 | 8 |
 | C# | 294 | 8 |
 

@@ -1,2 +1,3 @@
-int: status document\xml\libxml2\xmlNodeAddContentLen(cur content len)
-int: succeeded status = 0
+int:
+    status := document\xml\libxml2\xmlNodeAddContentLen(cur content len)
+    succeeded := status = 0

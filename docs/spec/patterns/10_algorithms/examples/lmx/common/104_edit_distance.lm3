@@ -1,18 +1,17 @@
 EditState:
-    @: left := 0
-    @: right := 0
-    @: same := 0
-    @: previous := 0
-    @: current := 0
+    @:
+        left := 0
+        right := 0
+        same := 0
+        previous := 0
+        current := 0
     int: i := 0
 
 EditPrepare:
-    @: left
-    @: right
-    @: same
+    @: left right same
     return: @
     make:
-        @: state := (@: left := 0; @: right := 0; @: same := 0; @: previous := 0; @: current := 0; int: i := 0)
+        @: state := (merge(@EditState, ()))
         state\@\left := left
         state\@\right := right
         state\@\same := same
@@ -20,14 +19,14 @@ EditPrepare:
 
 EditCell:
     @: state
-    int: west
-    int: j
+    int: west j
     return: int
     value:
         throws: copy(@FxSeqRead\read\throws) copy(@FxApply\apply\throws) copy(@FxSeqPredicate\truth\throws) ReceiverIndex
-        @: first := FxSeqRead\read(state\@\left, state\int\i - 1)
-        @: second := FxSeqRead\read(state\@\right, j - 1)
-        @: flag := FxApply\apply(state\@\same, FxTwo\make(first second))
+        @:
+            first := FxSeqRead\read(state\@\left, state\int\i - 1)
+            second := FxSeqRead\read(state\@\right, j - 1)
+            flag := FxApply\apply(state\@\same, FxTwo\make(first second))
         int: cost := 1
         if: FxSeqPredicate\truth(flag) != 0
             cost := 0

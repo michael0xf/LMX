@@ -16,8 +16,7 @@ LMX shows a shared algorithm with actual types and the original context. The ref
 
 ```lmx
 FxFindFirst:
-    @: items
-    @: accepts
+    @: items accepts
     return: @
     findFirst:
         throws: copy(@FxThrows\predicate)
@@ -29,8 +28,9 @@ FxFindFirst:
         @: heldAccepts := accepts
         int: i := 0
         while: i < count
-            @: value := FxSeqRead\read(heldItems i)
-            @: accepted := FxApply\apply(heldAccepts, FxOne\make(value))
+            @:
+                value := FxSeqRead\read(heldItems i)
+                accepted := FxApply\apply(heldAccepts, FxOne\make(value))
             if: FxSeqPredicate\truth(accepted) != 0
                 return: FxSome\some(value := value)
             i += 1
@@ -89,7 +89,7 @@ All three languages implement their own loop, id comparison, early return, and a
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 392 | 20 |
+| LMX | 400 | 20 |
 | Python | 68 | 5 |
 | C# | 266 | 13 |
 

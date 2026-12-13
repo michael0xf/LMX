@@ -1,17 +1,15 @@
 Probe:
     int: evaluations := 0
-
-Initializer:
     return: int
-    run:
-        Probe\int\evaluations := Probe\int\evaluations + 1
+    initialize:
+        node\int\evaluations += 1
         return: 77
 
 Outer:
     int: value := 3
     return: @
     Middle:
-        int: unused := Initializer\run()
+        int: unused := Probe\initialize()
         Deep:
             return: int
             read:

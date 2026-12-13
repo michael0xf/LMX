@@ -3,12 +3,10 @@
 
 C99SignatureData_graphics_qoi:
     d_6c3417b6bef6215d169f:
-        @BridgeAbi\Pointer: arg_bytes
-        @BridgeAbi\Pointer: arg_p
+        @BridgeAbi\Pointer: arg_bytes arg_p
         return: unsigned
     d_e0181dfbaf472c6e7eb3:
-        @BridgeAbi\Pointer: arg_bytes
-        @BridgeAbi\Pointer: arg_p
+        @BridgeAbi\Pointer: arg_bytes arg_p
         unsigned: arg_v
 
 C99Signatures_graphics_qoi:

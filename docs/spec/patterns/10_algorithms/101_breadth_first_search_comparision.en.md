@@ -22,27 +22,29 @@ Ordinary arrays, a head index, and Python append are used. This does not require
 
 ## LMX: shared contract of the two forms
 
-distance/queue preparation and the single BfsDiscover discovery step are shared. The procedural driver contains two while loops; the functional driver replaces the vertex stream with collect and neighbor traversal with foldl. distance, queue, head, tail, and nextDistance belong to BfsState, created for one traversal. Both drivers receive state explicitly; the functional callbacks bind it through partial. This form uses functional combinators over separate mutable working state and is not presented as a persistent queue.
+As in Python, the procedure keeps distances and the queue in local variables. It enqueues a vertex once, when that distance changes from −1. The functional version obtains vertices through `collect` and traverses neighbors with `foldl`.
 
 | Style | Ordinary call after startup |
 | --- | --- |
-| Procedural | `BreadthFirst\run(graph start BfsProcedural\run)` |
+| Procedural | `BfsProcedural\run(graph start)` |
 | Functional | `BreadthFirst\run(graph start BfsFunctional\run)` |
 
 [Shared AlgorithmArray — complete body](README.md#общая-подготовка-массива), [source](examples/lmx/common/array.lm3), allocates an array and explicitly fills it using [core fill](../LMX_Fn_Receivers/src/fill.lmx). Its body is included once in the complete boundary of each style. It does not assume a zero-valued resize result and does not hide the task algorithm.
 
-### Shared preparation and step implementation
+### Functional helpers
 
-[Source](examples/lmx/common/101_breadth_first_search.lm3). This is a necessary part of both complete listings; its cost does not disappear in the comparison.
+[Source](examples/lmx/common/101_breadth_first_search.lm3). Only the functional version uses these definitions. Its size includes their full source.
 
 ```lmx
 BfsState:
-    @: graph := 0
-    @: distance := 0
-    @: queue := 0
-    int: head := 0
-    int: tail := 1
-    int: nextDistance := 0
+    @:
+        graph := 0
+        distance := 0
+        queue := 0
+    int:
+        head := 0
+        tail := 1
+        nextDistance := 0
 
 BreadthFirst:
     @: graph
@@ -52,7 +54,7 @@ BreadthFirst:
     run:
         throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) copy(@FxApply\apply\throws) ReceiverIndex
         int: n := length(graph)
-        @: state := (@: graph := 0; @: distance := 0; @: queue := 0; int: head := 0; int: tail := 1; int: nextDistance := 0)
+        @: state := (merge(@BfsState, ()))
         state\@\graph := graph
         state\@\distance := AlgorithmArray\make([]int, n, (-1 record))
         if: n = 0
@@ -65,8 +67,7 @@ BreadthFirst:
 
 BfsDiscover:
     @: state
-    int: tail
-    int: vertex
+    int: tail vertex
     return: int
     run:
         throws: ReceiverIndex
@@ -79,25 +80,36 @@ BfsDiscover:
 
 ## LMX — procedural
 
-[Source](examples/lmx/procedural/101_breadth_first_search.lm3); the shared part above is required.
+[Source](examples/lmx/procedural/101_breadth_first_search.lm3). The listing also uses `AlgorithmArray`.
 
 ```lmx
 BfsProcedural:
-    @: state
-    return: int
+    @: graph
+    int: start
+    return: @
     run:
-        throws: copy(@BfsDiscover\run\throws)
-        while: state\head < state\tail
-            int: vertex := state\queue[state\head]
-            state\head += 1
-            state\nextDistance := state\distance[vertex] + 1
-            @: row := state\graph[vertex]
+        throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) ReceiverIndex
+        int: n := length(graph)
+        @: distance := AlgorithmArray\make([]int, n, (-1 record))
+        if: n = 0
+            return: distance
+        @: queue := FxSeqAllocate\make([]int n)
+        queue[0] := start
+        distance[start] := 0
+        int: head := 0, tail := 1
+        while: head < tail
+            int: vertex := queue[head]
+            head += 1
+            @: row := graph[vertex]
             int: i := 0
             while: i < length(row)
-                state\tail := BfsDiscover\run(state, state\tail, row[i])
+                int: neighbor := row[i]
+                if: distance[neighbor] = -1
+                    distance[neighbor] := distance[vertex] + 1
+                    queue[tail] := neighbor
+                    tail += 1
                 i += 1
-        ---
-        return: 0
+        return: distance
 ```
 
 ## LMX — functional
@@ -110,12 +122,12 @@ BfsVisit:
     return: int
     next:
         throws: copy(@foldl\throws) copy(@partial\throws) Stop ReceiverIndex
-        if: state\head = state\tail
+        if: state\int\head = state\int\tail
             throw: Stop()
-        int: vertex := state\queue[state\head]
-        state\head += 1
-        state\nextDistance := state\distance[vertex] + 1
-        state\tail := \foldl(state\graph[vertex], (state\tail record), partial(@BfsDiscover\run, (state)))
+        int: vertex := state\@\queue[state\int\head]
+        state\int\head += 1
+        state\int\nextDistance := state\@\distance[vertex] + 1
+        state\int\tail := \foldl(state\@\graph[vertex], (state\int\tail record), partial(@BfsDiscover\run, (state)))
         return: vertex
 
 BfsFunctional:
@@ -194,9 +206,9 @@ All fixed cases for this task from [cases.json](tests/cases.json) are shown belo
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 1257 | 62 |
-| LMX — functional | 1411 | 65 |
+| LMX — procedural | 723 | 36 |
+| LMX — functional | 1425 | 66 |
 | Python | <span style="color:#176233"><u>293</u></span> | 15 |
 | Java | 447 | 22 |
 
-Each size includes the shared code, the code specific to that version and all failure declarations. [Counting rules](../COMPARISON_METHODOLOGY.en.md).
+Each size includes all source fragments used by that version, including its error declarations.

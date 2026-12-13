@@ -4,15 +4,16 @@ include: "../../examples/more_science_decay_derivative.h"
 
 LsodaNative:
     Derivative:
-        []char: lmxType "Derivative"
-        []char: cType "_lsoda_f"
-        []char: cRole "any"
-        []char: header "lsoda.h"
-        []char: binding "native_alias"
+        []char:
+            lmxType := "Derivative"
+            cType := "_lsoda_f"
+            cRole := "any"
+            header := "lsoda.h"
+            binding := "native_alias"
     DecayDerivativeCall:
         return: LsodaNative\Derivative
         run:
             return: c.more_science_decay_derivative
     ---
     DecayDerivativeCallSignature :: DecayDerivativeCall
-    @DecayDerivativeCallSignature: decayDerivative DecayDerivativeCall\run
+    @DecayDerivativeCallSignature: decayDerivative := DecayDerivativeCall\run

@@ -4,12 +4,12 @@ include: "../bindings/math.lm2"
 GaussianQuadrature:
     return: int
     run:
-        [3]double: x
-        [3]double: w
-        double: value 0
-        double: mass 0
+        [3]double: x w
+        double:
+            value := 0
+            mass := 0
         math\integrate\lmx_sparse_gqu(3 @x[0] @w[0])
-        int: i 0
+        int: i := 0
         while: i < 3
             value := value + w[i] * x[i] * x[i] * x[i] * x[i]
             mass := mass + w[i]

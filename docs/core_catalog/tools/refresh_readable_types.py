@@ -124,7 +124,7 @@ def render_retained(projection, helps, choices, priorities):
         for name, (signature_path, body_path) in sorted(methods.items()):
             if name in target["children"]:
                 raise ValueError("Method alias shadows a type or group: " + library_path + "\\" + name)
-            target["after"].append("@" + signature_path.rsplit("\\", 1)[-1] + ": " + name + " " + body_path)
+            target["after"].append("@" + signature_path.rsplit("\\", 1)[-1] + ": " + name + " := " + body_path)
 
     occupied = adapters.native_graph_paths(entries) | {
         path + "\\" + name for path, declared in definitions.items() for name in declared}
@@ -137,11 +137,11 @@ def render_retained(projection, helps, choices, priorities):
         indent = "    " * depth
         lines.extend(indent + value for value in current["before"])
         lines.append(indent + name + ":")
-        lines.extend(indent + "    " + value for value in (current["data"] or []))
+        lines.extend(indent + "    " + value for value in adapters.grouped_fields(current["data"] or []))
         lines.extend(indent + "    " + value for value in (current["code"] or []))
         for child, value in sorted(current["children"].items()):
             render(child, value, depth + 1, lines)
-        lines.extend(indent + "    " + value for value in current["after"])
+        lines.extend(indent + "    " + value for value in adapters.compact_aliases(current["after"]))
 
     outputs = {}
     for top, value in sorted(tree["children"].items()):
@@ -191,7 +191,8 @@ def prepare(root):
             if row["return"]:
                 expected_data.append("return: " + row["return"])
             start = locations.get(row["data_path"], 0)
-            if not start or [line.strip() for line in lines[start:start + len(expected_data)]] != expected_data:
+            if not start or not any([line.strip() for line in lines[start:start + len(fields)]] == fields
+                                    for fields in (adapters.grouped_fields(expected_data), expected_data)):
                 raise ValueError("Native DATA differs from its retained fields: " + row["id"])
             expected = native.native_call_text(row)
             if lines[row["body_line"]].strip() != expected:

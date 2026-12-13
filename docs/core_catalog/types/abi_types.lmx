@@ -5,22 +5,16 @@
 #
 BridgeAbi:
     TypePlan:
-        []char: cSpelling
-        []char: component
-        []char: abiFamily
-        []char: lmxType
-        []char: conversion
-        []char: status
+        []char: cSpelling component abiFamily lmxType conversion status
         [][]char: requirements
 #
     Type:
         @: typeRef
-        []char: cSpelling
-        []char: component
+        []char: cSpelling component
         @: selectedBuild
 #
     Integer:
-        []char: decimal "0"
+        []char: decimal := "0"
 #
     Scalar:
         @BridgeAbi\Type: nativeType
@@ -39,14 +33,14 @@ BridgeAbi:
         @BridgeData\Resource: storage
 #
     Pointer:
-        @BridgeAbi\Type: nativeType 0
-        @: target 0
-        []char: direction "in"
-        int: nullable 0
+        @BridgeAbi\Type: nativeType := 0
+        @: target := 0
+        []char: direction := "in"
+        int: nullable := 0
 #
     NativeArray:
-        @BridgeAbi\Type: nativeType 0
-        @BridgeData\Tensor: elements 0
+        @BridgeAbi\Type: nativeType := 0
+        @BridgeData\Tensor: elements := 0
 #
     Signature:
         @BridgeAbi\Type: result
@@ -72,10 +66,10 @@ BridgeAbiIntegerText:
     []char: text
     return: int
     valid:
-        size_t: count length(text)
+        size_t: count := length(text)
         if: count = 0
             return: 0
-        size_t: start 0
+        size_t: start := 0
         if: text[0] = 45
             start := 1
             if: count = 1
@@ -85,7 +79,7 @@ BridgeAbiIntegerText:
             return: count = 1
         if: text[start] < 49 || text[start] > 57
             return: 0
-        size_t: i start + 1
+        size_t: i := start + 1
         while: i < count
             if: text[i] < 48 || text[i] > 57
                 return: 0
@@ -99,9 +93,9 @@ BridgeAbiIntegerMake:
         throws: BridgeAbiError
         if: BridgeAbiIntegerText\valid(text) = 0
             throw: BridgeAbiError(1 "Expected canonical decimal integer")
-        @: value (merge(@BridgeAbi\Integer, ()))
-        sys\resize(value\decimal, length(text))
-        value\decimal := text
+        @: value := (merge(@BridgeAbi\Integer, ()))
+        sys\resize(value\[]char\decimal, length(text))
+        value\[]char\decimal := text
         return: value
 
 # Expected cases for the LMX runner. Host tests exercise the corresponding C
@@ -109,7 +103,7 @@ BridgeAbiIntegerMake:
 BridgeAbiIntegerCases:
     return: int
     run:
-        int: failures 0
+        int: failures := 0
         failures += BridgeAbiIntegerText\valid("0") != 1
         failures += BridgeAbiIntegerText\valid("-1") != 1
         failures += BridgeAbiIntegerText\valid("18446744073709551615") != 1

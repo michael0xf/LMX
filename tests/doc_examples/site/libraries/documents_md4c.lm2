@@ -4,5 +4,5 @@ ReadHeading:
     @: events
     return: int
     run:
-        document\markup\md4c\MD_SIZE: length 3
+        document\markup\md4c\MD_SIZE: length := 3
         return: document\markup\md4c\md_parse(markdown length parser events)

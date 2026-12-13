@@ -5,10 +5,11 @@ include: "../bindings/extensions/sqlite3.lm2"
 SqliteBoundTotal:
     return: int
     run:
-        []char: databasePath := ":memory:\0"
-        []char: createItemsSql := "CREATE TABLE item(quantity INT, price INT)\0"
-        []char: insertItemSql := "INSERT INTO item VALUES(?1, ?2)\0"
-        []char: selectTotalSql := "SELECT sum(quantity * price) FROM item\0"
+        []char:
+            databasePath := ":memory:\0"
+            createItemsSql := "CREATE TABLE item(quantity INT, price INT)\0"
+            insertItemSql := "INSERT INTO item VALUES(?1, ?2)\0"
+            selectTotalSql := "SELECT sum(quantity * price) FROM item\0"
         @db\sql\sqlite3\sqlite3: connection := 0
         @db\sql\sqlite3\sqlite3_stmt: statement := 0
         Standard\assert(db\sql\open(@databasePath[0], @connection) = SqliteNative\SQLITE_OK())

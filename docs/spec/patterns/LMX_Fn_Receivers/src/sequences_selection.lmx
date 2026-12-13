@@ -3,15 +3,13 @@
 # It is not a second graph, an environment copy, or a user-visible container.
 
 FxSeqIndices:
-    @: source
-    @: indices
+    @: source indices
     return: @
     check:
         throws: copy(@FxThrows\sequence)
         FxSeqInfo\get(source)
         FxSeqInfo\get(indices)
-        int: total := length(source)
-        int: count := length(indices)
+        int: total := length(source), count := length(indices)
         @: checked := FxSeqAllocate\make([]int, count)
         int: i := 0
         while: i < count
@@ -33,7 +31,7 @@ FxSeqSelection:
         throws: copy(@FxThrows\sequence)
         @: info := FxSeqInfo\get(source)
         int: count := length(positions)
-        @: out := FxSeqAllocate\make(info\arrayType count)
+        @: out := FxSeqAllocate\make(info\lmx\arrayType count)
         int: i := 0
         while: i < count
             @: value := FxSeqRead\read(source, positions[i])
@@ -42,8 +40,7 @@ FxSeqSelection:
         return: out
 
 FxSeqSelect:
-    @: source
-    @: indices
+    @: source indices
     return: @
     select:
         throws: copy(@FxThrows\sequence)
@@ -51,13 +48,11 @@ FxSeqSelect:
         return: FxSeqSelection\copySelected(source positions)
 
 FxSeqOmit:
-    @: source
-    @: indices
+    @: source indices
     return: @
     omit:
         throws: copy(@FxThrows\sequence)
-        @: positions := FxSeqIndices\check(source indices)
-        @: info := FxSeqInfo\get(source)
+        @: positions := FxSeqIndices\check(source indices), info := FxSeqInfo\get(source)
         int: count := length(source)
         @: excluded := FxSeqAllocate\make([]int, count)
         int: i := 0
@@ -68,7 +63,7 @@ FxSeqOmit:
         while: i < length(positions)
             excluded[positions[i]] := 1
             i += 1
-        @: out := FxSeqAllocate\make(info\arrayType count)
+        @: out := FxSeqAllocate\make(info\lmx\arrayType count)
         int: used := 0
         i := 0
         while: i < count
@@ -81,8 +76,7 @@ FxSeqOmit:
         return: out
 
 FxSeqReorder:
-    @: source
-    @: permutation
+    @: source permutation
     return: @
     reorder:
         throws: copy(@FxThrows\reorder)
@@ -91,8 +85,9 @@ FxSeqReorder:
         int: count := length(source)
         if: length(permutation) != count
             throw: ReceiverPermutation()
-        @: positions := FxSeqIndices\check(source permutation)
-        @: seen := FxSeqAllocate\make([]int, count)
+        @:
+            positions := FxSeqIndices\check(source permutation)
+            seen := FxSeqAllocate\make([]int, count)
         int: i := 0
         while: i < count
             seen[i] := 0
@@ -107,8 +102,7 @@ FxSeqReorder:
         return: FxSeqSelection\copySelected(source positions)
 
 FxSeqProject:
-    @: source
-    @: indices
+    @: source indices
     return: @
     project:
         throws: copy(@FxThrows\sequence)
@@ -125,27 +119,27 @@ FxSeqList:
         return: FxSeqRecords\make(values)
 
 FxSeqBind:
-    @: items
-    @: next
+    @: items next
     return: @
     bind:
         throws: copy(@FxThrows\traversal)
         @: heldItems := items
         FxSeqInfo\get(heldItems)
         int: count := length(heldItems)
-        @: out := FxSeqAllocate\make([]@, 0)
-        @: info := FxSeqInfo\get(out)
+        @: out := FxSeqAllocate\make([]@, 0), info := FxSeqInfo\get(out)
         if: count = 0
             return: out
         @: heldNext := next
         int: i := 0
         while: i < count
-            @: item := FxSeqRead\read(heldItems i)
-            @: part := FxApply\apply(heldNext, FxOne\make(item))
+            @:
+                item := FxSeqRead\read(heldItems i)
+                part := FxApply\apply(heldNext, FxOne\make(item))
             FxSeqInfo\get(part)
-            int: before := length(out)
-            int: added := length(part)
-            int: after := FxSeqSize\sum(before added info\maxLength)
+            int:
+                before := length(out)
+                added := length(part)
+                after := FxSeqSize\sum(before added info\int\maxLength)
             sys\resize(out after)
             int: j := 0
             while: j < added

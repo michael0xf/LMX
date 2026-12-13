@@ -28,12 +28,12 @@ Example:
     run:
         throws: copy(@half\throws)
         @: result := half()
-        if: result\present = 0
+        if: result\int\present = 0
             return: result
         return: half(\result\value)
 ```
 
-[Полный исходник](examples/lmx/procedural/082_monad.lm3). 191 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/procedural/082_monad.lm3). 197 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -85,7 +85,7 @@ object MonadExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 191 | 14 |
+| LMX — процедурный | 197 | 14 |
 | LMX — функциональный | 183 | 11 |
 | Haskell | <span style="color:#176233"><u>125</u></span> | 5 |
 | Scala | 135 | 5 |

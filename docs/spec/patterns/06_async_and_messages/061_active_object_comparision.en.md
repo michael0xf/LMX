@@ -14,8 +14,7 @@ Cancellation, timeout, and service termination require a lifecycle policy. Endin
 
 ```lmx
 ClientMessage:
-    @: service
-    @: sink
+    @: service sink
     start:
         post:
             ask:
@@ -82,7 +81,7 @@ In LMX, the transport for an ordinary call is already described by post. Go allo
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 143 | 14 |
+| LMX | 141 | 13 |
 | Go | 247 | 11 |
 | Erlang | 194 | 9 |
 

@@ -4,8 +4,9 @@ include: "../bindings/math.lm2"
 HaarReconstruction:
     return: int
     run:
-        [8]double: input := [1, 2, 3, 4, 5, 6, 7, 8]
-        [8]double: output
+        [8]double:
+            input := [1, 2, 3, 4, 5, 6, 7, 8]
+            output
         math\transform\wavelib\wave_object: wave := math\transform\wave_init("haar")
         Standard\assert(wave != 0)
         math\transform\wavelib\wt_object: transform := math\transform\wt_init(wave "dwt" 8 1)

@@ -19,13 +19,13 @@ requests:
     proxy:
         if: value < 0
             return: 0
-        return: real(value)
+        return: real()
     demo:
         @: request := @proxy
-        int: denied := request(-3)
-        int: allowed := request(7)
+        int: total := request(-3)
+        total += request(7)
         request := @real
-        return: denied + allowed + request(-3)
+        return: total + request(-3)
 ```
 
 ## 2. Python
@@ -211,14 +211,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 198 | 332 | 15 | 1.00× |
-| Python | 181 | 259 | 14 | 0.91× |
-| Java | 346 | 493 | 20 | 1.75× |
-| C++ | 209 | 290 | 16 | 1.06× |
-| C# | 274 | 424 | 20 | 1.38× |
-| TypeScript | 256 | 340 | 16 | 1.29× |
-| Go | 217 | 315 | 20 | 1.10× |
-| Rust | 220 | 323 | 18 | 1.11× |
+| LMX | 183 | 317 | 15 | 1.00× |
+| Python | 181 | 259 | 14 | 0.99× |
+| Java | 346 | 493 | 20 | 1.89× |
+| C++ | 209 | 290 | 16 | 1.14× |
+| C# | 274 | 424 | 20 | 1.50× |
+| TypeScript | 256 | 340 | 16 | 1.40× |
+| Go | 217 | 315 | 20 | 1.19× |
+| Rust | 220 | 323 | 18 | 1.20× |
 
 Общая таблица серии доступна в [Excel](LMX_Comparison_10-18.xlsx) и [PDF](LMX_Comparison_10-18.pdf).
 

@@ -1,2 +1,2 @@
-crypto\apr_util\apr_status_t: observed crypto\apr_util\crypto_cleanup(f)
-int: matched observed = expectedStatus
+crypto\apr_util\apr_status_t: observed := crypto\apr_util\crypto_cleanup(f)
+int: matched := observed = expectedStatus

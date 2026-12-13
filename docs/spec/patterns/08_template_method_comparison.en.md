@@ -13,8 +13,7 @@ The call `pipeline\demo()` returns **35**.
 ```lmx
 pipeline:
     int: value
-    @: prepare
-    @: finish
+    @: prepare finish
     return: int
     increment:
         return: value + 1
@@ -272,14 +271,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 243 | 377 | 17 | 1.00× |
-| Python | 305 | 398 | 19 | 1.26× |
-| Java | 543 | 773 | 29 | 2.23× |
-| C++ | 376 | 495 | 26 | 1.55× |
-| C# | 458 | 693 | 29 | 1.88× |
-| TypeScript | 478 | 606 | 26 | 1.97× |
-| Go | 397 | 519 | 28 | 1.63× |
-| Rust | 381 | 510 | 26 | 1.57× |
+| LMX | 247 | 377 | 16 | 1.00× |
+| Python | 305 | 398 | 19 | 1.23× |
+| Java | 543 | 773 | 29 | 2.20× |
+| C++ | 376 | 495 | 26 | 1.52× |
+| C# | 458 | 693 | 29 | 1.85× |
+| TypeScript | 478 | 606 | 26 | 1.94× |
+| Go | 397 | 519 | 28 | 1.61× |
+| Rust | 381 | 510 | 26 | 1.54× |
 
 ## Sources
 

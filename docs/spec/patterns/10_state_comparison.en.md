@@ -4,30 +4,27 @@ In State, the current state determines the next action of an object.
 
 ## How the example works
 
-`current` holds a method reference. `closed` returns 0 and selects `opened`. In turn, `opened` returns 1 and selects `closed`. Three calls produce 0, 1 and 0. The example returns their sum.
+The `state` field of `machine` initially points to `closed`. Each `demo` creates its own machine `m`. The `closed` method selects `opened` and returns 0. The `opened` method selects `closed` and returns 1. Three calls produce 0, 1 and 0.
 
 The call `machine\demo()` returns **1**.
 
 ## 1. LMX
 
 ```lmx
-MachineState:
-    @: current := @machine\closed
-
 machine:
-    @: state
     return: int
     closed:
-        state\@\current := @opened
+        node\lmx\state := @opened
         return: 0
     opened:
-        state\@\current := @closed
+        node\lmx\state := @closed
         return: 1
+    lmx: state := @closed
     demo:
-        @: state := (@: current := @machine\closed)
-        int: result := state\current(state)
-        result += state\current(state)
-        result += state\current(state)
+        @: m := (merge(@machine, ()))
+        int: result := m\lmx\state()
+        result += m\lmx\state()
+        result += m\lmx\state()
         return: result
 ```
 
@@ -240,7 +237,9 @@ pub fn demo() -> i32 {
 
 ## What the example shows
 
-Each method determines the transition out of its state. The caller simply invokes `current`.
+`merge` copies the machine graph and remaps its `parent` links. A write to `node\lmx\state` therefore changes the field that the next `m\lmx\state()` reads. Empty parentheses call the selected method without arguments. After the third call `m` points to `opened` and the `machine` prototype still points to `closed`.
+
+`import` uses the source declarations and `copy` transfers the addresses held in source slots. Both retain the original parent of the method. This example requires an independent instance for each run.
 
 ## Source measurements
 
@@ -248,14 +247,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 264 | 397 | 18 | 1.00× |
-| Python | 250 | 362 | 18 | 0.95× |
-| Java | 326 | 481 | 23 | 1.23× |
-| C++ | 307 | 435 | 22 | 1.16× |
-| C# | 267 | 443 | 27 | 1.01× |
-| TypeScript | 283 | 414 | 21 | 1.07× |
-| Go | 325 | 429 | 24 | 1.23× |
-| Rust | 340 | 481 | 23 | 1.29× |
+| LMX | 222 | 351 | 15 | 1.00× |
+| Python | 250 | 362 | 18 | 1.13× |
+| Java | 326 | 481 | 23 | 1.47× |
+| C++ | 307 | 435 | 22 | 1.38× |
+| C# | 267 | 443 | 27 | 1.20× |
+| TypeScript | 283 | 414 | 21 | 1.27× |
+| Go | 325 | 429 | 24 | 1.46× |
+| Rust | 340 | 481 | 23 | 1.53× |
 
 The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
 

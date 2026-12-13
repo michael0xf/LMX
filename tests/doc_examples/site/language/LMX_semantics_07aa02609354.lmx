@@ -1,0 +1,7 @@
+int:
+    x
+    a := 1
+    b := a
+Struct:
+    first := other
+    second := first

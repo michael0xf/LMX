@@ -1,2 +1,1 @@
-int: observed audio\dsp\liquid_dsp\fft_execute(_p)
-int: matches observed = expected
+int: observed := audio\dsp\liquid_dsp\fft_execute(_p), matches := observed = expected

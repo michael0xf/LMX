@@ -1,0 +1,12 @@
+Coordinate:
+    int:
+        x := 2
+        y := 8
+    return: int
+    score:
+        return: x * 10 + y
+    demo:
+        @: original := (merge(@Coordinate, ())), replica := (merge(original, ()))
+        replica\int\y := 1
+        original\int\x := 9
+        return: original\score() + replica\score()

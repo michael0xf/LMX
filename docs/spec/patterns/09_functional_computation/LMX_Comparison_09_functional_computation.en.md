@@ -6,20 +6,20 @@ Each number counts the non-whitespace characters in one solution. Read across a 
 
 | ID | Scenario | LMX procedural | LMX functional | Haskell | Scala |
 | --- | --- | --- | --- | --- | --- |
-| 082 | [Monad](082_monad_comparision.en.md) | 192 | 183 | <span style="color:#176233"><u>125</u></span> | 135 |
-| 083 | [Trampoline](083_trampoline_comparision.en.md) | <span style="color:#176233"><u>82</u></span> | 357 | 307 | 265 |
-| 084 | [Execute Around](084_execute_around_comparision.en.md) | 748 | 626 | 642 | <span style="color:#176233"><u>521</u></span> |
-| 085 | [Currying](085_currying_comparision.en.md) | 502 | 207 | <span style="color:#176233"><u>131</u></span> | 169 |
-| Total | — | 1524 | 1373 | 1205 | <span style="color:#176233"><u>1090</u></span> |
+| 082 | [Monad](082_monad_comparision.en.md) | 197 | 183 | <span style="color:#176233"><u>125</u></span> | 135 |
+| 083 | [Trampoline](083_trampoline_comparision.en.md) | <span style="color:#176233"><u>84</u></span> | 353 | 307 | 265 |
+| 084 | [Execute Around](084_execute_around_comparision.en.md) | 775 | 655 | 642 | <span style="color:#176233"><u>521</u></span> |
+| 085 | [Currying](085_currying_comparision.en.md) | 505 | 206 | <span style="color:#176233"><u>131</u></span> | 169 |
+| Total | — | 1561 | 1397 | 1205 | <span style="color:#176233"><u>1090</u></span> |
 
 ### Shared library implementations
 
 | ID | Component | LMX — implementation | Haskell | Scala |
 | --- | --- | --- | --- | --- |
-| 091 | [Maybe container and bind implementation](091_maybe_container_and_bind_implementation_comparision.en.md) | 421 | 271 | <span style="color:#176233"><u>265</u></span> |
-| 092 | [Trampoline container and runner implementation](092_trampoline_container_and_runner_implementation_comparision.en.md) | 574 | <span style="color:#176233"><u>198</u></span> | 303 |
-| 098 | [Execute Around implementation](098_execute_around_implementation_comparision.en.md) | 404 | <span style="color:#176233"><u>390</u></span> | 836 |
-| 099 | [General partial-application implementation](099_integer_partial_application_implementation_comparision.en.md) | 500 | 699 | <span style="color:#176233"><u>263</u></span> |
+| 091 | [Maybe container and bind implementation](091_maybe_container_and_bind_implementation_comparision.en.md) | 405 | 271 | <span style="color:#176233"><u>265</u></span> |
+| 092 | [Trampoline container and runner implementation](092_trampoline_container_and_runner_implementation_comparision.en.md) | 575 | <span style="color:#176233"><u>198</u></span> | 303 |
+| 098 | [Execute Around implementation](098_execute_around_implementation_comparision.en.md) | 399 | <span style="color:#176233"><u>390</u></span> | 836 |
+| 099 | [General partial-application implementation](099_integer_partial_application_implementation_comparision.en.md) | 501 | 699 | <span style="color:#176233"><u>263</u></span> |
 
 Haskell provides a natural reference for Maybe/Monad and currying. Scala combines functional techniques with the JVM, an explicit trampoline, and ordinary resource management. These languages were selected for suitable mechanisms, not for a universal brevity ranking.
 

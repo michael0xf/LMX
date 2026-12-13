@@ -148,10 +148,10 @@ def main(argv=None):
         'core': 'LMX_Fn_Receivers/tests/STATIC_REPORT.json',
         'visual_review': f'validation/visual_review_{stamp}.json',
         'operand_depth': f'LMX_Fn_Receivers/tests/operand_depth_source_{stamp}.json',
-        'julia': 'examples/julia_comparison/validation/check_report.json',
-        'haskell': 'examples/haskell_comparision/validation/check_receipt.json',
-        'sbcl': 'examples/SBCL_comparison/validation/workflow_source_checks.json',
-        'perl': 'examples/perl_comparison/validation/final_consistency.json',
+        'julia': '../comparision/julia_comparison/validation/check_report.json',
+        'haskell': '../comparision/haskell_comparision/validation/check_receipt.json',
+        'sbcl': '../comparision/SBCL_comparison/validation/workflow_source_checks.json',
+        'perl': '../comparision/perl_comparison/validation/final_consistency.json',
     }
     values, evidence = {}, {}
     for key, name in inputs.items():
@@ -176,15 +176,15 @@ def main(argv=None):
             evidence['visual_review']['status'] = 'FAIL'
     artifacts = [artifact_evidence(root, f'validation/{prefix}_{stamp}.json', model_hash, expected_files)
                  for prefix in ('pdf_generation', 'workbook_publication')]
-    examples = read(root / 'examples/STATISTICS.json')
+    examples = read(root / '../comparision/STATISTICS.json')
     counts = examples['counts']
     if examples.get('edition') != edition:
         source_errors.append('Examples statistics edition differs from publication model.')
 
     historical_names = [
-        'examples/perl_comparison/validation/client_tests.json',
-        'examples/SBCL_comparison/validation/common_lisp.json',
-        'examples/SBCL_comparison/validation/implementation_execution.json',
+        '../comparision/perl_comparison/validation/client_tests.json',
+        '../comparision/SBCL_comparison/validation/common_lisp.json',
+        '../comparision/SBCL_comparison/validation/implementation_execution.json',
         '10_algorithms/tests/validation.json',
         '11_state_and_simulation_patterns/tests/validation_results.json',
     ]

@@ -7,20 +7,20 @@ FxKernelSignatureAPI :: (@: subject; return: @)
 
 FxKernelNormalizeTypeAPI :: (@: token; return: @)
 
-FxKernelSignatureDataAPI :: (@: inputs; @: result; @: labels; return: @)
+FxKernelSignatureDataAPI :: (@: inputs result labels; return: @)
 
-FxKernelCallableAPI :: (@: contract; @: labels; @: bodyGraph; @: state; @: failures; @: policy; return: @)
+FxKernelCallableAPI :: (@: contract labels bodyGraph state failures policy; return: @)
 
-FxKernelAttemptAPI :: (@: operation; @: args; @: failures; return: @)
+FxKernelAttemptAPI :: (@: operation args failures; return: @)
 
 FxKernelRaiseAPI :: ([]char: name; @: payload)
 
 FxKernelFieldNamesAPI :: (@: source; return: @)
 
-FxKernelRenameFieldsAPI :: (@: target; @: indices; @: labels)
+FxKernelRenameFieldsAPI :: (@: target indices labels)
 
 # AR01 observes the existing interface checker; it does not change satisfies.
-FxKernelAcceptsRequirementAPI :: (@: candidate; @: requirement; @: consumer := 0; return: int)
+FxKernelAcceptsRequirementAPI :: (@: candidate requirement consumer := 0; return: int)
 
 # A proven compatible/incompatible interface yields 1/0. Unresolved required
 # paths yield FxKernelFailure(), malformed requirements yield FxTypeToken().
@@ -39,17 +39,17 @@ FxKernelAcceptsRequirementAPI :: (@: candidate; @: requirement; @: consumer := 0
 # A returned CODE reference alone does not retain an exited invocation.
 FxKernelCurrentCallAPI :: (@: owner; return: @)
 
-FxKernelFrameSlotAPI :: (@: frame; int: index; int: demand; return: @)
+FxKernelFrameSlotAPI :: (@: frame; int: index demand; return: @)
 
-FxKernelPrepareAPI :: (@: operation; @: entries; return: @)
+FxKernelPrepareAPI :: (@: operation entries; return: @)
 
-FxKernelEnterAPI :: (@: frame; @: failures; return: @)
+FxKernelEnterAPI :: (@: frame failures; return: @)
 
 FxKernelReleaseCallAPI :: (@: frame)
 
 # PD01 prepares a depth-dependent VALUE operand context; it does not execute
 # the leaf or lift arguments. Required provider; production implementation NOT_RUN.
-FxKernelOperandDepthContextAPI :: (@: frame; @: arguments; return: @)
+FxKernelOperandDepthContextAPI :: (@: frame arguments; return: @)
 
 # signature -> {inputTypes,resultType,hasResult,names,throws,declarations}.
 # declarations are references to the selected candidate's real source forms;
@@ -132,12 +132,12 @@ FxKernelArrayInfoAPI :: (@: source; return: @)
 
 FxKernelArrayReadAPI :: (@: source; int: index; return: @)
 
-FxKernelArrayAdmitAPI :: (@: target; @: value; return: @)
+FxKernelArrayAdmitAPI :: (@: target value; return: @)
 
 FxKernelArrayWriteAPI :: (@: target; int: index; @: value)
 
-# arrayInfo -> arrayType/elementType as canonical TypeRef references, plus
-# elementBits/dense/maxLength as int metadata. arrayType is the normalized
+# arrayInfo groups arrayType and elementType under lmx:, and elementBits,
+# dense and maxLength under int:. arrayType is the normalized
 # unconstrained LINEAR result requirement built from the full element TypeRef;
 # it is not the source's actual TYPE, rank or axis constraints. Query those from
 # the shared descriptor through types/array_descriptors/README.ru.md instead.

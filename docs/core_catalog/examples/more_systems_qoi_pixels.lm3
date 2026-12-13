@@ -6,8 +6,7 @@ MoreSystemsQoiPixels:
     return: int
     run:
         []uchar: pixels := [255 0 0 255 0 255 0 128 0 0 255 0]
-        image\qoi\qoi_desc: format
-        image\qoi\qoi_desc: restored
+        image\qoi\qoi_desc: format restored
         format\width := 3
         format\height := 1
         format\channels := 4

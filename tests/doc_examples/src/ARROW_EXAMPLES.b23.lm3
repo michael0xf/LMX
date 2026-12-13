@@ -1,0 +1,3 @@
+Binary :: (int: a b; return: int)
+AlsoBinary :: (int: first := 7, second := makeDefault(); return: int)
+WithHelper :: (int: item := makeDefault(); Helper: int: extra := 3; return: int)

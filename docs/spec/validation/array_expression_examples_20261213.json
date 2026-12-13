@@ -44,7 +44,7 @@
           ]
         }
       ],
-      "sha256": "1bcfcd4b8abcecd282f9b7629e7456683f3acd5b9eceedf265c6c5d7de80c15a",
+      "sha256": "05c876b1d2bc698f0253e127eca7b296a5468964c051bfe648567db28e016749",
       "markdown": "spec/examples/array_expressions/README.md",
       "block": 1,
       "line": 25,
@@ -85,10 +85,10 @@
           ]
         }
       ],
-      "sha256": "a192de185563058bfa41e606b61931564ff3d1ea08a7dde35fd24ba6731a34e8",
+      "sha256": "93dd97403e2f31421ee64a6086eaabcc56fd7c2ff53fe91b634082ec69202f8a",
       "markdown": "spec/examples/array_expressions/README.md",
       "block": 2,
-      "line": 71,
+      "line": 66,
       "source_markdown_sync": "PASS",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
@@ -110,10 +110,10 @@
           ]
         }
       ],
-      "sha256": "2d91a555d4974346e4c50f642ea24e131d303f3a453257704bb77b903fc107d4",
+      "sha256": "77d26943b2dbac8359121dbf32ce03ec33b4871eaff634a07a29d72f78068f70",
       "markdown": "spec/examples/array_expressions/README.md",
       "block": 3,
-      "line": 107,
+      "line": 100,
       "source_markdown_sync": "PASS",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
@@ -182,10 +182,10 @@
           }
         }
       ],
-      "sha256": "99bed8221d309b60ea921aed9e3f640ed3beb6a7d89838c5f128793b0d1685f7",
+      "sha256": "821ae3485be1ca6d011f21acdda9f79b2577bef7b703f5267b70082f3bf6e460",
       "markdown": "spec/examples/array_expressions/README.md",
       "block": 4,
-      "line": 132,
+      "line": 126,
       "source_markdown_sync": "PASS",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
@@ -219,10 +219,10 @@
           }
         }
       ],
-      "sha256": "35107a84cecd3bea650faf38199c4e0b443de15604afb562c610a9a073dcd48e",
+      "sha256": "4806b7e2bd36a5f1d901d153ca6fa9c9ce43331b7a170fda979213f31301bb48",
       "markdown": "spec/examples/array_expressions/README.md",
       "block": 5,
-      "line": 159,
+      "line": 151,
       "source_markdown_sync": "PASS",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
@@ -243,10 +243,10 @@
           }
         }
       ],
-      "sha256": "cfff0dde3133f3f605a6d70ab288e6b336261b03b70672dcd5f9f7ee74056bfe",
+      "sha256": "7966f751d4ef6099a350e5e7c8dfa052efb1b322427a757d1793e33e5adc03e4",
       "markdown": "spec/examples/array_expressions/README.md",
       "block": 6,
-      "line": 186,
+      "line": 178,
       "source_markdown_sync": "PASS",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
@@ -408,7 +408,7 @@
       "sha256": "2e28cdd401965a3eac4f968a574b228f21eb4bab3b50d526fafe0dd52b1c3587",
       "markdown": "spec/examples/array_expressions/README.md",
       "block": 7,
-      "line": 210,
+      "line": 203,
       "source_markdown_sync": "PASS",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
@@ -419,7 +419,7 @@
       "source": "spec/examples/array_expressions/matrix_bridge_models.lm3",
       "title": "Как читать массив в обратном порядке",
       "negative": false,
-      "note": "Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. Типы входят в пути графа. В `Tensor` два вхождения `@`, поэтому `view\\[0]@\\array` получает адрес массива `@values`, а `view\\[1]@\\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.",
+      "note": "Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. Типы входят в пути графа. В `Tensor` оба поля лежат под одной головой `@`. Поле `view\\@\\array` получает адрес массива `@values`, а `view\\@\\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.",
       "entries": [
         {
           "call": "ReverseMatrixView\\make(reverseAxisAccess := @ProvidedReverseAxis)",
@@ -520,10 +520,10 @@
           }
         }
       ],
-      "sha256": "c68b2a19db83c3d340a05e6a7944f2dc124261a216e9515f76fa2c63686cc505",
+      "sha256": "0d889535c4aac360467e75d18df2fb674103680c71ddd52a512b5a486373949e",
       "markdown": "spec/examples/array_expressions/README.md",
       "block": 8,
-      "line": 258,
+      "line": 251,
       "source_markdown_sync": "PASS",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",

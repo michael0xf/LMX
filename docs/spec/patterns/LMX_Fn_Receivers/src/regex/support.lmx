@@ -14,20 +14,24 @@ RxPreparedText:
     @TextView: view := 0
     int: profile := 0
     @[]char: source := 0
-    []int: units := []
-    []int: byteOffsets := []
+    []int:
+        units := []
+        byteOffsets := []
 
 Span:
     @: source := 0
-    int: begin := 0
-    int: end := 0
+    int:
+        begin := 0
+        end := 0
     @RxPreparedSource: prepared := 0
 
 Match:
-    @: source := 0
-    int: begin := 0
-    int: end := 0
-    @: captures := 0
+    @:
+        source := 0
+        captures := 0
+    int:
+        begin := 0
+        end := 0
     @RxPreparedSource: prepared := 0
 
 Pattern :: (@RxPreparedSource: source; int: position; @: captures; return: @)
@@ -66,7 +70,7 @@ RxCandidateMake:
     @: captures
     return: @
     make:
-        @: out := (int: position := 0; @: captures := 0)
+        @: out := (merge(@RxCandidate, ()))
         out\int\position := position
         out\@\captures := captures
         return: out
@@ -76,17 +80,17 @@ RxCandidateMake:
 RxCaptureEntry:
     @: previous := 0
     []char: name := ""
-    int: begin := 0
-    int: end := 0
+    int:
+        begin := 0
+        end := 0
 
 RxCaptureAdd:
     @: previous
     []char: name
-    int: begin
-    int: end
+    int: begin end
     return: @
     add:
-        @: out := (@: previous := 0; []char: name := ""; int: begin := 0; int: end := 0)
+        @: out := (merge(@RxCaptureEntry, ()))
         out\@\previous := previous
         sys\resize(out\[]char\name, length(name))
         out\[]char\name := name
@@ -101,9 +105,9 @@ RxCaptureLatest:
     find:
         @: cursor := captures
         while: cursor != 0
-            if: FxEqualFields\equalFields(cursor\name name) != 0
+            if: FxEqualFields\equalFields(cursor\[]char\name name) != 0
                 return: FxSome\some(value := cursor)
-            cursor := cursor\previous
+            cursor := cursor\@\previous
         return: FxNone\none()
 
 # merge constructs an independent ordinary graph with its common copy map.
@@ -115,51 +119,45 @@ RxCaptureLatest:
 # CODE-local places or its completed call frame. The ordinary active-DATA reuse
 # rule governs Call formals; separate CODE entries have separate local places.
 RxPatternOwner:
-    @: engine := 0
-    @: config := 0
+    @: engine := 0, config := 0
     Call:
         @RxPreparedSource: source
         int: position
         @: captures
         return: @
         open:
-            @: owner := parent()
-            @: engine := owner\engine
-            return: engine(config := owner\config, source := source, position := position, captures := captures)
+            @: owner := parent(), engine := owner\@\engine
+            return: engine(config := owner\@\config, source := source, position := position, captures := captures)
 
 RxPatternFactory:
-    @: engine
-    @: config
+    @: engine config
     return: @
     make:
         @: owner := (merge(@RxPatternOwner, ()))
         owner := parent(parent(@owner\Call\open))
-        owner\engine := engine
-        owner\config := config
+        owner\@\engine := engine
+        owner\@\config := config
         return: @owner\Call\open
 
 # Cursor state is owned by a freshly constructed object. Calling its nullary next
 # advances this cursor only. It yields Maybe<Candidate> internally, so a genuine
 # empty match is Some with equal positions and exhaustion alone is None.
 RxCursorOwner:
-    @: engine := 0
-    @: state := 0
+    @: engine := 0, state := 0
     Next:
         return: @
         next:
-            @: owner := parent()
-            @: engine := owner\engine
-            return: engine(state := owner\state)
+            @: owner := parent(), engine := owner\@\engine
+            return: engine(state := owner\@\state)
 
 RxCursorFactory:
-    @: engine
-    @: state
+    @: engine state
     return: @
     make:
         @: owner := (merge(@RxCursorOwner, ()))
         owner := parent(parent(@owner\Next\next))
-        owner\engine := engine
-        owner\state := state
+        owner\@\engine := engine
+        owner\@\state := state
         return: @owner\Next\next
 
 RxIsPattern:
@@ -195,11 +193,10 @@ RxOpen:
 
 RxSpanMake:
     @RxPreparedSource: source
-    int: begin
-    int: end
+    int: begin end
     return: @
     make:
-        @: out := (@: source := 0; int: begin := 0; int: end := 0; @RxPreparedSource: prepared := 0)
+        @: out := (merge(@Span, ()))
         out\@\source := source\@\view
         out\@RxPreparedSource\prepared := source
         out\int\begin := begin
@@ -212,10 +209,10 @@ RxMatchMake:
     @: candidate
     return: @
     make:
-        @: out := (@: source := 0; int: begin := 0; int: end := 0; @: captures := 0; @RxPreparedSource: prepared := 0)
+        @: out := (merge(@Match, ()))
         out\@\source := source\@\view
         out\@RxPreparedSource\prepared := source
         out\int\begin := begin
-        out\int\end := candidate\position
-        out\@\captures := candidate\captures
+        out\int\end := candidate\int\position
+        out\@\captures := candidate\@\captures
         return: out

@@ -142,8 +142,7 @@ tensor:
         mixed_ref_mt_tensor_float_float_int:
             input_x_scale_y_scale_mode:
                 @mt_tensor: input
-                float: x_scale
-                float: y_scale
+                float: x_scale y_scale
                 int: mode
                 return: @mt_tensor
                 # Arguments:
@@ -200,9 +199,7 @@ tensor:
             t_size_alpha_beta_k:
                 @mt_tensor: t
                 int: size
-                float: alpha
-                float: beta
-                float: k
+                float: alpha beta k
                 return: @mt_tensor
                 # Arguments:
                 #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
@@ -223,8 +220,7 @@ tensor:
         mixed_ref_mt_tensor_int_int:
             input_axis_keep_dims:
                 @mt_tensor: input
-                int: axis
-                int: keep_dims
+                int: axis keep_dims
                 return: @mt_tensor
                 # Arguments:
                 #   input (mt_tensor *): Tensor object describing stored values and their dimensions.
@@ -281,8 +277,7 @@ tensor:
             ---
             t_target_height_target_width:
                 @mt_tensor: t
-                int: target_height
-                int: target_width
+                int: target_height target_width
                 return: @mt_tensor
                 # Arguments:
                 #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
@@ -300,8 +295,7 @@ tensor:
             ---
             x_out_h_out_w:
                 @mt_tensor: x
-                int: out_h
-                int: out_w
+                int: out_h out_w
                 return: @mt_tensor
                 # Arguments:
                 #   x (mt_tensor *): Tensor object describing stored values and their dimensions.
@@ -321,8 +315,7 @@ tensor:
         mixed_ref_mt_tensor_int_int_ref_int:
             x_kernel_size_stride_pad:
                 @mt_tensor: x
-                int: kernel_size
-                int: stride
+                int: kernel_size stride
                 @int: pad
                 return: @mt_tensor
                 # Arguments:
@@ -342,8 +335,7 @@ tensor:
             ---
             x_kernel_size_stride_pads:
                 @mt_tensor: x
-                int: kernel_size
-                int: stride
+                int: kernel_size stride
                 @int: pads
                 return: @mt_tensor
                 # Arguments:
@@ -413,8 +405,7 @@ tensor:
         mixed_ref_mt_tensor_ref_float_ref_float:
             t_mu_std_to_void:
                 @mt_tensor: t
-                @float: mu
-                @float: std
+                @float: mu std
                 # Arguments:
                 #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
                 #   mu (float *): Three per-channel RGB means subtracted from image values.
@@ -489,10 +480,7 @@ tensor:
         mixed_ref_mt_tensor_ref_int_ref_int_ref_int_ref_int_int:
             t_starts_ends_axes_steps_num_axes:
                 @mt_tensor: t
-                @int: starts
-                @int: ends
-                @int: axes
-                @int: steps
+                @int: starts ends axes steps
                 int: num_axes
                 return: @mt_tensor
                 # Arguments:
@@ -514,9 +502,7 @@ tensor:
         ---
         mixed_ref_mt_tensor_ref_mt_tensor_ref_mt_tensor_float:
             t_scale_b_epsilon:
-                @mt_tensor: t
-                @mt_tensor: scale
-                @mt_tensor: b
+                @mt_tensor: t scale b
                 float: epsilon
                 return: @mt_tensor
                 # Arguments:
@@ -536,12 +522,9 @@ tensor:
         ---
         mixed_ref_mt_tensor_ref_mt_tensor_ref_mt_tensor_int_ref_int_ref_int_int:
             x_w_b_stride_pads_dilations_group:
-                @mt_tensor: x
-                @mt_tensor: w
-                @mt_tensor: b
+                @mt_tensor: x w b
                 int: stride
-                @int: pads
-                @int: dilations
+                @int: pads dilations
                 int: group
                 return: @mt_tensor
                 # Arguments:
@@ -565,8 +548,7 @@ tensor:
         mixed_ref_ref_mt_tensor_int_int:
             inputs_num_inputs_axis_to_ref_mt_tensor:
                 @@mt_tensor: inputs
-                int: num_inputs
-                int: axis
+                int: num_inputs axis
                 return: @mt_tensor
                 # Arguments:
                 #   inputs (mt_tensor * *): Tensor object describing stored values and their dimensions.
@@ -583,25 +565,29 @@ tensor:
                     return: c.mt_concat(inputs num_inputs axis)
         ---
         mt_layer:
-            []char: lmxType "mt_layer"
-            []char: cType "mt_layer"
-            []char: cRole "any"
-            []char: header "mint.h"
-            []char: binding "native_alias"
-            []char: component "tensors:mint"
-            []char: target "LMX::mint"
-            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "mt_layer"
+                cType := "mt_layer"
+                cRole := "any"
+                header := "mint.h"
+                binding := "native_alias"
+                component := "tensors:mint"
+                target := "LMX::mint"
+                source := "third_party/lmx_c99_compact/vendor/mint/mint.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mt_layer_kind:
-            []char: lmxType "mt_layer_kind"
-            []char: cType "mt_layer_kind"
-            []char: cRole "any"
-            []char: header "mint.h"
-            []char: binding "native_alias"
-            []char: component "tensors:mint"
-            []char: target "LMX::mint"
-            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "mt_layer_kind"
+                cType := "mt_layer_kind"
+                cRole := "any"
+                header := "mint.h"
+                binding := "native_alias"
+                component := "tensors:mint"
+                target := "LMX::mint"
+                source := "third_party/lmx_c99_compact/vendor/mint/mint.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mt_layer_kind_arguments:
             kind_to_const_char_ptr:
                 mt_layer_kind: kind
@@ -613,55 +599,65 @@ tensor:
                     return: c.mt_layer_kind_to_string(kind)
         ---
         mt_model:
-            []char: lmxType "mt_model"
-            []char: cType "mt_model"
-            []char: cRole "any"
-            []char: header "mint.h"
-            []char: binding "native_alias"
-            []char: component "tensors:mint"
-            []char: target "LMX::mint"
-            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "mt_model"
+                cType := "mt_model"
+                cRole := "any"
+                header := "mint.h"
+                binding := "native_alias"
+                component := "tensors:mint"
+                target := "LMX::mint"
+                source := "third_party/lmx_c99_compact/vendor/mint/mint.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mt_model_run_callbak_callback:
-            []char: lmxType "mt_model_run_callbak_callback"
-            []char: cType "void ( * ) ( int layer_index , int layer_count , void * data )"
-            []char: cRole "parameter"
-            []char: header "mint.h"
-            []char: binding "native_alias"
-            []char: component "tensors:mint"
-            []char: target "LMX::mint"
-            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "mt_model_run_callbak_callback"
+                cType := "void ( * ) ( int layer_index , int layer_count , void * data )"
+                cRole := "parameter"
+                header := "mint.h"
+                binding := "native_alias"
+                component := "tensors:mint"
+                target := "LMX::mint"
+                source := "third_party/lmx_c99_compact/vendor/mint/mint.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mt_pad_mode:
-            []char: lmxType "mt_pad_mode"
-            []char: cType "mt_pad_mode"
-            []char: cRole "any"
-            []char: header "mint.h"
-            []char: binding "native_alias"
-            []char: component "tensors:mint"
-            []char: target "LMX::mint"
-            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "mt_pad_mode"
+                cType := "mt_pad_mode"
+                cRole := "any"
+                header := "mint.h"
+                binding := "native_alias"
+                component := "tensors:mint"
+                target := "LMX::mint"
+                source := "third_party/lmx_c99_compact/vendor/mint/mint.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mt_reduce_func:
-            []char: lmxType "mt_reduce_func"
-            []char: cType "mt_reduce_func"
-            []char: cRole "any"
-            []char: header "mint.h"
-            []char: binding "native_alias"
-            []char: component "tensors:mint"
-            []char: target "LMX::mint"
-            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "mt_reduce_func"
+                cType := "mt_reduce_func"
+                cRole := "any"
+                header := "mint.h"
+                binding := "native_alias"
+                component := "tensors:mint"
+                target := "LMX::mint"
+                source := "third_party/lmx_c99_compact/vendor/mint/mint.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mt_tensor:
-            []char: lmxType "mt_tensor"
-            []char: cType "mt_tensor"
-            []char: cRole "any"
-            []char: header "mint.h"
-            []char: binding "native_alias"
-            []char: component "tensors:mint"
-            []char: target "LMX::mint"
-            []char: source "third_party/lmx_c99_compact/vendor/mint/mint.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "mt_tensor"
+                cType := "mt_tensor"
+                cRole := "any"
+                header := "mint.h"
+                binding := "native_alias"
+                component := "tensors:mint"
+                target := "LMX::mint"
+                source := "third_party/lmx_c99_compact/vendor/mint/mint.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ref_char:
             filename_to_ref_mt_tensor:
                 @char: filename
@@ -715,8 +711,7 @@ tensor:
                     return: c.mt_exp(a)
             ---
             ab:
-                @mt_tensor: a
-                @mt_tensor: b
+                @mt_tensor: a b
                 return: @mt_tensor
                 # Arguments:
                 #   a (mt_tensor *): Tensor object describing stored values and their dimensions.
@@ -894,9 +889,7 @@ tensor:
                     return: c.mt_global_avg_pool_2d(x)
             ---
             xwb:
-                @mt_tensor: x
-                @mt_tensor: w
-                @mt_tensor: b
+                @mt_tensor: x w b
                 return: @mt_tensor
                 # Arguments:
                 #   x (mt_tensor *): Tensor object describing stored values and their dimensions.
@@ -970,8 +963,9 @@ tensor:
         @mint_ref_mt_tensor_ab: mt_matmul := tensor\mint\ref_mt_tensor\ab\mt_matmul
         @mint_mixed_ref_mt_tensor_int_int_input_axis_keep_dims: mt_max := tensor\mint\mixed_ref_mt_tensor_int_int\input_axis_keep_dims\mt_max
         @mint_mixed_ref_mt_tensor_int_int_ref_int_x_kernel_size_stride_pads: mt_maxpool_2d := tensor\mint\mixed_ref_mt_tensor_int_int_ref_int\x_kernel_size_stride_pads\mt_maxpool_2d
-        @mint_mixed_ref_mt_tensor_int_int_input_axis_keep_dims: mt_mean := tensor\mint\mixed_ref_mt_tensor_int_int\input_axis_keep_dims\mt_mean
-        @mint_mixed_ref_mt_tensor_int_int_input_axis_keep_dims: mt_min := tensor\mint\mixed_ref_mt_tensor_int_int\input_axis_keep_dims\mt_min
+        @mint_mixed_ref_mt_tensor_int_int_input_axis_keep_dims:
+            mt_mean := tensor\mint\mixed_ref_mt_tensor_int_int\input_axis_keep_dims\mt_mean
+            mt_min := tensor\mint\mixed_ref_mt_tensor_int_int\input_axis_keep_dims\mt_min
         @mint_ref_mt_model_model_to_void: mt_model_free := tensor\mint\ref_mt_model\model_to_void\mt_model_free
         @mint_mixed_ref_mt_model_const_char_ptr_model_name_to_ref_mt_tensor: mt_model_get_output := tensor\mint\mixed_ref_mt_model_const_char_ptr\model_name_to_ref_mt_tensor\mt_model_get_output
         @mint_const_char_ptr_filename_to_ref_mt_model: mt_model_load := tensor\mint\const_char_ptr\filename_to_ref_mt_model\mt_model_load
@@ -979,8 +973,9 @@ tensor:
         @mint_mixed_ref_mt_model_const_char_ptr_ref_mt_tensor_model_name_t_to_void: mt_model_set_input := tensor\mint\mixed_ref_mt_model_const_char_ptr_ref_mt_tensor\model_name_t_to_void\mt_model_set_input
         @mint_ref_mt_tensor_ab: mt_mul := tensor\mint\ref_mt_tensor\ab\mt_mul
         @mint_mixed_ref_mt_tensor_int_mt_reduce_func_float_int_t_axis_reduce_8f64a5e4f8c7: mt_reduce := tensor\mint\mixed_ref_mt_tensor_int_mt_reduce_func_float_int\t_axis_reduce_op_init_val_keep_dims\mt_reduce
-        @mint_ref_mt_tensor_t_to_void: mt_relu_inplace := tensor\mint\ref_mt_tensor\t_to_void\mt_relu_inplace
-        @mint_ref_mt_tensor_t_to_void: mt_sigmoid_inplace := tensor\mint\ref_mt_tensor\t_to_void\mt_sigmoid_inplace
+        @mint_ref_mt_tensor_t_to_void:
+            mt_relu_inplace := tensor\mint\ref_mt_tensor\t_to_void\mt_relu_inplace
+            mt_sigmoid_inplace := tensor\mint\ref_mt_tensor\t_to_void\mt_sigmoid_inplace
         @mint_mixed_ref_mt_tensor_int_input_axis: mt_softmax := tensor\mint\mixed_ref_mt_tensor_int\input_axis\mt_softmax
         @mint_ref_mt_tensor_ab: mt_sub := tensor\mint\ref_mt_tensor\ab\mt_sub
         @mint_mixed_ref_mt_tensor_int_int_input_axis_keep_dims: mt_sum := tensor\mint\mixed_ref_mt_tensor_int_int\input_axis_keep_dims\mt_sum
@@ -990,8 +985,9 @@ tensor:
         @mint_mixed_ref_int_int_ref_float_shape_ndim_values_to_ref_mt_tensor: mt_tensor_alloc_values := tensor\mint\mixed_ref_int_int_ref_float\shape_ndim_values_to_ref_mt_tensor\mt_tensor_alloc_values
         @mint_ref_mt_tensor_t: mt_tensor_clone := tensor\mint\ref_mt_tensor\t\mt_tensor_clone
         @mint_ref_mt_tensor_t_to_int: mt_tensor_count_element := tensor\mint\ref_mt_tensor\t_to_int\mt_tensor_count_element
-        @mint_ref_mt_tensor_t_to_void: mt_tensor_debug_info := tensor\mint\ref_mt_tensor\t_to_void\mt_tensor_debug_info
-        @mint_ref_mt_tensor_t_to_void: mt_tensor_free := tensor\mint\ref_mt_tensor\t_to_void\mt_tensor_free
+        @mint_ref_mt_tensor_t_to_void:
+            mt_tensor_debug_info := tensor\mint\ref_mt_tensor\t_to_void\mt_tensor_debug_info
+            mt_tensor_free := tensor\mint\ref_mt_tensor\t_to_void\mt_tensor_free
         @mint_ref_char_filename_to_ref_mt_tensor: mt_tensor_load_image := tensor\mint\ref_char\filename_to_ref_mt_tensor\mt_tensor_load_image
         @mint_mixed_ref_mt_tensor_ref_int_mt_pad_mode_t_pads_mode: mt_tensor_pad := tensor\mint\mixed_ref_mt_tensor_ref_int_mt_pad_mode\t_pads_mode\mt_tensor_pad
         @mint_mixed_ref_mt_tensor_ref_int_t_dims: mt_tensor_permute_dims := tensor\mint\mixed_ref_mt_tensor_ref_int\t_dims\mt_tensor_permute_dims
@@ -1004,35 +1000,35 @@ tensor:
         @mint_mixed_ref_mt_tensor_float_float_int_input_x_scale_y_scale_mode: mt_upsample := tensor\mint\mixed_ref_mt_tensor_float_float_int\input_x_scale_y_scale_mode\mt_upsample
     utensil:
         ew_binary_fn_callback:
-            []char: lmxType "ew_binary_fn_callback"
-            []char: cType "void ( * ) ( float * , const float * , const float * , int )"
-            []char: cRole "parameter"
-            []char: header "utensil.h"
-            []char: binding "native_alias"
-            []char: component "tensors:utensil"
-            []char: target "LMX::utensil"
-            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ew_binary_fn_callback"
+                cType := "void ( * ) ( float * , const float * , const float * , int )"
+                cRole := "parameter"
+                header := "utensil.h"
+                binding := "native_alias"
+                component := "tensors:utensil"
+                target := "LMX::utensil"
+                source := "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ew_unary_fn_callback:
-            []char: lmxType "ew_unary_fn_callback"
-            []char: cType "void ( * ) ( float * , const float * , int )"
-            []char: cRole "parameter"
-            []char: header "utensil.h"
-            []char: binding "native_alias"
-            []char: component "tensors:utensil"
-            []char: target "LMX::utensil"
-            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ew_unary_fn_callback"
+                cType := "void ( * ) ( float * , const float * , int )"
+                cRole := "parameter"
+                header := "utensil.h"
+                binding := "native_alias"
+                component := "tensors:utensil"
+                target := "LMX::utensil"
+                source := "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         mixed_const_float_ptr_const_float_ptr_ref_float_int_int_int_native_bool_native_bool:
             a_b_c_m_n_k_ta_tb_to_void:
-                const: @float: a
-                const: @float: b
+                const: @float: a b
                 @float: c
-                int: m
-                int: n
-                int: k
-                native_bool: ta
-                native_bool: tb
+                int: m n k
+                native_bool: ta tb
                 # Arguments:
                 #   a (const float *): Left matrix operand of C = op(A) × op(B).
                 #   b (const float *): Right matrix operand of C = op(A) × op(B).
@@ -1106,12 +1102,7 @@ tensor:
         ---
         mixed_int_int_int_int_int_int_native_bool_ut_dev:
             in_c_out_c_kh_kw_stride_pad_bias_dev_to_ut_conv2d:
-                int: in_c
-                int: out_c
-                int: kh
-                int: kw
-                int: stride
-                int: pad
+                int: in_c out_c kh kw stride pad
                 native_bool: bias
                 ut_dev: dev
                 return: ut_conv2d
@@ -1134,11 +1125,7 @@ tensor:
         ---
         mixed_int_int_int_int_int_native_bool_ut_dev:
             c_kh_kw_stride_pad_bias_dev_to_ut_dwconv2d:
-                int: c
-                int: kh
-                int: kw
-                int: stride
-                int: pad
+                int: c kh kw stride pad
                 native_bool: bias
                 ut_dev: dev
                 return: ut_dwconv2d
@@ -1159,11 +1146,7 @@ tensor:
                     return: c.ut_dwconv2d_alloc(c kh kw stride pad bias dev)
             ---
             in_c_out_c_kw_stride_pad_bias_dev_to_ut_conv1d:
-                int: in_c
-                int: out_c
-                int: kw
-                int: stride
-                int: pad
+                int: in_c out_c kw stride pad
                 native_bool: bias
                 ut_dev: dev
                 return: ut_conv1d
@@ -1185,8 +1168,7 @@ tensor:
         ---
         mixed_int_int_native_bool_ut_dev:
             in_out_bias_dev_to_ut_linear:
-                int: in
-                int: out
+                int: in out
                 native_bool: bias
                 ut_dev: dev
                 return: ut_linear
@@ -1205,8 +1187,7 @@ tensor:
         ---
         mixed_int_int_ut_dev:
             in_hidden_dev_to_ut_lstm:
-                int: in
-                int: hidden
+                int: in hidden
                 ut_dev: dev
                 return: ut_lstm
                 # Arguments:
@@ -1229,8 +1210,7 @@ tensor:
             ndim_dim_mean_stddev_dev_to_ref_ut_tensor:
                 int: ndim
                 @int: dim
-                float: mean
-                float: stddev
+                float: mean stddev
                 ut_dev: dev
                 return: @ut_tensor
                 # Arguments:
@@ -1281,8 +1261,7 @@ tensor:
         mixed_ref_float_const_float_ptr_const_float_ptr_int:
             out_a_b_n_to_void:
                 @float: out
-                const: @float: a
-                const: @float: b
+                const: @float: a b
                 int: n
                 # Arguments:
                 #   out (float *): Storage for the result produced by the operation.
@@ -1431,8 +1410,7 @@ tensor:
             params_n_lr_mom_to_ut_sgd:
                 @@ut_tensor: params
                 int: n
-                float: lr
-                float: mom
+                float: lr mom
                 return: ut_sgd
                 # Arguments:
                 #   params (ut_tensor * *): Tensor object describing an array of values and its dimensions.
@@ -1451,11 +1429,7 @@ tensor:
             params_n_lr_beta1_beta2_eps_wd_to_ut_adam:
                 @@ut_tensor: params
                 int: n
-                float: lr
-                float: beta1
-                float: beta2
-                float: eps
-                float: wd
+                float: lr beta1 beta2 eps wd
                 return: ut_adam
                 # Arguments:
                 #   params (ut_tensor * *): Tensor object describing an array of values and its dimensions.
@@ -1493,9 +1467,7 @@ tensor:
             l_cache_grad_out_dW_db_to_ref_ut_tensor:
                 @ut_batchnorm2d: l
                 @ut_batchnorm2d_cache: cache
-                @ut_tensor: grad_out
-                @ut_tensor: dW
-                @ut_tensor: db
+                @ut_tensor: grad_out dW db
                 return: @ut_tensor
                 # Arguments:
                 #   l (ut_batchnorm2d *): Channel normalization parameters with gain, bias, running mean/variance, epsilon, and
@@ -1542,9 +1514,7 @@ tensor:
             l_cache_grad_out_dW_db_to_ref_ut_tensor:
                 @ut_conv1d: l
                 @ut_conv1d_cache: cache
-                @ut_tensor: grad_out
-                @ut_tensor: dW
-                @ut_tensor: db
+                @ut_tensor: grad_out dW db
                 return: @ut_tensor
                 # Arguments:
                 #   l (ut_conv1d *): One-dimensional convolution layer with kernel weights, bias, channel counts, stride, and
@@ -1584,9 +1554,7 @@ tensor:
             l_cache_grad_out_dW_db_to_ref_ut_tensor:
                 @ut_conv2d: l
                 @ut_conv2d_cache: cache
-                @ut_tensor: grad_out
-                @ut_tensor: dW
-                @ut_tensor: db
+                @ut_tensor: grad_out dW db
                 return: @ut_tensor
                 # Arguments:
                 #   l (ut_conv2d *): Two-dimensional convolution layer with kernel weights, bias, spatial sizes, stride, and
@@ -1626,9 +1594,7 @@ tensor:
             l_cache_grad_out_dW_db_to_ref_ut_tensor:
                 @ut_dwconv2d: l
                 @ut_dwconv2d_cache: cache
-                @ut_tensor: grad_out
-                @ut_tensor: dW
-                @ut_tensor: db
+                @ut_tensor: grad_out dW db
                 return: @ut_tensor
                 # Arguments:
                 #   l (ut_dwconv2d *): Depthwise convolution layer with a separate spatial filter and bias per channel.
@@ -1668,9 +1634,7 @@ tensor:
             l_cache_grad_out_dW_db_to_ref_ut_tensor:
                 @ut_layernorm: l
                 @ut_layernorm_cache: cache
-                @ut_tensor: grad_out
-                @ut_tensor: dW
-                @ut_tensor: db
+                @ut_tensor: grad_out dW db
                 return: @ut_tensor
                 # Arguments:
                 #   l (ut_layernorm *): Layer normalization parameters: gain, bias, normalized dimension length, and stabilizing
@@ -1728,10 +1692,7 @@ tensor:
         mixed_ref_ut_linear_ref_ut_tensor_ref_ut_tensor_ref_ut_tensor_ref_ut_tensor:
             l_x_grad_out_dW_db_to_ref_ut_tensor:
                 @ut_linear: l
-                @ut_tensor: x
-                @ut_tensor: grad_out
-                @ut_tensor: dW
-                @ut_tensor: db
+                @ut_tensor: x grad_out dW db
                 return: @ut_tensor
                 # Arguments:
                 #   l (ut_linear *): Affine layer containing input/output dimensions, weights, and optional bias.
@@ -1751,14 +1712,8 @@ tensor:
             l_c_dh_dc_dW_ih_dW_hh_db_dx_dh_prev_dc_prev_to_void:
                 @ut_lstm: l
                 @ut_lstm_cache: c
-                @ut_tensor: dh
-                @ut_tensor: dc
-                @ut_tensor: dW_ih
-                @ut_tensor: dW_hh
-                @ut_tensor: db
-                @@ut_tensor: dx
-                @@ut_tensor: dh_prev
-                @@ut_tensor: dc_prev
+                @ut_tensor: dh dc dW_ih dW_hh db
+                @@ut_tensor: dx dh_prev dc_prev
                 # Arguments:
                 #   l (ut_lstm *): LSTM parameters containing input/recurrent gate weights, gate biases, and input/hidden
                 #   dimensions.
@@ -1785,10 +1740,7 @@ tensor:
             l_cache_grad_h_seq_dW_ih_dW_hh_db_to_ref_ut_tensor:
                 @ut_lstm: l
                 @ut_lstm_seq_cache: cache
-                @ut_tensor: grad_h_seq
-                @ut_tensor: dW_ih
-                @ut_tensor: dW_hh
-                @ut_tensor: db
+                @ut_tensor: grad_h_seq dW_ih dW_hh db
                 return: @ut_tensor
                 # Arguments:
                 #   l (ut_lstm *): LSTM parameters containing input/recurrent gate weights, gate biases, and input/hidden
@@ -1811,9 +1763,7 @@ tensor:
         mixed_ref_ut_lstm_ref_ut_tensor_ref_ut_tensor_ref_ut_tensor_ref_ref_2d889f85d72a:
             l_x_h_prev_c_prev_c_out_cache_to_ref_ut_tensor:
                 @ut_lstm: l
-                @ut_tensor: x
-                @ut_tensor: h_prev
-                @ut_tensor: c_prev
+                @ut_tensor: x h_prev c_prev
                 @@ut_tensor: c_out
                 @ut_lstm_cache: cache
                 return: @ut_tensor
@@ -1838,12 +1788,9 @@ tensor:
         mixed_ref_ut_lstm_ref_ut_tensor_ref_ut_tensor_ref_ut_tensor_ref_ut_l_55252f8e90c5:
             l_x_seq_h0_c0_cache_h_n_c_n_to_ref_ut_tensor:
                 @ut_lstm: l
-                @ut_tensor: x_seq
-                @ut_tensor: h0
-                @ut_tensor: c0
+                @ut_tensor: x_seq h0 c0
                 @ut_lstm_seq_cache: cache
-                @@ut_tensor: h_n
-                @@ut_tensor: c_n
+                @@ut_tensor: h_n c_n
                 return: @ut_tensor
                 # Arguments:
                 #   l (ut_lstm *): LSTM parameters containing input/recurrent gate weights, gate biases, and input/hidden
@@ -2004,8 +1951,7 @@ tensor:
         mixed_ref_ut_tensor_int_int:
             grad_out_H_W:
                 @ut_tensor: grad_out
-                int: H
-                int: W
+                int: H W
                 return: @ut_tensor
                 # Arguments:
                 #   grad_out (ut_tensor *): Tensor object describing an array of values and its dimensions.
@@ -2021,8 +1967,7 @@ tensor:
             ---
             t_dim0_dim1:
                 @ut_tensor: t
-                int: dim0
-                int: dim1
+                int: dim0 dim1
                 return: @ut_tensor
                 # Arguments:
                 #   t (ut_tensor *): Tensor object describing an array of values and its dimensions.
@@ -2039,10 +1984,7 @@ tensor:
         mixed_ref_ut_tensor_int_int_int_int:
             x_kh_kw_stride_pad:
                 @ut_tensor: x
-                int: kh
-                int: kw
-                int: stride
-                int: pad
+                int: kh kw stride pad
                 return: @ut_tensor
                 # Arguments:
                 #   x (ut_tensor *): [N,C,H,W] -> [N,C,Ho,Wo], mean over each kh x kw window per channel
@@ -2075,14 +2017,7 @@ tensor:
         mixed_ref_ut_tensor_int_int_int_int_int_int_int_int:
             col_N_C_H_W_kh_kw_stride_pad:
                 @ut_tensor: col
-                int: N
-                int: C
-                int: H
-                int: W
-                int: kh
-                int: kw
-                int: stride
-                int: pad
+                int: N C H W kh kw stride pad
                 return: @ut_tensor
                 # Arguments:
                 #   col (ut_tensor *): Tensor object describing an array of values and its dimensions.
@@ -2104,14 +2039,7 @@ tensor:
             ---
             grad_out_N_C_H_W_kh_kw_stride_pad:
                 @ut_tensor: grad_out
-                int: N
-                int: C
-                int: H
-                int: W
-                int: kh
-                int: kw
-                int: stride
-                int: pad
+                int: N C H W kh kw stride pad
                 return: @ut_tensor
                 # Arguments:
                 #   grad_out (ut_tensor *): Tensor object describing an array of values and its dimensions.
@@ -2134,10 +2062,7 @@ tensor:
         mixed_ref_ut_tensor_int_int_int_int_ref_ut_maxpool2d_cache:
             x_kh_kw_stride_pad_cache:
                 @ut_tensor: x
-                int: kh
-                int: kw
-                int: stride
-                int: pad
+                int: kh kw stride pad
                 @ut_maxpool2d_cache: cache
                 return: @ut_tensor
                 # Arguments:
@@ -2158,8 +2083,7 @@ tensor:
         ---
         mixed_ref_ut_tensor_ref_ut_tensor_const_char_ptr_ew_binary_fn_callback:
             a_b_kern_fn:
-                @ut_tensor: a
-                @ut_tensor: b
+                @ut_tensor: a b
                 const: @char: kern
                 ew_binary_fn_callback: fn
                 return: @ut_tensor
@@ -2179,10 +2103,8 @@ tensor:
         ---
         mixed_ref_ut_tensor_ref_ut_tensor_native_bool_native_bool:
             a_b_ta_tb:
-                @ut_tensor: a
-                @ut_tensor: b
-                native_bool: ta
-                native_bool: tb
+                @ut_tensor: a b
+                native_bool: ta tb
                 return: @ut_tensor
                 # Arguments:
                 #   a (ut_tensor *): Tensor object describing an array of values and its dimensions.
@@ -2556,8 +2478,7 @@ tensor:
                     return: c.ut_tanh(a)
             ---
             ab:
-                @ut_tensor: a
-                @ut_tensor: b
+                @ut_tensor: a b
                 return: @ut_tensor
                 # Arguments:
                 #   a (ut_tensor *): Tensor object describing an array of values and its dimensions.
@@ -2611,8 +2532,7 @@ tensor:
                     return: c.ut_sub(a b)
             ---
             grad_out_fwd_input:
-                @ut_tensor: grad_out
-                @ut_tensor: fwd_input
+                @ut_tensor: grad_out fwd_input
                 return: @ut_tensor
                 # Arguments:
                 #   grad_out (ut_tensor *): Tensor object describing an array of values and its dimensions.
@@ -2636,9 +2556,7 @@ tensor:
                     return: c.ut_relu_backward(grad_out fwd_input)
             ---
             pred_target_grad_in_to_float:
-                @ut_tensor: pred
-                @ut_tensor: target
-                @ut_tensor: grad_in
+                @ut_tensor: pred target grad_in
                 return: float
                 # Arguments:
                 #   pred (ut_tensor *): Tensor object describing an array of values and its dimensions.
@@ -2720,205 +2638,245 @@ tensor:
                     return: c.ut_global_avgpool2d(x)
         ---
         ut_adam:
-            []char: lmxType "ut_adam"
-            []char: cType "ut_adam"
-            []char: cRole "any"
-            []char: header "utensil.h"
-            []char: binding "native_alias"
-            []char: component "tensors:utensil"
-            []char: target "LMX::utensil"
-            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ut_adam"
+                cType := "ut_adam"
+                cRole := "any"
+                header := "utensil.h"
+                binding := "native_alias"
+                component := "tensors:utensil"
+                target := "LMX::utensil"
+                source := "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ut_batchnorm2d:
-            []char: lmxType "ut_batchnorm2d"
-            []char: cType "ut_batchnorm2d"
-            []char: cRole "any"
-            []char: header "utensil.h"
-            []char: binding "native_alias"
-            []char: component "tensors:utensil"
-            []char: target "LMX::utensil"
-            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ut_batchnorm2d"
+                cType := "ut_batchnorm2d"
+                cRole := "any"
+                header := "utensil.h"
+                binding := "native_alias"
+                component := "tensors:utensil"
+                target := "LMX::utensil"
+                source := "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ut_batchnorm2d_cache:
-            []char: lmxType "ut_batchnorm2d_cache"
-            []char: cType "ut_batchnorm2d_cache"
-            []char: cRole "any"
-            []char: header "utensil.h"
-            []char: binding "native_alias"
-            []char: component "tensors:utensil"
-            []char: target "LMX::utensil"
-            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ut_batchnorm2d_cache"
+                cType := "ut_batchnorm2d_cache"
+                cRole := "any"
+                header := "utensil.h"
+                binding := "native_alias"
+                component := "tensors:utensil"
+                target := "LMX::utensil"
+                source := "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ut_conv1d:
-            []char: lmxType "ut_conv1d"
-            []char: cType "ut_conv1d"
-            []char: cRole "any"
-            []char: header "utensil.h"
-            []char: binding "native_alias"
-            []char: component "tensors:utensil"
-            []char: target "LMX::utensil"
-            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ut_conv1d"
+                cType := "ut_conv1d"
+                cRole := "any"
+                header := "utensil.h"
+                binding := "native_alias"
+                component := "tensors:utensil"
+                target := "LMX::utensil"
+                source := "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ut_conv1d_cache:
-            []char: lmxType "ut_conv1d_cache"
-            []char: cType "ut_conv1d_cache"
-            []char: cRole "any"
-            []char: header "utensil.h"
-            []char: binding "native_alias"
-            []char: component "tensors:utensil"
-            []char: target "LMX::utensil"
-            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ut_conv1d_cache"
+                cType := "ut_conv1d_cache"
+                cRole := "any"
+                header := "utensil.h"
+                binding := "native_alias"
+                component := "tensors:utensil"
+                target := "LMX::utensil"
+                source := "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ut_conv2d:
-            []char: lmxType "ut_conv2d"
-            []char: cType "ut_conv2d"
-            []char: cRole "any"
-            []char: header "utensil.h"
-            []char: binding "native_alias"
-            []char: component "tensors:utensil"
-            []char: target "LMX::utensil"
-            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ut_conv2d"
+                cType := "ut_conv2d"
+                cRole := "any"
+                header := "utensil.h"
+                binding := "native_alias"
+                component := "tensors:utensil"
+                target := "LMX::utensil"
+                source := "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ut_conv2d_cache:
-            []char: lmxType "ut_conv2d_cache"
-            []char: cType "ut_conv2d_cache"
-            []char: cRole "any"
-            []char: header "utensil.h"
-            []char: binding "native_alias"
-            []char: component "tensors:utensil"
-            []char: target "LMX::utensil"
-            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ut_conv2d_cache"
+                cType := "ut_conv2d_cache"
+                cRole := "any"
+                header := "utensil.h"
+                binding := "native_alias"
+                component := "tensors:utensil"
+                target := "LMX::utensil"
+                source := "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ut_dev:
-            []char: lmxType "ut_dev"
-            []char: cType "ut_dev"
-            []char: cRole "any"
-            []char: header "utensil.h"
-            []char: binding "native_alias"
-            []char: component "tensors:utensil"
-            []char: target "LMX::utensil"
-            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ut_dev"
+                cType := "ut_dev"
+                cRole := "any"
+                header := "utensil.h"
+                binding := "native_alias"
+                component := "tensors:utensil"
+                target := "LMX::utensil"
+                source := "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ut_dwconv2d:
-            []char: lmxType "ut_dwconv2d"
-            []char: cType "ut_dwconv2d"
-            []char: cRole "any"
-            []char: header "utensil.h"
-            []char: binding "native_alias"
-            []char: component "tensors:utensil"
-            []char: target "LMX::utensil"
-            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ut_dwconv2d"
+                cType := "ut_dwconv2d"
+                cRole := "any"
+                header := "utensil.h"
+                binding := "native_alias"
+                component := "tensors:utensil"
+                target := "LMX::utensil"
+                source := "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ut_dwconv2d_cache:
-            []char: lmxType "ut_dwconv2d_cache"
-            []char: cType "ut_dwconv2d_cache"
-            []char: cRole "any"
-            []char: header "utensil.h"
-            []char: binding "native_alias"
-            []char: component "tensors:utensil"
-            []char: target "LMX::utensil"
-            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ut_dwconv2d_cache"
+                cType := "ut_dwconv2d_cache"
+                cRole := "any"
+                header := "utensil.h"
+                binding := "native_alias"
+                component := "tensors:utensil"
+                target := "LMX::utensil"
+                source := "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ut_layernorm:
-            []char: lmxType "ut_layernorm"
-            []char: cType "ut_layernorm"
-            []char: cRole "any"
-            []char: header "utensil.h"
-            []char: binding "native_alias"
-            []char: component "tensors:utensil"
-            []char: target "LMX::utensil"
-            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ut_layernorm"
+                cType := "ut_layernorm"
+                cRole := "any"
+                header := "utensil.h"
+                binding := "native_alias"
+                component := "tensors:utensil"
+                target := "LMX::utensil"
+                source := "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ut_layernorm_cache:
-            []char: lmxType "ut_layernorm_cache"
-            []char: cType "ut_layernorm_cache"
-            []char: cRole "any"
-            []char: header "utensil.h"
-            []char: binding "native_alias"
-            []char: component "tensors:utensil"
-            []char: target "LMX::utensil"
-            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ut_layernorm_cache"
+                cType := "ut_layernorm_cache"
+                cRole := "any"
+                header := "utensil.h"
+                binding := "native_alias"
+                component := "tensors:utensil"
+                target := "LMX::utensil"
+                source := "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ut_linear:
-            []char: lmxType "ut_linear"
-            []char: cType "ut_linear"
-            []char: cRole "any"
-            []char: header "utensil.h"
-            []char: binding "native_alias"
-            []char: component "tensors:utensil"
-            []char: target "LMX::utensil"
-            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ut_linear"
+                cType := "ut_linear"
+                cRole := "any"
+                header := "utensil.h"
+                binding := "native_alias"
+                component := "tensors:utensil"
+                target := "LMX::utensil"
+                source := "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ut_lstm:
-            []char: lmxType "ut_lstm"
-            []char: cType "ut_lstm"
-            []char: cRole "any"
-            []char: header "utensil.h"
-            []char: binding "native_alias"
-            []char: component "tensors:utensil"
-            []char: target "LMX::utensil"
-            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ut_lstm"
+                cType := "ut_lstm"
+                cRole := "any"
+                header := "utensil.h"
+                binding := "native_alias"
+                component := "tensors:utensil"
+                target := "LMX::utensil"
+                source := "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ut_lstm_cache:
-            []char: lmxType "ut_lstm_cache"
-            []char: cType "ut_lstm_cache"
-            []char: cRole "any"
-            []char: header "utensil.h"
-            []char: binding "native_alias"
-            []char: component "tensors:utensil"
-            []char: target "LMX::utensil"
-            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ut_lstm_cache"
+                cType := "ut_lstm_cache"
+                cRole := "any"
+                header := "utensil.h"
+                binding := "native_alias"
+                component := "tensors:utensil"
+                target := "LMX::utensil"
+                source := "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ut_lstm_seq_cache:
-            []char: lmxType "ut_lstm_seq_cache"
-            []char: cType "ut_lstm_seq_cache"
-            []char: cRole "any"
-            []char: header "utensil.h"
-            []char: binding "native_alias"
-            []char: component "tensors:utensil"
-            []char: target "LMX::utensil"
-            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ut_lstm_seq_cache"
+                cType := "ut_lstm_seq_cache"
+                cRole := "any"
+                header := "utensil.h"
+                binding := "native_alias"
+                component := "tensors:utensil"
+                target := "LMX::utensil"
+                source := "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ut_maxpool2d_cache:
-            []char: lmxType "ut_maxpool2d_cache"
-            []char: cType "ut_maxpool2d_cache"
-            []char: cRole "any"
-            []char: header "utensil.h"
-            []char: binding "native_alias"
-            []char: component "tensors:utensil"
-            []char: target "LMX::utensil"
-            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ut_maxpool2d_cache"
+                cType := "ut_maxpool2d_cache"
+                cRole := "any"
+                header := "utensil.h"
+                binding := "native_alias"
+                component := "tensors:utensil"
+                target := "LMX::utensil"
+                source := "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ut_sgd:
-            []char: lmxType "ut_sgd"
-            []char: cType "ut_sgd"
-            []char: cRole "any"
-            []char: header "utensil.h"
-            []char: binding "native_alias"
-            []char: component "tensors:utensil"
-            []char: target "LMX::utensil"
-            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ut_sgd"
+                cType := "ut_sgd"
+                cRole := "any"
+                header := "utensil.h"
+                binding := "native_alias"
+                component := "tensors:utensil"
+                target := "LMX::utensil"
+                source := "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ut_shape:
-            []char: lmxType "ut_shape"
-            []char: cType "ut_shape"
-            []char: cRole "any"
-            []char: header "utensil.h"
-            []char: binding "native_alias"
-            []char: component "tensors:utensil"
-            []char: target "LMX::utensil"
-            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ut_shape"
+                cType := "ut_shape"
+                cRole := "any"
+                header := "utensil.h"
+                binding := "native_alias"
+                component := "tensors:utensil"
+                target := "LMX::utensil"
+                source := "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         ut_tensor:
-            []char: lmxType "ut_tensor"
-            []char: cType "ut_tensor"
-            []char: cRole "any"
-            []char: header "utensil.h"
-            []char: binding "native_alias"
-            []char: component "tensors:utensil"
-            []char: target "LMX::utensil"
-            []char: source "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            []char:
+                lmxType := "ut_tensor"
+                cType := "ut_tensor"
+                cRole := "any"
+                header := "utensil.h"
+                binding := "native_alias"
+                component := "tensors:utensil"
+                target := "LMX::utensil"
+                source := "third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+                status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ---
         utensil_mixed_const_float_ptr_const_float_ptr_ref_float_int_int_int_32e03a2649b8 :: tensor\utensil\mixed_const_float_ptr_const_float_ptr_ref_float_int_int_int_native_bool_native_bool\a_b_c_m_n_k_ta_tb_to_void
         utensil_mixed_int_const_int_ptr_const_float_ptr_ut_dev_ndim_dim_data_766f10a62abc :: tensor\utensil\mixed_int_const_int_ptr_const_float_ptr_ut_dev\ndim_dim_data_dev_to_ref_ut_tensor
         utensil_mixed_int_const_int_ptr_ndim_dim_to_ut_shape :: tensor\utensil\mixed_int_const_int_ptr\ndim_dim_to_ut_shape
@@ -2998,14 +2956,16 @@ tensor:
         @utensil_mixed_ref_float_const_float_ptr_const_float_ptr_int_out_a_b_n_to_void: ew_add := tensor\utensil\mixed_ref_float_const_float_ptr_const_float_ptr_int\out_a_b_n_to_void\ew_add
         @utensil_mixed_ref_ut_tensor_ref_ut_tensor_const_char_ptr_ew_binary_f_7c5b133e5a6d: ew_binary := tensor\utensil\mixed_ref_ut_tensor_ref_ut_tensor_const_char_ptr_ew_binary_fn_callback\a_b_kern_fn\ew_binary
         @utensil_mixed_ref_float_const_float_ptr_const_float_ptr_int_out_a_b_n_to_void: ew_div := tensor\utensil\mixed_ref_float_const_float_ptr_const_float_ptr_int\out_a_b_n_to_void\ew_div
-        @utensil_mixed_ref_float_const_float_ptr_int_out_a_n_to_void: ew_exp := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_exp
-        @utensil_mixed_ref_float_const_float_ptr_int_out_a_n_to_void: ew_hardsigmoid := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_hardsigmoid
-        @utensil_mixed_ref_float_const_float_ptr_int_out_a_n_to_void: ew_hardswish := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_hardswish
+        @utensil_mixed_ref_float_const_float_ptr_int_out_a_n_to_void:
+            ew_exp := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_exp
+            ew_hardsigmoid := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_hardsigmoid
+            ew_hardswish := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_hardswish
         @utensil_mixed_ref_float_const_float_ptr_const_float_ptr_int_out_a_b_n_to_void: ew_mul := tensor\utensil\mixed_ref_float_const_float_ptr_const_float_ptr_int\out_a_b_n_to_void\ew_mul
-        @utensil_mixed_ref_float_const_float_ptr_int_out_a_n_to_void: ew_neg := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_neg
-        @utensil_mixed_ref_float_const_float_ptr_int_out_a_n_to_void: ew_relu := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_relu
-        @utensil_mixed_ref_float_const_float_ptr_int_out_a_n_to_void: ew_relu6 := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_relu6
-        @utensil_mixed_ref_float_const_float_ptr_int_out_a_n_to_void: ew_sigmoid := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_sigmoid
+        @utensil_mixed_ref_float_const_float_ptr_int_out_a_n_to_void:
+            ew_neg := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_neg
+            ew_relu := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_relu
+            ew_relu6 := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_relu6
+            ew_sigmoid := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_sigmoid
         @utensil_mixed_ref_float_const_float_ptr_const_float_ptr_int_out_a_b_n_to_void: ew_sub := tensor\utensil\mixed_ref_float_const_float_ptr_const_float_ptr_int\out_a_b_n_to_void\ew_sub
         @utensil_mixed_ref_float_const_float_ptr_int_out_a_n_to_void: ew_tanh := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_tanh
         @utensil_mixed_ref_ut_tensor_const_char_ptr_ew_unary_fn_callback_a_kern_fn: ew_unary := tensor\utensil\mixed_ref_ut_tensor_const_char_ptr_ew_unary_fn_callback\a_kern_fn\ew_unary
@@ -3046,8 +3006,9 @@ tensor:
         @utensil_mixed_int_const_int_ptr_const_float_ptr_ut_dev_ndim_dim_data_766f10a62abc: ut_from_data := tensor\utensil\mixed_int_const_int_ptr_const_float_ptr_ut_dev\ndim_dim_data_dev_to_ref_ut_tensor\ut_from_data
         @utensil_ref_ut_tensor_x: ut_global_avgpool2d := tensor\utensil\ref_ut_tensor\x\ut_global_avgpool2d
         @utensil_mixed_ref_ut_tensor_int_int_grad_out_H_W: ut_global_avgpool2d_backward := tensor\utensil\mixed_ref_ut_tensor_int_int\grad_out_H_W\ut_global_avgpool2d_backward
-        @utensil_ref_ut_tensor_a: ut_hardsigmoid := tensor\utensil\ref_ut_tensor\a\ut_hardsigmoid
-        @utensil_ref_ut_tensor_a: ut_hardswish := tensor\utensil\ref_ut_tensor\a\ut_hardswish
+        @utensil_ref_ut_tensor_a:
+            ut_hardsigmoid := tensor\utensil\ref_ut_tensor\a\ut_hardsigmoid
+            ut_hardswish := tensor\utensil\ref_ut_tensor\a\ut_hardswish
         @utensil_mixed_ref_ut_tensor_int_int_int_int_x_kh_kw_stride_pad: ut_im2col := tensor\utensil\mixed_ref_ut_tensor_int_int_int_int\x_kh_kw_stride_pad\ut_im2col
         @utensil_mixed_ut_shape_const_int_ptr_s_idx_to_int: ut_index := tensor\utensil\mixed_ut_shape_const_int_ptr\s_idx_to_int\ut_index
         @utensil_mixed_int_ut_dev_d_dev_to_ut_layernorm: ut_layernorm_alloc := tensor\utensil\mixed_int_ut_dev\d_dev_to_ut_layernorm\ut_layernorm_alloc
@@ -3077,10 +3038,12 @@ tensor:
         @utensil_ref_ut_tensor_ab: ut_mul := tensor\utensil\ref_ut_tensor\ab\ut_mul
         @utensil_ref_ut_tensor_a: ut_neg := tensor\utensil\ref_ut_tensor\a\ut_neg
         @utensil_mixed_int_ref_int_float_float_ut_dev_ndim_dim_mean_stddev_dev_to_ref_ut_tensor: ut_randn := tensor\utensil\mixed_int_ref_int_float_float_ut_dev\ndim_dim_mean_stddev_dev_to_ref_ut_tensor\ut_randn
-        @utensil_ref_ut_tensor_a: ut_relu := tensor\utensil\ref_ut_tensor\a\ut_relu
-        @utensil_ref_ut_tensor_a: ut_relu6 := tensor\utensil\ref_ut_tensor\a\ut_relu6
-        @utensil_ref_ut_tensor_grad_out_fwd_input: ut_relu6_backward := tensor\utensil\ref_ut_tensor\grad_out_fwd_input\ut_relu6_backward
-        @utensil_ref_ut_tensor_grad_out_fwd_input: ut_relu_backward := tensor\utensil\ref_ut_tensor\grad_out_fwd_input\ut_relu_backward
+        @utensil_ref_ut_tensor_a:
+            ut_relu := tensor\utensil\ref_ut_tensor\a\ut_relu
+            ut_relu6 := tensor\utensil\ref_ut_tensor\a\ut_relu6
+        @utensil_ref_ut_tensor_grad_out_fwd_input:
+            ut_relu6_backward := tensor\utensil\ref_ut_tensor\grad_out_fwd_input\ut_relu6_backward
+            ut_relu_backward := tensor\utensil\ref_ut_tensor\grad_out_fwd_input\ut_relu_backward
         @utensil_mixed_ref_ut_tensor_int_const_int_ptr_t_ndim_dims_to_void: ut_reshape := tensor\utensil\mixed_ref_ut_tensor_int_const_int_ptr\t_ndim_dims_to_void\ut_reshape
         @utensil_ref_ut_tensor_t: ut_retain := tensor\utensil\ref_ut_tensor\t\ut_retain
         @utensil_mixed_ref_ut_tensor_float_as: ut_scale := tensor\utensil\mixed_ref_ut_tensor_float\as\ut_scale
@@ -3092,8 +3055,9 @@ tensor:
         @utensil_ref_ut_tensor_a: ut_sigmoid := tensor\utensil\ref_ut_tensor\a\ut_sigmoid
         @utensil_mixed_ref_ut_tensor_int_t_dim: ut_softmax := tensor\utensil\mixed_ref_ut_tensor_int\t_dim\ut_softmax
         @utensil_ref_ut_tensor_ab: ut_sub := tensor\utensil\ref_ut_tensor\ab\ut_sub
-        @utensil_ref_ut_tensor_t_to_void: ut_sync_cpu := tensor\utensil\ref_ut_tensor\t_to_void\ut_sync_cpu
-        @utensil_ref_ut_tensor_t_to_void: ut_sync_gpu := tensor\utensil\ref_ut_tensor\t_to_void\ut_sync_gpu
+        @utensil_ref_ut_tensor_t_to_void:
+            ut_sync_cpu := tensor\utensil\ref_ut_tensor\t_to_void\ut_sync_cpu
+            ut_sync_gpu := tensor\utensil\ref_ut_tensor\t_to_void\ut_sync_gpu
         @utensil_ref_ut_tensor_a: ut_tanh := tensor\utensil\ref_ut_tensor\a\ut_tanh
         @utensil_mixed_ref_ut_tensor_ut_dev_t_dev_to_void: ut_to_device := tensor\utensil\mixed_ref_ut_tensor_ut_dev\t_dev_to_void\ut_to_device
         @utensil_mixed_ref_ut_tensor_int_int_t_dim0_dim1: ut_transpose := tensor\utensil\mixed_ref_ut_tensor_int_int\t_dim0_dim1\ut_transpose
@@ -3101,14 +3065,16 @@ tensor:
     @tensor\utensil\utensil_mixed_ref_float_const_float_ptr_const_float_ptr_int_out_a_b_n_to_void: ew_add := tensor\utensil\mixed_ref_float_const_float_ptr_const_float_ptr_int\out_a_b_n_to_void\ew_add
     @tensor\utensil\utensil_mixed_ref_ut_tensor_ref_ut_tensor_const_char_ptr_ew_binary_f_7c5b133e5a6d: ew_binary := tensor\utensil\mixed_ref_ut_tensor_ref_ut_tensor_const_char_ptr_ew_binary_fn_callback\a_b_kern_fn\ew_binary
     @tensor\utensil\utensil_mixed_ref_float_const_float_ptr_const_float_ptr_int_out_a_b_n_to_void: ew_div := tensor\utensil\mixed_ref_float_const_float_ptr_const_float_ptr_int\out_a_b_n_to_void\ew_div
-    @tensor\utensil\utensil_mixed_ref_float_const_float_ptr_int_out_a_n_to_void: ew_exp := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_exp
-    @tensor\utensil\utensil_mixed_ref_float_const_float_ptr_int_out_a_n_to_void: ew_hardsigmoid := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_hardsigmoid
-    @tensor\utensil\utensil_mixed_ref_float_const_float_ptr_int_out_a_n_to_void: ew_hardswish := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_hardswish
+    @tensor\utensil\utensil_mixed_ref_float_const_float_ptr_int_out_a_n_to_void:
+        ew_exp := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_exp
+        ew_hardsigmoid := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_hardsigmoid
+        ew_hardswish := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_hardswish
     @tensor\utensil\utensil_mixed_ref_float_const_float_ptr_const_float_ptr_int_out_a_b_n_to_void: ew_mul := tensor\utensil\mixed_ref_float_const_float_ptr_const_float_ptr_int\out_a_b_n_to_void\ew_mul
-    @tensor\utensil\utensil_mixed_ref_float_const_float_ptr_int_out_a_n_to_void: ew_neg := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_neg
-    @tensor\utensil\utensil_mixed_ref_float_const_float_ptr_int_out_a_n_to_void: ew_relu := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_relu
-    @tensor\utensil\utensil_mixed_ref_float_const_float_ptr_int_out_a_n_to_void: ew_relu6 := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_relu6
-    @tensor\utensil\utensil_mixed_ref_float_const_float_ptr_int_out_a_n_to_void: ew_sigmoid := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_sigmoid
+    @tensor\utensil\utensil_mixed_ref_float_const_float_ptr_int_out_a_n_to_void:
+        ew_neg := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_neg
+        ew_relu := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_relu
+        ew_relu6 := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_relu6
+        ew_sigmoid := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_sigmoid
     @tensor\utensil\utensil_mixed_ref_float_const_float_ptr_const_float_ptr_int_out_a_b_n_to_void: ew_sub := tensor\utensil\mixed_ref_float_const_float_ptr_const_float_ptr_int\out_a_b_n_to_void\ew_sub
     @tensor\utensil\utensil_mixed_ref_float_const_float_ptr_int_out_a_n_to_void: ew_tanh := tensor\utensil\mixed_ref_float_const_float_ptr_int\out_a_n_to_void\ew_tanh
     @tensor\utensil\utensil_mixed_ref_ut_tensor_const_char_ptr_ew_unary_fn_callback_a_kern_fn: ew_unary := tensor\utensil\mixed_ref_ut_tensor_const_char_ptr_ew_unary_fn_callback\a_kern_fn\ew_unary
@@ -3132,8 +3098,9 @@ tensor:
     @tensor\mint\mint_ref_mt_tensor_ab: mt_matmul := tensor\mint\ref_mt_tensor\ab\mt_matmul
     @tensor\mint\mint_mixed_ref_mt_tensor_int_int_input_axis_keep_dims: mt_max := tensor\mint\mixed_ref_mt_tensor_int_int\input_axis_keep_dims\mt_max
     @tensor\mint\mint_mixed_ref_mt_tensor_int_int_ref_int_x_kernel_size_stride_pads: mt_maxpool_2d := tensor\mint\mixed_ref_mt_tensor_int_int_ref_int\x_kernel_size_stride_pads\mt_maxpool_2d
-    @tensor\mint\mint_mixed_ref_mt_tensor_int_int_input_axis_keep_dims: mt_mean := tensor\mint\mixed_ref_mt_tensor_int_int\input_axis_keep_dims\mt_mean
-    @tensor\mint\mint_mixed_ref_mt_tensor_int_int_input_axis_keep_dims: mt_min := tensor\mint\mixed_ref_mt_tensor_int_int\input_axis_keep_dims\mt_min
+    @tensor\mint\mint_mixed_ref_mt_tensor_int_int_input_axis_keep_dims:
+        mt_mean := tensor\mint\mixed_ref_mt_tensor_int_int\input_axis_keep_dims\mt_mean
+        mt_min := tensor\mint\mixed_ref_mt_tensor_int_int\input_axis_keep_dims\mt_min
     @tensor\mint\mint_ref_mt_model_model_to_void: mt_model_free := tensor\mint\ref_mt_model\model_to_void\mt_model_free
     @tensor\mint\mint_mixed_ref_mt_model_const_char_ptr_model_name_to_ref_mt_tensor: mt_model_get_output := tensor\mint\mixed_ref_mt_model_const_char_ptr\model_name_to_ref_mt_tensor\mt_model_get_output
     @tensor\mint\mint_const_char_ptr_filename_to_ref_mt_model: mt_model_load := tensor\mint\const_char_ptr\filename_to_ref_mt_model\mt_model_load
@@ -3141,8 +3108,9 @@ tensor:
     @tensor\mint\mint_mixed_ref_mt_model_const_char_ptr_ref_mt_tensor_model_name_t_to_void: mt_model_set_input := tensor\mint\mixed_ref_mt_model_const_char_ptr_ref_mt_tensor\model_name_t_to_void\mt_model_set_input
     @tensor\mint\mint_ref_mt_tensor_ab: mt_mul := tensor\mint\ref_mt_tensor\ab\mt_mul
     @tensor\mint\mint_mixed_ref_mt_tensor_int_mt_reduce_func_float_int_t_axis_reduce_8f64a5e4f8c7: mt_reduce := tensor\mint\mixed_ref_mt_tensor_int_mt_reduce_func_float_int\t_axis_reduce_op_init_val_keep_dims\mt_reduce
-    @tensor\mint\mint_ref_mt_tensor_t_to_void: mt_relu_inplace := tensor\mint\ref_mt_tensor\t_to_void\mt_relu_inplace
-    @tensor\mint\mint_ref_mt_tensor_t_to_void: mt_sigmoid_inplace := tensor\mint\ref_mt_tensor\t_to_void\mt_sigmoid_inplace
+    @tensor\mint\mint_ref_mt_tensor_t_to_void:
+        mt_relu_inplace := tensor\mint\ref_mt_tensor\t_to_void\mt_relu_inplace
+        mt_sigmoid_inplace := tensor\mint\ref_mt_tensor\t_to_void\mt_sigmoid_inplace
     @tensor\mint\mint_mixed_ref_mt_tensor_int_input_axis: mt_softmax := tensor\mint\mixed_ref_mt_tensor_int\input_axis\mt_softmax
     @tensor\mint\mint_ref_mt_tensor_ab: mt_sub := tensor\mint\ref_mt_tensor\ab\mt_sub
     @tensor\mint\mint_mixed_ref_mt_tensor_int_int_input_axis_keep_dims: mt_sum := tensor\mint\mixed_ref_mt_tensor_int_int\input_axis_keep_dims\mt_sum
@@ -3152,8 +3120,9 @@ tensor:
     @tensor\mint\mint_mixed_ref_int_int_ref_float_shape_ndim_values_to_ref_mt_tensor: mt_tensor_alloc_values := tensor\mint\mixed_ref_int_int_ref_float\shape_ndim_values_to_ref_mt_tensor\mt_tensor_alloc_values
     @tensor\mint\mint_ref_mt_tensor_t: mt_tensor_clone := tensor\mint\ref_mt_tensor\t\mt_tensor_clone
     @tensor\mint\mint_ref_mt_tensor_t_to_int: mt_tensor_count_element := tensor\mint\ref_mt_tensor\t_to_int\mt_tensor_count_element
-    @tensor\mint\mint_ref_mt_tensor_t_to_void: mt_tensor_debug_info := tensor\mint\ref_mt_tensor\t_to_void\mt_tensor_debug_info
-    @tensor\mint\mint_ref_mt_tensor_t_to_void: mt_tensor_free := tensor\mint\ref_mt_tensor\t_to_void\mt_tensor_free
+    @tensor\mint\mint_ref_mt_tensor_t_to_void:
+        mt_tensor_debug_info := tensor\mint\ref_mt_tensor\t_to_void\mt_tensor_debug_info
+        mt_tensor_free := tensor\mint\ref_mt_tensor\t_to_void\mt_tensor_free
     @tensor\mint\mint_ref_char_filename_to_ref_mt_tensor: mt_tensor_load_image := tensor\mint\ref_char\filename_to_ref_mt_tensor\mt_tensor_load_image
     @tensor\mint\mint_mixed_ref_mt_tensor_ref_int_mt_pad_mode_t_pads_mode: mt_tensor_pad := tensor\mint\mixed_ref_mt_tensor_ref_int_mt_pad_mode\t_pads_mode\mt_tensor_pad
     @tensor\mint\mint_mixed_ref_mt_tensor_ref_int_t_dims: mt_tensor_permute_dims := tensor\mint\mixed_ref_mt_tensor_ref_int\t_dims\mt_tensor_permute_dims
@@ -3200,8 +3169,9 @@ tensor:
     @tensor\utensil\utensil_mixed_int_const_int_ptr_const_float_ptr_ut_dev_ndim_dim_data_766f10a62abc: ut_from_data := tensor\utensil\mixed_int_const_int_ptr_const_float_ptr_ut_dev\ndim_dim_data_dev_to_ref_ut_tensor\ut_from_data
     @tensor\utensil\utensil_ref_ut_tensor_x: ut_global_avgpool2d := tensor\utensil\ref_ut_tensor\x\ut_global_avgpool2d
     @tensor\utensil\utensil_mixed_ref_ut_tensor_int_int_grad_out_H_W: ut_global_avgpool2d_backward := tensor\utensil\mixed_ref_ut_tensor_int_int\grad_out_H_W\ut_global_avgpool2d_backward
-    @tensor\utensil\utensil_ref_ut_tensor_a: ut_hardsigmoid := tensor\utensil\ref_ut_tensor\a\ut_hardsigmoid
-    @tensor\utensil\utensil_ref_ut_tensor_a: ut_hardswish := tensor\utensil\ref_ut_tensor\a\ut_hardswish
+    @tensor\utensil\utensil_ref_ut_tensor_a:
+        ut_hardsigmoid := tensor\utensil\ref_ut_tensor\a\ut_hardsigmoid
+        ut_hardswish := tensor\utensil\ref_ut_tensor\a\ut_hardswish
     @tensor\utensil\utensil_mixed_ref_ut_tensor_int_int_int_int_x_kh_kw_stride_pad: ut_im2col := tensor\utensil\mixed_ref_ut_tensor_int_int_int_int\x_kh_kw_stride_pad\ut_im2col
     @tensor\utensil\utensil_mixed_ut_shape_const_int_ptr_s_idx_to_int: ut_index := tensor\utensil\mixed_ut_shape_const_int_ptr\s_idx_to_int\ut_index
     @tensor\utensil\utensil_mixed_int_ut_dev_d_dev_to_ut_layernorm: ut_layernorm_alloc := tensor\utensil\mixed_int_ut_dev\d_dev_to_ut_layernorm\ut_layernorm_alloc
@@ -3231,10 +3201,12 @@ tensor:
     @tensor\utensil\utensil_ref_ut_tensor_ab: ut_mul := tensor\utensil\ref_ut_tensor\ab\ut_mul
     @tensor\utensil\utensil_ref_ut_tensor_a: ut_neg := tensor\utensil\ref_ut_tensor\a\ut_neg
     @tensor\utensil\utensil_mixed_int_ref_int_float_float_ut_dev_ndim_dim_mean_stddev_dev_to_ref_ut_tensor: ut_randn := tensor\utensil\mixed_int_ref_int_float_float_ut_dev\ndim_dim_mean_stddev_dev_to_ref_ut_tensor\ut_randn
-    @tensor\utensil\utensil_ref_ut_tensor_a: ut_relu := tensor\utensil\ref_ut_tensor\a\ut_relu
-    @tensor\utensil\utensil_ref_ut_tensor_a: ut_relu6 := tensor\utensil\ref_ut_tensor\a\ut_relu6
-    @tensor\utensil\utensil_ref_ut_tensor_grad_out_fwd_input: ut_relu6_backward := tensor\utensil\ref_ut_tensor\grad_out_fwd_input\ut_relu6_backward
-    @tensor\utensil\utensil_ref_ut_tensor_grad_out_fwd_input: ut_relu_backward := tensor\utensil\ref_ut_tensor\grad_out_fwd_input\ut_relu_backward
+    @tensor\utensil\utensil_ref_ut_tensor_a:
+        ut_relu := tensor\utensil\ref_ut_tensor\a\ut_relu
+        ut_relu6 := tensor\utensil\ref_ut_tensor\a\ut_relu6
+    @tensor\utensil\utensil_ref_ut_tensor_grad_out_fwd_input:
+        ut_relu6_backward := tensor\utensil\ref_ut_tensor\grad_out_fwd_input\ut_relu6_backward
+        ut_relu_backward := tensor\utensil\ref_ut_tensor\grad_out_fwd_input\ut_relu_backward
     @tensor\utensil\utensil_mixed_ref_ut_tensor_int_const_int_ptr_t_ndim_dims_to_void: ut_reshape := tensor\utensil\mixed_ref_ut_tensor_int_const_int_ptr\t_ndim_dims_to_void\ut_reshape
     @tensor\utensil\utensil_ref_ut_tensor_t: ut_retain := tensor\utensil\ref_ut_tensor\t\ut_retain
     @tensor\utensil\utensil_mixed_ref_ut_tensor_float_as: ut_scale := tensor\utensil\mixed_ref_ut_tensor_float\as\ut_scale
@@ -3246,8 +3218,9 @@ tensor:
     @tensor\utensil\utensil_ref_ut_tensor_a: ut_sigmoid := tensor\utensil\ref_ut_tensor\a\ut_sigmoid
     @tensor\utensil\utensil_mixed_ref_ut_tensor_int_t_dim: ut_softmax := tensor\utensil\mixed_ref_ut_tensor_int\t_dim\ut_softmax
     @tensor\utensil\utensil_ref_ut_tensor_ab: ut_sub := tensor\utensil\ref_ut_tensor\ab\ut_sub
-    @tensor\utensil\utensil_ref_ut_tensor_t_to_void: ut_sync_cpu := tensor\utensil\ref_ut_tensor\t_to_void\ut_sync_cpu
-    @tensor\utensil\utensil_ref_ut_tensor_t_to_void: ut_sync_gpu := tensor\utensil\ref_ut_tensor\t_to_void\ut_sync_gpu
+    @tensor\utensil\utensil_ref_ut_tensor_t_to_void:
+        ut_sync_cpu := tensor\utensil\ref_ut_tensor\t_to_void\ut_sync_cpu
+        ut_sync_gpu := tensor\utensil\ref_ut_tensor\t_to_void\ut_sync_gpu
     @tensor\utensil\utensil_ref_ut_tensor_a: ut_tanh := tensor\utensil\ref_ut_tensor\a\ut_tanh
     @tensor\utensil\utensil_mixed_ref_ut_tensor_ut_dev_t_dev_to_void: ut_to_device := tensor\utensil\mixed_ref_ut_tensor_ut_dev\t_dev_to_void\ut_to_device
     @tensor\utensil\utensil_mixed_ref_ut_tensor_int_int_t_dim0_dim1: ut_transpose := tensor\utensil\mixed_ref_ut_tensor_int_int\t_dim0_dim1\ut_transpose

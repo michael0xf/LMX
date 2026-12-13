@@ -1,0 +1,1580 @@
+{
+  "coverage": {
+    "map": [
+      "PI01"
+    ],
+    "filter": [
+      "PI01"
+    ],
+    "foldl": [
+      "PI01"
+    ],
+    "scanl": [
+      "PI01"
+    ],
+    "any": [
+      "PI01"
+    ],
+    "all": [
+      "PI01"
+    ],
+    "bind": [
+      "PI01"
+    ],
+    "select": [
+      "PI02"
+    ],
+    "splice": [
+      "PI02"
+    ],
+    "sort": [
+      "PI03"
+    ],
+    "unique": [
+      "PI03"
+    ],
+    "groupBy": [
+      "PI04"
+    ],
+    "derive": [
+      "PI05"
+    ],
+    "bracket": [
+      "PI06"
+    ],
+    "split": [
+      "PI07"
+    ],
+    "matches": [
+      "PI07"
+    ],
+    "wholeMatch": [
+      "PI07"
+    ],
+    "captureValue": [
+      "PI07"
+    ],
+    "eachMatch": [
+      "PI07"
+    ],
+    "matchedValue": [
+      "PI07"
+    ],
+    "replace": [
+      "PI07"
+    ]
+  },
+  "cases": {
+    "P01": {},
+    "P02": {
+      "compress": []
+    },
+    "P03": {},
+    "P04": {
+      "scanl": [
+        "PI01"
+      ]
+    },
+    "P05": {
+      "any": [
+        "PI01"
+      ],
+      "all": [
+        "PI01"
+      ],
+      "partial": []
+    },
+    "P06": {
+      "select": [
+        "PI02"
+      ]
+    },
+    "P07": {
+      "splice": [
+        "PI02"
+      ]
+    },
+    "P08": {
+      "sort": [
+        "PI03"
+      ],
+      "take": [],
+      "map": [
+        "PI01"
+      ],
+      "sum": []
+    },
+    "P09": {
+      "unique": [
+        "PI03"
+      ]
+    },
+    "P10": {
+      "groupBy": [
+        "PI04"
+      ],
+      "map": [
+        "PI01"
+      ]
+    },
+    "P11": {
+      "groupBy": [
+        "PI04"
+      ],
+      "map": [
+        "PI01"
+      ]
+    },
+    "P12": {},
+    "P13": {
+      "concat": [],
+      "map": [
+        "PI01"
+      ]
+    },
+    "P14": {
+      "split": [
+        "PI07"
+      ],
+      "count": []
+    },
+    "P15": {
+      "matches": [
+        "PI07"
+      ],
+      "filter": [
+        "PI01"
+      ]
+    },
+    "P16": {
+      "wholeMatch": [
+        "PI07"
+      ],
+      "captureValue": [
+        "PI07"
+      ]
+    },
+    "P17": {
+      "eachMatch": [
+        "PI07"
+      ],
+      "collect": [],
+      "map": [
+        "PI01"
+      ],
+      "filter": [
+        "PI01"
+      ],
+      "matchedValue": [
+        "PI07"
+      ],
+      "partial": []
+    },
+    "P18": {
+      "replace": [
+        "PI07"
+      ],
+      "partial": []
+    },
+    "P19": {
+      "replace": [
+        "PI07"
+      ],
+      "cycle": []
+    },
+    "P20": {
+      "wholeMatch": [
+        "PI07"
+      ],
+      "captureValue": [
+        "PI07"
+      ],
+      "filterMap": []
+    },
+    "P21": {
+      "translate": [],
+      "reverse": []
+    },
+    "P22": {},
+    "P23": {
+      "collect": []
+    },
+    "P24": {
+      "bracket": [
+        "PI06"
+      ]
+    }
+  },
+  "missing": [],
+  "unpaired_functions": [
+    "collect",
+    "compress",
+    "concat",
+    "count",
+    "cycle",
+    "filterMap",
+    "partial",
+    "reverse",
+    "sum",
+    "take",
+    "translate"
+  ],
+  "canonical_sources": {
+    "P01": {},
+    "P02": {
+      "compress": {
+        "root": "FxSeqCompress",
+        "source": "../../patterns/LMX_Fn_Receivers/src/sequences.lmx",
+        "sha256": "4908f4395ccdf3f5657cb1b9da1e083a27b71784aa42368ceb5f672bda1b4435",
+        "all_definitions": [
+          "FxSeqAllocate",
+          "FxSeqCompress",
+          "FxSeqInfo",
+          "FxSeqInteger",
+          "FxSeqRead",
+          "FxThrows"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": []
+      }
+    },
+    "P03": {},
+    "P04": {
+      "scanl": {
+        "root": "FxScan",
+        "source": "../../patterns/LMX_Fn_Receivers/src/collections.lmx",
+        "sha256": "6a866e6c14705872eb05155212f618ba514ac3ab468f10feead5819cc410ba4e",
+        "all_definitions": [
+          "FxApply",
+          "FxScan",
+          "FxSeqAllocate",
+          "FxSeqInfo",
+          "FxSeqRead",
+          "FxSeqSize",
+          "FxThrows",
+          "FxTry",
+          "FxTwo"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI01"
+        ]
+      }
+    },
+    "P05": {
+      "any": {
+        "root": "FxSeqAny",
+        "source": "../../patterns/LMX_Fn_Receivers/src/sequences.lmx",
+        "sha256": "72dd0dadba16143ef6beff56aa1bbff525ead16d8a86d90fd1e9134590167f85",
+        "all_definitions": [
+          "FxApply",
+          "FxOne",
+          "FxSeqAny",
+          "FxSeqInfo",
+          "FxSeqPredicate",
+          "FxSeqRead",
+          "FxThrows",
+          "FxTry"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI01"
+        ]
+      },
+      "all": {
+        "root": "FxSeqAll",
+        "source": "../../patterns/LMX_Fn_Receivers/src/sequences.lmx",
+        "sha256": "00a103f233f2b6b50ac8342d6d21e3e127323fc9ed18ae31eac0eb86d13b2226",
+        "all_definitions": [
+          "FxApply",
+          "FxOne",
+          "FxSeqAll",
+          "FxSeqInfo",
+          "FxSeqPredicate",
+          "FxSeqRead",
+          "FxThrows",
+          "FxTry"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI01"
+        ]
+      },
+      "partial": {
+        "root": "FxPartial",
+        "source": "../../patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
+        "sha256": "46ff65e0ecf3bd001e395c89cd1649262878c47de7948203e908deff3ecdfc21",
+        "all_definitions": [
+          "FxAppend",
+          "FxApply",
+          "FxBuild",
+          "FxCaptureOne",
+          "FxCapturePrefix",
+          "FxCaptureValue",
+          "FxConcat",
+          "FxDecimal",
+          "FxEngineState",
+          "FxEqualFields",
+          "FxEqualityTypes",
+          "FxFailureFilter",
+          "FxFailures",
+          "FxFormat",
+          "FxForwardEngine",
+          "FxFrameApply",
+          "FxFrameAttempt",
+          "FxIndices",
+          "FxInputPolicy",
+          "FxLabels",
+          "FxOwnPolicy",
+          "FxPartial",
+          "FxPrefixPolicy",
+          "FxRecordOperands",
+          "FxSeqAllocate",
+          "FxSeqBounds",
+          "FxSeqConcat",
+          "FxSeqInfo",
+          "FxSeqPredicate",
+          "FxSeqRead",
+          "FxSeqReverse",
+          "FxSeqSize",
+          "FxSeqSlice",
+          "FxSequenceDifference",
+          "FxSignatures",
+          "FxSlice",
+          "FxSourcePolicy",
+          "FxStageFailures",
+          "FxThrows",
+          "FxTry",
+          "FxTwo",
+          "FxValueSame",
+          "FxWrap"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": []
+      }
+    },
+    "P06": {
+      "select": {
+        "root": "RxSelect",
+        "source": "../../patterns/LMX_Fn_Receivers/src/structures.lmx",
+        "sha256": "2776d0f0c05976c007efb304b0cb0175e323ffda71d3f0fed5a617dc594a0695",
+        "all_definitions": [
+          "FxSeqAllocate",
+          "FxSeqIndices",
+          "FxSeqInfo",
+          "FxSeqRead",
+          "FxSeqSelect",
+          "FxSeqSelection",
+          "FxThrows",
+          "RxSelect"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI02"
+        ]
+      }
+    },
+    "P07": {
+      "splice": {
+        "root": "FxSeqSplice",
+        "source": "../../patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx",
+        "sha256": "253dd99f252ba7fc06548183961074f63101fc5b65e60ff0fe0215b4c8659788",
+        "all_definitions": [
+          "FxSeqAdmit",
+          "FxSeqAllocate",
+          "FxSeqBounds",
+          "FxSeqInfo",
+          "FxSeqRead",
+          "FxSeqReplaceRange",
+          "FxSeqSize",
+          "FxSeqSlice",
+          "FxSeqSplice",
+          "FxThrows"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI02"
+        ]
+      }
+    },
+    "P08": {
+      "sort": {
+        "root": "FxSort",
+        "source": "../../patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx",
+        "sha256": "c06b204dff6d507283230ef7e3f00889ebc58eea6b282fedacc743e85c7465cf",
+        "all_definitions": [
+          "FxApply",
+          "FxSeqAdmit",
+          "FxSeqAllocate",
+          "FxSeqBounds",
+          "FxSeqInfo",
+          "FxSeqInteger",
+          "FxSeqRead",
+          "FxSeqSlice",
+          "FxSeqStore",
+          "FxSort",
+          "FxThrows",
+          "FxTry",
+          "FxTwo"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI03"
+        ]
+      },
+      "take": {
+        "root": "FxStdCut",
+        "source": "../../patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx",
+        "sha256": "857e6dd16cce08bffd82c6bcd9307759a8d04103156155c0d2cfc90bd96221bd",
+        "all_definitions": [
+          "FxPair",
+          "FxSeqAllocate",
+          "FxSeqBounds",
+          "FxSeqInfo",
+          "FxSeqRead",
+          "FxSeqSlice",
+          "FxStdCut",
+          "FxStdCutIndex",
+          "FxStdPair",
+          "FxThrows"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": []
+      },
+      "map": {
+        "root": "FxMap",
+        "source": "../../patterns/LMX_Fn_Receivers/src/collections.lmx",
+        "sha256": "84033c54753765cc4fcf6bdb35b4c4431c710c7554b619499a767a44ac244bd3",
+        "all_definitions": [
+          "FxApply",
+          "FxMap",
+          "FxMapOutput",
+          "FxMapRows",
+          "FxOne",
+          "FxSeqAllocate",
+          "FxSeqInfo",
+          "FxSeqRead",
+          "FxThrows",
+          "FxTry"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI01"
+        ]
+      },
+      "sum": {
+        "root": "FxSum",
+        "source": "../../patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx",
+        "sha256": "415f24f5aa69ff86c2e1d186ffa12d11773b8c9632f9e3fd21480a7df0012a0f",
+        "all_definitions": [
+          "FxNumericFold",
+          "FxSeqInfo",
+          "FxSeqRead",
+          "FxSum",
+          "FxThrows"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": []
+      }
+    },
+    "P09": {
+      "unique": {
+        "root": "FxUnique",
+        "source": "../../patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx",
+        "sha256": "15455a46adaf731f64c1f65b3eea040a479b26dee2691dc1ffc5f21521702d6d",
+        "all_definitions": [
+          "FxApply",
+          "FxEqualFields",
+          "FxEqualityTypes",
+          "FxSeqAdmit",
+          "FxSeqAllocate",
+          "FxSeqInfo",
+          "FxSeqPredicate",
+          "FxSeqRead",
+          "FxSeqStore",
+          "FxSequenceDifference",
+          "FxThrows",
+          "FxTry",
+          "FxTwo",
+          "FxUnique",
+          "FxValueSame"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI03"
+        ]
+      }
+    },
+    "P10": {
+      "groupBy": {
+        "root": "FxGroupBy",
+        "source": "../../patterns/LMX_Fn_Receivers/src/collections.lmx",
+        "sha256": "87ee8da9a367c92d0118b6d500cda9032569feaa876c660b3501b1d83fd734f4",
+        "all_definitions": [
+          "FxApply",
+          "FxEqualFields",
+          "FxEqualityTypes",
+          "FxGroup",
+          "FxGroupBy",
+          "FxOne",
+          "FxProjectValue",
+          "FxSeqAdmit",
+          "FxSeqAllocate",
+          "FxSeqInfo",
+          "FxSeqPredicate",
+          "FxSeqPush",
+          "FxSeqRead",
+          "FxSeqSize",
+          "FxSequenceDifference",
+          "FxThrows",
+          "FxTry",
+          "FxTwo",
+          "FxValueSame"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI04"
+        ]
+      },
+      "map": {
+        "root": "FxMap",
+        "source": "../../patterns/LMX_Fn_Receivers/src/collections.lmx",
+        "sha256": "84033c54753765cc4fcf6bdb35b4c4431c710c7554b619499a767a44ac244bd3",
+        "all_definitions": [
+          "FxApply",
+          "FxMap",
+          "FxMapOutput",
+          "FxMapRows",
+          "FxOne",
+          "FxSeqAllocate",
+          "FxSeqInfo",
+          "FxSeqRead",
+          "FxThrows",
+          "FxTry"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI01"
+        ]
+      }
+    },
+    "P11": {
+      "groupBy": {
+        "root": "FxGroupBy",
+        "source": "../../patterns/LMX_Fn_Receivers/src/collections.lmx",
+        "sha256": "87ee8da9a367c92d0118b6d500cda9032569feaa876c660b3501b1d83fd734f4",
+        "all_definitions": [
+          "FxApply",
+          "FxEqualFields",
+          "FxEqualityTypes",
+          "FxGroup",
+          "FxGroupBy",
+          "FxOne",
+          "FxProjectValue",
+          "FxSeqAdmit",
+          "FxSeqAllocate",
+          "FxSeqInfo",
+          "FxSeqPredicate",
+          "FxSeqPush",
+          "FxSeqRead",
+          "FxSeqSize",
+          "FxSequenceDifference",
+          "FxThrows",
+          "FxTry",
+          "FxTwo",
+          "FxValueSame"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI04"
+        ]
+      },
+      "map": {
+        "root": "FxMap",
+        "source": "../../patterns/LMX_Fn_Receivers/src/collections.lmx",
+        "sha256": "84033c54753765cc4fcf6bdb35b4c4431c710c7554b619499a767a44ac244bd3",
+        "all_definitions": [
+          "FxApply",
+          "FxMap",
+          "FxMapOutput",
+          "FxMapRows",
+          "FxOne",
+          "FxSeqAllocate",
+          "FxSeqInfo",
+          "FxSeqRead",
+          "FxThrows",
+          "FxTry"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI01"
+        ]
+      }
+    },
+    "P12": {},
+    "P13": {
+      "concat": {
+        "root": "FxSeqConcat",
+        "source": "../../patterns/LMX_Fn_Receivers/src/sequences.lmx",
+        "sha256": "94868fccfb3579d4571a1eef80e2a47c69917c908a020b143850264599d5245b",
+        "all_definitions": [
+          "FxSeqAllocate",
+          "FxSeqConcat",
+          "FxSeqInfo",
+          "FxSeqRead",
+          "FxSeqSize",
+          "FxThrows"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": []
+      },
+      "map": {
+        "root": "FxMap",
+        "source": "../../patterns/LMX_Fn_Receivers/src/collections.lmx",
+        "sha256": "84033c54753765cc4fcf6bdb35b4c4431c710c7554b619499a767a44ac244bd3",
+        "all_definitions": [
+          "FxApply",
+          "FxMap",
+          "FxMapOutput",
+          "FxMapRows",
+          "FxOne",
+          "FxSeqAllocate",
+          "FxSeqInfo",
+          "FxSeqRead",
+          "FxThrows",
+          "FxTry"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI01"
+        ]
+      }
+    },
+    "P14": {
+      "split": {
+        "root": "RxSplit",
+        "source": "../../patterns/LMX_Fn_Receivers/src/regex/operations.lmx",
+        "sha256": "2507c6ea821f1f9768331532f5601e09184c7509380de3ff6866fe317fa21fef",
+        "all_definitions": [
+          "FxApply",
+          "FxEqualFields",
+          "FxEqualityTypes",
+          "FxMaybe",
+          "FxNone",
+          "FxSeqAdmit",
+          "FxSeqInfo",
+          "FxSeqPredicate",
+          "FxSeqPush",
+          "FxSeqRead",
+          "FxSeqSize",
+          "FxSequenceDifference",
+          "FxSome",
+          "FxThrows",
+          "FxTry",
+          "FxTwo",
+          "FxValueSame",
+          "RxCandidate",
+          "RxCandidateMake",
+          "RxCursorFactory",
+          "RxCursorOwner",
+          "RxFindNext",
+          "RxFindState",
+          "RxFindStateMake",
+          "RxIsPattern",
+          "RxLiteral",
+          "RxLiteralProbe",
+          "RxMatchMake",
+          "RxNormalize",
+          "RxOpen",
+          "RxPatternFactory",
+          "RxPatternOwner",
+          "RxPrepareSource",
+          "RxPreparedSource",
+          "RxPrimitiveConfig",
+          "RxPrimitiveMake",
+          "RxPrimitiveOpen",
+          "RxPrimitiveState",
+          "RxPrimitiveStep",
+          "RxSelectAt",
+          "RxSourceDomain",
+          "RxSourceSlice",
+          "RxSplit"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI07"
+        ]
+      },
+      "count": {
+        "root": "FxSeqCount",
+        "source": "../../patterns/LMX_Fn_Receivers/src/sequences.lmx",
+        "sha256": "125926f39db2da14db9e1e00ff56959f18b489ceaab72464a11b86add6bcdbbe",
+        "all_definitions": [
+          "FxApply",
+          "FxOne",
+          "FxSeqCount",
+          "FxSeqInfo",
+          "FxSeqPredicate",
+          "FxSeqRead",
+          "FxThrows",
+          "FxTry"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": []
+      }
+    },
+    "P15": {
+      "matches": {
+        "root": "RxMatches",
+        "source": "../../patterns/LMX_Fn_Receivers/src/regex/operations.lmx",
+        "sha256": "2d5e47d5c17538c7054f1ffb88e2d29e66df0ac80988235d8f5f27e4d7a60826",
+        "all_definitions": [
+          "FxApply",
+          "FxEqualFields",
+          "FxEqualityTypes",
+          "FxMaybe",
+          "FxNone",
+          "FxSeqInfo",
+          "FxSeqPredicate",
+          "FxSeqRead",
+          "FxSequenceDifference",
+          "FxSome",
+          "FxThrows",
+          "FxTry",
+          "FxTwo",
+          "FxValueSame",
+          "RxCandidate",
+          "RxCandidateMake",
+          "RxCursorFactory",
+          "RxCursorOwner",
+          "RxIsPattern",
+          "RxLiteral",
+          "RxLiteralProbe",
+          "RxMatchMake",
+          "RxMatches",
+          "RxNormalize",
+          "RxOpen",
+          "RxPatternFactory",
+          "RxPatternOwner",
+          "RxPrepareSource",
+          "RxPreparedSource",
+          "RxPrimitiveConfig",
+          "RxPrimitiveMake",
+          "RxPrimitiveOpen",
+          "RxPrimitiveState",
+          "RxPrimitiveStep",
+          "RxSelectAt",
+          "RxSourceDomain",
+          "RxWholeMatch"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI07"
+        ]
+      },
+      "filter": {
+        "root": "FxFilter",
+        "source": "../../patterns/LMX_Fn_Receivers/src/collections.lmx",
+        "sha256": "d2e498c4cc67e71cda5adb5a7381aa7e134f25814d25512ed0c8ece0f86b4eaf",
+        "all_definitions": [
+          "FxApply",
+          "FxFilter",
+          "FxOne",
+          "FxSeqAllocate",
+          "FxSeqInfo",
+          "FxSeqRead",
+          "FxThrows",
+          "FxTry"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI01"
+        ]
+      }
+    },
+    "P16": {
+      "wholeMatch": {
+        "root": "RxWholeMatch",
+        "source": "../../patterns/LMX_Fn_Receivers/src/regex/operations.lmx",
+        "sha256": "db092b9812efb13605b7f06ac89445f3caf94729a9cd4c134e5d650e076fc662",
+        "all_definitions": [
+          "FxApply",
+          "FxEqualFields",
+          "FxEqualityTypes",
+          "FxMaybe",
+          "FxNone",
+          "FxSeqInfo",
+          "FxSeqPredicate",
+          "FxSeqRead",
+          "FxSequenceDifference",
+          "FxSome",
+          "FxThrows",
+          "FxTry",
+          "FxTwo",
+          "FxValueSame",
+          "RxCandidate",
+          "RxCandidateMake",
+          "RxCursorFactory",
+          "RxCursorOwner",
+          "RxIsPattern",
+          "RxLiteral",
+          "RxLiteralProbe",
+          "RxMatchMake",
+          "RxNormalize",
+          "RxOpen",
+          "RxPatternFactory",
+          "RxPatternOwner",
+          "RxPrepareSource",
+          "RxPreparedSource",
+          "RxPrimitiveConfig",
+          "RxPrimitiveMake",
+          "RxPrimitiveOpen",
+          "RxPrimitiveState",
+          "RxPrimitiveStep",
+          "RxSelectAt",
+          "RxSourceDomain",
+          "RxWholeMatch"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI07"
+        ]
+      },
+      "captureValue": {
+        "root": "RxCaptureValue",
+        "source": "../../patterns/LMX_Fn_Receivers/src/regex/operations.lmx",
+        "sha256": "47a9671517fd8d35f39f49088385c6660c0654ff423a10fdd84ace289a842499",
+        "all_definitions": [
+          "FxApply",
+          "FxEqualFields",
+          "FxEqualityTypes",
+          "FxMaybe",
+          "FxNone",
+          "FxSeqInfo",
+          "FxSeqPredicate",
+          "FxSeqRead",
+          "FxSequenceDifference",
+          "FxSome",
+          "FxThrows",
+          "FxTry",
+          "FxTwo",
+          "FxValueSame",
+          "RxCaptureLatest",
+          "RxCaptureValue",
+          "RxLastCapture",
+          "RxPreparedSource",
+          "RxSourceDomain",
+          "RxSourceSlice",
+          "RxSpanMake"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI07"
+        ]
+      }
+    },
+    "P17": {
+      "eachMatch": {
+        "root": "RxEachMatch",
+        "source": "../../patterns/LMX_Fn_Receivers/src/regex/operations.lmx",
+        "sha256": "b94abece60fb480e381a14c2e5f24b6301ef0af42fa189d27732ab5eb641eabb",
+        "all_definitions": [
+          "FxApply",
+          "FxEqualFields",
+          "FxEqualityTypes",
+          "FxMaybe",
+          "FxNone",
+          "FxSeqInfo",
+          "FxSeqPredicate",
+          "FxSeqRead",
+          "FxSequenceDifference",
+          "FxSome",
+          "FxThrows",
+          "FxTry",
+          "FxTwo",
+          "FxValueSame",
+          "RxCandidate",
+          "RxCandidateMake",
+          "RxCursorFactory",
+          "RxCursorOwner",
+          "RxEachMatch",
+          "RxFindAllOwner",
+          "RxFindNext",
+          "RxFindState",
+          "RxFindStateMake",
+          "RxIsPattern",
+          "RxLiteral",
+          "RxLiteralProbe",
+          "RxMatchMake",
+          "RxNormalize",
+          "RxOpen",
+          "RxPatternFactory",
+          "RxPatternOwner",
+          "RxPrepareSource",
+          "RxPreparedSource",
+          "RxPrimitiveConfig",
+          "RxPrimitiveMake",
+          "RxPrimitiveOpen",
+          "RxPrimitiveState",
+          "RxPrimitiveStep",
+          "RxSelectAt",
+          "RxSourceDomain"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI07"
+        ]
+      },
+      "collect": {
+        "root": "FxStdCollect",
+        "source": "../../patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx",
+        "sha256": "7e8f190f58e7b8953ddf2de0d8ce36f0de67b77b2c56d052d82316b704dffba0",
+        "all_definitions": [
+          "FxApply",
+          "FxEqualFields",
+          "FxEqualityTypes",
+          "FxSeqAdmit",
+          "FxSeqAllocate",
+          "FxSeqInfo",
+          "FxSeqPredicate",
+          "FxSeqPush",
+          "FxSeqRead",
+          "FxSeqSize",
+          "FxSequenceDifference",
+          "FxStdCollect",
+          "FxThrows",
+          "FxTry",
+          "FxTwo",
+          "FxValueSame"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": []
+      },
+      "map": {
+        "root": "FxMap",
+        "source": "../../patterns/LMX_Fn_Receivers/src/collections.lmx",
+        "sha256": "84033c54753765cc4fcf6bdb35b4c4431c710c7554b619499a767a44ac244bd3",
+        "all_definitions": [
+          "FxApply",
+          "FxMap",
+          "FxMapOutput",
+          "FxMapRows",
+          "FxOne",
+          "FxSeqAllocate",
+          "FxSeqInfo",
+          "FxSeqRead",
+          "FxThrows",
+          "FxTry"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI01"
+        ]
+      },
+      "filter": {
+        "root": "FxFilter",
+        "source": "../../patterns/LMX_Fn_Receivers/src/collections.lmx",
+        "sha256": "d2e498c4cc67e71cda5adb5a7381aa7e134f25814d25512ed0c8ece0f86b4eaf",
+        "all_definitions": [
+          "FxApply",
+          "FxFilter",
+          "FxOne",
+          "FxSeqAllocate",
+          "FxSeqInfo",
+          "FxSeqRead",
+          "FxThrows",
+          "FxTry"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI01"
+        ]
+      },
+      "matchedValue": {
+        "root": "RxMatchedValue",
+        "source": "../../patterns/LMX_Fn_Receivers/src/regex/operations.lmx",
+        "sha256": "62d7cc1e21e0ed87f8b68c3c865738b831dcadecc5a999b76b3dc1266024b9d7",
+        "all_definitions": [
+          "FxThrows",
+          "RxMatchedValue",
+          "RxPreparedSource",
+          "RxSourceDomain",
+          "RxSourceSlice"
+        ],
+        "external_boundaries": [],
+        "comparison_pairs": [
+          "PI07"
+        ]
+      },
+      "partial": {
+        "root": "FxPartial",
+        "source": "../../patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
+        "sha256": "46ff65e0ecf3bd001e395c89cd1649262878c47de7948203e908deff3ecdfc21",
+        "all_definitions": [
+          "FxAppend",
+          "FxApply",
+          "FxBuild",
+          "FxCaptureOne",
+          "FxCapturePrefix",
+          "FxCaptureValue",
+          "FxConcat",
+          "FxDecimal",
+          "FxEngineState",
+          "FxEqualFields",
+          "FxEqualityTypes",
+          "FxFailureFilter",
+          "FxFailures",
+          "FxFormat",
+          "FxForwardEngine",
+          "FxFrameApply",
+          "FxFrameAttempt",
+          "FxIndices",
+          "FxInputPolicy",
+          "FxLabels",
+          "FxOwnPolicy",
+          "FxPartial",
+          "FxPrefixPolicy",
+          "FxRecordOperands",
+          "FxSeqAllocate",
+          "FxSeqBounds",
+          "FxSeqConcat",
+          "FxSeqInfo",
+          "FxSeqPredicate",
+          "FxSeqRead",
+          "FxSeqReverse",
+          "FxSeqSize",
+          "FxSeqSlice",
+          "FxSequenceDifference",
+          "FxSignatures",
+          "FxSlice",
+          "FxSourcePolicy",
+          "FxStageFailures",
+          "FxThrows",
+          "FxTry",
+          "FxTwo",
+          "FxValueSame",
+          "FxWrap"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": []
+      }
+    },
+    "P18": {
+      "replace": {
+        "root": "RxReplace",
+        "source": "../../patterns/LMX_Fn_Receivers/src/regex/operations.lmx",
+        "sha256": "70631331c5fe4defe0b549ad54da8e6a3cced931d6aff3eb0bccc6c526f6df06",
+        "all_definitions": [
+          "FxApply",
+          "FxEqualFields",
+          "FxEqualityTypes",
+          "FxMaybe",
+          "FxNone",
+          "FxOne",
+          "FxSeqAdmit",
+          "FxSeqAllocate",
+          "FxSeqAppend",
+          "FxSeqBounds",
+          "FxSeqInfo",
+          "FxSeqPredicate",
+          "FxSeqRead",
+          "FxSeqReplaceRange",
+          "FxSeqSize",
+          "FxSequenceDifference",
+          "FxSome",
+          "FxThrows",
+          "FxTry",
+          "FxTwo",
+          "FxValueSame",
+          "RxCandidate",
+          "RxCandidateMake",
+          "RxCursorFactory",
+          "RxCursorOwner",
+          "RxFindNext",
+          "RxFindState",
+          "RxFindStateMake",
+          "RxIsPattern",
+          "RxLiteral",
+          "RxLiteralProbe",
+          "RxMatchMake",
+          "RxNormalize",
+          "RxOpen",
+          "RxPatternFactory",
+          "RxPatternOwner",
+          "RxPrepareSource",
+          "RxPreparedSource",
+          "RxPrimitiveConfig",
+          "RxPrimitiveMake",
+          "RxPrimitiveOpen",
+          "RxPrimitiveState",
+          "RxPrimitiveStep",
+          "RxReplace",
+          "RxReplacementInput",
+          "RxReplacementValue",
+          "RxSelectAt",
+          "RxSourceAppend",
+          "RxSourceAppendSpan",
+          "RxSourceDomain",
+          "RxSourceSlice"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI07"
+        ]
+      },
+      "partial": {
+        "root": "FxPartial",
+        "source": "../../patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
+        "sha256": "46ff65e0ecf3bd001e395c89cd1649262878c47de7948203e908deff3ecdfc21",
+        "all_definitions": [
+          "FxAppend",
+          "FxApply",
+          "FxBuild",
+          "FxCaptureOne",
+          "FxCapturePrefix",
+          "FxCaptureValue",
+          "FxConcat",
+          "FxDecimal",
+          "FxEngineState",
+          "FxEqualFields",
+          "FxEqualityTypes",
+          "FxFailureFilter",
+          "FxFailures",
+          "FxFormat",
+          "FxForwardEngine",
+          "FxFrameApply",
+          "FxFrameAttempt",
+          "FxIndices",
+          "FxInputPolicy",
+          "FxLabels",
+          "FxOwnPolicy",
+          "FxPartial",
+          "FxPrefixPolicy",
+          "FxRecordOperands",
+          "FxSeqAllocate",
+          "FxSeqBounds",
+          "FxSeqConcat",
+          "FxSeqInfo",
+          "FxSeqPredicate",
+          "FxSeqRead",
+          "FxSeqReverse",
+          "FxSeqSize",
+          "FxSeqSlice",
+          "FxSequenceDifference",
+          "FxSignatures",
+          "FxSlice",
+          "FxSourcePolicy",
+          "FxStageFailures",
+          "FxThrows",
+          "FxTry",
+          "FxTwo",
+          "FxValueSame",
+          "FxWrap"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": []
+      }
+    },
+    "P19": {
+      "replace": {
+        "root": "RxReplace",
+        "source": "../../patterns/LMX_Fn_Receivers/src/regex/operations.lmx",
+        "sha256": "70631331c5fe4defe0b549ad54da8e6a3cced931d6aff3eb0bccc6c526f6df06",
+        "all_definitions": [
+          "FxApply",
+          "FxEqualFields",
+          "FxEqualityTypes",
+          "FxMaybe",
+          "FxNone",
+          "FxOne",
+          "FxSeqAdmit",
+          "FxSeqAllocate",
+          "FxSeqAppend",
+          "FxSeqBounds",
+          "FxSeqInfo",
+          "FxSeqPredicate",
+          "FxSeqRead",
+          "FxSeqReplaceRange",
+          "FxSeqSize",
+          "FxSequenceDifference",
+          "FxSome",
+          "FxThrows",
+          "FxTry",
+          "FxTwo",
+          "FxValueSame",
+          "RxCandidate",
+          "RxCandidateMake",
+          "RxCursorFactory",
+          "RxCursorOwner",
+          "RxFindNext",
+          "RxFindState",
+          "RxFindStateMake",
+          "RxIsPattern",
+          "RxLiteral",
+          "RxLiteralProbe",
+          "RxMatchMake",
+          "RxNormalize",
+          "RxOpen",
+          "RxPatternFactory",
+          "RxPatternOwner",
+          "RxPrepareSource",
+          "RxPreparedSource",
+          "RxPrimitiveConfig",
+          "RxPrimitiveMake",
+          "RxPrimitiveOpen",
+          "RxPrimitiveState",
+          "RxPrimitiveStep",
+          "RxReplace",
+          "RxReplacementInput",
+          "RxReplacementValue",
+          "RxSelectAt",
+          "RxSourceAppend",
+          "RxSourceAppendSpan",
+          "RxSourceDomain",
+          "RxSourceSlice"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI07"
+        ]
+      },
+      "cycle": {
+        "root": "FxTextCycle",
+        "source": "../../patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx",
+        "sha256": "0b62d4e956e1de539cef1783a765ec706301877010894c04d7a59e968eb3a066",
+        "all_definitions": [
+          "FxSeqAllocate",
+          "FxSeqConcat",
+          "FxSeqEmpty",
+          "FxSeqInfo",
+          "FxSeqRead",
+          "FxSeqSize",
+          "FxStdCycle",
+          "FxStdReplicate",
+          "FxTextCycle",
+          "FxThrows"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": []
+      }
+    },
+    "P20": {
+      "wholeMatch": {
+        "root": "RxWholeMatch",
+        "source": "../../patterns/LMX_Fn_Receivers/src/regex/operations.lmx",
+        "sha256": "db092b9812efb13605b7f06ac89445f3caf94729a9cd4c134e5d650e076fc662",
+        "all_definitions": [
+          "FxApply",
+          "FxEqualFields",
+          "FxEqualityTypes",
+          "FxMaybe",
+          "FxNone",
+          "FxSeqInfo",
+          "FxSeqPredicate",
+          "FxSeqRead",
+          "FxSequenceDifference",
+          "FxSome",
+          "FxThrows",
+          "FxTry",
+          "FxTwo",
+          "FxValueSame",
+          "RxCandidate",
+          "RxCandidateMake",
+          "RxCursorFactory",
+          "RxCursorOwner",
+          "RxIsPattern",
+          "RxLiteral",
+          "RxLiteralProbe",
+          "RxMatchMake",
+          "RxNormalize",
+          "RxOpen",
+          "RxPatternFactory",
+          "RxPatternOwner",
+          "RxPrepareSource",
+          "RxPreparedSource",
+          "RxPrimitiveConfig",
+          "RxPrimitiveMake",
+          "RxPrimitiveOpen",
+          "RxPrimitiveState",
+          "RxPrimitiveStep",
+          "RxSelectAt",
+          "RxSourceDomain",
+          "RxWholeMatch"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI07"
+        ]
+      },
+      "captureValue": {
+        "root": "RxCaptureValue",
+        "source": "../../patterns/LMX_Fn_Receivers/src/regex/operations.lmx",
+        "sha256": "47a9671517fd8d35f39f49088385c6660c0654ff423a10fdd84ace289a842499",
+        "all_definitions": [
+          "FxApply",
+          "FxEqualFields",
+          "FxEqualityTypes",
+          "FxMaybe",
+          "FxNone",
+          "FxSeqInfo",
+          "FxSeqPredicate",
+          "FxSeqRead",
+          "FxSequenceDifference",
+          "FxSome",
+          "FxThrows",
+          "FxTry",
+          "FxTwo",
+          "FxValueSame",
+          "RxCaptureLatest",
+          "RxCaptureValue",
+          "RxLastCapture",
+          "RxPreparedSource",
+          "RxSourceDomain",
+          "RxSourceSlice",
+          "RxSpanMake"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI07"
+        ]
+      },
+      "filterMap": {
+        "root": "FxStdMaybeMap",
+        "source": "../../patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx",
+        "sha256": "d703f0bdf6497f213226f20ed7e35ec88987231a9e8cebb74530b56ea8417fae",
+        "all_definitions": [
+          "FxApply",
+          "FxMaybe",
+          "FxNone",
+          "FxOne",
+          "FxSeqAdmit",
+          "FxSeqAllocate",
+          "FxSeqInfo",
+          "FxSeqPush",
+          "FxSeqRead",
+          "FxSeqSize",
+          "FxStdMaybeMap",
+          "FxStdMaybeMapEngine",
+          "FxThrows",
+          "FxTry"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": []
+      }
+    },
+    "P21": {
+      "translate": {
+        "root": "FxTranslate",
+        "source": "../../patterns/LMX_Fn_Receivers/src/coreStandardText.lmx",
+        "sha256": "29eb8d55a1037432fd903dd36951d1e066657d182278831750a5179ba0019d2c",
+        "all_definitions": [
+          "FxApply",
+          "FxEqualFields",
+          "FxEqualityTypes",
+          "FxKeyIndex",
+          "FxKeyShape",
+          "FxSeqAdmit",
+          "FxSeqAllocate",
+          "FxSeqBounds",
+          "FxSeqInfo",
+          "FxSeqPredicate",
+          "FxSeqRead",
+          "FxSeqSlice",
+          "FxSeqStore",
+          "FxSequenceDifference",
+          "FxThrows",
+          "FxTranslate",
+          "FxTry",
+          "FxTwo",
+          "FxValueSame"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": []
+      },
+      "reverse": {
+        "root": "FxSeqReverse",
+        "source": "../../patterns/LMX_Fn_Receivers/src/sequences.lmx",
+        "sha256": "af8bb3ae5e0539201ecb20c0a17a3c3fbe5b9e0e66d6bcda06d5b3c6429aaafd",
+        "all_definitions": [
+          "FxSeqAllocate",
+          "FxSeqInfo",
+          "FxSeqRead",
+          "FxSeqReverse",
+          "FxThrows"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": []
+      }
+    },
+    "P22": {},
+    "P23": {
+      "collect": {
+        "root": "FxStdCollect",
+        "source": "../../patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx",
+        "sha256": "7e8f190f58e7b8953ddf2de0d8ce36f0de67b77b2c56d052d82316b704dffba0",
+        "all_definitions": [
+          "FxApply",
+          "FxEqualFields",
+          "FxEqualityTypes",
+          "FxSeqAdmit",
+          "FxSeqAllocate",
+          "FxSeqInfo",
+          "FxSeqPredicate",
+          "FxSeqPush",
+          "FxSeqRead",
+          "FxSeqSize",
+          "FxSequenceDifference",
+          "FxStdCollect",
+          "FxThrows",
+          "FxTry",
+          "FxTwo",
+          "FxValueSame"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": []
+      }
+    },
+    "P24": {
+      "bracket": {
+        "root": "FxAround",
+        "source": "../../patterns/LMX_Fn_Receivers/src/generic_wrappers.lmx",
+        "sha256": "0da1381725cc69d18928d57e148f619e2e05a33aec36256df85e7a504c842a05",
+        "all_definitions": [
+          "FxAppend",
+          "FxApply",
+          "FxAround",
+          "FxSeqAllocate",
+          "FxSeqConcat",
+          "FxSeqInfo",
+          "FxSeqRead",
+          "FxSeqSize",
+          "FxThrows",
+          "FxTry"
+        ],
+        "external_boundaries": [
+          "FxKernel"
+        ],
+        "comparison_pairs": [
+          "PI06"
+        ]
+      }
+    }
+  },
+  "coverage_policy": "One canonical implementation shared by both client styles; unpaired foreign implementations remain explicit.",
+  "foreign_dependencies": [
+    "%+",
+    "CORE::defined",
+    "CORE::die",
+    "CORE::eval",
+    "CORE::exists",
+    "CORE::grep",
+    "CORE::map",
+    "CORE::push",
+    "CORE::reverse scalar context",
+    "CORE::sort",
+    "CORE::splice",
+    "CORE::split",
+    "List::Util::all",
+    "List::Util::any",
+    "List::Util::reductions",
+    "List::Util::sum0",
+    "List::Util::uniq",
+    "\\Q...\\E",
+    "anonymous subroutine",
+    "array slice",
+    "closure iterator",
+    "feature defer",
+    "hash",
+    "hash autovivification",
+    "hash construction",
+    "lexical closure",
+    "named backreference",
+    "named captures",
+    "regex /g in list context",
+    "regex anchors",
+    "regex character classes",
+    "s///ger",
+    "s///gr",
+    "sort pragma",
+    "string repetition x",
+    "tr///r"
+  ]
+}

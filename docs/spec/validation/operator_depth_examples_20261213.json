@@ -51,7 +51,7 @@
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
       "lmx_runtime": "NOT_RUN",
-      "sha256": "042c9ae4df0fe0aee0fc44cf257a3afa699919262072fc0db49e6e153daf8b60",
+      "sha256": "6bfd73b2e81207f5ca1e1724889c4c255a91e5293e1e6488e906d4df54b4739e",
       "markdown": "spec/examples/operator_depth/README.md",
       "block": 2,
       "line": 39,
@@ -73,10 +73,10 @@
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
       "lmx_runtime": "NOT_RUN",
-      "sha256": "dbdfde41be4888572ccaf2f5ba0cd4a21b59e216f3f09c88c2948b7318bc0b2e",
+      "sha256": "fda9280d592e6810129483adba642d9a39aa3f128bc64cda21b9c8a306f7bb08",
       "markdown": "spec/examples/operator_depth/README.md",
       "block": 3,
-      "line": 56,
+      "line": 57,
       "source_markdown_sync": "PASS"
     },
     {
@@ -102,7 +102,7 @@
       "sha256": "8059240f595d7016b176d24fc8f6dc7299b3559d59511a826ee932c7ab5ee240",
       "markdown": "spec/examples/operator_depth/README.md",
       "block": 4,
-      "line": 90,
+      "line": 92,
       "source_markdown_sync": "PASS"
     },
     {
@@ -121,10 +121,10 @@
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
       "lmx_runtime": "NOT_RUN",
-      "sha256": "11af44f3d12040271252f931c694e33416a416308799fa3beedb2fadc3fc8318",
+      "sha256": "e91fc0b4d47eb3fcedc246048db7793f72bbcdde0379d0f5ea84b08fbd481732",
       "markdown": "spec/examples/operator_depth/README.md",
       "block": 5,
-      "line": 103,
+      "line": 105,
       "source_markdown_sync": "PASS"
     }
   ],

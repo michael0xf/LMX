@@ -4,21 +4,15 @@
 C99SignatureData_scientific_formats_netcdf:
     d_014c9fc18cdd3df4e1bf:
         int: arg_arg1
-        size_t: arg_arg2
-        size_t: arg_arg3
-        size_t: arg_arg4
-        size_t: arg_arg5
+        size_t: arg_arg2 arg_arg3 arg_arg4 arg_arg5
         return: int
     d_06199acedbec10f8188a:
-        int: arg_arg1
-        int: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
-        @BridgeAbi\Pointer: arg_arg4
+        int: arg_arg1 arg_arg2
+        @BridgeAbi\Pointer: arg_arg3 arg_arg4
         int: arg_arg5
         return: int
     d_0c7d1bc794b1dd11b5d3:
-        int: arg_arg1
-        int: arg_arg2
+        int: arg_arg1 arg_arg2
         @BridgeAbi\Pointer: arg_arg3
         int: arg_arg4
         size_t: arg_arg5
@@ -26,20 +20,12 @@ C99SignatureData_scientific_formats_netcdf:
         int: arg_arg7
         return: int
     d_0da19ff7935f5fa842ee:
-        int: arg_arg1
-        int: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
-        @BridgeAbi\Pointer: arg_arg4
-        @BridgeAbi\Pointer: arg_arg5
-        @BridgeAbi\Pointer: arg_arg6
-        @BridgeAbi\Pointer: arg_arg7
+        int: arg_arg1 arg_arg2
+        @BridgeAbi\Pointer: arg_arg3 arg_arg4 arg_arg5 arg_arg6 arg_arg7
         return: int
     d_154c97eaddaaf6e69518:
-        int: arg_arg1
-        int: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
-        @BridgeAbi\Pointer: arg_arg4
-        @BridgeAbi\Pointer: arg_arg5
+        int: arg_arg1 arg_arg2
+        @BridgeAbi\Pointer: arg_arg3 arg_arg4 arg_arg5
         return: int
     d_1792230d83eafd67883f:
         int: arg_arg1
@@ -51,34 +37,24 @@ C99SignatureData_scientific_formats_netcdf:
     d_1b8b1c0c3f490aca28e6:
         @BridgeData\Resource: arg_ncid
         int: arg_varid
-        @BridgeAbi\Pointer: arg_nfilters
-        @BridgeAbi\Pointer: arg_filterids
+        @BridgeAbi\Pointer: arg_nfilters arg_filterids
         return: int
     d_1fdc56302fe45677839a:
         @BridgeData\Resource: arg_ncid
         int: arg_varid
         unsigned: arg_id
-        @BridgeAbi\Pointer: arg_nparams
-        @BridgeAbi\Pointer: arg_params
+        @BridgeAbi\Pointer: arg_nparams arg_params
         return: int
     d_20cd7d27276ad47060b4:
-        int: arg_arg1
-        int: arg_arg2
-        int: arg_arg3
-        @BridgeAbi\Pointer: arg_arg4
-        @BridgeAbi\Pointer: arg_arg5
-        @BridgeAbi\Pointer: arg_arg6
-        @BridgeAbi\Pointer: arg_arg7
-        @BridgeAbi\Pointer: arg_arg8
+        int: arg_arg1 arg_arg2 arg_arg3
+        @BridgeAbi\Pointer: arg_arg4 arg_arg5 arg_arg6 arg_arg7 arg_arg8
         return: int
     d_2323809e329ab0f4d4e3:
         @BridgeAbi\Pointer: arg_path
         int: arg_cmode
         size_t: arg_initialsz
         int: arg_basepe
-        @BridgeAbi\Pointer: arg_chunksizehintp
-        @BridgeAbi\Pointer: arg_parameters
-        @BridgeAbi\Pointer: arg_table
+        @BridgeAbi\Pointer: arg_chunksizehintp arg_parameters arg_table
         @BridgeData\Resource: arg_ncid
         return: int
     d_2b17b82904323956e532:
@@ -89,25 +65,15 @@ C99SignatureData_scientific_formats_netcdf:
         @BridgeAbi\Pointer: arg_copy
         return: int
     d_3bad87933b6af6ceb153:
-        int: arg_arg1
-        int: arg_arg2
-        int: arg_arg3
-        int: arg_arg4
-        int: arg_arg5
+        int: arg_arg1 arg_arg2 arg_arg3 arg_arg4 arg_arg5
         return: int
     d_47736305bbbe15b9704d:
-        int: arg_arg1
-        int: arg_arg2
+        int: arg_arg1 arg_arg2
         @BridgeAbi\Pointer: arg_arg3
         return: int
     d_4d9355fa946cc86d4be4:
-        int: arg_arg1
-        int: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
-        @BridgeAbi\Pointer: arg_arg4
-        @BridgeAbi\Pointer: arg_arg5
-        @BridgeAbi\Pointer: arg_arg6
-        @BridgeAbi\Pointer: arg_arg7
+        int: arg_arg1 arg_arg2
+        @BridgeAbi\Pointer: arg_arg3 arg_arg4 arg_arg5 arg_arg6 arg_arg7
         int: arg_arg8
         return: int
     d_4fc698fa944adf0dff9a:
@@ -117,24 +83,19 @@ C99SignatureData_scientific_formats_netcdf:
         @BridgeAbi\Pointer: arg_arg4
         return: int
     d_53df51925755bed19aa0:
-        int: arg_arg1
-        int: arg_arg2
-        int: arg_arg3
+        int: arg_arg1 arg_arg2 arg_arg3
         @BridgeAbi\Pointer: arg_arg4
         return: int
     d_543ccfddab4faa3a30f4:
-        int: arg_arg1
-        int: arg_arg2
+        int: arg_arg1 arg_arg2
         @BridgeAbi\Pointer: arg_arg3
         size_t: arg_arg4
-        int: arg_arg5
-        int: arg_arg6
+        int: arg_arg5 arg_arg6
         @BridgeAbi\Pointer: arg_arg7
         return: int
     d_5cebebedf1d6c8216657:
         int: arg_arg1
-        @BridgeAbi\Pointer: arg_ntypes
-        @BridgeAbi\Pointer: arg_arg3
+        @BridgeAbi\Pointer: arg_ntypes arg_arg3
         return: int
     d_60bbc6e86613a25ed554:
         @BridgeData\Resource: arg_ncid
@@ -146,8 +107,7 @@ C99SignatureData_scientific_formats_netcdf:
         return: int
     d_6ff9f6752642106ef771:
         size_t: arg_nparams
-        @BridgeAbi\Pointer: arg_params
-        @BridgeAbi\Pointer: arg_codecp
+        @BridgeAbi\Pointer: arg_params arg_codecp
         return: int
     d_75510e8b4621835134de:
         @BridgeData\Resource: arg_ncid
@@ -158,76 +118,52 @@ C99SignatureData_scientific_formats_netcdf:
         return: int
     d_818b294c8a840eb9dfa9:
         @BridgeAbi\NativeValue: arg_op
-        @BridgeAbi\Pointer: arg_input
-        @BridgeAbi\Pointer: arg_output
+        @BridgeAbi\Pointer: arg_input arg_output
         return: int
     d_86887bb5ebb6c9d0b691:
         return: @BridgeAbi\Pointer
     d_87da87e63e8f2dcf0bb8:
         int: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
+        @BridgeAbi\Pointer: arg_arg2 arg_arg3
         return: int
     d_8eb0884ad819eab9884d:
         @BridgeData\Resource: arg_ncid
         int: arg_varid
-        @BridgeAbi\Pointer: arg_sizep
-        @BridgeAbi\Pointer: arg_nelemsp
-        @BridgeAbi\Pointer: arg_preemptionp
+        @BridgeAbi\Pointer: arg_sizep arg_nelemsp arg_preemptionp
         return: int
     d_8ed17feaa3a091936d6c:
-        int: arg_arg1
-        int: arg_arg2
-        int: arg_arg3
-        @BridgeAbi\Pointer: arg_arg4
-        @BridgeAbi\Pointer: arg_arg5
+        int: arg_arg1 arg_arg2 arg_arg3
+        @BridgeAbi\Pointer: arg_arg4 arg_arg5
         return: int
     d_9139fd881a141071fbfa:
-        int: arg_arg1
-        int: arg_arg2
-        int: arg_arg3
-        int: arg_arg4
+        int: arg_arg1 arg_arg2 arg_arg3 arg_arg4
         @BridgeAbi\Pointer: arg_arg5
         return: int
     d_9585f2883cc8fcadca19:
         @BridgeAbi\Pointer: arg_path
-        int: arg_mode
-        int: arg_basepe
-        @BridgeAbi\Pointer: arg_chunksizehintp
-        @BridgeAbi\Pointer: arg_parameters
-        @BridgeAbi\Pointer: arg_table
+        int: arg_mode arg_basepe
+        @BridgeAbi\Pointer: arg_chunksizehintp arg_parameters arg_table
         @BridgeData\Resource: arg_ncid
         return: int
     d_9622372b8b861a5ebec6:
-        int: arg_arg1
-        int: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
-        @BridgeAbi\Pointer: arg_arg4
+        int: arg_arg1 arg_arg2
+        @BridgeAbi\Pointer: arg_arg3 arg_arg4
         return: int
     d_9d4c2c754e177c8c6feb:
-        int: arg_arg1
-        int: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
-        @BridgeAbi\Pointer: arg_arg4
-        @BridgeAbi\Pointer: arg_arg5
+        int: arg_arg1 arg_arg2
+        @BridgeAbi\Pointer: arg_arg3 arg_arg4 arg_arg5
         int: arg_arg6
         return: int
     d_a19a915c3fd7867aa3ec:
         int: arg_arg1
-        @BridgeAbi\Pointer: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
-        @BridgeAbi\Pointer: arg_arg4
-        @BridgeAbi\Pointer: arg_arg5
+        @BridgeAbi\Pointer: arg_arg2 arg_arg3 arg_arg4 arg_arg5
         return: int
     d_af50b5051a3f7f27b7aa:
-        int: arg_arg1
-        int: arg_arg2
-        int: arg_arg3
+        int: arg_arg1 arg_arg2 arg_arg3
         return: int
     d_bb5bb1b3a77487eecdeb: ()
     d_c025e274a3079eebfb13:
-        int: arg_arg1
-        int: arg_arg2
+        int: arg_arg1 arg_arg2
         @BridgeAbi\Pointer: arg_arg3
         size_t: arg_arg4
         @BridgeAbi\Pointer: arg_arg5
@@ -235,18 +171,13 @@ C99SignatureData_scientific_formats_netcdf:
     d_c146c41f0062f56ad3a9:
         int: arg_arg1
         @BridgeAbi\Pointer: arg_arg2
-        int: arg_arg3
-        int: arg_arg4
-        @BridgeAbi\Pointer: arg_arg5
-        @BridgeAbi\Pointer: arg_arg6
+        int: arg_arg3 arg_arg4
+        @BridgeAbi\Pointer: arg_arg5 arg_arg6
         return: int
     d_c31e03f2dab6c4c3b930:
         @BridgeData\Resource: arg_ncid
         int: arg_varid
-        @BridgeAbi\Pointer: arg_vnparamsp
-        @BridgeAbi\Pointer: arg_vparamsp
-        @BridgeAbi\Pointer: arg_wnparamsp
-        @BridgeAbi\Pointer: arg_wparamsp
+        @BridgeAbi\Pointer: arg_vnparamsp arg_vparamsp arg_wnparamsp arg_wparamsp
         return: int
     d_c7f8148dd3593f7cec54:
         int: arg_arg1
@@ -256,94 +187,61 @@ C99SignatureData_scientific_formats_netcdf:
         return: int
     d_d2a094f19634de3ad2f1:
         int: arg_arg1
-        @BridgeAbi\Pointer: arg_nvars
-        @BridgeAbi\Pointer: arg_arg3
+        @BridgeAbi\Pointer: arg_nvars arg_arg3
         return: int
     d_d64ce346397086dd561d:
         @BridgeData\Resource: arg_ncid
-        int: arg_varid
-        int: arg_quantize_mode
-        int: arg_nsd
+        int: arg_varid arg_quantize_mode arg_nsd
         return: int
     d_d9e63aa6be248a92a10d:
         int: arg_arg1
-        @BridgeAbi\Pointer: arg_ndims
-        @BridgeAbi\Pointer: arg_arg3
+        @BridgeAbi\Pointer: arg_ndims arg_arg3
         int: arg_arg4
         return: int
     d_e1b88e574ac964699be3:
         @BridgeData\Resource: arg_ncid
         int: arg_varid
-        @BridgeAbi\Pointer: arg_quantize_modep
-        @BridgeAbi\Pointer: arg_nsdp
+        @BridgeAbi\Pointer: arg_quantize_modep arg_nsdp
         return: int
     d_e5e81f14074c8a9c64b1:
-        int: arg_arg1
-        int: arg_arg2
-        size_t: arg_arg3
-        size_t: arg_arg4
+        int: arg_arg1 arg_arg2
+        size_t: arg_arg3 arg_arg4
         float: arg_arg5
         return: int
     d_e74abbb62e6b3ea837f4:
         @BridgeData\Resource: arg_ncid
         int: arg_varid
-        @BridgeAbi\Pointer: arg_name
-        @BridgeAbi\Pointer: arg_xtypep
-        @BridgeAbi\Pointer: arg_ndimsp
-        @BridgeAbi\Pointer: arg_dimidsp
-        @BridgeAbi\Pointer: arg_nattsp
-        @BridgeAbi\Pointer: arg_shufflep
-        @BridgeAbi\Pointer: arg_deflatep
-        @BridgeAbi\Pointer: arg_deflate_levelp
-        @BridgeAbi\Pointer: arg_fletcher32p
-        @BridgeAbi\Pointer: arg_contiguousp
-        @BridgeAbi\Pointer: arg_chunksizesp
-        @BridgeAbi\Pointer: arg_no_fill
-        @BridgeAbi\Pointer: arg_fill_valuep
-        @BridgeAbi\Pointer: arg_endiannessp
-        @BridgeAbi\Pointer: arg_idp
-        @BridgeAbi\Pointer: arg_nparamsp
-        @BridgeAbi\Pointer: arg_params
+        @BridgeAbi\Pointer: arg_name arg_xtypep arg_ndimsp arg_dimidsp arg_nattsp arg_shufflep arg_deflatep arg_deflate_levelp arg_fletcher32p arg_contiguousp arg_chunksizesp arg_no_fill arg_fill_valuep arg_endiannessp arg_idp arg_nparamsp arg_params
         return: int
     d_e94d7fd8b0ed54c7134d:
         int: arg_arg1
         size_t: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
-        @BridgeAbi\Pointer: arg_arg4
+        @BridgeAbi\Pointer: arg_arg3 arg_arg4
         return: int
     d_f4fd0ce94f04f5954cf6:
-        int: arg_arg1
-        int: arg_arg2
+        int: arg_arg1 arg_arg2
         llong: arg_arg3
         @BridgeAbi\Pointer: arg_arg4
         return: int
     d_f51f22c9486682c8ea97:
-        int: arg_arg1
-        int: arg_arg2
+        int: arg_arg1 arg_arg2
         @BridgeAbi\Pointer: arg_arg3
         size_t: arg_arg4
         int: arg_arg5
         return: int
     d_f7df36bb5a2f5bd9911e:
-        int: arg_arg1
-        int: arg_arg2
+        int: arg_arg1 arg_arg2
         unsigned: arg_arg3
         size_t: arg_arg4
         @BridgeAbi\Pointer: arg_arg5
         return: int
     d_f8b7d3cf59cb142a3b03:
-        int: arg_arg1
-        int: arg_arg2
-        @BridgeAbi\Pointer: arg_arg3
-        @BridgeAbi\Pointer: arg_arg4
-        @BridgeAbi\Pointer: arg_arg5
-        @BridgeAbi\Pointer: arg_arg6
+        int: arg_arg1 arg_arg2
+        @BridgeAbi\Pointer: arg_arg3 arg_arg4 arg_arg5 arg_arg6
         int: arg_arg7
         return: int
     d_fd0c23b1f606b0ec7fe9:
-        @BridgeAbi\Pointer: arg_codec
-        @BridgeAbi\Pointer: arg_nparamsp
-        @BridgeAbi\Pointer: arg_paramsp
+        @BridgeAbi\Pointer: arg_codec arg_nparamsp arg_paramsp
         return: int
     d_fdcdbcd0b87b0ac6fd28:
         int: arg_id

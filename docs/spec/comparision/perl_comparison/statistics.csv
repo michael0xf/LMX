@@ -1,0 +1,87 @@
+scope,id,title,language,style,characters,characters_with_whitespace,nonblank_lines,utf8_bytes,sha256
+client,P01,Калибровка измерений и итог пакета,LMX процедурный,procedural,194,353,15,353,bd060953cdb83706c2cbdee4560f7f22395fd2137b5a82fb7c4bb6cbc38bba7b
+client,P01,Калибровка измерений и итог пакета,LMX функциональный,functional,92,137,6,137,c388a5f9c7e5f041dc2a60d5e437d836ab674641232e2b36b134bb9031b626f9
+client,P01,Калибровка измерений и итог пакета,Perl,foreign,140,180,8,180,366f07a530adb5d065e749b19db2e4b1a8f215db02e7d2902a6d850580d31784
+client,P02,Отбор допустимых размеров и суммарная нагрузка,LMX процедурный,procedural,241,419,15,419,b012c2e3149dd69e074f549e6df07bb353d913cc32cb7cdc0af61edcd1996b0b
+client,P02,Отбор допустимых размеров и суммарная нагрузка,LMX функциональный,functional,146,208,7,208,5ea3747c75bbcb5fe56119a3842c3e9ba45cf547051a043fd82e4ff25918b66b
+client,P02,Отбор допустимых размеров и суммарная нагрузка,Perl,foreign,145,191,8,191,0ca0dd438f6c00ec2be233387d38e876e1e47a51a0369f2320fb85359777c2f8
+client,P03,Итоговый баланс и сигнал дефицита,LMX процедурный,procedural,126,244,12,244,4a2ab87874d6859611f642ddcf766bbd5007f7c261e77f4402a59971adb0dfcb
+client,P03,Итоговый баланс и сигнал дефицита,LMX функциональный,functional,102,153,7,153,fe4bbf6707a2cd8e2c9853738c92f884e373a0f84c854587b6237baa33b3c327
+client,P03,Итоговый баланс и сигнал дефицита,Perl,foreign,145,186,8,186,6d8d59e69dffe4d52adb520c64a03c85394d020b5bd07b71e002ce2ec126d91a
+client,P04,Все промежуточные остатки счёта,LMX процедурный,procedural,259,408,15,408,236bf7b5ad567cdacfd4a9b74ec0a454aff40d4011c1897c325d63f8e4e7cbce
+client,P04,Все промежуточные остатки счёта,LMX функциональный,functional,129,177,7,177,42ddb9db0894107ec155593883c7cd7732e00b8de950598a97599e4b7427c551
+client,P04,Все промежуточные остатки счёта,Perl,foreign,129,162,7,162,2af3849473f09cff04a040820679d4aadd938c505e18190d2f3a5443c7ae5d57
+client,P05,Короткое замыкание any и all,LMX процедурный,procedural,192,444,20,444,08df77859ff2c0f1371427f1fc63b06f09e90b222282351e9a856b8e2b030306
+client,P05,Короткое замыкание any и all,LMX функциональный,functional,257,346,12,346,3bb71f536eddf6849d9ac8baf4ea3e4318bfcf07ed346c62d114ed3613668f07
+client,P05,Короткое замыкание any и all,Perl,foreign,123,166,7,166,39c2262bca44f59c226c9c533ee48416fc57cb915e41b07d56e58c4f29c0e48f
+client,P06,Перестановка экспортируемых полей вместе с метками,LMX процедурный,procedural,525,716,21,716,5269d9992aa91688d9f0ad7b28dfff47db6b09aa8d415292f3303013066b3dea
+client,P06,Перестановка экспортируемых полей вместе с метками,LMX функциональный,functional,130,178,7,178,e66f2f70c8c3e573ec87bac482657e133f5aa03adf4640d03ead27c35205a1e7
+client,P06,Перестановка экспортируемых полей вместе с метками,Perl,foreign,122,147,6,147,1fa6e670b304174d425aeb13a779f7a5b734cfcb1d3963c807478316cb96480d
+client,P07,Изменение массива с возвратом удалённых,LMX процедурный,procedural,1044,1567,39,1567,dd809f4962dfff9282fda5a985d76da52aad0925be5c73f2b1e5e6bc73bbd771
+client,P07,Изменение массива с возвратом удалённых,LMX функциональный,functional,134,201,9,201,a2178005586a5b349078b528c417c029da7d7c8faafe09fe44fae6fc38b1dfde
+client,P07,Изменение массива с возвратом удалённых,Perl,foreign,146,186,7,186,c6ffd0cdf4c36796b9207dcf353e8a6b5da541a54d1497dfd14ec953428b4a8f
+client,P08,Ограниченный приоритетный пакет и суммарная ширина,LMX процедурный,procedural,742,1286,38,1286,53c22792f26cca1dce356561cca9090630e3bf12d41748f68e5dfc8ceb255d8d
+client,P08,Ограниченный приоритетный пакет и суммарная ширина,LMX функциональный,functional,383,511,18,511,5a38ceeb4cd02d4b1fcc26125dae1981247c33d106fb57b13242d2ec7bfa5481
+client,P08,Ограниченный приоритетный пакет и суммарная ширина,Perl,foreign,242,301,10,301,2f81d268148120540b3691af05f1a519ac91e4814c68c68bd0af90342614c9cd
+client,P09,Уникальные идентификаторы и число повторных поступлений,LMX процедурный,procedural,275,458,15,458,7622741b661a93f662816fbbb6321ee595e2ea91298a096bfafb16d76a81beb5
+client,P09,Уникальные идентификаторы и число повторных поступлений,LMX функциональный,functional,131,184,7,184,f248733c10d78be06c5ccdbac1813c1ee1223ce592f0dd7c61521188498d1f9d
+client,P09,Уникальные идентификаторы и число повторных поступлений,Perl,foreign,155,191,8,191,90bd1b16bea3204264ee03413b8118274c3678e81c3d10202a66309c5fd09bfb
+client,P10,Частотная таблица с порядком первых вхождений,LMX процедурный,procedural,310,541,18,541,1e26fcdf4aff24a5a545e3575deac0b3a29094d82fa53f271c615bd061fae116
+client,P10,Частотная таблица с порядком первых вхождений,LMX функциональный,functional,196,266,11,266,e873ffe3096fd46de97399265bf8aa89707236560951c115ad68695e87ccafaf
+client,P10,Частотная таблица с порядком первых вхождений,Perl,foreign,166,237,11,237,5e67a3caed63d743f6adf4a49bc736f5dfc782c6cd78487d07bd0ba02476502d
+client,P11,Автовивификация групп записей,LMX процедурный,procedural,446,775,24,775,56a56ae3c73f4f29facf8d1a380757fe6bc81edfa935b2ed4ec9458a6dca7f84
+client,P11,Автовивификация групп записей,LMX функциональный,functional,237,337,16,337,fff253bd7f783f298764730da3a41bfe4be0e670cb136755302a1b19b09185e6
+client,P11,Автовивификация групп записей,Perl,foreign,218,305,12,305,2d91e3deffdc84e88f886667664693454d0415121be0f477f5be76f5a0913785
+client,P12,Настройки окна после наложения и рабочая площадь,LMX процедурный,procedural,117,162,6,162,e90662fd69df6ce237788fef46dd6b2dffe335ab02712266dec94f7dc84c5118
+client,P12,Настройки окна после наложения и рабочая площадь,LMX функциональный,functional,117,162,6,162,e90662fd69df6ce237788fef46dd6b2dffe335ab02712266dec94f7dc84c5118
+client,P12,Настройки окна после наложения и рабочая площадь,Perl,foreign,140,175,7,175,be310564a4c2cc03ce43bfa18fdbd47b6487b9931bbc8766f5724cbf0f790393
+client,P13,Пакетная загрузка с сохранением размеров пакетов,LMX процедурный,procedural,875,1462,43,1462,0c7b448974f86ae4e5477c1cec2a738436ad6a5100ebeaaf0fe07efe0edf6dca
+client,P13,Пакетная загрузка с сохранением размеров пакетов,LMX функциональный,functional,107,148,6,148,7b942bd4555e44dca8d54204ea5082b2f37f8f57bf1856a3d292921de9edab41
+client,P13,Пакетная загрузка с сохранением размеров пакетов,Perl,foreign,125,173,8,173,4e07d0dd8b966ea6dcb2040cf3b1186512f7931644ae4b0d1cded6724d6d8efd
+client,P14,Проверка строки импорта и пустых полей,LMX процедурный,procedural,409,813,26,813,2387b65043c5afb15288caa0b47c19dd9ba456d05450b19bfb90ddd976c664d3
+client,P14,Проверка строки импорта и пустых полей,LMX функциональный,functional,261,356,13,356,0c6cb91aa68e495f2fa1485e97bc006639ecfaf46e2c0fde1e16ad4aeed9b9a7
+client,P14,Проверка строки импорта и пустых полей,Perl,foreign,170,220,7,220,84ed2eb592d2d3d293765fecc941d77120f5bade95c092dcb721446599323431
+client,P15,Отбор допустимых имён и число отклонений,LMX процедурный,procedural,684,1061,33,1061,447a7b28a2f83935d9a752889a8af89f1a9171b68d4705b9f23abbd82b9c575d
+client,P15,Отбор допустимых имён и число отклонений,LMX функциональный,functional,363,465,13,465,433c36b17b489ac5258b76e1c06f35db069eba6ec98b1212155e9d17f04817cd
+client,P15,Отбор допустимых имён и число отклонений,Perl,foreign,154,191,7,191,550334f13fc9d2c08940f8cf562d6d1407169094f07db71d4672aae954d980e5
+client,P16,Именованные группы с явным отсутствием,LMX процедурный,procedural,552,966,34,966,56629bf7cd6e71f460e42b013e2c8e2259a93a39d8eec87b6f904ed0f25665b4
+client,P16,Именованные группы с явным отсутствием,LMX функциональный,functional,474,611,12,611,2f50ac018d042e9d8581c671b2464556322fe2045f446b0c7af43f1a1b242b7c
+client,P16,Именованные группы с явным отсутствием,Perl,foreign,144,180,7,180,508635f6b4d535adba757a1fc541c00d40d5a9900d2bda8fd8876a2725a1aca0
+client,P17,Слова журнала с порогом длины,LMX процедурный,procedural,588,1054,33,1054,8fbbf0231ee26345051727c814c6918b699851eecfe4446eaaee535e7db9b6b2
+client,P17,Слова журнала с порогом длины,LMX функциональный,functional,482,618,16,618,f595c9811272f3bd7c4bd8a1f3106bf80b52bd221e09610f8aebe6b30f006973
+client,P17,Слова журнала с порогом длины,Perl,foreign,182,232,8,232,1a007c7d7ec39a7df94e1e1ffc684cbc5e4285a2ffdfb45a4549db062b14404f
+client,P18,Буквальная замена с отчётом о числе изменений,LMX процедурный,procedural,478,971,31,971,bf24f7bbca3b01cc44a1bb33573bfafff8307562a7e6bdb9690537cc78834f42
+client,P18,Буквальная замена с отчётом о числе изменений,LMX функциональный,functional,385,508,15,508,6fab97308ccc63cec1ea675731d4b4174d3d46adb0d544989682f363497a0578
+client,P18,Буквальная замена с отчётом о числе изменений,Perl,foreign,155,200,8,200,ad89d24ba5895f739592a365e39a771240ba1de54a25b2e7e9a4d7db04dfacaa
+client,P19,Вычисляемая замена с сохранением ширины,LMX процедурный,procedural,394,757,30,757,6eb159b65bf8783a1dbb372281cf3210d30780df3cd808c008c9fafb9f8a9562
+client,P19,Вычисляемая замена с сохранением ширины,LMX функциональный,functional,318,405,12,405,984ee860381512bd4695770d2e1dd269f9ce03bd1c29d5eca1e925140f139c8d
+client,P19,Вычисляемая замена с сохранением ширины,Perl,foreign,88,114,6,114,e6e9b2ee72f501ff7a1694c04e0af5860a198ecbebff4c3c8a30f7e0d6fb3769
+client,P20,Исправление повторённого слова в списке строк,LMX процедурный,procedural,743,1269,40,1269,bd0c368237247c109be89c83f8dc292b7777e92cbe631e37e008d2f63253cfe0
+client,P20,Исправление повторённого слова в списке строк,LMX функциональный,functional,556,703,16,703,005049838cc38e6e4576cd30e6eeb797a8678a29fc3a26ee4b006a14700447b1
+client,P20,Исправление повторённого слова в списке строк,Perl,foreign,153,195,7,195,d68ca70c4c35d2598afc36e61130bb8628afb453448b626793c9c17dc969c65c
+client,P21,Обратная комплементарная последовательность ДНК,LMX процедурный,procedural,285,576,22,576,0b70bb89213129377f7c74a6e1902e4718a0a2595ad8c3f8095f1814f8a73f71
+client,P21,Обратная комплементарная последовательность ДНК,LMX функциональный,functional,131,172,6,172,6e5ea9b9e033455dbab5d09ef4a4a1f047128b5d9eee19ee997b349036930742
+client,P21,Обратная комплементарная последовательность ДНК,Perl,foreign,90,115,6,115,244cb36008ca397aa314ddcb2667c3841bb8bd9ac920964b2d526e4a9376ec67
+client,P22,Независимые замыкания со своим счётчиком,LMX процедурный,procedural,544,820,27,820,00103327035608a1172a91899b1873da976140877c11f8428780aabf94251374
+client,P22,Независимые замыкания со своим счётчиком,LMX функциональный,functional,306,473,17,473,60132a0c386ecd33497ee653cf55d00822ef2c32d8a49df1a0b4569fb86b61c7
+client,P22,Независимые замыкания со своим счётчиком,Perl,foreign,224,288,12,288,e0f3ddccb13f2aa222a10c31b33123f54868b667cd4dd5e6c1a94c8fcca24abd
+client,P23,"Ленивый итератор, в котором ноль не означает конец",LMX процедурный,procedural,390,678,25,678,90d0159f6652bb6023adc22a775491307f2329c2f964ef395e57283c921f3e2e
+client,P23,"Ленивый итератор, в котором ноль не означает конец",LMX функциональный,functional,259,462,19,462,04ba8ef24c10c49095627266d856e5b6ce849079fec69ae6cc4b6bc7420412fd
+client,P23,"Ленивый итератор, в котором ноль не означает конец",Perl,foreign,242,346,16,346,9a17f9dfe37306f5f856b84cae03382bb37a8dcf6b5df3f00be4338c33c91c0b
+client,P24,Освобождение ресурса при успехе и исключении,LMX процедурный,procedural,825,1342,55,1342,ff88991977272981e8ee4cb70c0d1fda4ac5feee88949e83f2878dc1e58a0fdb
+client,P24,Освобождение ресурса при успехе и исключении,LMX функциональный,functional,702,1165,48,1165,fca041e41dbbbb31056921245c801529fb2782f0cb54685bf15e8eb9bfd9f653
+client,P24,Освобождение ресурса при успехе и исключении,Perl,foreign,365,521,18,521,15c07abce9af1e0a0d3137b3c5109405e2b1f5ff2f5e43b6ea34c6fd9e271327
+implementation,PI01,Общие последовательные коллекции,LMX,shared,2879,4619,144,4619,4aee82e6173c871f377cc7ca65df2b474366a74639e1ef7af480d5d82a83f958
+implementation,PI01,Общие последовательные коллекции,Perl,shared,1387,1937,85,1937,2cdb73ee39d5da97327beecdf4be8d8540ef8caed8955e653a11bfa6acad17d9
+implementation,PI02,Срез и изменение диапазона,LMX,shared,3423,5154,134,5154,fcd1f257c1b4c7bf0c4c449cc3066734cd2c7b9dcae5965a1cfe8d9206c53135
+implementation,PI02,Срез и изменение диапазона,Perl,shared,1168,1532,50,1532,e235b4787c9f5f40323dc2db5295dfacbd468a3d90cf70abe493a052e5b48c53
+implementation,PI03,Стабильная сортировка и unique,LMX,shared,1648,3185,84,3185,8de85b884fe89e76064ce68f8c3783cffb18d7c58d66b166dc1e6fab4ddcd0d8
+implementation,PI03,Стабильная сортировка и unique,Perl,shared,1174,1745,55,1745,739b7dbb19e3cb89f723fdbdc12e5eb4c60899f79aa000d7ccca01c669317937
+implementation,PI04,Группировка с произвольным ключом,LMX,shared,776,1384,44,1384,78058fe5c27a65d95ce74b53e8cce4c886923bbcbf0945e6264bd5132ef9a6a3
+implementation,PI04,Группировка с произвольным ключом,Perl,shared,568,827,26,827,c795ce2952eee4bd7638209b2fda4c0b0754cf6ca4452c8f2e783c066ed6fb84
+implementation,PI05,Композиция записей и копирование data-графа,LMX,shared,68,98,5,98,7049106185ca270f4cc87586a06388a9daa2cdd39c1d502298ba2d8c877d23c8
+implementation,PI05,Композиция записей и копирование data-графа,Perl,shared,1002,1370,44,1370,6054dc4848b78f150aea41928f188ed697294741d0a93929c7fc785d5b2509dc
+implementation,PI06,Полный синхронный bracket,LMX,shared,399,573,16,573,0da1381725cc69d18928d57e148f619e2e05a33aec36256df85e7a504c842a05
+implementation,PI06,Полный синхронный bracket,Perl,shared,454,637,23,637,913d7320a0c14f895b748ad654921fb7b147efe214d74c3afd01fe2defa26f0e
+implementation,PI07,Построение шаблонов и операции над regex-движком,LMX,shared,8874,12820,378,12820,e942458e250ce3d883339e16c4df91ea8ce88f5333eefe608d0f896ba3d953c7
+implementation,PI07,Построение шаблонов и операции над regex-движком,Perl,shared,3999,5209,168,5209,e1ab33074a7c5b5b6327e6d01bc6fadd8fb255ada654584034cd3ad676e0286d

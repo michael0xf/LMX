@@ -14,17 +14,16 @@ Delivery, publication, and processing are different events. A durable broker, re
 
 ```lmx
 Publisher:
-    @: audit
-    @: stock
-    @: sendEvent
+    @: audit stock sendEvent
     int: quantity
     publish:
         sendEvent(destination := audit, quantity := quantity)
         sendEvent(destination := stock, quantity := quantity)
 
 Consumer:
-    int: total := 0
-    int: quantity
+    int:
+        total := 0
+        quantity
     receiveEvent:
         node\int\total += quantity
 ```
@@ -74,7 +73,7 @@ Explicit recipients make the example deterministic; the subscription catalog can
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 215 | 13 |
+| LMX | 213 | 12 |
 | Java | 263 | 11 |
 | Go | 241 | 8 |
 

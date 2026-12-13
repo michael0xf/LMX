@@ -14,14 +14,16 @@
 
 ```lmx
 Screen:
-    int: shown := 0
-    int: value
+    int:
+        shown := 0
+        value
     show:
         node\int\shown := value
 
 ViewModel:
-    int: count := 0
-    int: value
+    int:
+        count := 0
+        value
     @: changed := @Screen\show
     set:
         node\int\count := value
@@ -100,7 +102,7 @@ LMX и TypeScript показывают одну связь уведомлени�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 208 | 17 |
+| LMX | 222 | 19 |
 | TypeScript | 268 | 16 |
 | C# | 463 | 20 |
 
